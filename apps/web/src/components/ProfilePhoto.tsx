@@ -21,11 +21,16 @@ export function ProfilePhoto({ photoUrl, name }: { photoUrl: string | null; name
   async function save(next: string | null) {
     setBusy(true);
     setError(false);
-    const res = await api.me.patch({ avatarUrl: next } as never);
-    setBusy(false);
-    if (res.error) return setError(true);
-    setUrl(next);
-    router.refresh();
+    try {
+      const res = await api.me.patch({ avatarUrl: next } as never);
+      if (res.error) return setError(true);
+      setUrl(next);
+      router.refresh();
+    } catch {
+      setError(true); // no network: the buttons must not stay disabled for ever
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
