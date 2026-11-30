@@ -37,6 +37,8 @@ export interface CommentStore extends ListReadStore<CommentRow> {
   remove(actor: string, id: string): Promise<boolean>;
   /** The approved comments of one post, oldest first. */
   listApproved(postId: string, limit: number): Promise<CommentRow[]>;
+  /** Every comment one person wrote (any status), oldest first: their data export. */
+  listByUser(userId: string): Promise<CommentRow[]>;
 }
 
 export const COMMENT_AUDIT = { update: "comment.update", delete: "comment.delete" } as const;
@@ -49,6 +51,8 @@ export function createCommentService(deps: { store: CommentStore; postVisible: (
   return {
     ...reader,
     /** A post's approved comments for visitors; null when the post is not one a visitor may read (a draft keeps its comments, hidden). */
+    /** Every comment this person wrote, for their own data export. */
+    mine: (userId: string) => deps.store.listByUser(userId),
     async approved(postId: string): Promise<CommentRow[] | null> {
       return (await deps.postVisible(postId)) ? deps.store.listApproved(postId, PUBLIC_COMMENTS_LIMIT) : null;
     },
@@ -72,6 +76,7 @@ export function createCommentService(deps: { store: CommentStore; postVisible: (
 /** In-memory comments for tests and the dev page. */
 export function createMemoryCommentStore(audit: AuditWriter, opts: { now?: () => Date; names?: Map<string, string>; titles?: Map<string, string> } = {}) {
   const rows = new Map<string, CommentRow>();
+  const authors = new Map<string, string>(); // comment id -> who wrote it (CommentRow shows only the name)
   const now = opts.now ?? (() => new Date());
   let tick = 0;
   const stamp = () => new Date(now().getTime() + ++tick);
@@ -81,6 +86,7 @@ export function createMemoryCommentStore(audit: AuditWriter, opts: { now?: () =>
       const at = stamp();
       const row: CommentRow = { id: crypto.randomUUID(), postId, postTitle: opts.titles?.get(postId) ?? "", postPhotoUrl: null, authorName: opts.names?.get(userId) ?? null, body, status, createdAt: at, updatedAt: at };
       rows.set(row.id, row);
+      authors.set(row.id, userId);
       return row;
     },
     async setStatus(actor, id, expected, status) {
@@ -99,6 +105,9 @@ export function createMemoryCommentStore(audit: AuditWriter, opts: { now?: () =>
     },
     async listApproved(postId, limit) {
       return [...rows.values()].filter((c) => c.postId === postId && c.status === "approved").sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).slice(0, limit);
+    },
+    async listByUser(userId) {
+      return [...rows.values()].filter((c) => authors.get(c.id) === userId).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
     },
   };
   return { store, rows };

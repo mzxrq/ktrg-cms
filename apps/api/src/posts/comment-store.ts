@@ -59,6 +59,7 @@ export function createDrizzleCommentStore(db: Db): CommentStore {
         return true;
       });
     },
+    listByUser: (userId) => select(db).where(eq(blogComments.userId, userId)).orderBy(asc(blogComments.createdAt), asc(blogComments.id)) as Promise<CommentRow[]>,
     listApproved: (postId, limit) => select(db).where(and(eq(blogComments.postId, postId), eq(blogComments.status, "approved"))).orderBy(asc(blogComments.createdAt)).limit(limit) as Promise<CommentRow[]>,
   };
 }

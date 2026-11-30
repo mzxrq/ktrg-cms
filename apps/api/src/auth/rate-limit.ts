@@ -90,6 +90,8 @@ export const AUTH_LIMITS = {
   adminLibraryUser: { name: "admin-library-user", limit: 30, windowMs: 15 * MINUTE },
   // Keyed by user id: saving the own profile (language, name, preferences); the settings screen saves as things are changed.
   meProfileUser: { name: "me-profile-user", limit: 30, windowMs: 15 * MINUTE },
+  // Keyed by user id: downloading one's own data reads every stamp and comment; a few a quarter hour is plenty.
+  meExportUser: { name: "me-export-user", limit: 5, windowMs: 15 * MINUTE },
   // Keyed by user id: asking the route-finding service to snap a line to trails. The service has a daily allowance
   // (and may bill beyond it), so a slip or a script cannot use it all up.
   adminRoutingUser: { name: "admin-routing-user", limit: 40, windowMs: 15 * MINUTE },
