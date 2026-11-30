@@ -80,8 +80,8 @@ const OWNER_URL = "/__ktrg-pages-owner";
  * The page knows who is signed in (an account, or "guest" after signing out). The saved pages show the person who saved
  * them (name, stamps), so when that is someone else they are fetched again with this session: the offline map stays
  * available on this phone whoever uses it (user, 2026-11-28), and it shows, and queues stamps for, the person now here.
- * They count as this person's only once every page came back; a page that could not be fetched keeps its old copy, and
- * the next page load tries again.
+ * A page that could not be fetched still shows the last person, so it is deleted (privacy wins: one person never sees
+ * another's stamps); its course then shows as not saved, and the visitor can save it again.
  */
 export async function claimSavedPages(userKey: string): Promise<void> {
   if (typeof caches === "undefined") return;
@@ -89,7 +89,7 @@ export async function claimSavedPages(userKey: string): Promise<void> {
     const pages = await caches.open(PAGES_CACHE);
     const owner = await (await pages.match(OWNER_URL))?.text();
     if (owner === userKey) return;
-    if (owner !== undefined && !(await refreshSavedPages())) return;
+    if (owner !== undefined) await refreshSavedPages(true);
     await pages.put(OWNER_URL, new Response(userKey));
   } catch {
     // storage blocked: nothing is saved here anyway
@@ -101,7 +101,7 @@ export async function claimSavedPages(userKey: string): Promise<void> {
  * would be blank. Each is fetched again (with the visitor's session, like saving it); one that fails keeps its old copy.
  * True when every page came back.
  */
-export async function refreshSavedPages(): Promise<boolean> {
+export async function refreshSavedPages(dropFailed = false): Promise<boolean> {
   if (typeof caches === "undefined" || !(await caches.has(PAGES_CACHE))) return true;
   const pages = await caches.open(PAGES_CACHE);
   const got = await Promise.all(
@@ -109,6 +109,7 @@ export async function refreshSavedPages(): Promise<boolean> {
       if ((typeof page === "string" ? page : page.url).endsWith(OWNER_URL)) return true;
       const res = await fetch(page, { cache: "reload" }).catch(() => null);
       if (res?.ok) await pages.put(page, res);
+      else if (dropFailed) await pages.delete(page);
       return res?.ok === true;
     }),
   );

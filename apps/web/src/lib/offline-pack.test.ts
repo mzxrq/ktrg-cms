@@ -100,17 +100,15 @@ test("another person here (signed in, or signed out): the saved pages stay and a
   expect(await fake.stores.get("ktrg-pages")?.get("/routes/r1")?.text()).toBe("page for b: /routes/r1");
 });
 
-test("with no signal for the new person, the pages stay as they were and are fetched again on a later load", async () => {
+test("a page that cannot be fetched for the new person is deleted, never shown to them; its course is no longer saved", async () => {
   globalThis.fetch = (async (u: string) => site(u)) as unknown as typeof fetch;
   await claimSavedPages("user-a");
   await savePack("r1", ["u/1"], () => {});
-  globalThis.fetch = (async () => { throw new TypeError("offline"); }) as unknown as typeof fetch;
-  await claimSavedPages("guest");
-  expect(await readPack("r1")).not.toBeNull();
-  const asked: string[] = [];
-  globalThis.fetch = (async (u: string) => (asked.push(u), new Response("ok"))) as unknown as typeof fetch;
-  await claimSavedPages("guest"); // not marked as the guest's yet: tried again
-  expect(asked.sort()).toEqual(["/map", "/routes/r1"]);
+  globalThis.fetch = (async (u: string) => (u === "/map" ? new Response("map for b") : new Response("", { status: 503 }))) as unknown as typeof fetch;
+  await claimSavedPages("user-b");
+  expect(fake.stores.get("ktrg-pages")?.has("/routes/r1")).toBe(false); // A's course page is gone
+  expect(await fake.stores.get("ktrg-pages")?.get("/map")?.text()).toBe("map for b");
+  expect(await readPack("r1")).toBeNull();
 });
 
 test("a page that cannot be fetched fails the whole pack", async () => {
