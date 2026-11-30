@@ -119,7 +119,8 @@ export function ProfileSettings({
     setError(null);
     try {
       const res = await api.me.deletion.appeal.post({ message: appeal.trim() });
-      if (res.error) setError("failed");
+      // The server's own reason (no admin deletion to appeal, too many tries, ...), not a bare "failed".
+      if (res.error) setError(failureFromApi(res.error.status, res.error.value));
       else {
         setAppeal("");
         router.refresh();
@@ -136,7 +137,7 @@ export function ProfileSettings({
     setError(null);
     try {
       const res = await api.me.deletion.cancel.post();
-      if (res.error) setError("failed");
+      if (res.error) setError(failureFromApi(res.error.status, res.error.value)); // e.g. deletion_by_admin: only an appeal is possible
       else router.refresh();
     } catch {
       setError("network");
