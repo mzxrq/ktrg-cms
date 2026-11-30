@@ -5161,7 +5161,7 @@ msgid "削除したい点をクリックしてください。"
 msgstr "削除したい点をクリックしてください。"
 
 #: src/components/admin/UserActions.tsx:127
-#: src/components/admin/WaypointEditor.tsx:83
+#: src/components/admin/WaypointEditor.tsx:95
 msgid "削除しました。"
 msgstr "削除しました。"
 
@@ -5171,7 +5171,7 @@ msgstr "削除しました。"
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/RallyEditor.tsx:111
 #: src/components/admin/RouteEditor.tsx:91
-#: src/components/admin/WaypointEditor.tsx:78
+#: src/components/admin/WaypointEditor.tsx:90
 msgid "削除しますか？"
 msgstr "削除しますか？"
 
@@ -5183,7 +5183,7 @@ msgstr "削除しますか？"
 #: src/components/admin/FuriganaWords.tsx:65
 #: src/components/admin/RallyEditor.tsx:111
 #: src/components/admin/RouteEditor.tsx:91
-#: src/components/admin/WaypointEditor.tsx:78
+#: src/components/admin/WaypointEditor.tsx:90
 msgid "削除する"
 msgstr "削除する"
 
@@ -5510,7 +5510,7 @@ msgstr "名前なし"
 
 #: src/components/admin/CourseMapEditor.tsx:190
 #: src/components/admin/useRouteDraft.ts:192
-#: src/components/admin/WaypointEditor.tsx:90
+#: src/components/admin/WaypointEditor.tsx:102
 msgid "名前のない経由地"
 msgstr "名前のない経由地"
 
