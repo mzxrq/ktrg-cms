@@ -27,8 +27,22 @@ export interface KitServices {
  * - "user.email"  the logged-in user's email (needs `auth`)
  * - "body.email"  the `email` field of the request body, normalized
  * - "body.email+ip" that email as asked from this IP: so one person burning the limit cannot lock the address's owner out
+ * - "body.email+network" that email as asked from this IP's network (IPv4 /24, IPv6 /48): one place hopping between
+ *   addresses still counts as one, and nobody elsewhere can use up the owner's count (decided 2026-11-30)
  */
-export type LimitKey = "ip" | "user.id" | "user.email" | "body.email" | "body.email+ip";
+export type LimitKey = "ip" | "user.id" | "user.email" | "body.email" | "body.email+ip" | "body.email+network";
+
+/** The network an IP belongs to: its first three IPv4 parts (/24) or IPv6 groups (/48). Anything else stays as it is. */
+export function networkOf(ip: string): string {
+  const v4 = /^(?:::ffff:)?(\d+\.\d+\.\d+)\.\d+$/i.exec(ip);
+  if (v4) return `${v4[1]}.0/24`;
+  if (!ip.includes(":")) return ip;
+  const [head = "", tail = ""] = ip.toLowerCase().split("::");
+  const front = head ? head.split(":") : [];
+  const back = ip.includes("::") ? (tail ? tail.split(":") : []) : [];
+  const groups = ip.includes("::") ? [...front, ...Array(Math.max(0, 8 - front.length - back.length)).fill("0"), ...back] : front;
+  return `${groups.slice(0, 3).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/48`;
+}
 
 /** `{ rateLimit: { otpVerifyEmail: "body.email", otpVerifyIp: "ip" } }`: which AUTH_LIMITS rule counts what. */
 export type RateLimitSpec = Partial<Record<keyof typeof AUTH_LIMITS, LimitKey>>;
@@ -57,6 +71,10 @@ function identifier(key: LimitKey, ctx: LimitContext, http: HttpHelpers): string
     case "body.email+ip": {
       const email = identifier("body.email", ctx, http);
       return email === null ? null : `${email}|${http.ipOf(ctx)}`;
+    }
+    case "body.email+network": {
+      const email = identifier("body.email", ctx, http);
+      return email === null ? null : `${email}|${networkOf(http.ipOf(ctx))}`;
     }
   }
 }

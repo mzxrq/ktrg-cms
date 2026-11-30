@@ -346,13 +346,15 @@ describe("rate limits", () => {
     void codes;
   });
 
-  test("many machines together get at most 30 code emails a day for one address", async () => {
+  test("one network gets at most 30 code emails a day for one address, but cannot lock the owner out", async () => {
     const { post } = setup({ trustProxy: true });
     for (let i = 0; i < 30; i++) {
       expect((await post("otp/request", { email: "victim@example.com" }, undefined, { "x-forwarded-for": `203.0.113.${i + 1}` })).status).toBe(200);
     }
-    expect((await post("otp/request", { email: "victim@example.com" }, undefined, { "x-forwarded-for": "198.51.100.1" })).status).toBe(429);
-    expect((await post("otp/request", { email: "someone-else@example.com" }, undefined, { "x-forwarded-for": "198.51.100.1" })).status).toBe(200);
+    // another machine on the same network (the same /24) is refused too
+    expect((await post("otp/request", { email: "victim@example.com" }, undefined, { "x-forwarded-for": "203.0.113.200" })).status).toBe(429);
+    // the owner, on their own network, still gets a code
+    expect((await post("otp/request", { email: "victim@example.com" }, undefined, { "x-forwarded-for": "198.51.100.1" })).status).toBe(200);
   });
 
   test("malformed requests are rejected before they count", async () => {
