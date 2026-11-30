@@ -21,7 +21,7 @@ export interface Policy {
 const ja: Policy = {
   title: "プライバシーポリシー",
   draftNotice: "このプライバシーポリシーは草案です。公開前に内容を確認します。",
-  updated: "2026年11月28日（案）",
+  updated: "2026年11月30日（案）",
   sections: [
     {
       heading: "このページについて",
@@ -109,7 +109,8 @@ const ja: Policy = {
       heading: "情報の確認・変更・削除",
       paragraphs: [
         "お名前、お住まいの地域、年代、性別は、アカウント設定からいつでも変更できます。",
-        "アカウントおよび記録の削除をご希望の場合は、上記の「お問い合わせ先」までご連絡ください。",
+        "プロフィール、スタンプ履歴、ブックマーク、コメントは、アカウント設定からファイルでダウンロードできます。",
+        "アカウントと、集めたスタンプなどの記録は、アカウント設定の「アカウントを削除する」から削除できます。依頼から3日のあいだは取り消せます。3日をすぎると、すべて消えます。",
       ],
     },
     {
@@ -122,7 +123,7 @@ const ja: Policy = {
 const en: Policy = {
   title: "Privacy Policy",
   draftNotice: "This Privacy Policy is a draft and will be reviewed before launch.",
-  updated: "November 28, 2026 (draft)",
+  updated: "November 30, 2026 (draft)",
   sections: [
     {
       heading: "About this policy",
@@ -219,7 +220,8 @@ const en: Policy = {
       heading: "Viewing, updating, and deleting your data",
       paragraphs: [
         "You can update your display name, region, age range, and gender at any time from Account Settings.",
-        "To request deletion of your account and associated records, please reach out using the contact details listed above.",
+        "You can download a copy of your profile, stamp history, bookmarks and comments as a file from Account Settings.",
+        "You can delete your account and your records, such as collected stamps, from Account Settings (Delete account). You can cancel within 3 days of asking; after that, everything is erased.",
       ],
     },
     {
