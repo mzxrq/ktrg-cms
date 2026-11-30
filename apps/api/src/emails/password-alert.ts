@@ -8,36 +8,54 @@ export function buildPasswordAlertEmail(opts: { to: string; locale: EmailLocale;
   const when = `${formatJst(at, locale)} (JST)`;
 
   if (locale === "ja") {
-    const heading = { set: "パスワードが設定されました", changed: "パスワードが変更されました", removed: "パスワードが削除されました" }[action];
+    const heading = {
+      set: "パスワードが設定されました",
+      changed: "パスワードが変更されました",
+      removed: "パスワードが削除されました",
+    }[action];
+    const summary = {
+      set: "ご利用のアカウントにパスワードが設定されました。",
+      changed: "ご利用のアカウントのパスワードが変更されました。",
+      removed: "ご利用のアカウントからパスワードが削除されました。",
+    }[action];
     return renderEmail(to, `${subjectPrefix(locale)}${heading}`, {
       locale,
-      preheader: heading,
+      preheader: summary,
       heading,
-      intro: [`${heading}。`],
+      intro: [summary],
       details: [{ label: "日時", value: when }],
       link: undoUrl ? { label: "自分の操作ではありません", href: undoUrl } : undefined,
       footnotes: [
         "ご自身の操作であれば、対応は不要です。",
         undoUrl
-          ? "心当たりがない場合は、上のボタンを押してください。パスワードを消して、すべての端末からログアウトします。このボタンは7日間使えます。"
-          : "心当たりがない場合は、メールの番号でログインして、ログインの方法を確認してください。",
+          ? "心当たりがない場合は、上のボタンを押してください。パスワードを削除し、すべての端末からログアウトします。このリンクは7日間有効です。"
+          : "心当たりがない場合は、メールの認証コードでログインし、プロフィールの「ログインの方法」を確認してください。",
       ],
     });
   }
 
-  const heading = { set: "A password was set on your account", changed: "Your password was changed", removed: "Your password was removed" }[action];
+  const heading = {
+    set: "Password set on your account",
+    changed: "Password changed",
+    removed: "Password removed from your account",
+  }[action];
+  const summary = {
+    set: "A password was set on your account.",
+    changed: "Your account password was changed.",
+    removed: "The password was removed from your account.",
+  }[action];
   return renderEmail(to, `${subjectPrefix(locale)}${heading}`, {
     locale,
-    preheader: heading,
+    preheader: summary,
     heading,
-    intro: [`${heading}.`],
-    details: [{ label: "When", value: when }],
-    link: undoUrl ? { label: "This was not me", href: undoUrl } : undefined,
+    intro: [summary],
+    details: [{ label: "Date & time", value: when }],
+    link: undoUrl ? { label: "This wasn't me", href: undoUrl } : undefined,
     footnotes: [
-      "If this was you, there is nothing to do.",
+      "If this was you, no action is needed.",
       undoUrl
-        ? "If this was not you, press the button above. It removes the password and logs out every device. It works for 7 days."
-        : "If this was not you, log in with an emailed number and check your ways to log in.",
+        ? "If you didn't make this change, click the button above to remove the password and log out of all devices. This link is valid for 7 days."
+        : "If you didn't make this change, log in with an email verification code and review “Ways to log in” on your Profile page.",
     ],
   });
 }

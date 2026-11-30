@@ -56,7 +56,15 @@ export function OfflinePack({ routeId, area, settings }: { routeId: string; area
   };
 
   const age = pack ? packAge(pack.savedAt, now) : null;
-  const ageText = !age ? "" : age.unit === "minute" ? t`たった今` : age.unit === "hour" ? t`${age.n}時間前` : t`${age.n}日前`;
+  const ageText = !age
+    ? ""
+    : age.unit === "minute"
+      ? age.n < 1
+        ? t`たった今`
+        : t`${age.n}分前`
+      : age.unit === "hour"
+        ? t`${age.n}時間前`
+        : t`${age.n}日前`
   const secondary = buttonStyle("secondary", "md", "inline-flex flex-1");
   const percent = progress ? Math.min(100, Math.round((progress.done / Math.max(1, progress.total)) * 100)) : 0;
 
@@ -66,7 +74,7 @@ export function OfflinePack({ routeId, area, settings }: { routeId: string; area
         type="button"
         aria-expanded={open}
         aria-controls="offline-pack-card"
-        aria-label={t`オフライン保存`}
+        aria-label={!progress ? t`オフライン保存` : t`オフライン保存 (${percent}%)`}
         title={t`オフライン保存`}
         onClick={() => setOpen(!open)}
         className="tap-target inline-flex items-center justify-center gap-1.5 rounded-full border border-ink bg-paper px-3 text-base font-bold text-ink hover:bg-surface aria-expanded:bg-surface print:hidden"
@@ -107,7 +115,7 @@ export function OfflinePack({ routeId, area, settings }: { routeId: string; area
         </>
       ) : (
         <>
-          <p className="text-base text-muted">{t`山中では電波が届かないことがあります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）`}</p>
+          <p className="text-base text-muted">{t`コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。`}</p>
           <button type="button" onClick={save} className={buttonStyle("action", "md", "inline-flex w-full")}>
             {t`地図を保存`}
           </button>

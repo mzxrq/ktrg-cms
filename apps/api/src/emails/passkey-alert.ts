@@ -30,27 +30,39 @@ export function buildPasskeyAlertEmail(opts: {
     const heading = added ? "顔・指紋のログインが追加されました" : "顔・指紋のログインが削除されました";
     return renderEmail(to, `${subjectPrefix(locale)}${heading}`, {
       locale,
-      preheader: added ? "アカウントに新しい顔・指紋のログインが追加されました。" : "アカウントから顔・指紋のログインが削除されました。",
+      preheader: added
+        ? "アカウントに新しい顔・指紋のログインが追加されました。"
+        : "アカウントから顔・指紋のログインが削除されました。",
       heading,
-      intro: [added ? "アカウントに顔・指紋のログインが追加されました。" : "アカウントから顔・指紋のログインが削除されました。"],
+      intro: [
+        added
+          ? "ご利用のアカウントに新しい顔・指紋のログイン（パスキー）が追加されました。"
+          : "ご利用のアカウントから顔・指紋のログインが削除されました。",
+      ],
       details: [...(label ? [{ label: "名前", value: label }] : []), { label: "日時", value: when }],
       footnotes: [
         "ご自身の操作であれば、対応は不要です。",
-        "心当たりがない場合は、すぐに葛城修験にログインしてログインの方法を確認し、不審なものを削除してください。",
+        "心当たりがない場合は、速やかにログインし、プロフィールの「ログインの方法」を確認のうえ、見覚えのないものを削除してください。",
       ],
     });
   }
 
-  const heading = added ? "A face or fingerprint login was added to your account" : "A face or fingerprint login was removed from your account";
+  const heading = added ? "Face or fingerprint login added to your account" : "Face or fingerprint login removed from your account";
   return renderEmail(to, `${subjectPrefix(locale)}${heading}`, {
     locale,
-    preheader: added ? "A new face or fingerprint login can now open your account." : "A face or fingerprint login can no longer open your account.",
+    preheader: added
+      ? "A new face or fingerprint login can now be used to log in to your account."
+      : "A face or fingerprint login can no longer be used to log in to your account.",
     heading,
-    intro: [`${heading}.`],
-    details: [...(label ? [{ label: "Name", value: label }] : []), { label: "When", value: when }],
+    intro: [
+      added
+        ? "A new face or fingerprint login (a passkey) was added to your account."
+        : "A face or fingerprint login was removed from your account.",
+    ],
+    details: [...(label ? [{ label: "Name", value: label }] : []), { label: "Date & time", value: when }],
     footnotes: [
-      "If this was you, there is nothing more to do.",
-      "If this was not you, sign in to Katsuragi Shugen right away, review your ways to log in and remove any you do not recognise.",
+      "If this was you, no action is needed.",
+      "If you didn't make this change, log in to Katsuragi Shugen right away, review “Ways to log in” on your Profile page, and remove any you don't recognize.",
     ],
   });
 }

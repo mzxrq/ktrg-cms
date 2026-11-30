@@ -66,8 +66,8 @@ export function CourseMapEditor({ d, confirmRemoval }: { d: ReturnType<typeof us
             kind: start.kind,
             patch: {
               stampable: false,
-              nameJa: t`${name}（終点）`,
-              nameEn: nameEn ? t`${nameEn} (end)` : "",
+              nameJa: `${name}（終点）`,
+              nameEn: nameEn ? `${nameEn} (End)` : "",
               positionVerified: start.positionVerified,
               positionSource: start.positionSource,
             },
@@ -91,15 +91,15 @@ export function CourseMapEditor({ d, confirmRemoval }: { d: ReturnType<typeof us
       />
 
       <fieldset className="flex flex-col gap-3 rounded-xl bg-paper p-4">
-        <legend className="px-1 text-base font-bold">{t`線の確認`}</legend>
-        <p className="text-base text-muted">{t`確認していない線は、利用者には表示されません。公式の地図などと見比べてから、チェックを入れてください。`}</p>
+        <legend className="px-1 text-base font-bold">{t`コースの線の確認`}</legend>
+        <p className="text-base text-muted">{t`未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。`}</p>
         <Check id="route-line-verified" checked={draft.lineVerified} disabled={draft.line.length < 2} onChange={(v) => dispatch({ type: "lineVerified", value: v })} required>
-          {t`線を確認した`}
+          {t`コースの線を確認済み`}
         </Check>
-        <Field label={t`確認した情報源（サイト名やリンク）`} htmlFor="route-line-source" required>
+        <Field label={t`確認した情報源（サイト名やURL）`} htmlFor="route-line-source" required>
           <TextInput id="route-line-source" value={draft.lineSource} onChange={text("lineSource")} maxLength={500} invalid={draft.lineVerified && draft.lineSource.trim() === ""} />
         </Field>
-        {draft.lineVerified && draft.lineSource.trim() === "" ? <p role="alert" className="text-base font-bold text-danger">{t`情報源を入れないと、「確認した」は保存されません。`}</p> : null}
+        {draft.lineVerified && draft.lineSource.trim() === "" ? <p role="alert" className="text-base font-bold text-danger">{t`情報源を入力しないと、確認済みとして保存できません。`}</p> : null}
       </fieldset>
     </>
   );
@@ -113,17 +113,17 @@ export function RestoreOffer({ d, initial, locale }: { d: ReturnType<typeof useR
   const offeredAt = formatUpdated(locale, offered.at);
   return (
     <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border-2 border-caution bg-surface p-4">
-      <p className="min-w-0 flex-1 text-lg font-bold">{t`保存していない編集が、このブラウザに残っています（${offeredAt}）。戻しますか？`}</p>
+      <p className="min-w-0 flex-1 text-lg font-bold">{t`未保存の編集内容がこのブラウザに残っています（${offeredAt}）。復元しますか？`}</p>
       <button
         type="button"
         onClick={() => {
           dispatch({ type: "loaded", draft: restoreOnto(offered, initial) });
           setOfferClosed(true);
-          setMessage({ kind: "ok", text: t`編集を戻しました。内容を確かめて、「保存する」を押してください。` });
+          setMessage({ kind: "ok", text: t`編集内容を復元しました。内容を確認のうえ、「保存」を押してください。` });
         }}
         className="tap-target rounded-full bg-ink px-5 text-lg font-bold text-paper"
       >
-        {t`編集を戻す`}
+        {t`復元`}
       </button>
       <button
         type="button"
@@ -133,7 +133,7 @@ export function RestoreOffer({ d, initial, locale }: { d: ReturnType<typeof useR
         }}
         className="tap-target rounded-full border border-line px-5 text-lg font-bold"
       >
-        {t`捨てる`}
+        {t`破棄`}
       </button>
     </div>
   );
@@ -154,21 +154,21 @@ export function useConfirmRemoval(
   return async (key: string) => {
     const p = draft.places.find((x) => x.key === key);
     if (p?.published) {
-      setMessage({ kind: "error", text: t`公開中の経由地は消せません。先に「公開をやめる」を押してください。` });
+      setMessage({ kind: "error", text: t`公開中の経由地は削除できません。先に「非公開にする」を押してください。` });
       return false;
     }
     const others = p?.id ? sharedWith[p.id] : undefined;
     if (!p || !others) return true;
     const name = locale === "en" && p.nameEn ? p.nameEn : p.nameJa;
-    const where = others.map((r) => routeNames[r]).filter(Boolean).join(", ");
-    return confirmDialog({ title: t`経由地を消しますか？`, body: t`「${name}」は、ほかのコース（${where}）にも置いてあります。消すと、そこからも消えます。よろしいですか？`, yes: t`消す` });
+    const where = others.map((r) => routeNames[r]).filter(Boolean).join(locale === "ja" ? "、" : ", ");
+    return confirmDialog({ title: t`経由地を削除しますか？`, body: t`「${name}」は他のコース（${where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？`, yes: t`削除` });
   };
 }
 
 /** Unsaved changes, or when it was last saved (nothing yet for a course never saved). */
 export function SaveState({ d, locale, isNew = false }: { d: ReturnType<typeof useRouteDraft>; locale: string; isNew?: boolean }) {
   const { t } = useLingui();
-  return <>{d.dirty ? t`保存していない変更があります` : isNew ? "" : t`保存済み（更新 ${formatUpdated(locale, d.draft.updatedAt ?? new Date().toISOString())}）`}</>;
+  return <>{d.dirty ? t`未保存の変更があります。` : isNew ? "" : t`保存済み（最終更新：${formatUpdated(locale, d.draft.updatedAt ?? new Date().toISOString())}）`}</>;
 }
 
 /** The course's one save button. */
@@ -176,18 +176,22 @@ export function SaveButton({ d }: { d: ReturnType<typeof useRouteDraft> }) {
   const { t } = useLingui();
   return (
     <button type="button" disabled={!d.dirty || d.saving || d.busyKey !== null} onClick={d.save} className="tap-target rounded-full bg-ink px-8 text-xl font-bold text-paper disabled:opacity-40">
-      {d.saving ? t`保存中…` : t`保存する`}
+      {d.saving ? t`保存中…` : t`保存`}
     </button>
   );
 }
 
 /** Editing a published waypoint turns it back into a draft: the question asked first (useRouteDraft's `guarded`). */
 export function PublishedEditGuard({ d }: { d: ReturnType<typeof useRouteDraft> }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const { pendingEdit, setPendingEdit, dispatch, draft } = d;
+  const place = pendingEdit ? draft.places.find((p) => p.key === pendingEdit.key) : undefined;
+  const raw = i18n.locale === "en" && place?.nameEn.trim() ? place.nameEn : place?.nameJa;
+  const name = pendingEdit ? raw?.trim() || t`名称未設定の経由地` : null;
+
   return (
     <PublishedEditDialog
-      name={pendingEdit ? draft.places.find((p) => p.key === pendingEdit.key)?.nameJa || t`名前のない経由地` : null}
+      name={name}
       onProceed={() => {
         if (pendingEdit) dispatch(pendingEdit.action);
         setPendingEdit(null);

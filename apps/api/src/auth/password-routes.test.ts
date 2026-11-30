@@ -146,7 +146,7 @@ describe("setting, changing and removing", () => {
     const other = await cookieFor(alice);
     const mine = await cookieFor(alice);
     expect((await call("PUT", "", { password: GOOD }, mine)).status).toBe(200);
-    expect(sent[0]!.subject).toContain("A password was set");
+    expect(sent[0]!.subject).toContain("Password set on your account");
     expect(sent[0]!.text).toContain("https://example.com/password/undo#");
     expect(mem.hashes.get(alice.id)).not.toContain(GOOD);
     expect(await stillIn(mine)).toBe(true);
@@ -159,9 +159,9 @@ describe("setting, changing and removing", () => {
     await setUp(bob);
     const cookie = await cookieFor(alice);
     await call("PUT", "", { password: "another-good-one" }, cookie);
-    expect(sent.at(-1)!.subject).toContain("Your password was changed");
+    expect(sent.at(-1)!.subject).toContain("Password changed");
     expect((await call("DELETE", "", undefined, cookie)).status).toBe(200);
-    expect(sent.at(-1)!.subject).toContain("Your password was removed");
+    expect(sent.at(-1)!.subject).toContain("Password removed from your account");
     expect(sent.at(-1)!.text).not.toContain("/password/undo");
     expect(mem.hashes.has(alice.id)).toBe(false);
     expect(mem.hashes.has(bob.id)).toBe(true);

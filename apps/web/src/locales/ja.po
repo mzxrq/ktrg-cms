@@ -7,7 +7,7 @@ msgid "（{0} まで）"
 msgstr "（{0} まで）"
 
 #. placeholder {0}: megabytes(pack.bytes)
-#: src/components/OfflinePack.tsx:97
+#: src/components/OfflinePack.tsx:105
 msgid "（{ageText}・{0} MB）"
 msgstr "（{ageText}・{0} MB）"
 
@@ -205,6 +205,11 @@ msgstr "{0}件を選択中"
 msgid "{0}件を非表示にしました。"
 msgstr "{0}件を非表示にしました。"
 
+#. placeholder {0}: age.n
+#: src/components/OfflinePack.tsx:64
+msgid "{0}分前"
+msgstr "{0}分前"
+
 #. placeholder {0}: n.toLocaleString()
 #: src/app/(admin)/admin/visits/page.tsx:42
 msgid "{0}回"
@@ -217,7 +222,7 @@ msgid "{0}回に満たない市・町は、名前を出さず合計だけにし�
 msgstr "{0}回に満たない市・町は、名前を出さず合計だけにしています（{1}回）。"
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:59
+#: src/components/OfflinePack.tsx:67
 msgid "{0}日前"
 msgstr "{0}日前"
 
@@ -228,7 +233,7 @@ msgid "{0}時間{1}分"
 msgstr "{0}時間{1}分"
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:59
+#: src/components/OfflinePack.tsx:66
 msgid "{0}時間前"
 msgstr "{0}時間前"
 
@@ -269,12 +274,12 @@ msgid "{direction} {distText}"
 msgstr "{direction} {distText}"
 
 #: src/components/ProfileSettings.tsx:183
-msgid "{due}（日本時間）に、アカウントとすべての記録が消えます。それまでは、取り消せます。"
-msgstr "{due}（日本時間）に、アカウントとすべての記録が消えます。それまでは、取り消せます。"
+msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。"
+msgstr "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。"
 
 #: src/components/ProfileSettings.tsx:169
-msgid "{due}（日本時間）に、アカウントとすべての記録が消えます。異議があるときは、理由を送ってください。管理者が確認します。"
-msgstr "{due}（日本時間）に、アカウントとすべての記録が消えます。異議があるときは、理由を送ってください。管理者が確認します。"
+msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
+msgstr "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 
 #. placeholder {0}: routes.length
 #: src/app/(public)/badges/page.tsx:49
@@ -377,10 +382,6 @@ msgstr "{name} を1つ前へ"
 msgid "{name} を1つ後ろへ"
 msgstr "{name} を1つ後ろへ"
 
-#: src/components/admin/CourseMapEditor.tsx:69
-msgid "{name}（終点）"
-msgstr "{name}（終点）"
-
 #: src/app/(public)/page.tsx:52
 msgid "{name}さん、こんにちは。"
 msgstr "{name}さん、こんにちは。"
@@ -404,10 +405,6 @@ msgstr "{name}のログインを外しますか？"
 #: src/components/admin/PageTextEditor.tsx:161
 msgid "{name}を空にして、もとの文章に戻す"
 msgstr "{name}を空にして、もとの文章に戻す"
-
-#: src/components/admin/CourseMapEditor.tsx:70
-msgid "{nameEn} (end)"
-msgstr "{nameEn} (end)"
 
 #: src/components/SpotStats.tsx:28
 msgid "{number} / {total}か所"
@@ -599,8 +596,8 @@ msgid "「{name}」のスタンプも押しました。"
 msgstr "「{name}」のスタンプも押しました。"
 
 #: src/components/admin/CourseMapEditor.tsx:164
-msgid "「{name}」は、ほかのコース（{where}）にも置いてあります。消すと、そこからも消えます。よろしいですか？"
-msgstr "「{name}」は、ほかのコース（{where}）にも置いてあります。消すと、そこからも消えます。よろしいですか？"
+msgid "「{name}」は他のコース（{where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？"
+msgstr "「{name}」は他のコース（{where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？"
 
 #: src/components/map/TrailMap.tsx:436
 msgid "「{stopName}」から近い順"
@@ -767,8 +764,8 @@ msgid "3つ目"
 msgstr "3つ目"
 
 #: src/components/ProfileSettings.tsx:287
-msgid "3日のあいだは、ログインして取り消せます。3日をすぎると、もとにもどせません。"
-msgstr "3日のあいだは、ログインして取り消せます。3日をすぎると、もとにもどせません。"
+msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
+msgstr "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 
 #: src/components/auth/AboutYou.tsx:19
 msgid "40代"
@@ -979,8 +976,8 @@ msgid "アカウントの削除"
 msgstr "アカウントの削除"
 
 #: src/components/ProfileSettings.tsx:182
-msgid "アカウントを削除します"
-msgstr "アカウントを削除します"
+msgid "アカウントの削除を予定しています"
+msgstr "アカウントの削除を予定しています"
 
 #: src/components/ProfileSettings.tsx:284
 msgid "アカウントを削除しますか？"
@@ -1210,7 +1207,7 @@ msgstr "おすすめのスタンプラリー"
 msgid "オフ（ふつう）では、ページと一緒にスクロールします。"
 msgstr "オフ（ふつう）では、ページと一緒にスクロールします。"
 
-#: src/components/OfflinePack.tsx:75
+#: src/components/OfflinePack.tsx:83
 msgid "オフライン"
 msgstr "オフライン"
 
@@ -1222,11 +1219,15 @@ msgstr "オフラインです。接続が回復すると再び利用できます
 msgid "オフライン中に押したスタンプは端末に保存され、通信が回復すると自動で送信されます。"
 msgstr "オフライン中に押したスタンプは端末に保存され、通信が回復すると自動で送信されます。"
 
-#: src/components/OfflinePack.tsx:69
-#: src/components/OfflinePack.tsx:70
-#: src/components/OfflinePack.tsx:83
+#: src/components/OfflinePack.tsx:77
+#: src/components/OfflinePack.tsx:78
+#: src/components/OfflinePack.tsx:91
 msgid "オフライン保存"
 msgstr "オフライン保存"
+
+#: src/components/OfflinePack.tsx:77
+msgid "オフライン保存 ({percent}%)"
+msgstr "オフライン保存 ({percent}%)"
 
 #: src/components/ProfileSettings.tsx:149
 msgid "お住まい"
@@ -1351,6 +1352,7 @@ msgstr "ガイド点を配置する区間（経由地間）を選択してくだ
 msgid "カフェ・喫茶"
 msgstr "カフェ・喫茶"
 
+#: src/components/ProfileSettings.tsx:293
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:245
 msgid "キャンセル"
@@ -1520,6 +1522,11 @@ msgstr "コースの終わりが次のコースの始まりのときは、同じ
 msgid "コースの線が不正です。日本国内に2点以上で描画してください"
 msgstr "コースの線が不正です。日本国内に2点以上で描画してください"
 
+#: src/components/admin/CourseMapEditor.tsx:94
+msgid "コースの線の確認"
+msgstr "コースの線の確認"
+
+#: src/components/admin/CourseMapEditor.tsx:97
 #: src/components/admin/useChecklistLabels.ts:13
 msgid "コースの線を確認済み"
 msgstr "コースの線を確認済み"
@@ -1610,6 +1617,10 @@ msgstr "コース一覧にもどる"
 #: src/components/map/MapScreen.tsx:344
 msgid "コース一覧を見る"
 msgstr "コース一覧を見る"
+
+#: src/components/OfflinePack.tsx:118
+msgid "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
+msgstr "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
 
 #: src/app/(public)/badges/page.tsx:44
 msgid "コース内のすべてのスポットでスタンプを集めると、そのコースのバッジを獲得できます。"
@@ -2714,7 +2725,7 @@ msgstr "ダッシュボード"
 msgid "ダッシュボード（管理）"
 msgstr "ダッシュボード（管理）"
 
-#: src/components/OfflinePack.tsx:59
+#: src/components/OfflinePack.tsx:63
 msgid "たった今"
 msgstr "たった今"
 
@@ -3634,7 +3645,6 @@ msgstr "もどる"
 #: src/components/auth/ReauthDialog.tsx:91
 #: src/components/auth/ReauthDialog.tsx:113
 #: src/components/LoadingOverlay.tsx:26
-#: src/components/ProfileSettings.tsx:293
 #: src/components/settings/PasskeyManager.tsx:139
 #: src/components/settings/PasskeyManager.tsx:213
 #: src/components/settings/PasswordMethod.tsx:92
@@ -4350,8 +4360,10 @@ msgid "例えば、所要時間4時間・距離8km・登り500m・下り500mの�
 msgstr "例えば、所要時間4時間・距離8km・登り500m・下り500mの場合、1.8×4 ＋ 0.3×8 ＋ 10×0.5 ＋ 0.6×0.5 ＝ 14.9 となり、星1つとなります。"
 
 #: src/components/admin/AdminItemForm.tsx:332
+#: src/components/admin/CourseMapEditor.tsx:179
 #: src/components/admin/FuriganaWords.tsx:151
 #: src/components/admin/PageTextEditor.tsx:104
+#: src/components/ProfileSettings.tsx:263
 msgid "保存"
 msgstr "保存"
 
@@ -4360,7 +4372,6 @@ msgid "保存した地図を開く"
 msgstr "保存した地図を開く"
 
 #: src/components/admin/AdminItemForm.tsx:324
-#: src/components/admin/CourseMapEditor.tsx:171
 #: src/components/admin/PageTextEditor.tsx:98
 msgid "保存していない変更があります"
 msgstr "保存していない変更があります"
@@ -4377,10 +4388,6 @@ msgstr "保存していない変更があります。先に保存してくださ
 #: src/components/admin/useUnsavedGuard.ts:13
 msgid "保存していない変更は消えます。"
 msgstr "保存していない変更は消えます。"
-
-#: src/components/admin/CourseMapEditor.tsx:116
-msgid "保存していない編集が、このブラウザに残っています（{offeredAt}）。戻しますか？"
-msgstr "保存していない編集が、このブラウザに残っています（{offeredAt}）。戻しますか？"
 
 #: src/components/admin/HomeSectionsForm.tsx:74
 #: src/components/admin/SiteSettingsForm.tsx:143
@@ -4425,13 +4432,11 @@ msgstr "保存しました。ただし、未完成の経由地が{heldCount}件�
 msgid "保存しました。次に確認する場所はありません。"
 msgstr "保存しました。次に確認する場所はありません。"
 
-#: src/components/admin/CourseMapEditor.tsx:179
 #: src/components/admin/HomeSectionsForm.tsx:25
 #: src/components/admin/HomeSectionsForm.tsx:74
 #: src/components/admin/PageTextEditor.tsx:69
 #: src/components/admin/SiteSettingsForm.tsx:52
 #: src/components/admin/SiteSettingsForm.tsx:143
-#: src/components/ProfileSettings.tsx:263
 #: src/components/settings/PasskeyManager.tsx:136
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
@@ -4465,7 +4470,7 @@ msgstr "保存できませんでした。ファイルの中身か、電波を確
 msgid "保存できませんでした。もう一度お試しください。"
 msgstr "保存できませんでした。もう一度お試しください。"
 
-#: src/components/OfflinePack.tsx:118
+#: src/components/OfflinePack.tsx:126
 msgid "保存できませんでした。電波の良い場所でもう一度お試しください。"
 msgstr "保存できませんでした。電波の良い場所でもう一度お試しください。"
 
@@ -4477,14 +4482,14 @@ msgstr "保存中…"
 
 #: src/components/admin/AdminItemForm.tsx:324
 #: src/components/admin/PageTextEditor.tsx:98
-#: src/components/OfflinePack.tsx:96
+#: src/components/OfflinePack.tsx:104
 msgid "保存済み"
 msgstr "保存済み"
 
 #. placeholder {0}: formatUpdated(locale, d.draft.updatedAt ?? new Date().toISOString())
 #: src/components/admin/CourseMapEditor.tsx:171
-msgid "保存済み（更新 {0}）"
-msgstr "保存済み（更新 {0}）"
+msgid "保存済み（最終更新：{0}）"
+msgstr "保存済み（最終更新：{0}）"
 
 #: src/components/map/TrailMap.tsx:579
 msgid "停止"
@@ -4701,13 +4706,13 @@ msgstr "公開中の経由地"
 msgid "公開中の経由地は削除できません。先に「経由地」タブで非公開にしてください"
 msgstr "公開中の経由地は削除できません。先に「経由地」タブで非公開にしてください"
 
+#: src/components/admin/CourseMapEditor.tsx:157
+msgid "公開中の経由地は削除できません。先に「非公開にする」を押してください。"
+msgstr "公開中の経由地は削除できません。先に「非公開にする」を押してください。"
+
 #: src/components/admin/map-editor/PlaceList.tsx:136
 msgid "公開中の経由地は削除できません。編集すると下書きに戻ります。"
 msgstr "公開中の経由地は削除できません。編集すると下書きに戻ります。"
-
-#: src/components/admin/CourseMapEditor.tsx:157
-msgid "公開中の経由地は消せません。先に「公開をやめる」を押してください。"
-msgstr "公開中の経由地は消せません。先に「公開をやめる」を押してください。"
 
 #: src/components/admin/RouteEditor.tsx:414
 msgid "公開中の経由地をすべて下書きに戻します。コースは「準備中」として一覧に残ります。"
@@ -5081,6 +5086,7 @@ msgstr "制限中"
 #: src/components/admin/AdminListTable.tsx:463
 #: src/components/admin/CommentInbox.tsx:143
 #: src/components/admin/CommentInbox.tsx:184
+#: src/components/admin/CourseMapEditor.tsx:164
 #: src/components/admin/DuplicateFinder.tsx:85
 #: src/components/admin/fields.tsx:156
 #: src/components/admin/FuriganaWords.tsx:160
@@ -5090,7 +5096,7 @@ msgstr "制限中"
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
 #: src/components/admin/RallyEditor.tsx:205
-#: src/components/OfflinePack.tsx:104
+#: src/components/OfflinePack.tsx:112
 msgid "削除"
 msgstr "削除"
 
@@ -5137,13 +5143,17 @@ msgstr "削除の予約を取り消しました。"
 msgid "削除の予約を取り消す"
 msgstr "削除の予約を取り消す"
 
-#: src/components/ProfileSettings.tsx:290
-msgid "削除を依頼する"
-msgstr "削除を依頼する"
-
 #: src/components/ProfileSettings.tsx:185
 msgid "削除を取り消す"
 msgstr "削除を取り消す"
+
+#: src/components/ProfileSettings.tsx:290
+msgid "削除を申請"
+msgstr "削除を申請"
+
+#: src/components/ProfileSettings.tsx:286
+msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
+msgstr "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 
 #: src/components/map/TrailMap.tsx:639
 #: src/components/RallyBook.tsx:181
@@ -5453,7 +5463,6 @@ msgstr "名前で絞る"
 msgid "名前なし"
 msgstr "名前なし"
 
-#: src/components/admin/CourseMapEditor.tsx:190
 #: src/components/admin/useRouteDraft.ts:192
 #: src/components/admin/WaypointEditor.tsx:102
 msgid "名前のない経由地"
@@ -5493,6 +5502,10 @@ msgstr "名称"
 #: src/components/admin/map-editor/MapEditor.tsx:1221
 msgid "名称付きの地点が{0}か所見つかりました。経由地として追加しますか？"
 msgstr "名称付きの地点が{0}か所見つかりました。経由地として追加しますか？"
+
+#: src/components/admin/CourseMapEditor.tsx:190
+msgid "名称未設定の経由地"
+msgstr "名称未設定の経由地"
 
 #: src/components/admin/RouteEditor.tsx:194
 msgid "周回（出発地点に戻る）"
@@ -5747,11 +5760,11 @@ msgstr "地図をクリックするか、ピンを動かすと、緯度・経度
 msgid "地図をクリックすると、「{afterName}」の直後に経由地を追加します。"
 msgstr "地図をクリックすると、「{afterName}」の直後に経由地を追加します。"
 
-#: src/components/OfflinePack.tsx:112
+#: src/components/OfflinePack.tsx:120
 msgid "地図を保存"
 msgstr "地図を保存"
 
-#: src/components/OfflinePack.tsx:87
+#: src/components/OfflinePack.tsx:95
 msgid "地図を保存中… {percent}%"
 msgstr "地図を保存中… {percent}%"
 
@@ -6025,10 +6038,6 @@ msgstr "小見出し"
 msgid "履歴を読み込めませんでした。"
 msgstr "履歴を読み込めませんでした。"
 
-#: src/components/OfflinePack.tsx:110
-msgid "山中では電波が届かないことがあります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）"
-msgstr "山中では電波が届かないことがあります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）"
-
 #: src/components/landing/useHomeWords.ts:21
 msgid "山道が含まれます。事前に天候を確認し、飲み物・軽食、歩きやすい靴を用意してください。"
 msgstr "山道が含まれます。事前に天候を確認し、飲み物・軽食、歩きやすい靴を用意してください。"
@@ -6143,6 +6152,10 @@ msgstr "徒歩案内の距離上限"
 msgid "徒歩約{0}分"
 msgstr "徒歩約{0}分"
 
+#: src/components/admin/CourseMapEditor.tsx:126
+msgid "復元"
+msgstr "復元"
+
 #. placeholder {0}: labels.item[i.id]
 #: src/components/admin/RouteTable.tsx:103
 msgid "必要：{0}"
@@ -6166,8 +6179,8 @@ msgid "性別"
 msgstr "性別"
 
 #: src/components/admin/CourseMapEditor.tsx:102
-msgid "情報源を入れないと、「確認した」は保存されません。"
-msgstr "情報源を入れないと、「確認した」は保存されません。"
+msgid "情報源を入力しないと、確認済みとして保存できません。"
+msgstr "情報源を入力しないと、確認済みとして保存できません。"
 
 #: src/components/admin/map-editor/PlaceList.tsx:246
 msgid "戻りルートを追加"
@@ -6256,10 +6269,6 @@ msgstr "折りたたむ"
 msgid "折り返し"
 msgstr "折り返し"
 
-#: src/components/ProfileSettings.tsx:286
-msgid "押すと、アカウントと、集めたスタンプなどの記録を、3日後にすべて消します。"
-msgstr "押すと、アカウントと、集めたスタンプなどの記録を、3日後にすべて消します。"
-
 #. placeholder {0}: e.actorUserId.slice(0, 8)
 #: src/components/admin/RouteHistory.tsx:57
 msgid "担当 {0}"
@@ -6300,7 +6309,6 @@ msgstr "指定した経由地でスタンプを押すと、この地点のスタ
 msgid "指定しない"
 msgstr "指定しない"
 
-#: src/components/admin/CourseMapEditor.tsx:136
 #: src/components/admin/useDiscardCheck.ts:20
 msgid "捨てる"
 msgstr "捨てる"
@@ -6537,7 +6545,7 @@ msgstr "時間を追加（昼休みなど）"
 
 #: src/components/admin/RallyList.tsx:136
 #: src/components/admin/RouteTable.tsx:179
-#: src/components/OfflinePack.tsx:101
+#: src/components/OfflinePack.tsx:109
 msgid "更新"
 msgstr "更新"
 
@@ -6550,7 +6558,7 @@ msgstr "更新 {0}"
 msgid "更新：{updated}（日本時間）"
 msgstr "更新：{updated}（日本時間）"
 
-#: src/components/OfflinePack.tsx:118
+#: src/components/OfflinePack.tsx:126
 msgid "更新できませんでした。保存済みの地図はそのまま使えます。"
 msgstr "更新できませんでした。保存済みの地図はそのまま使えます。"
 
@@ -6597,9 +6605,17 @@ msgstr "木曜日"
 msgid "未保存"
 msgstr "未保存"
 
+#: src/components/admin/CourseMapEditor.tsx:171
+msgid "未保存の変更があります。"
+msgstr "未保存の変更があります。"
+
 #: src/components/admin/RouteEditor.tsx:422
 msgid "未保存の変更も含めてチェックしています。"
 msgstr "未保存の変更も含めてチェックしています。"
+
+#: src/components/admin/CourseMapEditor.tsx:116
+msgid "未保存の編集内容がこのブラウザに残っています（{offeredAt}）。復元しますか？"
+msgstr "未保存の編集内容がこのブラウザに残っています（{offeredAt}）。復元しますか？"
 
 #: src/components/admin/fields.tsx:203
 #: src/components/admin/RouteTable.tsx:205
@@ -6624,6 +6640,10 @@ msgstr "未完了"
 #: src/components/StampLegend.tsx:10
 msgid "未獲得"
 msgstr "未獲得"
+
+#: src/components/admin/CourseMapEditor.tsx:95
+msgid "未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。"
+msgstr "未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。"
 
 #: src/components/ProfileSettings.tsx:146
 msgid "未設定"
@@ -6937,7 +6957,6 @@ msgstr "海外から来ました"
 msgid "海岸線と境目だけの、いちばん静かな地図です。"
 msgstr "海岸線と境目だけの、いちばん静かな地図です。"
 
-#: src/components/admin/CourseMapEditor.tsx:164
 #: src/components/admin/RubyEditor.tsx:77
 #: src/components/settings/PasskeyManager.tsx:163
 #: src/components/settings/PasskeyManager.tsx:210
@@ -7211,12 +7230,8 @@ msgid "異議の理由"
 msgstr "異議の理由"
 
 #: src/components/ProfileSettings.tsx:171
-msgid "異議を受け付けました。書きなおすと、新しい内容に変わります。"
-msgstr "異議を受け付けました。書きなおすと、新しい内容に変わります。"
-
-#: src/components/ProfileSettings.tsx:177
-msgid "異議を送る"
-msgstr "異議を送る"
+msgid "異議を受け付けました。再送信すると内容が上書きされます。"
+msgstr "異議を受け付けました。再送信すると内容が上書きされます。"
 
 #: src/components/auth/EmailCodeStep.tsx:82
 msgid "番号をもう一度送る"
@@ -7360,6 +7375,10 @@ msgstr "省略可"
 msgid "知ったきっかけ"
 msgstr "知ったきっかけ"
 
+#: src/components/admin/CourseMapEditor.tsx:136
+msgid "破棄"
+msgstr "破棄"
+
 #: src/components/StampOutbox.tsx:141
 msgid "破棄する"
 msgstr "破棄する"
@@ -7369,16 +7388,12 @@ msgid "確認が必要なスタンプ：{flagged}件"
 msgstr "確認が必要なスタンプ：{flagged}件"
 
 #: src/components/admin/CourseMapEditor.tsx:99
-msgid "確認した情報源（サイト名やリンク）"
-msgstr "確認した情報源（サイト名やリンク）"
+msgid "確認した情報源（サイト名やURL）"
+msgstr "確認した情報源（サイト名やURL）"
 
 #: src/components/map/PlacesPanel.tsx:254
 msgid "確認した日：{checkedOn}"
 msgstr "確認した日：{checkedOn}"
-
-#: src/components/admin/CourseMapEditor.tsx:95
-msgid "確認していない線は、利用者には表示されません。公式の地図などと見比べてから、チェックを入れてください。"
-msgstr "確認していない線は、利用者には表示されません。公式の地図などと見比べてから、チェックを入れてください。"
 
 #: src/components/auth/ReauthDialog.tsx:110
 msgid "確認する"
@@ -7527,10 +7542,6 @@ msgstr "管理者"
 msgid "管理者アカウントは制限・削除できません。先に権限を変更してください。"
 msgstr "管理者アカウントは制限・削除できません。先に権限を変更してください。"
 
-#: src/components/ProfileSettings.tsx:168
-msgid "管理者が、アカウントの削除を予約しました"
-msgstr "管理者が、アカウントの削除を予約しました"
-
 #: src/components/admin/UserActions.tsx:100
 msgid "管理者が削除を予約しました。7日たつと、アカウントとスタンプが消えます。"
 msgstr "管理者が削除を予約しました。7日たつと、アカウントとスタンプが消えます。"
@@ -7538,6 +7549,10 @@ msgstr "管理者が削除を予約しました。7日たつと、アカウン�
 #: src/components/useErrorMessages.ts:75
 msgid "管理者によって予約された削除はありません。"
 msgstr "管理者によって予約された削除はありません。"
+
+#: src/components/ProfileSettings.tsx:168
+msgid "管理者によりアカウントの削除が予定されています"
+msgstr "管理者によりアカウントの削除が予定されています"
 
 #: src/components/admin/UserActions.tsx:56
 msgid "管理者のアカウントは、制限や削除ができません。先に「権限」を変えてください。"
@@ -7724,13 +7739,13 @@ msgstr "経由地を保存"
 msgid "経由地を公開した"
 msgstr "経由地を公開した"
 
+#: src/components/admin/CourseMapEditor.tsx:164
+msgid "経由地を削除しますか？"
+msgstr "経由地を削除しますか？"
+
 #: src/components/admin/RouteHistory.tsx:27
 msgid "経由地を消した"
 msgstr "経由地を消した"
-
-#: src/components/admin/CourseMapEditor.tsx:164
-msgid "経由地を消しますか？"
-msgstr "経由地を消しますか？"
 
 #: src/components/admin/RouteHistory.tsx:26
 msgid "経由地を直した"
@@ -7811,10 +7826,6 @@ msgstr "線と経由地から作りなおす"
 msgid "線の太さ"
 msgstr "線の太さ"
 
-#: src/components/admin/CourseMapEditor.tsx:94
-msgid "線の確認"
-msgstr "線の確認"
-
 #: src/components/admin/map-editor/MapEditor.tsx:1149
 #: src/components/admin/map-editor/MapEditor.tsx:1149
 msgid "線をすべて削除"
@@ -7827,10 +7838,6 @@ msgstr "線を描く"
 #: src/components/admin/map-editor/MapEditor.tsx:398
 msgid "線を描くには、先に経由地を2か所以上配置してください（寄り道は除く）。"
 msgstr "線を描くには、先に経由地を2か所以上配置してください（寄り道は除く）。"
-
-#: src/components/admin/CourseMapEditor.tsx:97
-msgid "線を確認した"
-msgstr "線を確認した"
 
 #: src/app/(admin)/admin/attention/page.tsx:58
 #: src/components/admin/one-map/OneMap.tsx:363
@@ -7859,12 +7866,8 @@ msgid "編集をやめる"
 msgstr "編集をやめる"
 
 #: src/components/admin/CourseMapEditor.tsx:122
-msgid "編集を戻しました。内容を確かめて、「保存する」を押してください。"
-msgstr "編集を戻しました。内容を確かめて、「保存する」を押してください。"
-
-#: src/components/admin/CourseMapEditor.tsx:126
-msgid "編集を戻す"
-msgstr "編集を戻す"
+msgid "編集内容を復元しました。内容を確認のうえ、「保存」を押してください。"
+msgstr "編集内容を復元しました。内容を確認のうえ、「保存」を押してください。"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1142
 msgid "編集操作"
@@ -8560,6 +8563,10 @@ msgstr "送っています… {0}/{1}"
 #: src/components/admin/VideoUpload.tsx:82
 msgid "送っています… {percent}%"
 msgstr "送っています… {percent}%"
+
+#: src/components/ProfileSettings.tsx:177
+msgid "送信"
+msgstr "送信"
 
 #: src/components/blog/CommentSection.tsx:113
 #: src/components/RallyNearbyStamp.tsx:96

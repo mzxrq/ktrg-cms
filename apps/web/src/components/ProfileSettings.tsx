@@ -165,22 +165,22 @@ export function ProfileSettings({
     <div className="flex flex-col gap-6">
       {deletionDueAt && deletionByAdmin ? (
         <section role="status" className="mx-4 flex flex-col gap-3 rounded-lg border-2 border-danger p-5">
-          <p className="text-xl font-bold text-danger">{t`管理者が、アカウントの削除を予約しました`}</p>
-          <p className="text-lg leading-8">{t`${due}（日本時間）に、アカウントとすべての記録が消えます。異議があるときは、理由を送ってください。管理者が確認します。`}</p>
+          <p className="text-xl font-bold text-danger">{t`管理者によりアカウントの削除が予定されています`}</p>
+          <p className="text-lg leading-8">{t`${due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。`}</p>
           {deletionAppeal ? <p className="whitespace-pre-line rounded-lg bg-surface p-4 text-lg leading-8">{deletionAppeal}</p> : null}
-          {deletionAppeal ? <p className="text-lg font-bold">{t`異議を受け付けました。書きなおすと、新しい内容に変わります。`}</p> : null}
+          {deletionAppeal ? <p className="text-lg font-bold">{t`異議を受け付けました。再送信すると内容が上書きされます。`}</p> : null}
           <label className="flex flex-col gap-2 text-lg font-bold">
             {t`異議の理由`}
             <textarea value={appeal} onChange={(e) => setAppeal(e.target.value)} rows={4} maxLength={1000} className="rounded-lg border-2 border-line bg-paper p-3 text-lg font-normal" />
           </label>
           <button type="button" disabled={busy || appeal.trim() === ""} onClick={sendAppeal} className={primaryButton}>
-            {t`異議を送る`}
+            {t`送信`}
           </button>
         </section>
       ) : deletionDueAt ? (
         <section role="status" className="mx-4 flex flex-col gap-3 rounded-lg border-2 border-danger p-5">
-          <p className="text-xl font-bold text-danger">{t`アカウントを削除します`}</p>
-          <p className="text-lg leading-8">{t`${due}（日本時間）に、アカウントとすべての記録が消えます。それまでは、取り消せます。`}</p>
+          <p className="text-xl font-bold text-danger">{t`アカウントの削除を予定しています`}</p>
+          <p className="text-lg leading-8">{t`${due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。`}</p>
           <button type="button" disabled={busy} onClick={cancelDeletion} className={primaryButton}>
             {t`削除を取り消す`}
           </button>
@@ -260,7 +260,7 @@ export function ProfileSettings({
             </label>
             <AuthError code={error} />
             <button type="submit" disabled={busy || !hasName(nameInput)} className={primaryButton}>
-              {t`保存する`}
+              {t`保存`}
             </button>
           </form>
         ) : editing ? (
@@ -283,14 +283,14 @@ export function ProfileSettings({
         <h2 id="delete-title" className="text-2xl font-bold">
           {t`アカウントを削除しますか？`}
         </h2>
-        <p className="mt-3 text-lg leading-8">{t`押すと、アカウントと、集めたスタンプなどの記録を、3日後にすべて消します。`}</p>
-        <p className="mt-2 text-lg leading-8">{t`3日のあいだは、ログインして取り消せます。3日をすぎると、もとにもどせません。`}</p>
+        <p className="mt-3 text-lg leading-8">{t`削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。`}</p>
+        <p className="mt-2 text-lg leading-8">{t`3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。`}</p>
         <div className="mt-6 flex flex-col gap-3">
           <button type="button" disabled={busy} onClick={requestDeletion} className={dangerButton}>
-            {t`削除を依頼する`}
+            {t`削除を申請`}
           </button>
           <button type="button" disabled={busy} onClick={() => setConfirming(false)} className={secondaryButton}>
-            {t`やめる`}
+            {t`キャンセル`}
           </button>
         </div>
       </dialog>
