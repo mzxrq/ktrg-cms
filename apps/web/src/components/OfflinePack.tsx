@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { RouteArea } from "@/lib/map-screen";
 import type { MapSettings } from "@/lib/map-settings";
 import { CheckIcon, DownloadIcon } from "./icons";
-import { deletePack, megabytes, packAge, packTileUrls, readPack, savePack, type PackInfo } from "@/lib/offline-pack";
+import { deletePack, megabytes, packAge, PackError, packTileUrls, readPack, savePack, type PackFailure, type PackInfo } from "@/lib/offline-pack";
 import { buttonStyle } from "@/components/button";
 
 const noSubscribe = () => () => {};
@@ -18,7 +18,9 @@ export function OfflinePack({ routeId, area, settings }: { routeId: string; area
   const { t } = useLingui();
   const [pack, setPack] = useState<PackInfo | null>(null);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
-  const [failed, setFailed] = useState(false);
+  // Why the last save stopped: "full" (no space), "cancelled" (the visitor), anything else (signal).
+  const [failed, setFailed] = useState<PackFailure | null>(null);
+  const stopping = useRef<AbortController | null>(null);
   const [open, setOpen] = useState(false);
   // The clock is read when a pack is loaded or saved, not while drawing, so the age text stays steady between renders.
   const [now, setNow] = useState(0);
@@ -35,24 +37,27 @@ export function OfflinePack({ routeId, area, settings }: { routeId: string; area
   if (!supported || !area) return null;
 
   const save = async () => {
-    setFailed(false);
+    setFailed(null);
     setProgress({ done: 0, total: 1 });
+    const stop = new AbortController();
+    stopping.current = stop;
     try {
       const urls = packTileUrls(area, settings);
-      setPack(await savePack(routeId, urls, (done, total) => setProgress({ done, total })));
+      setPack(await savePack(routeId, urls, (done, total) => setProgress({ done, total }), Date.now(), stop.signal));
       setNow(Date.now());
       // Asks the browser to keep the map when space runs short. It may say no; nothing relies on it.
       void navigator.storage?.persist?.();
-    } catch {
-      setFailed(true);
+    } catch (e) {
+      setFailed(e instanceof PackError ? e.reason : "incomplete");
     }
+    stopping.current = null;
     setProgress(null);
   };
 
   const remove = async () => {
     await deletePack(routeId);
     setPack(null);
-    setFailed(false);
+    setFailed(null);
   };
 
   const age = pack ? packAge(pack.savedAt, now) : null;
@@ -96,6 +101,9 @@ export function OfflinePack({ routeId, area, settings }: { routeId: string; area
           <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-paper">
             <div className="h-full rounded-full bg-moss" style={{ width: `${percent}%` }} />
           </div>
+          <button type="button" onClick={() => stopping.current?.abort()} className={buttonStyle("secondary", "md", "inline-flex w-full")}>
+            {t`キャンセル`}
+          </button>
         </div>
       ) : pack ? (
         <>
@@ -121,7 +129,15 @@ export function OfflinePack({ routeId, area, settings }: { routeId: string; area
           </button>
         </>
       )}
-      {failed ? (
+      {failed === "cancelled" ? (
+        <p role="status" className="text-base font-bold">
+          {t`保存をキャンセルしました。`}
+        </p>
+      ) : failed === "full" ? (
+        <p role="alert" className="text-base font-bold text-danger">
+          {t`端末の空き容量が不足しているため保存できませんでした。不要なデータや保存済みの地図を削除してから、もう一度お試しください。`}
+        </p>
+      ) : failed ? (
         <p role="alert" className="text-base font-bold text-danger">
           {pack ? t`更新できませんでした。保存済みの地図はそのまま使えます。` : t`保存できませんでした。電波の良い場所でもう一度お試しください。`}
         </p>

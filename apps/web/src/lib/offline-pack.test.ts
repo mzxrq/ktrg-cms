@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { claimSavedPages, deletePack, megabytes, packAge, packTileUrls, readPack, refreshSavedPages, savePack } from "./offline-pack";
+import { claimSavedPages, deletePack, PackError, megabytes, packAge, packTileUrls, readPack, refreshSavedPages, savePack } from "./offline-pack";
 import { largeStyleUrl } from "./large-map-style";
 import { defaultMapSettings } from "./map-settings";
 
@@ -180,4 +180,26 @@ test("an update drops the tiles the new pack no longer uses, and keeps the cours
   const kept = [...(fake.stores.get("ktrg-pack-r1")?.keys() ?? [])];
   expect(kept).not.toContain("u/1");
   expect(kept).toEqual(expect.arrayContaining(["u/2", "u/3", "/__pack-meta", "/api/v1/routes/r1"]));
+});
+
+test("a phone out of space stops the save and says so, instead of blaming the signal", async () => {
+  globalThis.fetch = (async (u: string) => site(u)) as unknown as typeof fetch;
+  const open = fake.caches.open;
+  fake.caches.open = async (name: string) => {
+    const c = await open(name);
+    return name.startsWith("ktrg-pack-") ? { ...c, put: async (u: string, r: Response) => (u.startsWith("u/") ? Promise.reject(Object.assign(new Error("full"), { name: "QuotaExceededError" })) : c.put(u, r)) } : c;
+  };
+  const err = await savePack("r1", ["u/1", "u/2"], () => {}).catch((e: unknown) => e);
+  expect(err).toBeInstanceOf(PackError);
+  expect((err as PackError).reason).toBe("full");
+  expect(fake.stores.has("ktrg-pack-r1")).toBe(false); // nothing half-saved left behind
+});
+
+test("cancel stops the save; nothing half-saved is left", async () => {
+  globalThis.fetch = (async (u: string) => site(u)) as unknown as typeof fetch;
+  const stop = new AbortController();
+  const urls = Array.from({ length: 20 }, (_, i) => `u/${i}`);
+  const err = await savePack("r1", urls, (done) => done === 6 && stop.abort(), Date.now(), stop.signal).catch((e: unknown) => e);
+  expect((err as PackError).reason).toBe("cancelled");
+  expect(fake.stores.has("ktrg-pack-r1")).toBe(false);
 });

@@ -7,7 +7,7 @@ msgid "（{0} まで）"
 msgstr " (until {0})"
 
 #. placeholder {0}: megabytes(pack.bytes)
-#: src/components/OfflinePack.tsx:105
+#: src/components/OfflinePack.tsx:113
 msgid "（{ageText}・{0} MB）"
 msgstr "({ageText}, {0} MB)"
 
@@ -206,7 +206,7 @@ msgid "{0}件を非表示にしました。"
 msgstr "{0} hidden."
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:64
+#: src/components/OfflinePack.tsx:69
 msgid "{0}分前"
 msgstr "{0, plural, one {# minute ago} other {# minutes ago}}"
 
@@ -222,7 +222,7 @@ msgid "{0}回に満たない市・町は、名前を出さず合計だけにし�
 msgstr "Cities and towns with fewer than {0} views are not named, only counted in total ({1} views)."
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:67
+#: src/components/OfflinePack.tsx:72
 msgid "{0}日前"
 msgstr "{0} days ago"
 
@@ -233,7 +233,7 @@ msgid "{0}時間{1}分"
 msgstr "{0} h {1} min"
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:66
+#: src/components/OfflinePack.tsx:71
 msgid "{0}時間前"
 msgstr "{0} hours ago"
 
@@ -1207,7 +1207,7 @@ msgstr "Featured rally"
 msgid "オフ（ふつう）では、ページと一緒にスクロールします。"
 msgstr "When off (the usual), the page scrolls along."
 
-#: src/components/OfflinePack.tsx:83
+#: src/components/OfflinePack.tsx:88
 msgid "オフライン"
 msgstr "Offline"
 
@@ -1219,13 +1219,13 @@ msgstr "You're offline. You can use the app again once your connection is restor
 msgid "オフライン中に押したスタンプは端末に保存され、通信が回復すると自動で送信されます。"
 msgstr "Any stamps collected offline are saved on your device and will sync automatically once you're back online."
 
-#: src/components/OfflinePack.tsx:77
-#: src/components/OfflinePack.tsx:78
-#: src/components/OfflinePack.tsx:91
+#: src/components/OfflinePack.tsx:82
+#: src/components/OfflinePack.tsx:83
+#: src/components/OfflinePack.tsx:96
 msgid "オフライン保存"
 msgstr "Save offline"
 
-#: src/components/OfflinePack.tsx:77
+#: src/components/OfflinePack.tsx:82
 msgid "オフライン保存 ({percent}%)"
 msgstr "Save for offline use ({percent}%)"
 
@@ -1352,6 +1352,7 @@ msgstr "Select a leg (between two waypoints) to place guide points on."
 msgid "カフェ・喫茶"
 msgstr "Cafe"
 
+#: src/components/OfflinePack.tsx:105
 #: src/components/ProfileSettings.tsx:293
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:245
@@ -1618,7 +1619,7 @@ msgstr "Back to all courses"
 msgid "コース一覧を見る"
 msgstr "Courses"
 
-#: src/components/OfflinePack.tsx:118
+#: src/components/OfflinePack.tsx:126
 msgid "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
 msgstr "Some parts of the course have no cell signal. Save this course map before you head out to view it offline (a few MB)."
 
@@ -2725,7 +2726,7 @@ msgstr "Dashboard"
 msgid "ダッシュボード（管理）"
 msgstr "Dashboard (admin)"
 
-#: src/components/OfflinePack.tsx:63
+#: src/components/OfflinePack.tsx:68
 msgid "たった今"
 msgstr "Just now"
 
@@ -4470,9 +4471,13 @@ msgstr "Could not save. Check the file's contents and your connection."
 msgid "保存できませんでした。もう一度お試しください。"
 msgstr "It could not be saved. Please try again."
 
-#: src/components/OfflinePack.tsx:126
+#: src/components/OfflinePack.tsx:142
 msgid "保存できませんでした。電波の良い場所でもう一度お試しください。"
 msgstr "Could not save. Please try again where the signal is good."
+
+#: src/components/OfflinePack.tsx:134
+msgid "保存をキャンセルしました。"
+msgstr "Download canceled."
 
 #: src/components/admin/AdminItemForm.tsx:332
 #: src/components/admin/CourseMapEditor.tsx:179
@@ -4482,7 +4487,7 @@ msgstr "Saving…"
 
 #: src/components/admin/AdminItemForm.tsx:324
 #: src/components/admin/PageTextEditor.tsx:98
-#: src/components/OfflinePack.tsx:104
+#: src/components/OfflinePack.tsx:112
 msgid "保存済み"
 msgstr "Saved"
 
@@ -5096,7 +5101,7 @@ msgstr "Restricted"
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
 #: src/components/admin/RallyEditor.tsx:205
-#: src/components/OfflinePack.tsx:112
+#: src/components/OfflinePack.tsx:120
 msgid "削除"
 msgstr "Delete"
 
@@ -5760,11 +5765,11 @@ msgstr "Click the map or move the pin to fill in the latitude and longitude."
 msgid "地図をクリックすると、「{afterName}」の直後に経由地を追加します。"
 msgstr "Click the map to insert a waypoint right after \"{afterName}\"."
 
-#: src/components/OfflinePack.tsx:120
+#: src/components/OfflinePack.tsx:128
 msgid "地図を保存"
 msgstr "Save map"
 
-#: src/components/OfflinePack.tsx:95
+#: src/components/OfflinePack.tsx:100
 msgid "地図を保存中… {percent}%"
 msgstr "Saving map... {percent}%"
 
@@ -6545,7 +6550,7 @@ msgstr "Add hours (e.g. a lunch break)"
 
 #: src/components/admin/RallyList.tsx:136
 #: src/components/admin/RouteTable.tsx:179
-#: src/components/OfflinePack.tsx:109
+#: src/components/OfflinePack.tsx:117
 msgid "更新"
 msgstr "Updated"
 
@@ -6558,7 +6563,7 @@ msgstr "Updated {0}"
 msgid "更新：{updated}（日本時間）"
 msgstr "Updated: {updated} (Japan Standard Time)"
 
-#: src/components/OfflinePack.tsx:126
+#: src/components/OfflinePack.tsx:142
 msgid "更新できませんでした。保存済みの地図はそのまま使えます。"
 msgstr "Could not update. Your previously saved map is still available."
 
@@ -7502,6 +7507,10 @@ msgstr "3D map"
 #: src/components/settings/PasskeyManager.tsx:125
 msgid "端末の名前"
 msgstr "Device name"
+
+#: src/components/OfflinePack.tsx:138
+msgid "端末の空き容量が不足しているため保存できませんでした。不要なデータや保存済みの地図を削除してから、もう一度お試しください。"
+msgstr "Could not save the map because your device is out of storage space. Free up some space or delete other saved maps and try again."
 
 #: src/components/auth/AboutYou.tsx:35
 msgid "答えたくない"

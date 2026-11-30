@@ -7,7 +7,7 @@ msgid "（{0} まで）"
 msgstr "（{0} まで）"
 
 #. placeholder {0}: megabytes(pack.bytes)
-#: src/components/OfflinePack.tsx:105
+#: src/components/OfflinePack.tsx:113
 msgid "（{ageText}・{0} MB）"
 msgstr "（{ageText}・{0} MB）"
 
@@ -206,7 +206,7 @@ msgid "{0}件を非表示にしました。"
 msgstr "{0}件を非表示にしました。"
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:64
+#: src/components/OfflinePack.tsx:69
 msgid "{0}分前"
 msgstr "{0}分前"
 
@@ -222,7 +222,7 @@ msgid "{0}回に満たない市・町は、名前を出さず合計だけにし�
 msgstr "{0}回に満たない市・町は、名前を出さず合計だけにしています（{1}回）。"
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:67
+#: src/components/OfflinePack.tsx:72
 msgid "{0}日前"
 msgstr "{0}日前"
 
@@ -233,7 +233,7 @@ msgid "{0}時間{1}分"
 msgstr "{0}時間{1}分"
 
 #. placeholder {0}: age.n
-#: src/components/OfflinePack.tsx:66
+#: src/components/OfflinePack.tsx:71
 msgid "{0}時間前"
 msgstr "{0}時間前"
 
@@ -1207,7 +1207,7 @@ msgstr "おすすめのスタンプラリー"
 msgid "オフ（ふつう）では、ページと一緒にスクロールします。"
 msgstr "オフ（ふつう）では、ページと一緒にスクロールします。"
 
-#: src/components/OfflinePack.tsx:83
+#: src/components/OfflinePack.tsx:88
 msgid "オフライン"
 msgstr "オフライン"
 
@@ -1219,13 +1219,13 @@ msgstr "オフラインです。接続が回復すると再び利用できます
 msgid "オフライン中に押したスタンプは端末に保存され、通信が回復すると自動で送信されます。"
 msgstr "オフライン中に押したスタンプは端末に保存され、通信が回復すると自動で送信されます。"
 
-#: src/components/OfflinePack.tsx:77
-#: src/components/OfflinePack.tsx:78
-#: src/components/OfflinePack.tsx:91
+#: src/components/OfflinePack.tsx:82
+#: src/components/OfflinePack.tsx:83
+#: src/components/OfflinePack.tsx:96
 msgid "オフライン保存"
 msgstr "オフライン保存"
 
-#: src/components/OfflinePack.tsx:77
+#: src/components/OfflinePack.tsx:82
 msgid "オフライン保存 ({percent}%)"
 msgstr "オフライン保存 ({percent}%)"
 
@@ -1352,6 +1352,7 @@ msgstr "ガイド点を配置する区間（経由地間）を選択してくだ
 msgid "カフェ・喫茶"
 msgstr "カフェ・喫茶"
 
+#: src/components/OfflinePack.tsx:105
 #: src/components/ProfileSettings.tsx:293
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:245
@@ -1618,7 +1619,7 @@ msgstr "コース一覧にもどる"
 msgid "コース一覧を見る"
 msgstr "コース一覧を見る"
 
-#: src/components/OfflinePack.tsx:118
+#: src/components/OfflinePack.tsx:126
 msgid "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
 msgstr "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
 
@@ -2725,7 +2726,7 @@ msgstr "ダッシュボード"
 msgid "ダッシュボード（管理）"
 msgstr "ダッシュボード（管理）"
 
-#: src/components/OfflinePack.tsx:63
+#: src/components/OfflinePack.tsx:68
 msgid "たった今"
 msgstr "たった今"
 
@@ -4470,9 +4471,13 @@ msgstr "保存できませんでした。ファイルの中身か、電波を確
 msgid "保存できませんでした。もう一度お試しください。"
 msgstr "保存できませんでした。もう一度お試しください。"
 
-#: src/components/OfflinePack.tsx:126
+#: src/components/OfflinePack.tsx:142
 msgid "保存できませんでした。電波の良い場所でもう一度お試しください。"
 msgstr "保存できませんでした。電波の良い場所でもう一度お試しください。"
+
+#: src/components/OfflinePack.tsx:134
+msgid "保存をキャンセルしました。"
+msgstr "保存をキャンセルしました。"
 
 #: src/components/admin/AdminItemForm.tsx:332
 #: src/components/admin/CourseMapEditor.tsx:179
@@ -4482,7 +4487,7 @@ msgstr "保存中…"
 
 #: src/components/admin/AdminItemForm.tsx:324
 #: src/components/admin/PageTextEditor.tsx:98
-#: src/components/OfflinePack.tsx:104
+#: src/components/OfflinePack.tsx:112
 msgid "保存済み"
 msgstr "保存済み"
 
@@ -5096,7 +5101,7 @@ msgstr "制限中"
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
 #: src/components/admin/RallyEditor.tsx:205
-#: src/components/OfflinePack.tsx:112
+#: src/components/OfflinePack.tsx:120
 msgid "削除"
 msgstr "削除"
 
@@ -5760,11 +5765,11 @@ msgstr "地図をクリックするか、ピンを動かすと、緯度・経度
 msgid "地図をクリックすると、「{afterName}」の直後に経由地を追加します。"
 msgstr "地図をクリックすると、「{afterName}」の直後に経由地を追加します。"
 
-#: src/components/OfflinePack.tsx:120
+#: src/components/OfflinePack.tsx:128
 msgid "地図を保存"
 msgstr "地図を保存"
 
-#: src/components/OfflinePack.tsx:95
+#: src/components/OfflinePack.tsx:100
 msgid "地図を保存中… {percent}%"
 msgstr "地図を保存中… {percent}%"
 
@@ -6545,7 +6550,7 @@ msgstr "時間を追加（昼休みなど）"
 
 #: src/components/admin/RallyList.tsx:136
 #: src/components/admin/RouteTable.tsx:179
-#: src/components/OfflinePack.tsx:109
+#: src/components/OfflinePack.tsx:117
 msgid "更新"
 msgstr "更新"
 
@@ -6558,7 +6563,7 @@ msgstr "更新 {0}"
 msgid "更新：{updated}（日本時間）"
 msgstr "更新：{updated}（日本時間）"
 
-#: src/components/OfflinePack.tsx:126
+#: src/components/OfflinePack.tsx:142
 msgid "更新できませんでした。保存済みの地図はそのまま使えます。"
 msgstr "更新できませんでした。保存済みの地図はそのまま使えます。"
 
@@ -7502,6 +7507,10 @@ msgstr "立体の地図（3D）"
 #: src/components/settings/PasskeyManager.tsx:125
 msgid "端末の名前"
 msgstr "端末の名前"
+
+#: src/components/OfflinePack.tsx:138
+msgid "端末の空き容量が不足しているため保存できませんでした。不要なデータや保存済みの地図を削除してから、もう一度お試しください。"
+msgstr "端末の空き容量が不足しているため保存できませんでした。不要なデータや保存済みの地図を削除してから、もう一度お試しください。"
 
 #: src/components/auth/AboutYou.tsx:35
 msgid "答えたくない"

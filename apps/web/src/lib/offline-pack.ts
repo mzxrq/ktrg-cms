@@ -145,22 +145,35 @@ async function savePages(routeId: string, cache: Cache): Promise<void> {
  * The description is written last: a download that is cut off shows as not saved. An update that fails keeps the pack already
  * saved, which may be the only map the visitor has: it is written over in place, and a tile is only replaced by a good copy.
  */
-export async function savePack(routeId: string, urls: string[], onProgress: (done: number, total: number) => void, now = Date.now()): Promise<PackInfo> {
+/** Why a save stopped: the phone is out of space, the visitor pressed cancel, or too few tiles came (bad signal). */
+export type PackFailure = "full" | "cancelled" | "incomplete";
+export class PackError extends Error {
+  constructor(readonly reason: PackFailure) {
+    super(`pack ${reason}`);
+  }
+}
+const isFull = (e: unknown) => (e as { name?: string } | null)?.name === "QuotaExceededError";
+
+export async function savePack(routeId: string, urls: string[], onProgress: (done: number, total: number) => void, now = Date.now(), signal?: AbortSignal): Promise<PackInfo> {
   const cache = await caches.open(packCacheName(routeId));
   const hadPack = (await cache.match(META_URL)) !== undefined;
-  const giveUp = async (): Promise<never> => {
+  const giveUp = async (reason: PackFailure = "incomplete"): Promise<never> => {
     if (!hadPack) await caches.delete(packCacheName(routeId));
-    throw new Error("pack incomplete");
+    throw new PackError(reason);
   };
   try {
     await savePages(routeId, cache);
-  } catch {
-    return giveUp();
+  } catch (e) {
+    return giveUp(isFull(e) ? "full" : "incomplete");
   }
+  let full = false;
   let done = 0;
   let stored = 0;
   let bytes = 0;
   for (let i = 0; i < urls.length; i += AT_A_TIME) {
+    // Checked between batches: a batch in flight ends within the tile time limit.
+    if (signal?.aborted) return giveUp("cancelled");
+    if (full) return giveUp("full");
     await Promise.all(
       urls.slice(i, i + AT_A_TIME).map(async (url) => {
         try {
@@ -173,13 +186,16 @@ export async function savePack(routeId: string, urls: string[], onProgress: (don
             await cache.put(url, res);
             stored += 1;
           }
-        } catch {
-          // counted as missing below
+        } catch (e) {
+          if (isFull(e)) full = true; // the phone is out of space: no point fetching the rest
+          // otherwise counted as missing below
         }
         onProgress(++done, urls.length);
       }),
     );
   }
+  if (signal?.aborted) return giveUp("cancelled");
+  if (full) return giveUp("full");
   if (urls.length === 0 || stored < urls.length * 0.75) return giveUp();
   // Tiles of the last pack this one no longer uses (another base map, a changed course area) would only fill the phone.
   const wanted = new Set(urls);
