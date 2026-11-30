@@ -1,6 +1,8 @@
 import {
   browserSupportsWebAuthn,
+  browserSupportsWebAuthnAutofill,
   startAuthentication,
+  WebAuthnAbortService,
   startRegistration,
   type PublicKeyCredentialCreationOptionsJSON,
   type PublicKeyCredentialRequestOptionsJSON,
@@ -107,16 +109,21 @@ export async function signUpWithPasskey(profile: SignupProfile): Promise<AuthRes
   }
 }
 
-/** Log in with a passkey the phone already holds for this site: no email, no name. */
-export async function logInWithPasskey(): Promise<AuthResult> {
+/**
+ * Log in with a passkey the phone already holds for this site: no email, no name. With `autofill` the browser offers the
+ * passkey in the email box's suggestions instead of opening its own window (conditional UI); it waits until the visitor
+ * picks one, and resolves "cancelled" when stopped (stopPasskeyAutofill, or the button starting its own).
+ */
+export async function logInWithPasskey(autofill = false): Promise<AuthResult> {
   if (!passkeysSupported()) return fail("unsupported");
+  if (autofill && !(await browserSupportsWebAuthnAutofill())) return fail("unsupported");
   try {
     const opts = await api.auth.passkeys.login.options.post();
     if (opts.error || !opts.data) return fail(apiFailure(opts.error));
 
     let assertion;
     try {
-      assertion = await startAuthentication({ optionsJSON: opts.data.options as unknown as PublicKeyCredentialRequestOptionsJSON });
+      assertion = await startAuthentication({ optionsJSON: opts.data.options as unknown as PublicKeyCredentialRequestOptionsJSON, useBrowserAutofill: autofill });
     } catch (err) {
       return fail(ceremonyFailure(err, "login_failed"));
     }
@@ -127,6 +134,9 @@ export async function logInWithPasskey(): Promise<AuthResult> {
     return fail("network");
   }
 }
+
+/** Stops a waiting passkey suggestion (the login page closed). */
+export const stopPasskeyAutofill = () => WebAuthnAbortService.cancelCeremony();
 
 /** Email a 6-digit code. The API answers the same whether or not the address has an account. */
 export async function requestEmailCode(email: string, locale: "ja" | "en"): Promise<AuthResult> {
