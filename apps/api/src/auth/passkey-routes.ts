@@ -9,6 +9,8 @@ import { routeKit, type KitServices, type RouteOptions } from "./route-kit";
 
 export interface PasskeyServices extends KitServices {
   passkeys: PasskeyService;
+  /** The linked Google/LINE/Apple accounts: one is another way in, so the last passkey can go. */
+  sso?: { list(userId: string): Promise<unknown[]> };
 }
 
 const str = (max = 4096) => t.String({ maxLength: max });
@@ -99,7 +101,8 @@ export function passkeyRoutes(getServices: () => PasskeyServices, opts: RouteOpt
       .delete(
         "/:id",
         async ({ user, authSession, set, params }) => {
-          const result = await getServices().passkeys.remove(user, params.id);
+          const linked = user.email === null && ((await getServices().sso?.list(user.id))?.length ?? 0) > 0;
+          const result = await getServices().passkeys.remove(user, params.id, { otherWayIn: linked });
           if (result.ok) {
             // The owner may be removing a lost phone's key: no other device stays signed in.
             await getServices().session.endOthers(user.id, authSession.id);

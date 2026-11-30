@@ -162,6 +162,14 @@ describe("remove", () => {
     expect(await service.list(user)).toHaveLength(1);
   });
 
+  test("an account with no email but a linked Google/LINE/Apple may remove its last passkey (the provider still lets it in)", async () => {
+    const { service, passkeyOnlyUser } = setup();
+    const user = await passkeyOnlyUser();
+    const [only] = await service.list(user);
+    expect(await service.remove(user, only!.id, { otherWayIn: true })).toEqual({ ok: true });
+    expect(await service.list(user)).toEqual([]);
+  });
+
   test("a passkey-only account may remove one when it has another", async () => {
     const { service, passkeyOnlyUser, addPasskey } = setup();
     const user = await passkeyOnlyUser();
