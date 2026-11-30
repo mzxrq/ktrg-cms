@@ -11,6 +11,7 @@ import { initLingui } from "@/i18n/server";
 import { getPrefs } from "@/lib/server-prefs";
 import { themeCookie, themeFromValue } from "@/lib/theme";
 import { DialogMotion } from "@/components/DialogMotion";
+import { SelectScrollClose } from "@/components/SelectScrollClose";
 import "./globals.css";
 
 // Colors match the paper token of each palette in globals.css.
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang={i18n.locale} data-theme={theme === "auto" ? undefined : theme} data-size={size} data-contrast={contrast ? "" : undefined} data-calm={calm ? "" : undefined} data-fade={fade && !calm ? "" : undefined} data-furigana={furigana ? "" : undefined}>
       <body>
         <DialogMotion />
+        <SelectScrollClose />
         {/* The solid band behind the status bar; hidden outside the installed app (globals.css). */}
         <div aria-hidden="true" className="status-strip" />
         <LinguiClientProvider initialLocale={i18n.locale} initialMessages={i18n.messages}>
