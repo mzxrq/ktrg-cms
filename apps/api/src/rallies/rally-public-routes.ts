@@ -10,7 +10,7 @@ import type { RallyAdminService } from "./rally-admin-service";
  * the page can tell, from the visitor's own stamps, how far along they are). Drafts are never named.
  *
  * Building the answer takes a handful of queries however many rallies there are, and it is kept for `ttlMs` (like the
- * public route list): a change in the admin shows after at most that long.
+ * public route list): a change in the admin shows after at most that long. One rally's own page is kept the same way.
  */
 export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminService; content: ContentService }, ttlMs = 0) {
   const build = async () => ({ ok: true as const, rallies: await getServices().rallyAdmin.publicRallies() });
@@ -26,9 +26,11 @@ export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminSer
     if (!found || !found.rally.published) return null;
     const routeIds = "places" in found ? [...new Set(found.places.filter((p) => p.published).map((p) => p.routeId))] : found.courses.map((c) => c.routeId);
     const routes = new Map<string, NonNullable<Awaited<ReturnType<typeof content.publicRoute>>>>();
-    for (const rid of routeIds) {
-      const r = await content.publicRoute(rid);
-      if (r) routes.set(rid, r);
+    // Three courses at a time: the mound rally spans about 19, one after another was slow, and more at once hangs the pool.
+    for (let i = 0; i < routeIds.length; i += 3) {
+      const batch = routeIds.slice(i, i + 3);
+      const got = await Promise.all(batch.map((rid) => content.publicRoute(rid)));
+      got.forEach((r, k) => r && routes.set(batch[k]!, r));
     }
     const spotOf = (rid: string, spotId: string) => routes.get(rid)?.spots.find((s) => s.id === spotId);
     const stampPlace = (rid: string, s: NonNullable<ReturnType<typeof spotOf>>) => ({
@@ -81,11 +83,24 @@ export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminSer
   };
 
   let kept: { at: number; value: ReturnType<typeof build> } | null = null;
+  // Each rally's own answer, kept like the list. Only published rallies are kept (a 404 is dropped), so the map holds at most
+  // one entry per published rally.
+  const keptOne = new Map<string, { at: number; value: ReturnType<typeof buildOne> }>();
+  const one = (id: string) => {
+    const hit = keptOne.get(id);
+    if (ttlMs > 0 && hit && Date.now() - hit.at < ttlMs) return hit.value;
+    const value = buildOne(id);
+    if (ttlMs > 0) {
+      keptOne.set(id, { at: Date.now(), value });
+      value.then((r) => r === null && keptOne.delete(id)).catch(() => keptOne.delete(id)); // never keep a 404 or a failure
+    }
+    return value;
+  };
   return new Elysia({ detail: { tags: ["Content"] } })
     .get(
       "/rallies/:id",
       async ({ params, set }) => {
-        const rally = await buildOne(params.id);
+        const rally = await one(params.id);
         if (!rally) return fail(set, 404, "not_found");
         publicCache(set, 60);
         return { ok: true as const, rally };
