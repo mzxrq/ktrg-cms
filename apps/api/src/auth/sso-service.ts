@@ -1,3 +1,5 @@
+import { buildSsoAlertEmail, type SsoAlertAction } from "../emails/sso-alert";
+import { mailFailure, type Mailer } from "../lib/mailer";
 import type { IdClaims, SsoProvider } from "./sso";
 import type { AuthUser, Locale } from "./user";
 
@@ -33,7 +35,30 @@ export type SsoLoginResult = { ok: true; user: AuthUser; created: boolean } | { 
  * `adminEmails` (ADMIN_EMAILS): such an address never makes an account here. An email-code login with it later would
  * promote the account the provider made; and making one without the email would split the admin into a second account.
  */
-export function createSsoService({ store, adminEmails = new Set() }: { store: SsoStore; adminEmails?: ReadonlySet<string> }) {
+export function createSsoService({
+  store,
+  adminEmails = new Set(),
+  mailer,
+  now = () => new Date(),
+  log = console.error,
+}: {
+  store: SsoStore;
+  adminEmails?: ReadonlySet<string>;
+  /** Sends the connect/disconnect alert. Without one, no alert is sent. */
+  mailer?: Mailer;
+  now?: () => Date;
+  log?: (message: string) => void;
+}) {
+  /** Tell the account owner by email, like a new passkey. No email on the account: skipped; a failure never blocks the action. */
+  async function alert(user: AuthUser, action: SsoAlertAction, provider: SsoProvider) {
+    if (!mailer || !user.email) return;
+    try {
+      await mailer.send(buildSsoAlertEmail({ to: user.email, locale: user.locale, action, provider, at: now() }));
+    } catch (err) {
+      log(`[sso] alert email failed: ${mailFailure(err)}`);
+    }
+  }
+
   return {
     /** Sign in, or make the account on the first visit. Editors and admins never sign in this way (like the password). */
     async login(provider: SsoProvider, claims: IdClaims, locale: Locale): Promise<SsoLoginResult> {
@@ -56,9 +81,20 @@ export function createSsoService({ store, adminEmails = new Set() }: { store: Ss
       return (await store.findUser(provider, subject))?.id === userId;
     },
 
-    link: store.link,
+    /** Connect a provider account; the owner is emailed (audit 19). */
+    async link(user: AuthUser, provider: SsoProvider, subject: string) {
+      const result = await store.link(user.id, provider, subject);
+      if (result === "ok") await alert(user, "connected", provider);
+      return result;
+    },
     list: store.list,
-    unlink: store.unlink,
+    /** Disconnect one; the owner is emailed with the provider's name. */
+    async unlink(user: AuthUser, identityId: string) {
+      const gone = (await store.list(user.id)).find((i) => i.id === identityId);
+      const result = await store.unlink(user.id, identityId);
+      if (result === "ok" && gone) await alert(user, "disconnected", gone.provider);
+      return result;
+    },
   };
 }
 

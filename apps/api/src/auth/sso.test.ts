@@ -12,6 +12,7 @@ import { createMemorySsoStore } from "./sso-memory-store";
 import { ssoRoutes } from "./sso-routes";
 import { createSsoService } from "./sso-service";
 import type { AuthUser } from "./user";
+import type { MailMessage } from "../lib/mailer";
 
 const ORIGIN = "https://example.com";
 const alice: AuthUser = { id: "11111111-1111-1111-1111-111111111111", email: "alice@example.com", role: "participant", locale: "en" };
@@ -45,7 +46,9 @@ function setup() {
       return Response.json({ id_token: idToken({ nonce, exp: at.getTime() / 1000 + 600, ...answer }) });
     },
   });
-  const services = { sso: createSsoService({ store: mem.store, adminEmails: new Set(["boss@example.com"]) }), ssoProviders, session, rateLimit, audit: audit.writer };
+  const sent: MailMessage[] = [];
+  const mailer = { send: async (m: MailMessage) => void sent.push(m) };
+  const services = { sso: createSsoService({ store: mem.store, adminEmails: new Set(["boss@example.com"]), mailer }), ssoProviders, session, rateLimit, audit: audit.writer };
   const app = new Elysia({ prefix: "/api/v1" })
     .use(apiBase({ allowedOrigin: () => ORIGIN, log: () => {} }))
     .use(ssoRoutes(() => services, { secureCookies: false, appOrigin: () => ORIGIN }));
@@ -79,7 +82,7 @@ function setup() {
     return call("GET", `/${provider}/callback?code=the-code&state=${o.state ?? flow.state}`, { cookie });
   }
   const passTime = (ms: number) => (at = new Date(at.getTime() + ms));
-  return { call, cookieFor, cookieValue, roundTrip, users, mem, tokenCalls, passTime, audit, setNonce: (n: string) => (nonce = n), setAnswer: (a: Record<string, unknown>) => (answer = a), openFlow: ssoProviders.openFlow, sealFlow: ssoProviders.sealFlow };
+  return { call, cookieFor, cookieValue, roundTrip, users, mem, sent, tokenCalls, passTime, audit, setNonce: (n: string) => (nonce = n), setAnswer: (a: Record<string, unknown>) => (answer = a), openFlow: ssoProviders.openFlow, sealFlow: ssoProviders.sealFlow };
 }
 
 describe("reading the ID token", () => {
@@ -325,6 +328,19 @@ describe("linked accounts in settings", () => {
     const alicesId = (await mem.store.list(alice.id))[0]!.id;
     expect((await call("DELETE", `/identities/${alicesId}`, { cookie: await cookieFor(bob) })).status).toBe(404);
     expect(await mem.store.findUser("google", "G-A")).not.toBeNull();
+  });
+
+  test("connecting and disconnecting a provider emails the owner (an account with no email gets none)", async () => {
+    const { roundTrip, call, cookieFor, mem, sent } = setup();
+    await roundTrip("google", "link", { sub: "G-A" }, { cookie: await cookieFor(alice), returnTo: "/settings" });
+    expect(sent.map((m) => [m.to, m.subject])).toEqual([["alice@example.com", "[Katsuragi Shugen] Google connected to your account"]]);
+    await mem.store.link(alice.id, "line", "U-A");
+    const line = (await mem.store.list(alice.id)).find((i) => i.provider === "line")!.id;
+    expect((await call("DELETE", `/identities/${line}`, { cookie: await cookieFor(alice) })).status).toBe(200);
+    expect(sent.at(-1)?.subject).toBe("[Katsuragi Shugen] LINE disconnected from your account");
+    // Bob has no email: nothing is sent, and linking still works
+    await roundTrip("line", "link", { sub: "U-B" }, { cookie: await cookieFor(bob), returnTo: "/settings" });
+    expect(sent).toHaveLength(2);
   });
 
   test("the last way into an account without email or passkey stays; with an email it can go", async () => {

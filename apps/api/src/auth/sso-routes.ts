@@ -124,7 +124,7 @@ export function ssoRoutes(getServices: () => SsoServices, opts: RouteOptions & {
             if (auth.user.role !== "participant") return failed("sso_staff");
             // Checked again here, not only at the start: the link must follow a fresh login even if the cookie were forged.
             if (!auth.fresh) return failed("reauth_required");
-            if ((await sso.link(auth.user.id, flow.provider, claims.subject)) === "taken") return failed("sso_taken");
+            if ((await sso.link(auth.user, flow.provider, claims.subject)) === "taken") return failed("sso_taken");
             // A new way in: every other device is signed out, this one stays (as for a new email).
             await session.endOthers(auth.user.id, auth.sessionId);
             return back(withQuery(flow.returnTo, "sso", "linked"));
@@ -150,7 +150,7 @@ export function ssoRoutes(getServices: () => SsoServices, opts: RouteOptions & {
       .delete(
         "/identities/:id",
         async ({ params, user, authSession, set }) => {
-          const result = await getServices().sso.unlink(user.id, params.id);
+          const result = await getServices().sso.unlink(user, params.id);
           if (result === "not_found") return fail(set, 404, "not_found");
           if (result === "last") return fail(set, 409, "last_login_method");
           await getServices().session.endOthers(user.id, authSession.id);
