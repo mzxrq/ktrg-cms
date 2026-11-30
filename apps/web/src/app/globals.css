@@ -1263,6 +1263,13 @@ body.map-expanded :is([data-tabbar], [data-menu-fab], [data-scroll-top], [data-i
   [data-ridge] {
     stroke-dashoffset: 0 !important;
   }
+  .journey-live, .journey-live [data-journey-stage] {
+    /* the pinned scene lays its beats over each other in one cell: on paper they follow each other */
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    position: static !important;
+  }
   svg:has([data-ridge]), [data-grow] {
     clip-path: none !important;
   }
