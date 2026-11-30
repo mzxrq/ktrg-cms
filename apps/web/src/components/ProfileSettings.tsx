@@ -1,5 +1,6 @@
 "use client";
 
+import { SsoReturnError } from "@/components/auth/SsoReturnError";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -242,6 +243,7 @@ export function ProfileSettings({
         </section>
       )}
       <AuthError code={error && !editing ? error : null} />
+      <SsoReturnError />
 
       <dialog
         ref={sheet}

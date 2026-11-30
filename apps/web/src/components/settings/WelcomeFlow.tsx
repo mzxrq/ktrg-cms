@@ -1,5 +1,6 @@
 "use client";
 
+import { SsoReturnError } from "@/components/auth/SsoReturnError";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useLingui } from "@lingui/react/macro";
@@ -130,6 +131,7 @@ export function WelcomeFlow({
             {t`パスワードなしで続ける`}
           </button>
         </div>
+        <SsoReturnError />
         {dialog}
       </form>
     );
