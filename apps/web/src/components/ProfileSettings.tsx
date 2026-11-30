@@ -8,6 +8,7 @@ import { AgeRangePicker, FoundViaPicker, GenderPicker, useAgeRangeNames, useFoun
 import { AuthError, inputClass, OriginPicker, primaryButton, secondaryButton, useOriginNames } from "@/components/auth/authUi";
 import { useReauth } from "@/components/auth/ReauthDialog";
 import { ChevronIcon } from "@/components/icons";
+import { DataDownload } from "@/components/DataDownload";
 import { PrivacyNote } from "@/components/PrivacyNote";
 import { api } from "@/lib/api";
 import { requestAccountDeletion } from "@/lib/auth-client";
@@ -214,6 +215,7 @@ export function ProfileSettings({
         <div className="mx-4">
           <PrivacyNote />
         </div>
+        <DataDownload />
       </section>
 
       <section className="flex flex-col gap-2">

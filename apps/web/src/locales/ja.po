@@ -268,11 +268,11 @@ msgstr "{count}か所の公開をやめました。コースは「準備中」�
 msgid "{direction} {distText}"
 msgstr "{direction} {distText}"
 
-#: src/components/ProfileSettings.tsx:182
+#: src/components/ProfileSettings.tsx:183
 msgid "{due}（日本時間）に、アカウントとすべての記録が消えます。それまでは、取り消せます。"
 msgstr "{due}（日本時間）に、アカウントとすべての記録が消えます。それまでは、取り消せます。"
 
-#: src/components/ProfileSettings.tsx:168
+#: src/components/ProfileSettings.tsx:169
 msgid "{due}（日本時間）に、アカウントとすべての記録が消えます。異議があるときは、理由を送ってください。管理者が確認します。"
 msgstr "{due}（日本時間）に、アカウントとすべての記録が消えます。異議があるときは、理由を送ってください。管理者が確認します。"
 
@@ -766,7 +766,7 @@ msgstr "3D表示"
 msgid "3つ目"
 msgstr "3つ目"
 
-#: src/components/ProfileSettings.tsx:285
+#: src/components/ProfileSettings.tsx:287
 msgid "3日のあいだは、ログインして取り消せます。3日をすぎると、もとにもどせません。"
 msgstr "3日のあいだは、ログインして取り消せます。3日をすぎると、もとにもどせません。"
 
@@ -961,7 +961,7 @@ msgstr "アウトドア"
 msgid "アカウント"
 msgstr "アカウント"
 
-#: src/components/ProfileSettings.tsx:231
+#: src/components/ProfileSettings.tsx:233
 msgid "アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。"
 msgstr "アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。"
 
@@ -974,19 +974,19 @@ msgid "アカウントの制限・削除"
 msgstr "アカウントの制限・削除"
 
 #: src/components/admin/UserActions.tsx:97
-#: src/components/ProfileSettings.tsx:229
+#: src/components/ProfileSettings.tsx:231
 msgid "アカウントの削除"
 msgstr "アカウントの削除"
 
-#: src/components/ProfileSettings.tsx:181
+#: src/components/ProfileSettings.tsx:182
 msgid "アカウントを削除します"
 msgstr "アカウントを削除します"
 
-#: src/components/ProfileSettings.tsx:282
+#: src/components/ProfileSettings.tsx:284
 msgid "アカウントを削除しますか？"
 msgstr "アカウントを削除しますか？"
 
-#: src/components/ProfileSettings.tsx:233
+#: src/components/ProfileSettings.tsx:235
 msgid "アカウントを削除する"
 msgstr "アカウントを削除する"
 
@@ -1228,13 +1228,13 @@ msgstr "オフライン中に押したスタンプは端末に保存され、通
 msgid "オフライン保存"
 msgstr "オフライン保存"
 
-#: src/components/ProfileSettings.tsx:148
+#: src/components/ProfileSettings.tsx:149
 msgid "お住まい"
 msgstr "お住まい"
 
 #: src/components/auth/RegisterFlow.tsx:73
-#: src/components/ProfileSettings.tsx:147
-#: src/components/ProfileSettings.tsx:256
+#: src/components/ProfileSettings.tsx:148
+#: src/components/ProfileSettings.tsx:258
 #: src/components/settings/WelcomeFlow.tsx:152
 msgid "お名前"
 msgstr "お名前"
@@ -2680,6 +2680,10 @@ msgstr "ダーク"
 msgid "タイル"
 msgstr "タイル"
 
+#: src/components/DataDownload.tsx:45
+msgid "ダウンロード回数の上限に達しました。15分ほど待ってからもう一度お試しください。"
+msgstr "ダウンロード回数の上限に達しました。15分ほど待ってからもう一度お試しください。"
+
 #: src/app/(public)/blog/[id]/page.tsx:144
 #: src/app/(public)/blog/page.tsx:63
 msgid "タグ"
@@ -3242,9 +3246,13 @@ msgstr "ブログ一覧"
 #: src/app/(public)/settings/passkeys/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:105
 #: src/components/ProfileCard.tsx:42
-#: src/components/ProfileSettings.tsx:190
+#: src/components/ProfileSettings.tsx:191
 msgid "プロフィール"
 msgstr "プロフィール"
+
+#: src/components/DataDownload.tsx:42
+msgid "プロフィール・スタンプ履歴・ブックマーク・コメントをファイルで保存できます。"
+msgstr "プロフィール・スタンプ履歴・ブックマーク・コメントをファイルで保存できます。"
 
 #: src/components/admin/AdminProfileMenu.tsx:121
 msgid "プロフィール（名前・写真）"
@@ -3626,7 +3634,7 @@ msgstr "もどる"
 #: src/components/auth/ReauthDialog.tsx:91
 #: src/components/auth/ReauthDialog.tsx:113
 #: src/components/LoadingOverlay.tsx:26
-#: src/components/ProfileSettings.tsx:291
+#: src/components/ProfileSettings.tsx:293
 #: src/components/settings/PasskeyManager.tsx:139
 #: src/components/settings/PasskeyManager.tsx:213
 #: src/components/settings/PasswordMethod.tsx:92
@@ -3927,7 +3935,7 @@ msgstr "ログアウトする"
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:136
 #: src/components/landing/LandingHero.tsx:86
-#: src/components/ProfileSettings.tsx:220
+#: src/components/ProfileSettings.tsx:222
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
 #: src/components/SiteHeader.tsx:410
@@ -3952,7 +3960,7 @@ msgstr "ログインに使ったサービスの名前を入れました。コメ
 
 #: src/app/(public)/settings/passkeys/page.tsx:12
 #: src/app/(public)/settings/passkeys/page.tsx:26
-#: src/components/ProfileSettings.tsx:222
+#: src/components/ProfileSettings.tsx:224
 msgid "ログインの方法"
 msgstr "ログインの方法"
 
@@ -4388,7 +4396,7 @@ msgstr "保存して次へ"
 #: src/components/admin/HomeSectionsForm.tsx:39
 #: src/components/admin/RallyEditor.tsx:75
 #: src/components/admin/useRouteDraft.ts:292
-#: src/components/ProfileSettings.tsx:213
+#: src/components/ProfileSettings.tsx:214
 #: src/components/settings/PrefsForm.tsx:74
 msgid "保存しました。"
 msgstr "保存しました。"
@@ -4423,7 +4431,7 @@ msgstr "保存しました。次に確認する場所はありません。"
 #: src/components/admin/PageTextEditor.tsx:69
 #: src/components/admin/SiteSettingsForm.tsx:52
 #: src/components/admin/SiteSettingsForm.tsx:143
-#: src/components/ProfileSettings.tsx:261
+#: src/components/ProfileSettings.tsx:263
 #: src/components/settings/PasskeyManager.tsx:136
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
@@ -5129,11 +5137,11 @@ msgstr "削除の予約を取り消しました。"
 msgid "削除の予約を取り消す"
 msgstr "削除の予約を取り消す"
 
-#: src/components/ProfileSettings.tsx:288
+#: src/components/ProfileSettings.tsx:290
 msgid "削除を依頼する"
 msgstr "削除を依頼する"
 
-#: src/components/ProfileSettings.tsx:184
+#: src/components/ProfileSettings.tsx:185
 msgid "削除を取り消す"
 msgstr "削除を取り消す"
 
@@ -6070,7 +6078,7 @@ msgid "帰りの移動手段は、下のアクセス案内を確認してくだ�
 msgstr "帰りの移動手段は、下のアクセス案内を確認してください。"
 
 #: src/components/auth/AboutYou.tsx:97
-#: src/components/ProfileSettings.tsx:149
+#: src/components/ProfileSettings.tsx:150
 msgid "年代"
 msgstr "年代"
 
@@ -6153,7 +6161,7 @@ msgid "急な登り下りや、道がわかりにくい所がある。はしご�
 msgstr "急な登り下りや、道がわかりにくい所がある。はしごや鎖がある所もある。"
 
 #: src/components/auth/AboutYou.tsx:125
-#: src/components/ProfileSettings.tsx:150
+#: src/components/ProfileSettings.tsx:151
 msgid "性別"
 msgstr "性別"
 
@@ -6248,7 +6256,7 @@ msgstr "折りたたむ"
 msgid "折り返し"
 msgstr "折り返し"
 
-#: src/components/ProfileSettings.tsx:284
+#: src/components/ProfileSettings.tsx:286
 msgid "押すと、アカウントと、集めたスタンプなどの記録を、3日後にすべて消します。"
 msgstr "押すと、アカウントと、集めたスタンプなどの記録を、3日後にすべて消します。"
 
@@ -6617,7 +6625,7 @@ msgstr "未完了"
 msgid "未獲得"
 msgstr "未獲得"
 
-#: src/components/ProfileSettings.tsx:145
+#: src/components/ProfileSettings.tsx:146
 msgid "未設定"
 msgstr "未設定"
 
@@ -7198,15 +7206,15 @@ msgstr "画面を常時点灯する（バッテリー消費が増えます）"
 msgid "画面を消さない"
 msgstr "画面を消さない"
 
-#: src/components/ProfileSettings.tsx:172
+#: src/components/ProfileSettings.tsx:173
 msgid "異議の理由"
 msgstr "異議の理由"
 
-#: src/components/ProfileSettings.tsx:170
+#: src/components/ProfileSettings.tsx:171
 msgid "異議を受け付けました。書きなおすと、新しい内容に変わります。"
 msgstr "異議を受け付けました。書きなおすと、新しい内容に変わります。"
 
-#: src/components/ProfileSettings.tsx:176
+#: src/components/ProfileSettings.tsx:177
 msgid "異議を送る"
 msgstr "異議を送る"
 
@@ -7348,7 +7356,7 @@ msgstr "直進"
 msgid "省略可"
 msgstr "省略可"
 
-#: src/components/ProfileSettings.tsx:151
+#: src/components/ProfileSettings.tsx:152
 msgid "知ったきっかけ"
 msgstr "知ったきっかけ"
 
@@ -7519,7 +7527,7 @@ msgstr "管理者"
 msgid "管理者アカウントは制限・削除できません。先に権限を変更してください。"
 msgstr "管理者アカウントは制限・削除できません。先に権限を変更してください。"
 
-#: src/components/ProfileSettings.tsx:167
+#: src/components/ProfileSettings.tsx:168
 msgid "管理者が、アカウントの削除を予約しました"
 msgstr "管理者が、アカウントの削除を予約しました"
 
@@ -7924,6 +7932,10 @@ msgstr "自分に送っておくと、ブラウザのデータが消えても、
 #: src/components/useErrorMessages.ts:72
 msgid "自分のアカウントは制限または削除することはできません。"
 msgstr "自分のアカウントは制限または削除することはできません。"
+
+#: src/components/DataDownload.tsx:40
+msgid "自分のデータをダウンロード"
+msgstr "自分のデータをダウンロード"
 
 #: src/components/useErrorMessages.ts:71
 msgid "自分の権限は変更できません。他の管理者に依頼してください。"
@@ -8835,7 +8847,7 @@ msgstr "金曜日"
 #: src/components/navigation/NavFarCard.tsx:126
 #: src/components/navigation/NavigationHud.tsx:282
 #: src/components/navigation/NavTargetPicker.tsx:90
-#: src/components/ProfileSettings.tsx:271
+#: src/components/ProfileSettings.tsx:273
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:326
