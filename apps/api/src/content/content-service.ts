@@ -705,8 +705,9 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       const from = s.stampSpotId ? await store.getSpot(s.stampSpotId) : null;
       // Only a waypoint can have places stamped at it; one more read for those (same course, see stampFromOk).
       const course = s.stampSpotId ? null : await store.getRoute(s.routeId);
-      // A point (toilet, water, turn) on a 準備中 course is not public yet, like the course's other details.
-      if (course && !s.stampable && !course.spots.some((x) => x.published && x.stampable && x.status !== "info")) return null;
+      // On a 準備中 course only a ready stamp place is public; the rest (points, info-only places) wait like the course's details.
+      const ready = (x: { published: boolean; stampable: boolean; status: string }) => x.published && x.stampable && x.status !== "info";
+      if (course && !ready(s) && !course.spots.some(ready)) return null;
       const here = course ? stampedAt(s.id, course.spots) : [];
       return toPublicSpot(s, from, here);
     },

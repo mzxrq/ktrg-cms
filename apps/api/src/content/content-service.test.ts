@@ -505,6 +505,8 @@ describe("the route's other points (turns, toilets, danger ...)", () => {
     expect((await svc.publishSpot(ADMIN, s.id)).ok).toBe(true);
     expect((await svc.publicRoutes())[0]).toMatchObject({ status: "soon", publishedSpotCount: 0 });
     expect((await svc.publicRoute(r.id))?.route).toMatchObject({ status: "soon", publishedSpotCount: 0 });
+    // and on its own page it is not found either, like the course's other details
+    expect(await svc.publicSpot(s.id)).toBeNull();
   });
 
   test("a 準備中 course sends none of its published waypoints, and a point on it is not found on its own", async () => {
