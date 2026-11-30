@@ -102,7 +102,8 @@ export interface SiteSettingsStore {
    * Saves it and writes the audit row (the key only) in the same step. With `expected` (the update time the editor read,
    * null for never saved) nothing is written when someone saved in between, and the answer is false.
    */
-  set(actor: string, key: string, value: unknown, expected?: string | null): Promise<boolean>;
+  /** The new version, or null when `expected` (null: never saved) is not the current one. */
+  set(actor: string, key: string, value: unknown, expected?: string | null): Promise<string | null>;
   /** When the setting was last saved (ISO), or null when never: what an editor sends back to save over exactly that. */
   version(key: string): Promise<string | null>;
 }
@@ -158,11 +159,11 @@ export function createMemorySiteSettingsStore(audit: AuditWriter): SiteSettingsS
       return values.get(key) ?? null;
     },
     async set(actor, key, value, expected) {
-      if (expected !== undefined && (versions.get(key) ?? null) !== expected) return false;
+      if (expected !== undefined && (versions.get(key) ?? null) !== expected) return null;
       values.set(key, value);
       versions.set(key, new Date(Date.UTC(2026, 0, 1) + ++tick).toISOString());
       await audit.record({ actorUserId: actor, action: SETTING_AUDIT, targetId: SETTING_TARGET[key] ?? null });
-      return true;
+      return versions.get(key)!;
     },
     async version(key) {
       return versions.get(key) ?? null;
@@ -198,8 +199,9 @@ export function siteSettingsRoutes(getServices: () => SiteSettingsServices, opts
       "/home-sections",
       async ({ user, body, query, set }) => {
         const svc = getServices().siteSettings;
-        if (!(await svc.setHomeSections(user.id, body, expectedOf(query)))) return fail(set, 409, "conflict");
-        return { ok: true as const, homeSections: body, updatedAt: await svc.homeSectionsVersion() };
+        const saved = await svc.setHomeSections(user.id, body, expectedOf(query));
+        if (!saved) return fail(set, 409, "conflict");
+        return { ok: true as const, homeSections: body, updatedAt: saved };
       },
       { auth: "site.manage", rateLimit: { adminWriteUser: "user.id" }, body: HOME_SECTIONS, query: VERSION_QUERY },
     )
@@ -207,8 +209,9 @@ export function siteSettingsRoutes(getServices: () => SiteSettingsServices, opts
       "/map-style",
       async ({ user, body, query, set }) => {
         const svc = getServices().siteSettings;
-        if (!(await svc.setMapStyle(user.id, body, expectedOf(query)))) return fail(set, 409, "conflict");
-        return { ok: true as const, mapStyle: body, updatedAt: await svc.mapStyleVersion() };
+        const saved = await svc.setMapStyle(user.id, body, expectedOf(query));
+        if (!saved) return fail(set, 409, "conflict");
+        return { ok: true as const, mapStyle: body, updatedAt: saved };
       },
       { auth: "site.manage", rateLimit: { adminWriteUser: "user.id" }, body: MAP_STYLE, query: VERSION_QUERY },
     )
@@ -243,8 +246,9 @@ export function siteSettingsRoutes(getServices: () => SiteSettingsServices, opts
       async ({ user, params, body, query, set }) => {
         if (LEGAL_PAGES.includes(params.key) && !can(user.role, "site.manage")) return fail(set, 403, "forbidden");
         const svc = getServices().siteSettings;
-        if (!(await svc.setPageText(user.id, params.key, body, expectedOf(query)))) return fail(set, 409, "conflict");
-        return { ok: true as const, page: body, updatedAt: await svc.pageVersion(params.key) };
+        const saved = await svc.setPageText(user.id, params.key, body, expectedOf(query));
+        if (!saved) return fail(set, 409, "conflict");
+        return { ok: true as const, page: body, updatedAt: saved };
       },
       { auth: "notice.manage", rateLimit: { adminWriteUser: "user.id" }, params: t.Object({ key: oneOf(PAGE_KEYS) }), body: PAGE_TEXT, query: VERSION_QUERY },
     );

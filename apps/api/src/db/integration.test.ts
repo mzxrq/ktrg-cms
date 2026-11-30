@@ -1837,13 +1837,23 @@ describe.skipIf(!url)("site settings on real PostgreSQL", () => {
     const key = `${tag}-page`;
     try {
       expect(await store.version(key)).toBeNull();
-      expect(await store.set(actor, key, { n: 1 }, null)).toBe(true);
-      const v1 = await store.version(key);
-      expect(v1).not.toBeNull();
-      expect(await store.set(actor, key, { n: 2 }, null)).toBe(false); // read before the first save
-      expect(await store.set(actor, key, { n: 2 }, v1)).toBe(true);
-      expect(await store.set(actor, key, { n: 3 }, v1)).toBe(false); // v1 is gone now
+      const v1 = await store.set(actor, key, { n: 1 }, null);
+      expect(v1).toBe(await store.version(key)); // the version of this save, from inside it
+      expect(await store.set(actor, key, { n: 2 }, null)).toBeNull(); // read before the first save
+      expect(await store.set(actor, key, { n: 2 }, v1)).not.toBeNull();
+      expect(await store.set(actor, key, { n: 3 }, v1)).toBeNull(); // v1 is gone now
       expect(await store.get(key)).toEqual({ n: 2 });
+    } finally {
+      await db.delete(siteSettings).where(eq(siteSettings.key, key));
+    }
+  });
+
+  test("two first saves of a setting never saved: one wins, the other is refused", async () => {
+    const actor = (await otp.findOrCreateUser(`${tag}-first@example.test`)).id;
+    const key = `${tag}-first-page`;
+    try {
+      const both = await Promise.all([store.set(actor, key, { n: 1 }, null), store.set(actor, key, { n: 2 }, null)]);
+      expect(both.filter((v) => v !== null)).toHaveLength(1);
     } finally {
       await db.delete(siteSettings).where(eq(siteSettings.key, key));
     }
