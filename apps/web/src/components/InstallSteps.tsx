@@ -3,7 +3,7 @@
 import { useState, JSX, SVGProps } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { isInAppBrowser } from "@/lib/browser-check";
-import { useInstallOffer } from "@/lib/install-offer";
+import { promptInstall, useInstallOffer } from "@/lib/install-offer";
 
 const big =
   "tap-target flex min-h-12 w-full items-center justify-center rounded-full px-6 text-xl font-bold";
@@ -86,7 +86,7 @@ export function InstallSteps({ titleId }: { titleId: string }) {
       ) : offer ? (
         <button
           type="button"
-          onClick={() => void offer.prompt()}
+          onClick={() => void promptInstall()}
           className={`${big} bg-ink text-paper`}
         >
           <Trans>ホーム画面に追加</Trans>

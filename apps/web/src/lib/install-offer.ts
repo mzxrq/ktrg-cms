@@ -26,6 +26,15 @@ export function listenForInstallOffer(): void {
   });
 }
 
+/** Shows the browser's install question. An offer answers once only: after that it is gone, and so is the button. */
+export async function promptInstall(): Promise<void> {
+  const used = offer;
+  if (!used) return;
+  offer = null;
+  listeners.forEach((l) => l());
+  await used.prompt().catch(() => {});
+}
+
 /** The install offer kept since page load, or null (iPhone, already installed, or not offered yet). */
 export function useInstallOffer(): InstallPrompt | null {
   return useSyncExternalStore(
