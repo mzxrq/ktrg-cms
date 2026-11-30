@@ -401,7 +401,7 @@ msgstr "{name}で確認"
 msgid "{name}のログインを外しますか？"
 msgstr "{name}のログインを外しますか？"
 
-#: src/components/admin/PageTextEditor.tsx:159
+#: src/components/admin/PageTextEditor.tsx:161
 msgid "{name}を空にして、もとの文章に戻す"
 msgstr "{name}を空にして、もとの文章に戻す"
 
@@ -1681,7 +1681,7 @@ msgstr "ゴール側"
 msgid "ここに経由地を追加"
 msgstr "ここに経由地を追加"
 
-#: src/components/admin/PageTextEditor.tsx:107
+#: src/components/admin/PageTextEditor.tsx:109
 msgid "ここは、本番のサイトの文章です。保存すると、すぐにすべての訪問者の画面が変わります。"
 msgstr "ここは、本番のサイトの文章です。保存すると、すぐにすべての訪問者の画面が変わります。"
 
@@ -2904,7 +2904,7 @@ msgstr "はい"
 msgid "はじめての方のホームを、前の見せ方（画面が止まって切り替わる）にする"
 msgstr "はじめての方のホームを、前の見せ方（画面が止まって切り替わる）にする"
 
-#: src/components/auth/LoginFlow.tsx:126
+#: src/components/auth/LoginFlow.tsx:153
 msgid "はじめての方は"
 msgstr "はじめての方は"
 
@@ -2944,13 +2944,13 @@ msgstr "バスで約{minutes}分"
 msgid "バスで約{n}分"
 msgstr "バスで約{n}分"
 
-#: src/components/auth/LoginFlow.tsx:98
+#: src/components/auth/LoginFlow.tsx:125
 #: src/components/settings/PasswordMethod.tsx:68
 #: src/components/settings/WelcomeFlow.tsx:123
 msgid "パスワード"
 msgstr "パスワード"
 
-#: src/components/auth/LoginFlow.tsx:117
+#: src/components/auth/LoginFlow.tsx:144
 msgid "パスワードでログイン"
 msgstr "パスワードでログイン"
 
@@ -2979,7 +2979,7 @@ msgstr "パスワードは8文字以上で入力してください。"
 msgid "パスワードを使うには、先にメールアドレスを追加してください。忘れたときに、メールで確認するためです。"
 msgstr "パスワードを使うには、先にメールアドレスを追加してください。忘れたときに、メールで確認するためです。"
 
-#: src/components/auth/LoginFlow.tsx:117
+#: src/components/auth/LoginFlow.tsx:144
 msgid "パスワードを使わずに、メールでログイン"
 msgstr "パスワードを使わずに、メールでログイン"
 
@@ -3200,7 +3200,7 @@ msgstr "ふりがな（読み）"
 msgid "ふりがな表示"
 msgstr "ふりがな表示"
 
-#: src/components/admin/PageTextEditor.tsx:133
+#: src/components/admin/PageTextEditor.tsx:135
 #: src/components/admin/PreviewFrame.tsx:32
 #: src/components/admin/RouteEditor.tsx:168
 msgid "プレビュー"
@@ -3406,7 +3406,7 @@ msgstr "ほかの方法では、これまでどおりログインできます。
 msgid "ほかの絞りこみ"
 msgstr "ほかの絞りこみ"
 
-#: src/components/admin/PageTextEditor.tsx:166
+#: src/components/admin/PageTextEditor.tsx:168
 msgid "ほかの言語（ドイツ語など）の訪問者には、English の文章が表示されます。"
 msgstr "ほかの言語（ドイツ語など）の訪問者には、English の文章が表示されます。"
 
@@ -3476,7 +3476,7 @@ msgstr "マップを開く"
 msgid "まんなかに戻す"
 msgstr "まんなかに戻す"
 
-#: src/components/auth/LoginFlow.tsx:85
+#: src/components/auth/LoginFlow.tsx:112
 #: src/components/auth/RegisterFlow.tsx:170
 #: src/components/settings/LoginMethods.tsx:29
 #: src/components/settings/LoginMethods.tsx:66
@@ -3919,8 +3919,8 @@ msgstr "ログアウトする"
 #: src/app/(public)/login/page.tsx:16
 #: src/app/(public)/login/page.tsx:33
 #: src/app/(public)/sitemap/page.tsx:111
-#: src/components/auth/LoginFlow.tsx:70
-#: src/components/auth/LoginFlow.tsx:104
+#: src/components/auth/LoginFlow.tsx:97
+#: src/components/auth/LoginFlow.tsx:131
 #: src/components/auth/PasswordUndo.tsx:35
 #: src/components/auth/RegisterFlow.tsx:194
 #: src/components/blog/CommentSection.tsx:127
@@ -3972,7 +3972,7 @@ msgstr "ログイン前に押したスタンプがあります"
 msgid "ログイン方法"
 msgstr "ログイン方法"
 
-#: src/components/auth/LoginFlow.tsx:100
+#: src/components/auth/LoginFlow.tsx:127
 msgid "ログイン用の番号をメールでお送りします。"
 msgstr "ログイン用の番号をメールでお送りします。"
 
@@ -4343,7 +4343,7 @@ msgstr "例えば、所要時間4時間・距離8km・登り500m・下り500mの
 
 #: src/components/admin/AdminItemForm.tsx:332
 #: src/components/admin/FuriganaWords.tsx:151
-#: src/components/admin/PageTextEditor.tsx:102
+#: src/components/admin/PageTextEditor.tsx:104
 msgid "保存"
 msgstr "保存"
 
@@ -4353,7 +4353,7 @@ msgstr "保存した地図を開く"
 
 #: src/components/admin/AdminItemForm.tsx:324
 #: src/components/admin/CourseMapEditor.tsx:171
-#: src/components/admin/PageTextEditor.tsx:96
+#: src/components/admin/PageTextEditor.tsx:98
 msgid "保存していない変更があります"
 msgstr "保存していない変更があります"
 
@@ -4397,7 +4397,7 @@ msgstr "保存しました。"
 msgid "保存しました。この経由地は下書きに戻っています。もう一度「公開する」を押してください。"
 msgstr "保存しました。この経由地は下書きに戻っています。もう一度「公開する」を押してください。"
 
-#: src/components/admin/PageTextEditor.tsx:83
+#: src/components/admin/PageTextEditor.tsx:85
 msgid "保存しました。サイトに反映されています。"
 msgstr "保存しました。サイトに反映されています。"
 
@@ -4463,12 +4463,12 @@ msgstr "保存できませんでした。電波の良い場所でもう一度お
 
 #: src/components/admin/AdminItemForm.tsx:332
 #: src/components/admin/CourseMapEditor.tsx:179
-#: src/components/admin/PageTextEditor.tsx:102
+#: src/components/admin/PageTextEditor.tsx:104
 msgid "保存中…"
 msgstr "保存中…"
 
 #: src/components/admin/AdminItemForm.tsx:324
-#: src/components/admin/PageTextEditor.tsx:96
+#: src/components/admin/PageTextEditor.tsx:98
 #: src/components/OfflinePack.tsx:96
 msgid "保存済み"
 msgstr "保存済み"
@@ -4599,7 +4599,7 @@ msgstr "公式サイトで詳しく見る"
 msgid "公式情報で位置を確認し、「位置確認済み」にチェックを入れて情報源を入力してください。"
 msgstr "公式情報で位置を確認し、「位置確認済み」にチェックを入れて情報源を入力してください。"
 
-#: src/components/admin/PageTextEditor.tsx:99
+#: src/components/admin/PageTextEditor.tsx:101
 #: src/components/admin/PublicSiteLink.tsx:18
 msgid "公開サイトで見る"
 msgstr "公開サイトで見る"
@@ -6431,7 +6431,7 @@ msgstr "新規コース"
 #: src/app/(public)/register/page.tsx:15
 #: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:114
-#: src/components/auth/LoginFlow.tsx:128
+#: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:124
 #: src/components/landing/LandingHero.tsx:77
@@ -6554,7 +6554,7 @@ msgstr "書いたファイル（.xlsx）"
 msgid "書いてありません"
 msgstr "書いてありません"
 
-#: src/components/admin/PageTextEditor.tsx:117
+#: src/components/admin/PageTextEditor.tsx:119
 msgid "書きかえると、「案です」の表示や更新日の表示は出なくなります。日付などは、本文に書いてください。"
 msgstr "書きかえると、「案です」の表示や更新日の表示は出なくなります。日付などは、本文に書いてください。"
 
@@ -6562,7 +6562,7 @@ msgstr "書きかえると、「案です」の表示や更新日の表示は出
 msgid "書き手を管理する"
 msgstr "書き手を管理する"
 
-#: src/components/admin/PageTextEditor.tsx:113
+#: src/components/admin/PageTextEditor.tsx:115
 msgid "書き方"
 msgstr "書き方"
 
@@ -6651,8 +6651,8 @@ msgstr "本人確認に失敗しました。もう一度お試しください。
 
 #: src/components/admin/AdminItemForm.tsx:352
 #: src/components/admin/BlockEditor.tsx:354
-#: src/components/admin/PageTextEditor.tsx:155
-#: src/components/admin/PageTextEditor.tsx:156
+#: src/components/admin/PageTextEditor.tsx:157
+#: src/components/admin/PageTextEditor.tsx:158
 msgid "本文"
 msgstr "本文"
 
@@ -6758,7 +6758,7 @@ msgstr "標高を取得中…"
 msgid "横の長さ"
 msgstr "横の長さ"
 
-#: src/components/admin/PageTextEditor.tsx:110
+#: src/components/admin/PageTextEditor.tsx:112
 msgid "欄には、いまサイトに出ている文章が入っています。書きかえた欄だけが保存されます。写真はバナー、コースはコース、お知らせはお知らせの画面で変えられます。"
 msgstr "欄には、いまサイトに出ている文章が入っています。書きかえた欄だけが保存されます。写真はバナー、コースはコース、お知らせはお知らせの画面で変えられます。"
 
@@ -7426,7 +7426,7 @@ msgstr "確認時刻：{checkedAt}（日本時間）"
 msgid "確認番号"
 msgstr "確認番号"
 
-#: src/components/auth/LoginFlow.tsx:104
+#: src/components/auth/LoginFlow.tsx:131
 #: src/components/auth/RegisterFlow.tsx:128
 msgid "確認番号を送る"
 msgstr "確認番号を送る"
@@ -7791,7 +7791,7 @@ msgstr "線（ここから下は注意書き）"
 msgid "線がない"
 msgstr "線がない"
 
-#: src/components/admin/PageTextEditor.tsx:116
+#: src/components/admin/PageTextEditor.tsx:118
 msgid "線から下は、いちばん下の注意書きになります。"
 msgstr "線から下は、いちばん下の注意書きになります。"
 
@@ -8077,7 +8077,7 @@ msgstr "表を消す"
 msgid "表形式で一括入力"
 msgstr "表形式で一括入力"
 
-#: src/components/admin/PageTextEditor.tsx:125
+#: src/components/admin/PageTextEditor.tsx:127
 #: src/components/admin/PhotoLibrary.tsx:152
 msgid "表示"
 msgstr "表示"
@@ -8189,7 +8189,7 @@ msgstr "見やすさを選びましょう"
 msgid "見出し"
 msgstr "見出し"
 
-#: src/components/admin/PageTextEditor.tsx:115
+#: src/components/admin/PageTextEditor.tsx:117
 msgid "見出しは、よくあるご質問では質問、遊び方では手順の名前になります。その下に、本文を書きます。"
 msgstr "見出しは、よくあるご質問では質問、遊び方では手順の名前になります。その下に、本文を書きます。"
 
@@ -8983,11 +8983,11 @@ msgstr "順番を前へ"
 msgid "順番を後ろへ"
 msgstr "順番を後ろへ"
 
-#: src/components/admin/PageTextEditor.tsx:152
+#: src/components/admin/PageTextEditor.tsx:154
 msgid "題"
 msgstr "題"
 
-#: src/components/admin/PageTextEditor.tsx:118
+#: src/components/admin/PageTextEditor.tsx:120
 msgid "題と本文の両方を空にして保存すると、もとの文章に戻ります。"
 msgstr "題と本文の両方を空にして保存すると、もとの文章に戻ります。"
 
@@ -8999,7 +8999,7 @@ msgstr "題を入力"
 msgid "顔・指紋・ロック番号で確認"
 msgstr "顔・指紋・ロック番号で確認"
 
-#: src/components/auth/LoginFlow.tsx:122
+#: src/components/auth/LoginFlow.tsx:149
 msgid "顔・指紋でログイン"
 msgstr "顔・指紋でログイン"
 
