@@ -57,8 +57,20 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
     else keep(current ?? before);
     // The checked course line still ends where the stop was: it is not the line a person checked any more.
     if (!failed && current && saved.id && saved.updatedAt && lineNoLongerChecked(saved, key, before, current)) {
-      const res = await outcome(api.admin.routes({ id: saved.id }).patch({ updatedAt: saved.updatedAt, lineVerified: false }));
+      const clear = (updatedAt: string) => outcome(api.admin.routes({ id: saved.id! }).patch({ updatedAt, lineVerified: false }));
+      let res = await clear(saved.updatedAt);
+      // Someone saved the course since this page opened: only the tick is cleared, so it is safe on their version too.
+      if (!res.ok) {
+        const now = await outcome(api.admin.routes({ id: saved.id }).get());
+        if (now.ok) res = await clear((now.data as unknown as { route: { updatedAt: string } }).route.updatedAt);
+      }
       if (res.ok) setSaved((s) => ({ ...s, lineVerified: false, updatedAt: res.data.route.updatedAt }));
+      else {
+        // The stop is saved but the line still says checked: never hide that behind a 保存しました.
+        showToast({ kind: "error", text: messages[res.key] });
+        setBusy(false);
+        return;
+      }
     }
     showToast(toast);
     setBusy(false);
