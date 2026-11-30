@@ -224,6 +224,10 @@ export function ProfileSettings({
           <span className="text-lg font-bold">{t`ログインの方法`}</span>
           <ChevronIcon />
         </Link>
+        <Link href="/settings/devices" className={`mx-4 flex items-center justify-between rounded-lg bg-surface ${rowBox}`}>
+          <span className="text-lg font-bold">{t`ログイン中の端末`}</span>
+          <ChevronIcon />
+        </Link>
       </section>
 
       {deletionDueAt ? null : (

@@ -37,7 +37,7 @@ export function authRoutes(getServices: () => AuthServices, opts: RouteOptions) 
     )
     .post(
       "/otp/verify",
-      async ({ body, set }) => {
+      async ({ body, headers, set }) => {
         // Name and origin are only used if this code creates the account (register); login just omits them.
         let profile: NewAccountProfile | undefined;
         if (body.profile) {
@@ -48,7 +48,7 @@ export function authRoutes(getServices: () => AuthServices, opts: RouteOptions) 
         const result = await getServices().otp.verify(body.email, body.code, profile);
         // One answer for wrong, expired, used, locked or unknown.
         if (!result.ok) return fail(set, 401, "invalid_code");
-        await http.startSession(set, result.user);
+        await http.startSession(set, result.user, { userAgent: headers["user-agent"] });
         return { ok: true as const, user: result.user };
       },
       {
@@ -165,5 +165,34 @@ export function authRoutes(getServices: () => AuthServices, opts: RouteOptions) 
       }
       set.headers["set-cookie"] = http.clearCookie();
       return { ok: true as const };
-    });
+    })
+    // The device list in settings (audit 41): every device signed in to this account, so a lost phone can be signed out.
+    // Only the caller's own sessions: an id of someone else's is 404, like one that is gone.
+    .get(
+      "/sessions",
+      async ({ user, authSession }) => ({
+        ok: true as const,
+        sessions: (await getServices().session.list(user.id)).map((s) => ({ id: s.id, label: s.deviceLabel, lastSeenAt: s.lastSeenAt.toISOString(), current: s.id === authSession.id })),
+      }),
+      { auth: "me.manage" },
+    )
+    // Signing out another device needs a fresh login step, like removing a passkey: a stolen session cannot throw the owner out.
+    .delete(
+      "/sessions/:id",
+      async ({ user, params, set }) => {
+        if (!(await getServices().session.endOne(user.id, params.id))) return fail(set, 404, "not_found");
+        await http.auditStaff(user, "session.logout");
+        return { ok: true as const };
+      },
+      { auth: "me.sensitive", rateLimit: { sessionEndUser: "user.id" }, params: t.Object({ id: t.String({ format: "uuid" }) }) },
+    )
+    .delete(
+      "/sessions",
+      async ({ user, authSession }) => {
+        await getServices().session.endOthers(user.id, authSession.id);
+        await http.auditStaff(user, "session.logout");
+        return { ok: true as const };
+      },
+      { auth: "me.sensitive", rateLimit: { sessionEndUser: "user.id" } },
+    );
 }

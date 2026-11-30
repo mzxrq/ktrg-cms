@@ -111,6 +111,9 @@ export const sessions = pgTable(
     rotatedAt: timestamp("rotated_at", { withTimezone: true }).notNull().defaultNow(),
     // The token before that, until the new one is first used: a reply lost on a weak signal must not sign anyone out.
     previousTokenHash: text("previous_token_hash"),
+    // A short name for the device ("iPhone · Safari"), worked out from the browser when the session started: the device list
+    // in settings (audit 41). Never the raw user agent. Null for sessions from before it, or a browser it cannot tell.
+    deviceLabel: text("device_label"),
   },
   (t) => [index("sessions_user_id_idx").on(t.userId), index("sessions_previous_token_idx").on(t.previousTokenHash)],
 );

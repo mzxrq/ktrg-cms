@@ -14,12 +14,26 @@ export function createMemorySessionStore(users: Map<string, AuthUser>) {
     staffCheckedUntil: Date | null;
     rotatedAt: Date;
     previousTokenHash: string | null;
+    deviceLabel: string | null;
   }[] = [];
   let nextId = 1;
 
   const store: SessionStore = {
-    async create({ userId, tokenHash, expiresAt, absoluteExpiresAt, now, lastLoginAt, staffCheckedUntil }) {
-      rows.push({ id: `s${nextId++}`, userId, tokenHash, expiresAt, absoluteExpiresAt, lastSeenAt: now, lastLoginAt, staffCheckedUntil, rotatedAt: now, previousTokenHash: null });
+    async create({ userId, tokenHash, expiresAt, absoluteExpiresAt, now, lastLoginAt, staffCheckedUntil, deviceLabel }) {
+      // UUIDs, as the database gives: the routes take session ids as UUIDs.
+      rows.push({ id: `00000000-0000-4000-8000-${String(nextId++).padStart(12, "0")}`, userId, tokenHash, expiresAt, absoluteExpiresAt, lastSeenAt: now, lastLoginAt, staffCheckedUntil, rotatedAt: now, previousTokenHash: null, deviceLabel });
+    },
+    async list(userId, now) {
+      return rows
+        .filter((r) => r.userId === userId && r.expiresAt > now && r.absoluteExpiresAt > now)
+        .sort((a, b) => b.lastSeenAt.getTime() - a.lastSeenAt.getTime())
+        .map(({ id, deviceLabel, lastSeenAt }) => ({ id, deviceLabel, lastSeenAt }));
+    },
+    async removeOne(userId, sessionId) {
+      const i = rows.findIndex((r) => r.id === sessionId && r.userId === userId);
+      if (i < 0) return false;
+      rows.splice(i, 1);
+      return true;
     },
     async find(tokenHash) {
       const row = rows.find((r) => r.tokenHash === tokenHash || r.previousTokenHash === tokenHash);

@@ -262,6 +262,26 @@ export async function removePasskey(id: string): Promise<AuthResult> {
   }
 }
 
+/** Sign out one device of this account (the device list). Needs a fresh login step: use it through useReauth's guard. */
+export async function endSession(id: string): Promise<AuthResult> {
+  try {
+    const res = await api.auth.sessions({ id }).delete();
+    return res.error ? fail(apiFailure(res.error)) : done;
+  } catch {
+    return fail("network");
+  }
+}
+
+/** Sign out every other device of this account; this one stays. Needs a fresh login step. */
+export async function endOtherSessions(): Promise<AuthResult> {
+  try {
+    const res = await api.auth.sessions.delete();
+    return res.error ? fail(apiFailure(res.error)) : done;
+  } catch {
+    return fail("network");
+  }
+}
+
 // ---- Fresh login: "confirm it is you again" before a sensitive action -----------------------------------------
 
 /** Confirm with the phone's face, fingerprint or lock code (a passkey the account already holds). */

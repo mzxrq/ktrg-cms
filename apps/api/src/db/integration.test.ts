@@ -241,6 +241,24 @@ describe.skipIf(!url)("Drizzle stores on real PostgreSQL", () => {
   });
 
   describe("session store", () => {
+    test("the device list: own live sessions with their names, newest first; one is ended only by its owner", async () => {
+      const user = await newUser("devices");
+      const other = await newUser("devices-other");
+      const now = new Date();
+      const later = new Date(now.getTime() + 86_400_000);
+      const make = (userId: string, deviceLabel: string | null, at: Date, expiresAt = later) =>
+        sessions.create({ userId, tokenHash: randomBytes(32).toString("hex"), expiresAt, absoluteExpiresAt: later, now: at, lastLoginAt: at, staffCheckedUntil: null, deviceLabel });
+      await make(user.id, "iPhone · Safari", new Date(now.getTime() - 60_000));
+      await make(user.id, "Windows · Edge", now);
+      await make(user.id, "old", now, new Date(now.getTime() - 1000)); // expired: not listed
+      await make(other.id, "someone else", now);
+      const list = await sessions.list(user.id, now);
+      expect(list.map((s) => s.deviceLabel)).toEqual(["Windows · Edge", "iPhone · Safari"]);
+      expect(await sessions.removeOne(other.id, list[0]!.id)).toBe(false); // not theirs
+      expect(await sessions.removeOne(user.id, list[0]!.id)).toBe(true);
+      expect((await sessions.list(user.id, now)).map((s) => s.deviceLabel)).toEqual(["iPhone · Safari"]);
+    });
+
     test("create, find (with the user), touch, remove", async () => {
       const user = await newUser("session");
       const tokenHash = randomBytes(32).toString("hex");
@@ -248,7 +266,7 @@ describe.skipIf(!url)("Drizzle stores on real PostgreSQL", () => {
       const expiresAt = new Date(now.getTime() + 14 * 86_400_000);
       const absoluteExpiresAt = new Date(now.getTime() + 30 * 86_400_000);
 
-      await sessions.create({ userId: user.id, tokenHash, expiresAt, absoluteExpiresAt, now, lastLoginAt: now, staffCheckedUntil: null });
+      await sessions.create({ userId: user.id, tokenHash, expiresAt, absoluteExpiresAt, now, lastLoginAt: now, staffCheckedUntil: null, deviceLabel: null });
       const found = await sessions.find(tokenHash);
       expect(found?.user).toEqual({ ...user, restricted: false });
       expect(found?.session.absoluteExpiresAt.getTime()).toBe(absoluteExpiresAt.getTime());
@@ -292,7 +310,7 @@ describe.skipIf(!url)("Drizzle stores on real PostgreSQL", () => {
     test("deleting a user removes their sessions", async () => {
       const user = await newUser("session-cascade");
       const tokenHash = randomBytes(32).toString("hex");
-      await sessions.create({ userId: user.id, tokenHash, expiresAt: future(), absoluteExpiresAt: future(), now: new Date(), lastLoginAt: new Date(), staffCheckedUntil: null });
+      await sessions.create({ userId: user.id, tokenHash, expiresAt: future(), absoluteExpiresAt: future(), now: new Date(), lastLoginAt: new Date(), staffCheckedUntil: null, deviceLabel: null });
       await db.delete(users).where(inArray(users.id, [user.id]));
       expect(await sessions.find(tokenHash)).toBeNull();
     });
@@ -1755,7 +1773,7 @@ describe.skipIf(!url)("banners and role changes on real PostgreSQL", () => {
     const target = await otp.findOrCreateUser(`${tag}-target@example.test`);
     const at = new Date();
     for (const userId of [admin.id, target.id]) {
-      await sessionStore.create({ userId, tokenHash: randomUUID(), expiresAt: new Date(at.getTime() + 60_000), absoluteExpiresAt: new Date(at.getTime() + 60_000), now: at, lastLoginAt: at, staffCheckedUntil: null });
+      await sessionStore.create({ userId, tokenHash: randomUUID(), expiresAt: new Date(at.getTime() + 60_000), absoluteExpiresAt: new Date(at.getTime() + 60_000), now: at, lastLoginAt: at, staffCheckedUntil: null, deviceLabel: null });
     }
     const before = (await userStore.get(target.id))!;
     const changed = await userStore.setRole(admin.id, target.id, before.updatedAt, "admin");

@@ -50,6 +50,8 @@ export const AUTH_LIMITS = {
   ssoCallbackIp: { name: "sso-callback-ip", limit: 30, windowMs: 15 * MINUTE },
   // Keyed by user id: removing a linked account.
   ssoUnlinkUser: { name: "sso-unlink-user", limit: 10, windowMs: 15 * MINUTE },
+  // Keyed by user id: signing out devices from the device list.
+  sessionEndUser: { name: "session-end-user", limit: 20, windowMs: 15 * MINUTE },
   // Keyed by user id: the app asks about once a day, so this only stops a loop.
   sessionRotateUser: { name: "session-rotate-user", limit: 30, windowMs: 60 * MINUTE },
   // Keyed by user id: renaming passkeys.

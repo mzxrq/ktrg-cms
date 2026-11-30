@@ -33,13 +33,13 @@ export function passwordRoutes(getServices: () => PasswordServices, opts: RouteO
       // password; the emailed number and passkeys still work, so a stranger cannot lock the owner out.
       .post(
         "/login",
-        async ({ body, set }) => {
+        async ({ body, headers, set }) => {
           const user = await getServices().passwords.login(body.email, body.password);
           // One answer for a wrong password, an unknown address, no password set and a staff account.
           if (!user) return fail(set, 401, "invalid_login");
           // Not fresh: a stolen password alone must not reach the steps that need a fresh login (changing the password,
           // adding a passkey, deleting the account). Those still ask for the mailbox or a passkey.
-          await http.startSession(set, user, { fresh: false });
+          await http.startSession(set, user, { fresh: false, userAgent: headers["user-agent"] });
           return { ok: true as const, user };
         },
         {

@@ -561,6 +561,13 @@
       "when": 1795675715798,
       "tag": "0079_cool_sage",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1796018286965,
+      "tag": "0080_abandoned_sentinels",
+      "breakpoints": true
     }
   ]
 }

@@ -112,7 +112,7 @@ export function ssoRoutes(getServices: () => SsoServices, opts: RouteOptions & {
             const result = await sso.login(flow.provider, claims, flow.locale);
             if (!result.ok) return failed(result.error);
             // A full login, like a passkey: the provider checked the person just now.
-            await http.startSession(set, result.user);
+            await http.startSession(set, result.user, { userAgent: headers["user-agent"] });
             // A new account meets the set-up screen first, as after any sign-up, then goes where it was going.
             return back(result.created ? `/welcome?next=${encodeURIComponent(flow.returnTo)}` : flow.returnTo);
           }

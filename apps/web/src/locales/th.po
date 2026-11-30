@@ -774,7 +774,7 @@ msgstr ""
 msgid "3つ目"
 msgstr ""
 
-#: src/components/ProfileSettings.tsx:287
+#: src/components/ProfileSettings.tsx:291
 msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 msgstr ""
 
@@ -969,7 +969,7 @@ msgstr ""
 msgid "アカウント"
 msgstr ""
 
-#: src/components/ProfileSettings.tsx:233
+#: src/components/ProfileSettings.tsx:237
 msgid "アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。"
 msgstr ""
 
@@ -982,7 +982,7 @@ msgid "アカウントの制限・削除"
 msgstr ""
 
 #: src/components/admin/UserActions.tsx:97
-#: src/components/ProfileSettings.tsx:231
+#: src/components/ProfileSettings.tsx:235
 msgid "アカウントの削除"
 msgstr ""
 
@@ -990,11 +990,11 @@ msgstr ""
 msgid "アカウントの削除を予定しています"
 msgstr ""
 
-#: src/components/ProfileSettings.tsx:284
+#: src/components/ProfileSettings.tsx:288
 msgid "アカウントを削除しますか？"
 msgstr ""
 
-#: src/components/ProfileSettings.tsx:235
+#: src/components/ProfileSettings.tsx:239
 msgid "アカウントを削除する"
 msgstr ""
 
@@ -1246,7 +1246,7 @@ msgstr ""
 
 #: src/components/auth/RegisterFlow.tsx:73
 #: src/components/ProfileSettings.tsx:148
-#: src/components/ProfileSettings.tsx:258
+#: src/components/ProfileSettings.tsx:262
 #: src/components/settings/WelcomeFlow.tsx:152
 msgid "お名前"
 msgstr ""
@@ -1364,7 +1364,7 @@ msgid "カフェ・喫茶"
 msgstr ""
 
 #: src/components/OfflinePack.tsx:105
-#: src/components/ProfileSettings.tsx:293
+#: src/components/ProfileSettings.tsx:297
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:245
 msgid "キャンセル"
@@ -1728,6 +1728,10 @@ msgstr ""
 msgid "このアカウントでは、顔・指紋のログインをまだ使っていません。"
 msgstr ""
 
+#: src/app/(public)/settings/devices/page.tsx:31
+msgid "このアカウントでログインしている端末の一覧です。見覚えのない端末や紛失した端末はログアウトできます。"
+msgstr ""
+
 #: src/components/useErrorMessages.ts:43
 msgid "このアカウントはすでに別のアカウントと連携されています。"
 msgstr ""
@@ -2015,6 +2019,10 @@ msgstr ""
 
 #: src/app/(public)/grading/page.tsx:143
 msgid "この目安は、長野県の「信州 山のグレーディング」を参考にしています。"
+msgstr ""
+
+#: src/components/settings/DeviceList.tsx:71
+msgid "この端末"
 msgstr ""
 
 #: src/components/useStampMessages.ts:13
@@ -3266,6 +3274,7 @@ msgstr ""
 
 #: src/app/(public)/profile/page.tsx:15
 #: src/app/(public)/profile/page.tsx:26
+#: src/app/(public)/settings/devices/page.tsx:23
 #: src/app/(public)/settings/passkeys/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:105
 #: src/components/ProfileCard.tsx:42
@@ -3934,8 +3943,14 @@ msgid "ルート線を引くと自動で入力されます。"
 msgstr ""
 
 #: src/components/admin/AdminProfileMenu.tsx:146
+#: src/components/settings/DeviceList.tsx:55
+#: src/components/settings/DeviceList.tsx:77
 #: src/components/SiteHeader.tsx:395
 msgid "ログアウト"
+msgstr ""
+
+#: src/components/settings/DeviceList.tsx:90
+msgid "ログアウトしました。"
 msgstr ""
 
 #: src/components/SiteHeader.tsx:182
@@ -3992,6 +4007,12 @@ msgstr ""
 
 #: src/components/useErrorMessages.ts:39
 msgid "ログインを確認できませんでした。時間切れか、別のブラウザで開かれた可能性があります。もう一度お試しください。"
+msgstr ""
+
+#: src/app/(public)/settings/devices/page.tsx:12
+#: src/app/(public)/settings/devices/page.tsx:26
+#: src/components/ProfileSettings.tsx:228
+msgid "ログイン中の端末"
 msgstr ""
 
 #: src/components/StampOutbox.tsx:131
@@ -4201,6 +4222,10 @@ msgstr ""
 msgid "他にログイン方法がないため削除できません。先にメールアドレス、または別の端末の顔・指紋認証を登録してください。"
 msgstr ""
 
+#: src/components/settings/DeviceList.tsx:85
+msgid "他のすべての端末からログアウト"
+msgstr ""
+
 #. placeholder {0}: spot.stampedHere.map((p) => (locale === "ja" ? p.nameJa : (p.nameEn ?? p.nameJa))).join(locale === "ja" ? "、" : ", ")
 #: src/components/SpotSheet.tsx:99
 msgid "他の獲得できるスタンプ：{0}"
@@ -4375,7 +4400,7 @@ msgstr ""
 #: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/FuriganaWords.tsx:151
 #: src/components/admin/PageTextEditor.tsx:104
-#: src/components/ProfileSettings.tsx:263
+#: src/components/ProfileSettings.tsx:267
 msgid "保存"
 msgstr ""
 
@@ -4803,6 +4828,11 @@ msgstr ""
 msgid "最終スタンプ：{when}"
 msgstr ""
 
+#. placeholder {0}: formatUpdated(locale, d.lastSeenAt)
+#: src/components/settings/DeviceList.tsx:73
+msgid "最終利用：{0}"
+msgstr ""
+
 #: src/components/pages/PageViews.tsx:158
 msgid "最終更新"
 msgstr ""
@@ -5164,11 +5194,11 @@ msgstr ""
 msgid "削除を取り消す"
 msgstr ""
 
-#: src/components/ProfileSettings.tsx:290
+#: src/components/ProfileSettings.tsx:294
 msgid "削除を申請"
 msgstr ""
 
-#: src/components/ProfileSettings.tsx:286
+#: src/components/ProfileSettings.tsx:290
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr ""
 
@@ -8425,6 +8455,7 @@ msgstr ""
 #: src/components/admin/one-map/OneMap.tsx:335
 #: src/components/admin/one-map/OneMapCourseEditor.tsx:42
 #: src/components/admin/VideoHistory.tsx:34
+#: src/components/settings/DeviceList.tsx:59
 msgid "読み込み中…"
 msgstr ""
 
@@ -8797,6 +8828,10 @@ msgstr ""
 msgid "選択・移動"
 msgstr ""
 
+#: src/components/settings/DeviceList.tsx:55
+msgid "選択した端末からログアウトしますか？"
+msgstr ""
+
 #: src/components/admin/map-editor/PlaceList.tsx:174
 msgid "選択してください"
 msgstr ""
@@ -8876,7 +8911,7 @@ msgstr ""
 #: src/components/navigation/NavFarCard.tsx:126
 #: src/components/navigation/NavigationHud.tsx:282
 #: src/components/navigation/NavTargetPicker.tsx:90
-#: src/components/ProfileSettings.tsx:273
+#: src/components/ProfileSettings.tsx:277
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:326

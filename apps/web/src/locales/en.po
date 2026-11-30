@@ -768,7 +768,7 @@ msgstr "3D view"
 msgid "3つ目"
 msgstr "Third"
 
-#: src/components/ProfileSettings.tsx:287
+#: src/components/ProfileSettings.tsx:291
 msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 msgstr "You can log in and cancel within 3 days. After 3 days, this cannot be undone."
 
@@ -963,7 +963,7 @@ msgstr "Outdoor"
 msgid "アカウント"
 msgstr "Account"
 
-#: src/components/ProfileSettings.tsx:233
+#: src/components/ProfileSettings.tsx:237
 msgid "アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。"
 msgstr "This erases your account and your records, such as collected stamps. You can cancel within 3 days of asking."
 
@@ -976,7 +976,7 @@ msgid "アカウントの制限・削除"
 msgstr "Restrict or delete the account"
 
 #: src/components/admin/UserActions.tsx:97
-#: src/components/ProfileSettings.tsx:231
+#: src/components/ProfileSettings.tsx:235
 msgid "アカウントの削除"
 msgstr "Delete account"
 
@@ -984,11 +984,11 @@ msgstr "Delete account"
 msgid "アカウントの削除を予定しています"
 msgstr "Account scheduled for deletion"
 
-#: src/components/ProfileSettings.tsx:284
+#: src/components/ProfileSettings.tsx:288
 msgid "アカウントを削除しますか？"
 msgstr "Delete your account?"
 
-#: src/components/ProfileSettings.tsx:235
+#: src/components/ProfileSettings.tsx:239
 msgid "アカウントを削除する"
 msgstr "Delete account"
 
@@ -1240,7 +1240,7 @@ msgstr "Where from"
 
 #: src/components/auth/RegisterFlow.tsx:73
 #: src/components/ProfileSettings.tsx:148
-#: src/components/ProfileSettings.tsx:258
+#: src/components/ProfileSettings.tsx:262
 #: src/components/settings/WelcomeFlow.tsx:152
 msgid "お名前"
 msgstr "Your name"
@@ -1358,7 +1358,7 @@ msgid "カフェ・喫茶"
 msgstr "Cafe"
 
 #: src/components/OfflinePack.tsx:105
-#: src/components/ProfileSettings.tsx:293
+#: src/components/ProfileSettings.tsx:297
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:245
 msgid "キャンセル"
@@ -1722,6 +1722,10 @@ msgstr "This GPX file has no track with elevation data, or it does not match the
 msgid "このアカウントでは、顔・指紋のログインをまだ使っていません。"
 msgstr "This account does not use face or fingerprint login yet."
 
+#: src/app/(public)/settings/devices/page.tsx:31
+msgid "このアカウントでログインしている端末の一覧です。見覚えのない端末や紛失した端末はログアウトできます。"
+msgstr "Devices currently logged in to your account. Log out any device you lost or don't recognize."
+
 #: src/components/useErrorMessages.ts:43
 msgid "このアカウントはすでに別のアカウントと連携されています。"
 msgstr "This account is already linked to another user."
@@ -2010,6 +2014,10 @@ msgstr "There are no records for this period yet."
 #: src/app/(public)/grading/page.tsx:143
 msgid "この目安は、長野県の「信州 山のグレーディング」を参考にしています。"
 msgstr "These guidelines are based on Nagano Prefecture's Shinshu Mountain Grading system."
+
+#: src/components/settings/DeviceList.tsx:71
+msgid "この端末"
+msgstr "This device"
 
 #: src/components/useStampMessages.ts:13
 msgid "この端末・ブラウザでは位置情報を利用できません。"
@@ -3260,6 +3268,7 @@ msgstr "Blog"
 
 #: src/app/(public)/profile/page.tsx:15
 #: src/app/(public)/profile/page.tsx:26
+#: src/app/(public)/settings/devices/page.tsx:23
 #: src/app/(public)/settings/passkeys/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:105
 #: src/components/ProfileCard.tsx:42
@@ -3928,9 +3937,15 @@ msgid "ルート線を引くと自動で入力されます。"
 msgstr "Filled automatically once a route line is drawn."
 
 #: src/components/admin/AdminProfileMenu.tsx:146
+#: src/components/settings/DeviceList.tsx:55
+#: src/components/settings/DeviceList.tsx:77
 #: src/components/SiteHeader.tsx:395
 msgid "ログアウト"
 msgstr "Log out"
+
+#: src/components/settings/DeviceList.tsx:90
+msgid "ログアウトしました。"
+msgstr "Device logged out."
 
 #: src/components/SiteHeader.tsx:182
 msgid "ログアウトしますか？"
@@ -3987,6 +4002,12 @@ msgstr "Your session has expired. Please sign in again."
 #: src/components/useErrorMessages.ts:39
 msgid "ログインを確認できませんでした。時間切れか、別のブラウザで開かれた可能性があります。もう一度お試しください。"
 msgstr "We couldn't verify your sign-in. It may have timed out or opened in a different browser. Please try again."
+
+#: src/app/(public)/settings/devices/page.tsx:12
+#: src/app/(public)/settings/devices/page.tsx:26
+#: src/components/ProfileSettings.tsx:228
+msgid "ログイン中の端末"
+msgstr "Logged-in devices"
 
 #: src/components/StampOutbox.tsx:131
 msgid "ログイン前に押したスタンプがあります"
@@ -4195,6 +4216,10 @@ msgstr "Do not show this again"
 msgid "他にログイン方法がないため削除できません。先にメールアドレス、または別の端末の顔・指紋認証を登録してください。"
 msgstr "You can't remove your only sign-in method. Please add an email or face/fingerprint sign-in on another device first."
 
+#: src/components/settings/DeviceList.tsx:85
+msgid "他のすべての端末からログアウト"
+msgstr "Log out of all other devices"
+
 #. placeholder {0}: spot.stampedHere.map((p) => (locale === "ja" ? p.nameJa : (p.nameEn ?? p.nameJa))).join(locale === "ja" ? "、" : ", ")
 #: src/components/SpotSheet.tsx:99
 msgid "他の獲得できるスタンプ：{0}"
@@ -4369,7 +4394,7 @@ msgstr "For example, for a 4-hour, 8 km course with 500 m of ascent and 500 m of
 #: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/FuriganaWords.tsx:151
 #: src/components/admin/PageTextEditor.tsx:104
-#: src/components/ProfileSettings.tsx:263
+#: src/components/ProfileSettings.tsx:267
 msgid "保存"
 msgstr "Save"
 
@@ -4797,6 +4822,11 @@ msgstr "Minimized"
 msgid "最終スタンプ：{when}"
 msgstr "Last collected: {when}"
 
+#. placeholder {0}: formatUpdated(locale, d.lastSeenAt)
+#: src/components/settings/DeviceList.tsx:73
+msgid "最終利用：{0}"
+msgstr "Last used: {0}"
+
 #: src/components/pages/PageViews.tsx:158
 msgid "最終更新"
 msgstr "Last updated"
@@ -5158,11 +5188,11 @@ msgstr "Cancel the scheduled deletion"
 msgid "削除を取り消す"
 msgstr "Cancel deletion"
 
-#: src/components/ProfileSettings.tsx:290
+#: src/components/ProfileSettings.tsx:294
 msgid "削除を申請"
 msgstr "Request deletion"
 
-#: src/components/ProfileSettings.tsx:286
+#: src/components/ProfileSettings.tsx:290
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr "Requesting deletion will permanently delete your account and all records, including collected stamps, in 3 days."
 
@@ -8419,6 +8449,7 @@ msgstr "Loading"
 #: src/components/admin/one-map/OneMap.tsx:335
 #: src/components/admin/one-map/OneMapCourseEditor.tsx:42
 #: src/components/admin/VideoHistory.tsx:34
+#: src/components/settings/DeviceList.tsx:59
 msgid "読み込み中…"
 msgstr "Loading…"
 
@@ -8791,6 +8822,10 @@ msgstr "Please choose"
 msgid "選択・移動"
 msgstr "Select & move"
 
+#: src/components/settings/DeviceList.tsx:55
+msgid "選択した端末からログアウトしますか？"
+msgstr "Log out of the selected device?"
+
 #: src/components/admin/map-editor/PlaceList.tsx:174
 msgid "選択してください"
 msgstr "Select"
@@ -8870,7 +8905,7 @@ msgstr "Friday"
 #: src/components/navigation/NavFarCard.tsx:126
 #: src/components/navigation/NavigationHud.tsx:282
 #: src/components/navigation/NavTargetPicker.tsx:90
-#: src/components/ProfileSettings.tsx:273
+#: src/components/ProfileSettings.tsx:277
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:326

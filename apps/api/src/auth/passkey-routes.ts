@@ -184,7 +184,7 @@ export function passkeyRoutes(getServices: () => PasskeyServices, opts: RouteOpt
       // Sign-up step 3: a good passkey creates the account (with the name and origin given) and logs it in.
       .post(
         "/signup/verify",
-        async ({ body, set }) => {
+        async ({ body, headers, set }) => {
           // Checked before the passkey is spent: a bad name should not burn the challenge.
           const displayName = normalizeDisplayName(body.profile.displayName);
           if (!displayName) return fail(set, 400, "invalid_display_name");
@@ -194,7 +194,7 @@ export function passkeyRoutes(getServices: () => PasskeyServices, opts: RouteOpt
             { displayName, ...signupOrigin(body.profile), locale: body.profile.locale ?? "ja" },
           );
           if (!result.ok) return fail(set, 400, "registration_failed");
-          await http.startSession(set, result.user);
+          await http.startSession(set, result.user, { userAgent: headers["user-agent"] });
           return { ok: true as const, user: result.user };
         },
         { body: signupBody, rateLimit: { passkeySignupIp: "ip" } },
@@ -206,7 +206,7 @@ export function passkeyRoutes(getServices: () => PasskeyServices, opts: RouteOpt
       // Login step 3: a good signature starts a session, exactly like the email code does.
       .post(
         "/login/verify",
-        async ({ body, set }) => {
+        async ({ body, headers, set }) => {
           const response = {
             ...body.response,
             response: { ...body.response.response, userHandle: body.response.response.userHandle ?? undefined },
@@ -214,7 +214,7 @@ export function passkeyRoutes(getServices: () => PasskeyServices, opts: RouteOpt
           const result = await getServices().passkeys.verifyLogin(response);
           // One answer for unknown passkey, bad signature, expired or reused challenge.
           if (!result.ok) return fail(set, 401, "login_failed");
-          await http.startSession(set, result.user);
+          await http.startSession(set, result.user, { userAgent: headers["user-agent"] });
           return { ok: true as const, user: result.user };
         },
         { body: t.Object({ response: authenticationResponse }), rateLimit: { passkeyLoginIp: "ip" } },
