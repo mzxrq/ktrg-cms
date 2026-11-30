@@ -11,7 +11,7 @@ import { useOtherI18n } from "./useOtherI18n";
 import { useUnsavedGuard } from "./useUnsavedGuard";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import { errorKeyFromApi, isServerCode } from "@/lib/api-error";
-import type { PageKey, PageLang, PageText } from "@/lib/page-text";
+import { pageShown, pageToSave, type PageKey, type PageLang, type PageText } from "@/lib/page-text";
 import { BlockEditorLoader } from "./BlockEditorLoader";
 import { Field, Section, TextInput, adminTab, adminTabRow } from "./fields";
 import { HomeTextFields } from "./HomeTextFields";
@@ -74,11 +74,13 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
         method: "PUT",
         credentials: "same-origin",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(text),
+        body: JSON.stringify(pageToSave(text, builtIn)),
       });
       const json = await readJson<{ ok?: unknown; error?: unknown }>(res);
       if (res.ok && json?.ok === true) {
-        setDone(text);
+        const shown = pageShown(pageToSave(text, builtIn), builtIn);
+        setText(shown);
+        setDone(shown);
         setVersion(versionFrom(json));
         showToast({ kind: "ok", text: t`保存しました。サイトに反映されています。` });
       } else showToast({ kind: "error", text: messages[json?.ok === false && isServerCode(json.error) ? json.error : errorKeyFromApi(res.status, json)] });
