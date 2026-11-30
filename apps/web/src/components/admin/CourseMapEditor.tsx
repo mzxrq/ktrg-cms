@@ -142,6 +142,16 @@ export function RestoreOffer({ d, initial, locale }: { d: ReturnType<typeof useR
 // ---- the frame around a course being edited: the course page (RouteEditor) and the one map (OneMapCourseEditor) share it ----
 
 /** Asks before removing a waypoint that other courses hold too (removing it takes it off them as well). */
+/**
+ * Deleting a waypoint other places are stamped at (遥拝, or a 閉鎖時のスタンプ地点) leaves those places with no stamp point:
+ * asked first, naming them. True when there are none or the editor agrees.
+ */
+export function useAskStampedRemoval() {
+  const { t } = useLingui();
+  return (name: string, here: string[]) =>
+    here.length === 0 ? Promise.resolve(true) : confirmDialog({ title: t`経由地を削除しますか？`, body: t`「${name}」は、${here.join("、")}のスタンプ獲得地点に設定されています。削除すると、該当スポットのスタンプ獲得地点の設定が解除されます。よろしいですか？`, yes: t`削除` });
+}
+
 export function useConfirmRemoval(
   draft: RouteDraft,
   sharedWith: Record<string, string[]>,
@@ -151,15 +161,18 @@ export function useConfirmRemoval(
   setMessage: (m: { kind: "error"; text: string }) => void,
 ) {
   const { t } = useLingui();
+  const askStamped = useAskStampedRemoval();
   return async (key: string) => {
     const p = draft.places.find((x) => x.key === key);
     if (p?.published) {
       setMessage({ kind: "error", text: t`公開中の経由地は削除できません。先に「非公開にする」を押してください。` });
       return false;
     }
-    const others = p?.id ? sharedWith[p.id] : undefined;
-    if (!p || !others) return true;
+    if (!p) return true;
     const name = locale === "en" && p.nameEn ? p.nameEn : p.nameJa;
+    if (!(await askStamped(name, stampFromChoices(draft.places, key).here))) return false;
+    const others = p.id ? sharedWith[p.id] : undefined;
+    if (!others) return true;
     const where = others.map((r) => routeNames[r]).filter(Boolean).join(locale === "ja" ? "、" : ", ");
     return confirmDialog({ title: t`経由地を削除しますか？`, body: t`「${name}」は他のコース（${where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？`, yes: t`削除` });
   };

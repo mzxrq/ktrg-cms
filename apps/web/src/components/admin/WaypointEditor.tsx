@@ -8,6 +8,7 @@ import { useErrorMessages } from "@/components/useErrorMessages";
 import { api } from "@/lib/api";
 import { outcome } from "@/lib/admin/admin-client";
 import { draftReducer, initialState, type DraftAction, type PlaceDraft, type RouteDraft, stampFromChoices } from "@/lib/admin/route-draft";
+import { useAskStampedRemoval } from "./CourseMapEditor";
 import { draftProblems, lineNoLongerChecked, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
 import { showToast } from "@/lib/admin/toast";
 import { PlacePanel } from "./PlacePanel";
@@ -32,6 +33,7 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
   const [problems, setProblems] = useState<DraftProblem[]>([]);
 
   const key = initial.places.find((p) => p.id === placeId)!.key;
+  const askStamped = useAskStampedRemoval();
   const number = initial.places.findIndex((p) => p.key === key) + 1;
   const place = state.present.places.find((p) => p.key === key)!;
   const dirty = placeChanged(place, saved.places.find((p) => p.key === key));
@@ -87,7 +89,10 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
   }
 
   async function remove() {
-    if (busy || !(await confirmDialog({ title: t`削除しますか？`, body: deleteWarning, yes: t`削除する` }))) return;
+    if (busy) return;
+    // Places stamped at this waypoint get their own question, naming them; otherwise the usual one.
+    const here = stampFromChoices(saved.places, key).here;
+    if (!(await (here.length > 0 ? askStamped(place.nameJa, here) : confirmDialog({ title: t`削除しますか？`, body: deleteWarning, yes: t`削除する` })))) return;
     setBusy(true);
     const res = await outcome(api.admin.spots({ id: placeId }).delete());
     setBusy(false);

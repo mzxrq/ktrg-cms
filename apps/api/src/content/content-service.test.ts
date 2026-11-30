@@ -220,6 +220,16 @@ describe("places", () => {
     expect(moved.ok && moved.value.positionVerified).toBe(false);
   });
 
+  test("deleting the waypoint a place is stamped at leaves that place with no stamp point (as the database does)", async () => {
+    const r = await route();
+    const mound = await spot(r.id, { lat: 34.3, lng: 135.1, detached: true, stampable: true });
+    const battery = await spot(r.id, { nameJa: "第4砲台跡", lat: 34.2, lng: 135.05 });
+    const linked = await svc.updateSpot(ADMIN, mound.id, mound.updatedAt, { stampSpotId: battery.id });
+    if (!linked.ok) throw new Error(linked.reason);
+    expect((await svc.deleteSpot(ADMIN, battery.id)).ok).toBe(true);
+    expect((await svc.getRoute(r.id))?.spots.find((s) => s.id === mound.id)?.stampSpotId).toBeNull();
+  });
+
   test("遥拝: a place points to a waypoint of its course; visitors get that waypoint once it is published and checked", async () => {
     const r = await route();
     const other = await route({ nameJa: "ほかのコース" });

@@ -601,7 +601,12 @@ msgstr ""
 msgid "「{name}」のスタンプも押しました。"
 msgstr ""
 
-#: src/components/admin/CourseMapEditor.tsx:164
+#. placeholder {0}: here.join("、")
+#: src/components/admin/CourseMapEditor.tsx:152
+msgid "「{name}」は、{0}のスタンプ獲得地点に設定されています。削除すると、該当スポットのスタンプ獲得地点の設定が解除されます。よろしいですか？"
+msgstr ""
+
+#: src/components/admin/CourseMapEditor.tsx:177
 msgid "「{name}」は他のコース（{where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？"
 msgstr ""
 
@@ -4367,7 +4372,7 @@ msgid "例えば、所要時間4時間・距離8km・登り500m・下り500mの�
 msgstr ""
 
 #: src/components/admin/AdminItemForm.tsx:332
-#: src/components/admin/CourseMapEditor.tsx:179
+#: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/FuriganaWords.tsx:151
 #: src/components/admin/PageTextEditor.tsx:104
 #: src/components/ProfileSettings.tsx:263
@@ -4459,7 +4464,7 @@ msgstr ""
 
 #: src/components/admin/useRouteDraft.ts:158
 #: src/components/admin/useRouteDraft.ts:312
-#: src/components/admin/WaypointEditor.tsx:50
+#: src/components/admin/WaypointEditor.tsx:52
 msgid "保存できません。赤く示した項目を直してください。"
 msgstr ""
 
@@ -4486,7 +4491,7 @@ msgid "保存をキャンセルしました。"
 msgstr ""
 
 #: src/components/admin/AdminItemForm.tsx:332
-#: src/components/admin/CourseMapEditor.tsx:179
+#: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/PageTextEditor.tsx:104
 msgid "保存中…"
 msgstr ""
@@ -4498,7 +4503,7 @@ msgid "保存済み"
 msgstr ""
 
 #. placeholder {0}: formatUpdated(locale, d.draft.updatedAt ?? new Date().toISOString())
-#: src/components/admin/CourseMapEditor.tsx:171
+#: src/components/admin/CourseMapEditor.tsx:184
 msgid "保存済み（最終更新：{0}）"
 msgstr ""
 
@@ -4717,7 +4722,7 @@ msgstr ""
 msgid "公開中の経由地は削除できません。先に「経由地」タブで非公開にしてください"
 msgstr ""
 
-#: src/components/admin/CourseMapEditor.tsx:157
+#: src/components/admin/CourseMapEditor.tsx:168
 msgid "公開中の経由地は削除できません。先に「非公開にする」を押してください。"
 msgstr ""
 
@@ -5097,7 +5102,8 @@ msgstr ""
 #: src/components/admin/AdminListTable.tsx:463
 #: src/components/admin/CommentInbox.tsx:143
 #: src/components/admin/CommentInbox.tsx:184
-#: src/components/admin/CourseMapEditor.tsx:164
+#: src/components/admin/CourseMapEditor.tsx:152
+#: src/components/admin/CourseMapEditor.tsx:177
 #: src/components/admin/DuplicateFinder.tsx:85
 #: src/components/admin/fields.tsx:156
 #: src/components/admin/FuriganaWords.tsx:160
@@ -5120,7 +5126,7 @@ msgid "削除したい点をクリックしてください。"
 msgstr ""
 
 #: src/components/admin/UserActions.tsx:127
-#: src/components/admin/WaypointEditor.tsx:95
+#: src/components/admin/WaypointEditor.tsx:100
 msgid "削除しました。"
 msgstr ""
 
@@ -5130,7 +5136,7 @@ msgstr ""
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/RallyEditor.tsx:111
 #: src/components/admin/RouteEditor.tsx:91
-#: src/components/admin/WaypointEditor.tsx:90
+#: src/components/admin/WaypointEditor.tsx:95
 msgid "削除しますか？"
 msgstr ""
 
@@ -5142,7 +5148,7 @@ msgstr ""
 #: src/components/admin/FuriganaWords.tsx:65
 #: src/components/admin/RallyEditor.tsx:111
 #: src/components/admin/RouteEditor.tsx:91
-#: src/components/admin/WaypointEditor.tsx:90
+#: src/components/admin/WaypointEditor.tsx:95
 msgid "削除する"
 msgstr ""
 
@@ -5475,7 +5481,7 @@ msgid "名前なし"
 msgstr ""
 
 #: src/components/admin/useRouteDraft.ts:192
-#: src/components/admin/WaypointEditor.tsx:102
+#: src/components/admin/WaypointEditor.tsx:107
 msgid "名前のない経由地"
 msgstr ""
 
@@ -5514,7 +5520,7 @@ msgstr ""
 msgid "名称付きの地点が{0}か所見つかりました。経由地として追加しますか？"
 msgstr ""
 
-#: src/components/admin/CourseMapEditor.tsx:190
+#: src/components/admin/CourseMapEditor.tsx:203
 msgid "名称未設定の経由地"
 msgstr ""
 
@@ -6616,7 +6622,7 @@ msgstr ""
 msgid "未保存"
 msgstr ""
 
-#: src/components/admin/CourseMapEditor.tsx:171
+#: src/components/admin/CourseMapEditor.tsx:184
 msgid "未保存の変更があります。"
 msgstr ""
 
@@ -7754,7 +7760,8 @@ msgstr ""
 msgid "経由地を公開した"
 msgstr ""
 
-#: src/components/admin/CourseMapEditor.tsx:164
+#: src/components/admin/CourseMapEditor.tsx:152
+#: src/components/admin/CourseMapEditor.tsx:177
 msgid "経由地を削除しますか？"
 msgstr ""
 

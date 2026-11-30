@@ -159,6 +159,8 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
       if (!cur) return "not_found";
       if (stamped.has(id)) return "has_stamps";
       spots.delete(id);
+      // As the database (on delete set null): places stamped at it lose their stamp point.
+      for (const [k, s] of spots) if (s.stampSpotId === id) spots.set(k, { ...s, stampSpotId: null });
       placeRallies.delete(id);
       for (const k of [...shares.keys()]) if (k.startsWith(`${id}|`)) shares.delete(k);
       await audit.record({ actorUserId: actor, action: "spot.delete", targetId: id });
