@@ -7534,7 +7534,7 @@ msgid "管理者が削除を予約しました。7日たつと、アカウント
 msgstr ""
 
 #: src/components/useErrorMessages.ts:75
-msgid "管理者によって予約瀬れた削除はありません。"
+msgid "管理者によって予約された削除はありません。"
 msgstr ""
 
 #: src/components/admin/UserActions.tsx:56
