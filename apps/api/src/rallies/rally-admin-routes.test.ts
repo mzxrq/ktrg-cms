@@ -420,6 +420,21 @@ describe("one rally for its own page", () => {
     expect(rally.places.map((p: Json) => p.id)).toEqual([A1]);
   });
 
+  test("one rally's answer is kept for the time given (each rally its own), and a 404 is never kept", async () => {
+    const s = setup();
+    let courseReads = 0;
+    const counted = { publicRoute: async (id: string) => (courseReads++, content.publicRoute(id)) };
+    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store: s.mem.store }), content: counted as never }), 60_000));
+    for (let i = 0; i < 3; i++) expect((await app.handle(new Request(`http://localhost/api/v1/rallies/${s.mounds.id}`))).status).toBe(200);
+    const once = courseReads;
+    expect(once).toBeGreaterThan(0);
+    expect(courseReads).toBe(once); // built once for three requests
+    await app.handle(new Request(`http://localhost/api/v1/rallies/${s.courses.id}`));
+    expect(courseReads).toBeGreaterThan(once); // another rally is built on its own
+    const missing = "99999999-9999-4999-8999-999999999999";
+    for (let i = 0; i < 2; i++) expect((await app.handle(new Request(`http://localhost/api/v1/rallies/${missing}`))).status).toBe(404);
+  });
+
   test("a draft rally and one that is not there are both 404", async () => {
     const s = setup();
     const draft = s.mem.addRally({ kind: "places", nameJa: "下書き", sortOrder: 3, published: false }, [A1]);

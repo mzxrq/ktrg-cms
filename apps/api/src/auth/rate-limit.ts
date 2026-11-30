@@ -23,6 +23,10 @@ const MINUTE = 60 * 1000;
 export const AUTH_LIMITS = {
   otpRequestEmail: { name: "otp-request-email", limit: 5, windowMs: 15 * MINUTE },
   otpRequestIp: { name: "otp-request-ip", limit: 20, windowMs: 15 * MINUTE },
+  // Per address from anywhere: many machines together can mail one person at most this many codes a day (CLAUDE.md worst
+  // case: code emails used to spam someone), and with 5 guesses a code this caps guessing too. Reaching it stops only the
+  // emailed code for that address, never a passkey or a password.
+  otpRequestEmailDay: { name: "otp-request-email-day", limit: 30, windowMs: 24 * 60 * MINUTE },
   otpVerifyEmail: { name: "otp-verify-email", limit: 10, windowMs: 15 * MINUTE },
   otpVerifyIp: { name: "otp-verify-ip", limit: 30, windowMs: 15 * MINUTE },
   // Password guesses. Each one costs a slow hash, and unlike a mailed number the same password can be tried again and again.
@@ -46,6 +50,8 @@ export const AUTH_LIMITS = {
   ssoCallbackIp: { name: "sso-callback-ip", limit: 30, windowMs: 15 * MINUTE },
   // Keyed by user id: removing a linked account.
   ssoUnlinkUser: { name: "sso-unlink-user", limit: 10, windowMs: 15 * MINUTE },
+  // Keyed by user id: signing out devices from the device list.
+  sessionEndUser: { name: "session-end-user", limit: 20, windowMs: 15 * MINUTE },
   // Keyed by user id: the app asks about once a day, so this only stops a loop.
   sessionRotateUser: { name: "session-rotate-user", limit: 30, windowMs: 60 * MINUTE },
   // Keyed by user id: renaming passkeys.
@@ -86,6 +92,8 @@ export const AUTH_LIMITS = {
   adminLibraryUser: { name: "admin-library-user", limit: 30, windowMs: 15 * MINUTE },
   // Keyed by user id: saving the own profile (language, name, preferences); the settings screen saves as things are changed.
   meProfileUser: { name: "me-profile-user", limit: 30, windowMs: 15 * MINUTE },
+  // Keyed by user id: downloading one's own data reads every stamp and comment; a few a quarter hour is plenty.
+  meExportUser: { name: "me-export-user", limit: 5, windowMs: 15 * MINUTE },
   // Keyed by user id: asking the route-finding service to snap a line to trails. The service has a daily allowance
   // (and may bill beyond it), so a slip or a script cannot use it all up.
   adminRoutingUser: { name: "admin-routing-user", limit: 40, windowMs: 15 * MINUTE },

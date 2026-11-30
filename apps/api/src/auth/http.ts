@@ -1,4 +1,5 @@
 import type { AuditWriter } from "../audit/audit-log";
+import { deviceLabel } from "./device-label";
 import type { ErrorCode } from "../lib/api-errors";
 import { clientIp } from "../lib/client-ip";
 import type { RateLimitResult } from "./rate-limit";
@@ -89,8 +90,9 @@ export function createHttpHelpers(opts: {
     },
 
     /** Start a session for a user who just logged in (email code or passkey) and set its cookie. */
-    async startSession(set: SetLike, user: AuthUser, options?: { fresh?: boolean }): Promise<void> {
-      const { token, expiresAt } = await opts.getSession().create(user, options);
+    /** `userAgent`: the browser's, only to name the device in the device list (deviceLabel); it is not kept. */
+    async startSession(set: SetLike, user: AuthUser, options?: { fresh?: boolean; userAgent?: string }): Promise<void> {
+      const { token, expiresAt } = await opts.getSession().create(user, { fresh: options?.fresh, deviceLabel: deviceLabel(options?.userAgent) });
       set.headers["set-cookie"] = cookieFor(token, expiresAt);
       await auditStaff(user, "session.login");
     },

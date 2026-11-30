@@ -63,6 +63,7 @@ import { noticeList, publicNoticeRoutes } from "./notices/notice-routes";
 import { createDrizzleNoticeStore } from "./notices/notice-store";
 import { postList, publicPostRoutes } from "./posts/post-list";
 import { createDrizzlePostStore } from "./posts/post-store";
+import { exportRoutes } from "./me/export-routes";
 import { meRoutes } from "./me/me-routes";
 import { createDrizzleMeStore } from "./me/me-store";
 import { apiDocs } from "./openapi";
@@ -190,6 +191,7 @@ export function createApp(
     .use(passwordRoutes(getServices, opts))
     .use(ssoRoutes(getServices, opts))
     .use(meRoutes(getServices, opts))
+    .use(exportRoutes(getServices, opts))
     .use(adminContentRoutes(getServices, opts))
     .use(mapOverviewRoutes(getServices, opts))
     .use(publicContentRoutes(() => getServices().content))

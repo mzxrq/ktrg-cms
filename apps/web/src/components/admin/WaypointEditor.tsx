@@ -8,7 +8,8 @@ import { useErrorMessages } from "@/components/useErrorMessages";
 import { api } from "@/lib/api";
 import { outcome } from "@/lib/admin/admin-client";
 import { draftReducer, initialState, type DraftAction, type PlaceDraft, type RouteDraft, stampFromChoices } from "@/lib/admin/route-draft";
-import { draftProblems, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
+import { useAskStampedRemoval } from "./CourseMapEditor";
+import { draftProblems, lineNoLongerChecked, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
 import { showToast } from "@/lib/admin/toast";
 import { PlacePanel } from "./PlacePanel";
 import { PositionMap } from "./PositionMap";
@@ -32,6 +33,7 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
   const [problems, setProblems] = useState<DraftProblem[]>([]);
 
   const key = initial.places.find((p) => p.id === placeId)!.key;
+  const askStamped = useAskStampedRemoval();
   const number = initial.places.findIndex((p) => p.key === key) + 1;
   const place = state.present.places.find((p) => p.key === key)!;
   const dirty = placeChanged(place, saved.places.find((p) => p.key === key));
@@ -55,6 +57,23 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
     // Whatever reached the server before a failure is kept, so the next try has fresh times; what was typed stays on a failure.
     if (failed) setSaved((s) => ({ ...s, places: s.places.map((p) => (p.key === key ? (current ?? before) : p)) }));
     else keep(current ?? before);
+    // The checked course line still ends where the stop was: it is not the line a person checked any more.
+    if (!failed && current && saved.id && saved.updatedAt && lineNoLongerChecked(saved, key, before, current)) {
+      const clear = (updatedAt: string) => outcome(api.admin.routes({ id: saved.id! }).patch({ updatedAt, lineVerified: false }));
+      let res = await clear(saved.updatedAt);
+      // Someone saved the course since this page opened: only the tick is cleared, so it is safe on their version too.
+      if (!res.ok) {
+        const now = await outcome(api.admin.routes({ id: saved.id }).get());
+        if (now.ok) res = await clear((now.data as unknown as { route: { updatedAt: string } }).route.updatedAt);
+      }
+      if (res.ok) setSaved((s) => ({ ...s, lineVerified: false, updatedAt: res.data.route.updatedAt }));
+      else {
+        // The stop is saved but the line still says checked: never hide that behind a 保存しました.
+        showToast({ kind: "error", text: messages[res.key] });
+        setBusy(false);
+        return;
+      }
+    }
     showToast(toast);
     setBusy(false);
   }
@@ -70,7 +89,10 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
   }
 
   async function remove() {
-    if (busy || !(await confirmDialog({ title: t`削除しますか？`, body: deleteWarning, yes: t`削除する` }))) return;
+    if (busy) return;
+    // Places stamped at this waypoint get their own question, naming them; otherwise the usual one.
+    const here = stampFromChoices(saved.places, key).here;
+    if (!(await (here.length > 0 ? askStamped(place.nameJa, here) : confirmDialog({ title: t`削除しますか？`, body: deleteWarning, yes: t`削除する` })))) return;
     setBusy(true);
     const res = await outcome(api.admin.spots({ id: placeId }).delete());
     setBusy(false);

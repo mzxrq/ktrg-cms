@@ -7,11 +7,12 @@ import { createRateLimiter } from "./rate-limit";
 import { createMemoryRateLimitStore } from "./rate-limit-memory-store";
 import { createMemorySessionStore } from "./session-memory-store";
 import { createSessionService } from "./session-service";
-import { appleClientSecret, createSso, decodeFlow, readIdToken, safeReturnTo, ssoProvidersFromEnv, type SsoProvider } from "./sso";
+import { appleClientSecret, createSso, readIdToken, safeReturnTo, ssoProvidersFromEnv, type SsoProvider } from "./sso";
 import { createMemorySsoStore } from "./sso-memory-store";
 import { ssoRoutes } from "./sso-routes";
 import { createSsoService } from "./sso-service";
 import type { AuthUser } from "./user";
+import type { MailMessage } from "../lib/mailer";
 
 const ORIGIN = "https://example.com";
 const alice: AuthUser = { id: "11111111-1111-1111-1111-111111111111", email: "alice@example.com", role: "participant", locale: "en" };
@@ -37,6 +38,7 @@ function setup() {
   const tokenCalls: URLSearchParams[] = [];
   const ssoProviders = createSso({
     appOrigin: ORIGIN,
+    secret: "s".repeat(32),
     now,
     providers: { google: { clientId: "g-id", clientSecret: "g-secret" }, line: { clientId: "l-id", clientSecret: "l-secret" } },
     fetch: async (_url, init) => {
@@ -44,7 +46,9 @@ function setup() {
       return Response.json({ id_token: idToken({ nonce, exp: at.getTime() / 1000 + 600, ...answer }) });
     },
   });
-  const services = { sso: createSsoService({ store: mem.store, adminEmails: new Set(["boss@example.com"]) }), ssoProviders, session, rateLimit, audit: audit.writer };
+  const sent: MailMessage[] = [];
+  const mailer = { send: async (m: MailMessage) => void sent.push(m) };
+  const services = { sso: createSsoService({ store: mem.store, adminEmails: new Set(["boss@example.com"]), mailer }), ssoProviders, session, rateLimit, audit: audit.writer };
   const app = new Elysia({ prefix: "/api/v1" })
     .use(apiBase({ allowedOrigin: () => ORIGIN, log: () => {} }))
     .use(ssoRoutes(() => services, { secureCookies: false, appOrigin: () => ORIGIN }));
@@ -71,14 +75,14 @@ function setup() {
     const start = await call("POST", `/${provider}/${mode}`, { body: { returnTo: o.returnTo }, cookie: o.cookie });
     expect(start.status).toBe(200);
     const flowRaw = cookieValue(start, "ktrg_sso")!;
-    const flow = decodeFlow(flowRaw)!;
+    const flow = ssoProviders.openFlow(flowRaw)!;
     nonce = flow.nonce;
     answer = { iss: ISS[provider], aud: provider === "google" ? "g-id" : "l-id", ...claims };
     const cookie = [o.cookie, `ktrg_sso=${flowRaw}`].filter(Boolean).join("; ");
     return call("GET", `/${provider}/callback?code=the-code&state=${o.state ?? flow.state}`, { cookie });
   }
   const passTime = (ms: number) => (at = new Date(at.getTime() + ms));
-  return { call, cookieFor, cookieValue, roundTrip, users, mem, tokenCalls, passTime, audit, setNonce: (n: string) => (nonce = n) };
+  return { call, cookieFor, cookieValue, roundTrip, users, mem, sent, tokenCalls, passTime, audit, setNonce: (n: string) => (nonce = n), setAnswer: (a: Record<string, unknown>) => (answer = a), openFlow: ssoProviders.openFlow, sealFlow: ssoProviders.sealFlow };
 }
 
 describe("reading the ID token", () => {
@@ -229,10 +233,10 @@ describe("signing in", () => {
   });
 
   test("cancelling at the provider comes back with a calm message", async () => {
-    const { call, cookieValue } = setup();
+    const { call, cookieValue, openFlow } = setup();
     const start = await call("POST", "/google/login", { body: {} });
     const raw = cookieValue(start, "ktrg_sso")!;
-    const res = await call("GET", `/google/callback?error=access_denied&state=${decodeFlow(raw)!.state}`, { cookie: `ktrg_sso=${raw}` });
+    const res = await call("GET", `/google/callback?error=access_denied&state=${openFlow(raw)!.state}`, { cookie: `ktrg_sso=${raw}` });
     expect(res.headers.get("location")).toContain("sso_error=sso_cancelled");
   });
 
@@ -265,12 +269,30 @@ describe("linking to the signed-in account", () => {
   });
 
   test("the callback must come back to the account that started it", async () => {
-    const { call, cookieFor, cookieValue, setNonce } = setup();
+    const { call, cookieFor, cookieValue, setNonce, openFlow } = setup();
     const start = await call("POST", "/google/link", { body: { returnTo: "/settings" }, cookie: await cookieFor(alice) });
     const raw = cookieValue(start, "ktrg_sso")!;
-    setNonce(decodeFlow(raw)!.nonce);
-    const res = await call("GET", `/google/callback?code=c&state=${decodeFlow(raw)!.state}`, { cookie: `${await cookieFor(bob)}; ktrg_sso=${raw}` });
+    setNonce(openFlow(raw)!.nonce);
+    const res = await call("GET", `/google/callback?code=c&state=${openFlow(raw)!.state}`, { cookie: `${await cookieFor(bob)}; ktrg_sso=${raw}` });
     expect(res.headers.get("location")).toContain("sso_error=sso_failed");
+  });
+
+  test("a login flow's cookie rewritten to link is refused; even signed, it does not skip the fresh login", async () => {
+    const { call, cookieFor, cookieValue, setNonce, setAnswer, openFlow, sealFlow, mem } = setup();
+    const stale = await cookieFor(alice, false);
+    const start = await call("POST", "/google/login", { body: {}, cookie: stale });
+    const raw = cookieValue(start, "ktrg_sso")!;
+    const flow = openFlow(raw)!;
+    const asLink = { ...flow, mode: "link" as const, userId: alice.id, returnTo: "/settings" };
+    setNonce(flow.nonce);
+    setAnswer({ iss: ISS.google, aud: "g-id", sub: "G-A" });
+    const callback = (cookie: string) => call("GET", `/google/callback?code=c&state=${flow.state}`, { cookie: `${stale}; ktrg_sso=${cookie}` });
+    // Edited by hand, keeping the old signature: not a flow at all.
+    const edited = `${Buffer.from(JSON.stringify(asLink)).toString("base64url")}.${raw.split(".")[1]}`;
+    expect((await callback(edited)).headers.get("location")).toBe(`${ORIGIN}/login?sso_error=sso_failed`);
+    // Signed with our key (as if it had leaked): the fresh-login check still stops it.
+    expect((await callback(sealFlow(asLink))).headers.get("location")).toBe(`${ORIGIN}/settings?sso_error=reauth_required`);
+    expect(mem.actions).toEqual([]);
   });
 });
 
@@ -306,6 +328,19 @@ describe("linked accounts in settings", () => {
     const alicesId = (await mem.store.list(alice.id))[0]!.id;
     expect((await call("DELETE", `/identities/${alicesId}`, { cookie: await cookieFor(bob) })).status).toBe(404);
     expect(await mem.store.findUser("google", "G-A")).not.toBeNull();
+  });
+
+  test("connecting and disconnecting a provider emails the owner (an account with no email gets none)", async () => {
+    const { roundTrip, call, cookieFor, mem, sent } = setup();
+    await roundTrip("google", "link", { sub: "G-A" }, { cookie: await cookieFor(alice), returnTo: "/settings" });
+    expect(sent.map((m) => [m.to, m.subject])).toEqual([["alice@example.com", "[Katsuragi Shugen] Google connected to your account"]]);
+    await mem.store.link(alice.id, "line", "U-A");
+    const line = (await mem.store.list(alice.id)).find((i) => i.provider === "line")!.id;
+    expect((await call("DELETE", `/identities/${line}`, { cookie: await cookieFor(alice) })).status).toBe(200);
+    expect(sent.at(-1)?.subject).toBe("[Katsuragi Shugen] LINE disconnected from your account");
+    // Bob has no email: nothing is sent, and linking still works
+    await roundTrip("line", "link", { sub: "U-B" }, { cookie: await cookieFor(bob), returnTo: "/settings" });
+    expect(sent).toHaveLength(2);
   });
 
   test("the last way into an account without email or passkey stays; with an email it can go", async () => {

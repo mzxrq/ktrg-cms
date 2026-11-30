@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Elysia, t } from "elysia";
-import { routeKit, type KitServices } from "./route-kit";
+import { networkOf, routeKit, type KitServices } from "./route-kit";
 
 /** Records what each request asked the limiter to count. */
 function setup(trustProxy: boolean) {
@@ -42,4 +42,13 @@ describe("routeKit rate limits", () => {
     await direct.post({ email: "a@example.com" }, { "x-forwarded-for": "1.1.1.1" });
     expect(direct.counted[0]![1]).not.toBe("1.1.1.1");
   });
+});
+
+test("networkOf groups an IP with its neighbours: IPv4 /24, IPv6 /48, the short IPv6 form expanded first", () => {
+  expect(networkOf("203.0.113.7")).toBe("203.0.113.0/24");
+  expect(networkOf("::ffff:203.0.113.7")).toBe("203.0.113.0/24");
+  expect(networkOf("2001:db8:abcd:12::1")).toBe("2001:db8:abcd::/48");
+  expect(networkOf("2001:db8::1")).toBe("2001:db8:0::/48");
+  expect(networkOf("2001:0db8:0001:0002:0:0:0:1")).toBe("2001:db8:1::/48");
+  expect(networkOf("unknown")).toBe("unknown");
 });

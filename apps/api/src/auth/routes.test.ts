@@ -48,6 +48,8 @@ function setup(opts: { secureCookies?: boolean; trustProxy?: boolean } = {}) {
     app.handle(
       new Request(`http://localhost/api/v1/auth/${path}`, { headers: cookie ? { cookie } : {} }),
     );
+  const del = (path: string, cookie?: string) =>
+    app.handle(new Request(`http://localhost/api/v1/auth/${path}`, { method: "DELETE", headers: { origin: "http://localhost", ...(cookie ? { cookie } : {}) } }));
 
   /** Request a code, verify it, and return the response plus the cookie to send back. */
   async function login(emailAddress = "a@example.com") {
@@ -60,6 +62,7 @@ function setup(opts: { secureCookies?: boolean; trustProxy?: boolean } = {}) {
   return {
     post,
     get,
+    del,
     login,
     auditRows: audit.rows,
     codes,
@@ -346,6 +349,17 @@ describe("rate limits", () => {
     void codes;
   });
 
+  test("one network gets at most 30 code emails a day for one address, but cannot lock the owner out", async () => {
+    const { post } = setup({ trustProxy: true });
+    for (let i = 0; i < 30; i++) {
+      expect((await post("otp/request", { email: "victim@example.com" }, undefined, { "x-forwarded-for": `203.0.113.${i + 1}` })).status).toBe(200);
+    }
+    // another machine on the same network (the same /24) is refused too
+    expect((await post("otp/request", { email: "victim@example.com" }, undefined, { "x-forwarded-for": "203.0.113.200" })).status).toBe(429);
+    // the owner, on their own network, still gets a code
+    expect((await post("otp/request", { email: "victim@example.com" }, undefined, { "x-forwarded-for": "198.51.100.1" })).status).toBe(200);
+  });
+
   test("malformed requests are rejected before they count", async () => {
     const { post } = setup();
     for (let i = 0; i < 30; i++) await post("otp/request", { email: "not-an-email" });
@@ -551,5 +565,60 @@ describe("adding an email to a passkey-only account: POST /auth/email/request an
     const res = await t.post("email/request", { email: "b@example.com" }, cookie);
     expect(res.status).toBe(409);
     expect(await res.json()).toEqual({ ok: false, error: "email_in_use" });
+  });
+});
+
+describe("the device list: GET /auth/sessions, DELETE /auth/sessions/:id, DELETE /auth/sessions", () => {
+  const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
+  type List = { sessions: { id: string; label: string | null; current: boolean; lastSeenAt: string }[] };
+  const userOf = (t: ReturnType<typeof setup>, email: string) => [...t.users.values()].find((u) => u.email === email)!;
+  const cookieOf = async (t: ReturnType<typeof setup>, email: string, o: { fresh?: boolean; deviceLabel?: string } = {}) =>
+    `session=${(await t.session.create(userOf(t, email), o)).token}`;
+
+  test("signed out: 401", async () => {
+    const t = setup();
+    expect((await t.get("sessions")).status).toBe(401);
+    expect((await t.del("sessions")).status).toBe(401);
+  });
+
+  test("lists the caller's own devices, named from the browser at sign-in, this one marked; never another person's", async () => {
+    const t = setup();
+    await t.post("otp/request", { email: "a@example.com" });
+    const res = await t.post("otp/verify", { email: "a@example.com", code: t.codes.at(-1) }, undefined, { "user-agent": IPHONE });
+    const phone = res.headers.get("set-cookie")!.split(";")[0]!;
+    t.advanceOtp(61_000);
+    await t.login("b@example.com");
+    const desk = await cookieOf(t, "a@example.com", { deviceLabel: "Windows · Edge" });
+    const list = (await (await t.get("sessions", phone)).json()) as List;
+    expect(list.sessions.map((s) => [s.label, s.current]).sort()).toEqual([["Windows · Edge", false], ["iPhone · Safari", true]]);
+  });
+
+  test("signing out another device: only your own (another person's is 404), and only after a fresh login step", async () => {
+    const t = setup();
+    await t.login("a@example.com");
+    t.advanceOtp(61_000);
+    await t.login("b@example.com");
+    const mine = await cookieOf(t, "a@example.com");
+    const other = await cookieOf(t, "a@example.com", { deviceLabel: "Android · Chrome" });
+    const bobs = await cookieOf(t, "b@example.com");
+    const otherId = ((await (await t.get("sessions", other)).json()) as List).sessions.find((s) => s.current)!.id;
+    // Bob cannot sign out Alice's device
+    expect((await t.del(`sessions/${otherId}`, bobs)).status).toBe(404);
+    // a session without a recent login must check again first
+    const stale = await cookieOf(t, "a@example.com", { fresh: false });
+    expect((await t.del(`sessions/${otherId}`, stale)).status).toBe(403);
+    expect((await t.del(`sessions/${otherId}`, mine)).status).toBe(200);
+    expect((await t.get("sessions", other)).status).toBe(401); // that device is signed out
+    expect((await t.get("sessions", mine)).status).toBe(200);
+  });
+
+  test("signing out every other device keeps this one", async () => {
+    const t = setup();
+    await t.login("a@example.com");
+    const mine = await cookieOf(t, "a@example.com");
+    const other = await cookieOf(t, "a@example.com");
+    expect((await t.del("sessions", mine)).status).toBe(200);
+    expect((await t.get("sessions", other)).status).toBe(401);
+    expect(((await (await t.get("sessions", mine)).json()) as List).sessions.map((s) => s.current)).toEqual([true]);
   });
 });

@@ -36,7 +36,12 @@ export interface SessionStore {
     now: Date;
     lastLoginAt: Date;
     staffCheckedUntil: Date | null;
+    deviceLabel: string | null;
   }): Promise<void>;
+  /** This account's sessions still alive at `now`, most recently used first: the device list. */
+  list(userId: string, now: Date): Promise<{ id: string; deviceLabel: string | null; lastSeenAt: Date }[]>;
+  /** End one session of this account; false when it is not this account's (or gone). */
+  removeOne(userId: string, sessionId: string): Promise<boolean>;
   find(tokenHash: string): Promise<{ session: SessionRecord; user: AuthUser } | null>;
   touch(id: string, lastSeenAt: Date, expiresAt: Date): Promise<void>;
   /**
@@ -84,14 +89,14 @@ export function createSessionService({
      * Start a session after a successful login. The token goes in the cookie only. `fresh: false` starts it as if the login
      * were long ago, for a login too weak to count as a fresh login (a password).
      */
-    async create(user: AuthUser, { fresh = true }: { fresh?: boolean } = {}): Promise<{ token: string; expiresAt: Date }> {
+    async create(user: AuthUser, { fresh = true, deviceLabel = null }: { fresh?: boolean; deviceLabel?: string | null } = {}): Promise<{ token: string; expiresAt: Date }> {
       const at = now();
       const policy = SESSION_POLICY[user.role];
       const absoluteExpiresAt = new Date(at.getTime() + policy.absoluteMs);
       const expiresAt = new Date(Math.min(at.getTime() + policy.idleMs, absoluteExpiresAt.getTime()));
       const token = generateSessionToken();
       const lastLoginAt = fresh ? at : new Date(at.getTime() - FRESH_LOGIN_MS);
-      await store.create({ userId: user.id, tokenHash: hashSessionToken(token), expiresAt, absoluteExpiresAt, now: at, lastLoginAt, staffCheckedUntil: fresh ? new Date(at.getTime() + STAFF_CHECK_MS) : null });
+      await store.create({ userId: user.id, tokenHash: hashSessionToken(token), expiresAt, absoluteExpiresAt, now: at, lastLoginAt, staffCheckedUntil: fresh ? new Date(at.getTime() + STAFF_CHECK_MS) : null, deviceLabel });
       return { token, expiresAt };
     },
 
@@ -151,6 +156,16 @@ export function createSessionService({
     },
 
     /** The account's security changed (a passkey added or removed): every other device is signed out, this one stays. */
+    /** The devices signed in to this account (settings). */
+    list(userId: string) {
+      return store.list(userId, now());
+    },
+
+    /** Sign out one device of this account; false when the id is not one of its sessions. */
+    endOne(userId: string, sessionId: string): Promise<boolean> {
+      return store.removeOne(userId, sessionId);
+    },
+
     async endOthers(userId: string, keepSessionId: string): Promise<void> {
       await store.removeOthers(userId, keepSessionId);
     },

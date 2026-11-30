@@ -1,11 +1,11 @@
-import { and, eq, ne, or, sql, lte } from "drizzle-orm";
+import { and, desc, eq, gt, ne, or, sql, lte } from "drizzle-orm";
 import type { Db } from "../db/client";
 import { sessions, users } from "../db/schema";
 import type { SessionStore } from "./session-service";
 
 export function createDrizzleSessionStore(db: Db): SessionStore {
   return {
-    async create({ userId, tokenHash, expiresAt, absoluteExpiresAt, now, lastLoginAt, staffCheckedUntil }) {
+    async create({ userId, tokenHash, expiresAt, absoluteExpiresAt, now, lastLoginAt, staffCheckedUntil, deviceLabel }) {
       await db.insert(sessions).values({
         userId,
         tokenHash,
@@ -14,7 +14,21 @@ export function createDrizzleSessionStore(db: Db): SessionStore {
         lastSeenAt: now,
         lastLoginAt,
         staffCheckedUntil,
+        deviceLabel,
       });
+    },
+
+    list(userId, now) {
+      return db
+        .select({ id: sessions.id, deviceLabel: sessions.deviceLabel, lastSeenAt: sessions.lastSeenAt })
+        .from(sessions)
+        .where(and(eq(sessions.userId, userId), gt(sessions.expiresAt, now), gt(sessions.absoluteExpiresAt, now)))
+        .orderBy(desc(sessions.lastSeenAt));
+    },
+
+    async removeOne(userId, sessionId) {
+      const gone = await db.delete(sessions).where(and(eq(sessions.id, sessionId), eq(sessions.userId, userId))).returning({ id: sessions.id });
+      return gone.length > 0;
     },
 
     async find(tokenHash) {

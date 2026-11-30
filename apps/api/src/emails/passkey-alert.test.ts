@@ -8,16 +8,16 @@ describe("buildPasskeyAlertEmail", () => {
   test("English: added", () => {
     const m = buildPasskeyAlertEmail({ ...base, locale: "en", action: "added", label: "My iPhone" });
     expect(m.to).toBe("a@example.com");
-    expect(m.subject).toBe("[Katsuragi Shugen] A face or fingerprint login was added to your account");
-    expect(m.text).toContain("A face or fingerprint login was added to your account.");
+    expect(m.subject).toBe("[Katsuragi Shugen] Face or fingerprint login added to your account");
+    expect(m.text).toContain("A new face or fingerprint login (a passkey) was added to your account.");
     expect(m.text).toContain("Name: My iPhone");
     expect(m.text).toContain("(JST)");
-    expect(m.text).toContain("If this was not you");
+    expect(m.text).toContain("If you didn't make this change");
   });
 
   test("English: removed", () => {
     const m = buildPasskeyAlertEmail({ ...base, locale: "en", action: "removed", label: null });
-    expect(m.subject).toBe("[Katsuragi Shugen] A face or fingerprint login was removed from your account");
+    expect(m.subject).toBe("[Katsuragi Shugen] Face or fingerprint login removed from your account");
     expect(m.text).toContain("A face or fingerprint login was removed from your account.");
   });
 
@@ -73,7 +73,7 @@ describe("buildPasskeyAlertEmail html", () => {
     const en = buildPasskeyAlertEmail({ ...base, locale: "en", action: "added", label: "My iPhone" });
     const ja = buildPasskeyAlertEmail({ ...base, locale: "ja", action: "removed", label: "iPhone" });
     expect(en.html).toContain('<html lang="en">');
-    expect(en.html).toContain("A face or fingerprint login was added to your account");
+    expect(en.html).toContain("Face or fingerprint login added to your account");
     expect(en.html).toContain("My iPhone");
     expect(ja.html).toContain('<html lang="ja">');
     expect(ja.html).toContain("顔・指紋のログインが削除されました");

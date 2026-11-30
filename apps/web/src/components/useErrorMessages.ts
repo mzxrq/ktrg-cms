@@ -72,7 +72,7 @@ export function useErrorMessages(): Record<ErrorKey, string> {
     cannot_manage_self: t`自分のアカウントは制限または削除することはできません。`,
     cannot_manage_admin: t`管理者アカウントは制限・削除できません。先に権限を変更してください。`,
     deletion_by_admin: t`この削除は管理者によって予約されています。プロフィール画面から異議を申し立てることができます。`,
-    no_admin_deletion: t`管理者によって予約瀬れた削除はありません。`,
+    no_admin_deletion: t`管理者によって予約された削除はありません。`,
     account_restricted: t`このアカウントは現在制限されています。スタンプの取得やコメントの投稿はできません。`,
     invalid_source_url: t`出典URLは https:// で始まる形式で入力してください。`,
     // Admin: photo uploads

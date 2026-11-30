@@ -34,7 +34,7 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
           const ss = sortedSpots(r.id);
           const stamps = ss.filter((s) => s.stampable);
           const { legs: _legs, ...line } = r.geometry ?? { type: "LineString" as const, coordinates: [] as [number, number][], legs: undefined };
-          return { ...r, geometry: r.geometry ? line : null, spotCount: stamps.length, publishedSpotCount: stamps.filter((s) => s.published).length, pointCount: ss.length - stamps.length };
+          return { ...r, geometry: r.geometry ? line : null, spotCount: stamps.length, publishedSpotCount: stamps.filter((s) => s.published && s.status !== "info").length, pointCount: ss.length - stamps.length };
         });
     },
     async listForAttention() {
@@ -159,6 +159,8 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
       if (!cur) return "not_found";
       if (stamped.has(id)) return "has_stamps";
       spots.delete(id);
+      // As the database (on delete set null): places stamped at it lose their stamp point.
+      for (const [k, s] of spots) if (s.stampSpotId === id) spots.set(k, { ...s, stampSpotId: null });
       placeRallies.delete(id);
       for (const k of [...shares.keys()]) if (k.startsWith(`${id}|`)) shares.delete(k);
       await audit.record({ actorUserId: actor, action: "spot.delete", targetId: id });

@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, useEffect, useRef } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { accountLocale } from "@/i18n/locales";
 import { KeyIcon } from "@/components/icons";
-import { logInWithPasskey, logInWithPassword, requestEmailCode, verifyEmailCode } from "@/lib/auth-client";
+import { logInWithPasskey, logInWithPassword, requestEmailCode, stopPasskeyAutofill, verifyEmailCode } from "@/lib/auth-client";
 import { safeNextPath, type AuthFailure } from "@/lib/auth-flow";
 import { AuthError, inputClass, OrDivider, primaryButton, textButton } from "./authUi";
 import { EmailCodeStep } from "./EmailCodeStep";
@@ -17,6 +17,9 @@ import { PasswordInput } from "./PasswordInput";
  * Log in on one screen, nothing to look for: the email box first (a number is mailed), the password box only after
  * 「パスワードでログイン」, then one group of the same-sized other ways (face or fingerprint, Google, LINE).
  */
+/** Renew the waiting passkey suggestion before the server's 5-minute challenge runs out. */
+const AUTOFILL_RENEW_MS = 4.5 * 60 * 1000;
+
 export function LoginFlow({ next, registerHref, ssoError = null }: { next?: string; registerHref: string; ssoError?: AuthFailure | null }) {
   const { t, i18n } = useLingui();
   const router = useRouter();
@@ -34,7 +37,31 @@ export function LoginFlow({ next, registerHref, ssoError = null }: { next?: stri
     router.refresh(); // the header and pages now see the session
   };
 
+  // A returning visitor's passkey is offered in the email box's suggestions at once (conditional UI). The server's
+  // challenge lasts 5 minutes, so a waiting suggestion is renewed before it runs out; the button stops the renewing.
+  const autofillTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => {
+    let live = true;
+    const offer = () => {
+      autofillTimer.current = setTimeout(offer, AUTOFILL_RENEW_MS);
+      void logInWithPasskey(true).then((result) => {
+        if (!live) return;
+        if (result.ok) return finish();
+        if (result.code !== "cancelled") clearTimeout(autofillTimer.current); // unsupported or a real failure: the button is still there
+      });
+    };
+    offer();
+    return () => {
+      live = false;
+      clearTimeout(autofillTimer.current);
+      stopPasskeyAutofill();
+    };
+    // finish only reads the router and `next`, which do not change while this page is open
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function withPasskey() {
+    clearTimeout(autofillTimer.current);
     setBusy(true);
     setPasskeyError(null);
     const result = await logInWithPasskey();
@@ -87,7 +114,7 @@ export function LoginFlow({ next, registerHref, ssoError = null }: { next?: stri
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            autoComplete={withPassword ? "username" : "email"}
+            autoComplete={withPassword ? "username webauthn" : "email webauthn"}
             inputMode="email"
             maxLength={254}
             placeholder="name@example.com"

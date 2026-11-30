@@ -14,6 +14,24 @@ export type PageKey = (typeof PAGE_KEYS)[number];
 export type PageLang = { title: string; body: string };
 export type PageText = { ja: PageLang; en: PageLang };
 
+const sameLang = (a: PageLang, b: PageLang) => a.title.trim() === b.title.trim() && a.body.trim() === b.body.trim();
+const emptyLang = (l: PageLang) => l.title.trim() === "" && l.body.trim() === "";
+
+/**
+ * What the page editor saves. A language whose box still holds the app's own text (it starts there when never written) is
+ * sent empty, meaning "the built-in page": otherwise editing one language stored a copy of the other one's default, and
+ * emptying a language afterwards still left the page counted as 編集済み.
+ */
+export function pageToSave(text: PageText, builtIn: PageText): PageText {
+  const one = (lang: keyof PageText) => (sameLang(text[lang], builtIn[lang]) ? { title: "", body: "" } : text[lang]);
+  return { ja: one("ja"), en: one("en") };
+}
+
+/** What the editor's boxes show for a saved page: an empty language shows the app's own text again, as on opening. */
+export function pageShown(saved: PageText, builtIn: PageText): PageText {
+  return { ja: emptyLang(saved.ja) ? builtIn.ja : saved.ja, en: emptyLang(saved.en) ? builtIn.en : saved.en };
+}
+
 export interface PageDoc {
   lead: string[];
   sections: { heading: string; paragraphs: string[] }[];

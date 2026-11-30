@@ -220,6 +220,16 @@ describe("places", () => {
     expect(moved.ok && moved.value.positionVerified).toBe(false);
   });
 
+  test("deleting the waypoint a place is stamped at leaves that place with no stamp point (as the database does)", async () => {
+    const r = await route();
+    const mound = await spot(r.id, { lat: 34.3, lng: 135.1, detached: true, stampable: true });
+    const battery = await spot(r.id, { nameJa: "第4砲台跡", lat: 34.2, lng: 135.05 });
+    const linked = await svc.updateSpot(ADMIN, mound.id, mound.updatedAt, { stampSpotId: battery.id });
+    if (!linked.ok) throw new Error(linked.reason);
+    expect((await svc.deleteSpot(ADMIN, battery.id)).ok).toBe(true);
+    expect((await svc.getRoute(r.id))?.spots.find((s) => s.id === mound.id)?.stampSpotId).toBeNull();
+  });
+
   test("遥拝: a place points to a waypoint of its course; visitors get that waypoint once it is published and checked", async () => {
     const r = await route();
     const other = await route({ nameJa: "ほかのコース" });
@@ -497,6 +507,29 @@ describe("the route's other points (turns, toilets, danger ...)", () => {
     expect(mem.ralliesListing(s.id)).toEqual([]);
     mem.stampPlace(s.id);
     expect(await svc.updateSpot(ADMIN, s.id, back.value.updatedAt, { stampable: false })).toEqual({ ok: false, reason: "spot_has_stamps" });
+  });
+
+  test("a published info-only place (no stamp) does not open a 準備中 course", async () => {
+    const r = await route({ geometry: LINE });
+    const s = await spot(r.id, { ...verified, status: "info", statusNoteJa: "現在、立ち入りできません。" });
+    expect((await svc.publishSpot(ADMIN, s.id)).ok).toBe(true);
+    expect((await svc.publicRoutes())[0]).toMatchObject({ status: "soon", publishedSpotCount: 0 });
+    expect((await svc.publicRoute(r.id))?.route).toMatchObject({ status: "soon", publishedSpotCount: 0 });
+    // and on its own page it is not found either, like the course's other details
+    expect(await svc.publicSpot(s.id)).toBeNull();
+  });
+
+  test("a 準備中 course sends none of its published waypoints, and a point on it is not found on its own", async () => {
+    const r = await route({ geometry: LINE });
+    const water = await spot(r.id, { nameJa: "水場", kind: "drinking_water", ...verified, permissionConfirmed: true, descriptionJa: "説明" });
+    await svc.publishSpot(ADMIN, water.id);
+    expect(await svc.publicRoute(r.id)).toMatchObject({ route: { status: "soon" }, spots: [], points: [] });
+    expect(await svc.publicSpot(water.id)).toBeNull();
+    // The first stamp place opens the course, and its points with it.
+    const stamp = await spot(r.id, { nameJa: "経塚", ...verified, permissionConfirmed: true });
+    await svc.publishSpot(ADMIN, stamp.id);
+    expect((await svc.publicRoute(r.id))?.points.map((p) => p.nameJa)).toEqual(["水場"]);
+    expect((await svc.publicSpot(water.id))?.nameJa).toBe("水場");
   });
 
   test("visitors get stamp places and the other points apart; only stamp places make a route ready; the lists count stamp places only", async () => {
