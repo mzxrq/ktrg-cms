@@ -89,15 +89,19 @@ export function LoginMethods({ locale, staff = false }: { locale: string; /** Ad
   const language = locale === "en" ? "en" : "ja";
   // undefined while asking the server; an unknown answer never blocks, the server has the last word.
   const [email, setEmail] = useState<string | null | undefined>(undefined);
+  // The first read failed (offline, say): said so, instead of a page with half its parts missing.
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let current = true;
     void api.me
       .get()
       .then((res) => {
-        if (current && res.data?.ok) setEmail(res.data.me.email);
+        if (!current) return;
+        if (res.data?.ok) setEmail(res.data.me.email);
+        else setFailed(true);
       })
-      .catch(() => {});
+      .catch(() => current && setFailed(true));
     return () => {
       current = false;
     };
@@ -105,6 +109,7 @@ export function LoginMethods({ locale, staff = false }: { locale: string; /** Ad
 
   return (
     <div className="flex flex-col gap-6">
+      {failed ? <AuthError code="network" /> : null}
       {email !== undefined ? <EmailMethod email={email} locale={language} onAdded={setEmail} /> : null}
       <PasskeyManager locale={locale} hasEmail={email !== null} />
       {email !== undefined && !staff ? <PasswordMethod hasEmail={email !== null} /> : null}
