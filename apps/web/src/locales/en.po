@@ -241,7 +241,7 @@ msgstr "{0} hours ago"
 msgid "{added} につないだ"
 msgstr "Connected {added}"
 
-#: src/components/settings/PasskeyManager.tsx:147
+#: src/components/settings/PasskeyManager.tsx:161
 msgid "{added} に追加"
 msgstr "Added {added}"
 
@@ -273,11 +273,11 @@ msgstr "Unpublished {count} waypoints. The course stays in the list as coming so
 msgid "{direction} {distText}"
 msgstr "{distText} {direction}"
 
-#: src/components/ProfileSettings.tsx:183
+#: src/components/ProfileSettings.tsx:185
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。"
 msgstr "Your account and all records will be deleted on {due} (JST). You can cancel deletion any time before then."
 
-#: src/components/ProfileSettings.tsx:169
+#: src/components/ProfileSettings.tsx:171
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 msgstr "Your account and all records will be deleted on {due} (JST). If you wish to appeal, please submit your reason below for an administrator to review."
 
@@ -394,7 +394,7 @@ msgstr "Log in with {name}"
 msgid "{name}で登録"
 msgstr "Sign up with {name}"
 
-#: src/components/auth/ReauthDialog.tsx:78
+#: src/components/auth/ReauthDialog.tsx:86
 msgid "{name}で確認"
 msgstr "Confirm with {name}"
 
@@ -768,7 +768,7 @@ msgstr "3D view"
 msgid "3つ目"
 msgstr "Third"
 
-#: src/components/ProfileSettings.tsx:291
+#: src/components/ProfileSettings.tsx:294
 msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 msgstr "You can log in and cancel within 3 days. After 3 days, this cannot be undone."
 
@@ -809,7 +809,7 @@ msgid "80代"
 msgstr "80s"
 
 #: src/components/settings/PasswordMethod.tsx:86
-#: src/components/settings/WelcomeFlow.tsx:123
+#: src/components/settings/WelcomeFlow.tsx:124
 msgid "8文字以上にしてください。記号はなくてもかまいません。"
 msgstr "Use at least 8 characters. Symbols are not needed."
 
@@ -963,7 +963,7 @@ msgstr "Outdoor"
 msgid "アカウント"
 msgstr "Account"
 
-#: src/components/ProfileSettings.tsx:237
+#: src/components/ProfileSettings.tsx:239
 msgid "アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。"
 msgstr "This erases your account and your records, such as collected stamps. You can cancel within 3 days of asking."
 
@@ -976,19 +976,19 @@ msgid "アカウントの制限・削除"
 msgstr "Restrict or delete the account"
 
 #: src/components/admin/UserActions.tsx:97
-#: src/components/ProfileSettings.tsx:235
+#: src/components/ProfileSettings.tsx:237
 msgid "アカウントの削除"
 msgstr "Delete account"
 
-#: src/components/ProfileSettings.tsx:182
+#: src/components/ProfileSettings.tsx:184
 msgid "アカウントの削除を予定しています"
 msgstr "Account scheduled for deletion"
 
-#: src/components/ProfileSettings.tsx:288
+#: src/components/ProfileSettings.tsx:291
 msgid "アカウントを削除しますか？"
 msgstr "Delete your account?"
 
-#: src/components/ProfileSettings.tsx:239
+#: src/components/ProfileSettings.tsx:241
 msgid "アカウントを削除する"
 msgstr "Delete account"
 
@@ -1066,7 +1066,7 @@ msgstr "{remaining} left to go"
 msgid "あとで"
 msgstr "Later"
 
-#: src/components/settings/WelcomeFlow.tsx:168
+#: src/components/settings/WelcomeFlow.tsx:170
 msgid "あとで答える"
 msgstr "Answer later"
 
@@ -1078,7 +1078,7 @@ msgstr "Set up later"
 msgid "あとで足すもの"
 msgstr "Add later"
 
-#: src/components/settings/WelcomeFlow.tsx:147
+#: src/components/settings/WelcomeFlow.tsx:149
 msgid "あなたのことを、少しだけ教えてください。答えなくても大丈夫です。あとから変えられます。"
 msgstr "Tell us a little about yourself. You don't have to answer, and you can change it later."
 
@@ -1234,14 +1234,14 @@ msgstr "Save offline"
 msgid "オフライン保存 ({percent}%)"
 msgstr "Save for offline use ({percent}%)"
 
-#: src/components/ProfileSettings.tsx:149
+#: src/components/ProfileSettings.tsx:151
 msgid "お住まい"
 msgstr "Where from"
 
 #: src/components/auth/RegisterFlow.tsx:73
-#: src/components/ProfileSettings.tsx:148
-#: src/components/ProfileSettings.tsx:262
-#: src/components/settings/WelcomeFlow.tsx:152
+#: src/components/ProfileSettings.tsx:150
+#: src/components/ProfileSettings.tsx:265
+#: src/components/settings/WelcomeFlow.tsx:154
 msgid "お名前"
 msgstr "Your name"
 
@@ -1358,7 +1358,7 @@ msgid "カフェ・喫茶"
 msgstr "Cafe"
 
 #: src/components/OfflinePack.tsx:105
-#: src/components/ProfileSettings.tsx:297
+#: src/components/ProfileSettings.tsx:300
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:245
 msgid "キャンセル"
@@ -1718,7 +1718,7 @@ msgstr "in the last {days} days"
 msgid "このGPXファイルには標高データ付きのトラックがないか、現在のルート線とほとんど一致していません。"
 msgstr "This GPX file has no track with elevation data, or it does not match the current route line."
 
-#: src/components/settings/PasskeyManager.tsx:111
+#: src/components/settings/PasskeyManager.tsx:125
 msgid "このアカウントでは、顔・指紋のログインをまだ使っていません。"
 msgstr "This account does not use face or fingerprint login yet."
 
@@ -1914,7 +1914,7 @@ msgstr "Copy this link"
 msgid "このルート線は経由地の順番や位置と一致しないため、区間分割されていません。経由地を修正して「区間に分割」を押すか、各区間を描き直してください（「元に戻す」で戻せます）。"
 msgstr "This line does not match the waypoint order or positions, so it was not split into legs. Fix the waypoints and click \"Split into legs\", or redraw individual legs (reversible with Undo)."
 
-#: src/components/settings/PasskeyManager.tsx:193
+#: src/components/settings/PasskeyManager.tsx:207
 msgid "このログインは、消せません"
 msgstr "This login can't be removed"
 
@@ -2031,7 +2031,7 @@ msgstr "Location services are not supported on this device or browser."
 msgid "この端末では、30日間ログインしたままにする"
 msgstr "Keep me signed in on this device for 30 days"
 
-#: src/components/settings/PasskeyManager.tsx:181
+#: src/components/settings/PasskeyManager.tsx:195
 msgid "この端末では、顔・指紋のログインを使えません。"
 msgstr "This device can't use face or fingerprint login."
 
@@ -2134,7 +2134,7 @@ msgstr "This setting takes effect on the live site at once. Save it?"
 msgid "この説明は日本語のみです。"
 msgstr "This description is in Japanese only."
 
-#: src/components/settings/PasskeyManager.tsx:205
+#: src/components/settings/PasskeyManager.tsx:219
 msgid "この顔・指紋のログインを消しますか？"
 msgstr "Remove this face or fingerprint login?"
 
@@ -2189,7 +2189,7 @@ msgstr "Write a comment"
 msgid "コメントを読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "The comments could not be loaded. Please try opening the page again in a while."
 
-#: src/components/settings/PasskeyManager.tsx:195
+#: src/components/settings/PasskeyManager.tsx:209
 msgid "これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。"
 msgstr "This is the only way to log in to this account. If you remove it, you won't be able to log in. Add an email address, or a face or fingerprint login on another device, first."
 
@@ -2307,7 +2307,7 @@ msgstr "Sheet height (use up and down arrow keys to adjust)"
 msgid "システム状況"
 msgstr "System Status"
 
-#: src/components/settings/WelcomeFlow.tsx:112
+#: src/components/settings/WelcomeFlow.tsx:113
 msgid "スキップ"
 msgstr "Skip"
 
@@ -2753,7 +2753,7 @@ msgstr "When checked, this point is excluded from automatic route generation. In
 
 #: src/components/auth/RegisterFlow.tsx:128
 #: src/components/auth/RegisterFlow.tsx:184
-#: src/components/settings/WelcomeFlow.tsx:165
+#: src/components/settings/WelcomeFlow.tsx:167
 msgid "つぎへ"
 msgstr "Next"
 
@@ -2975,7 +2975,7 @@ msgstr "About {n} min by bus"
 
 #: src/components/auth/LoginFlow.tsx:125
 #: src/components/settings/PasswordMethod.tsx:68
-#: src/components/settings/WelcomeFlow.tsx:123
+#: src/components/settings/WelcomeFlow.tsx:124
 msgid "パスワード"
 msgstr "Password"
 
@@ -2983,7 +2983,7 @@ msgstr "Password"
 msgid "パスワードでログイン"
 msgstr "Log in with a password"
 
-#: src/components/settings/WelcomeFlow.tsx:130
+#: src/components/settings/WelcomeFlow.tsx:131
 msgid "パスワードなしで続ける"
 msgstr "Continue without a password"
 
@@ -3017,7 +3017,7 @@ msgid "パスワードを保存しました。確認のメールを送りまし�
 msgstr "Your password is saved. We sent you a confirmation email."
 
 #: src/components/settings/PasswordMethod.tsx:88
-#: src/components/settings/WelcomeFlow.tsx:127
+#: src/components/settings/WelcomeFlow.tsx:128
 msgid "パスワードを保存する"
 msgstr "Save password"
 
@@ -3025,7 +3025,7 @@ msgstr "Save password"
 msgid "パスワードを変える"
 msgstr "Change password"
 
-#: src/components/settings/WelcomeFlow.tsx:121
+#: src/components/settings/WelcomeFlow.tsx:122
 msgid "パスワードを決めますか？"
 msgstr "Would you like to set a password?"
 
@@ -3250,7 +3250,7 @@ msgstr "Preview (the video visitors see)"
 msgid "ブログ"
 msgstr "Blog"
 
-#: src/components/ProfilePhoto.tsx:36
+#: src/components/ProfilePhoto.tsx:41
 msgid "ブログの記事の、書いた人のところに表示されます。"
 msgstr "Shown by the author's name on the blog posts you write."
 
@@ -3272,7 +3272,7 @@ msgstr "Blog"
 #: src/app/(public)/settings/passkeys/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:105
 #: src/components/ProfileCard.tsx:42
-#: src/components/ProfileSettings.tsx:191
+#: src/components/ProfileSettings.tsx:193
 msgid "プロフィール"
 msgstr "Profile"
 
@@ -3284,7 +3284,7 @@ msgstr "Save a copy of your profile, stamp history, bookmarks, and comments."
 msgid "プロフィール（名前・写真）"
 msgstr "Profile (name and photo)"
 
-#: src/components/ProfilePhoto.tsx:34
+#: src/components/ProfilePhoto.tsx:39
 msgid "プロフィール写真"
 msgstr "Profile photo"
 
@@ -3407,7 +3407,7 @@ msgid "ほかにもあります。もう少し入れて絞ってください。"
 msgstr "There are more. Type a little more to narrow them down."
 
 #: src/components/auth/RegisterFlow.tsx:145
-#: src/components/settings/PasskeyManager.tsx:180
+#: src/components/settings/PasskeyManager.tsx:194
 msgid "ほかのアプリに保存するときは、表示される画面で選んでください。"
 msgstr "To save it in a different app, choose it on the screen that appears."
 
@@ -3533,7 +3533,7 @@ msgstr "Change the email address"
 msgid "メールアドレスを追加する"
 msgstr "Add an email address"
 
-#: src/components/auth/ReauthDialog.tsx:96
+#: src/components/auth/ReauthDialog.tsx:106
 msgid "メールに、6桁の番号を送りました。"
 msgstr "We sent a 6-digit number to your email."
 
@@ -3541,7 +3541,7 @@ msgstr "We sent a 6-digit number to your email."
 msgid "メールの番号でログインしなおして、ログインの方法を確認してください。"
 msgstr "Log in again with an emailed number and check your ways to log in."
 
-#: src/components/auth/ReauthDialog.tsx:88
+#: src/components/auth/ReauthDialog.tsx:97
 msgid "メールの番号で確認"
 msgstr "Confirm with an email number"
 
@@ -3657,11 +3657,11 @@ msgstr "Back"
 
 #: src/components/admin/PublishedEditDialog.tsx:63
 #: src/components/admin/RallyEditor.tsx:191
-#: src/components/auth/ReauthDialog.tsx:91
-#: src/components/auth/ReauthDialog.tsx:113
+#: src/components/auth/ReauthDialog.tsx:101
+#: src/components/auth/ReauthDialog.tsx:123
 #: src/components/LoadingOverlay.tsx:26
-#: src/components/settings/PasskeyManager.tsx:139
-#: src/components/settings/PasskeyManager.tsx:213
+#: src/components/settings/PasskeyManager.tsx:153
+#: src/components/settings/PasskeyManager.tsx:227
 #: src/components/settings/PasswordMethod.tsx:92
 msgid "やめる"
 msgstr "Cancel"
@@ -3966,7 +3966,7 @@ msgstr "Log out"
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:136
 #: src/components/landing/LandingHero.tsx:86
-#: src/components/ProfileSettings.tsx:222
+#: src/components/ProfileSettings.tsx:224
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
 #: src/components/SiteHeader.tsx:410
@@ -3985,13 +3985,13 @@ msgstr "Log in"
 msgid "ログインできませんでした。この端末に顔・指紋認証を設定していない場合は、メールでログインしてください。"
 msgstr "We couldn't sign you in. If you haven't set up face/fingerprint sign-in on this device, please sign in with email."
 
-#: src/components/settings/WelcomeFlow.tsx:154
+#: src/components/settings/WelcomeFlow.tsx:156
 msgid "ログインに使ったサービスの名前を入れました。コメントを書くと、ほかの方にも見えます。変えても、消してもかまいません。"
 msgstr "We filled in the name from the service you logged in with. Others see it when you write a comment. You can change or clear it."
 
 #: src/app/(public)/settings/passkeys/page.tsx:12
 #: src/app/(public)/settings/passkeys/page.tsx:26
-#: src/components/ProfileSettings.tsx:224
+#: src/components/ProfileSettings.tsx:226
 msgid "ログインの方法"
 msgstr "Ways to log in"
 
@@ -4005,7 +4005,7 @@ msgstr "We couldn't verify your sign-in. It may have timed out or opened in a di
 
 #: src/app/(public)/settings/devices/page.tsx:12
 #: src/app/(public)/settings/devices/page.tsx:26
-#: src/components/ProfileSettings.tsx:228
+#: src/components/ProfileSettings.tsx:230
 msgid "ログイン中の端末"
 msgstr "Logged-in devices"
 
@@ -4021,7 +4021,7 @@ msgstr "Sign-in Methods"
 msgid "ログイン用の番号をメールでお送りします。"
 msgstr "We email you a number to log in."
 
-#: src/components/settings/PasskeyManager.tsx:198
+#: src/components/settings/PasskeyManager.tsx:212
 msgid "わかりました"
 msgstr "OK"
 
@@ -4394,7 +4394,7 @@ msgstr "For example, for a 4-hour, 8 km course with 500 m of ascent and 500 m of
 #: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/FuriganaWords.tsx:151
 #: src/components/admin/PageTextEditor.tsx:104
-#: src/components/ProfileSettings.tsx:267
+#: src/components/ProfileSettings.tsx:270
 msgid "保存"
 msgstr "Save"
 
@@ -4434,7 +4434,7 @@ msgstr "Save and next"
 #: src/components/admin/HomeSectionsForm.tsx:39
 #: src/components/admin/RallyEditor.tsx:75
 #: src/components/admin/useRouteDraft.ts:292
-#: src/components/ProfileSettings.tsx:214
+#: src/components/ProfileSettings.tsx:216
 #: src/components/settings/PrefsForm.tsx:74
 msgid "保存しました。"
 msgstr "Saved."
@@ -4468,7 +4468,7 @@ msgstr "Saved. No more places waiting to be checked."
 #: src/components/admin/PageTextEditor.tsx:69
 #: src/components/admin/SiteSettingsForm.tsx:52
 #: src/components/admin/SiteSettingsForm.tsx:143
-#: src/components/settings/PasskeyManager.tsx:136
+#: src/components/settings/PasskeyManager.tsx:150
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
 msgstr "Save"
@@ -4497,7 +4497,7 @@ msgstr "Could not save."
 msgid "保存できませんでした。ファイルの中身か、電波を確かめてください。"
 msgstr "Could not save. Check the file's contents and your connection."
 
-#: src/components/ProfilePhoto.tsx:50
+#: src/components/ProfilePhoto.tsx:55
 msgid "保存できませんでした。もう一度お試しください。"
 msgstr "It could not be saved. Please try again."
 
@@ -4959,7 +4959,7 @@ msgstr "Upload a photo"
 msgid "写真をアップロード（まとめて選べます）"
 msgstr "Upload photos (choose several at once)"
 
-#: src/components/ProfilePhoto.tsx:43
+#: src/components/ProfilePhoto.tsx:48
 msgid "写真を外す"
 msgstr "Remove the photo"
 
@@ -5184,15 +5184,15 @@ msgstr "The scheduled deletion was cancelled."
 msgid "削除の予約を取り消す"
 msgstr "Cancel the scheduled deletion"
 
-#: src/components/ProfileSettings.tsx:185
+#: src/components/ProfileSettings.tsx:187
 msgid "削除を取り消す"
 msgstr "Cancel deletion"
 
-#: src/components/ProfileSettings.tsx:294
+#: src/components/ProfileSettings.tsx:297
 msgid "削除を申請"
 msgstr "Request deletion"
 
-#: src/components/ProfileSettings.tsx:290
+#: src/components/ProfileSettings.tsx:293
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr "Requesting deletion will permanently delete your account and all records, including collected stamps, in 3 days."
 
@@ -5526,7 +5526,7 @@ msgstr "Type part of a name or word"
 msgid "名前を保存"
 msgstr "Save the name"
 
-#: src/components/settings/PasskeyManager.tsx:154
+#: src/components/settings/PasskeyManager.tsx:168
 msgid "名前を変える"
 msgstr "Rename"
 
@@ -5956,7 +5956,7 @@ msgstr "Shown beneath the main photo alongside its credit."
 msgid "大きな文字の一文"
 msgstr "Line in large letters"
 
-#: src/components/auth/ReauthDialog.tsx:58
+#: src/components/auth/ReauthDialog.tsx:66
 msgid "大切な操作なので、もう一度、確認します。"
 msgstr "This is an important action, so we confirm it is you once more."
 
@@ -6128,7 +6128,7 @@ msgid "帰りの移動手段は、下のアクセス案内を確認してくだ�
 msgstr "See the access information below for your return trip."
 
 #: src/components/auth/AboutYou.tsx:97
-#: src/components/ProfileSettings.tsx:150
+#: src/components/ProfileSettings.tsx:152
 msgid "年代"
 msgstr "Age"
 
@@ -6215,7 +6215,7 @@ msgid "急な登り下りや、道がわかりにくい所がある。はしご�
 msgstr "Steep climbs and descents, and some places that are hard to follow. Some places have ladders or chains."
 
 #: src/components/auth/AboutYou.tsx:125
-#: src/components/ProfileSettings.tsx:151
+#: src/components/ProfileSettings.tsx:153
 msgid "性別"
 msgstr "Gender"
 
@@ -6686,7 +6686,7 @@ msgstr "Not yet"
 msgid "未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。"
 msgstr "An unchecked course line is not shown to visitors. Compare it with an official map, then tick the box."
 
-#: src/components/ProfileSettings.tsx:146
+#: src/components/ProfileSettings.tsx:148
 msgid "未設定"
 msgstr "Not set"
 
@@ -6706,7 +6706,7 @@ msgstr "Not selected"
 msgid "末尾の戻りルートを削除"
 msgstr "Delete last return leg"
 
-#: src/components/auth/ReauthDialog.tsx:56
+#: src/components/auth/ReauthDialog.tsx:64
 msgid "本人かどうか、確認します"
 msgstr "Confirming it is you"
 
@@ -6953,7 +6953,7 @@ msgstr "Drinking water"
 msgid "水曜日"
 msgstr "Wednesday"
 
-#: src/components/settings/WelcomeFlow.tsx:122
+#: src/components/settings/WelcomeFlow.tsx:123
 msgid "決めなくても大丈夫です。決めておくと、メールを待たずにログインできます。あとから「ログインの方法」でも決められます。"
 msgstr "You do not have to. With one, you can log in without waiting for an email. You can also set one later in Ways to log in."
 
@@ -6999,13 +6999,13 @@ msgid "海岸線と境目だけの、いちばん静かな地図です。"
 msgstr "The quietest map: only coastlines and boundaries."
 
 #: src/components/admin/RubyEditor.tsx:77
-#: src/components/settings/PasskeyManager.tsx:163
-#: src/components/settings/PasskeyManager.tsx:210
+#: src/components/settings/PasskeyManager.tsx:177
+#: src/components/settings/PasskeyManager.tsx:224
 #: src/components/settings/PasswordMethod.tsx:55
 msgid "消す"
 msgstr "Remove"
 
-#: src/components/settings/PasskeyManager.tsx:207
+#: src/components/settings/PasskeyManager.tsx:221
 msgid "消すと、その端末では、顔や指紋でログインできなくなります。ほかにログインの方法があるときだけ、消せます。"
 msgstr "After removing it, you can no longer log in with your face or fingerprint on that device. It can only be removed if you have another way to log in."
 
@@ -7266,11 +7266,11 @@ msgstr "Keep screen on (uses more battery)"
 msgid "画面を消さない"
 msgstr "Keep screen on"
 
-#: src/components/ProfileSettings.tsx:173
+#: src/components/ProfileSettings.tsx:175
 msgid "異議の理由"
 msgstr "Your reason"
 
-#: src/components/ProfileSettings.tsx:171
+#: src/components/ProfileSettings.tsx:173
 msgid "異議を受け付けました。再送信すると内容が上書きされます。"
 msgstr "Your appeal has been received. Submitting again will replace your previous appeal."
 
@@ -7306,8 +7306,8 @@ msgstr "Up {up}m"
 msgid "登り{up}m・下り{down}m"
 msgstr "Up {up}m・Down {down}m"
 
-#: src/components/settings/WelcomeFlow.tsx:146
-#: src/components/settings/WelcomeFlow.tsx:178
+#: src/components/settings/WelcomeFlow.tsx:148
+#: src/components/settings/WelcomeFlow.tsx:180
 msgid "登録ありがとうございます"
 msgstr "Thank you for registering"
 
@@ -7412,7 +7412,7 @@ msgstr "Straight"
 msgid "省略可"
 msgstr "Optional"
 
-#: src/components/ProfileSettings.tsx:152
+#: src/components/ProfileSettings.tsx:154
 msgid "知ったきっかけ"
 msgstr "How you found it"
 
@@ -7436,7 +7436,7 @@ msgstr "Verification source (site name or URL)"
 msgid "確認した日：{checkedOn}"
 msgstr "Checked on: {checkedOn}"
 
-#: src/components/auth/ReauthDialog.tsx:110
+#: src/components/auth/ReauthDialog.tsx:120
 msgid "確認する"
 msgstr "Confirm"
 
@@ -7486,7 +7486,7 @@ msgid "確認時刻：{checkedAt}（日本時間）"
 msgstr "Lasted checked: {checkedAt} (JST)"
 
 #: src/components/auth/EmailCodeStep.tsx:59
-#: src/components/auth/ReauthDialog.tsx:105
+#: src/components/auth/ReauthDialog.tsx:115
 msgid "確認番号"
 msgstr "Confirmation number"
 
@@ -7540,7 +7540,7 @@ msgstr "If left empty, a course's photo is used. A photo set in the Japanese box
 msgid "立体の地図（3D）"
 msgstr "3D map"
 
-#: src/components/settings/PasskeyManager.tsx:125
+#: src/components/settings/PasskeyManager.tsx:139
 msgid "端末の名前"
 msgstr "Device name"
 
@@ -7595,7 +7595,7 @@ msgstr "An admin scheduled this deletion. The account and its stamps go after 7 
 msgid "管理者によって予約された削除はありません。"
 msgstr "There is no admin-scheduled deletion for this account."
 
-#: src/components/ProfileSettings.tsx:168
+#: src/components/ProfileSettings.tsx:170
 msgid "管理者によりアカウントの削除が予定されています"
 msgstr "An administrator has scheduled your account for deletion"
 
@@ -8235,11 +8235,11 @@ msgstr "Point of interest"
 msgid "見やすさの設定"
 msgstr "Display settings"
 
-#: src/components/settings/WelcomeFlow.tsx:179
+#: src/components/settings/WelcomeFlow.tsx:181
 msgid "見やすさを、あなたに合わせましょう。大きさは、選ぶとすぐに変わります。"
 msgstr "Let us make things easy for you to see. The size changes as soon as you choose it."
 
-#: src/components/settings/WelcomeFlow.tsx:178
+#: src/components/settings/WelcomeFlow.tsx:180
 msgid "見やすさを選びましょう"
 msgstr "Choose how it looks"
 
@@ -8441,7 +8441,7 @@ msgstr "Names that need a reading"
 msgid "読み直しています… {0} / {1} 件の文章"
 msgstr "Reading again… {0} of {1} texts"
 
-#: src/components/settings/PasskeyManager.tsx:107
+#: src/components/settings/PasskeyManager.tsx:121
 msgid "読み込み中"
 msgstr "Loading"
 
@@ -8611,7 +8611,7 @@ msgstr "Sending… {0}/{1}"
 msgid "送っています… {percent}%"
 msgstr "Sending… {percent}%"
 
-#: src/components/ProfileSettings.tsx:177
+#: src/components/ProfileSettings.tsx:179
 msgid "送信"
 msgstr "Submit"
 
@@ -8905,7 +8905,7 @@ msgstr "Friday"
 #: src/components/navigation/NavFarCard.tsx:126
 #: src/components/navigation/NavigationHud.tsx:282
 #: src/components/navigation/NavTargetPicker.tsx:90
-#: src/components/ProfileSettings.tsx:277
+#: src/components/ProfileSettings.tsx:280
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:326
@@ -9065,7 +9065,7 @@ msgstr "Save with both the title and the text empty to go back to the built-in t
 msgid "題を入力"
 msgstr "Write a title"
 
-#: src/components/auth/ReauthDialog.tsx:65
+#: src/components/auth/ReauthDialog.tsx:73
 msgid "顔・指紋・ロック番号で確認"
 msgstr "Confirm with face, fingerprint or lock code"
 
@@ -9085,11 +9085,11 @@ msgstr "Continue"
 msgid "顔・指紋のログイン"
 msgstr "Passkeys"
 
-#: src/components/settings/PasskeyManager.tsx:146
+#: src/components/settings/PasskeyManager.tsx:160
 msgid "顔・指紋のログイン {number}"
 msgstr "Face or fingerprint login {number}"
 
-#: src/components/settings/PasskeyManager.tsx:177
+#: src/components/settings/PasskeyManager.tsx:191
 msgid "顔・指紋のログインを追加する"
 msgstr "Add face or fingerprint login"
 

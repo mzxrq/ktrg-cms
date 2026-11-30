@@ -1,5 +1,6 @@
 "use client";
 
+import { api } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { AuthError, inputClass, primaryButton, secondaryButton } from "@/components/auth/authUi";
@@ -24,8 +25,21 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
   const [removing, setRemoving] = useState<PasskeyItem | null>(null);
   const [renaming, setRenaming] = useState<{ id: string; label: string } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  // A linked Google/LINE/Apple account is another way in (asked only for an account with no email).
+  const [linked, setLinked] = useState(false);
+  useEffect(() => {
+    if (hasEmail) return;
+    let current = true;
+    void api.auth.sso.identities
+      .get()
+      .then((res) => current && setLinked((res.data?.ok && res.data.identities.length > 0) ?? false))
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [hasEmail]);
   // The server refuses it too; saying so before asking "are you sure" saves a confirm-it-is-you step for nothing.
-  const lastWay = !hasEmail && items !== null && items.length <= 1;
+  const lastWay = !hasEmail && !linked && items !== null && items.length <= 1;
   const { guard, dialog: reauthDialog } = useReauth();
   // Known only in the browser, so it starts unknown (the server render and the first browser render must match).
   const supported = useSyncExternalStore(

@@ -213,11 +213,11 @@ export function createPasskeyService({
     },
 
     /**
-     * Remove one of the user's own passkeys. A passkey-only account (no email) cannot remove
-     * its last one: it would have no way to log in again.
+     * Remove one of the user's own passkeys. An account with no email and no other way in cannot remove its last one: it
+     * would have no way to log in again. `otherWayIn`: a linked Google/LINE/Apple account still lets the owner in.
      */
-    async remove(user: AuthUser, passkeyId: string): Promise<RemoveResult> {
-      const result = await store.remove(user.id, passkeyId, { keepAtLeastOne: user.email === null });
+    async remove(user: AuthUser, passkeyId: string, opts: { otherWayIn?: boolean } = {}): Promise<RemoveResult> {
+      const result = await store.remove(user.id, passkeyId, { keepAtLeastOne: user.email === null && !opts.otherWayIn });
       if (!result.ok) return result;
       await alert(user, "removed", result.label);
       return { ok: true };
