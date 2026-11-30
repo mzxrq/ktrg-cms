@@ -1,5 +1,6 @@
 "use client";
 
+import { api } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { listPasskeys, listSsoIdentities, passkeysSupported, reauthWithPasskey, requestReauthCode, startSso, verifyReauthCode, type AuthResult, type SsoProvider } from "@/lib/auth-client";
@@ -24,9 +25,16 @@ export function ReauthSteps({ onDone, onCancel }: { onDone: () => void; onCancel
   // Google, LINE or Apple accounts linked to this one. Checking with one leaves the page and comes back to it; the visitor
   // then presses the button again (the session stays fresh for 10 minutes).
   const [linked, setLinked] = useState<SsoProvider[]>([]);
+  // The email code only for an account with an email (one made with Google/LINE/Apple or a passkey alone may have none).
+  // Unknown until asked: offered meanwhile, as before.
+  const [hasEmail, setHasEmail] = useState(true);
 
   useEffect(() => {
     let live = true;
+    void api.me
+      .get()
+      .then((res) => live && res.data?.ok && setHasEmail(res.data.me.email !== null))
+      .catch(() => {});
     void listSsoIdentities().then((res) => live && res.ok && setLinked([...new Set(res.identities.map((i) => i.provider))]));
     if (passkeysSupported()) void listPasskeys().then((res) => live && res.ok && setHasPasskey(res.passkeys.length > 0));
     return () => {
@@ -79,14 +87,16 @@ export function ReauthSteps({ onDone, onCancel }: { onDone: () => void; onCancel
               </button>
             );
           })}
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void run(requestReauthCode, () => setStep("code"))}
-            className={supported ? secondaryButton : primaryButton}
-          >
-            {t`メールの番号で確認`}
-          </button>
+          {hasEmail ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void run(requestReauthCode, () => setStep("code"))}
+              className={supported ? secondaryButton : primaryButton}
+            >
+              {t`メールの番号で確認`}
+            </button>
+          ) : null}
           <button type="button" disabled={busy} onClick={onCancel} className={`${secondaryButton} border-line`}>
             {t`やめる`}
           </button>
