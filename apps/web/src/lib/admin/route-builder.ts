@@ -10,7 +10,8 @@ import { roundLine, type SnapPoint } from "./snap";
 export type Bridge = (from: LatLng, to: LatLng) => Promise<LatLng[] | null>;
 
 const toLatLng = (p: SnapPoint): LatLng => [p.lat, p.lng];
-const toLine = (points: readonly LatLng[]): LngLatEle[] => {
+/** [lat, lng] points as a rounded [lng, lat] line, with repeats in a row dropped. */
+export const toLine = (points: readonly LatLng[]): LngLatEle[] => {
   const out: LngLatEle[] = [];
   for (const [lat, lng] of points) {
     const last = out.at(-1);

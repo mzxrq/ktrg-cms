@@ -46,8 +46,8 @@ function StepPicture({
   height: number;
   alt: string;
 }) {
-  // eslint-disable-next-line @next/next/no-img-element -- a small static file, already sized
   return (
+    // eslint-disable-next-line @next/next/no-img-element -- a small static file, already sized
     <img
       src={`/install/ios-${name}.webp`}
       alt={alt}

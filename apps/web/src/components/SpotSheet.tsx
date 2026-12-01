@@ -11,7 +11,6 @@ import { NameRuby } from "./Ruby";
 import { NearbyPlaces, type Nearby } from "./NearbyPlaces";
 import { LastUpdated } from "@/components/LastUpdated";
 import { NearestPlaces, type NearestGroup } from "./NearestPlaces";
-import { Notice } from "./Notice";
 import { SpotGallery } from "./SpotGallery";
 import { StampHere } from "./StampHere";
 import { stampStatusSource } from "@/lib/stamp-point";

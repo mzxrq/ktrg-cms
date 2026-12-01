@@ -1,6 +1,6 @@
 import { isAllSmooth, sampleDrawnPath, type AnchorCurve } from "./drawn-path";
 import { distanceM, simplify, type LngLatEle } from "./line";
-import { roundLine } from "./snap";
+import { toLine } from "./route-builder";
 
 // The route line as Navivi keeps it: not one long line, but one leg for each pair of neighbouring stops (a stop is a
 // waypoint with a position that is not a side trip). A leg can be hand-drawn (anchors with sharp or smooth corners, Navivi's
@@ -181,15 +181,6 @@ export const isStraightBack = (leg: Leg | undefined): boolean => leg?.back === t
 
 const at = (s: Stop): LngLatEle => [s.lng, s.lat];
 const sameSpot = (a: readonly (number | undefined)[], b: readonly (number | undefined)[]) => a[0] === b[0] && a[1] === b[1];
-
-const toLine = (points: readonly LatLng[]): LngLatEle[] => {
-  const out: LngLatEle[] = [];
-  for (const [lat, lng] of points) {
-    const last = out.at(-1);
-    if (!last || last[0] !== lng || last[1] !== lat) out.push([lng, lat]);
-  }
-  return roundLine(out);
-};
 
 /** The leg a pair of stops has, if any. */
 export const legOf = (legs: readonly Leg[], from: string, to: string) => legs.find((l) => l.from === from && l.to === to);
