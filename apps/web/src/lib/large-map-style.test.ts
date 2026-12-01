@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { StyleSpecification } from "maplibre-gl";
-import { composeLargeStyle, largeStyleUrl, mapStyleSource } from "./large-map-style";
+import { composeLargeStyle, largeStyleUrl, mapStyleSource, shadeLayerId } from "./large-map-style";
 import { defaultMapSettings } from "./map-settings";
 import { terrainLayerId } from "./map";
 
@@ -13,6 +13,20 @@ const base = {
     { id: "name", type: "symbol", source: "v", "source-layer": "label" },
   ],
 } as unknown as StyleSpecification;
+
+test("淡色地図+陰影 is its own address, without 大きい文字's sizes, with the hillshade's colours only when changed", () => {
+  const pale = { ...defaultMapSettings, base: "paleShade" as const, labelScale: 1.5 };
+  expect(mapStyleSource(pale)).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5");
+  expect(largeStyleUrl({ ...pale, shadeShadow: "#112233", shadeDirection: 90 })).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5&sh=112233&dir=90");
+});
+
+test("the always-on shade sits under the labels next to the terrain layer, and brings the elevation tiles even with relief", () => {
+  const style = composeLargeStyle(base, { origin: "o", terrain: "relief", terrainOpacity: 0.4, terrainOn: false, shade: true, shadeShadow: "#112233" });
+  expect(style.layers.map((l) => l.id)).toEqual(["land", "bg", "road", shadeLayerId, terrainLayerId, "name"]);
+  expect(style.layers[3]).toMatchObject({ type: "hillshade", source: "gsi-dem", layout: { visibility: "visible" }, paint: { "hillshade-shadow-color": "#112233" } });
+  expect(Object.keys(style.sources).sort()).toEqual(["gsi-dem", "gsi-terrain", "v"]);
+  expect(composeLargeStyle(base, { origin: "o", terrain: "relief", terrainOpacity: 0.4, terrainOn: false }).layers.some((l) => l.id === shadeLayerId)).toBe(false);
+});
 
 test("the terrain overlay goes under the first label, hidden unless asked for, and the sprite is ours", () => {
   const style = composeLargeStyle(base, { origin: "https://x.test", terrain: "relief", terrainOpacity: 0.4, terrainOn: false });

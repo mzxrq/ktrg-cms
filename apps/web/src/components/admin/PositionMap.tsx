@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import { mapStyle, zoomLimits } from "@/lib/map";
+import { registerGsiDem } from "@/lib/gsi-dem";
 
 // Shows where a latitude/longitude is, so a position can be checked by eye: the pin can be dragged, or the map clicked,
 // to move it. The numbers stay the source of truth; this only reads them and reports a new pair.
@@ -30,6 +31,7 @@ export function PositionMap({ lat, lng, onChange }: { lat: number | null; lng: n
     (async () => {
       try {
         const ml = await import("maplibre-gl");
+        registerGsiDem(ml); // before any style: the hillshade is drawn from the elevation tiles
         if (cancelled || !container.current) return;
         ml.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
         const at = first.current.lat !== null && first.current.lng !== null ? ([first.current.lng, first.current.lat] as [number, number]) : null;

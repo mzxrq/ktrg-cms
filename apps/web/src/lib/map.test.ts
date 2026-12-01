@@ -30,14 +30,16 @@ describe("GSI tiles", () => {
     expect(gsiAttribution).toContain('rel="noopener noreferrer"');
   });
 
-  test("the style uses only GSI raster layers, with the terrain overlay hidden at first", () => {
+  test("the style uses GSI's raster tiles and, for the hillshade, its elevation tiles, with the terrain overlay hidden at first", () => {
     const style = mapStyle();
-    expect(Object.keys(style.sources)).toEqual(["gsi-base", "gsi-terrain"]);
+    expect(Object.keys(style.sources)).toEqual(["gsi-base", "gsi-dem"]);
+    expect(style.sources["gsi-base"]?.type).toBe("raster");
+    expect(style.sources["gsi-dem"]?.type).toBe("raster-dem");
     for (const source of Object.values(style.sources)) {
-      expect(source.type).toBe("raster");
-      expect("tiles" in source && source.tiles?.every((t) => t.startsWith("https://cyberjapandata.gsi.go.jp/"))).toBe(true);
       expect("attribution" in source && source.attribution).toContain("国土地理院");
     }
+    const base = style.sources["gsi-base"];
+    expect(base && "tiles" in base && base.tiles?.every((t) => t.startsWith("https://cyberjapandata.gsi.go.jp/"))).toBe(true);
     expect(style.layers.find((l) => l.id === terrainLayerId)?.layout?.visibility).toBe("none");
   });
 
@@ -48,7 +50,7 @@ describe("GSI tiles", () => {
   });
 
   test("the settings choose the tiles: base map, terrain kind, strength", () => {
-    const plain = mapStyle({ base: "pale", terrain: "relief", terrainOpacity: 0.3, saturation: 0, contrast: 0, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false });
+    const plain = mapStyle({ base: "pale", terrain: "relief", terrainOpacity: 0.3, saturation: 0, contrast: 0, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false, shadeShadow: "#5b4636", shadeHighlight: "#fffaf0", shadeDirection: 315 });
     const base = plain.sources["gsi-base"];
     const terrain = plain.sources["gsi-terrain"];
     expect(base && "tiles" in base ? base.tiles?.[0] : "").toContain("/pale/");
@@ -56,10 +58,12 @@ describe("GSI tiles", () => {
     expect(terrain && "maxzoom" in terrain ? terrain.maxzoom : 0).toBe(15);
     expect(plain.layers.find((l) => l.id === terrainLayerId)?.paint).toEqual({ "raster-opacity": 0.3 });
 
-    const hill = mapStyle({ ...defaultMapSettings, base: "std" });
-    const hillTerrain = hill.sources["gsi-terrain"];
-    expect(hillTerrain && "tiles" in hillTerrain ? hillTerrain.tiles?.[0] : "").toContain("/hillshademap/");
-    expect(hillTerrain && "maxzoom" in hillTerrain ? hillTerrain.maxzoom : 0).toBe(16);
+    // The hillshade is drawn by MapLibre from the elevation tiles, in the chosen colours and light, at the terrain strength.
+    const hill = mapStyle({ ...defaultMapSettings, base: "std", terrainOpacity: 0.6, shadeShadow: "#112233", shadeHighlight: "#ffeedd", shadeDirection: 90 });
+    expect(hill.sources["gsi-terrain"]).toBeUndefined();
+    const layer = hill.layers.find((l) => l.id === terrainLayerId);
+    expect(layer).toMatchObject({ type: "hillshade", source: "gsi-dem", layout: { visibility: "none" } });
+    expect(layer?.paint).toMatchObject({ "hillshade-shadow-color": "#112233", "hillshade-highlight-color": "#ffeedd", "hillshade-illumination-direction": 90, "hillshade-exaggeration": 0.6 });
   });
 
   test("the other base maps and the calming settings reach the style", () => {

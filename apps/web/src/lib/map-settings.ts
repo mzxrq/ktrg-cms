@@ -7,7 +7,10 @@
  * boundaries only), photo (aerial photographs) or large (vector map with bigger text; not raster, so the calming
  * adjustments below do not apply to it).
  */
-export const baseLayers = ["std", "pale", "blank", "photo", "large"] as const;
+export const baseLayers = ["std", "pale", "blank", "photo", "large", "paleShade"] as const;
+/** The bases drawn from GSI's vector tiles with a style of their own (lib/large-map-style.ts): large, and paleShade (淡色地図+陰影, always shaded). */
+export const vectorBases = ["large", "paleShade"] as const;
+export const isVectorBase = (base: BaseLayer): base is (typeof vectorBases)[number] => (vectorBases as readonly string[]).includes(base);
 /**
  * What the visitor's "terrain" button adds on top:
  * hillshade = soft light-and-shadow that shows the shape of the mountains (no colour change);
@@ -33,6 +36,10 @@ export interface MapSettings {
   lineScale: number;
   /** The map page only: hills raised from GSI's elevation tiles under the tilted view (more downloads, so off by default). */
   terrain3d: boolean;
+  /** The hillshade, drawn from GSI's elevation tiles: its shadow and lit-side colours (#rrggbb) and where the light comes from (degrees, 0 = north). */
+  shadeShadow: string;
+  shadeHighlight: string;
+  shadeDirection: number;
 }
 
 /** The look until an admin chooses one: the quieter pale map, calmed further (2026-11-16, user: GSI's tiles read too bright and colourful). */
@@ -46,7 +53,14 @@ export const defaultMapSettings: MapSettings = {
   iconScale: 1,
   lineScale: 1,
   terrain3d: false,
+  // Warm brown shadows and a cream lit side, to sit on the paper look instead of GSI's grey; light from the north-west.
+  shadeShadow: "#5b4636",
+  shadeHighlight: "#fffaf0",
+  shadeDirection: 315,
 };
+
+const HEX = /^#[0-9a-f]{6}$/i;
+const hex = (value: unknown, fallback: string) => (typeof value === "string" && HEX.test(value) ? value.toLowerCase() : fallback);
 
 const pick = <T extends string>(allowed: readonly T[], value: unknown, fallback: T): T =>
   typeof value === "string" && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
@@ -67,5 +81,8 @@ export function sanitizeMapSettings(value: unknown): MapSettings {
     iconScale: clamp(v.iconScale, 0.8, 2, defaultMapSettings.iconScale),
     lineScale: clamp(v.lineScale, 0.8, 2, defaultMapSettings.lineScale),
     terrain3d: v.terrain3d === true,
+    shadeShadow: hex(v.shadeShadow, defaultMapSettings.shadeShadow),
+    shadeHighlight: hex(v.shadeHighlight, defaultMapSettings.shadeHighlight),
+    shadeDirection: Math.round(clamp(v.shadeDirection, 0, 359, defaultMapSettings.shadeDirection)),
   };
 }

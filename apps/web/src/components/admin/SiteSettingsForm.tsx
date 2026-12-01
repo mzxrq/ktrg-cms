@@ -45,6 +45,8 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
     blank: { name: t`白地図`, hint: t`海岸線と境目だけの、いちばん静かな地図です。` },
     photo: { name: t`写真`, hint: t`空から撮った写真の地図です。` },
     large: { name: t`大きい文字`, hint: t`地名や記号が大きく、はっきり読める地図です。色の濃さとコントラストの調整は効きません。電波がないときは、名前が出ないことがあります。` },
+    // No hint yet (2026-12-01, user).
+    paleShade: { name: t`淡色地図+陰影`, hint: "" },
   };
   const terrainNames: Record<TerrainLayer, string> = { hillshade: t`陰影（やわらかい影）`, relief: t`色別標高図（緑〜茶）` };
 
@@ -91,7 +93,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
             {baseLayers.map((v) => (
               <button key={v} type="button" aria-pressed={s.base === v} onClick={() => set({ base: v })} className={choice(s.base === v)}>
                 <span className="text-xl font-bold">{baseNames[v].name}</span>
-                <span className="text-base text-muted">{baseNames[v].hint}</span>
+                {baseNames[v].hint ? <span className="text-base text-muted">{baseNames[v].hint}</span> : null}
               </button>
             ))}
           </div>
@@ -108,6 +110,16 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
           </div>
           <Slider label={t`地形の濃さ`} value={s.terrainOpacity} min={0.2} max={0.8} step={0.05} shown={`${Math.round(s.terrainOpacity * 100)}%`} onChange={(v) => set({ terrainOpacity: v })} />
         </fieldset>
+
+        {/* The hillshade's look, wherever it is drawn: the terrain button's 陰影, and 淡色地図+陰影 always (2026-12-01, user). */}
+        {s.terrain === "hillshade" || s.base === "paleShade" ? (
+          <fieldset className="flex flex-col gap-3">
+            <legend className="mb-1 text-lg font-bold">{t`陰影の色`}</legend>
+            <ColourField label={t`影の色`} value={s.shadeShadow} onChange={(v) => set({ shadeShadow: v })} />
+            <ColourField label={t`明るい面の色`} value={s.shadeHighlight} onChange={(v) => set({ shadeHighlight: v })} />
+            <Slider label={t`光の向き`} value={s.shadeDirection} min={0} max={359} step={1} shown={`${s.shadeDirection}°`} onChange={(v) => set({ shadeDirection: v })} />
+          </fieldset>
+        ) : null}
 
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-1 text-lg font-bold">{t`地図を見やすくする`}</legend>
@@ -149,6 +161,17 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
         </div>
       </section>
     </div>
+  );
+}
+
+/** A colour, chosen with the browser's colour picker; the #rrggbb code beside it. */
+function ColourField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="flex flex-wrap items-center gap-3 text-lg">
+      <span className="w-40 font-bold">{label}</span>
+      <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="tap-target h-12 w-20 cursor-pointer rounded-xl border border-line bg-paper p-1" />
+      <span className="tabular-nums">{value}</span>
+    </label>
   );
 }
 

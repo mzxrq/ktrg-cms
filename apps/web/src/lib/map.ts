@@ -1,5 +1,6 @@
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
 import { defaultMapSettings, type MapSettings } from "./map-settings";
+import { GSI_DEM_SOURCE } from "./gsi-dem";
 
 // Pure helpers for the trail map (WBS 3.2.1, 3.2.2). No DOM and no MapLibre runtime, so they
 // are unit-tested. The map component (components/map/TrailMap.tsx) puts them together.
@@ -22,7 +23,7 @@ export const englishMaxZoom = 11;
 /** GSI's vector tiles (the data behind the 「大きい文字」 map), zoom 4 to 16. */
 export const vectorTileUrl = "https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/{z}/{x}/{y}.pbf";
 
-export const gsiTileUrl = (layer: "std" | "pale" | "blank" | "seamlessphoto" | "relief" | "hillshademap" | "english") =>
+export const gsiTileUrl = (layer: "std" | "pale" | "blank" | "seamlessphoto" | "relief" | "hillshademap" | "english" | "dem_png") =>
   `https://cyberjapandata.gsi.go.jp/xyz/${layer}/{z}/{x}/{y}.${layer === "seamlessphoto" ? "jpg" : "png"}`;
 
 /** The GSI layer behind each base map choice, and the last zoom it has tiles for (beyond it the tiles are stretched). */
@@ -33,6 +34,7 @@ const baseTiles = {
   photo: { layer: "seamlessphoto", maxzoom: 18 },
   // The vector map is drawn from its own style (lib/large-map-style.ts); this is only what the raster code falls back to.
   large: { layer: "std", maxzoom: 18 },
+  paleShade: { layer: "pale", maxzoom: 18 },
 } as const;
 
 export interface Position {
@@ -105,14 +107,36 @@ export function editorStyle(): StyleSpecification {
 /** The id of the layer behind the visitor's terrain button (shown or hidden, never removed). */
 export const terrainLayerId = "gsi-terrain";
 
+/** GSI's elevation tiles as a MapLibre source (lib/gsi-dem.ts): the hillshade and the 3D view share it. */
+export const demSourceId = "gsi-dem";
+
+/**
+ * The hillshade, drawn by MapLibre from the elevation tiles (not GSI's grey hillshade pictures), so its colours and light
+ * can be chosen in 管理 > 地図の見た目. Its strength is the terrain strength slider. The light stays with the map when it turns.
+ */
+export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainOpacity" | "shadeShadow" | "shadeHighlight" | "shadeDirection">, visible: boolean): LayerSpecification {
+  return {
+    id,
+    type: "hillshade",
+    source: demSourceId,
+    layout: { visibility: visible ? "visible" : "none" },
+    paint: {
+      "hillshade-shadow-color": settings.shadeShadow,
+      "hillshade-highlight-color": settings.shadeHighlight,
+      "hillshade-accent-color": settings.shadeShadow,
+      "hillshade-illumination-direction": settings.shadeDirection,
+      "hillshade-illumination-anchor": "map",
+      "hillshade-exaggeration": settings.terrainOpacity,
+    },
+  };
+}
+
 /**
  * The base map: GSI tiles (standard, pale, blank or photo), plus the terrain overlay (hidden until the visitor
  * turns it on). Raster tiles only. The overlay's tiles stop at their own maximum zoom, so they
  * are stretched beyond it.
  */
 export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "ja"): StyleSpecification {
-  const terrainTiles = settings.terrain === "relief" ? gsiTileUrl("relief") : gsiTileUrl("hillshademap");
-  const terrainMax = settings.terrain === "relief" ? zoomLimits.reliefMax : zoomLimits.hillshadeMax;
   const paint = { ...(settings.saturation !== 0 ? { "raster-saturation": settings.saturation } : {}), ...(settings.contrast !== 0 ? { "raster-contrast": settings.contrast } : {}) };
   // Over the two drawn maps: it is the standard map with other names, so it does not fit a photo or a blank map.
   const english = locale === "en" && (settings.base === "std" || settings.base === "pale");
@@ -132,14 +156,10 @@ export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "j
             "gsi-english": { type: "raster" as const, tiles: [gsiTileUrl("english")], tileSize: 256, minzoom: zoomLimits.min, maxzoom: englishMaxZoom, attribution: gsiAttribution },
           }
         : {}),
-      "gsi-terrain": {
-        type: "raster",
-        tiles: [terrainTiles],
-        tileSize: 256,
-        minzoom: zoomLimits.min,
-        maxzoom: terrainMax,
-        attribution: gsiAttribution,
-      },
+      // The terrain overlay's data: elevation tiles for the hillshade (MapLibre draws it), GSI's coloured pictures for relief.
+      ...(settings.terrain === "hillshade"
+        ? { [demSourceId]: { ...GSI_DEM_SOURCE, attribution: gsiAttribution } }
+        : { "gsi-terrain": { type: "raster" as const, tiles: [gsiTileUrl("relief")], tileSize: 256, minzoom: zoomLimits.min, maxzoom: zoomLimits.reliefMax, attribution: gsiAttribution } }),
     },
     layers: [
       // A calm colour shows where tiles have not arrived yet (weak signal), instead of a hole.
@@ -152,13 +172,9 @@ export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "j
         paint,
       },
       ...(english ? [{ id: "gsi-english", type: "raster" as const, source: "gsi-english", maxzoom: englishMaxZoom + 1, paint }] : []),
-      {
-        id: terrainLayerId,
-        type: "raster",
-        source: "gsi-terrain",
-        layout: { visibility: "none" },
-        paint: { "raster-opacity": settings.terrainOpacity },
-      },
+      settings.terrain === "hillshade"
+        ? hillshadeLayer(terrainLayerId, settings, false)
+        : { id: terrainLayerId, type: "raster", source: "gsi-terrain", layout: { visibility: "none" }, paint: { "raster-opacity": settings.terrainOpacity } },
     ],
   };
 }

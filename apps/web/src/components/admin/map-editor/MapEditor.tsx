@@ -16,6 +16,7 @@ import { searchPlaces, type PlaceHit } from "@/lib/admin/place-search";
 import { buildLine, closeLineGaps } from "@/lib/admin/route-builder";
 import { roundLine, type SnapPoint } from "@/lib/admin/snap";
 import { boundsOf, editorBaseVisibility, editorBases, editorStyle, terrainLayerId, zoomLimits, type EditorBase } from "@/lib/map";
+import { registerGsiDem } from "@/lib/gsi-dem";
 import { type PointKind } from "@/lib/point-kinds";
 import { ChevronDownIcon, CursorIcon, FitIcon, GuideIcon, PencilIcon, PinIcon, RedoIcon, TerrainIcon, TrashIcon, UndoIcon, XIcon } from "@/components/admin/admin-icons";
 import { PlaceList } from "./PlaceList";
@@ -434,6 +435,7 @@ export function MapEditor(props: MapEditorProps) {
 
     (async () => {
       const ml = await import("maplibre-gl");
+      registerGsiDem(ml); // before any style: the hillshade is drawn from the elevation tiles
       if (cancelled || !container.current) return;
       ml.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
       const { line, places } = latest.current;
