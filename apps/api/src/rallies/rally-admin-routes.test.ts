@@ -254,6 +254,19 @@ describe("what is in a rally", () => {
     expect(s.audit.rows).toMatchObject([{ action: "rally.members.update", targetId: s.mounds.id }]);
   });
 
+  test("a place joined to the one before it shares its number (one seal for a mound with two places)", async () => {
+    const s = setup();
+    const cookie = await s.login(admin);
+    const updatedAt = s.mounds.updatedAt.toISOString();
+    // A joined id that is not in the rally is refused, and nothing changes.
+    const wrong = await s.call("PUT", `/admin/rallies/${s.mounds.id}/places`, { cookie, body: { updatedAt, spotIds: [B1, A1], joined: [A2] } });
+    expect(wrong.status).toBe(400);
+    const res = await s.call("PUT", `/admin/rallies/${s.mounds.id}/places`, { cookie, body: { updatedAt, spotIds: [B1, A2, A1], joined: [A1] } });
+    expect(res.status).toBe(200);
+    const body = (await (await s.call("GET", `/admin/rallies/${s.mounds.id}`, { cookie })).json()) as Json;
+    expect(body.places.map((p: Json) => [p.spotId, p.position])).toEqual([[B1, 1], [A2, 2], [A1, 2]]);
+  });
+
   test("a rally of places refuses a navigation point, an unknown place and a repeat", async () => {
     const s = setup();
     const cookie = await s.login(admin);

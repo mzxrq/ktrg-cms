@@ -9,6 +9,8 @@ export interface TrailPlace {
   photoUrl: string | null;
   descriptionJa: string | null;
   descriptionEn: string | null;
+  /** The place's number in the rally from the API; places in a row with one slot share their number (one seal). */
+  slot?: number;
 }
 
 /** `closed` = not stamped but counts as done (the rally rule); never shown as stamped. */
@@ -29,10 +31,13 @@ export interface TrailStop extends TrailPlace {
  */
 export function trailStops(places: readonly TrailPlace[], held: ReadonlySet<string>): TrailStop[] {
   let number = 0;
+  let lastSlot: number | undefined;
   let nextTaken = false;
   return places.map((p) => {
     if (p.status === "info") return { ...p, number: null, state: "info" };
-    number += 1;
+    // Two places of one seal (a sutra mound with two places) are each their own stop, under the seal's one number.
+    if (p.slot === undefined || p.slot !== lastSlot) number += 1;
+    lastSlot = p.slot;
     if (held.has(p.id)) return { ...p, number, state: "stamped" };
     if (p.status === "closed") return { ...p, number, state: "closed" };
     if (!nextTaken) {

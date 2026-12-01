@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { groupBy, nameChanges, sameOrder, tickAll, toggleMember } from "./rally-edit";
+import { groupBy, nameChanges, sameOrder, slotNumbers, tickAll, toggleMember } from "./rally-edit";
+
+test("a member joined to the one above keeps its number; a joined first one starts at 1", () => {
+  expect(slotNumbers(["m2", "m3a", "m3b", "m4"], new Set(["m3b"]))).toEqual([1, 2, 2, 3]);
+  expect(slotNumbers(["a", "b"], new Set(["a"]))).toEqual([1, 2]);
+});
 
 describe("ticking members", () => {
   test("a ticked one goes to the end; ticking again removes it", () => {

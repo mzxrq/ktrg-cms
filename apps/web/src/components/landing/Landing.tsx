@@ -28,7 +28,7 @@ import type { HomeText } from "@/lib/home-text";
 import type { TrailNotice } from "@/lib/notices";
 import type { BlogPost } from "@/lib/posts";
 import { previewRoutes } from "@/lib/landing-story";
-import { TOTAL_ROUTES, TOTAL_STAMPS, TRAIL_KM } from "@/lib/rally";
+import { TOTAL_MOUNDS, TOTAL_ROUTES, TRAIL_KM } from "@/lib/rally";
 import type { EmbedVideo } from "@/lib/video";
 import { buttonStyle } from "@/components/button";
 import { NameRuby } from "@/components/Ruby";
@@ -331,7 +331,7 @@ export function Landing({
               <dl>
                 <Fact term={<Trans>コース</Trans>} value={<Trans>全{TOTAL_ROUTES}区間</Trans>} />
                 <Fact term={<Trans>総距離</Trans>} value={<Trans>約{TRAIL_KM}km</Trans>} />
-                <Fact term={<Trans>経塚</Trans>} value={<Trans>{TOTAL_STAMPS}か所</Trans>} />
+                <Fact term={<Trans>経塚</Trans>} value={<Trans>{TOTAL_MOUNDS}か所</Trans>} />
               </dl>
               <figure className="flex flex-col gap-2">
                 <EnNoGyoja className="h-auto w-full max-w-xs" />

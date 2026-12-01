@@ -33,9 +33,11 @@ export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminSer
       got.forEach((r, k) => r && routes.set(batch[k]!, r));
     }
     const spotOf = (rid: string, spotId: string) => routes.get(rid)?.spots.find((s) => s.id === spotId);
-    const stampPlace = (rid: string, s: NonNullable<ReturnType<typeof spotOf>>) => ({
+    // `slot`: the place's number in the rally (two places with one slot make one seal); a rally of courses numbers them in order.
+    const stampPlace = (rid: string, s: NonNullable<ReturnType<typeof spotOf>>, slot: number) => ({
       id: s.id,
       routeId: rid,
+      slot,
       nameJa: s.nameJa,
       nameEn: s.nameEn,
       status: s.status,
@@ -60,9 +62,12 @@ export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminSer
             .sort((a, b) => a.position - b.position)
             .flatMap((p) => {
               const s = spotOf(p.routeId, p.spotId);
-              return s ? [stampPlace(p.routeId, s)] : [];
+              return s ? [stampPlace(p.routeId, s, p.position)] : [];
             })
-        : [...found.courses].sort((a, b) => a.position - b.position).flatMap((c) => (routes.get(c.routeId)?.spots ?? []).map((s) => stampPlace(c.routeId, s)));
+        : [...found.courses]
+            .sort((a, b) => a.position - b.position)
+            .flatMap((c) => (routes.get(c.routeId)?.spots ?? []).map((s) => ({ c, s })))
+            .map(({ c, s }, i) => stampPlace(c.routeId, s, i + 1));
     const courses = "courses" in found ? [...found.courses].sort((a, b) => a.position - b.position).map((c) => ({ routeId: c.routeId, nameJa: c.nameJa, nameEn: c.nameEn })) : [];
     // How to get to each course, once per course (the book page shows the course of the place it is open on).
     const routeAccess = [...routes].map(([routeId, r]) => ({ routeId, accessJa: r.route.accessJa ?? null, accessEn: r.route.accessEn ?? null }));

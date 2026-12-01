@@ -9,6 +9,11 @@ describe("trailStops", () => {
     expect(stops.map((s) => [s.number, s.state])).toEqual([[1, "stamped"], [2, "stamped"], [3, "next"], [4, "todo"]]);
   });
 
+  test("two places of one seal are each a stop, under one number (a sutra mound with two places)", () => {
+    const stops = trailStops([{ ...place("m2"), slot: 2 }, { ...place("m3a"), slot: 3 }, { ...place("m3b"), slot: 3 }, { ...place("m4"), slot: 4 }], new Set(["m2", "m3a"]));
+    expect(stops.map((s) => [s.number, s.state])).toEqual([[1, "stamped"], [2, "stamped"], [2, "next"], [3, "todo"]]);
+  });
+
   test("nothing stamped: the first place is next", () => {
     expect(trailStops([place("a"), place("b")], new Set()).map((s) => s.state)).toEqual(["next", "todo"]);
   });

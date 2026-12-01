@@ -185,6 +185,21 @@ describe("ralliesFromApi", () => {
     expect(r).toMatchObject({ id: "r-p", kind: "rally", total: 2, stamped: 1 });
     expect(r!.slots.map((s) => [s.number, s.stamped])).toEqual([[1, false], [2, true]]);
   });
+  // 2026-12-01, user: 28 sutra mounds; #3 has two places (大福山, 雲山峰) that are one mound, and it needs both stamps.
+  test("places that share a slot are one seal, done only when all of them are stamped, leading to the one still to do", () => {
+    const mounds = { ...places, places: [
+      { id: "m2", routeId: "c1", nameJa: "二・方便品", nameEn: null, slot: 2 },
+      { id: "m3a", routeId: "c1", nameJa: "大福山・譬喩品", nameEn: "Daifukusan", slot: 3 },
+      { id: "m3b", routeId: "c1", nameJa: "雲山峰・譬喩品", nameEn: "Unzanpou", slot: 3 },
+    ] };
+    const [half] = ralliesFromApi([mounds], new Set(["m2", "m3a"]));
+    expect(half).toMatchObject({ total: 2, stamped: 1 });
+    expect(half!.slots.map((s) => [s.id, s.number, s.nameJa, s.nameEn, s.stamped])).toEqual([
+      ["m2", 1, "二・方便品", null, true],
+      ["m3b", 2, "大福山・譬喩品 / 雲山峰・譬喩品", "Daifukusan / Unzanpou", false],
+    ]);
+    expect(ralliesFromApi([mounds], new Set(["m2", "m3a", "m3b"]))[0]).toMatchObject({ total: 2, stamped: 2 });
+  });
   // 2026-11-18, user: the rally made with a new course of 5 places read "1か所" (it counted the one course).
   test("a rally of courses has a slot for each stamp place of its courses, so a one-course rally of 5 places reads 5か所", () => {
     const [r] = ralliesFromApi([courses], new Set(["s2"]));

@@ -268,7 +268,12 @@ export function ralliesFromApi(rallies: readonly PublicRally[], stamped: Readonl
   return rallies.map((r, i): RallyItem => {
     // A place on two courses of the same rally is one stamp, so it is one slot.
     const places = r.kind === "places" ? r.places : [...new Map(r.courses.flatMap((c) => c.spots.filter((s) => s.status !== "info").map((s) => [s.id, s] as const))).values()];
-    const slots = places.map((p, n) => ({ id: p.id, number: n + 1, nameJa: p.nameJa, nameEn: p.nameEn, stamped: stamped.has(p.id) }));
+    const slots = groupSlots<{ id: string; nameJa: string; nameEn: string | null; slot?: number }>(places).map((group, n) => {
+      // A seal for several places (a sutra mound with two places) is stamped when all of them are; it leads to the one still to do.
+      const open = group.find((p) => !stamped.has(p.id));
+      const named = (pick: (p: (typeof group)[number]) => string | null) => group.map(pick).filter((x): x is string => !!x).join(" / ") || null;
+      return { id: (open ?? group[0]!).id, number: n + 1, nameJa: named((p) => p.nameJa) ?? "", nameEn: named((p) => p.nameEn), stamped: !open };
+    });
     // The latest stamp among the rally's own places (for a rally of courses: the places of its courses).
     const placeIds = r.kind === "places" ? r.places.map((p) => p.id) : r.courses.flatMap((c) => c.spots.map((s) => s.id));
     const lastStampedAt = placeIds.reduce<string | null>((best, id) => {
@@ -278,6 +283,17 @@ export function ralliesFromApi(rallies: readonly PublicRally[], stamped: Readonl
     const routeIds = [...new Set(r.kind === "places" ? r.places.map((p) => p.routeId) : r.courses.map((c) => c.routeId))];
     return { id: r.id, kind: "rally", order: i + 1, nameJa: r.nameJa, nameEn: r.nameEn, routeId: null, routeIds, total: slots.length, stamped: slots.filter((s) => s.stamped).length, lastStampedAt, slots };
   });
+}
+
+/** The places in runs that share a `slot` (one seal); a place without one, or with its own, is a run of one. */
+export function groupSlots<T extends { slot?: number }>(places: readonly T[]): T[][] {
+  const out: T[][] = [];
+  for (const p of places) {
+    const last = out.at(-1);
+    if (last && p.slot !== undefined && last[0]!.slot === p.slot) last.push(p);
+    else out.push([p]);
+  }
+  return out;
 }
 
 /** The published stamp rallies, in order. */

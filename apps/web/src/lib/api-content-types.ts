@@ -66,7 +66,8 @@ export interface PublicRally {
   nameJa: string;
   nameEn: string | null;
   sortOrder: number;
-  places: { id: string; routeId: string; nameJa: string; nameEn: string | null }[];
+  /** `slot`: the place's number in the rally; places with one slot make one seal (a sutra mound with two places). Absent from an older API. */
+  places: { id: string; routeId: string; nameJa: string; nameEn: string | null; slot?: number }[];
   /** Each course with its published stamp places and their status. */
   courses: { routeId: string; nameJa: string; nameEn: string | null; spots: { id: string; status: string; nameJa: string; nameEn: string | null }[] }[];
 }
@@ -82,7 +83,7 @@ export interface PublicRallyDetail {
   photoUrl: string | null;
   photoCredit: string | null;
   /** The stamp places, in order (for a rally of courses: those of every course). lat and lng are null until a person has checked the position. */
-  places: { id: string; routeId: string; nameJa: string; nameEn: string | null; status: "open" | "caution" | "closed" | "info"; radiusM: number; photoUrl?: string | null; descriptionJa?: string | null; descriptionEn?: string | null; nameKana?: string | null; historyJa?: string | null; historyEn?: string | null; statusNoteJa?: string | null; statusNoteEn?: string | null; lat: number | null; lng: number | null; /** Where the stamp is pressed when not at the place (遥拝). */ stampPosition?: { lat: number; lng: number } | null }[];
+  places: { id: string; routeId: string; /** The place's number in the rally (shared by the places of one seal). */ slot?: number; nameJa: string; nameEn: string | null; status: "open" | "caution" | "closed" | "info"; radiusM: number; photoUrl?: string | null; descriptionJa?: string | null; descriptionEn?: string | null; nameKana?: string | null; historyJa?: string | null; historyEn?: string | null; statusNoteJa?: string | null; statusNoteEn?: string | null; lat: number | null; lng: number | null; /** Where the stamp is pressed when not at the place (遥拝). */ stampPosition?: { lat: number; lng: number } | null }[];
   courses: { routeId: string; nameJa: string; nameEn: string | null }[];
   /** How to get to each course the rally runs through. */
   routes?: { routeId: string; accessJa: string | null; accessEn: string | null }[];

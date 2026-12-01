@@ -1,7 +1,7 @@
 "use client";
 
 import { useLingui } from "@lingui/react/macro";
-import { groupBy, tickAll, toggleMember } from "@/lib/admin/rally-edit";
+import { groupBy, slotNumbers, tickAll, toggleMember } from "@/lib/admin/rally-edit";
 import { moveId } from "@/lib/admin/route-list";
 import type { AdminRallyCourse, AdminRallyKind, AdminRallyPlace } from "@/lib/admin/types";
 
@@ -13,6 +13,8 @@ export function RallyMemberPicker({
   candidates,
   selected,
   onChange,
+  joined,
+  onJoinedChange,
   routeNames,
   locale,
   disabled,
@@ -20,6 +22,9 @@ export function RallyMemberPicker({
   candidates: Candidates;
   selected: string[];
   onChange: (ids: string[]) => void;
+  /** Places that share the number of the place above them (one seal); given only for a rally of places. */
+  joined?: string[];
+  onJoinedChange?: (ids: string[]) => void;
   /** route id -> its name, to head each group of places. */
   routeNames: Record<string, string>;
   locale: string;
@@ -31,6 +36,8 @@ export function RallyMemberPicker({
   const label = new Map<string, string>(candidates.items.map((x) => [idOf(x), name(x)]));
   const allIds = candidates.items.map(idOf);
   const box = "size-6 accent-[var(--color-brand)]";
+  // The number each row shows: a row joined to the one above keeps its number.
+  const numbers = slotNumbers(selected, new Set(joined ?? []));
 
   return (
     <div className="flex flex-col gap-4">
@@ -99,12 +106,28 @@ export function RallyMemberPicker({
           <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-paper">
             {selected.map((id, i) => {
               const text = label.get(id) ?? id;
+              const isJoined = i > 0 && (joined ?? []).includes(id);
               return (
                 <li key={id} className="flex flex-wrap items-center gap-3 p-2 sm:flex-nowrap">
-                  <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base font-bold text-on-brand-strong">
-                    {i + 1}
+                  <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-full text-base font-bold ${isJoined ? "border-2 border-brand-strong text-ink" : "bg-brand-strong text-on-brand-strong"}`}>
+                    {numbers[i]}
                   </span>
-                  <span className="min-w-0 flex-1 text-lg">{text}</span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span id={`rally-member-${id}`} className="text-lg">{text}</span>
+                    {joined && onJoinedChange && i > 0 ? (
+                      <label className="tap-target flex items-center gap-3 text-base">
+                        <input
+                          type="checkbox"
+                          className={box}
+                          checked={isJoined}
+                          disabled={disabled}
+                          aria-describedby={`rally-member-${id}`}
+                          onChange={() => onJoinedChange(isJoined ? joined.filter((j) => j !== id) : [...joined, id])}
+                        />
+                        {t`上と同じ番号にする`}
+                      </label>
+                    ) : null}
+                  </span>
                   <div className="flex gap-2">
                     <button type="button" disabled={disabled || i === 0} onClick={() => onChange(moveId(selected, id, -1))} aria-label={t`${text} を1つ前へ`} className="tap-target min-w-14 rounded-full border border-line px-3 text-base font-bold disabled:opacity-40">
                       {t`前へ`}

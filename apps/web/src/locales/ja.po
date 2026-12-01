@@ -98,7 +98,7 @@ msgid "{0}m · {1}km · {slopeWords}"
 msgstr "{0}m · {1}km · {slopeWords}"
 
 #. placeholder {0}: rally.total
-#: src/app/(public)/rallies/[id]/page.tsx:122
+#: src/app/(public)/rallies/[id]/page.tsx:123
 msgid "{0}か所、すべてそろいました。"
 msgstr "{0}か所、すべてそろいました。"
 
@@ -483,11 +483,11 @@ msgstr "{STAR_COUNT}段階中{n}"
 msgid "{steerWord} {distText}"
 msgstr "{steerWord} {distText}"
 
-#: src/components/admin/RallyMemberPicker.tsx:109
+#: src/components/admin/RallyMemberPicker.tsx:132
 msgid "{text} を1つ前へ"
 msgstr "{text} を1つ前へ"
 
-#: src/components/admin/RallyMemberPicker.tsx:112
+#: src/components/admin/RallyMemberPicker.tsx:135
 msgid "{text} を1つ後ろへ"
 msgstr "{text} を1つ後ろへ"
 
@@ -508,9 +508,10 @@ msgstr "{title}を直す（管理）"
 msgid "{title}を読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "{title}を読み込めませんでした。しばらくしてから、ページを開き直してください。"
 
+#: src/components/landing/Journey.tsx:60
 #: src/components/landing/Landing.tsx:334
-msgid "{TOTAL_STAMPS}か所"
-msgstr "{TOTAL_STAMPS}か所"
+msgid "{TOTAL_MOUNDS}か所"
+msgstr "{TOTAL_MOUNDS}か所"
 
 #: src/components/JourneyFacts.tsx:26
 msgid "{total}か所"
@@ -617,7 +618,7 @@ msgstr "「「状況の補足」（日本語）を入力してください。「
 msgid "「コース」シート {0} 行目"
 msgstr "「コース」シート {0} 行目"
 
-#: src/components/admin/RallyEditor.tsx:177
+#: src/components/admin/RallyEditor.tsx:199
 msgid "「コースでつくる」に変えます。えらんだコースを全部歩き終えると達成になります。いまの経由地は外れるので、入れるコースをえらんでください。"
 msgstr "「コースでつくる」に変えます。えらんだコースを全部歩き終えると達成になります。いまの経由地は外れるので、入れるコースをえらんでください。"
 
@@ -670,7 +671,7 @@ msgstr "「祈り」を見つめる再発見の旅"
 msgid "「経由地」シート {0} 行目"
 msgstr "「経由地」シート {0} 行目"
 
-#: src/components/admin/RallyEditor.tsx:178
+#: src/components/admin/RallyEditor.tsx:200
 msgid "「経由地でつくる」に変えます。えらんだ経由地のスタンプを全部押すと達成になります。いまのコースは外れるので、入れる経由地をえらんでください。"
 msgstr "「経由地でつくる」に変えます。えらんだ経由地のスタンプを全部押すと達成になります。いまのコースは外れるので、入れる経由地をえらんでください。"
 
@@ -734,10 +735,6 @@ msgstr "20代"
 #: src/components/auth/AboutYou.tsx:16
 msgid "20歳未満"
 msgstr "20歳未満"
-
-#: src/components/landing/Journey.tsx:60
-msgid "28か所"
-msgstr "28か所"
 
 #: src/components/admin/HomeTextFields.tsx:54
 msgid "2つ目"
@@ -1053,7 +1050,7 @@ msgstr "アップロード済みの写真です。選んで「この写真を使
 #. placeholder {0}: near.left
 #. placeholder {0}: rally.total - stamped
 #: src/app/(public)/badges/page.tsx:69
-#: src/app/(public)/rallies/[id]/page.tsx:143
+#: src/app/(public)/rallies/[id]/page.tsx:144
 msgid "あと{0}か所"
 msgstr "あと{0}か所"
 
@@ -1135,7 +1132,7 @@ msgstr "いつも表示"
 msgid "いつも表示する（とても難しい字や四字熟語に）"
 msgstr "いつも表示する（とても難しい字や四字熟語に）"
 
-#: src/app/(public)/rallies/[id]/page.tsx:151
+#: src/app/(public)/rallies/[id]/page.tsx:152
 msgid "いますぐはじめる"
 msgstr "いますぐはじめる"
 
@@ -1172,11 +1169,11 @@ msgstr "いまは、手で決めた四角です。"
 msgid "いまは、自動の四角です（点線）。"
 msgstr "いまは、自動の四角です（点線）。"
 
-#: src/components/admin/RallyEditor.tsx:172
+#: src/components/admin/RallyEditor.tsx:194
 msgid "いまは「コースでつくる」です。"
 msgstr "いまは「コースでつくる」です。"
 
-#: src/components/admin/RallyEditor.tsx:172
+#: src/components/admin/RallyEditor.tsx:194
 msgid "いまは「経由地でつくる」です。"
 msgstr "いまは「経由地でつくる」です。"
 
@@ -1438,7 +1435,7 @@ msgstr "コース{0}"
 msgid "コース{order}"
 msgstr "コース{order}"
 
-#: src/components/admin/RallyMemberPicker.tsx:48
+#: src/components/admin/RallyMemberPicker.tsx:55
 msgid "コースがまだありません。"
 msgstr "コースがまだありません。"
 
@@ -1454,7 +1451,7 @@ msgstr "コースから外れています"
 msgid "コースが公開されると、ここにバッジが表示されます。"
 msgstr "コースが公開されると、ここにバッジが表示されます。"
 
-#: src/components/admin/RallyEditor.tsx:135
+#: src/components/admin/RallyEditor.tsx:148
 msgid "コースでつくったラリー：えらんだコースを全部終えると達成。"
 msgstr "コースでつくったラリー：えらんだコースを全部終えると達成。"
 
@@ -1782,7 +1779,7 @@ msgstr "このコースのナビに切り替え"
 msgid "このコースの経由地で、ほかのコースにも置いているもの"
 msgstr "このコースの経由地で、ほかのコースにも置いているもの"
 
-#: src/components/admin/RallyMemberPicker.tsx:65
+#: src/components/admin/RallyMemberPicker.tsx:72
 msgid "このコースの経由地をすべて"
 msgstr "このコースの経由地をすべて"
 
@@ -1877,16 +1874,16 @@ msgstr "このメールアドレスのアカウントはすでに存在します
 msgid "このメールアドレスは使用できません。すでに別のアカウントで登録されているか、このアカウントに設定済みです。"
 msgstr "このメールアドレスは使用できません。すでに別のアカウントで登録されているか、このアカウントに設定済みです。"
 
-#: src/components/admin/RallyEditor.tsx:208
+#: src/components/admin/RallyEditor.tsx:230
 msgid "このラリーを削除"
 msgstr "このラリーを削除"
 
-#: src/components/admin/RallyEditor.tsx:110
+#: src/components/admin/RallyEditor.tsx:123
 msgid "このラリーを削除します。よろしいですか？"
 msgstr "このラリーを削除します。よろしいですか？"
 
 #. placeholder {0}: saved.completionCount
-#: src/components/admin/RallyEditor.tsx:110
+#: src/components/admin/RallyEditor.tsx:123
 msgid "このラリーを削除します。達成した {0} 人の達成記録も消えます（スタンプは残ります）。よろしいですか？"
 msgstr "このラリーを削除します。達成した {0} 人の達成記録も消えます（スタンプは残ります）。よろしいですか？"
 
@@ -2201,7 +2198,7 @@ msgstr "コントラスト"
 msgid "コンビニ・商店"
 msgstr "コンビニ・商店"
 
-#: src/app/(public)/rallies/[id]/page.tsx:119
+#: src/app/(public)/rallies/[id]/page.tsx:120
 #: src/components/StampProgressPopup.tsx:50
 msgid "コンプリート！"
 msgstr "コンプリート！"
@@ -2345,7 +2342,7 @@ msgid "スタッフの確認後、公開されます。"
 msgstr "スタッフの確認後、公開されます。"
 
 #: src/app/(admin)/admin/page.tsx:77
-#: src/app/(public)/rallies/[id]/page.tsx:176
+#: src/app/(public)/rallies/[id]/page.tsx:177
 #: src/components/admin/map-editor/PlaceList.tsx:131
 #: src/components/admin/PlaceTable.tsx:138
 #: src/components/JourneyFacts.tsx:27
@@ -2434,11 +2431,11 @@ msgid "スタンプの履歴を読み込めませんでした。"
 msgstr "スタンプの履歴を読み込めませんでした。"
 
 #. placeholder {0}: c.publishedStampPlaceCount
-#: src/components/admin/RallyMemberPicker.tsx:88
+#: src/components/admin/RallyMemberPicker.tsx:95
 msgid "スタンプの経由地 {0}"
 msgstr "スタンプの経由地 {0}"
 
-#: src/app/(public)/rallies/[id]/page.tsx:142
+#: src/app/(public)/rallies/[id]/page.tsx:143
 #: src/components/RallyViews.tsx:199
 msgid "スタンプの進み具合"
 msgstr "スタンプの進み具合"
@@ -2503,7 +2500,7 @@ msgstr "スタンプを押しました！"
 msgid "スタンプを押す"
 msgstr "スタンプを押す"
 
-#: src/components/admin/RallyMemberPicker.tsx:48
+#: src/components/admin/RallyMemberPicker.tsx:55
 msgid "スタンプを押せる経由地がまだありません。コースの画面で経由地を作ってください。"
 msgstr "スタンプを押せる経由地がまだありません。コースの画面で経由地を作ってください。"
 
@@ -2619,7 +2616,7 @@ msgstr "すべての点を滑らかな曲線にします（もう一度押すと
 msgid "すべて削除"
 msgstr "すべて削除"
 
-#: src/components/admin/RallyMemberPicker.tsx:42
+#: src/components/admin/RallyMemberPicker.tsx:49
 msgid "すべて外す"
 msgstr "すべて外す"
 
@@ -2642,7 +2639,7 @@ msgstr "すべて見る（{0}か所）"
 
 #: src/components/admin/CommentInbox.tsx:128
 #: src/components/admin/FuriganaOverview.tsx:196
-#: src/components/admin/RallyMemberPicker.tsx:39
+#: src/components/admin/RallyMemberPicker.tsx:46
 msgid "すべて選ぶ"
 msgstr "すべて選ぶ"
 
@@ -2758,7 +2755,7 @@ msgid "つぎへ"
 msgstr "つぎへ"
 
 #: src/components/admin/RallyCreate.tsx:72
-#: src/components/admin/RallyEditor.tsx:171
+#: src/components/admin/RallyEditor.tsx:193
 msgid "つくり方"
 msgstr "つくり方"
 
@@ -2766,27 +2763,27 @@ msgstr "つくり方"
 msgid "つくり方は、あとからラリーの画面で変えられます。"
 msgstr "つくり方は、あとからラリーの画面で変えられます。"
 
-#: src/components/admin/RallyEditor.tsx:100
+#: src/components/admin/RallyEditor.tsx:111
 msgid "つくり方を変えました。"
 msgstr "つくり方を変えました。"
 
-#: src/components/admin/RallyEditor.tsx:97
+#: src/components/admin/RallyEditor.tsx:108
 msgid "つくり方を変えます。いまの中身は外れ、えらんだものが入ります。{unfinished}よろしいですか？"
 msgstr "つくり方を変えます。いまの中身は外れ、えらんだものが入ります。{unfinished}よろしいですか？"
 
-#: src/components/admin/RallyEditor.tsx:97
+#: src/components/admin/RallyEditor.tsx:108
 msgid "つくり方を変えますか？"
 msgstr "つくり方を変えますか？"
 
-#: src/components/admin/RallyEditor.tsx:188
+#: src/components/admin/RallyEditor.tsx:210
 msgid "つくり方を変える"
 msgstr "つくり方を変える"
 
-#: src/components/admin/RallyEditor.tsx:199
+#: src/components/admin/RallyEditor.tsx:221
 msgid "つくり方を変える…"
 msgstr "つくり方を変える…"
 
-#: src/app/(public)/rallies/[id]/page.tsx:151
+#: src/app/(public)/rallies/[id]/page.tsx:152
 msgid "つづきをはじめる"
 msgstr "つづきをはじめる"
 
@@ -3468,7 +3465,7 @@ msgstr "まだありません。「＋ 行を追加」で、経由地を表に�
 msgid "まだスタンプがありません。"
 msgstr "まだスタンプがありません。"
 
-#: src/app/(public)/rallies/[id]/page.tsx:143
+#: src/app/(public)/rallies/[id]/page.tsx:144
 #: src/components/landing/HomeProgress.tsx:53
 #: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
@@ -3574,7 +3571,7 @@ msgstr "メインメニュー"
 msgid "メイン写真"
 msgstr "メイン写真"
 
-#: src/app/(public)/rallies/[id]/page.tsx:161
+#: src/app/(public)/rallies/[id]/page.tsx:162
 msgid "めぐる場所"
 msgstr "めぐる場所"
 
@@ -3656,7 +3653,7 @@ msgid "もどる"
 msgstr "もどる"
 
 #: src/components/admin/PublishedEditDialog.tsx:63
-#: src/components/admin/RallyEditor.tsx:191
+#: src/components/admin/RallyEditor.tsx:213
 #: src/components/auth/ReauthDialog.tsx:101
 #: src/components/auth/ReauthDialog.tsx:123
 #: src/components/LoadingOverlay.tsx:26
@@ -3713,7 +3710,7 @@ msgid "ライト"
 msgstr "ライト"
 
 #: src/app/(admin)/admin/rallies/page.tsx:23
-#: src/app/(public)/rallies/[id]/page.tsx:95
+#: src/app/(public)/rallies/[id]/page.tsx:96
 #: src/app/(public)/rallies/page.tsx:21
 #: src/app/(public)/rallies/page.tsx:37
 #: src/components/admin/AdminNav.tsx:75
@@ -3729,11 +3726,11 @@ msgstr "ラリー（管理）"
 msgid "ラリーがまだありません。「新しいラリー」から作ってください。"
 msgstr "ラリーがまだありません。「新しいラリー」から作ってください。"
 
-#: src/components/admin/RallyEditor.tsx:163
+#: src/components/admin/RallyEditor.tsx:176
 msgid "ラリーに入るコース"
 msgstr "ラリーに入るコース"
 
-#: src/components/admin/RallyEditor.tsx:163
+#: src/components/admin/RallyEditor.tsx:176
 msgid "ラリーに入る経由地"
 msgstr "ラリーに入る経由地"
 
@@ -3749,20 +3746,20 @@ msgstr "ラリーに入れる経由地"
 msgid "ラリーの一覧"
 msgstr "ラリーの一覧"
 
-#: src/components/admin/RallyMemberPicker.tsx:98
+#: src/components/admin/RallyMemberPicker.tsx:105
 msgid "ラリーの中の順番"
 msgstr "ラリーの中の順番"
 
-#: src/components/admin/RallyEditor.tsx:166
+#: src/components/admin/RallyEditor.tsx:188
 msgid "ラリーの中身を保存"
 msgstr "ラリーの中身を保存"
 
-#: src/components/admin/RallyEditor.tsx:90
+#: src/components/admin/RallyEditor.tsx:97
 msgid "ラリーの中身を保存しました。"
 msgstr "ラリーの中身を保存しました。"
 
 #: src/components/admin/RallyCreate.tsx:81
-#: src/components/admin/RallyEditor.tsx:145
+#: src/components/admin/RallyEditor.tsx:158
 msgid "ラリーの名前"
 msgstr "ラリーの名前"
 
@@ -3784,7 +3781,7 @@ msgstr "ラリーは、まだ準備中です。"
 msgid "ラリーをさがす"
 msgstr "ラリーをさがす"
 
-#: src/components/admin/RallyEditor.tsx:206
+#: src/components/admin/RallyEditor.tsx:228
 msgid "ラリーを削除しても、スタンプやコースの達成は消えません。このラリーの達成記録だけが消えます。"
 msgstr "ラリーを削除しても、スタンプやコースの達成は消えません。このラリーの達成記録だけが消えます。"
 
@@ -3811,7 +3808,7 @@ msgstr "ラリーを達成した人・回数"
 msgid "ラリーを達成した人と回数です。同じ人が二つのラリーを達成すると、2と数えます。"
 msgstr "ラリーを達成した人と回数です。同じ人が二つのラリーを達成すると、2と数えます。"
 
-#: src/app/(admin)/admin/rallies/[id]/page.tsx:52
+#: src/app/(admin)/admin/rallies/[id]/page.tsx:54
 #: src/app/(admin)/admin/rallies/new/page.tsx:36
 msgid "ラリー一覧にもどる"
 msgstr "ラリー一覧にもどる"
@@ -4058,6 +4055,10 @@ msgstr "一覧へ戻る"
 msgid "一部の地点で標高を取得できませんでした。"
 msgstr "一部の地点で標高を取得できませんでした。"
 
+#: src/components/admin/RallyMemberPicker.tsx:127
+msgid "上と同じ番号にする"
+msgstr "上と同じ番号にする"
+
 #: src/components/admin/RouteEditor.tsx:289
 msgid "上の一覧に収まらないアクセス情報（乗り換え、時刻、帰路の案内など）を自由に記入できます。"
 msgstr "上の一覧に収まらないアクセス情報（乗り換え、時刻、帰路の案内など）を自由に記入できます。"
@@ -4097,10 +4098,10 @@ msgstr "下り {down}m"
 #: src/components/admin/one-map/OneMap.tsx:346
 #: src/components/admin/PlaceOrderList.tsx:69
 #: src/components/admin/PlacePanel.tsx:97
-#: src/components/admin/RallyEditor.tsx:124
+#: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
-#: src/components/admin/RallyMemberPicker.tsx:72
+#: src/components/admin/RallyMemberPicker.tsx:79
 #: src/components/admin/RouteTable.tsx:43
 msgid "下書き"
 msgstr "下書き"
@@ -4109,7 +4110,7 @@ msgstr "下書き"
 msgid "下書きとして作る"
 msgstr "下書きとして作る"
 
-#: src/components/admin/RallyEditor.tsx:168
+#: src/components/admin/RallyEditor.tsx:190
 msgid "下書きの経由地は、公開されるまで数に入りません。スタンプの記録は変わりません。"
 msgstr "下書きの経由地は、公開されるまで数に入りません。スタンプの記録は変わりません。"
 
@@ -4407,11 +4408,11 @@ msgstr "保存した地図を開く"
 msgid "保存していない変更があります"
 msgstr "保存していない変更があります"
 
-#: src/components/admin/RallyEditor.tsx:139
+#: src/components/admin/RallyEditor.tsx:152
 msgid "保存していない変更があります。先に保存してから公開を切りかえてください。"
 msgstr "保存していない変更があります。先に保存してから公開を切りかえてください。"
 
-#: src/components/admin/RallyEditor.tsx:194
+#: src/components/admin/RallyEditor.tsx:216
 msgid "保存していない変更があります。先に保存してください。"
 msgstr "保存していない変更があります。先に保存してください。"
 
@@ -4432,7 +4433,7 @@ msgstr "保存して次へ"
 #: src/components/admin/AdminItemForm.tsx:131
 #: src/components/admin/GoalsForm.tsx:28
 #: src/components/admin/HomeSectionsForm.tsx:39
-#: src/components/admin/RallyEditor.tsx:75
+#: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
 #: src/components/ProfileSettings.tsx:216
 #: src/components/settings/PrefsForm.tsx:74
@@ -4660,7 +4661,7 @@ msgstr "公開され次第、ここにコースが表示されます。"
 msgid "公開され次第、ここにスポット一覧が表示されます。"
 msgstr "公開され次第、ここにスポット一覧が表示されます。"
 
-#: src/components/admin/RallyEditor.tsx:81
+#: src/components/admin/RallyEditor.tsx:88
 #: src/components/admin/usePlaceSave.ts:54
 msgid "公開しました。"
 msgstr "公開しました。"
@@ -4668,7 +4669,7 @@ msgstr "公開しました。"
 #: src/components/admin/CommentInbox.tsx:135
 #: src/components/admin/CommentInbox.tsx:173
 #: src/components/admin/PlacePanel.tsx:285
-#: src/components/admin/RallyEditor.tsx:131
+#: src/components/admin/RallyEditor.tsx:144
 msgid "公開する"
 msgstr "公開する"
 
@@ -4689,7 +4690,7 @@ msgstr "公開は、作ったあとのラリーの画面からできます。"
 msgid "公開まであと{0}項目"
 msgstr "公開まであと{0}項目"
 
-#: src/components/admin/RallyEditor.tsx:81
+#: src/components/admin/RallyEditor.tsx:88
 #: src/components/admin/usePlaceSave.ts:54
 msgid "公開をやめました。"
 msgstr "公開をやめました。"
@@ -4698,7 +4699,7 @@ msgstr "公開をやめました。"
 msgid "公開をやめますか？"
 msgstr "公開をやめますか？"
 
-#: src/components/admin/RallyEditor.tsx:131
+#: src/components/admin/RallyEditor.tsx:144
 #: src/components/admin/useRouteDraft.ts:336
 msgid "公開をやめる"
 msgstr "公開をやめる"
@@ -4709,7 +4710,7 @@ msgstr "公開をやめる"
 #: src/components/admin/map-editor/PlaceList.tsx:137
 #: src/components/admin/PlaceOrderList.tsx:69
 #: src/components/admin/PlacePanel.tsx:97
-#: src/components/admin/RallyEditor.tsx:124
+#: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
 #: src/components/admin/RouteTable.tsx:43
@@ -4724,11 +4725,11 @@ msgstr "公開中の{count}か所を、すべて公開をやめます。コー�
 msgid "公開中のスタンプの経由地"
 msgstr "公開中のスタンプの経由地"
 
-#: src/components/admin/RallyMemberPicker.tsx:88
+#: src/components/admin/RallyMemberPicker.tsx:95
 msgid "公開中のスタンプの経由地なし（達成できません）"
 msgstr "公開中のスタンプの経由地なし（達成できません）"
 
-#: src/components/admin/RallyEditor.tsx:195
+#: src/components/admin/RallyEditor.tsx:217
 msgid "公開中のラリーは、からにできません。1つ以上えらんでください。"
 msgstr "公開中のラリーは、からにできません。1つ以上えらんでください。"
 
@@ -5136,7 +5137,7 @@ msgstr "制限中"
 #: src/components/admin/PlacePanel.tsx:128
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
-#: src/components/admin/RallyEditor.tsx:205
+#: src/components/admin/RallyEditor.tsx:227
 #: src/components/OfflinePack.tsx:120
 msgid "削除"
 msgstr "削除"
@@ -5158,7 +5159,7 @@ msgstr "削除しました。"
 #: src/components/admin/AdminListTable.tsx:163
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
-#: src/components/admin/RallyEditor.tsx:111
+#: src/components/admin/RallyEditor.tsx:124
 #: src/components/admin/RouteEditor.tsx:91
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除しますか？"
@@ -5170,7 +5171,7 @@ msgstr "削除しますか？"
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/FuriganaWords.tsx:65
-#: src/components/admin/RallyEditor.tsx:111
+#: src/components/admin/RallyEditor.tsx:124
 #: src/components/admin/RouteEditor.tsx:91
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除する"
@@ -5233,7 +5234,7 @@ msgstr "前の記事"
 #: src/app/(public)/blog/page.tsx:92
 #: src/components/admin/CommentInbox.tsx:209
 #: src/components/admin/PhotoListEditor.tsx:83
-#: src/components/admin/RallyMemberPicker.tsx:110
+#: src/components/admin/RallyMemberPicker.tsx:133
 #: src/components/Pager.tsx:21
 msgid "前へ"
 msgstr "前へ"
@@ -5465,7 +5466,7 @@ msgstr "同じ番号の行が、前にもあります"
 #: src/components/admin/AdminListTable.tsx:77
 #: src/components/admin/PhotoLibrary.tsx:175
 #: src/components/admin/RallyCreate.tsx:80
-#: src/components/admin/RallyEditor.tsx:142
+#: src/components/admin/RallyEditor.tsx:155
 #: src/components/admin/RallyList.tsx:131
 #: src/components/admin/RouteTable.tsx:169
 msgid "名前"
@@ -5521,7 +5522,7 @@ msgstr "名前の一部を入力"
 msgid "名前やことばの一部を入力"
 msgstr "名前やことばの一部を入力"
 
-#: src/components/admin/RallyEditor.tsx:158
+#: src/components/admin/RallyEditor.tsx:171
 msgid "名前を保存"
 msgstr "名前を保存"
 
@@ -5904,7 +5905,7 @@ msgstr "場所一覧から追加する"
 msgid "場所一覧の場所を、このコースにひもづけます。コースのページに「周辺の場所」として並び、大きな地図にもピンが出ます。変更はすぐに保存されます。"
 msgstr "場所一覧の場所を、このコースにひもづけます。コースのページに「周辺の場所」として並び、大きな地図にもピンが出ます。変更はすぐに保存されます。"
 
-#: src/components/admin/RallyEditor.tsx:97
+#: src/components/admin/RallyEditor.tsx:108
 msgid "変える"
 msgstr "変える"
 
@@ -5959,7 +5960,7 @@ msgstr "大きな文字の一文"
 msgid "大切な操作なので、もう一度、確認します。"
 msgstr "大切な操作なので、もう一度、確認します。"
 
-#: src/app/layout.tsx:41
+#: src/app/layout.tsx:42
 msgid "大阪・和歌山・奈良にまたがる、葛城修験の山の古道を歩くための道案内とスタンプラリーです。"
 msgstr "大阪・和歌山・奈良にまたがる、葛城修験の山の古道を歩くための道案内とスタンプラリーです。"
 
@@ -6158,7 +6159,7 @@ msgid "後ろ"
 msgstr "後ろ"
 
 #: src/components/admin/PhotoListEditor.tsx:86
-#: src/components/admin/RallyMemberPicker.tsx:113
+#: src/components/admin/RallyMemberPicker.tsx:136
 msgid "後ろへ"
 msgstr "後ろへ"
 
@@ -6732,7 +6733,7 @@ msgstr "本文で使われていません"
 msgid "本文の参考資料や確認した公式サイトを記載します。コース詳細ページの下部に表示されます。"
 msgstr "本文の参考資料や確認した公式サイトを記載します。コース詳細ページの下部に表示されます。"
 
-#: src/app/layout.tsx:72
+#: src/app/layout.tsx:74
 msgid "本文へ移動"
 msgstr "本文へ移動"
 
@@ -7017,7 +7018,7 @@ msgstr "淡色"
 msgid "港・フェリー乗り場"
 msgstr "港・フェリー乗り場"
 
-#: src/app/(public)/rallies/[id]/page.tsx:109
+#: src/app/(public)/rallies/[id]/page.tsx:110
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
@@ -7726,7 +7727,7 @@ msgstr "経由地が残っているコースは削除できません。"
 msgid "経由地が残っているコースは削除できません。先に経由地を削除してください。"
 msgstr "経由地が残っているコースは削除できません。先に経由地を削除してください。"
 
-#: src/components/admin/RallyEditor.tsx:135
+#: src/components/admin/RallyEditor.tsx:148
 msgid "経由地でつくったラリー：えらんだ経由地のスタンプを全部押すと達成。"
 msgstr "経由地でつくったラリー：えらんだ経由地のスタンプを全部押すと達成。"
 
@@ -8072,12 +8073,12 @@ msgstr "英語版ページで日本語動画の代わりに表示されます。
 msgid "英語版動画URL（YouTube またはアップロード動画）"
 msgstr "英語版動画URL（YouTube またはアップロード動画）"
 
-#: src/app/layout.tsx:36
+#: src/app/layout.tsx:37
 #: src/components/landing/LandingHero.tsx:55
 msgid "葛城修験"
 msgstr "葛城修験"
 
-#: src/app/layout.tsx:39
+#: src/app/layout.tsx:40
 msgctxt "tab title"
 msgid "葛城修験"
 msgstr "葛城修験"
@@ -8736,7 +8737,7 @@ msgid "道や建物、記号が細かく描かれた、いちばん詳しい地�
 msgstr "道や建物、記号が細かく描かれた、いちばん詳しい地図です。"
 
 #. placeholder {0}: saved.completionCount
-#: src/components/admin/RallyEditor.tsx:96
+#: src/components/admin/RallyEditor.tsx:107
 msgid "達成した {0} 人の記録は残ります。"
 msgstr "達成した {0} 人の記録は残ります。"
 
@@ -8746,16 +8747,16 @@ msgstr "達成した人"
 
 #. placeholder {0}: r.completionCount
 #. placeholder {0}: saved.completionCount
-#: src/components/admin/RallyEditor.tsx:137
+#: src/components/admin/RallyEditor.tsx:150
 #: src/components/admin/RallyList.tsx:179
 msgid "達成した人 {0}"
 msgstr "達成した人 {0}"
 
-#: src/components/admin/RallyEditor.tsx:202
+#: src/components/admin/RallyEditor.tsx:224
 msgid "達成した人の記録は残ります。スタンプは変わりません。"
 msgstr "達成した人の記録は残ります。スタンプは変わりません。"
 
-#: src/app/(public)/rallies/[id]/page.tsx:126
+#: src/app/(public)/rallies/[id]/page.tsx:127
 msgid "達成日"
 msgstr "達成日"
 
@@ -8804,7 +8805,7 @@ msgstr "選んだもの"
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: allIds.length
-#: src/components/admin/RallyMemberPicker.tsx:44
+#: src/components/admin/RallyMemberPicker.tsx:51
 msgid "選んだ数：{0} / {1}"
 msgstr "選んだ数：{0} / {1}"
 

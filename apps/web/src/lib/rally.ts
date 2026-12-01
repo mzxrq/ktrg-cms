@@ -1,6 +1,8 @@
 // Fixed facts about the trail and the rally (see CLAUDE.md, "Data model in words").
 // Counts only: spot names and coordinates come from the admin, never from here.
-export const TOTAL_STAMPS = 31; // the 31 sutra mound places (経塚): numbers 1 to 28 of 葛城二十八宿, with 3, 14 and 28 at two places each
+// The 31 places to stamp for the 28 sutra mounds (経塚, 葛城二十八宿): 3, 14 and 28 have two places each, which are one
+// mound and need both stamps. Visitors are only ever shown TOTAL_MOUNDS (user, 2026-12-01).
+export const TOTAL_STAMPS = 31;
 /** The mounds of 葛城二十八宿 are numbered 1 to 28; these have two stamp places each (the others have one). */
 export const TOTAL_MOUNDS = 28;
 export const DOUBLE_MOUNDS: readonly number[] = [3, 14, 28];
