@@ -1,3 +1,4 @@
+import { SITE } from "../lib/site";
 import { formatJst, renderEmail, subjectPrefix, type EmailContent, type EmailLocale } from "./layout";
 
 /**
@@ -24,8 +25,8 @@ export function buildDeletionRequestEmail(opts: { to: string; locale: EmailLocal
         { label: "削除される日時", value: due },
       ],
       footnotes: [
-        "削除されるまでは取り消せます。葛城修験にログインし、設定から削除リクエストを取り消してください。",
-        "心当たりがない場合は、すぐに葛城修験にログインして削除リクエストを取り消し、ログインの方法を確認してください。",
+        `削除されるまでは取り消せます。${SITE.name.ja}にログインし、設定から削除リクエストを取り消してください。`,
+        `心当たりがない場合は、すぐに${SITE.name.ja}にログインして削除リクエストを取り消し、ログインの方法を確認してください。`,
       ],
     });
   }
@@ -43,8 +44,8 @@ export function buildDeletionRequestEmail(opts: { to: string; locale: EmailLocal
       { label: "Deleted on", value: due },
     ],
     footnotes: [
-      "Until then you can change your mind: sign in to Katsuragi Shugen and cancel the request in your settings.",
-      "If this was not you, sign in to Katsuragi Shugen right away, cancel the request and review your ways to log in.",
+      `Until then you can change your mind: sign in to ${SITE.name.en} and cancel the request in your settings.`,
+      `If this was not you, sign in to ${SITE.name.en} right away, cancel the request and review your ways to log in.`,
     ],
   });
 }

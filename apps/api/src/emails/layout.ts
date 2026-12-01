@@ -1,4 +1,5 @@
 import type { Locale } from "../auth/user";
+import { SITE } from "../lib/site";
 
 /** Emails come in the same languages as the app. */
 export type EmailLocale = Locale;
@@ -28,7 +29,7 @@ export interface EmailParts {
   footnotes: string[];
 }
 
-const BRAND: Record<EmailLocale, string> = { ja: "葛城修験", en: "Katsuragi Shugen" };
+const BRAND: Record<EmailLocale, string> = SITE.name;
 
 const footer: Record<EmailLocale, string> = {
   ja: "このメールは送信専用です。返信はできません。",
@@ -53,7 +54,7 @@ export function flattenUserText(value: string | null | undefined, max = 64): str
 /** All times are shown in Japan time, where the trails are. */
 export function formatJst(at: Date, locale: EmailLocale): string {
   return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-US", {
-    timeZone: "Asia/Tokyo",
+    timeZone: SITE.timeZone,
     dateStyle: "medium",
     timeStyle: "short",
   }).format(at);

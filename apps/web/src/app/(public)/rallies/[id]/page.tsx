@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -124,7 +125,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
           </p>
           {finishedAt ? (
             <p className="text-lg text-muted">
-              <Trans>達成日</Trans> <time dateTime={finishedAt}>{new Intl.DateTimeFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { dateStyle: "long", timeZone: "Asia/Tokyo" }).format(new Date(finishedAt))}</time>
+              <Trans>達成日</Trans> <time dateTime={finishedAt}>{new Intl.DateTimeFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { dateStyle: "long", timeZone: SITE.timeZone }).format(new Date(finishedAt))}</time>
             </p>
           ) : null}
           {viewer.signedIn ? <CertificateButton title={name} total={rally.total} locale={i18n.locale} /> : null}

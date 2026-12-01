@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import type { FieldUi, Label, ListMeta, Tone } from "@ktrg/api"; // type only: nothing from the API is bundled
 import { formatDay } from "@/lib/format";
 
@@ -45,7 +46,7 @@ export function itemHref(meta: ListMeta, item: ListItem): string | null {
 export function formatMoment(locale: string, iso: string, seconds = false): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "medium", timeStyle: seconds ? "medium" : "short" }).format(d);
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ja-JP", { timeZone: SITE.timeZone, dateStyle: "medium", timeStyle: seconds ? "medium" : "short" }).format(d);
 }
 
 /** One field's value as text (null when it has none): a day or moment written out, a route by name, a choice by label. */

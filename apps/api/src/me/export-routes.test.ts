@@ -7,6 +7,7 @@ import { createMemoryRateLimitStore } from "../auth/rate-limit-memory-store";
 import { createMemorySessionStore } from "../auth/session-memory-store";
 import { createSessionService } from "../auth/session-service";
 import { createCommentService, createMemoryCommentStore } from "../posts/comments";
+import { EXPORT_PARTS } from "../export-parts";
 import { exportRoutes } from "./export-routes";
 import { createMemoryMeStore } from "./me-memory-store";
 import { createMeService } from "./me-service";
@@ -33,7 +34,7 @@ function setup() {
     listCompletions: async (userId: string) => (userId === alice.id ? [{ rallyId: RALLY, completedAt: at }] : []),
   };
   const rateLimit = createRateLimiter({ store: createMemoryRateLimitStore().store, secret: "m".repeat(32) });
-  const app = new Elysia({ prefix: "/api/v1" }).use(exportRoutes(() => ({ me, session, rateLimit, audit, stamps, comments }), { secureCookies: false }));
+  const app = new Elysia({ prefix: "/api/v1" }).use(exportRoutes(() => ({ me, session, rateLimit, audit, stamps, comments }), { secureCookies: false }, EXPORT_PARTS));
   const get = (cookie?: string) => app.handle(new Request("http://localhost/api/v1/me/export", { headers: cookie ? { cookie } : {} }));
   const login = async (user: AuthUser) => `session=${(await session.create(users.get(user.id)!)).token}`;
   return { get, login, comments };
@@ -51,7 +52,7 @@ describe("GET /me/export", () => {
     await comments.add(bob.id, "participant", POST, "ボブの感想");
     const res = await get(await login(alice));
     expect(res.status).toBe(200);
-    expect(res.headers.get("content-disposition")).toContain("attachment");
+    expect(res.headers.get("content-disposition")).toBe('attachment; filename="katsuragi-my-data.json"');
     expect(res.headers.get("cache-control")).toBe("no-store");
     const body = (await res.json()) as Record<string, unknown> & { profile: { id: string; email: string }; comments: { body: string }[] };
     expect(body.profile).toMatchObject({ id: alice.id, email: alice.email });

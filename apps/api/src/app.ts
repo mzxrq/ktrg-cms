@@ -34,7 +34,7 @@ import { createDb } from "./db/client";
 import { env } from "./env";
 import { apiBase } from "./lib/api-errors";
 import { createMailer } from "./lib/mailer";
-import { ADMIN_LISTS } from "./admin-lists/lists";
+import { ADMIN_LISTS } from "./admin-list-registry";
 import { listMetaRoutes, listReadRoutes, listWriteRoutes } from "./admin-lists/list-routes";
 import { purgeRoutes } from "./internal/purge-routes";
 import { auditLogList, createDrizzleAuditListStore } from "./audit/audit-list";
@@ -65,6 +65,8 @@ import { createDrizzleNoticeStore } from "./notices/notice-store";
 import { postList, publicPostRoutes } from "./posts/post-list";
 import { createDrizzlePostStore } from "./posts/post-store";
 import { exportRoutes } from "./me/export-routes";
+import { EXPORT_PARTS } from "./export-parts";
+import { SITE } from "./lib/site";
 import { meRoutes } from "./me/me-routes";
 import { createDrizzleMeStore } from "./me/me-store";
 import { apiDocs } from "./openapi";
@@ -131,7 +133,7 @@ function getServices(): Services {
       adminEmails: parseAdminEmails(env.ADMIN_EMAILS).emails, // checked at boot (parse-env)
       sso: { appOrigin: env.APP_ORIGIN, providers: ssoProvidersFromEnv(env) },
       passkey: {
-        rpName: "葛城修験",
+        rpName: SITE.name.ja,
         // Passkeys only work on this domain, so it must be the site users actually visit.
         rpId: env.PASSKEY_RP_ID ?? new URL(env.APP_ORIGIN).hostname,
         origin: env.APP_ORIGIN,
@@ -193,7 +195,7 @@ export function createApp(
     .use(passwordRoutes(getServices, opts))
     .use(ssoRoutes(getServices, opts))
     .use(meRoutes(getServices, opts))
-    .use(exportRoutes(getServices, opts))
+    .use(exportRoutes(getServices, opts, EXPORT_PARTS))
     .use(adminContentRoutes(getServices, opts))
     .use(mapOverviewRoutes(getServices, opts))
     .use(publicContentRoutes(() => getServices().content))

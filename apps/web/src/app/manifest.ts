@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
 
 // What "Add to Home Screen" uses: it opens full screen like an app, on the paper colour (the same as the theme colour in layout.tsx).
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "葛城修験",
-    short_name: "葛城修験",
+    name: SITE.name.ja,
+    short_name: SITE.name.ja,
     start_url: "/",
     display: "standalone",
     background_color: "#fcfaf5",

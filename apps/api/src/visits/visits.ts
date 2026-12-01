@@ -1,5 +1,5 @@
 import { Elysia, t } from "elysia";
-import { todayInJapan } from "../notices/notice-service";
+import { siteToday } from "../lib/site";
 import { fail } from "../auth/http";
 import { routeKit, type KitServices, type RouteOptions } from "../auth/route-kit";
 
@@ -93,12 +93,12 @@ export function createVisitService(deps: { store: VisitStore; now?: () => Date }
       const counted = visitPath(path);
       const agent = headers.get("user-agent") ?? "";
       if (counted === null || agent === "" || BOT.test(agent)) return false;
-      await deps.store.add(todayInJapan(now()), optedOut(headers) ? { country: "", region: "", city: "" } : placeFrom(headers, trusted), counted);
+      await deps.store.add(siteToday(now()), optedOut(headers) ? { country: "", region: "", city: "" } : placeFrom(headers, trusted), counted);
       return true;
     },
     summary: (from: string, to: string, pathPrefix: string | null) => deps.store.summary(from, to, pathPrefix),
     daily: (from: string, to: string, pathPrefix: string | null = null) => deps.store.daily(from, to, pathPrefix),
-    today: () => todayInJapan(now()),
+    today: () => siteToday(now()),
   };
 }
 

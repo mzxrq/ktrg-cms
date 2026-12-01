@@ -2,13 +2,11 @@ import { createListService } from "../admin-lists/list-service";
 import { bad, ok, type ListRules } from "../admin-lists/list-types";
 import { cleanTranslations } from "../db/translations";
 import { isHttpsUrl } from "../lib/https-url";
+import { siteToday } from "../lib/site";
 import type { NoticeFields, NoticeStore } from "./notice-types";
 
 const REQUIRED = ["titleJa", "bodyJa", "sourceNameJa"] as const;
 const OPTIONAL = ["titleEn", "bodyEn", "sourceNameEn"] as const;
-
-/** Today as YYYY-MM-DD in Japan time. */
-export const todayInJapan = (now: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(now);
 
 /**
  * The rules of a notice: Japanese title, text and source name are required (not just spaces), blank English is
@@ -42,6 +40,6 @@ export function createNoticeService(deps: { store: NoticeStore; now?: () => Date
   const now = deps.now ?? (() => new Date());
   return {
     ...createListService({ store: deps.store, rules: noticeRules(deps.store) }),
-    publicNotices: () => deps.store.listPublic(todayInJapan(now())),
+    publicNotices: () => deps.store.listPublic(siteToday(now())),
   };
 }

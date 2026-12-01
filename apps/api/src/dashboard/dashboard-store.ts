@@ -1,12 +1,16 @@
 import { and, count, countDistinct, desc, eq, gte, isNull, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
+import { SITE } from "../lib/site";
 import { rallyCompletions, routeTranslations, spots, stamps, users } from "../db/schema";
 import type { DashboardStore } from "./dashboard";
 
 const liveStamps = isNull(stamps.revokedAt);
 
 export function createDrizzleDashboardStore(db: Db): DashboardStore {
-  const jst = (column: typeof stamps.createdAt | typeof users.createdAt) => sql<string>`to_char(timezone('Asia/Tokyo', ${column}), 'YYYY-MM-DD')`;
+  // The zone is a bound parameter, so the select and GROUP BY would get different $n and Postgres refuses to match
+  // them: group by position (`GROUP BY 1`, the day column) instead.
+  const day = (column: typeof stamps.createdAt | typeof users.createdAt) => sql<string>`to_char(timezone(${SITE.timeZone}, ${column}), 'YYYY-MM-DD')`;
+  const firstColumn = sql`1`;
   return {
     async totals() {
       // Two at a time: see the note in dashboard.ts about the pool.
@@ -28,8 +32,8 @@ export function createDrizzleDashboardStore(db: Db): DashboardStore {
     },
     async daily(from) {
       const [s, u] = await Promise.all([
-        db.select({ day: jst(stamps.createdAt), n: count() }).from(stamps).where(and(liveStamps, gte(stamps.createdAt, from))).groupBy(jst(stamps.createdAt)),
-        db.select({ day: jst(users.createdAt), n: count() }).from(users).where(gte(users.createdAt, from)).groupBy(jst(users.createdAt)),
+        db.select({ day: day(stamps.createdAt), n: count() }).from(stamps).where(and(liveStamps, gte(stamps.createdAt, from))).groupBy(firstColumn),
+        db.select({ day: day(users.createdAt), n: count() }).from(users).where(gte(users.createdAt, from)).groupBy(firstColumn),
       ]);
       const days = new Map<string, { day: string; stamps: number; signups: number }>();
       for (const r of s) days.set(r.day, { day: r.day, stamps: r.n, signups: 0 });

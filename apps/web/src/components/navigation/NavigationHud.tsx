@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -342,7 +343,7 @@ export function NavigationToast() {
   const progress = courseProgress(session.model, st, snap.stamped);
   const mins = (m: number) => (m < 60 ? t`${m}分` : t`${Math.floor(m / 60)}時間${m % 60 === 0}分`);
   // The clock time of the arrival, in Japan's time like every date here. `now` ticks, so it stays true while standing still.
-  const arrival = progress.toNextMin === null ? null : new Intl.DateTimeFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Tokyo" }).format(now + progress.toNextMin * 60_000);
+  const arrival = progress.toNextMin === null ? null : new Intl.DateTimeFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { hour: "numeric", minute: "2-digit", timeZone: SITE.timeZone }).format(now + progress.toNextMin * 60_000);
   const left = progress.leftM !== null && progress.leftMin !== null ? t`残り ${meters(progress.leftM)}（${mins(progress.leftMin)}）` : null;
   // The walk at a glance: the time in the heading type, and the stamps as the course's medal, the app's own way of showing them.
   const progressLine = (

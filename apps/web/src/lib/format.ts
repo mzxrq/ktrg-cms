@@ -1,3 +1,5 @@
+import { SITE } from "./site";
+
 // A non-breaking space: date and time never split across two lines.
 const NBSP = String.fromCharCode(160);
 const monthsEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -9,7 +11,7 @@ const monthsEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
  */
 export function formatUpdated(locale: string, iso: string): string {
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Tokyo",
+    timeZone: SITE.timeZone,
     month: "numeric",
     day: "numeric",
     hour: "2-digit",
@@ -26,11 +28,11 @@ export function formatUpdated(locale: string, iso: string): string {
 export const daysBetween = (from: string, to: string): number => Math.max(0, Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000));
 
 /** The day in Japan time as YYYY-MM-DD, for `formatDay`. */
-export const japanDay = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date(iso));
+export const japanDay = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: SITE.timeZone }).format(new Date(iso));
 
 /** A full date and time in Japan time, for example "2026年10月23日 14:30" or "Oct 23, 2026, 14:30". */
 export function formatDayTime(locale: string, iso: string): string {
-  const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: SITE.timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
   return `${formatDay(locale, japanDay(iso))}${locale === "ja" ? NBSP : `,${NBSP}`}${time}`;
 }
 

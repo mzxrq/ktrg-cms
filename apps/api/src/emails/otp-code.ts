@@ -1,3 +1,4 @@
+import { SITE } from "../lib/site";
 import { renderEmail, subjectPrefix, type EmailContent, type EmailLocale } from "./layout";
 
 /** The one-time login code. It carries no link: the code is typed on the page that asked for it. */
@@ -14,7 +15,7 @@ export function buildOtpEmail(opts: {
       locale,
       preheader: `確認番号は ${code} です（${ttlMinutes}分間有効）`,
       heading: "確認番号",
-      intro: ["葛城修験にログインするには、次の番号を入力してください。"],
+      intro: [`${SITE.name.ja}にログインするには、次の番号を入力してください。`],
       highlight: code,
       footnotes: [
         `この番号は${ttlMinutes}分間有効で、1回だけ使えます。`,
@@ -28,7 +29,7 @@ export function buildOtpEmail(opts: {
     locale,
     preheader: `Your code is ${code} (valid for ${ttlMinutes} minutes)`,
     heading: "Your verification code",
-    intro: ["Enter this code to sign in to Katsuragi Shugen."],
+    intro: [`Enter this code to sign in to ${SITE.name.en}.`],
     highlight: code,
     footnotes: [
       `The code is valid for ${ttlMinutes} minutes and can be used once.`,

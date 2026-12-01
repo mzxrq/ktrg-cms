@@ -1,3 +1,4 @@
+import { SITE } from "../lib/site";
 import {
   flattenUserText,
   formatJst,
@@ -62,7 +63,7 @@ export function buildPasskeyAlertEmail(opts: {
     details: [...(label ? [{ label: "Name", value: label }] : []), { label: "Date & time", value: when }],
     footnotes: [
       "If this was you, no action is needed.",
-      "If you didn't make this change, log in to Katsuragi Shugen right away, review “Ways to log in” on your Profile page, and remove any you don't recognize.",
+      `If you didn't make this change, log in to ${SITE.name.en} right away, review “Ways to log in” on your Profile page, and remove any you don't recognize.`,
     ],
   });
 }

@@ -10,7 +10,7 @@ import type { KitServices } from "../auth/route-kit";
 import { cleanTranslations } from "../db/translations";
 import { isPhotoUrl } from "../lib/https-url";
 import { translationsSchema, uuidParams } from "../lib/schemas";
-import { todayInJapan } from "../notices/notice-service";
+import { siteToday } from "../lib/site";
 
 const nullable = (max: number) => t.Union([t.String({ maxLength: max }), t.Null()]);
 
@@ -121,7 +121,7 @@ export function createPostService(deps: { store: PostStore; photoHosts?: readonl
   const now = deps.now ?? (() => new Date());
   /** One page of the blog, and where the next one starts (null on the last): the list can go on past PUBLIC_POSTS_LIMIT. */
   async function publicPostsPage(tagId?: string, offset = 0): Promise<{ posts: PostRow[]; next: number | null }> {
-    const rows = await deps.store.listPublic(todayInJapan(now()), tagId, offset, PUBLIC_POSTS_LIMIT + 1); // one more, to know if there is a next page
+    const rows = await deps.store.listPublic(siteToday(now()), tagId, offset, PUBLIC_POSTS_LIMIT + 1); // one more, to know if there is a next page
     return { posts: rows.slice(0, PUBLIC_POSTS_LIMIT), next: rows.length > PUBLIC_POSTS_LIMIT ? offset + PUBLIC_POSTS_LIMIT : null };
   }
   return {
@@ -135,9 +135,9 @@ export function createPostService(deps: { store: PostStore; photoHosts?: readonl
     }),
     publicPosts: async (tagId?: string) => (await publicPostsPage(tagId)).posts,
     publicPostsPage,
-    publicPost: (id: string) => deps.store.getPublic(id, todayInJapan(now())),
-    publicPages: () => deps.store.listPublicPages(todayInJapan(now())),
-    publicPage: (slug: string) => deps.store.getPublicPage(slug, todayInJapan(now())),
+    publicPost: (id: string) => deps.store.getPublic(id, siteToday(now())),
+    publicPages: () => deps.store.listPublicPages(siteToday(now())),
+    publicPage: (slug: string) => deps.store.getPublicPage(slug, siteToday(now())),
   };
 }
 
