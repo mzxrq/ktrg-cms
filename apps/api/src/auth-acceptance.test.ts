@@ -1,3 +1,4 @@
+import { createMemoryPhotoDetailsStore } from "./uploads/photo-details";
 import { createMemoryDashboardStore } from "./dashboard/dashboard";
 // Auth acceptance tests: the whole API (createApp, every route file, the real service wiring)
 // on memory stores, with one clock the tests move. The unit tests next to each module check the
@@ -97,6 +98,7 @@ function setup(opts: { adminEmails?: string[] } = {}) {
       me: profiles.store,
       content: createMemoryContentStore(audit.writer).store,
       rallyAdmin: createMemoryRallyAdminStore(audit.writer).store,
+      photoDetails: createMemoryPhotoDetailsStore().store,
       stamps: stampMem.store,
       stampList: stampMem.listStore,
       notices: createMemoryNoticeStore(audit.writer).store,
@@ -455,6 +457,7 @@ describe("user B cannot touch user A", () => {
     "PUT /api/v1/admin/banners/order": () => ({ ids: [] }),
     "POST /api/v1/admin/uploads/video": () => ({ name: "a.mp4", contentType: "video/mp4", size: 1024 }),
     "POST /api/v1/admin/uploads/subtitles": () => ({ videoUrl: "https://photos.example.com/videos/a.mp4", size: 1024 }),
+    "PUT /api/v1/admin/uploads/details": () => ({ url: "https://photos.example.com/photos/a.jpg", credit: null, sourceUrl: null, nameJa: null, nameEn: null }),
     "POST /api/v1/admin/uploads": () => {
       const form = new FormData();
       form.set("file", new File([new Uint8Array([0xff, 0xd8, 0xff])], "a.jpg"));

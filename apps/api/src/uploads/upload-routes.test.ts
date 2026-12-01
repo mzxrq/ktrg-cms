@@ -1,3 +1,4 @@
+import { createMemoryPhotoDetailsStore } from "./photo-details";
 import { describe, expect, test } from "bun:test";
 import { Elysia } from "elysia";
 import { createMemoryAuditWriter } from "../audit/audit-log";
@@ -28,7 +29,8 @@ function setup(opts: { storage?: boolean; fetcher?: typeof fetch } = {}) {
     opts.storage === false ? { log: quiet } : { storage: mem.storage, publicBaseUrl: "https://photos.example.com", log: quiet, ...(opts.fetcher ? { fetcher: opts.fetcher } : {}) },
   );
   const rateLimit = createRateLimiter({ store: createMemoryRateLimitStore().store, secret: "m".repeat(32) });
-  const services = { session, rateLimit, audit: audit.writer, uploads };
+  const details = createMemoryPhotoDetailsStore();
+  const services = { session, rateLimit, audit: audit.writer, uploads, photoDetails: details.store };
   const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(uploadRoutes(() => services, { secureCookies: false })).use(subtitleRoutes(() => services, { secureCookies: false }));
   const upload = (file: Blob | null, cookie?: string) => {
     const form = new FormData();
@@ -48,7 +50,7 @@ function setup(opts: { storage?: boolean; fetcher?: typeof fetch } = {}) {
   const library = (cookie?: string) =>
     app.handle(new Request("http://localhost/api/v1/admin/uploads", { headers: cookie ? { cookie } : {} }));
   const login = async (u: AuthUser) => `session=${(await session.create(users.get(u.id)!)).token}`;
-  return { app, upload, video, library, login, audit, mem };
+  return { app, upload, video, library, login, audit, mem, details };
 }
 
 describe("POST /admin/uploads", () => {
@@ -129,6 +131,32 @@ describe("GET /admin/uploads (the photo library)", () => {
     const s = setup();
     expect((await s.library()).status).toBe(401);
     expect((await s.library(await s.login(alice))).status).toBe(403);
+  });
+});
+
+describe("PUT /admin/uploads/details (a photo's own details)", () => {
+  const put = (s: ReturnType<typeof setup>, body: unknown, cookie?: string) =>
+    s.app.handle(new Request("http://localhost/api/v1/admin/uploads/details", { method: "PUT", body: JSON.stringify(body), headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}) } }));
+  const fields = { credit: "葛城修験協議会", sourceUrl: null, nameJa: "大福山の経塚", nameEn: "  " };
+
+  test("saved details come back with the photo in the library (a blank is no value)", async () => {
+    const s = setup();
+    const cookie = await s.login(admin);
+    await s.upload(new File([JPEG], "mound.jpg"), cookie);
+    const [photo] = ((await (await s.library(cookie)).json()) as { photos: { url: string; details: unknown }[] }).photos;
+    expect(photo!.details).toBeNull();
+    const res = await put(s, { url: photo!.url, ...fields }, cookie);
+    expect(res.status).toBe(200);
+    const [again] = ((await (await s.library(cookie)).json()) as { photos: { details: unknown }[] }).photos;
+    expect(again!.details).toEqual({ credit: "葛城修験協議会", sourceUrl: null, nameJa: "大福山の経塚", nameEn: null });
+  });
+
+  test("only an https address; signed out 401, a participant 403", async () => {
+    const s = setup();
+    expect((await put(s, { url: "http://photos.example.com/p.jpg", ...fields }, await s.login(admin))).status).toBe(422);
+    expect((await put(s, { url: "https://photos.example.com/p.jpg", ...fields })).status).toBe(401);
+    expect((await put(s, { url: "https://photos.example.com/p.jpg", ...fields }, await s.login(alice))).status).toBe(403);
+    expect(s.details.rows.size).toBe(0);
   });
 
   test("storage not set up, or failing: 503 uploads_unavailable", async () => {

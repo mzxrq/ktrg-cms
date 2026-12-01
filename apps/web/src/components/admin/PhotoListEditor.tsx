@@ -120,7 +120,8 @@ export function PhotoListEditor({ stored, onChange, name, lat, lng, intro }: { s
         </button>
       </div>
       <PhotoUpload
-        onUploaded={(url) => add({ url, credit: null, sourceUrl: null })}
+        // A photo from the library brings its saved details; a new photo starts empty.
+        onUploaded={(url, d) => add({ url, credit: d?.credit ?? null, sourceUrl: d?.sourceUrl ?? null, nameJa: d?.nameJa ?? null, nameEn: d?.nameEn ?? null })}
         // Several at once: added in one change, in the order chosen (one add per link would each start from the same old list).
         onUploadedMany={(urls) => set(urls.reduce((list, url) => addPhoto(list, { url, credit: null, sourceUrl: null }), photos))}
         limit={MAX_PHOTOS - photos.length}

@@ -1,3 +1,4 @@
+import { createDrizzlePhotoDetailsStore } from "./uploads/photo-details";
 import { sql } from "drizzle-orm";
 import { Elysia } from "elysia";
 import { createDrizzleAuditWriter } from "./audit/audit-store";
@@ -102,6 +103,7 @@ function getServices(): Services {
         me: createDrizzleMeStore(db),
         content: createDrizzleContentStore(db),
         rallyAdmin: createDrizzleRallyAdminStore(db),
+        photoDetails: createDrizzlePhotoDetailsStore(db),
         stamps: createDrizzleStampStore(db),
         stampList: createDrizzleStampListStore(db),
         notices: createDrizzleNoticeStore(db),
