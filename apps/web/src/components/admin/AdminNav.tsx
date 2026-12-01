@@ -5,25 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
-import { ArticleIcon, BellIcon, ChartIcon, ChevronDownIcon, ChevronUpIcon, ClockIcon, CloseIcon, CommentIcon, DocumentIcon, FlagIcon, FuriganaIcon, GearIcon, GlobeIcon, ImageIcon, MapIcon, MenuIcon, PencilIcon, PinIcon, RouteIcon, ShopIcon, StampIcon, UserIcon, WarningIcon } from "@/components/admin/admin-icons";
+import { ChevronDownIcon, ChevronUpIcon, CloseIcon, MenuIcon } from "@/components/admin/admin-icons";
+import { useAdminMenu, type AdminMenuItem } from "./admin-menu";
 
-/** The picture beside each list in the menu; a list the app does not know yet gets a plain document. */
-const LIST_ICONS: Record<string, ReactNode> = {
-  notices: <BellIcon />,
-  banners: <ImageIcon />,
-  directory: <ShopIcon />,
-  places: <PinIcon />,
-  stamps: <StampIcon />,
-  users: <UserIcon />,
-  audit: <ClockIcon />,
-  posts: <ArticleIcon />,
-  authors: <PencilIcon />,
-  comments: <CommentIcon />,
-  furigana: <FuriganaIcon />,
-};
-
-// The side menu of the admin area. The screens that exist are links (the generic lists come from the API, see
-// lib/admin/lists); the others are listed so the editors can see what is coming, and are not links yet. On a narrow
+// The side menu of the admin area: the frame only. Which screens it lists, in which groups, is the app's choice in
+// admin-menu.tsx (the generic lists come from the API, see lib/admin/lists). On a narrow
 // screen it is a panel that slides over the page from the left (2026-11-18, user: opening it used to push the page down),
 // closed by ✕, a tap beside it, Escape or following a link.
 export function AdminNav({ lists, isAdmin, footer }: { lists: { key: string; title: string }[]; isAdmin: boolean; footer: ReactNode }) {
@@ -66,35 +52,10 @@ export function AdminNav({ lists, isAdmin, footer }: { lists: { key: string; tit
     };
   }, [open]);
 
-  const ready = [
-    // The dashboard is the admin's home (an editor's home is the route list); its page and the API are for an admin only.
-    ...(isAdmin ? [{ key: "dashboard", href: base, label: t`ダッシュボード`, icon: <ChartIcon /> }] : []),
-    // Every course and place on one map (docs/one-map-editor-design.md).
-    { key: "map", href: `${base}/map`, label: t`地図`, icon: <MapIcon /> },
-    { key: "routes", href: `${base}/routes`, label: t`コース`, icon: <RouteIcon /> },
-    { key: "rallies", href: `${base}/rallies`, label: t`ラリー`, icon: <FlagIcon /> },
-    { key: "visits", href: `${base}/visits`, label: t`アクセス解析`, icon: <GlobeIcon /> },
-    { key: "attention", href: `${base}/attention`, label: t`直すところ`, icon: <WarningIcon /> },
-    // Banners live on the home page's screen (ページ > ホーム), so they have no line of their own.
-    ...lists.filter((l) => l.key !== "authors" && l.key !== "tags" && l.key !== "banners").map((l) => ({ key: l.key, href: `${base}/${l.key}`, label: l.title, icon: LIST_ICONS[l.key] ?? <DocumentIcon /> })),
-    { key: "pages", href: `${base}/pages`, label: t`ページ`, icon: <DocumentIcon /> },
-    // The map's look is for an admin only (the API refuses an editor). It sits with the routes (2026-11-16, user: every admin
-    // change is site-wide, so "site settings" said nothing).
-    ...(isAdmin ? [{ key: "settings", href: `${base}/settings`, label: t`地図の見た目`, icon: <GearIcon /> }] : []),
-  ];
-  // Menu sections, split by a line. A list the app does not know yet joins the site's content.
-  const SECTIONS: { title?: string; keys: string[] }[] = [
-    { keys: ["attention"] },
-    { keys: ["dashboard"] },
-    { title: t`コースとラリー`, keys: ["map", "routes", "rallies", "stamps", "places", "directory", "settings"] },
-    { title: t`サイトの内容`, keys: ["notices", "furigana", "pages", "posts"] },
-    { title: t`コミュニティ`, keys: ["comments", "users"] },
-    { title: t`運営`, keys: ["visits", "audit"] },
-  ];
-  const known = new Set(SECTIONS.flatMap((s) => s.keys));
-  const isActive = (item: { key: string; href: string }) =>
-    item.key === "dashboard" ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.key === "posts" && pathname.startsWith(`${base}/authors`)) || (item.key === "pages" && pathname.startsWith(`${base}/banners`));
-  const sections = SECTIONS.map((s, i) => ({ title: s.title, items: [...s.keys.flatMap((k) => ready.filter((r) => r.key === k)), ...(i === 3 ? ready.filter((r) => !known.has(r.key)) : [])] })).filter((s) => s.items.length > 0);
+  const sections = useAdminMenu(lists, isAdmin);
+  // The admin home lights only on itself; the others for everything under them, and under their `alsoUnder`.
+  const isActive = (item: AdminMenuItem) =>
+    item.href === base ? pathname === base : pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.alsoUnder !== undefined && pathname.startsWith(item.alsoUnder));
 
   // A titled group folds to its title (2026-11-16, user); every group starts open (2026-11-20, user). The rail folded to
   // icons shows every icon.
