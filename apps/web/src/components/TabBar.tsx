@@ -6,13 +6,11 @@ import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import {
   CloseIcon,
-  HomeIcon,
-  MapIcon,
   MenuIcon,
   PanelIcon,
-  RouteIcon,
-  StampIcon,
 } from "./icons";
+import { useSiteTabs } from "./site-tabs";
+import { isTabActive } from "@/lib/tabs";
 import { KatsuragiLogo } from "./KatsuragiLogo";
 import { LOW_QUERY, watchQuery } from "@/lib/screen";
 import { useMenu } from "./MenuProvider";
@@ -133,12 +131,7 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
   // Kept to one line so the lines below (and the catalogs' line numbers) stay where they were.
   useEffect(() => () => { delete document.documentElement.dataset.bars; }, [pathname]);
 
-  const tabs = [
-    { path: "/", label: t`ホーム`, icon: <HomeIcon /> },
-    { path: "/map", label: t`マップ`, icon: <MapIcon /> },
-    { path: "/routes", label: t`コース`, icon: <RouteIcon /> },
-    { path: "/rallies", label: t`スタンプ`, icon: <StampIcon /> },
-  ];
+  const tabs = useSiteTabs();
 
   // The label is capped at 4.25vw so "Routes" still fits a 320 px phone at the largest text size; wider screens never hit the cap.
   const item =
@@ -187,8 +180,7 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
           className={`mx-auto grid max-w-xl grid-cols-5 gap-0.5 min-[400px]:gap-1 md:flex wide:my-auto wide:w-full wide:max-w-none wide:flex-col ${low ? "wide:gap-0.5" : "wide:gap-2"}`}
         >
           {tabs.map(({ path, label, icon }) => {
-            const active =
-              path === "/" ? pathname === "/" : pathname.startsWith(path);
+            const active = isTabActive(path, pathname);
             return (
               <li key={path} className="md:hidden wide:block">
                 <Link

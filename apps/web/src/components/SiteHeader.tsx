@@ -20,11 +20,9 @@ import {
   ChevronLeftIcon,
   CloseIcon,
   GearIcon,
-  HomeIcon,
-  MapIcon,
-  RouteIcon,
-  StampIcon,
 } from "./icons";
+import { useSiteTabs } from "./site-tabs";
+import { isTabActive, isTabPage } from "@/lib/tabs";
 import { panelGround } from "./TabBar";
 import { WIDE_QUERY } from "@/lib/screen";
 import { ProfileCard, type ProfileCardProps } from "./ProfileCard";
@@ -41,9 +39,6 @@ import { useErrorMessages } from "./useErrorMessages";
 
 const barButton =
   "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-ink bg-paper px-2.5 text-base font-bold text-ink hover:bg-surface [&>svg]:size-6";
-
-// The four tab pages: nothing is "behind" them, so the bar has no back button there.
-const TOP_LEVEL = /^\/(map|routes|rallies)?\/?$/;
 
 /** Where "back" goes when this visit has no earlier page of the site to return to (a link opened from outside). */
 const parentOf = (pathname: string) =>
@@ -82,6 +77,7 @@ export function SiteHeader({
   const { t } = useLingui();
   const router = useRouter();
   const pathname = usePathname() ?? "/";
+  const tabs = useSiteTabs();
   const { open, setOpen, railButton } = useMenu();
   const [leaving, setLeaving] = useState(false);
   // Signing out did not reach the server (no signal): the session is still valid, which on a shared phone matters.
@@ -230,7 +226,8 @@ export function SiteHeader({
         <div
           className={`mx-auto grid max-w-xl items-center gap-2 md:max-w-none ${onMap ? "pointer-events-none grid-cols-[auto_1fr_auto] [&>*]:pointer-events-auto" : onRoutes ? "grid-cols-[auto_1fr_auto]" : "grid-cols-[1fr_auto_1fr]"}`}
         >
-          {onRoutes ? null : TOP_LEVEL.test(pathname) ? (
+          {/* A tab's own page has nothing "behind" it, so no back button there. */}
+          {onRoutes ? null : isTabPage(tabs, pathname) ? (
             <span />
           ) : (
             <button
@@ -335,20 +332,8 @@ export function SiteHeader({
                 className="hidden md:block wide:hidden"
               >
                 <ul className="flex flex-col gap-2">
-                  {[
-                    { path: "/", label: t`ホーム`, icon: <HomeIcon /> },
-                    { path: "/map", label: t`マップ`, icon: <MapIcon /> },
-                    { path: "/routes", label: t`コース`, icon: <RouteIcon /> },
-                    {
-                      path: "/rallies",
-                      label: t`スタンプ`,
-                      icon: <StampIcon />,
-                    },
-                  ].map(({ path, label, icon }) => {
-                    const active =
-                      path === "/"
-                        ? pathname === "/"
-                        : pathname.startsWith(path);
+                  {tabs.map(({ path, label, icon }) => {
+                    const active = isTabActive(path, pathname);
                     return (
                       <li key={path}>
                         <Link
