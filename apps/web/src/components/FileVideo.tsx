@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { subtitleUrl, type FileVideo } from "@/lib/video";
 import { buttonStyle } from "@/components/button";
+import { VideoPlayButton } from "@/components/IntroVideo";
 
 /**
  * A video file from the site's own storage, in the browser's own player. Like IntroVideo it loads nothing until the
@@ -27,18 +28,7 @@ export function FileVideoPlayer({ video, title, subtitles = false, language = "j
             {subtitles ? <track kind="subtitles" src={subtitleUrl(video, version)} srcLang={language} label={t`字幕`} default /> : null}
           </video>
         ) : (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            className="tap-target flex h-full w-full flex-col items-center justify-center gap-3 text-paper"
-          >
-            <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full bg-brand text-on-brand">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
-                <path d="M8 5.5v13l11-6.5z" />
-              </svg>
-            </span>
-            <span className="text-xl font-bold">{t`動画を見る`}</span>
-          </button>
+          <VideoPlayButton onPlay={() => setPlaying(true)} />
         )}
       </div>
       {failed !== null ? (

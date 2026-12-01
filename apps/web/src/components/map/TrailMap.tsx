@@ -432,6 +432,22 @@ export function TrailMap({
     [visiblePlaces, origin],
   );
   const stopName = selectedStop?.name ?? "";
+  // The chosen stop's card: over the map, and `bare` inside the stepper under it.
+  const stopCard = (bare: boolean) =>
+    selectedStop ? (
+      <StopCard
+        bare={bare}
+        order={selectedStop.order}
+        name={selectedStop.name}
+        nameLang={selectedStop.nameLang}
+        status={selectedStop.status}
+        href={selectedStop.href}
+        noStamp={selectedStop.noStamp}
+        fly={selectedStop.fly}
+        draft={draft}
+        onClose={() => setSelected(null)}
+      />
+    ) : null;
   const fromLabel = selectedStop
     ? t`「${stopName}」から近い順`
     : t`コースの出発地点から近い順（直線距離）`;
@@ -583,17 +599,7 @@ export function TrailMap({
           // Under the map a stop's card joins the stepper, which already names it (below); this one is for over the map.
           <div className={`order-2 min-h-0 overflow-y-auto rounded-xl shadow-md @4xl:order-none ${selectedStop && stepper ? "hidden @4xl:block" : ""}`}>
             {selectedStop ? (
-              <StopCard
-                order={selectedStop.order}
-                name={selectedStop.name}
-                nameLang={selectedStop.nameLang}
-                status={selectedStop.status}
-                href={selectedStop.href}
-                noStamp={selectedStop.noStamp}
-                fly={selectedStop.fly}
-                draft={draft}
-                onClose={() => setSelected(null)}
-              />
+              stopCard(false)
             ) : selectedPlace ? (
               <PlaceCard place={selectedPlace} meters={origin ? sortByDistance([selectedPlace], origin)[0]!.meters : null} onClose={() => setSelected(null)} />
             ) : null}
@@ -647,20 +653,7 @@ export function TrailMap({
               </button>
             </div>
             {selectedStop ? (
-              <div className="border-t border-line px-4 pb-3 pt-2 @4xl:hidden">
-                <StopCard
-                  bare
-                  order={selectedStop.order}
-                  name={selectedStop.name}
-                  nameLang={selectedStop.nameLang}
-                  status={selectedStop.status}
-                  href={selectedStop.href}
-                  noStamp={selectedStop.noStamp}
-                  fly={selectedStop.fly}
-                  draft={draft}
-                  onClose={() => setSelected(null)}
-                />
-              </div>
+              <div className="border-t border-line px-4 pb-3 pt-2 @4xl:hidden">{stopCard(true)}</div>
             ) : null}
             </div>
           ) : null}

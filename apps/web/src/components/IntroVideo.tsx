@@ -26,23 +26,27 @@ export function IntroVideo({ video, title }: { video: EmbedVideo; title: string 
             className="h-full w-full"
           />
         ) : (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            className="tap-target flex h-full w-full flex-col items-center justify-center gap-3 text-paper"
-          >
-            <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full bg-brand text-on-brand">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
-                <path d="M8 5.5v13l11-6.5z" />
-              </svg>
-            </span>
-            <span className="text-xl font-bold">{t`動画を見る`}</span>
-          </button>
+          <VideoPlayButton onPlay={() => setPlaying(true)} />
         )}
       </div>
       <a href={video.watchUrl} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex items-center text-lg font-bold underline">
         {t`動画のページをひらく`}
       </a>
     </div>
+  );
+}
+
+/** The big "watch" button that stands in for a video until it is tapped (here and in FileVideoPlayer). */
+export function VideoPlayButton({ onPlay }: { onPlay: () => void }) {
+  const { t } = useLingui();
+  return (
+    <button type="button" onClick={onPlay} className="tap-target flex h-full w-full flex-col items-center justify-center gap-3 text-paper">
+      <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full bg-brand text-on-brand">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+          <path d="M8 5.5v13l11-6.5z" />
+        </svg>
+      </span>
+      <span className="text-xl font-bold">{t`動画を見る`}</span>
+    </button>
   );
 }
