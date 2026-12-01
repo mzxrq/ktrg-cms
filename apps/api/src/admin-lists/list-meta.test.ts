@@ -8,7 +8,7 @@ import { createSessionService } from "../auth/session-service";
 import type { AuthUser } from "../auth/user";
 import { apiBase } from "../lib/api-errors";
 import { listMetaRoutes } from "./list-routes";
-import { ADMIN_LISTS } from "./lists";
+import { ADMIN_LISTS } from "../admin-list-registry";
 
 const BILINGUAL = new Set(["bilingual", "bilingual-long"]);
 
