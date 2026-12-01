@@ -215,6 +215,7 @@ export function MapScreenCanvas({
     (async () => {
       try {
         const ml = await import("maplibre-gl");
+        registerGsiDem(ml); // before any style: the hillshade is drawn from the elevation tiles
         if (cancelled || !containerRef.current) return;
         setReady(false);
         ml.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
@@ -272,7 +273,8 @@ export function MapScreenCanvas({
           // The protocol is always there (nothing is fetched until a source uses it): the fly-along raises the ground for itself.
           registerGsiDem(ml);
           if (settings.terrain3d) {
-            map.addSource("gsi-dem", { ...GSI_DEM_SOURCE, attribution: gsiAttribution });
+            // The hillshade may have brought the elevation source already (lib/map.ts); 3D shares it.
+            if (!map.getSource("gsi-dem")) map.addSource("gsi-dem", { ...GSI_DEM_SOURCE, attribution: gsiAttribution });
             map.setTerrain({ source: "gsi-dem", exaggeration: 1.5 });
           }
           map.addSource(AREAS, { type: "geojson", data: EMPTY });

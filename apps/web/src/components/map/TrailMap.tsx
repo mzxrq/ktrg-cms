@@ -162,6 +162,7 @@ export function TrailMap({
     (async () => {
       try {
         const ml = await import("maplibre-gl");
+        registerGsiDem(ml); // before any style: the hillshade is drawn from the elevation tiles
         if (cancelled || !containerRef.current) return;
         // A rebuilt map (the style settings changed) has not loaded its style yet, whatever the old one did.
         setLoaded(false);

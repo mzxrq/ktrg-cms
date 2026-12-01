@@ -7,6 +7,7 @@ import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import { applyEntries, type Entry, type StdLayer } from "@/lib/gsi-large-style";
 import { composeLargeStyle, largeStyleUrl, mapStyleSource } from "@/lib/large-map-style";
 import { terrainLayerId, zoomLimits } from "@/lib/map";
+import { registerGsiDem } from "@/lib/gsi-dem";
 import type { MapSettings } from "@/lib/map-settings";
 
 // A map the admin can move around, drawn with the style being chosen. The terrain shading is off, as it is for a visitor
@@ -36,6 +37,7 @@ export function MapStylePreview({ settings, entries = null }: { settings: MapSet
         const ml = await import("maplibre-gl");
         if (cancelled || !container.current) return;
         ml.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
+        registerGsiDem(ml); // the hillshade is drawn from the elevation tiles
         map = new ml.Map({
           container: container.current,
           style: withTerrain(first.current, terrainRef.current),
@@ -71,7 +73,7 @@ export function MapStylePreview({ settings, entries = null }: { settings: MapSet
       if (settings.base === "large" && entries) {
         const { default: std } = await import("@/lib/map-style/gsi-std.json");
         const base = applyEntries(std as unknown as { layers: StdLayer[] }, entries).style;
-        if (alive) mapRef.current?.setStyle(composeLargeStyle(base as never, { origin: location.origin, terrain: settings.terrain, terrainOpacity: settings.terrainOpacity, terrainOn: terrain, labelScale: settings.labelScale, iconScale: settings.iconScale, lineScale: settings.lineScale }));
+        if (alive) mapRef.current?.setStyle(composeLargeStyle(base as never, { origin: location.origin, terrain: settings.terrain, terrainOpacity: settings.terrainOpacity, terrainOn: terrain, labelScale: settings.labelScale, iconScale: settings.iconScale, lineScale: settings.lineScale, shadeShadow: settings.shadeShadow, shadeHighlight: settings.shadeHighlight, shadeDirection: settings.shadeDirection }));
       } else if (alive) mapRef.current?.setStyle(withTerrain(settings, terrain));
     }, 250);
     return () => {

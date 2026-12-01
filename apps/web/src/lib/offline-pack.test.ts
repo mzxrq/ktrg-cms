@@ -42,6 +42,17 @@ test("the 大きい文字 base also keeps its style and icons, or offline the ma
   expect(packTileUrls(area, { base: "pale", terrain: "hillshade" }).some((u) => u.startsWith("/map-style/"))).toBe(false);
 });
 
+test("the hillshade is kept as elevation tiles (to 14); 淡色地図+陰影 keeps them even with relief, and its own style", () => {
+  const dem = (urls: string[]) => urls.filter((u) => u.includes("/dem_png/"));
+  expect(dem(packTileUrls(area, { base: "pale", terrain: "hillshade" })).some((u) => u.includes("/dem_png/14/"))).toBe(true);
+  expect(dem(packTileUrls(area, { base: "pale", terrain: "hillshade" })).some((u) => u.includes("/dem_png/15/"))).toBe(false);
+  expect(dem(packTileUrls(area, { base: "pale", terrain: "relief" }))).toEqual([]);
+  const pale = packTileUrls(area, { base: "paleShade", terrain: "relief" });
+  expect(dem(pale).length).toBeGreaterThan(0);
+  expect(pale.some((u) => u.startsWith("/map-style/pale-shade?"))).toBe(true);
+  expect(packTileUrls(area, { base: "pale", terrain: "hillshade" }).some((u) => u.includes("/hillshademap/"))).toBe(false);
+});
+
 // Pages answer with a body, tiles with bytes; the course answers with a line.
 const site = (u: string) =>
   u === "/api/v1/routes/r1" ? new Response(JSON.stringify({ route: { line: { coordinates: [[1, 2]] }, spots: ["private"] } })) : new Response("x".repeat(1000));

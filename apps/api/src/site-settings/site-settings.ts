@@ -9,7 +9,7 @@ import { routeKit, type KitServices, type RouteOptions } from "../auth/route-kit
 // an admin may (`site.manage`), every change is audited (the key only, never the value), and the screen says so.
 // The first one is the look of the map every visitor sees.
 
-export const BASE_LAYERS = ["std", "pale", "blank", "photo", "large"] as const;
+export const BASE_LAYERS = ["std", "pale", "blank", "photo", "large", "paleShade"] as const;
 export const TERRAIN_LAYERS = ["hillshade", "relief"] as const;
 
 /**
@@ -29,6 +29,11 @@ export const MAP_STYLE = t.Object({
   lineScale: t.Optional(t.Number({ minimum: 0.8, maximum: 2 })),
   // The map page only: hills raised from GSI's elevation tiles under the tilted view.
   terrain3d: t.Optional(t.Boolean()),
+  // The hillshade (drawn from the elevation tiles): shadow and lit-side colours and the light's direction (0 = north).
+  // Optional, like the sizes, so an older settings value stays valid.
+  shadeShadow: t.Optional(t.String({ pattern: "^#[0-9a-fA-F]{6}$" })),
+  shadeHighlight: t.Optional(t.String({ pattern: "^#[0-9a-fA-F]{6}$" })),
+  shadeDirection: t.Optional(t.Integer({ minimum: 0, maximum: 359 })),
 });
 export type MapStyleSetting = Static<typeof MAP_STYLE>;
 

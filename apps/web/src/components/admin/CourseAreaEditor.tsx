@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { GeoJSONSource, Map as MapLibreMap, Marker } from "maplibre-gl";
 import { mapStyle, zoomLimits } from "@/lib/map";
+import { registerGsiDem } from "@/lib/gsi-dem";
 import { boundsFromBox, boundsOfPoints, boxFromBounds, dragCorner, moveBox, padBounds, type Bounds } from "@/lib/route-geometry";
 import { NumberInput, Section } from "./fields";
 
@@ -66,6 +67,7 @@ export function CourseAreaEditor({
     (async () => {
       try {
         const ml = await import("maplibre-gl");
+        registerGsiDem(ml); // before any style: the hillshade is drawn from the elevation tiles
         if (cancelled || !container.current) return;
         ml.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
         const start = latest.current.area ?? null;

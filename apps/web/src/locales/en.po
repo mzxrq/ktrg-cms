@@ -28,8 +28,8 @@ msgstr "(no name)"
 msgid "（名称を入力）"
 msgstr "Enter name"
 
-#: src/components/admin/map-editor/MapEditor.tsx:262
-#: src/components/admin/map-editor/MapEditor.tsx:1224
+#: src/components/admin/map-editor/MapEditor.tsx:263
+#: src/components/admin/map-editor/MapEditor.tsx:1226
 #: src/components/admin/map-editor/PlaceList.tsx:178
 #: src/components/admin/PlacePanel.tsx:91
 #: src/components/admin/PlacePanel.tsx:94
@@ -73,7 +73,7 @@ msgid "{0}（{1}件）"
 msgstr "{0} ({1})"
 
 #. placeholder {0}: p.name
-#: src/components/admin/map-editor/MapEditor.tsx:626
+#: src/components/admin/map-editor/MapEditor.tsx:628
 msgid "{0}（公開中）"
 msgstr "{0} (Published)"
 
@@ -98,12 +98,12 @@ msgid "{0}m · {1}km · {slopeWords}"
 msgstr "{0} m · {1} km · {slopeWords}"
 
 #. placeholder {0}: rally.total
-#: src/app/(public)/rallies/[id]/page.tsx:123
+#: src/app/(public)/rallies/[id]/page.tsx:124
 msgid "{0}か所、すべてそろいました。"
 msgstr "Every stamp collected."
 
 #. placeholder {0}: waypoints.length
-#: src/components/admin/map-editor/MapEditor.tsx:843
+#: src/components/admin/map-editor/MapEditor.tsx:845
 msgid "{0}か所を経由地として追加しました。名称や種類は「経由地」タブで編集できます。"
 msgstr "Added {0} waypoints. You can edit their names and types in the \"Waypoints\" tab."
 
@@ -352,11 +352,11 @@ msgstr "{meters} m"
 msgid "{minutes}分"
 msgstr "{minutes} min"
 
-#: src/components/admin/map-editor/MapEditor.tsx:900
+#: src/components/admin/map-editor/MapEditor.tsx:902
 msgid "{minutes}分（{km} km）"
 msgstr "{minutes} min ({km} km)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:895
+#: src/components/admin/map-editor/MapEditor.tsx:897
 msgid "{mode} {minutes}分"
 msgstr "{mode} {minutes} min"
 
@@ -423,15 +423,15 @@ msgid "{number}番 次のスタンプ"
 msgstr "#{number} Next stamp"
 
 #: src/components/map/MapScreen.tsx:372
-#: src/components/map/MapScreenCanvas.tsx:547
+#: src/components/map/MapScreenCanvas.tsx:549
 msgid "{order}. {name}"
 msgstr "{order}. {name}"
 
-#: src/components/map/MapScreenCanvas.tsx:547
+#: src/components/map/MapScreenCanvas.tsx:549
 msgid "{order}. {name}（スタンプ済み）"
 msgstr "{order}. {name} (Stamped)"
 
-#: src/components/map/MapScreenCanvas.tsx:547
+#: src/components/map/MapScreenCanvas.tsx:549
 msgid "{order}. {name}（準備中）"
 msgstr "{order}. {name} (coming soon)"
 
@@ -588,7 +588,7 @@ msgstr "Editing “{0}”"
 msgid "「{label}」は公開中です。編集すると、この経由地は下書きに戻ります。保存した時点から、利用者には表示されなくなります（スタンプの記録は残ります）。"
 msgstr "\"{label}\" is published. Editing it turns it back into a draft: once you save, visitors no longer see it (stamp records are kept)."
 
-#: src/components/admin/map-editor/MapEditor.tsx:939
+#: src/components/admin/map-editor/MapEditor.tsx:941
 msgid "「{legName}」を選択中です。点をドラッグしてルートを調整できます。地図の空白部分をクリックすると選択を解除できます。"
 msgstr "Selected \"{legName}\". Drag points to adjust the route, or click an empty area on the map to deselect."
 
@@ -605,7 +605,7 @@ msgstr "“{name}” is where {0} is stamped. Deleting it leaves those places wi
 msgid "「{name}」は他のコース（{where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？"
 msgstr "\"{name}\" is also used in other courses ({where}). Deleting it will remove it from those courses as well. Continue?"
 
-#: src/components/map/TrailMap.tsx:452
+#: src/components/map/TrailMap.tsx:453
 msgid "「{stopName}」から近い順"
 msgstr "Nearest first, from \"{stopName}\""
 
@@ -634,19 +634,19 @@ msgstr "Add waypoints in \"Map & Route\""
 msgid "「地図」ページ、コースのページ、トップページの地図の見え方です。ここで変えたことは、すぐに訪問者の画面に反映されます。"
 msgstr "How the maps look on the Map page, the course pages and the home page. What you change here shows on visitors' screens at once."
 
-#: src/components/admin/SiteSettingsForm.tsx:132
+#: src/components/admin/SiteSettingsForm.tsx:144
 msgid "「地図」ページで、山を立体にする"
 msgstr "Raise the mountains in 3D on the Map page"
 
-#: src/components/admin/SiteSettingsForm.tsx:101
+#: src/components/admin/SiteSettingsForm.tsx:103
 msgid "「地形」ボタンで重ねるもの"
 msgstr "What the \"Terrain\" button adds"
 
-#: src/components/admin/MapStylePreview.tsx:89
+#: src/components/admin/MapStylePreview.tsx:91
 msgid "「地形」ボタンを押した状態で見る"
 msgstr "Show it as when \"Terrain\" is pressed"
 
-#: src/components/admin/SiteSettingsForm.tsx:121
+#: src/components/admin/SiteSettingsForm.tsx:133
 msgid "「大きい文字」の大きさ"
 msgstr "Size of the Large text map"
 
@@ -679,11 +679,11 @@ msgstr "This changes it to \"Made from waypoints\": it is complete when every ch
 msgid "「追加」か、空の行で「/」を押すと、入れられるものの一覧が出ます。"
 msgstr "Press Add, or type / on an empty line, to see what you can insert."
 
-#: src/components/admin/map-editor/MapEditor.tsx:865
+#: src/components/admin/map-editor/MapEditor.tsx:867
 msgid "【サブコース】"
 msgstr "[Side trip] "
 
-#: src/components/admin/map-editor/MapEditor.tsx:865
+#: src/components/admin/map-editor/MapEditor.tsx:867
 msgid "【戻り】"
 msgstr "[Return] "
 
@@ -691,11 +691,11 @@ msgstr "[Return] "
 msgid "<0>{name}</0>を通り過ぎました"
 msgstr "You passed <0>{name}</0>"
 
-#: src/components/map/TrailMap.tsx:189
+#: src/components/map/TrailMap.tsx:190
 msgid "⌘＋スクロールで地図を拡大・縮小"
 msgstr "Use ⌘ + scroll to zoom the map"
 
-#: src/components/admin/SiteSettingsForm.tsx:125
+#: src/components/admin/SiteSettingsForm.tsx:137
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr "100% is GSI's map with our own adjustments. Too large and the names overlap and become unreadable. Check the preview below."
 
@@ -740,7 +740,7 @@ msgstr "Under 20"
 msgid "2つ目"
 msgstr "Second"
 
-#: src/components/map/TrailMap.tsx:187
+#: src/components/map/TrailMap.tsx:188
 msgid "2本指で地図を操作します"
 msgstr "Use two fingers to move the map"
 
@@ -756,8 +756,8 @@ msgstr "Choose whether the 3D tour pauses here to show an intro card. \"Auto\" p
 msgid "3D再生の設定"
 msgstr "3D Tour Settings"
 
-#: src/components/map/TrailMap.tsx:550
 #: src/components/map/TrailMap.tsx:551
+#: src/components/map/TrailMap.tsx:552
 msgid "3D表示"
 msgstr "3D view"
 
@@ -814,11 +814,11 @@ msgstr "Use at least 8 characters. Symbols are not needed."
 msgid "90歳以上"
 msgstr "90 and over"
 
-#: src/components/map/TrailMap.tsx:188
+#: src/components/map/TrailMap.tsx:189
 msgid "Ctrl＋スクロールで地図を拡大・縮小"
 msgstr "Use Ctrl + scroll to zoom the map"
 
-#: src/components/admin/PositionMap.tsx:84
+#: src/components/admin/PositionMap.tsx:86
 msgid "Google マップで開く"
 msgstr "Open in Google Maps"
 
@@ -836,47 +836,47 @@ msgstr "Google Maps"
 msgid "GPSの精度が低い状態です。空の明けた場所に移動してからもう一度お試しください。"
 msgstr "GPS signal is weak. Please move to an open area and try again."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1220
+#: src/components/admin/map-editor/MapEditor.tsx:1222
 msgid "GPXの地点データ"
 msgstr "GPX waypoints"
 
-#: src/components/admin/map-editor/MapEditor.tsx:958
+#: src/components/admin/map-editor/MapEditor.tsx:960
 msgid "GPXの読み込みオプション"
 msgstr "GPX import options"
 
-#: src/components/admin/map-editor/MapEditor.tsx:977
+#: src/components/admin/map-editor/MapEditor.tsx:979
 msgid "GPXファイルから標高データのみを取り込み、現在のルートに反映します（ルートの形状は変わりません）"
 msgstr "Extract only elevation data from the GPX file and apply it to the current route (route shape stays unchanged)."
 
-#: src/components/admin/map-editor/MapEditor.tsx:738
+#: src/components/admin/map-editor/MapEditor.tsx:740
 msgid "GPXファイルにルート線（トラック）はありませんでした。名称付きの地点のみ見つかりました。"
 msgstr "No track (route line) was found in this GPX file—only named waypoints."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1175
+#: src/components/admin/map-editor/MapEditor.tsx:1177
 msgid "GPXファイルをここにドロップして読み込み"
 msgstr "Drop GPX file here to import"
 
-#: src/components/admin/map-editor/MapEditor.tsx:944
+#: src/components/admin/map-editor/MapEditor.tsx:946
 msgid "GPXファイルをここにドロップするか、「GPXを読み込む」から取り込んでください。手動で作成する場合は「経由地を追加」で地点を置き、「線を描く」でルートを描画します。"
 msgstr "Drop a GPX file here or click \"Import GPX\". To build manually, place stops with \"Add waypoint\" and draw legs with \"Draw line\"."
 
-#: src/components/admin/map-editor/MapEditor.tsx:732
+#: src/components/admin/map-editor/MapEditor.tsx:734
 msgid "GPXファイルを読み込み、経由地ごとの区間に分割しました（最初と最後の経由地の外側は除外されます）。形状を確認してから保存してください。"
 msgstr "GPX imported and split into legs between waypoints (parts outside the first and last waypoints are omitted). Check the shape before saving."
 
-#: src/components/admin/map-editor/MapEditor.tsx:733
+#: src/components/admin/map-editor/MapEditor.tsx:735
 msgid "GPXファイルを読み込みました。経由地を2か所以上配置すると、経由地ごとの区間に分割されます。"
 msgstr "GPX imported. Place at least 2 waypoints to split it into legs."
 
-#: src/components/admin/map-editor/MapEditor.tsx:748
+#: src/components/admin/map-editor/MapEditor.tsx:750
 msgid "GPXファイルを読み込めませんでした。トラック（ルート線）が含まれるファイルを選択してください。"
 msgstr "Could not read GPX file. Choose a file containing a track (route line)."
 
-#: src/components/admin/map-editor/MapEditor.tsx:726
+#: src/components/admin/map-editor/MapEditor.tsx:728
 msgid "GPXファイルを読み込めませんでした。トラック（ルート線）または名称付きの地点が含まれるファイルを選択してください。"
 msgstr "Could not read GPX file. Choose a file containing a track (route line) or named waypoints."
 
-#: src/components/admin/map-editor/MapEditor.tsx:954
+#: src/components/admin/map-editor/MapEditor.tsx:956
 msgid "GPXを読み込む"
 msgstr "Import GPX"
 
@@ -950,7 +950,7 @@ msgstr "Enter a valid https:// URL for a YouTube or uploaded video."
 msgid "あ"
 msgstr "A"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1156
+#: src/components/admin/map-editor/MapEditor.tsx:1158
 msgid "アウトドア"
 msgstr "Outdoor"
 
@@ -1050,7 +1050,7 @@ msgstr "These are the photos already uploaded. Choose one and press \"Use this p
 #. placeholder {0}: near.left
 #. placeholder {0}: rally.total - stamped
 #: src/app/(public)/badges/page.tsx:69
-#: src/app/(public)/rallies/[id]/page.tsx:144
+#: src/app/(public)/rallies/[id]/page.tsx:145
 msgid "あと{0}か所"
 msgstr "{0} to go"
 
@@ -1132,7 +1132,7 @@ msgstr "Always shown"
 msgid "いつも表示する（とても難しい字や四字熟語に）"
 msgstr "Always show (for very hard kanji or four-character idioms)"
 
-#: src/app/(public)/rallies/[id]/page.tsx:152
+#: src/app/(public)/rallies/[id]/page.tsx:153
 msgid "いますぐはじめる"
 msgstr "Start now"
 
@@ -1161,11 +1161,11 @@ msgstr "The uploaded file's settings are in use."
 msgid "いまは、初めから入っている設定を使っています。"
 msgstr "The settings that came with the app are in use."
 
-#: src/components/admin/CourseAreaEditor.tsx:227
+#: src/components/admin/CourseAreaEditor.tsx:229
 msgid "いまは、手で決めた四角です。"
 msgstr "The box is set by hand."
 
-#: src/components/admin/CourseAreaEditor.tsx:227
+#: src/components/admin/CourseAreaEditor.tsx:229
 msgid "いまは、自動の四角です（点線）。"
 msgstr "The box is automatic (dotted line)."
 
@@ -1298,55 +1298,55 @@ msgstr "Card"
 msgid "カードを消す"
 msgstr "Remove card"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1080
+#: src/components/admin/map-editor/MapEditor.tsx:1082
 msgid "ガイド点"
 msgstr "Guide points"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1097
+#: src/components/admin/map-editor/MapEditor.tsx:1099
 msgid "ガイド点 {guideCount}"
 msgstr "{guideCount} guide points"
 
-#: src/components/admin/map-editor/MapEditor.tsx:553
+#: src/components/admin/map-editor/MapEditor.tsx:555
 msgid "ガイド点 {no}"
 msgstr "Guide point {no}"
 
-#: src/components/admin/map-editor/MapEditor.tsx:554
+#: src/components/admin/map-editor/MapEditor.tsx:556
 msgid "ガイド点（ルート検索の経由ポイント）。「ガイド点」ツールで移動・削除できます。"
 msgstr "Guide point (routing via-point). Use the \"Guide points\" tool to move or delete."
 
-#: src/components/admin/map-editor/MapEditor.tsx:347
+#: src/components/admin/map-editor/MapEditor.tsx:348
 msgid "ガイド点は1区間につき{MAX_GUIDE_POINTS}個までです。"
 msgstr "You can place up to {MAX_GUIDE_POINTS} guide points per leg."
 
-#: src/components/admin/map-editor/MapEditor.tsx:321
+#: src/components/admin/map-editor/MapEditor.tsx:322
 msgid "ガイド点をすべて削除しました。ルート線はそのままです。"
 msgstr "All guide points removed. The route line is unchanged."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1101
+#: src/components/admin/map-editor/MapEditor.tsx:1103
 msgid "ガイド点をすべて削除します（ルート線は維持されます）"
 msgstr "Remove all guide points (keeps the route line)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:321
+#: src/components/admin/map-editor/MapEditor.tsx:322
 msgid "ガイド点を変更しました。「ルートを検索」を押すと、これらの点を通るルートを検索します（押したときのみ1回検索）。"
 msgstr "Guide points updated. Click \"Find route\" to route through them (runs once when clicked)."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1083
+#: src/components/admin/map-editor/MapEditor.tsx:1085
 msgid "ガイド点を追加"
 msgstr "Add guide points"
 
-#: src/components/admin/map-editor/MapEditor.tsx:312
+#: src/components/admin/map-editor/MapEditor.tsx:313
 msgid "ガイド点を通るルートを再作成しました。形状を確認してから保存してください。「元に戻す」で元のルートに戻せます。"
 msgstr "Route updated through the guide points. Check the shape before saving, or use Undo to revert."
 
-#: src/components/admin/map-editor/MapEditor.tsx:287
+#: src/components/admin/map-editor/MapEditor.tsx:288
 msgid "ガイド点を通るルートを検索しています…"
 msgstr "Finding route through guide points…"
 
-#: src/components/admin/map-editor/MapEditor.tsx:398
+#: src/components/admin/map-editor/MapEditor.tsx:399
 msgid "ガイド点を配置するには、先に経由地を2か所以上配置してください（寄り道は除く）。"
 msgstr "Place at least 2 waypoints first before adding guide points (excluding side trips)."
 
-#: src/components/admin/map-editor/MapEditor.tsx:926
+#: src/components/admin/map-editor/MapEditor.tsx:928
 msgid "ガイド点を配置する区間（経由地間）を選択してください。"
 msgstr "Select a leg (between two waypoints) to place guide points on."
 
@@ -1369,7 +1369,7 @@ msgstr "Campsite"
 msgid "くっきり表示"
 msgstr "Bold display"
 
-#: src/components/admin/map-editor/MapEditor.tsx:519
+#: src/components/admin/map-editor/MapEditor.tsx:521
 msgid "クリックでこの点を削除"
 msgstr "Click to delete this point"
 
@@ -1398,7 +1398,7 @@ msgstr "You've reached the stamp limit for guest mode. Sign up to keep collectin
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:58
 #: src/components/landing/Landing.tsx:332
-#: src/components/map/MapScreenCanvas.tsx:689
+#: src/components/map/MapScreenCanvas.tsx:691
 #: src/components/places/DirectoryView.tsx:81
 #: src/components/site-tabs.tsx:15
 msgid "コース"
@@ -1491,7 +1491,7 @@ msgstr "All courses"
 msgid "コースの最初の経由地に近い順です。"
 msgstr "Nearest first from the course's first waypoint."
 
-#: src/components/map/TrailMap.tsx:453
+#: src/components/map/TrailMap.tsx:454
 msgid "コースの出発地点から近い順（直線距離）"
 msgstr "Nearest to course start (straight-line distance)"
 
@@ -1507,12 +1507,12 @@ msgstr "Course guides are coming soon."
 msgid "コースの画面で開く"
 msgstr "Open in the course editor"
 
-#: src/components/admin/CourseAreaEditor.tsx:294
-#: src/components/admin/map-editor/MapEditor.tsx:1253
+#: src/components/admin/CourseAreaEditor.tsx:296
+#: src/components/admin/map-editor/MapEditor.tsx:1255
 msgid "コースの範囲"
 msgstr "Course bounds"
 
-#: src/components/admin/CourseAreaEditor.tsx:224
+#: src/components/admin/CourseAreaEditor.tsx:226
 msgid "コースの範囲の地図"
 msgstr "Map of the course area"
 
@@ -1690,7 +1690,7 @@ msgstr "Goal"
 msgid "ゴール側"
 msgstr "Goal end"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1041
+#: src/components/admin/map-editor/MapEditor.tsx:1043
 msgid "ここに経由地を追加"
 msgstr "Add waypoint here"
 
@@ -1698,7 +1698,7 @@ msgstr "Add waypoint here"
 msgid "ここは、本番のサイトの文章です。保存すると、すぐにすべての訪問者の画面が変わります。"
 msgstr "This is the text of the live site. When you save, every visitor's screen changes at once."
 
-#: src/components/admin/SiteSettingsForm.tsx:79
+#: src/components/admin/SiteSettingsForm.tsx:81
 msgid "ここは、本番のサイト全体の設定です。保存すると、すぐにすべての訪問者の画面が変わります。内容をよく確かめてから保存してください。"
 msgstr "These are settings for the live site as a whole. When you save, every visitor's screen changes at once. Check them carefully before you save."
 
@@ -1710,7 +1710,7 @@ msgstr "This part is not shown on the page"
 msgid "この{days}日間"
 msgstr "in the last {days} days"
 
-#: src/components/admin/map-editor/MapEditor.tsx:750
+#: src/components/admin/map-editor/MapEditor.tsx:752
 msgid "このGPXファイルには標高データ付きのトラックがないか、現在のルート線とほとんど一致していません。"
 msgstr "This GPX file has no track with elevation data, or it does not match the current route line."
 
@@ -1906,7 +1906,7 @@ msgstr "This link is no longer valid (expired or already used). Sign in with a v
 msgid "このリンクをコピーしてください"
 msgstr "Copy this link"
 
-#: src/components/admin/map-editor/MapEditor.tsx:919
+#: src/components/admin/map-editor/MapEditor.tsx:921
 msgid "このルート線は経由地の順番や位置と一致しないため、区間分割されていません。経由地を修正して「区間に分割」を押すか、各区間を描き直してください（「元に戻す」で戻せます）。"
 msgstr "This line does not match the waypoint order or positions, so it was not split into legs. Fix the waypoints and click \"Split into legs\", or redraw individual legs (reversible with Undo)."
 
@@ -1942,10 +1942,10 @@ msgstr "This video is not set up for fast start, so it may take a while before p
 msgid "この区間は、準備中です。"
 msgstr "This course isn't ready yet."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1104
-#: src/components/admin/map-editor/MapEditor.tsx:1104
-#: src/components/admin/map-editor/MapEditor.tsx:1130
-#: src/components/admin/map-editor/MapEditor.tsx:1130
+#: src/components/admin/map-editor/MapEditor.tsx:1106
+#: src/components/admin/map-editor/MapEditor.tsx:1106
+#: src/components/admin/map-editor/MapEditor.tsx:1132
+#: src/components/admin/map-editor/MapEditor.tsx:1132
 msgid "この区間を表示"
 msgstr "Fit to this leg"
 
@@ -2035,15 +2035,15 @@ msgstr "Keep me signed in on this device for 30 days"
 msgid "この端末では、顔・指紋のログインを使えません。"
 msgstr "This device can't use face or fingerprint login."
 
-#: src/components/admin/MapStylePreview.tsx:84
+#: src/components/admin/MapStylePreview.tsx:86
 msgid "この端末では地図の見本を表示できません。"
 msgstr "The map preview cannot be shown on this device."
 
-#: src/components/map/MapScreenCanvas.tsx:645
+#: src/components/map/MapScreenCanvas.tsx:647
 msgid "この端末では地図を表示できません。下の一覧からコースを選択できます。"
 msgstr "The map cannot be displayed on this device. You can select a course from the list below."
 
-#: src/components/map/TrailMap.tsx:459
+#: src/components/map/TrailMap.tsx:460
 msgid "この端末では地図を表示できません。下の一覧からスポットを選べます。"
 msgstr "Maps cannot be displayed on this device. You can browse spots from the list below."
 
@@ -2121,7 +2121,7 @@ msgstr "Share this post"
 msgid "この設定で始める"
 msgstr "Start with these settings"
 
-#: src/components/admin/SiteSettingsForm.tsx:52
+#: src/components/admin/SiteSettingsForm.tsx:54
 msgid "この設定は、本番のサイトにすぐ反映されます。すべての訪問者の地図の見た目が変わります。保存しますか？"
 msgstr "This goes live at once and changes the map for every visitor. Save it?"
 
@@ -2193,7 +2193,7 @@ msgstr "The comments could not be loaded. Please try opening the page again in a
 msgid "これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。"
 msgstr "This is the only way to log in to this account. If you remove it, you won't be able to log in. Add an email address, or a face or fingerprint login on another device, first."
 
-#: src/components/admin/SiteSettingsForm.tsx:115
+#: src/components/admin/SiteSettingsForm.tsx:127
 msgid "コントラスト"
 msgstr "Contrast"
 
@@ -2201,7 +2201,7 @@ msgstr "Contrast"
 msgid "コンビニ・商店"
 msgstr "Convenience store / local shop"
 
-#: src/app/(public)/rallies/[id]/page.tsx:120
+#: src/app/(public)/rallies/[id]/page.tsx:121
 #: src/components/StampProgressPopup.tsx:50
 msgid "コンプリート！"
 msgstr "Rally complete!"
@@ -2245,7 +2245,7 @@ msgstr "View on site"
 #: src/components/admin/HomeSectionsForm.tsx:25
 #: src/components/admin/LargeStyleUpload.tsx:55
 #: src/components/admin/PageTextEditor.tsx:69
-#: src/components/admin/SiteSettingsForm.tsx:52
+#: src/components/admin/SiteSettingsForm.tsx:54
 msgid "サイトに反映しますか？"
 msgstr "Publish this to the site?"
 
@@ -2345,7 +2345,7 @@ msgid "スタッフの確認後、公開されます。"
 msgstr "Your comment will be published after staff review."
 
 #: src/app/(admin)/admin/page.tsx:77
-#: src/app/(public)/rallies/[id]/page.tsx:177
+#: src/app/(public)/rallies/[id]/page.tsx:178
 #: src/components/admin/map-editor/PlaceList.tsx:131
 #: src/components/admin/PlaceTable.tsx:138
 #: src/components/JourneyFacts.tsx:27
@@ -2437,7 +2437,7 @@ msgstr "Could not load your stamp history."
 msgid "スタンプの経由地 {0}"
 msgstr "{0} stamp waypoints"
 
-#: src/app/(public)/rallies/[id]/page.tsx:143
+#: src/app/(public)/rallies/[id]/page.tsx:144
 #: src/components/RallyViews.tsx:199
 msgid "スタンプの進み具合"
 msgstr "Stamp progress"
@@ -2610,11 +2610,11 @@ msgstr "You've collected every stamp!"
 msgid "すべての名前に読みがあります。"
 msgstr "Every name has a reading."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1124
+#: src/components/admin/map-editor/MapEditor.tsx:1126
 msgid "すべての点を滑らかな曲線にします（もう一度押すと角に戻ります）"
 msgstr "Make all points smooth curves (click again to switch back to corners)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1102
+#: src/components/admin/map-editor/MapEditor.tsx:1104
 msgid "すべて削除"
 msgstr "Clear all"
 
@@ -2622,7 +2622,7 @@ msgstr "Clear all"
 msgid "すべて外す"
 msgstr "Clear all"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1127
+#: src/components/admin/map-editor/MapEditor.tsx:1129
 msgid "すべて曲線にする"
 msgstr "Smooth all"
 
@@ -2649,8 +2649,8 @@ msgstr "Select all"
 msgid "すべて非公開にする"
 msgstr "Unpublish all"
 
-#: src/components/map/TrailMap.tsx:640
-#: src/components/map/TrailMap.tsx:643
+#: src/components/map/TrailMap.tsx:641
+#: src/components/map/TrailMap.tsx:644
 msgid "スポットを順に見る"
 msgstr "View stops in order"
 
@@ -2674,13 +2674,13 @@ msgstr "Your session has expired. Please reload the page to verify your identity
 msgid "そのほかの見出し"
 msgstr "Other headings"
 
-#: src/components/admin/SiteSettingsForm.tsx:115
+#: src/components/admin/SiteSettingsForm.tsx:127
 msgid "そのまま"
 msgstr "As is"
 
 #: src/app/(admin)/admin/visits/page.tsx:109
 #: src/components/AccessList.tsx:9
-#: src/components/admin/map-editor/MapEditor.tsx:866
+#: src/components/admin/map-editor/MapEditor.tsx:868
 #: src/components/auth/AboutYou.tsx:34
 #: src/components/auth/AboutYou.tsx:146
 #: src/components/ElevationChart.tsx:44
@@ -2785,7 +2785,7 @@ msgstr "Change how it is made"
 msgid "つくり方を変える…"
 msgstr "Change how it is made…"
 
-#: src/app/(public)/rallies/[id]/page.tsx:152
+#: src/app/(public)/rallies/[id]/page.tsx:153
 msgid "つづきをはじめる"
 msgstr "Continue"
 
@@ -2864,11 +2864,11 @@ msgstr "Makes one reading with the next kanji (e.g. 粉 + 河 → こかわ)."
 msgid "ドラッグで列の幅を変えます（ダブルクリックで元に戻します）"
 msgstr "Drag to resize the column (double-click to reset)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:554
+#: src/components/admin/map-editor/MapEditor.tsx:556
 msgid "ドラッグで移動、クリックで削除します。"
 msgstr "Drag to move; click to delete."
 
-#: src/components/admin/map-editor/MapEditor.tsx:519
+#: src/components/admin/map-editor/MapEditor.tsx:521
 msgid "ドラッグで移動。クリックで選択、ダブルクリックで曲線と角を切り替えます。"
 msgstr "Drag to move. Click to select; double-click to toggle curve/corner."
 
@@ -2953,7 +2953,7 @@ msgid "はじめの日"
 msgstr "From"
 
 #: src/components/AccessList.tsx:9
-#: src/components/admin/map-editor/MapEditor.tsx:866
+#: src/components/admin/map-editor/MapEditor.tsx:868
 #: src/components/ElevationChart.tsx:44
 msgid "バス"
 msgstr "Bus"
@@ -3103,16 +3103,16 @@ msgstr "Banner added."
 msgid "バナーを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr "Failed to load banners. Please wait a moment and reload the page."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1257
-#: src/components/admin/map-editor/MapEditor.tsx:1257
+#: src/components/admin/map-editor/MapEditor.tsx:1259
+#: src/components/admin/map-editor/MapEditor.tsx:1259
 msgid "パネルを閉じる"
 msgstr "Hide panel"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1240
+#: src/components/admin/map-editor/MapEditor.tsx:1242
 msgid "パネルを開く"
 msgstr "Show panel"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1247
+#: src/components/admin/map-editor/MapEditor.tsx:1249
 msgid "パネル切り替え"
 msgstr "Panel tabs"
 
@@ -3136,7 +3136,7 @@ msgstr "Fill in the template (.xlsx) and choose it here. An empty cell means “
 msgid "ひな形をダウンロード"
 msgstr "Download the template"
 
-#: src/components/admin/map-editor/MapEditor.tsx:943
+#: src/components/admin/map-editor/MapEditor.tsx:945
 msgid "ピンをドラッグすると経由地を移動できます。経由地間のルートは自動で生成され、線をクリックすると移動手段や手描きに変更できます。"
 msgstr "Drag pins to move waypoints. Legs route automatically—click a line to switch transport mode or draw manually."
 
@@ -3145,8 +3145,8 @@ msgstr "Drag pins to move waypoints. Legs route automatically—click a line to 
 msgid "ファイルから取り込む"
 msgstr "Import from a file"
 
-#: src/components/admin/map-editor/MapEditor.tsx:724
-#: src/components/admin/map-editor/MapEditor.tsx:746
+#: src/components/admin/map-editor/MapEditor.tsx:726
+#: src/components/admin/map-editor/MapEditor.tsx:748
 msgid "ファイルが大きすぎます（20MBまで）。"
 msgstr "File is too large (max 20 MB)."
 
@@ -3340,7 +3340,7 @@ msgstr "Page number"
 msgid "ページ移動"
 msgstr "Pagination"
 
-#: src/components/admin/SiteSettingsForm.tsx:89
+#: src/components/admin/SiteSettingsForm.tsx:91
 msgid "ベースの地図"
 msgstr "Base map"
 
@@ -3466,7 +3466,7 @@ msgstr "No waypoints yet. Use “+ Add a row” to put waypoints in the table."
 msgid "まだスタンプがありません。"
 msgstr "No stamps yet."
 
-#: src/app/(public)/rallies/[id]/page.tsx:144
+#: src/app/(public)/rallies/[id]/page.tsx:145
 #: src/components/landing/HomeProgress.tsx:53
 #: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
@@ -3481,7 +3481,7 @@ msgid "または"
 msgstr "or"
 
 #: src/components/admin/HomeSectionsForm.tsx:76
-#: src/components/admin/SiteSettingsForm.tsx:148
+#: src/components/admin/SiteSettingsForm.tsx:160
 msgid "まだ保存していません。"
 msgstr "Not saved yet."
 
@@ -3571,7 +3571,7 @@ msgstr "Main menu"
 msgid "メイン写真"
 msgstr "Main photo"
 
-#: src/app/(public)/rallies/[id]/page.tsx:162
+#: src/app/(public)/rallies/[id]/page.tsx:163
 msgid "めぐる場所"
 msgstr "Places to visit"
 
@@ -3673,8 +3673,8 @@ msgstr "Slightly right"
 msgid "やや左"
 msgstr "Slightly left"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1146
-#: src/components/admin/map-editor/MapEditor.tsx:1146
+#: src/components/admin/map-editor/MapEditor.tsx:1148
+#: src/components/admin/map-editor/MapEditor.tsx:1148
 msgid "やり直す"
 msgstr "Redo"
 
@@ -3710,7 +3710,7 @@ msgid "ライト"
 msgstr "Light"
 
 #: src/app/(admin)/admin/rallies/page.tsx:23
-#: src/app/(public)/rallies/[id]/page.tsx:96
+#: src/app/(public)/rallies/[id]/page.tsx:97
 #: src/app/(public)/rallies/page.tsx:21
 #: src/app/(public)/rallies/page.tsx:37
 #: src/components/admin/admin-menu.tsx:48
@@ -3857,11 +3857,11 @@ msgstr "Link address"
 msgid "リンク先のページが用意できてから、オンにしてください。オフの間は、ホームページに出ません。"
 msgstr "Turn this on once the pages it links to are ready. While it is off, it does not appear on the home page."
 
-#: src/components/admin/map-editor/MapEditor.tsx:306
+#: src/components/admin/map-editor/MapEditor.tsx:307
 msgid "ルートが見つかりませんでした。ガイド点はそのまま残っています。"
 msgstr "No route found. Your guide points have been kept."
 
-#: src/components/admin/map-editor/MapEditor.tsx:969
+#: src/components/admin/map-editor/MapEditor.tsx:971
 msgid "ルートと標高を読み込む"
 msgstr "Import route & elevation"
 
@@ -3881,17 +3881,17 @@ msgstr "Couldn't fetch the route. Please wait a moment and try again."
 msgid "ルートを描画"
 msgstr "Draw route"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1099
+#: src/components/admin/map-editor/MapEditor.tsx:1101
 msgid "ルートを検索"
 msgstr "Find route"
 
-#: src/components/admin/map-editor/MapEditor.tsx:287
-#: src/components/admin/map-editor/MapEditor.tsx:985
+#: src/components/admin/map-editor/MapEditor.tsx:288
+#: src/components/admin/map-editor/MapEditor.tsx:987
 msgid "ルートを検索しています…"
 msgstr "Finding route…"
 
-#: src/components/map/MapScreenCanvas.tsx:724
-#: src/components/map/TrailMap.tsx:595
+#: src/components/map/MapScreenCanvas.tsx:726
+#: src/components/map/TrailMap.tsx:596
 msgid "ルート再生"
 msgstr "Preview route"
 
@@ -3905,15 +3905,15 @@ msgstr "Route"
 msgid "ルート外"
 msgstr "Off-route"
 
-#: src/components/admin/map-editor/MapEditor.tsx:950
+#: src/components/admin/map-editor/MapEditor.tsx:952
 msgid "ルート操作"
 msgstr "Route controls"
 
-#: src/components/admin/map-editor/MapEditor.tsx:311
+#: src/components/admin/map-editor/MapEditor.tsx:312
 msgid "ルート検索サービスが利用できなかったため、国土地理院の地図データからルートを作成しました。通常と異なるルートになる場合があるため、形状を確認してください。「元に戻す」で元のルートに戻せます。"
 msgstr "The routing service was unavailable, so the route was built from GSI map data instead. It may differ from the usual path—please check the shape. You can revert with Undo."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1330
+#: src/components/admin/map-editor/MapEditor.tsx:1332
 msgid "ルート線がまだありません。"
 msgstr "No route line yet."
 
@@ -3921,7 +3921,7 @@ msgstr "No route line yet."
 msgid "ルート線から自動計算されます（ここでは編集できません）。"
 msgstr "Calculated automatically from the route line (read-only here)."
 
-#: src/components/admin/map-editor/MapEditor.tsx:941
+#: src/components/admin/map-editor/MapEditor.tsx:943
 msgid "ルート線をクリックすると区間を選択できます。ピンをドラッグすると経由地を移動できます。"
 msgstr "Click the route line to select a leg, or drag pins to move waypoints."
 
@@ -4051,7 +4051,7 @@ msgstr "A name not on the list"
 msgid "一覧へ戻る"
 msgstr "Back to the list"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1333
+#: src/components/admin/map-editor/MapEditor.tsx:1335
 msgid "一部の地点で標高を取得できませんでした。"
 msgstr "Elevation unavailable for some points."
 
@@ -4161,11 +4161,11 @@ msgstr "Centre: the middle (not chosen)"
 msgid "中心：左から{0}%、上から{1}%"
 msgstr "Centre: {0}% from the left, {1}% from the top"
 
-#: src/components/admin/CourseAreaEditor.tsx:253
+#: src/components/admin/CourseAreaEditor.tsx:255
 msgid "中心の経度"
 msgstr "Centre longitude"
 
-#: src/components/admin/CourseAreaEditor.tsx:249
+#: src/components/admin/CourseAreaEditor.tsx:251
 msgid "中心の緯度"
 msgstr "Centre latitude"
 
@@ -4230,11 +4230,11 @@ msgstr "Other stamps collectible here: {0}"
 msgid "他の経由地のスタンプ地点に設定されているため、指定できません。"
 msgstr "Cannot be set because another waypoint already uses this spot for its stamp."
 
-#: src/components/map/TrailMap.tsx:516
+#: src/components/map/TrailMap.tsx:517
 msgid "仮のコース・位置（未確認）"
 msgstr "Draft course and positions (unchecked)"
 
-#: src/components/map/MapScreenCanvas.tsx:711
+#: src/components/map/MapScreenCanvas.tsx:713
 msgid "仮の位置を表示中（目安）"
 msgstr "Approximate location (unverified)"
 
@@ -4268,7 +4268,7 @@ msgstr "No position"
 msgid "位置の出どころ"
 msgstr "Where the position came from"
 
-#: src/components/admin/PositionMap.tsx:79
+#: src/components/admin/PositionMap.tsx:81
 msgid "位置の地図"
 msgstr "Map of the position"
 
@@ -4424,7 +4424,7 @@ msgid "保存していない変更は消えます。"
 msgstr "Your unsaved changes will be lost."
 
 #: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/SiteSettingsForm.tsx:143
+#: src/components/admin/SiteSettingsForm.tsx:155
 msgid "保存しています…"
 msgstr "Saving…"
 
@@ -4451,7 +4451,7 @@ msgstr "Saved. This waypoint is back to a draft. Press \"Publish\" again."
 msgid "保存しました。サイトに反映されています。"
 msgstr "Saved. It is live on the site."
 
-#: src/components/admin/SiteSettingsForm.tsx:66
+#: src/components/admin/SiteSettingsForm.tsx:68
 msgid "保存しました。サイトの地図に反映されています。"
 msgstr "Saved. The site's map now uses it."
 
@@ -4470,8 +4470,8 @@ msgstr "Saved. No more places waiting to be checked."
 #: src/components/admin/HomeSectionsForm.tsx:25
 #: src/components/admin/HomeSectionsForm.tsx:74
 #: src/components/admin/PageTextEditor.tsx:69
-#: src/components/admin/SiteSettingsForm.tsx:52
-#: src/components/admin/SiteSettingsForm.tsx:143
+#: src/components/admin/SiteSettingsForm.tsx:54
+#: src/components/admin/SiteSettingsForm.tsx:155
 #: src/components/settings/PasskeyManager.tsx:150
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
@@ -4530,7 +4530,7 @@ msgstr "Saved"
 msgid "保存済み（最終更新：{0}）"
 msgstr "Saved (last updated: {0})"
 
-#: src/components/map/TrailMap.tsx:595
+#: src/components/map/TrailMap.tsx:596
 msgid "停止"
 msgstr "Stop"
 
@@ -4549,8 +4549,8 @@ msgstr "Pause duration (sec)"
 #: src/components/admin/BlockEditor.tsx:518
 #: src/components/admin/CommentInbox.tsx:70
 #: src/components/admin/LargeStyleUpload.tsx:55
-#: src/components/admin/map-editor/MapEditor.tsx:1143
-#: src/components/admin/map-editor/MapEditor.tsx:1143
+#: src/components/admin/map-editor/MapEditor.tsx:1145
+#: src/components/admin/map-editor/MapEditor.tsx:1145
 msgid "元に戻す"
 msgstr "Undo"
 
@@ -4592,6 +4592,10 @@ msgstr "The first photo is the main photo of this waypoint. The others are shown
 msgid "先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr "The first photo is the main one (shown on the map and in lists). The others follow in order on the page. For a photo someone else took, write who took it and its terms of use in the credit."
 
+#: src/components/admin/SiteSettingsForm.tsx:120
+msgid "光の向き"
+msgstr "Light direction"
+
 #: src/components/admin/BlockEditor.tsx:584
 msgid "入れる"
 msgstr "Insert"
@@ -4631,12 +4635,12 @@ msgstr "All {total} stamps collected"
 msgid "全体マップ"
 msgstr "Overview Map"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1167
-#: src/components/admin/map-editor/MapEditor.tsx:1167
+#: src/components/admin/map-editor/MapEditor.tsx:1169
+#: src/components/admin/map-editor/MapEditor.tsx:1169
 msgid "全体を表示"
 msgstr "Fit to route"
 
-#: src/components/map/TrailMap.tsx:560
+#: src/components/map/TrailMap.tsx:561
 msgid "全画面表示"
 msgstr "Full screen"
 
@@ -4847,7 +4851,7 @@ msgstr "Highest {highest}m"
 #: src/app/(public)/places/[id]/page.tsx:91
 #: src/components/admin/BlockEditor.tsx:358
 #: src/components/admin/BlockEditor.tsx:505
-#: src/components/admin/map-editor/MapEditor.tsx:1156
+#: src/components/admin/map-editor/MapEditor.tsx:1158
 #: src/components/admin/PlacePanel.tsx:135
 #: src/components/admin/RouteEditor.tsx:233
 #: src/components/admin/SiteSettingsForm.tsx:46
@@ -5036,7 +5040,7 @@ msgstr "This course loops back to the starting point."
 msgid "出発点"
 msgstr "Start"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1209
+#: src/components/admin/map-editor/MapEditor.tsx:1211
 #: src/components/admin/RouteEditor.tsx:211
 msgid "分"
 msgstr "min"
@@ -5073,7 +5077,7 @@ msgstr "Back to the settings that came with the app."
 msgid "初めの設定に戻す"
 msgstr "Go back to the first settings"
 
-#: src/components/admin/SiteSettingsForm.tsx:146
+#: src/components/admin/SiteSettingsForm.tsx:158
 msgid "初期値にする"
 msgstr "Use the default"
 
@@ -5151,7 +5155,7 @@ msgstr "Delete"
 msgid "削除が予約されています。3日たつと、アカウントとスタンプが消えます。"
 msgstr "Deletion is scheduled. After 3 days the account and its stamps are removed."
 
-#: src/components/admin/map-editor/MapEditor.tsx:932
+#: src/components/admin/map-editor/MapEditor.tsx:934
 msgid "削除したい点をクリックしてください。"
 msgstr "Click a point to delete it."
 
@@ -5202,7 +5206,7 @@ msgstr "Request deletion"
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr "Requesting deletion will permanently delete your account and all records, including collected stamps, in 3 days."
 
-#: src/components/map/TrailMap.tsx:645
+#: src/components/map/TrailMap.tsx:646
 #: src/components/RallyBook.tsx:181
 msgid "前のスポット"
 msgstr "Previous spot"
@@ -5320,7 +5324,7 @@ msgstr "North"
 msgid "北東"
 msgstr "Northeast"
 
-#: src/components/admin/CourseAreaEditor.tsx:206
+#: src/components/admin/CourseAreaEditor.tsx:208
 msgid "北東の角"
 msgstr "North-east corner"
 
@@ -5328,7 +5332,7 @@ msgstr "North-east corner"
 msgid "北西"
 msgstr "Northwest"
 
-#: src/components/admin/CourseAreaEditor.tsx:206
+#: src/components/admin/CourseAreaEditor.tsx:208
 msgid "北西の角"
 msgstr "North-west corner"
 
@@ -5340,11 +5344,11 @@ msgstr "Dividing line"
 msgid "区間と地図"
 msgstr "Courses and map"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1001
+#: src/components/admin/map-editor/MapEditor.tsx:1003
 msgid "区間に分割"
 msgstr "Split into legs"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1185
+#: src/components/admin/map-editor/MapEditor.tsx:1187
 msgid "区間の種類"
 msgstr "Leg type"
 
@@ -5352,15 +5356,15 @@ msgstr "Leg type"
 msgid "区間の見出し"
 msgstr "Courses heading"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1214
+#: src/components/admin/map-editor/MapEditor.tsx:1216
 msgid "区間の選択を解除します"
 msgstr "Clear leg selection"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1083
+#: src/components/admin/map-editor/MapEditor.tsx:1085
 msgid "区間を描く"
 msgstr "Draw leg"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1088
+#: src/components/admin/map-editor/MapEditor.tsx:1090
 msgid "区間を選択"
 msgstr "Select a leg"
 
@@ -5380,7 +5384,7 @@ msgstr "South"
 msgid "南東"
 msgstr "Southeast"
 
-#: src/components/admin/CourseAreaEditor.tsx:206
+#: src/components/admin/CourseAreaEditor.tsx:208
 msgid "南東の角"
 msgstr "South-east corner"
 
@@ -5388,7 +5392,7 @@ msgstr "South-east corner"
 msgid "南西"
 msgstr "Southwest"
 
-#: src/components/admin/CourseAreaEditor.tsx:206
+#: src/components/admin/CourseAreaEditor.tsx:208
 msgid "南西の角"
 msgstr "South-west corner"
 
@@ -5547,7 +5551,7 @@ msgid "名称"
 msgstr "Name"
 
 #. placeholder {0}: waypoints.length
-#: src/components/admin/map-editor/MapEditor.tsx:1221
+#: src/components/admin/map-editor/MapEditor.tsx:1223
 msgid "名称付きの地点が{0}か所見つかりました。経由地として追加しますか？"
 msgstr "Found {0} named waypoints. Add them to this course?"
 
@@ -5578,7 +5582,7 @@ msgstr "Nearby places (parking, vending machines, toilets ...)"
 #: src/app/(public)/blog/[id]/page.tsx:200
 #: src/components/map/PlacesPanel.tsx:148
 #: src/components/map/PlacesPanel.tsx:149
-#: src/components/map/TrailMap.tsx:633
+#: src/components/map/TrailMap.tsx:634
 #: src/components/NearbyPlaces.tsx:25
 #: src/components/SpotSheet.tsx:117
 msgid "周辺の施設"
@@ -5612,11 +5616,11 @@ msgstr "Open / available"
 msgid "営業時間"
 msgstr "Opening hours"
 
-#: src/components/admin/CourseAreaEditor.tsx:229
+#: src/components/admin/CourseAreaEditor.tsx:231
 msgid "四すみの四角をドラッグすると大きさが、まん中の丸をドラッグすると位置が変わります。"
 msgstr "Drag a square at a corner to resize the box, or the circle in the middle to move it."
 
-#: src/components/admin/CourseAreaEditor.tsx:268
+#: src/components/admin/CourseAreaEditor.tsx:270
 msgid "四すみの緯度・経度"
 msgstr "Corners (latitude and longitude)"
 
@@ -5645,7 +5649,7 @@ msgstr "Takes the sizes and colours of text, symbols and lines from a JSON file 
 msgid "国土地理院のスタイルファイル"
 msgstr "GSI style file"
 
-#: src/components/admin/SiteSettingsForm.tsx:134
+#: src/components/admin/SiteSettingsForm.tsx:146
 msgid "国土地理院の標高タイルで、傾けた地図の山を高く見せます。読みこむタイルが増えるので、電波の弱い山の中では重くなります。下の見本は平らなままです。「地図」ページで確かめてください。"
 msgstr "Uses GSI elevation tiles to raise the mountains on the tilted map. It downloads more tiles, so it is heavier on a weak signal in the mountains. The preview below stays flat; check it on the Map page."
 
@@ -5653,12 +5657,12 @@ msgstr "Uses GSI elevation tiles to raise the mountains on the tilted map. It do
 msgid "土曜日"
 msgstr "Saturday"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1018
-#: src/components/admin/map-editor/MapEditor.tsx:1025
+#: src/components/admin/map-editor/MapEditor.tsx:1020
+#: src/components/admin/map-editor/MapEditor.tsx:1027
 msgid "地名・スポット名で検索"
 msgstr "Search by place or spot name"
 
-#: src/components/admin/SiteSettingsForm.tsx:122
+#: src/components/admin/SiteSettingsForm.tsx:134
 msgid "地名の大きさ"
 msgstr "Place names"
 
@@ -5666,13 +5670,13 @@ msgstr "Place names"
 msgid "地名や記号が大きく、はっきり読める地図です。色の濃さとコントラストの調整は効きません。電波がないときは、名前が出ないことがあります。"
 msgstr "A map with large, clear place names and symbols. The colour and contrast sliders do not apply to it. Names may be missing when there is no signal."
 
-#: src/components/admin/map-editor/MapEditor.tsx:818
+#: src/components/admin/map-editor/MapEditor.tsx:820
 msgid "地名検索サービスに接続できませんでした。しばらくしてからもう一度お試しください。"
 msgstr "Could not reach the place search service. Please try again later."
 
 #: src/app/(admin)/admin/map/page.tsx:26
 #: src/components/admin/admin-menu.tsx:46
-#: src/components/map/TrailMap.tsx:469
+#: src/components/map/TrailMap.tsx:470
 #: src/components/navigation/NavigationHud.tsx:487
 #: src/components/RouteView.tsx:133
 #: src/components/RouteView.tsx:306
@@ -5691,7 +5695,7 @@ msgstr "Map (admin)"
 msgid "地図から選択"
 msgstr "Pick on map"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1076
+#: src/components/admin/map-editor/MapEditor.tsx:1078
 msgid "地図ツール"
 msgstr "Map tools"
 
@@ -5703,7 +5707,7 @@ msgstr "See the position on the map (new tab)"
 msgid "地図で位置を設定"
 msgstr "Set location on map"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1038
+#: src/components/admin/map-editor/MapEditor.tsx:1040
 msgid "地図で表示"
 msgstr "Show on map"
 
@@ -5738,7 +5742,7 @@ msgstr "How to use the map"
 msgid "地図の動かす"
 msgstr "Move the map"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1153
+#: src/components/admin/map-editor/MapEditor.tsx:1155
 msgid "地図の種類"
 msgstr "Map style"
 
@@ -5746,13 +5750,13 @@ msgstr "Map style"
 msgid "地図の表示"
 msgstr "Map Display"
 
-#: src/components/map/MapScreenCanvas.tsx:658
+#: src/components/map/MapScreenCanvas.tsx:660
 msgid "地図の表示切替"
 msgstr "Map layers"
 
 #: src/app/(admin)/admin/settings/page.tsx:24
 #: src/components/admin/admin-menu.tsx:58
-#: src/components/admin/SiteSettingsForm.tsx:84
+#: src/components/admin/SiteSettingsForm.tsx:86
 msgid "地図の見た目"
 msgstr "Map appearance"
 
@@ -5764,11 +5768,11 @@ msgstr "Map appearance (admin)"
 msgid "地図の見出し"
 msgstr "Map heading"
 
-#: src/components/admin/MapStylePreview.tsx:91
+#: src/components/admin/MapStylePreview.tsx:93
 msgid "地図の見本"
 msgstr "Map preview"
 
-#: src/components/map/MapScreenCanvas.tsx:758
+#: src/components/map/MapScreenCanvas.tsx:760
 msgid "地図を2D表示にする（北が上）"
 msgstr "Switch to 2D view (north up)"
 
@@ -5776,11 +5780,11 @@ msgstr "Switch to 2D view (north up)"
 msgid "地図をクリックして、この経由地の次に新しい経由地を追加します"
 msgstr "Click on the map to set the location"
 
-#: src/components/admin/map-editor/MapEditor.tsx:923
+#: src/components/admin/map-editor/MapEditor.tsx:925
 msgid "地図をクリックして、経由地を追加します。"
 msgstr "Click the map to place a waypoint."
 
-#: src/components/admin/map-editor/MapEditor.tsx:917
+#: src/components/admin/map-editor/MapEditor.tsx:919
 msgid "地図をクリックして「{locatingName}」の位置を指定してください。キャンセルするには、もう一度ボタンを押すか Esc キーを押します。"
 msgstr "Click the map to set the location of \"{locatingName}\". Click the button again or press Esc to cancel."
 
@@ -5792,19 +5796,19 @@ msgstr "Click the map"
 msgid "地図をクリックして位置を設定してください（もう一度押すとキャンセル）"
 msgstr "Click on the map to set location (click again to cancel)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:935
+#: src/components/admin/map-editor/MapEditor.tsx:937
 msgid "地図をクリックして点を追加します。ドラッグで移動、ダブルクリックで曲線と角を切り替えられます。"
 msgstr "Click the map to add points. Drag to move; double-click to toggle curve/corner."
 
-#: src/components/admin/map-editor/MapEditor.tsx:927
+#: src/components/admin/map-editor/MapEditor.tsx:929
 msgid "地図をクリックして目印（ガイド点）を配置します（利用者には非表示）。ドラッグで移動、クリックで削除し、最後に「ルートを検索」を押してください。"
 msgstr "Click the map to place guide points (hidden from visitors). Drag to move, click to delete, then click \"Find route\" when ready."
 
-#: src/components/admin/PositionMap.tsx:81
+#: src/components/admin/PositionMap.tsx:83
 msgid "地図をクリックするか、ピンを動かすと、緯度・経度が入ります。"
 msgstr "Click the map or move the pin to fill in the latitude and longitude."
 
-#: src/components/admin/map-editor/MapEditor.tsx:922
+#: src/components/admin/map-editor/MapEditor.tsx:924
 msgid "地図をクリックすると、「{afterName}」の直後に経由地を追加します。"
 msgstr "Click the map to insert a waypoint right after \"{afterName}\"."
 
@@ -5817,16 +5821,16 @@ msgid "地図を保存中… {percent}%"
 msgstr "Saving map... {percent}%"
 
 #: src/components/map/MapHelp.tsx:16
-#: src/components/map/MapScreenCanvas.tsx:758
+#: src/components/map/MapScreenCanvas.tsx:760
 msgid "地図を傾ける"
 msgstr "Tilt the map"
 
-#: src/components/admin/CourseAreaEditor.tsx:222
-#: src/components/admin/PositionMap.tsx:77
+#: src/components/admin/CourseAreaEditor.tsx:224
+#: src/components/admin/PositionMap.tsx:79
 msgid "地図を表示できませんでした。"
 msgstr "The map could not be shown."
 
-#: src/components/admin/SiteSettingsForm.tsx:113
+#: src/components/admin/SiteSettingsForm.tsx:125
 msgid "地図を見やすくする"
 msgstr "Make the map easier on the eyes"
 
@@ -5834,12 +5838,12 @@ msgstr "Make the map easier on the eyes"
 msgid "地図を見る"
 msgstr "Show map"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1176
+#: src/components/admin/map-editor/MapEditor.tsx:1178
 #: src/components/admin/map-editor/MapEditorLoader.tsx:11
 #: src/components/admin/one-map/OneMapLoader.tsx:11
-#: src/components/map/MapScreenCanvas.tsx:654
+#: src/components/map/MapScreenCanvas.tsx:656
 #: src/components/map/MapScreenCanvasLoader.tsx:12
-#: src/components/map/TrailMap.tsx:506
+#: src/components/map/TrailMap.tsx:507
 #: src/components/map/TrailMapLoader.tsx:12
 msgid "地図を読み込み中…"
 msgstr "Loading map…"
@@ -5868,12 +5872,12 @@ msgstr "See by region"
 msgid "地域で絞り込む"
 msgstr "Filter by prefecture"
 
-#: src/components/admin/SiteSettingsForm.tsx:109
+#: src/components/admin/SiteSettingsForm.tsx:111
 msgid "地形の濃さ"
 msgstr "Terrain strength"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1170
-#: src/components/admin/map-editor/MapEditor.tsx:1170
+#: src/components/admin/map-editor/MapEditor.tsx:1172
+#: src/components/admin/map-editor/MapEditor.tsx:1172
 msgid "地形の陰影"
 msgstr "Terrain shading"
 
@@ -6019,7 +6023,7 @@ msgstr "Subtitles added. Play the video to check them."
 msgid "季節営業"
 msgstr "Seasonal"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1136
+#: src/components/admin/map-editor/MapEditor.tsx:1138
 #: src/components/admin/RouteEditor.tsx:446
 msgid "完了"
 msgstr "Done"
@@ -6029,7 +6033,7 @@ msgid "宿泊"
 msgstr "Stay"
 
 #: src/components/admin/map-editor/PlaceList.tsx:132
-#: src/components/map/TrailMap.tsx:627
+#: src/components/map/TrailMap.tsx:628
 #: src/components/SideWord.tsx:16
 msgid "寄り道"
 msgstr "Side trip"
@@ -6042,11 +6046,11 @@ msgstr "Side trip (optional stop slightly off the main route)"
 msgid "寄り道におすすめ"
 msgstr "Recommended side trip"
 
-#: src/components/map/MapScreenCanvas.tsx:689
+#: src/components/map/MapScreenCanvas.tsx:691
 msgid "寄り道ルート"
 msgstr "Side trips"
 
-#: src/components/admin/map-editor/MapEditor.tsx:937
+#: src/components/admin/map-editor/MapEditor.tsx:939
 msgid "寄り道を選択中です。サブコースのルート（{legName}）は、一覧の「サブコースの線を描く」または「線を描く」ツールで描画できます。"
 msgstr "Side trip selected. Draw the side-trip line ({legName}) using \"Draw side trip\" in the list or the \"Draw line\" tool."
 
@@ -6149,6 +6153,10 @@ msgstr "Expand"
 msgid "店舗・施設"
 msgstr "Shops & Facilities"
 
+#: src/components/admin/SiteSettingsForm.tsx:118
+msgid "影の色"
+msgstr "Shadow colour"
+
 #: src/components/landing/useHomeWords.ts:16
 msgid "役小角（役行者）"
 msgstr "En no Ozunu (En no Gyoja)"
@@ -6174,7 +6182,7 @@ msgstr "Later"
 msgid "徒歩"
 msgstr "On foot"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1190
+#: src/components/admin/map-editor/MapEditor.tsx:1192
 msgid "徒歩（自動ルート）"
 msgstr "Walk (auto-route)"
 
@@ -6266,7 +6274,7 @@ msgstr "Return to"
 msgid "戻る先を選択"
 msgstr "Select return destination"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1204
+#: src/components/admin/map-editor/MapEditor.tsx:1206
 msgid "所要時間（分）"
 msgstr "Duration (min)"
 
@@ -6274,7 +6282,7 @@ msgstr "Duration (min)"
 msgid "所要時間は前のスポットからの目安です（休憩を含みません）。実際と異なる場合があります。"
 msgstr "Estimated walking times from the previous spot (excluding breaks). Actual times may vary."
 
-#: src/components/admin/CourseAreaEditor.tsx:233
+#: src/components/admin/CourseAreaEditor.tsx:235
 msgid "手で決める"
 msgstr "Set by hand"
 
@@ -6290,7 +6298,7 @@ msgstr "Manual override (clear to auto-calculate from elevation)"
 msgid "手動入力（空にすると距離と獲得標高から自動計算）"
 msgstr "Manual override (clear to auto-calculate from distance and elevation gain)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1196
+#: src/components/admin/map-editor/MapEditor.tsx:1198
 msgid "手描き"
 msgstr "Draw manually"
 
@@ -6326,10 +6334,10 @@ msgstr "Turnaround"
 msgid "担当 {0}"
 msgstr "By {0}"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1161
-#: src/components/admin/map-editor/MapEditor.tsx:1161
-#: src/components/map/MapScreenCanvas.tsx:747
-#: src/components/map/TrailMap.tsx:531
+#: src/components/admin/map-editor/MapEditor.tsx:1163
+#: src/components/admin/map-editor/MapEditor.tsx:1163
+#: src/components/map/MapScreenCanvas.tsx:749
+#: src/components/map/TrailMap.tsx:532
 msgid "拡大"
 msgstr "Zoom in"
 
@@ -6382,11 +6390,11 @@ msgstr "Recommended"
 msgid "推測されやすいパスワードは使用できません。別のパスワードを設定してください。"
 msgstr "This password is too easy to guess. Please choose a different password."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1085
+#: src/components/admin/map-editor/MapEditor.tsx:1087
 msgid "描く区間"
 msgstr "Leg to draw"
 
-#: src/components/admin/map-editor/MapEditor.tsx:930
+#: src/components/admin/map-editor/MapEditor.tsx:932
 msgid "描画する区間（経由地間）を選択してください。"
 msgstr "Select a leg (between two waypoints) to draw."
 
@@ -6471,7 +6479,7 @@ msgstr "New rally"
 msgid "新しいラリー（管理）"
 msgstr "New rally (admin)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:934
+#: src/components/admin/map-editor/MapEditor.tsx:936
 msgid "新しい点は選択中の点（{chosenNo}番）の次に追加されます。もう一度クリックすると選択を解除できます。"
 msgstr "New points will be inserted after point #{chosenNo}. Click it again to deselect."
 
@@ -6570,6 +6578,10 @@ msgstr "The Japan Heritage Katsuragi Shugen Story"
 #: src/components/landing/Landing.tsx:171
 msgid "日本遺産「葛城修験」PR動画（180秒）"
 msgstr "Japan Heritage \"Katsuragi Shugen\" promotional video (180 seconds)"
+
+#: src/components/admin/SiteSettingsForm.tsx:119
+msgid "明るい面の色"
+msgstr "Lit side colour"
 
 #: src/components/admin/GradingFields.tsx:102
 msgid "星{stars}つ"
@@ -6779,17 +6791,17 @@ msgstr "Information only"
 msgid "案内のみ（スタンプなし）"
 msgstr "Info only (no stamp)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1029
+#: src/components/admin/map-editor/MapEditor.tsx:1031
 #: src/components/auth/AboutYou.tsx:144
 msgid "検索"
 msgstr "Web search"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1029
-#: src/components/admin/map-editor/MapEditor.tsx:1099
+#: src/components/admin/map-editor/MapEditor.tsx:1031
+#: src/components/admin/map-editor/MapEditor.tsx:1101
 msgid "検索中…"
 msgstr "Searching…"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1033
+#: src/components/admin/map-editor/MapEditor.tsx:1035
 msgid "検索結果"
 msgstr "Search results"
 
@@ -6801,7 +6813,7 @@ msgstr "Overview"
 msgid "構成文化財"
 msgstr "Constituent cultural properties"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1156
+#: src/components/admin/map-editor/MapEditor.tsx:1158
 #: src/components/admin/SiteSettingsForm.tsx:43
 #: src/components/settings/PrefsForm.tsx:50
 msgid "標準"
@@ -6809,8 +6821,8 @@ msgstr "Standard"
 
 #. placeholder {0}: flightAt.m
 #. placeholder {1}: flightAt.km
-#: src/components/map/MapScreenCanvas.tsx:736
-#: src/components/map/TrailMap.tsx:526
+#: src/components/map/MapScreenCanvas.tsx:738
+#: src/components/map/TrailMap.tsx:527
 msgid "標高 {0} m・{1} km"
 msgstr "Elev {0} m · {1} km"
 
@@ -6822,19 +6834,19 @@ msgstr "Use the left and right arrow keys to move along the route."
 msgid "標高グラフ（{lowest}m～{highest}m）"
 msgstr "Elevation Profile ({lowest}m to {highest}m) "
 
-#: src/components/admin/map-editor/MapEditor.tsx:754
+#: src/components/admin/map-editor/MapEditor.tsx:756
 msgid "標高データを取り込みました。全{total}点のうち{matched}点がGPXのトラックと一致しました（その他の点は前後の標高から補完しています）。ルートの形状は変更していません。保存してください。"
 msgstr "Elevation imported. {matched} of {total} points matched the GPX track (remaining points were interpolated). Route shape is unchanged—remember to save."
 
-#: src/components/admin/map-editor/MapEditor.tsx:979
+#: src/components/admin/map-editor/MapEditor.tsx:981
 msgid "標高のみ取り込む（ルートは維持）"
 msgstr "Import elevation only (keep route)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1332
+#: src/components/admin/map-editor/MapEditor.tsx:1334
 msgid "標高を取得中…"
 msgstr "Fetching elevation…"
 
-#: src/components/admin/CourseAreaEditor.tsx:257
+#: src/components/admin/CourseAreaEditor.tsx:259
 msgid "横の長さ"
 msgstr "Width"
 
@@ -6852,7 +6864,7 @@ msgid "次"
 msgstr "Next"
 
 #: src/components/landing/HomeProgress.tsx:65
-#: src/components/map/TrailMap.tsx:651
+#: src/components/map/TrailMap.tsx:652
 #: src/components/navigation/NavigationHud.tsx:333
 #: src/components/RallyBook.tsx:131
 #: src/components/RallyBook.tsx:189
@@ -7020,16 +7032,20 @@ msgstr "Remove"
 msgid "消すと、その端末では、顔や指紋でログインできなくなります。ほかにログインの方法があるときだけ、消せます。"
 msgstr "After removing it, you can no longer log in with your face or fingerprint on that device. It can only be removed if you have another way to log in."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1156
+#: src/components/admin/map-editor/MapEditor.tsx:1158
 #: src/components/admin/SiteSettingsForm.tsx:44
 msgid "淡色"
 msgstr "Pale"
+
+#: src/components/admin/SiteSettingsForm.tsx:49
+msgid "淡色地図+陰影"
+msgstr "Pale + shading"
 
 #: src/components/PointKindName.tsx:20
 msgid "港・フェリー乗り場"
 msgstr "Port or ferry"
 
-#: src/app/(public)/rallies/[id]/page.tsx:110
+#: src/app/(public)/rallies/[id]/page.tsx:111
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
@@ -7059,23 +7075,23 @@ msgstr "Copy Monday's hours to Tuesday–Friday"
 msgid "火曜日"
 msgstr "Tuesday"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1129
+#: src/components/admin/map-editor/MapEditor.tsx:1131
 msgid "点 {pointCount}"
 msgstr "{pointCount} pts"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1111
+#: src/components/admin/map-editor/MapEditor.tsx:1113
 msgid "点の編集"
 msgstr "Point tools"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1116
+#: src/components/admin/map-editor/MapEditor.tsx:1118
 msgid "点を削除"
 msgstr "Delete points"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1115
+#: src/components/admin/map-editor/MapEditor.tsx:1117
 msgid "点を削除 (E)"
 msgstr "Delete points (E)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1113
+#: src/components/admin/map-editor/MapEditor.tsx:1115
 msgid "点を追加"
 msgstr "Add points"
 
@@ -7137,11 +7153,11 @@ msgstr "Collected"
 msgid "獲得済みバッジ数"
 msgstr "Badges earned"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1098
+#: src/components/admin/map-editor/MapEditor.tsx:1100
 msgid "現在のガイド点を通るルートを検索します）"
 msgstr "Search for a route through the current guide points (runs once)"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1000
+#: src/components/admin/map-editor/MapEditor.tsx:1002
 msgid "現在のルート線を経由地の順に区間分割します（経由地が線と離れている場合は直線になります）"
 msgstr "Split the current line into legs in waypoint order (waypoints off the line will be joined by straight segments)."
 
@@ -7182,7 +7198,7 @@ msgstr "Location request timed out. Please try again in an open area."
 msgid "現在地は{ageS}秒前の情報です。"
 msgstr "Location last updated {ageS}s ago."
 
-#: src/components/map/MapScreenCanvas.tsx:771
+#: src/components/map/MapScreenCanvas.tsx:773
 msgid "現在地を中心に表示（進行方向が上）"
 msgstr "Center on my location (heading up)"
 
@@ -7295,7 +7311,7 @@ msgid "登り"
 msgstr "Up"
 
 #. placeholder {0}: props.climbM
-#: src/components/admin/map-editor/MapEditor.tsx:1331
+#: src/components/admin/map-editor/MapEditor.tsx:1333
 msgid "登り {0} m"
 msgstr "Climb {0} m"
 
@@ -7506,7 +7522,7 @@ msgstr "Confirmation number"
 msgid "確認番号を送る"
 msgstr "Send the confirmation number"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1183
+#: src/components/admin/map-editor/MapEditor.tsx:1185
 msgid "移動手段"
 msgstr "Travel mode"
 
@@ -7547,7 +7563,7 @@ msgstr "A map of aerial photographs."
 msgid "空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。"
 msgstr "If left empty, a course's photo is used. A photo set in the Japanese box is also used on the English screen."
 
-#: src/components/admin/SiteSettingsForm.tsx:129
+#: src/components/admin/SiteSettingsForm.tsx:141
 msgid "立体の地図（3D）"
 msgstr "3D map"
 
@@ -7679,12 +7695,12 @@ msgstr "End"
 #: src/components/landing/DeskPanel.tsx:42
 #: src/components/landing/Journey.tsx:60
 #: src/components/landing/Landing.tsx:334
-#: src/components/map/MapScreenCanvas.tsx:689
+#: src/components/map/MapScreenCanvas.tsx:691
 #: src/components/PointKindName.tsx:9
 msgid "経塚"
 msgstr "Sutra mounds"
 
-#: src/components/map/MapScreenCanvas.tsx:588
+#: src/components/map/MapScreenCanvas.tsx:590
 msgid "経塚 {name}"
 msgstr "Sutra mound {name}"
 
@@ -7693,14 +7709,14 @@ msgid "経塚ラリー"
 msgstr "Sutra mound rally"
 
 #: src/components/admin/AccessPointsEditor.tsx:78
-#: src/components/admin/CourseAreaEditor.tsx:280
+#: src/components/admin/CourseAreaEditor.tsx:282
 #: src/components/admin/PlacePanel.tsx:215
 #: src/components/admin/PlaceTable.tsx:140
 msgid "経度"
 msgstr "Longitude"
 
 #: src/components/admin/FuriganaOverview.tsx:143
-#: src/components/admin/map-editor/MapEditor.tsx:1249
+#: src/components/admin/map-editor/MapEditor.tsx:1251
 #: src/components/admin/useChecklistLabels.ts:22
 msgid "経由地"
 msgstr "Waypoints"
@@ -7726,7 +7742,7 @@ msgstr "Waypoints ({0})"
 msgid "経由地がまだありません。"
 msgstr "No waypoints yet."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1322
+#: src/components/admin/map-editor/MapEditor.tsx:1324
 msgid "経由地がまだありません。「経由地を追加」ツールで地図上に配置できます。"
 msgstr "No waypoints yet. Use the \"Add waypoint\" tool to place them on the map."
 
@@ -7746,7 +7762,7 @@ msgstr "A rally of waypoints: complete when every chosen stamp waypoint is stamp
 msgid "経由地でつくる"
 msgstr "Make it from waypoints"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1245
+#: src/components/admin/map-editor/MapEditor.tsx:1247
 msgid "経由地とコースの範囲"
 msgstr "Waypoints & course bounds"
 
@@ -7816,7 +7832,7 @@ msgstr "Edit waypoint (admin)"
 msgid "経由地を置くと、近い順に並びます。"
 msgstr "Once there is a waypoint, they are listed nearest first."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1078
+#: src/components/admin/map-editor/MapEditor.tsx:1080
 msgid "経由地を追加"
 msgstr "Add waypoint"
 
@@ -7832,7 +7848,7 @@ msgstr "Back to Waypoints"
 msgid "経由地名"
 msgstr "Waypoint name"
 
-#: src/components/admin/map-editor/MapEditor.tsx:985
+#: src/components/admin/map-editor/MapEditor.tsx:987
 msgid "経由地間のルートは自動で生成されます。"
 msgstr "Routes between waypoints are generated automatically."
 
@@ -7859,7 +7875,7 @@ msgid "総距離"
 msgstr "Total Distance"
 
 #. placeholder {0}: props.distanceKm ?? 0
-#: src/components/admin/map-editor/MapEditor.tsx:1330
+#: src/components/admin/map-editor/MapEditor.tsx:1332
 msgid "総距離 {0} km"
 msgstr "Total distance: {0} km"
 
@@ -7875,24 +7891,24 @@ msgstr "No line"
 msgid "線から下は、いちばん下の注意書きになります。"
 msgstr "Everything below the line becomes the closing note at the bottom of the page."
 
-#: src/components/admin/CourseAreaEditor.tsx:238
+#: src/components/admin/CourseAreaEditor.tsx:240
 msgid "線と経由地から作りなおす"
 msgstr "Rebuild from the line and stops"
 
-#: src/components/admin/SiteSettingsForm.tsx:124
+#: src/components/admin/SiteSettingsForm.tsx:136
 msgid "線の太さ"
 msgstr "Line width"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1149
-#: src/components/admin/map-editor/MapEditor.tsx:1149
+#: src/components/admin/map-editor/MapEditor.tsx:1151
+#: src/components/admin/map-editor/MapEditor.tsx:1151
 msgid "線をすべて削除"
 msgstr "Delete all routes"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1079
+#: src/components/admin/map-editor/MapEditor.tsx:1081
 msgid "線を描く"
 msgstr "Draw line"
 
-#: src/components/admin/map-editor/MapEditor.tsx:398
+#: src/components/admin/map-editor/MapEditor.tsx:399
 msgid "線を描くには、先に経由地を2か所以上配置してください（寄り道は除く）。"
 msgstr "Place at least 2 waypoints first before drawing a line (excluding side trips)."
 
@@ -7926,7 +7942,7 @@ msgstr "Stop editing"
 msgid "編集内容を復元しました。内容を確認のうえ、「保存」を押してください。"
 msgstr "Edits restored. Review your changes and click \"Save\"."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1142
+#: src/components/admin/map-editor/MapEditor.tsx:1144
 msgid "編集操作"
 msgstr "Edit actions"
 
@@ -7944,7 +7960,7 @@ msgid "編集者・管理者は、メールまたは顔・指紋認証でログ�
 msgstr "Editors and adminstrators must sign in with email or face/fingerprint authentication."
 
 #: src/components/admin/AccessPointsEditor.tsx:75
-#: src/components/admin/CourseAreaEditor.tsx:276
+#: src/components/admin/CourseAreaEditor.tsx:278
 #: src/components/admin/PlacePanel.tsx:212
 #: src/components/admin/PlaceTable.tsx:139
 msgid "緯度"
@@ -7962,14 +7978,14 @@ msgstr "Write both latitude and longitude"
 msgid "緯度と経度は両方入力するか、両方空にしてください。"
 msgstr "Enter both latitude and longitude, or leave both blank."
 
-#: src/components/admin/CourseAreaEditor.tsx:261
+#: src/components/admin/CourseAreaEditor.tsx:263
 msgid "縦の長さ"
 msgstr "Height"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1164
-#: src/components/admin/map-editor/MapEditor.tsx:1164
-#: src/components/map/MapScreenCanvas.tsx:747
-#: src/components/map/TrailMap.tsx:536
+#: src/components/admin/map-editor/MapEditor.tsx:1166
+#: src/components/admin/map-editor/MapEditor.tsx:1166
+#: src/components/map/MapScreenCanvas.tsx:749
+#: src/components/map/TrailMap.tsx:537
 msgid "縮小"
 msgstr "Zoom out"
 
@@ -8010,7 +8026,7 @@ msgstr "Auto"
 msgid "自動で切り替える"
 msgstr "Resume the slideshow"
 
-#: src/components/admin/CourseAreaEditor.tsx:241
+#: src/components/admin/CourseAreaEditor.tsx:243
 msgid "自動にもどす"
 msgstr "Back to automatic"
 
@@ -8024,7 +8040,7 @@ msgstr "Pause the slideshow"
 msgid "自動販売機"
 msgstr "Vending machines"
 
-#: src/components/admin/map-editor/MapEditor.tsx:866
+#: src/components/admin/map-editor/MapEditor.tsx:868
 msgid "船"
 msgstr "Ferry"
 
@@ -8036,15 +8052,15 @@ msgstr "About {n} min by boat"
 msgid "色がおだやかで、道と名前が見やすい地図です。"
 msgstr "Gentle colours, with roads and names easy to read."
 
-#: src/components/admin/SiteSettingsForm.tsx:114
+#: src/components/admin/SiteSettingsForm.tsx:126
 msgid "色の濃さ"
 msgstr "Colour strength"
 
-#: src/components/admin/SiteSettingsForm.tsx:116
+#: src/components/admin/SiteSettingsForm.tsx:128
 msgid "色を薄くすると、道すじや印が目立ちます。濃さ100%、コントラスト「そのまま」が、国土地理院の地図のままです。"
 msgstr "Fading the colours makes the route and the markers stand out. Strength 100% and contrast \"As is\" is the GSI map unchanged."
 
-#: src/components/admin/SiteSettingsForm.tsx:49
+#: src/components/admin/SiteSettingsForm.tsx:51
 msgid "色別標高図（緑〜茶）"
 msgstr "Elevation colours (green to brown)"
 
@@ -8200,7 +8216,7 @@ msgstr "Display-only spot (for inaccessible locations, etc.). Excluded from stam
 msgid "表示形式"
 msgstr "View mode"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1160
+#: src/components/admin/map-editor/MapEditor.tsx:1162
 msgid "表示操作"
 msgstr "View controls"
 
@@ -8347,15 +8363,15 @@ msgstr "View all posts"
 msgid "記事内のコース・スポット"
 msgstr "Feature in this post"
 
-#: src/components/admin/SiteSettingsForm.tsx:123
+#: src/components/admin/SiteSettingsForm.tsx:135
 msgid "記号の大きさ"
 msgstr "Symbols"
 
-#: src/components/admin/CourseAreaEditor.tsx:220
+#: src/components/admin/CourseAreaEditor.tsx:222
 msgid "訪れる人の、全体の地図に出る四角です。ふだんは、確かめた線のまわりに自動で決まります。ここで手で決めると、まだ公開していないコースも、「準備中」として地図に出ます。"
 msgstr "The box shown for the course on the visitors' overview map. Normally it is set automatically around the checked line. Set it by hand and a course that is not open yet also appears on the map, marked as coming soon."
 
-#: src/components/admin/SiteSettingsForm.tsx:86
+#: src/components/admin/SiteSettingsForm.tsx:88
 msgid "訪問者が見る地図（マップ画面、コースのページ）の見た目です。地図を作る管理画面の地図は、見やすさのため、いつも「標準」です。"
 msgstr "How the map visitors see looks (the map screen and the course pages). The maps in the admin you build courses on always use Standard, so they stay easy to read."
 
@@ -8383,7 +8399,7 @@ msgstr "Permission unconfirmed"
 msgid "許可確認済み"
 msgstr "Permission confirmed"
 
-#: src/components/admin/map-editor/MapEditor.tsx:819
+#: src/components/admin/map-editor/MapEditor.tsx:821
 msgid "該当する場所が見つかりませんでした。"
 msgstr "No matching places found."
 
@@ -8583,11 +8599,11 @@ msgstr "Nearest toilet"
 msgid "追加"
 msgstr "Add"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1227
+#: src/components/admin/map-editor/MapEditor.tsx:1229
 msgid "追加した地点は「位置未確認」の状態になります。公開前に公式情報で位置を確認してください。"
 msgstr "Added waypoints are marked as unverified. Verify their locations against official sources before publishing."
 
-#: src/components/admin/map-editor/MapEditor.tsx:1233
+#: src/components/admin/map-editor/MapEditor.tsx:1235
 msgid "追加しない"
 msgstr "Skip"
 
@@ -8595,7 +8611,7 @@ msgstr "Skip"
 msgid "追加しました"
 msgstr "Added"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1230
+#: src/components/admin/map-editor/MapEditor.tsx:1232
 #: src/components/admin/PhotoListEditor.tsx:141
 msgid "追加する"
 msgstr "Add"
@@ -8642,7 +8658,7 @@ msgstr "{accepted, plural, one {# pending stamp was accepted!} other {# pending 
 
 #: src/components/StampOutbox.tsx:174
 msgid "送信待ちのスタンプが{pending}件あります。"
-msgstr "{pending, plural, one {# stamp pending upload.} other {# stamps pending upload.}"
+msgstr "{pending, plural, one {# stamp pending upload.} other {# stamps pending upload.}}"
 
 #: src/components/SiteHeader.tsx:179
 msgid "送信待ちのスタンプが{waiting}件あります。ログアウトすると、再ログインするまで送信できません。このままログアウトしますか？"
@@ -8768,7 +8784,7 @@ msgstr "{0} finished"
 msgid "達成した人の記録は残ります。スタンプは変わりません。"
 msgstr "The records of people who finished stay. Stamps do not change."
 
-#: src/app/(public)/rallies/[id]/page.tsx:127
+#: src/app/(public)/rallies/[id]/page.tsx:128
 msgid "達成日"
 msgstr "Completed on"
 
@@ -8830,7 +8846,7 @@ msgstr "Approve selected ({0})"
 msgid "選んでください"
 msgstr "Please choose"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1077
+#: src/components/admin/map-editor/MapEditor.tsx:1079
 msgid "選択・移動"
 msgstr "Select & move"
 
@@ -8842,7 +8858,7 @@ msgstr "Log out of the selected device?"
 msgid "選択してください"
 msgstr "Select"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1215
+#: src/components/admin/map-editor/MapEditor.tsx:1217
 msgid "選択を解除"
 msgstr "Deselect"
 
@@ -8850,16 +8866,16 @@ msgstr "Deselect"
 msgid "選択中"
 msgstr "chosen"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1180
+#: src/components/admin/map-editor/MapEditor.tsx:1182
 msgid "選択中：{legName}"
 msgstr "Selected: {legName}"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1178
+#: src/components/admin/map-editor/MapEditor.tsx:1180
 msgid "選択中の区間"
 msgstr "Selected leg"
 
-#: src/components/admin/map-editor/MapEditor.tsx:1149
-#: src/components/admin/map-editor/MapEditor.tsx:1149
+#: src/components/admin/map-editor/MapEditor.tsx:1151
+#: src/components/admin/map-editor/MapEditor.tsx:1151
 msgid "選択中の区間の線を削除"
 msgstr "Delete selected leg"
 
@@ -8897,7 +8913,7 @@ msgstr "Friday"
 #: src/components/admin/BlockEditor.tsx:599
 #: src/components/admin/BlockEditor.tsx:612
 #: src/components/admin/HomeBanners.tsx:32
-#: src/components/admin/map-editor/MapEditor.tsx:1047
+#: src/components/admin/map-editor/MapEditor.tsx:1049
 #: src/components/admin/map-editor/PlaceList.tsx:150
 #: src/components/admin/PhotoLibrary.tsx:133
 #: src/components/admin/SharedPlaces.tsx:181
@@ -8911,8 +8927,8 @@ msgstr "Friday"
 #: src/components/map/MapHelp.tsx:55
 #: src/components/map/PlacesPanel.tsx:219
 #: src/components/map/StopCard.tsx:44
-#: src/components/map/TrailMap.tsx:481
-#: src/components/map/TrailMap.tsx:572
+#: src/components/map/TrailMap.tsx:482
+#: src/components/map/TrailMap.tsx:573
 #: src/components/navigation/NavFarCard.tsx:52
 #: src/components/navigation/NavFarCard.tsx:126
 #: src/components/navigation/NavigationHud.tsx:283
@@ -8963,9 +8979,13 @@ msgstr "Open"
 msgid "関係するコース"
 msgstr "Courses affected"
 
-#: src/components/admin/SiteSettingsForm.tsx:49
+#: src/components/admin/SiteSettingsForm.tsx:51
 msgid "陰影（やわらかい影）"
 msgstr "Shading (soft shadow)"
+
+#: src/components/admin/SiteSettingsForm.tsx:117
+msgid "陰影の色"
+msgstr "Shading colours"
 
 #: src/components/RouteStats.tsx:49
 msgid "険しさ"
@@ -9005,7 +9025,7 @@ msgid "電話番号"
 msgstr "Phone"
 
 #: src/components/AccessList.tsx:9
-#: src/components/admin/map-editor/MapEditor.tsx:866
+#: src/components/admin/map-editor/MapEditor.tsx:868
 #: src/components/ElevationChart.tsx:44
 msgid "電車"
 msgstr "Train"
