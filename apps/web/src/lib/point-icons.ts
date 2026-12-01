@@ -28,8 +28,10 @@ export const pointIconSvg: Record<PointKind, string> = {
   view:
     `<circle cx="18" cy="6" r="2.6" fill="${AMBER}"/><path d="M1.5 21 9 8.5l4.6 7.2 2.6-3.6 6.3 8.9z" fill="#5b7c99"/>` +
     `<path d="M9 8.5l2.4 3.9-1.2-.9-1.2 1.4-1.2-1.4-1.2.9z" fill="#fff"/>`,
+  // A fork (分岐): one path splitting left and right in a Y, not a single turn (a fork can go more than one way).
   turn:
-    `<path d="M7 21V11a3.5 3.5 0 0 1 3.5-3.5H15" fill="none" stroke="${BLUE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 3.5l5 4-5 4z" fill="${BLUE}"/>`,
+    `<path d="M12 21v-7.5L7.6 8.6M12 13.5l4.4-4.9" fill="none" stroke="${BLUE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M4.2 5.2l4.94 1.26-3.68 3.68z" fill="${BLUE}"/><path d="M19.8 5.2l-4.94 1.26 3.68 3.68z" fill="${BLUE}"/>`,
   danger:
     `<path d="M12 3.2 22 20.5H2z" fill="${AMBER}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.1" fill="${INK}"/>`,
   // A blue and a red figure either side of a divider.
