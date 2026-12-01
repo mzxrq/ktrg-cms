@@ -1,0 +1,8 @@
+{
+  "$comment": "Copy-paste check (CI: maintenance.yml; locally: npx jscpd@5.4.3). Exact copies of 10+ lines only. Fails above the threshold (percent of lines); 0.8% on 2026-12-01. The api/web copies marked 'change both together' are counted on purpose.",
+  "path": ["apps/api/src", "apps/web/src"],
+  "ignore": ["**/node_modules/**", "**/.next/**", "**/drizzle/**", "**/locales/**", "**/*.test.ts", "**/*.test.tsx", "**/migrations/**"],
+  "minLines": 10,
+  "threshold": 1,
+  "reporters": ["ai"]
+}
