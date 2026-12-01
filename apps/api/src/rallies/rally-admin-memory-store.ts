@@ -1,6 +1,7 @@
 import type { AuditWriter } from "../audit/audit-log";
 import { mergeTranslations } from "../db/translations";
 import type { PublicRally, RallyAdminStore, RallyCourse, RallyPlace, RallyRow } from "./rally-admin-types";
+import { slotPositions } from "./slots";
 
 /** A place the memory store knows: a waypoint with a stamp (stampable) or without. */
 export interface MemoryPlace extends RallyPlace {
@@ -19,6 +20,9 @@ export function createMemoryRallyAdminStore(audit: AuditWriter, opts: { now?: ()
   const now = opts.now ?? (() => new Date());
   const rallies = new Map<string, Omit<RallyRow, "memberCount" | "completionCount">>();
   const members = new Map<string, string[]>();
+  /** Per rally of places: the places that share the number of the one before them. */
+  const joins = new Map<string, Set<string>>();
+  const slotsOf = (id: string) => slotPositions(members.get(id) ?? [], joins.get(id));
   const finishes = new Map<string, number>();
   const routes = new Map<string, { nameJa: string; nameEn: string | null; sortOrder: number }>();
   const places = new Map<string, MemoryPlace>();
@@ -58,8 +62,9 @@ export function createMemoryRallyAdminStore(audit: AuditWriter, opts: { now?: ()
           const base = { id: r.id, kind: r.kind, nameJa: r.nameJa, nameEn: r.nameEn, sortOrder: r.sortOrder };
           const ids = members.get(r.id) ?? [];
           if (r.kind === "places") {
-            const named = ids.flatMap((s) => (places.get(s)?.published ? [places.get(s)!] : []));
-            return { ...base, places: named.map((p) => ({ id: p.spotId, routeId: p.routeId, nameJa: p.nameJa, nameEn: p.nameEn })), courses: [] };
+            const slots = slotsOf(r.id);
+            const named = ids.flatMap((s, i) => (places.get(s)?.published ? [{ p: places.get(s)!, slot: slots[i]! }] : []));
+            return { ...base, places: named.map(({ p, slot }) => ({ id: p.spotId, routeId: p.routeId, nameJa: p.nameJa, nameEn: p.nameEn, slot })), courses: [] };
           }
           const courses = ids.map((c) => {
             const stamps = [...places.values()].filter((p) => p.routeId === c && p.stampable && p.published).sort((a, b) => a.sortOrder - b.sortOrder);
@@ -73,7 +78,7 @@ export function createMemoryRallyAdminStore(audit: AuditWriter, opts: { now?: ()
       if (!r) return null;
       const ids = members.get(id) ?? [];
       return r.kind === "places"
-        ? { rally: { ...row(id), kind: "places" }, places: ids.map((s, i) => ({ ...asPlace(places.get(s)!), position: i + 1 })) }
+        ? { rally: { ...row(id), kind: "places" }, places: ids.map((s, i) => ({ ...asPlace(places.get(s)!), position: slotsOf(id)[i]! })) }
         : { rally: { ...row(id), kind: "course" }, courses: ids.map((c, i) => ({ ...asCourse(c), position: i + 1 })) };
     },
     async candidatePlaces() {
@@ -109,10 +114,11 @@ export function createMemoryRallyAdminStore(audit: AuditWriter, opts: { now?: ()
       await audit.record({ actorUserId: actor, action: "rally.reorder", targetId: null });
       return true;
     },
-    async setPlaces(actor, id, expected, spotIds) {
+    async setPlaces(actor, id, expected, spotIds, joined = []) {
       const c = claim(id, expected);
       if (c !== true) return c;
       members.set(id, [...spotIds]);
+      joins.set(id, new Set(joined));
       await audit.record({ actorUserId: actor, action: "rally.members.update", targetId: id });
       return row(id);
     },
@@ -128,12 +134,14 @@ export function createMemoryRallyAdminStore(audit: AuditWriter, opts: { now?: ()
       if (c !== true) return c;
       rallies.set(id, { ...rallies.get(id)!, kind });
       members.set(id, [...memberIds]);
+      joins.delete(id);
       await audit.record({ actorUserId: actor, action: "rally.kind.change", targetId: id });
       return row(id);
     },
     async deleteRally(actor, id) {
       if (!rallies.delete(id)) return "not_found";
       members.delete(id);
+      joins.delete(id);
       finishes.delete(id);
       await audit.record({ actorUserId: actor, action: "rally.delete", targetId: id });
       return "ok";

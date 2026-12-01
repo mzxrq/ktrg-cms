@@ -84,12 +84,13 @@ export function createRallyAdminService(deps: { store: RallyAdminStore }) {
       return (await store.reorderRallies(actor, ids)) ? ok(true) : bad("validation_failed");
     },
 
-    async setPlaces(actor: string, id: string, expected: Date | string, spotIds: string[]): Promise<Result<RallyRow>> {
+    async setPlaces(actor: string, id: string, expected: Date | string, spotIds: string[], joined: string[] = []): Promise<Result<RallyRow>> {
       const current = await store.getRally(id);
       if (!current) return bad("not_found");
       if (current.rally.kind !== "places" || !(await allowedMembers("places", spotIds))) return bad("invalid_rally_members");
+      if (!joined.every((j) => spotIds.includes(j))) return bad("invalid_rally_members");
       if (spotIds.length === 0 && current.rally.published) return bad("rally_empty");
-      return done(await store.setPlaces(actor, id, date(expected), spotIds));
+      return done(await store.setPlaces(actor, id, date(expected), spotIds, joined));
     },
 
     async setCourses(actor: string, id: string, expected: Date | string, routeIds: string[]): Promise<Result<RallyRow>> {

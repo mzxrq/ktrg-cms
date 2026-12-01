@@ -21,6 +21,7 @@ import { showToast } from "@/lib/admin/toast";
 export function RallyEditor({
   initial,
   memberIds,
+  joinedIds = [],
   candidates,
   otherCandidates,
   routeNames,
@@ -28,6 +29,8 @@ export function RallyEditor({
 }: {
   initial: AdminRally;
   memberIds: string[];
+  /** Places (of a rally of places) that share the number of the place before them. */
+  joinedIds?: string[];
   candidates: RallyCandidates;
   /** What the other kind of rally could hold: offered when the way it is made is changed. */
   otherCandidates: RallyCandidates;
@@ -41,6 +44,10 @@ export function RallyEditor({
   const [names, setNames] = useState({ nameJa: initial.nameJa, nameEn: initial.nameEn ?? "", translations: initial.translations ?? {} });
   const [savedIds, setSavedIds] = useState(memberIds);
   const [ids, setIds] = useState(memberIds);
+  const [savedJoined, setSavedJoined] = useState(joinedIds);
+  const [joinedAll, setJoined] = useState(joinedIds);
+  // Only a place still in the list, and not the first, can share the number above it.
+  const joined = joinedAll.filter((id) => ids.indexOf(id) > 0);
   const [busy, setBusy] = useState(false);
   const [cands, setCands] = useState({ mine: candidates, other: otherCandidates });
   const [switching, setSwitching] = useState(false);
@@ -48,7 +55,7 @@ export function RallyEditor({
 
   const changes = nameChanges(saved, names);
   const namesChanged = Object.keys(changes).length > 0;
-  const membersChanged = !sameOrder(ids, savedIds);
+  const membersChanged = !sameOrder(ids, savedIds) || !sameOrder([...joined].sort(), [...savedJoined].sort());
   useUnsavedGuard(namesChanged || membersChanged);
   const title = locale === "en" && saved.nameEn ? saved.nameEn : saved.nameJa;
 
@@ -85,9 +92,13 @@ export function RallyEditor({
     start();
     const res =
       saved.kind === "places"
-        ? await outcome(one().places.put({ updatedAt: saved.updatedAt, spotIds: ids }))
+        ? await outcome(one().places.put({ updatedAt: saved.updatedAt, spotIds: ids, joined }))
         : await outcome(one().courses.put({ updatedAt: saved.updatedAt, routeIds: ids }));
-    if (finish(asResult(res), t`ラリーの中身を保存しました。`)) setSavedIds(ids);
+    if (finish(asResult(res), t`ラリーの中身を保存しました。`)) {
+      setSavedIds(ids);
+      setSavedJoined(joined);
+      setJoined(joined);
+    }
   }
 
   /** The other way of making it: the old members go, the ticked ones come in, in one step. Visitors' finishes stay. */
@@ -101,6 +112,8 @@ export function RallyEditor({
       setCands({ mine: cands.other, other: cands.mine });
       setSavedIds(newIds);
       setIds(newIds);
+      setSavedJoined([]);
+      setJoined([]);
       setNewIds([]);
       setSwitching(false);
     }
@@ -161,7 +174,16 @@ export function RallyEditor({
       </Section>
 
       <Section title={saved.kind === "places" ? t`ラリーに入る経由地` : t`ラリーに入るコース`}>
-        <RallyMemberPicker candidates={cands.mine} selected={ids} onChange={setIds} routeNames={routeNames} locale={locale} disabled={busy} />
+        <RallyMemberPicker
+          candidates={cands.mine}
+          selected={ids}
+          onChange={setIds}
+          joined={cands.mine.kind === "places" ? joined : undefined}
+          onJoinedChange={setJoined}
+          routeNames={routeNames}
+          locale={locale}
+          disabled={busy}
+        />
         <button type="button" onClick={saveMembers} disabled={busy || !membersChanged} className="tap-target w-fit rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-50">
           {t`ラリーの中身を保存`}
         </button>

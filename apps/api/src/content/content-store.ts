@@ -4,6 +4,7 @@ import type { Db } from "../db/client";
 import { auditLog, rallies, rallyCompletions, rallyRoutes, rallySpots, rallyTranslations, routeSpots, routes, routeTranslations, routeVideoHistory, spots, spotRoutes, spotTranslations, stamps } from "../db/schema";
 import { emptyTexts, flattenTexts, ROUTE_TEXT, SPOT_TEXT, splitTexts, type Texts } from "../db/translations";
 import type { ContentStore, RouteRow, RouteSummaryRow, SpotRow } from "./content-types";
+import { remembered } from "../uploads/photo-details";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 type Reader = Pick<Db, "select">;
@@ -218,7 +219,7 @@ export function createDrizzleContentStore(db: Db): ContentStore {
         await saveEnglishSubtitles(tx, row!.id, videoSubtitlesEn);
         await writeAudit(tx, { actorUserId: actor, action: "route.create", targetId: row!.id });
         await makeCourseRally(tx, actor, row!.id, fields.nameJa, fields.nameEn ?? null);
-        return routeFromDb(tx, row!);
+        return remembered(tx, await routeFromDb(tx, row!));
       });
     },
 
@@ -243,7 +244,7 @@ export function createDrizzleContentStore(db: Db): ContentStore {
         await saveRouteTexts(tx, id, texts);
         await saveEnglishSubtitles(tx, id, videoSubtitlesEn);
         await writeAudit(tx, { actorUserId: actor, action: "route.update", targetId: id });
-        return routeFromDb(tx, row);
+        return remembered(tx, await routeFromDb(tx, row));
       });
     },
 
@@ -295,7 +296,7 @@ export function createDrizzleContentStore(db: Db): ContentStore {
         // A stamp place counts in its course (spots.route_id) and so in every rally of courses holding it; a rally of
         // places gets it only when an admin adds it there.
         await writeAudit(tx, { actorUserId: actor, action: "spot.create", targetId: row!.id });
-        return spotFromDb(tx, row!);
+        return remembered(tx, await spotFromDb(tx, row!));
       });
     },
 
@@ -322,7 +323,7 @@ export function createDrizzleContentStore(db: Db): ContentStore {
         if (switchedOff) await tx.delete(rallySpots).where(eq(rallySpots.spotId, id));
         await writeAudit(tx, { actorUserId: actor, action: "spot.update", targetId: id });
         if (statusChanged) await writeAudit(tx, { actorUserId: actor, action: "spot.status.change", targetId: id });
-        return spotFromDb(tx, row);
+        return remembered(tx, await spotFromDb(tx, row));
       });
     },
 

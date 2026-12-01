@@ -1,5 +1,5 @@
-// Stamp rallies as the stamp page shows them: one rally for the 31 sutra mound places, and one rally
-// per course (19). Pure functions, unit-tested; the data comes from lib/content.ts.
+// Stamp rallies as the stamp page shows them: one rally for the 28 sutra mounds (a mound with two places is one
+// slot), and one rally per course (19). Pure functions, unit-tested; the data comes from lib/content.ts.
 
 export interface RallySlot {
   id: string;

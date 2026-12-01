@@ -3,10 +3,15 @@ import { fail } from "../auth/http";
 import { routeKit, type KitServices, type RouteOptions } from "../auth/route-kit";
 import { MAX_SUBTITLE_BYTES, MAX_UPLOAD_BYTES, MAX_VIDEO_BYTES, type UploadService } from "./upload-service";
 import type { DiskStorage } from "./upload-storage";
+import type { PhotoDetailsStore } from "./photo-details";
 
 export interface UploadServices extends KitServices {
   uploads: UploadService;
+  /** Each photo's own details (credit, source, names), shown and edited in the photo library. */
+  photoDetails: PhotoDetailsStore;
 }
+
+const orNull = (s: ReturnType<typeof t.String>) => t.Union([s, t.Null()]);
 
 /**
  * Public: the subtitles of an uploaded video, served from the site's own address (see readSubtitles). The page asks for them
@@ -66,13 +71,33 @@ export function uploadRoutes(getServices: () => UploadServices, opts: RouteOptio
     .get(
       "/",
       async ({ set }) => {
-        const result = await getServices().uploads.listPhotos();
-        return result.ok ? { ok: true as const, photos: result.photos } : fail(set, 503, "uploads_unavailable");
+        const { uploads, photoDetails } = getServices();
+        const result = await uploads.listPhotos();
+        if (!result.ok) return fail(set, 503, "uploads_unavailable");
+        const details = await photoDetails.read(result.photos.map((p) => p.url));
+        return { ok: true as const, photos: result.photos.map((p) => ({ ...p, details: details.get(p.url) ?? null })) };
       },
       {
         auth: "upload.read",
         rateLimit: { adminLibraryUser: "user.id" },
-        detail: { summary: "The photo library: every uploaded photo, newest first" },
+        detail: { summary: "The photo library: every uploaded photo, newest first, with its saved details" },
+      },
+    )
+    .put(
+      "/details",
+      async ({ body }) => ({ ok: true as const, details: await getServices().photoDetails.save(body) }),
+      {
+        auth: "upload.create",
+        rateLimit: { adminWriteUser: "user.id" },
+        // The same limits as a course's photo fields. A blank clears that detail.
+        body: t.Object({
+          url: t.String({ minLength: 1, maxLength: 500, pattern: "^https://" }),
+          credit: orNull(t.String({ maxLength: 500 })),
+          sourceUrl: orNull(t.String({ maxLength: 500 })),
+          nameJa: orNull(t.String({ maxLength: 200 })),
+          nameEn: orNull(t.String({ maxLength: 200 })),
+        }),
+        detail: { summary: "Set a photo's own details (credit, source page, what it shows), filled into any form that picks it" },
       },
     )
     .post(

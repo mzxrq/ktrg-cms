@@ -1,3 +1,4 @@
+import { createMemoryPhotoDetailsStore } from "./uploads/photo-details";
 import { createMemoryDashboardStore } from "./dashboard/dashboard";
 import { describe, expect, test } from "bun:test";
 import { createMemoryAuditWriter } from "./audit/audit-log";
@@ -40,6 +41,7 @@ function build(photoHosts?: string[]) {
       me: createMemoryMeStore(users).store,
       content: createMemoryContentStore(audit.writer).store,
       rallyAdmin: createMemoryRallyAdminStore(audit.writer).store,
+      photoDetails: createMemoryPhotoDetailsStore().store,
       stamps: stampMem.store,
       stampList: stampMem.listStore,
       notices: createMemoryNoticeStore(audit.writer).store,

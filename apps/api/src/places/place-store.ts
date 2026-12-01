@@ -5,6 +5,7 @@ import type { Db } from "../db/client";
 import { places, placeTranslations } from "../db/schema";
 import { emptyTexts, flattenTexts, PLACE_TEXT, splitTexts, type Texts } from "../db/translations";
 import { PLACE_AUDIT, type PlaceRow, type PlaceStore } from "./place-directory";
+import { remembered } from "../uploads/photo-details";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 type Reader = Pick<Db, "select">;
@@ -45,7 +46,7 @@ export function createDrizzlePlaceStore(db: Db): PlaceStore {
         const [made] = await tx.insert(places).values(rest).returning();
         await saveTexts(tx, made!.id, texts);
         await writeAudit(tx, { actorUserId: actor, action: PLACE_AUDIT.create, targetId: made!.id });
-        return (await withTexts(tx, [made!]))[0]!;
+        return remembered(tx, (await withTexts(tx, [made!]))[0]!);
       });
     },
     async update(actor, id, expected, changes) {
@@ -63,7 +64,7 @@ export function createDrizzlePlaceStore(db: Db): PlaceStore {
         }
         await saveTexts(tx, id, texts);
         await writeAudit(tx, { actorUserId: actor, action: PLACE_AUDIT.update, targetId: id });
-        return (await withTexts(tx, [row]))[0]!;
+        return remembered(tx, (await withTexts(tx, [row]))[0]!);
       });
     },
     async remove(actor, id) {

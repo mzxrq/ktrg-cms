@@ -1,3 +1,4 @@
+import { createMemoryPhotoDetailsStore } from "../src/uploads/photo-details";
 import { createMemoryDashboardStore } from "../src/dashboard/dashboard";
 // Dev-only test page for login, cookies and passkeys.
 //   bun run phone:test
@@ -90,6 +91,7 @@ const services = createServices({
     me: createMemoryMeStore(users, profiles).store,
     content: createMemoryContentStore(audit).store,
     rallyAdmin: createMemoryRallyAdminStore(audit).store,
+    photoDetails: createMemoryPhotoDetailsStore().store,
     stamps: stampMem.store,
     stampList: stampMem.listStore,
     notices: createMemoryNoticeStore(audit).store,

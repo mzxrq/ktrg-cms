@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly on main too, so breakage from outside (a yanked package, a retired action) shows even when nobody pushes.
+  schedule:
+    - cron: "0 0 * * 1" # Monday 09:00 JST
+  workflow_dispatch:
 
 permissions:
   contents: read

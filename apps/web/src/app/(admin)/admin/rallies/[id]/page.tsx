@@ -39,6 +39,8 @@ export default async function EditRallyPage({ params }: { params: Promise<{ id: 
   const body = one.body;
   const routeNames = Object.fromEntries((routes.body?.ok ? routes.body.routes : []).map((r) => [r.id, i18n.locale === "en" && r.nameEn ? r.nameEn : r.nameJa]));
   const memberIds = body.places ? body.places.map((p) => p.spotId) : body.courses.map((c) => c.routeId);
+  // A place with the same position as the one before shares its number (one seal, e.g. a sutra mound with two places).
+  const joinedIds = body.places ? body.places.filter((p, i) => i > 0 && p.position === body.places![i - 1]!.position).map((p) => p.spotId) : [];
   const candidates = body.places
     ? { kind: "places" as const, items: body.candidates as AdminRallyPlace[] }
     : { kind: "course" as const, items: body.candidates as AdminRallyCourse[] };
@@ -51,7 +53,7 @@ export default async function EditRallyPage({ params }: { params: Promise<{ id: 
       <AdminBack href="/admin/rallies">
         <Trans>ラリー一覧にもどる</Trans>
       </AdminBack>
-      <RallyEditor initial={body.rally} memberIds={memberIds} candidates={candidates} otherCandidates={other} routeNames={routeNames} locale={i18n.locale} />
+      <RallyEditor initial={body.rally} memberIds={memberIds} joinedIds={joinedIds}candidates={candidates} otherCandidates={other} routeNames={routeNames} locale={i18n.locale} />
     </div>
   );
 }

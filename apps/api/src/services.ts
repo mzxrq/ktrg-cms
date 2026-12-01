@@ -50,6 +50,7 @@ import type { StampListRow, StampStore } from "./stamps/stamp-types";
 import { createMeService, type MeStore } from "./me/me-service";
 import type { UploadServices } from "./uploads/upload-routes";
 import { createUploadService } from "./uploads/upload-service";
+import type { PhotoDetailsStore } from "./uploads/photo-details";
 import type { FileStorage } from "./uploads/upload-storage";
 
 /** Everything the routes use. */
@@ -67,6 +68,7 @@ export interface ServiceDeps {
     me: MeStore;
     content: ContentStore;
     rallyAdmin: RallyAdminStore;
+    photoDetails: PhotoDetailsStore;
     stamps: StampStore;
     stampList: ListReadStore<StampListRow>;
     notices: NoticeStore;
@@ -177,6 +179,7 @@ export function createServices(deps: ServiceDeps): Services {
     userList: createUserListService({ store: stores.userList, mailer, now }),
     // Admin photo uploads.
     uploads: createUploadService({ ...deps.uploads }),
+    photoDetails: stores.photoDetails,
     // The route-finding service behind the map editor's "snap to trails" (no key: it answers "not set up").
     routing,
     // Visitors' navigation: the same service, held to its own share of the day so the admin's snap always keeps some.

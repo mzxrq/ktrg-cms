@@ -1,5 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { fileName, filterPhotos, formatSize, sortPhotos, type LibraryPhoto } from "./photo-library";
+import { fileName, fillEmpty, filterPhotos, formatSize, sortPhotos, type LibraryPhoto } from "./photo-library";
+
+test("a picked photo's details fill only the form's empty fields", () => {
+  const details = { credit: "葛城修験協議会", sourceUrl: "https://example.org/a", nameJa: "大福山", nameEn: null };
+  const form = { photoCredit: "Yamada", photoNameJa: " ", photoNameEn: "" };
+  expect(fillEmpty(form, details, { credit: "photoCredit", nameJa: "photoNameJa", nameEn: "photoNameEn" })).toEqual({ photoNameJa: "大福山" });
+  expect(fillEmpty({ credit: null, sourceUrl: null }, details, { credit: "credit", sourceUrl: "sourceUrl" })).toEqual({ credit: "葛城修験協議会", sourceUrl: "https://example.org/a" });
+  expect(fillEmpty(form, null, { credit: "photoCredit" })).toEqual({});
+});
 
 const p = (key: string, size: number, uploadedAt: string): LibraryPhoto => ({ key, url: `https://x.test/${key}`, size, uploadedAt });
 const photos = [

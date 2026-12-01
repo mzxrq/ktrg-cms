@@ -6,6 +6,7 @@ import { PhotoLinkDetails } from "./PhotoLinkDetails";
 import { PhotoSlot } from "./PhotoSlot";
 import { PhotoUpload } from "./PhotoUpload";
 import { TextInput } from "./fields";
+import type { PhotoDetails } from "@/lib/admin/photo-library";
 
 /** A short name for a photo link: the file's name (decoded), not the whole address. */
 export function photoName(url: string): string {
@@ -25,7 +26,7 @@ export function photoName(url: string): string {
  * its file name, the upload and library buttons, the link folded away, anything the caller adds (a credit), and 外す.
  * `id` goes on the link box, for the field's label. The link box opens by itself when `invalid`.
  */
-export function PhotoField({ id, url, onChange, invalid = false, disabled = false, children }: { id: string; url: string; onChange: (url: string) => void; invalid?: boolean; disabled?: boolean; children?: ReactNode }) {
+export function PhotoField({ id, url, onChange, onDetails, invalid = false, disabled = false, children }: { id: string; url: string; onChange: (url: string) => void; /** A photo picked from the library comes with its saved details (credit, names) for the caller's fields. */ onDetails?: (details: PhotoDetails | null) => void; invalid?: boolean; disabled?: boolean; children?: ReactNode }) {
   const { t } = useLingui();
   const has = url.trim() !== "";
   return (
@@ -37,7 +38,13 @@ export function PhotoField({ id, url, onChange, invalid = false, disabled = fals
             {photoName(url)}
           </p>
         ) : null}
-        <PhotoUpload onUploaded={onChange} disabled={disabled} />
+        <PhotoUpload
+          onUploaded={(picked, details) => {
+            onChange(picked);
+            if (details) onDetails?.(details);
+          }}
+          disabled={disabled}
+        />
         <PhotoLinkDetails open={invalid}>
           <TextInput id={id} value={url} onChange={onChange} maxLength={500} placeholder="https://" invalid={invalid} />
         </PhotoLinkDetails>

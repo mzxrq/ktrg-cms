@@ -1,11 +1,37 @@
 // What the photo library picker does with its list, in the browser: search by name, sort by date, name or size, and say a
 // size in plain units. Pure, so it is tested without a browser.
 
+/** A photo's own details, saved with it in the library (user, 2026-12-01); null where none was set. */
+export interface PhotoDetails {
+  credit: string | null;
+  sourceUrl: string | null;
+  nameJa: string | null;
+  nameEn: string | null;
+}
+
 export interface LibraryPhoto {
   key: string;
   url: string;
   size: number;
   uploadedAt: string;
+  /** Absent from an older API; null when the photo has no details yet. */
+  details?: PhotoDetails | null;
+}
+
+const blank = (v: string | null | undefined) => !v?.trim();
+
+/**
+ * A picked photo's details go into the form's empty fields only: what is already typed there stays, since it may be
+ * meant for this page (user, 2026-12-01). The form's own field names map onto the details.
+ */
+export function fillEmpty<T extends object>(form: T, details: PhotoDetails | null | undefined, fields: Partial<Record<keyof PhotoDetails, keyof T>>): Partial<Record<keyof T, string>> {
+  const out: Partial<Record<keyof T, string>> = {};
+  if (!details) return out;
+  for (const [from, to] of Object.entries(fields) as [keyof PhotoDetails, keyof T][]) {
+    const value = details[from];
+    if (value && blank(form[to] as string | null | undefined)) out[to] = value;
+  }
+  return out;
 }
 
 export type SortKey = "date" | "name" | "size";

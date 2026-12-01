@@ -117,10 +117,11 @@ export function rallyAdminRoutes(getServices: () => RallyAdminServices, opts: Ro
     .put(
       "/:id/places",
       async ({ user, params, body, set }) => {
-        const r = await svc().setPlaces(user.id, params.id, body.updatedAt, body.spotIds);
+        const r = await svc().setPlaces(user.id, params.id, body.updatedAt, body.spotIds, body.joined ?? []);
         return r.ok ? { ok: true as const, rally: rallyOut(r.value) } : fail(set, statusOf(r.reason), r.reason);
       },
-      { auth: "rally.manage", rateLimit: { adminWriteUser: "user.id" }, params: idParams, body: t.Object({ updatedAt, spotIds: t.Array(uuid, { maxItems: 2000 }) }) },
+      // `joined`: places that share the number of the place before them (one seal, e.g. a sutra mound with two places).
+      { auth: "rally.manage", rateLimit: { adminWriteUser: "user.id" }, params: idParams, body: t.Object({ updatedAt, spotIds: t.Array(uuid, { maxItems: 2000 }), joined: t.Optional(t.Array(uuid, { maxItems: 2000 })) }) },
     )
     .put(
       "/:id/courses",

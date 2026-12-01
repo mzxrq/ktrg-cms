@@ -5,6 +5,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import { errorKeyFromApi, isServerCode, type ErrorKey } from "@/lib/api-error";
 import { PhotoLibraryButton } from "./PhotoLibrary";
+import type { PhotoDetails } from "@/lib/admin/photo-library";
 import { readJson } from "@/lib/read-json";
 
 /** The longest side a site photo needs, in pixels (a phone photo is often 4000 or more). */
@@ -65,7 +66,8 @@ export function PhotoUpload({
   limit = Infinity,
   disabled = false,
 }: {
-  onUploaded: (url: string) => void;
+  /** `details`: a photo picked from the library comes with its saved details (none for a new upload). */
+  onUploaded: (url: string, details?: PhotoDetails | null) => void;
   onUploadedMany?: (urls: string[]) => void;
   limit?: number;
   disabled?: boolean;

@@ -4,6 +4,7 @@ import type { Db } from "../db/client";
 import { rallies, rallyCompletions, rallyRoutes, rallySpots, rallyTranslations, routes, routeSpots, routeTranslations, spots, spotTranslations } from "../db/schema";
 import { emptyTexts, extraToTexts, flattenTexts, RALLY_TEXT, ROUTE_TEXT, SPOT_TEXT, splitTexts, type Texts } from "../db/translations";
 import type { PublicRally, RallyAdminStore, RallyCourse, RallyPlace, RallyRow } from "./rally-admin-types";
+import { slotPositions } from "./slots";
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 type Reader = Pick<Db, "select">;
@@ -122,7 +123,7 @@ export function createDrizzleRallyAdminStore(db: Db): RallyAdminStore {
       const [names, spotLinks, routeLinks] = await Promise.all([
         db.select().from(rallyTranslations).where(inArray(rallyTranslations.rallyId, ids)),
         db
-          .select({ rallyId: rallySpots.rallyId, spotId: spots.id, routeId: spots.routeId })
+          .select({ rallyId: rallySpots.rallyId, spotId: spots.id, routeId: spots.routeId, slot: rallySpots.position })
           .from(rallySpots)
           .innerJoin(spots, eq(spots.id, rallySpots.spotId))
           .where(and(inArray(rallySpots.rallyId, ids), eq(spots.published, true)))
@@ -159,7 +160,7 @@ export function createDrizzleRallyAdminStore(db: Db): RallyAdminStore {
           .filter((l) => l.rallyId === r.id)
           .map((l) => {
             const n = spotText.get(l.spotId) ?? emptyTexts(SPOT_TEXT);
-            return { id: l.spotId, routeId: l.routeId, nameJa: n.nameJa ?? "", nameEn: n.nameEn };
+            return { id: l.spotId, routeId: l.routeId, nameJa: n.nameJa ?? "", nameEn: n.nameEn, slot: l.slot };
           });
         const courses = routeLinks
           .filter((l) => l.rallyId === r.id)
@@ -243,12 +244,13 @@ export function createDrizzleRallyAdminStore(db: Db): RallyAdminStore {
       });
     },
 
-    async setPlaces(actor, id, expected, spotIds) {
+    async setPlaces(actor, id, expected, spotIds, joined = []) {
       return db.transaction(async (tx) => {
         const row = await claim(tx, id, expected);
         if (row === null || row === "conflict") return row;
         await tx.delete(rallySpots).where(eq(rallySpots.rallyId, id));
-        if (spotIds.length) await tx.insert(rallySpots).values(spotIds.map((spotId, i) => ({ rallyId: id, spotId, position: i + 1 })));
+        const slots = slotPositions(spotIds, new Set(joined));
+        if (spotIds.length) await tx.insert(rallySpots).values(spotIds.map((spotId, i) => ({ rallyId: id, spotId, position: slots[i]! })));
         await writeAudit(tx, { actorUserId: actor, action: "rally.members.update", targetId: id });
         return (await withRallyDetails(tx, [row]))[0]!;
       });

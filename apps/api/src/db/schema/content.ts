@@ -804,3 +804,18 @@ export const visitCounts = pgTable(
   },
   (t) => [primaryKey({ columns: [t.day, t.country, t.region, t.city, t.path] }), index("visit_counts_path_idx").on(t.path, t.day)],
 );
+
+/**
+ * The details of one photo, kept with the photo so every form that uses it can fill them in (user, 2026-12-01): who
+ * took it or where it is from (`credit`), the page it came from, and what it shows in Japanese and English. Keyed by the
+ * photo's address, the same value forms store in photo_url and photos[].url. Set in the photo library; a form save also
+ * writes the values it has (the newest non-empty value wins, a blank never erases one).
+ */
+export const photoDetails = pgTable("photo_details", {
+  url: text("url").primaryKey(),
+  credit: text("credit"),
+  sourceUrl: text("source_url"),
+  nameJa: text("name_ja"),
+  nameEn: text("name_en"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

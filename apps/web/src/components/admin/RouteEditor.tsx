@@ -36,6 +36,7 @@ import { PlaceTable } from "./PlaceTable";
 import { SharedPlaces } from "./SharedPlaces";
 import { useChecklistLabels } from "./useChecklistLabels";
 import { confirmDialog } from "@/components/ConfirmDialog";
+import { fillEmpty } from "@/lib/admin/photo-library";
 
 const TABS: EditorTab[] = ["overview", "text", "map", "places", "check"];
 const TAB_ICONS: Record<EditorTab, ReactNode> = { overview: <ListIcon />, text: <DocumentIcon />, map: <MapIcon />, places: <PinIcon />, check: <CheckIcon /> };
@@ -231,7 +232,16 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
 
                 <Section title={t`写真`}>
                   <Field label={t`コース写真`} htmlFor="route-photo">
-                    <PhotoField id="route-photo" url={draft.photoUrl} onChange={text("photoUrl")} invalid={problemOf("photo_link")}>
+                    <PhotoField
+                      id="route-photo"
+                      url={draft.photoUrl}
+                      onChange={text("photoUrl")}
+                      // A photo from the library fills the credit and title that are still empty.
+                      onDetails={(d) => {
+                        for (const [field, value] of Object.entries(fillEmpty(draft, d, { credit: "photoCredit", nameJa: "photoNameJa", nameEn: "photoNameEn" }))) text(field as TextField)(String(value));
+                      }}
+                      invalid={problemOf("photo_link")}
+                    >
                       <Field label={t`写真のタイトル（被写体）`} htmlFor="route-photo-name" hint={t`大きな写真の下にクレジットと一緒に表示されます。`}>
                         <div className="grid gap-2 sm:grid-cols-2">
                           <TextInput id="route-photo-name" value={draft.photoNameJa} onChange={text("photoNameJa")} maxLength={200} placeholder={t`例：金剛山の山頂`} />

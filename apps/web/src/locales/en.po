@@ -33,7 +33,7 @@ msgstr "Enter name"
 #: src/components/admin/map-editor/PlaceList.tsx:178
 #: src/components/admin/PlacePanel.tsx:91
 #: src/components/admin/PlacePanel.tsx:94
-#: src/components/admin/RouteEditor.tsx:141
+#: src/components/admin/RouteEditor.tsx:142
 #: src/components/admin/WaypointTypeFields.tsx:33
 msgid "（名称未設定）"
 msgstr "(Untitled)"
@@ -98,7 +98,7 @@ msgid "{0}m · {1}km · {slopeWords}"
 msgstr "{0} m · {1} km · {slopeWords}"
 
 #. placeholder {0}: rally.total
-#: src/app/(public)/rallies/[id]/page.tsx:122
+#: src/app/(public)/rallies/[id]/page.tsx:123
 msgid "{0}か所、すべてそろいました。"
 msgstr "Every stamp collected."
 
@@ -129,7 +129,7 @@ msgid "{0}を選ぶ"
 msgstr "Select {0}"
 
 #. placeholder {0}: labels.tab[i.tab]
-#: src/components/admin/RouteEditor.tsx:440
+#: src/components/admin/RouteEditor.tsx:450
 msgid "{0}を開く"
 msgstr "Open {0}"
 
@@ -471,7 +471,7 @@ msgstr "{shownKm} km"
 msgid "{shownKm} km・徒歩約{minutes}分"
 msgstr "{shownKm} km · About {minutes} min walk"
 
-#: src/components/admin/PhotoUpload.tsx:131
+#: src/components/admin/PhotoUpload.tsx:133
 msgid "{skipped}枚は、写真の数の上限を超えるので送りませんでした。"
 msgstr "{skipped, plural, one {# photo was} other {# photos were}} not sent: that would go past the photo limit."
 
@@ -483,11 +483,11 @@ msgstr "{n} of {STAR_COUNT}"
 msgid "{steerWord} {distText}"
 msgstr "{steerWord}, {distText}"
 
-#: src/components/admin/RallyMemberPicker.tsx:109
+#: src/components/admin/RallyMemberPicker.tsx:132
 msgid "{text} を1つ前へ"
 msgstr "Move {text} up"
 
-#: src/components/admin/RallyMemberPicker.tsx:112
+#: src/components/admin/RallyMemberPicker.tsx:135
 msgid "{text} を1つ後ろへ"
 msgstr "Move {text} down"
 
@@ -508,9 +508,10 @@ msgstr "Edit {title} (admin)"
 msgid "{title}を読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "{title} could not be loaded. Please reload the page in a little while."
 
+#: src/components/landing/Journey.tsx:60
 #: src/components/landing/Landing.tsx:334
-msgid "{TOTAL_STAMPS}か所"
-msgstr "{TOTAL_STAMPS} places"
+msgid "{TOTAL_MOUNDS}か所"
+msgstr "{TOTAL_MOUNDS} places"
 
 #: src/components/JourneyFacts.tsx:26
 msgid "{total}か所"
@@ -564,7 +565,7 @@ msgid "「{0}」の読みを直して承認しました。"
 msgstr "Corrected and approved the reading of “{0}”."
 
 #. placeholder {0}: firstAlong.nameJa || t`1番目の経由地`
-#: src/components/admin/RouteEditor.tsx:338
+#: src/components/admin/RouteEditor.tsx:348
 msgid "「{0}」をゴールにも設定する（出発地点に戻る）"
 msgstr "Also set \"{0}\" as the goal (return to start)"
 
@@ -617,7 +618,7 @@ msgstr "Enter a \"Status note\" (Japanese) to let visitors know what to expect (
 msgid "「コース」シート {0} 行目"
 msgstr "Row {0} of the “ルート” sheet"
 
-#: src/components/admin/RallyEditor.tsx:177
+#: src/components/admin/RallyEditor.tsx:199
 msgid "「コースでつくる」に変えます。えらんだコースを全部歩き終えると達成になります。いまの経由地は外れるので、入れるコースをえらんでください。"
 msgstr "This changes it to \"Made from courses\": it is complete when every chosen course is finished. The current waypoints come out, so choose the courses to put in."
 
@@ -625,7 +626,7 @@ msgstr "This changes it to \"Made from courses\": it is complete when every chos
 msgid "「はい」か「いいえ」で書いてください"
 msgstr "Write はい (yes) or いいえ (no)"
 
-#: src/components/admin/RouteEditor.tsx:356
+#: src/components/admin/RouteEditor.tsx:366
 msgid "「地図・ルート」で経由地を追加"
 msgstr "Add waypoints in \"Map & Route\""
 
@@ -670,7 +671,7 @@ msgstr "A Journey of Renewed Discovery Through Contemplation of the “Prayer”
 msgid "「経由地」シート {0} 行目"
 msgstr "Row {0} of the “経由地” sheet"
 
-#: src/components/admin/RallyEditor.tsx:178
+#: src/components/admin/RallyEditor.tsx:200
 msgid "「経由地でつくる」に変えます。えらんだ経由地のスタンプを全部押すと達成になります。いまのコースは外れるので、入れる経由地をえらんでください。"
 msgstr "This changes it to \"Made from waypoints\": it is complete when every chosen waypoint is stamped. The current courses come out, so choose the waypoints to put in."
 
@@ -698,7 +699,7 @@ msgstr "Use ⌘ + scroll to zoom the map"
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr "100% is GSI's map with our own adjustments. Too large and the names overlap and become unreadable. Check the preview below."
 
-#: src/components/admin/RouteEditor.tsx:326
+#: src/components/admin/RouteEditor.tsx:336
 msgid "1か所ずつ詳細編集"
 msgstr "Detailed view"
 
@@ -719,7 +720,7 @@ msgstr "Type a separate reading for each kanji"
 msgid "1日あたり"
 msgstr "Per day"
 
-#: src/components/admin/RouteEditor.tsx:338
+#: src/components/admin/RouteEditor.tsx:348
 msgid "1番目の経由地"
 msgstr "first waypoint"
 
@@ -734,10 +735,6 @@ msgstr "20s"
 #: src/components/auth/AboutYou.tsx:16
 msgid "20歳未満"
 msgstr "Under 20"
-
-#: src/components/landing/Journey.tsx:60
-msgid "28か所"
-msgstr "28 places"
 
 #: src/components/admin/HomeTextFields.tsx:54
 msgid "2つ目"
@@ -887,7 +884,7 @@ msgstr "Import GPX"
 msgid "https:// から始まるアドレス。入れると、場所の名前がリンクになります。"
 msgstr "An address starting with https://. The place name becomes a link."
 
-#: src/components/admin/RouteEditor.tsx:251
+#: src/components/admin/RouteEditor.tsx:261
 msgid "https:// で始まるURLを入力してください。空にすると動画は表示されません。"
 msgstr "Enter a URL starting with https://. Leave blank to hide the video."
 
@@ -944,8 +941,8 @@ msgstr "Find on Wikipedia and Wikimedia Commons"
 msgid "Yahoo!マップ"
 msgstr "Yahoo! Maps"
 
-#: src/components/admin/RouteEditor.tsx:254
-#: src/components/admin/RouteEditor.tsx:265
+#: src/components/admin/RouteEditor.tsx:264
+#: src/components/admin/RouteEditor.tsx:275
 msgid "YouTube またはアップロード動画の https:// で始まるURLを入力してください。"
 msgstr "Enter a valid https:// URL for a YouTube or uploaded video."
 
@@ -1007,13 +1004,13 @@ msgstr "Account settings"
 msgid "アクセス"
 msgstr "Visits"
 
-#: src/components/admin/RouteEditor.tsx:283
+#: src/components/admin/RouteEditor.tsx:293
 #: src/components/admin/useChecklistLabels.ts:18
 #: src/components/RouteView.tsx:234
 msgid "アクセス・交通"
 msgstr "Access & Transport"
 
-#: src/components/admin/RouteEditor.tsx:288
+#: src/components/admin/RouteEditor.tsx:298
 msgid "アクセス・交通の補足"
 msgstr "Additional access notes"
 
@@ -1042,18 +1039,18 @@ msgstr "Stop using the uploaded file and go back to the settings that came with 
 msgid "アップロードできるのは4MB以下のJPEG・PNG・WebP画像、または200MB以下のMP4・WebMのみです。"
 msgstr "Only JPEG, PNG, or WebP images up to 4MB, or MP4/WebM videos up to 200MB can be uploaded."
 
-#: src/components/admin/PhotoLibrary.tsx:45
+#: src/components/admin/PhotoLibrary.tsx:48
 msgid "アップロード済みの写真から選ぶ"
 msgstr "Choose from uploaded photos"
 
-#: src/components/admin/PhotoLibrary.tsx:127
+#: src/components/admin/PhotoLibrary.tsx:130
 msgid "アップロード済みの写真です。選んで「この写真を使う」を押すと、その写真のリンクが入ります。"
 msgstr "These are the photos already uploaded. Choose one and press \"Use this photo\" to fill in its link."
 
 #. placeholder {0}: near.left
 #. placeholder {0}: rally.total - stamped
 #: src/app/(public)/badges/page.tsx:69
-#: src/app/(public)/rallies/[id]/page.tsx:143
+#: src/app/(public)/rallies/[id]/page.tsx:144
 msgid "あと{0}か所"
 msgstr "{0} to go"
 
@@ -1135,7 +1132,7 @@ msgstr "Always shown"
 msgid "いつも表示する（とても難しい字や四字熟語に）"
 msgstr "Always show (for very hard kanji or four-character idioms)"
 
-#: src/app/(public)/rallies/[id]/page.tsx:151
+#: src/app/(public)/rallies/[id]/page.tsx:152
 msgid "いますぐはじめる"
 msgstr "Start now"
 
@@ -1172,11 +1169,11 @@ msgstr "The box is set by hand."
 msgid "いまは、自動の四角です（点線）。"
 msgstr "The box is automatic (dotted line)."
 
-#: src/components/admin/RallyEditor.tsx:172
+#: src/components/admin/RallyEditor.tsx:194
 msgid "いまは「コースでつくる」です。"
 msgstr "It is now \"Made from courses\"."
 
-#: src/components/admin/RallyEditor.tsx:172
+#: src/components/admin/RallyEditor.tsx:194
 msgid "いまは「経由地でつくる」です。"
 msgstr "It is now \"Made from waypoints\"."
 
@@ -1380,7 +1377,7 @@ msgstr "Click to delete this point"
 msgid "グルメ"
 msgstr "Gourmet"
 
-#: src/components/admin/RouteEditor.tsx:241
+#: src/components/admin/RouteEditor.tsx:251
 msgid "クレジット・出典"
 msgstr "Photo credit & source"
 
@@ -1438,7 +1435,7 @@ msgstr "Course {0}"
 msgid "コース{order}"
 msgstr "Course {order}"
 
-#: src/components/admin/RallyMemberPicker.tsx:48
+#: src/components/admin/RallyMemberPicker.tsx:55
 msgid "コースがまだありません。"
 msgstr "There are no courses yet."
 
@@ -1454,7 +1451,7 @@ msgstr "Off course"
 msgid "コースが公開されると、ここにバッジが表示されます。"
 msgstr "Course badges will appear here once courses are published."
 
-#: src/components/admin/RallyEditor.tsx:135
+#: src/components/admin/RallyEditor.tsx:148
 msgid "コースでつくったラリー：えらんだコースを全部終えると達成。"
 msgstr "A rally of courses: complete when every chosen course is finished."
 
@@ -1537,8 +1534,8 @@ msgstr "Course line check"
 msgid "コースの線を確認済み"
 msgstr "Course line checked"
 
-#: src/components/admin/RouteEditor.tsx:277
-#: src/components/admin/RouteEditor.tsx:278
+#: src/components/admin/RouteEditor.tsx:287
+#: src/components/admin/RouteEditor.tsx:288
 msgid "コースの説明"
 msgstr "Course description"
 
@@ -1632,11 +1629,11 @@ msgstr "Some parts of the course have no cell signal. Save this course map befor
 msgid "コース内のすべてのスポットでスタンプを集めると、そのコースのバッジを獲得できます。"
 msgstr "Collect stamps at every spot on a course to earn its badge."
 
-#: src/components/admin/RouteEditor.tsx:233
+#: src/components/admin/RouteEditor.tsx:234
 msgid "コース写真"
 msgstr "Course Photo"
 
-#: src/components/admin/RouteEditor.tsx:183
+#: src/components/admin/RouteEditor.tsx:184
 msgid "コース名"
 msgstr "Course name"
 
@@ -1644,7 +1641,7 @@ msgstr "Course name"
 msgid "コース名（日本語）"
 msgstr "Course name (Japanese)"
 
-#: src/components/admin/RouteEditor.tsx:184
+#: src/components/admin/RouteEditor.tsx:185
 msgid "コース名のふりがな（読み）"
 msgstr "Course name reading (furigana)"
 
@@ -1664,7 +1661,7 @@ msgstr "Off course · Detour"
 msgid "コース定数 ＝ 1.8 × 時間（h） ＋ 0.3 × 距離（km） ＋ 10 × 登り（km） ＋ 0.6 × 下り（km）"
 msgstr "Score = 1.8 × hours + 0.3 × distance (km) + 10 × climb (km) + 0.6 × descent (km)"
 
-#: src/components/admin/RouteEditor.tsx:190
+#: src/components/admin/RouteEditor.tsx:191
 #: src/components/RouteStats.tsx:28
 msgid "コース形式"
 msgstr "Course type"
@@ -1782,7 +1779,7 @@ msgstr "Switch navigation to this course"
 msgid "このコースの経由地で、ほかのコースにも置いているもの"
 msgstr "Waypoints of this course that other courses also hold"
 
-#: src/components/admin/RallyMemberPicker.tsx:65
+#: src/components/admin/RallyMemberPicker.tsx:72
 msgid "このコースの経由地をすべて"
 msgstr "All waypoints on this course"
 
@@ -1795,11 +1792,11 @@ msgstr "This course is coming soon."
 msgid "このコースは現在地から離れています。電車やバスなどで向かってください。"
 msgstr "This course is far from your current location. Travel to the start by train or bus."
 
-#: src/components/admin/RouteEditor.tsx:455
+#: src/components/admin/RouteEditor.tsx:465
 msgid "このコースを削除"
 msgstr "Delete this course"
 
-#: src/components/admin/RouteEditor.tsx:91
+#: src/components/admin/RouteEditor.tsx:92
 msgid "このコースを削除します。この操作は取り消せません。よろしいですか？"
 msgstr "This will permanently delete the course. This action cannot be undone. Continue?"
 
@@ -1877,16 +1874,16 @@ msgstr "An account with this email address already exists. Sign in with email, t
 msgid "このメールアドレスは使用できません。すでに別のアカウントで登録されているか、このアカウントに設定済みです。"
 msgstr "This email address can't be used. It may already be registered to another account, or your account already has an email set."
 
-#: src/components/admin/RallyEditor.tsx:208
+#: src/components/admin/RallyEditor.tsx:230
 msgid "このラリーを削除"
 msgstr "Delete this rally"
 
-#: src/components/admin/RallyEditor.tsx:110
+#: src/components/admin/RallyEditor.tsx:123
 msgid "このラリーを削除します。よろしいですか？"
 msgstr "This rally will be deleted. Are you sure?"
 
 #. placeholder {0}: saved.completionCount
-#: src/components/admin/RallyEditor.tsx:110
+#: src/components/admin/RallyEditor.tsx:123
 msgid "このラリーを削除します。達成した {0} 人の達成記録も消えます（スタンプは残ります）。よろしいですか？"
 msgstr "This rally will be deleted, and so will the completion records of the {0} visitors who finished it (their stamps stay). Are you sure?"
 
@@ -1926,7 +1923,11 @@ msgstr "This sign-in method isn't currently available."
 msgid "この内容で取り込む"
 msgstr "Import this"
 
-#: src/components/admin/PhotoLibrary.tsx:240
+#: src/components/admin/PhotoLibrary.tsx:290
+msgid "この写真の情報"
+msgstr "About this photo"
+
+#: src/components/admin/PhotoLibrary.tsx:251
 msgid "この写真を使う"
 msgstr "Use this photo"
 
@@ -2201,7 +2202,7 @@ msgstr "Contrast"
 msgid "コンビニ・商店"
 msgstr "Convenience store / local shop"
 
-#: src/app/(public)/rallies/[id]/page.tsx:119
+#: src/app/(public)/rallies/[id]/page.tsx:120
 #: src/components/StampProgressPopup.tsx:50
 msgid "コンプリート！"
 msgstr "Rally complete!"
@@ -2226,7 +2227,7 @@ msgstr "Information"
 msgid "さあ、始めましょう"
 msgstr "Let's get started"
 
-#: src/components/admin/PhotoLibrary.tsx:177
+#: src/components/admin/PhotoLibrary.tsx:180
 msgid "サイズ"
 msgstr "Size"
 
@@ -2328,7 +2329,7 @@ msgstr "Scroll"
 msgid "スタート"
 msgstr "Start"
 
-#: src/components/admin/RouteEditor.tsx:190
+#: src/components/admin/RouteEditor.tsx:191
 msgid "スタート・ゴールの表示が変わります。"
 msgstr "Controls how the start and finish are displayed."
 
@@ -2345,7 +2346,7 @@ msgid "スタッフの確認後、公開されます。"
 msgstr "Your comment will be published after staff review."
 
 #: src/app/(admin)/admin/page.tsx:77
-#: src/app/(public)/rallies/[id]/page.tsx:176
+#: src/app/(public)/rallies/[id]/page.tsx:177
 #: src/components/admin/map-editor/PlaceList.tsx:131
 #: src/components/admin/PlaceTable.tsx:138
 #: src/components/JourneyFacts.tsx:27
@@ -2434,11 +2435,11 @@ msgid "スタンプの履歴を読み込めませんでした。"
 msgstr "Could not load your stamp history."
 
 #. placeholder {0}: c.publishedStampPlaceCount
-#: src/components/admin/RallyMemberPicker.tsx:88
+#: src/components/admin/RallyMemberPicker.tsx:95
 msgid "スタンプの経由地 {0}"
 msgstr "{0} stamp waypoints"
 
-#: src/app/(public)/rallies/[id]/page.tsx:142
+#: src/app/(public)/rallies/[id]/page.tsx:143
 #: src/components/RallyViews.tsx:199
 msgid "スタンプの進み具合"
 msgstr "Stamp progress"
@@ -2503,7 +2504,7 @@ msgstr "Stamp collected!"
 msgid "スタンプを押す"
 msgstr "Stamp here"
 
-#: src/components/admin/RallyMemberPicker.tsx:48
+#: src/components/admin/RallyMemberPicker.tsx:55
 msgid "スタンプを押せる経由地がまだありません。コースの画面で経由地を作ってください。"
 msgstr "There are no stamp waypoints yet. Create waypoints on a course first."
 
@@ -2619,7 +2620,7 @@ msgstr "Make all points smooth curves (click again to switch back to corners)"
 msgid "すべて削除"
 msgstr "Clear all"
 
-#: src/components/admin/RallyMemberPicker.tsx:42
+#: src/components/admin/RallyMemberPicker.tsx:49
 msgid "すべて外す"
 msgstr "Clear all"
 
@@ -2642,11 +2643,11 @@ msgstr "See all ({0} places)"
 
 #: src/components/admin/CommentInbox.tsx:128
 #: src/components/admin/FuriganaOverview.tsx:196
-#: src/components/admin/RallyMemberPicker.tsx:39
+#: src/components/admin/RallyMemberPicker.tsx:46
 msgid "すべて選ぶ"
 msgstr "Select all"
 
-#: src/components/admin/RouteEditor.tsx:412
+#: src/components/admin/RouteEditor.tsx:422
 msgid "すべて非公開にする"
 msgstr "Unpublish all"
 
@@ -2701,7 +2702,7 @@ msgstr "More posts"
 msgid "ダーク"
 msgstr "Dark"
 
-#: src/components/admin/PhotoLibrary.tsx:155
+#: src/components/admin/PhotoLibrary.tsx:158
 msgid "タイル"
 msgstr "Tiles"
 
@@ -2758,7 +2759,7 @@ msgid "つぎへ"
 msgstr "Next"
 
 #: src/components/admin/RallyCreate.tsx:72
-#: src/components/admin/RallyEditor.tsx:171
+#: src/components/admin/RallyEditor.tsx:193
 msgid "つくり方"
 msgstr "How it is made"
 
@@ -2766,27 +2767,27 @@ msgstr "How it is made"
 msgid "つくり方は、あとからラリーの画面で変えられます。"
 msgstr "You can change this later on the rally's own page."
 
-#: src/components/admin/RallyEditor.tsx:100
+#: src/components/admin/RallyEditor.tsx:111
 msgid "つくり方を変えました。"
 msgstr "The way it is made was changed."
 
-#: src/components/admin/RallyEditor.tsx:97
+#: src/components/admin/RallyEditor.tsx:108
 msgid "つくり方を変えます。いまの中身は外れ、えらんだものが入ります。{unfinished}よろしいですか？"
 msgstr "This changes how it is made. The current contents come out and the ones you chose go in. {unfinished}Continue?"
 
-#: src/components/admin/RallyEditor.tsx:97
+#: src/components/admin/RallyEditor.tsx:108
 msgid "つくり方を変えますか？"
 msgstr "Change how it is made?"
 
-#: src/components/admin/RallyEditor.tsx:188
+#: src/components/admin/RallyEditor.tsx:210
 msgid "つくり方を変える"
 msgstr "Change how it is made"
 
-#: src/components/admin/RallyEditor.tsx:199
+#: src/components/admin/RallyEditor.tsx:221
 msgid "つくり方を変える…"
 msgstr "Change how it is made…"
 
-#: src/app/(public)/rallies/[id]/page.tsx:151
+#: src/app/(public)/rallies/[id]/page.tsx:152
 msgid "つづきをはじめる"
 msgstr "Continue"
 
@@ -3231,7 +3232,7 @@ msgstr "Furigana"
 
 #: src/components/admin/PageTextEditor.tsx:135
 #: src/components/admin/PreviewFrame.tsx:32
-#: src/components/admin/RouteEditor.tsx:168
+#: src/components/admin/RouteEditor.tsx:169
 msgid "プレビュー"
 msgstr "Preview"
 
@@ -3468,7 +3469,7 @@ msgstr "No waypoints yet. Use “+ Add a row” to put waypoints in the table."
 msgid "まだスタンプがありません。"
 msgstr "No stamps yet."
 
-#: src/app/(public)/rallies/[id]/page.tsx:143
+#: src/app/(public)/rallies/[id]/page.tsx:144
 #: src/components/landing/HomeProgress.tsx:53
 #: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
@@ -3487,7 +3488,7 @@ msgstr "or"
 msgid "まだ保存していません。"
 msgstr "Not saved yet."
 
-#: src/components/admin/PhotoLibrary.tsx:169
+#: src/components/admin/PhotoLibrary.tsx:172
 msgid "まだ写真がありません。"
 msgstr "There are no photos yet."
 
@@ -3574,7 +3575,7 @@ msgstr "Main menu"
 msgid "メイン写真"
 msgstr "Main photo"
 
-#: src/app/(public)/rallies/[id]/page.tsx:161
+#: src/app/(public)/rallies/[id]/page.tsx:162
 msgid "めぐる場所"
 msgstr "Places to visit"
 
@@ -3656,7 +3657,7 @@ msgid "もどる"
 msgstr "Back"
 
 #: src/components/admin/PublishedEditDialog.tsx:63
-#: src/components/admin/RallyEditor.tsx:191
+#: src/components/admin/RallyEditor.tsx:213
 #: src/components/auth/ReauthDialog.tsx:101
 #: src/components/auth/ReauthDialog.tsx:123
 #: src/components/LoadingOverlay.tsx:26
@@ -3713,7 +3714,7 @@ msgid "ライト"
 msgstr "Light"
 
 #: src/app/(admin)/admin/rallies/page.tsx:23
-#: src/app/(public)/rallies/[id]/page.tsx:95
+#: src/app/(public)/rallies/[id]/page.tsx:96
 #: src/app/(public)/rallies/page.tsx:21
 #: src/app/(public)/rallies/page.tsx:37
 #: src/components/admin/AdminNav.tsx:75
@@ -3729,11 +3730,11 @@ msgstr "Rallies (admin)"
 msgid "ラリーがまだありません。「新しいラリー」から作ってください。"
 msgstr "There are no rallies yet. Create one with \"New rally\"."
 
-#: src/components/admin/RallyEditor.tsx:163
+#: src/components/admin/RallyEditor.tsx:176
 msgid "ラリーに入るコース"
 msgstr "Courses in this rally"
 
-#: src/components/admin/RallyEditor.tsx:163
+#: src/components/admin/RallyEditor.tsx:176
 msgid "ラリーに入る経由地"
 msgstr "Stamp waypoints in this rally"
 
@@ -3749,20 +3750,20 @@ msgstr "Stamp waypoints to put in the rally"
 msgid "ラリーの一覧"
 msgstr "All rallies"
 
-#: src/components/admin/RallyMemberPicker.tsx:98
+#: src/components/admin/RallyMemberPicker.tsx:105
 msgid "ラリーの中の順番"
 msgstr "Order in the rally"
 
-#: src/components/admin/RallyEditor.tsx:166
+#: src/components/admin/RallyEditor.tsx:188
 msgid "ラリーの中身を保存"
 msgstr "Save what is in the rally"
 
-#: src/components/admin/RallyEditor.tsx:90
+#: src/components/admin/RallyEditor.tsx:97
 msgid "ラリーの中身を保存しました。"
 msgstr "What is in the rally was saved."
 
 #: src/components/admin/RallyCreate.tsx:81
-#: src/components/admin/RallyEditor.tsx:145
+#: src/components/admin/RallyEditor.tsx:158
 msgid "ラリーの名前"
 msgstr "Rally name"
 
@@ -3784,7 +3785,7 @@ msgstr "The rallies are not ready yet."
 msgid "ラリーをさがす"
 msgstr "Find a rally"
 
-#: src/components/admin/RallyEditor.tsx:206
+#: src/components/admin/RallyEditor.tsx:228
 msgid "ラリーを削除しても、スタンプやコースの達成は消えません。このラリーの達成記録だけが消えます。"
 msgstr "Deleting a rally keeps visitors' stamps and finished courses. Only the completion records of this rally are removed."
 
@@ -3811,7 +3812,7 @@ msgstr "Rally completions"
 msgid "ラリーを達成した人と回数です。同じ人が二つのラリーを達成すると、2と数えます。"
 msgstr "Rallies finished, counted per person and rally: someone who finishes two rallies counts as 2."
 
-#: src/app/(admin)/admin/rallies/[id]/page.tsx:52
+#: src/app/(admin)/admin/rallies/[id]/page.tsx:54
 #: src/app/(admin)/admin/rallies/new/page.tsx:36
 msgid "ラリー一覧にもどる"
 msgstr "Back to the rallies"
@@ -3872,7 +3873,7 @@ msgstr "Import route & elevation"
 msgid "ルートに沿わせる機能は現在利用できません。管理者にルート案内サービスの設定を依頼してください（手動での描画は可能です）。"
 msgstr "Snap-to-trail is currently unavailable. Ask an adminstrator to configure the routing service (you can still draw lines manually)."
 
-#: src/components/admin/RouteEditor.tsx:206
+#: src/components/admin/RouteEditor.tsx:207
 msgid "ルートの標高から自動計算されます（ここでは編集できません）。"
 msgstr "Calculated automatically from route elevation (read-only here)."
 
@@ -3920,7 +3921,7 @@ msgstr "The routing service was unavailable, so the route was built from GSI map
 msgid "ルート線がまだありません。"
 msgstr "No route line yet."
 
-#: src/components/admin/RouteEditor.tsx:203
+#: src/components/admin/RouteEditor.tsx:204
 msgid "ルート線から自動計算されます（ここでは編集できません）。"
 msgstr "Calculated automatically from the route line (read-only here)."
 
@@ -3928,11 +3929,11 @@ msgstr "Calculated automatically from the route line (read-only here)."
 msgid "ルート線をクリックすると区間を選択できます。ピンをドラッグすると経由地を移動できます。"
 msgstr "Click the route line to select a leg, or drag pins to move waypoints."
 
-#: src/components/admin/RouteEditor.tsx:206
+#: src/components/admin/RouteEditor.tsx:207
 msgid "ルート線を引くと標高から自動で入力されます。"
 msgstr "Filled automatically from elevation once a route line is drawn."
 
-#: src/components/admin/RouteEditor.tsx:203
+#: src/components/admin/RouteEditor.tsx:204
 msgid "ルート線を引くと自動で入力されます。"
 msgstr "Filled automatically once a route line is drawn."
 
@@ -4041,7 +4042,7 @@ msgstr "Pause behavior"
 msgid "一時的なエラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr "Something went wrong. Please wait a moment and try again."
 
-#: src/components/admin/PhotoLibrary.tsx:155
+#: src/components/admin/PhotoLibrary.tsx:158
 msgid "一覧"
 msgstr "List"
 
@@ -4058,7 +4059,11 @@ msgstr "Back to the list"
 msgid "一部の地点で標高を取得できませんでした。"
 msgstr "Elevation unavailable for some points."
 
-#: src/components/admin/RouteEditor.tsx:289
+#: src/components/admin/RallyMemberPicker.tsx:127
+msgid "上と同じ番号にする"
+msgstr "Same number as the one above"
+
+#: src/components/admin/RouteEditor.tsx:299
 msgid "上の一覧に収まらないアクセス情報（乗り換え、時刻、帰路の案内など）を自由に記入できます。"
 msgstr "Add any extra access details not covered above (transfers, timetables, return routes, etc.)."
 
@@ -4097,10 +4102,10 @@ msgstr "Down {down} m"
 #: src/components/admin/one-map/OneMap.tsx:346
 #: src/components/admin/PlaceOrderList.tsx:69
 #: src/components/admin/PlacePanel.tsx:97
-#: src/components/admin/RallyEditor.tsx:124
+#: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
-#: src/components/admin/RallyMemberPicker.tsx:72
+#: src/components/admin/RallyMemberPicker.tsx:79
 #: src/components/admin/RouteTable.tsx:43
 msgid "下書き"
 msgstr "Draft"
@@ -4109,7 +4114,7 @@ msgstr "Draft"
 msgid "下書きとして作る"
 msgstr "Create as a draft"
 
-#: src/components/admin/RallyEditor.tsx:168
+#: src/components/admin/RallyEditor.tsx:190
 msgid "下書きの経由地は、公開されるまで数に入りません。スタンプの記録は変わりません。"
 msgstr "Draft waypoints do not count until they are published. Visitors' stamps are not changed."
 
@@ -4129,7 +4134,7 @@ msgstr "Combine both (recommended)"
 msgid "並べかえ"
 msgstr "Sort"
 
-#: src/components/admin/PhotoLibrary.tsx:136
+#: src/components/admin/PhotoLibrary.tsx:139
 msgid "並べ方"
 msgstr "Sort by"
 
@@ -4365,11 +4370,13 @@ msgstr "Create"
 msgid "使える写真は見つかりませんでした。"
 msgstr "No usable photos were found."
 
+#: src/components/admin/PhotoLibrary.tsx:302
 #: src/components/admin/PhotoListEditor.tsx:81
-#: src/components/admin/RouteEditor.tsx:242
+#: src/components/admin/RouteEditor.tsx:252
 msgid "例：山田太郎, CC BY-SA 4.0"
 msgstr "e.g., Taro Yamada, CC BY-SA 4.0"
 
+#: src/components/admin/PhotoLibrary.tsx:296
 #: src/components/admin/PhotoListEditor.tsx:75
 msgid "例：本殿"
 msgstr "e.g. Main hall"
@@ -4382,7 +4389,7 @@ msgstr "e.g. Closed on public holidays / last order 30 minutes before closing"
 msgid "例：臥薪嘗胆"
 msgstr "e.g. 臥薪嘗胆"
 
-#: src/components/admin/RouteEditor.tsx:237
+#: src/components/admin/RouteEditor.tsx:247
 msgid "例：金剛山の山頂"
 msgstr "e.g., Summit of Mt. Kongo"
 
@@ -4407,11 +4414,11 @@ msgstr "Open the saved map"
 msgid "保存していない変更があります"
 msgstr "You have unsaved changes"
 
-#: src/components/admin/RallyEditor.tsx:139
+#: src/components/admin/RallyEditor.tsx:152
 msgid "保存していない変更があります。先に保存してから公開を切りかえてください。"
 msgstr "There are unsaved changes. Save them before publishing or unpublishing."
 
-#: src/components/admin/RallyEditor.tsx:194
+#: src/components/admin/RallyEditor.tsx:216
 msgid "保存していない変更があります。先に保存してください。"
 msgstr "There are unsaved changes. Save them first."
 
@@ -4432,7 +4439,8 @@ msgstr "Save and next"
 #: src/components/admin/AdminItemForm.tsx:131
 #: src/components/admin/GoalsForm.tsx:28
 #: src/components/admin/HomeSectionsForm.tsx:39
-#: src/components/admin/RallyEditor.tsx:75
+#: src/components/admin/PhotoLibrary.tsx:284
+#: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
 #: src/components/ProfileSettings.tsx:216
 #: src/components/settings/PrefsForm.tsx:74
@@ -4550,8 +4558,9 @@ msgstr "Pause duration (sec)"
 msgid "元に戻す"
 msgstr "Undo"
 
+#: src/components/admin/PhotoLibrary.tsx:304
 #: src/components/admin/PhotoListEditor.tsx:68
-#: src/components/admin/PhotoListEditor.tsx:143
+#: src/components/admin/PhotoListEditor.tsx:144
 msgid "元のページ"
 msgstr "Original page"
 
@@ -4591,7 +4600,7 @@ msgstr "The first photo is the main one (shown on the map and in lists). The oth
 msgid "入れる"
 msgstr "Insert"
 
-#: src/components/admin/RouteEditor.tsx:184
+#: src/components/admin/RouteEditor.tsx:185
 msgid "入力した漢字の上にふりがなが小さく表示されます（ひらがな）。"
 msgstr "Displayed in small hiragana above the kanji in the course name."
 
@@ -4660,7 +4669,7 @@ msgstr "The courses will be displayed here as soon as they are published."
 msgid "公開され次第、ここにスポット一覧が表示されます。"
 msgstr "A list of spots will be displayed here as soon as they are published."
 
-#: src/components/admin/RallyEditor.tsx:81
+#: src/components/admin/RallyEditor.tsx:88
 #: src/components/admin/usePlaceSave.ts:54
 msgid "公開しました。"
 msgstr "Published."
@@ -4668,7 +4677,7 @@ msgstr "Published."
 #: src/components/admin/CommentInbox.tsx:135
 #: src/components/admin/CommentInbox.tsx:173
 #: src/components/admin/PlacePanel.tsx:285
-#: src/components/admin/RallyEditor.tsx:131
+#: src/components/admin/RallyEditor.tsx:144
 msgid "公開する"
 msgstr "Publish"
 
@@ -4689,7 +4698,7 @@ msgstr "You can publish it from the rally's page once it is created."
 msgid "公開まであと{0}項目"
 msgstr "{0} left to publish"
 
-#: src/components/admin/RallyEditor.tsx:81
+#: src/components/admin/RallyEditor.tsx:88
 #: src/components/admin/usePlaceSave.ts:54
 msgid "公開をやめました。"
 msgstr "Unpublished."
@@ -4698,7 +4707,7 @@ msgstr "Unpublished."
 msgid "公開をやめますか？"
 msgstr "Unpublish these?"
 
-#: src/components/admin/RallyEditor.tsx:131
+#: src/components/admin/RallyEditor.tsx:144
 #: src/components/admin/useRouteDraft.ts:336
 msgid "公開をやめる"
 msgstr "Unpublish"
@@ -4709,7 +4718,7 @@ msgstr "Unpublish"
 #: src/components/admin/map-editor/PlaceList.tsx:137
 #: src/components/admin/PlaceOrderList.tsx:69
 #: src/components/admin/PlacePanel.tsx:97
-#: src/components/admin/RallyEditor.tsx:124
+#: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
 #: src/components/admin/RouteTable.tsx:43
@@ -4724,11 +4733,11 @@ msgstr "Unpublish all {count} published waypoints? The course stays in the list 
 msgid "公開中のスタンプの経由地"
 msgstr "Published stamp waypoints"
 
-#: src/components/admin/RallyMemberPicker.tsx:88
+#: src/components/admin/RallyMemberPicker.tsx:95
 msgid "公開中のスタンプの経由地なし（達成できません）"
 msgstr "No published stamp waypoints (cannot be finished)"
 
-#: src/components/admin/RallyEditor.tsx:195
+#: src/components/admin/RallyEditor.tsx:217
 msgid "公開中のラリーは、からにできません。1つ以上えらんでください。"
 msgstr "A published rally cannot be left empty. Choose at least one."
 
@@ -4749,7 +4758,7 @@ msgstr "A published waypoint cannot be deleted. Unpublish it first."
 msgid "公開中の経由地は削除できません。編集すると下書きに戻ります。"
 msgstr "A published waypoint cannot be deleted. Editing it turns it back into a draft."
 
-#: src/components/admin/RouteEditor.tsx:414
+#: src/components/admin/RouteEditor.tsx:424
 msgid "公開中の経由地をすべて下書きに戻します。コースは「準備中」として一覧に残ります。"
 msgstr "Reverts all published waypoints to draft. The course remains in the list as \"Coming soon\"."
 
@@ -4761,7 +4770,7 @@ msgstr "Unpublish this waypoint before deleting it."
 msgid "公開中の経由地を編集します"
 msgstr "Editing a published waypoint"
 
-#: src/components/admin/RouteEditor.tsx:421
+#: src/components/admin/RouteEditor.tsx:431
 msgid "公開前チェック"
 msgstr "Pre-Publish Checklist"
 
@@ -4844,7 +4853,7 @@ msgstr "Highest {highest}m"
 #: src/components/admin/BlockEditor.tsx:505
 #: src/components/admin/map-editor/MapEditor.tsx:1156
 #: src/components/admin/PlacePanel.tsx:135
-#: src/components/admin/RouteEditor.tsx:232
+#: src/components/admin/RouteEditor.tsx:233
 #: src/components/admin/SiteSettingsForm.tsx:46
 #: src/components/admin/useChecklistLabels.ts:19
 #: src/components/landing/HeroSlides.tsx:68
@@ -4880,7 +4889,7 @@ msgid "写真「{0}」は入りませんでした（{1}）"
 msgstr "Photo “{0}” was not added ({1})"
 
 #: src/components/admin/PlacePanel.tsx:143
-#: src/components/admin/RouteEditor.tsx:247
+#: src/components/admin/RouteEditor.tsx:257
 msgid "写真URLは https:// で始まる形式で入力してください。"
 msgstr "Photo URLs must start with https://."
 
@@ -4892,11 +4901,11 @@ msgstr "No photo"
 msgid "写真と文章の一部は、"
 msgstr "Some of the photos and text are from the "
 
-#: src/components/admin/RouteEditor.tsx:238
+#: src/components/admin/RouteEditor.tsx:248
 msgid "写真のタイトル（英語）"
 msgstr "Photo caption (English)"
 
-#: src/components/admin/RouteEditor.tsx:235
+#: src/components/admin/RouteEditor.tsx:245
 msgid "写真のタイトル（被写体）"
 msgstr "Photo caption (subject)"
 
@@ -4904,7 +4913,7 @@ msgstr "Photo caption (subject)"
 msgid "写真の上の言葉"
 msgstr "Words over the photo"
 
-#: src/components/admin/RouteEditor.tsx:241
+#: src/components/admin/RouteEditor.tsx:251
 msgid "写真の上下に ℹ︎ アイコン付きで表示されます。左に撮影者やライセンス、右に掲載元ページのURL（任意）を入力してください。"
 msgstr "Shown with an ℹ︎ icon on or below the photo. Enter the photographer and license on the left, and the source page URL (optional) on the right."
 
@@ -4939,7 +4948,7 @@ msgstr "No photo yet"
 msgid "写真は、まだありません。"
 msgstr "There are no photos yet."
 
-#: src/components/admin/PhotoListEditor.tsx:129
+#: src/components/admin/PhotoListEditor.tsx:130
 msgid "写真は{MAX_PHOTOS}枚までです。"
 msgstr "Up to {MAX_PHOTOS} photos."
 
@@ -4947,15 +4956,15 @@ msgstr "Up to {MAX_PHOTOS} photos."
 msgid "写真はまだありません"
 msgstr "No photo yet"
 
-#: src/components/admin/PhotoLibrary.tsx:125
+#: src/components/admin/PhotoLibrary.tsx:128
 msgid "写真ライブラリ"
 msgstr "Photo library"
 
-#: src/components/admin/PhotoUpload.tsx:108
+#: src/components/admin/PhotoUpload.tsx:110
 msgid "写真をアップロード"
 msgstr "Upload a photo"
 
-#: src/components/admin/PhotoUpload.tsx:108
+#: src/components/admin/PhotoUpload.tsx:110
 msgid "写真をアップロード（まとめて選べます）"
 msgstr "Upload photos (choose several at once)"
 
@@ -4975,11 +4984,11 @@ msgstr "Could not reach the photo search. Please try again in a moment."
 msgid "写真を消す"
 msgstr "Remove photo"
 
-#: src/components/admin/PhotoLibrary.tsx:227
+#: src/components/admin/PhotoLibrary.tsx:238
 msgid "写真を選んでください。"
 msgstr "Choose a photo."
 
-#: src/components/admin/RouteEditor.tsx:412
+#: src/components/admin/RouteEditor.tsx:422
 msgid "処理中…"
 msgstr "Processing…"
 
@@ -4993,6 +5002,7 @@ msgstr "Before you go"
 msgid "出かける前に公式サイトで最新情報を確認してください。"
 msgstr "Check the official website for the latest updates before heading out."
 
+#: src/components/admin/PhotoLibrary.tsx:300
 #: src/components/admin/PhotoListEditor.tsx:79
 msgid "出どころ（撮った人、使用条件）"
 msgstr "Credit (who took it, terms of use)"
@@ -5006,8 +5016,8 @@ msgid "出どころの文字"
 msgstr "Credit text"
 
 #: src/components/admin/PlacePanel.tsx:113
-#: src/components/admin/RouteEditor.tsx:291
-#: src/components/admin/RouteEditor.tsx:292
+#: src/components/admin/RouteEditor.tsx:301
+#: src/components/admin/RouteEditor.tsx:302
 #: src/components/RouteView.tsx:224
 #: src/components/SpotText.tsx:51
 msgid "出典"
@@ -5031,7 +5041,7 @@ msgid "出発点"
 msgstr "Start"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1209
-#: src/components/admin/RouteEditor.tsx:210
+#: src/components/admin/RouteEditor.tsx:211
 msgid "分"
 msgstr "min"
 
@@ -5136,7 +5146,7 @@ msgstr "Restricted"
 #: src/components/admin/PlacePanel.tsx:128
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
-#: src/components/admin/RallyEditor.tsx:205
+#: src/components/admin/RallyEditor.tsx:227
 #: src/components/OfflinePack.tsx:120
 msgid "削除"
 msgstr "Delete"
@@ -5158,8 +5168,8 @@ msgstr "Deleted."
 #: src/components/admin/AdminListTable.tsx:163
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
-#: src/components/admin/RallyEditor.tsx:111
-#: src/components/admin/RouteEditor.tsx:91
+#: src/components/admin/RallyEditor.tsx:124
+#: src/components/admin/RouteEditor.tsx:92
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除しますか？"
 msgstr "Delete this?"
@@ -5170,8 +5180,8 @@ msgstr "Delete this?"
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/FuriganaWords.tsx:65
-#: src/components/admin/RallyEditor.tsx:111
-#: src/components/admin/RouteEditor.tsx:91
+#: src/components/admin/RallyEditor.tsx:124
+#: src/components/admin/RouteEditor.tsx:92
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除する"
 msgstr "Delete"
@@ -5233,7 +5243,7 @@ msgstr "Previous post"
 #: src/app/(public)/blog/page.tsx:92
 #: src/components/admin/CommentInbox.tsx:209
 #: src/components/admin/PhotoListEditor.tsx:83
-#: src/components/admin/RallyMemberPicker.tsx:110
+#: src/components/admin/RallyMemberPicker.tsx:133
 #: src/components/Pager.tsx:21
 msgid "前へ"
 msgstr "Earlier"
@@ -5267,13 +5277,13 @@ msgid "動きなし"
 msgstr "No motion"
 
 #: src/components/admin/HomeTextFields.tsx:43
-#: src/components/admin/RouteEditor.tsx:250
+#: src/components/admin/RouteEditor.tsx:260
 #: src/components/admin/useChecklistLabels.ts:20
 #: src/components/RouteView.tsx:130
 msgid "動画"
 msgstr "Video"
 
-#: src/components/admin/RouteEditor.tsx:251
+#: src/components/admin/RouteEditor.tsx:261
 msgid "動画URL（YouTube またはアップロード動画）"
 msgstr "Video URL (YouTube or uploaded video)"
 
@@ -5425,7 +5435,7 @@ msgstr "CSV file to import"
 msgid "取り込めなかった場所（{0}件）"
 msgstr "Places that could not be imported ({0})"
 
-#: src/components/admin/PhotoLibrary.tsx:146
+#: src/components/admin/PhotoLibrary.tsx:149
 msgid "古い順"
 msgstr "Oldest first"
 
@@ -5463,14 +5473,15 @@ msgid "同じ番号の行が、前にもあります"
 msgstr "An earlier row has the same number"
 
 #: src/components/admin/AdminListTable.tsx:77
-#: src/components/admin/PhotoLibrary.tsx:175
+#: src/components/admin/PhotoLibrary.tsx:178
 #: src/components/admin/RallyCreate.tsx:80
-#: src/components/admin/RallyEditor.tsx:142
+#: src/components/admin/RallyEditor.tsx:155
 #: src/components/admin/RallyList.tsx:131
 #: src/components/admin/RouteTable.tsx:169
 msgid "名前"
 msgstr "Name"
 
+#: src/components/admin/PhotoLibrary.tsx:293
 #: src/components/admin/PhotoListEditor.tsx:72
 msgid "名前（写っているもの）"
 msgstr "Name (what it shows)"
@@ -5479,12 +5490,13 @@ msgstr "Name (what it shows)"
 msgid "名前（日本語）"
 msgstr "Name (Japanese)"
 
+#: src/components/admin/PhotoLibrary.tsx:297
 #: src/components/admin/PhotoListEditor.tsx:76
 msgid "名前（英語）"
 msgstr "Name (English)"
 
-#: src/components/admin/PhotoLibrary.tsx:134
-#: src/components/admin/PhotoLibrary.tsx:134
+#: src/components/admin/PhotoLibrary.tsx:137
+#: src/components/admin/PhotoLibrary.tsx:137
 msgid "名前でさがす"
 msgstr "Search by name"
 
@@ -5521,7 +5533,7 @@ msgstr "Part of the name"
 msgid "名前やことばの一部を入力"
 msgstr "Type part of a name or word"
 
-#: src/components/admin/RallyEditor.tsx:158
+#: src/components/admin/RallyEditor.tsx:171
 msgid "名前を保存"
 msgstr "Save the name"
 
@@ -5529,7 +5541,7 @@ msgstr "Save the name"
 msgid "名前を変える"
 msgstr "Rename"
 
-#: src/components/admin/PhotoLibrary.tsx:147
+#: src/components/admin/PhotoLibrary.tsx:150
 msgid "名前順"
 msgstr "Name"
 
@@ -5547,7 +5559,7 @@ msgstr "Found {0} named waypoints. Add them to this course?"
 msgid "名称未設定の経由地"
 msgstr "Untitled waypoint"
 
-#: src/components/admin/RouteEditor.tsx:194
+#: src/components/admin/RouteEditor.tsx:195
 msgid "周回（出発地点に戻る）"
 msgstr "Loop (returns to the start)"
 
@@ -5671,7 +5683,7 @@ msgstr "Could not reach the place search service. Please try again later."
 msgid "地図"
 msgstr "Map"
 
-#: src/components/admin/RouteEditor.tsx:300
+#: src/components/admin/RouteEditor.tsx:310
 msgid "地図・ルート"
 msgstr "Map & Route"
 
@@ -5870,7 +5882,7 @@ msgid "地形の陰影"
 msgstr "Terrain shading"
 
 #: src/components/admin/PlacePanel.tsx:106
-#: src/components/admin/RouteEditor.tsx:182
+#: src/components/admin/RouteEditor.tsx:183
 msgid "基本情報"
 msgstr "Basic Info"
 
@@ -5904,7 +5916,7 @@ msgstr "Add from the places directory"
 msgid "場所一覧の場所を、このコースにひもづけます。コースのページに「周辺の場所」として並び、大きな地図にもピンが出ます。変更はすぐに保存されます。"
 msgstr "Links places of the directory to this course. They are listed on the course's page as nearby places and get a pin on the big map. Changes are saved straight away."
 
-#: src/components/admin/RallyEditor.tsx:97
+#: src/components/admin/RallyEditor.tsx:108
 msgid "変える"
 msgstr "Change"
 
@@ -5916,7 +5928,7 @@ msgstr "Change history"
 msgid "変更を捨てますか？"
 msgstr "Discard your changes?"
 
-#: src/components/admin/PhotoField.tsx:47
+#: src/components/admin/PhotoField.tsx:54
 #: src/components/admin/PhotoListEditor.tsx:90
 #: src/components/settings/SsoMethods.tsx:59
 #: src/components/settings/SsoMethods.tsx:95
@@ -5935,7 +5947,7 @@ msgstr "Large"
 msgid "大きい文字"
 msgstr "Large text"
 
-#: src/components/admin/PhotoLibrary.tsx:148
+#: src/components/admin/PhotoLibrary.tsx:151
 msgid "大きい順"
 msgstr "Largest first"
 
@@ -5947,7 +5959,7 @@ msgstr "Sharp right"
 msgid "大きく左"
 msgstr "Sharp left"
 
-#: src/components/admin/RouteEditor.tsx:235
+#: src/components/admin/RouteEditor.tsx:245
 msgid "大きな写真の下にクレジットと一緒に表示されます。"
 msgstr "Shown beneath the main photo alongside its credit."
 
@@ -5959,7 +5971,7 @@ msgstr "Line in large letters"
 msgid "大切な操作なので、もう一度、確認します。"
 msgstr "This is an important action, so we confirm it is you once more."
 
-#: src/app/layout.tsx:41
+#: src/app/layout.tsx:42
 msgid "大阪・和歌山・奈良にまたがる、葛城修験の山の古道を歩くための道案内とスタンプラリーです。"
 msgstr "A trail guide and stamp rally for the ancient mountain paths of Katsuragi Shugen, across Osaka, Wakayama and Nara."
 
@@ -6012,7 +6024,7 @@ msgid "季節営業"
 msgstr "Seasonal"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1136
-#: src/components/admin/RouteEditor.tsx:436
+#: src/components/admin/RouteEditor.tsx:446
 msgid "完了"
 msgstr "Done"
 
@@ -6066,7 +6078,7 @@ msgstr "Introductory text and step-by-step instructions"
 msgid "小さい"
 msgstr "Small"
 
-#: src/components/admin/PhotoLibrary.tsx:149
+#: src/components/admin/PhotoLibrary.tsx:152
 msgid "小さい順"
 msgstr "Smallest first"
 
@@ -6149,7 +6161,7 @@ msgstr "En no Ozunu (En no Gyoja)"
 msgid "往復"
 msgstr "Out and back"
 
-#: src/components/admin/RouteEditor.tsx:195
+#: src/components/admin/RouteEditor.tsx:196
 msgid "往復（同じルートを戻る）"
 msgstr "Out and back (same trail both ways)"
 
@@ -6158,7 +6170,7 @@ msgid "後ろ"
 msgstr "Behind"
 
 #: src/components/admin/PhotoListEditor.tsx:86
-#: src/components/admin/RallyMemberPicker.tsx:113
+#: src/components/admin/RallyMemberPicker.tsx:136
 msgid "後ろへ"
 msgstr "Later"
 
@@ -6178,12 +6190,12 @@ msgstr "Finding walking route…"
 msgid "徒歩ルートを見る"
 msgstr "View walking route"
 
-#: src/components/admin/RouteEditor.tsx:209
+#: src/components/admin/RouteEditor.tsx:210
 #: src/components/SpotStats.tsx:35
 msgid "徒歩時間"
 msgstr "Walking time"
 
-#: src/components/admin/RouteEditor.tsx:284
+#: src/components/admin/RouteEditor.tsx:294
 msgid "徒歩案内の距離上限"
 msgstr "Transit guidance threshold"
 
@@ -6205,7 +6217,7 @@ msgstr "Required: {0}"
 msgid "必須"
 msgstr "Required"
 
-#: src/components/admin/RouteEditor.tsx:425
+#: src/components/admin/RouteEditor.tsx:435
 msgid "必須項目"
 msgstr "Required"
 
@@ -6218,6 +6230,10 @@ msgstr "Steep climbs and descents, and some places that are hard to follow. Some
 msgid "性別"
 msgstr "Gender"
 
+#: src/components/admin/PhotoLibrary.tsx:309
+msgid "情報を保存"
+msgstr "Save details"
+
 #: src/components/admin/CourseMapEditor.tsx:102
 msgid "情報源を入力しないと、確認済みとして保存できません。"
 msgstr "Enter a source before saving the line as verified."
@@ -6226,7 +6242,7 @@ msgstr "Enter a source before saving the line as verified."
 msgid "戻りルートを追加"
 msgstr "Add return leg"
 
-#: src/components/admin/RouteEditor.tsx:340
+#: src/components/admin/RouteEditor.tsx:350
 msgid "戻り用の経由地を別に作成する必要はありません。利用者にはスタートとゴールの両方にこのスポットが表示されます。"
 msgstr "No need to add a separate return waypoint. Visitors will see this spot as both the start and the goal."
 
@@ -6266,15 +6282,15 @@ msgstr "Estimated walking times from the previous spot (excluding breaks). Actua
 msgid "手で決める"
 msgstr "Set by hand"
 
-#: src/components/admin/RouteEditor.tsx:203
+#: src/components/admin/RouteEditor.tsx:204
 msgid "手動入力（空にするとルート線から自動計算）"
 msgstr "Manual override (clear to auto-calculate from the route line)"
 
-#: src/components/admin/RouteEditor.tsx:206
+#: src/components/admin/RouteEditor.tsx:207
 msgid "手動入力（空にすると標高から自動計算）"
 msgstr "Manual override (clear to auto-calculate from elevation)"
 
-#: src/components/admin/RouteEditor.tsx:209
+#: src/components/admin/RouteEditor.tsx:210
 msgid "手動入力（空にすると距離と獲得標高から自動計算）"
 msgstr "Manual override (clear to auto-calculate from distance and elevation gain)"
 
@@ -6362,7 +6378,7 @@ msgstr "Searching…"
 msgid "探す"
 msgstr "Search"
 
-#: src/components/admin/RouteEditor.tsx:426
+#: src/components/admin/RouteEditor.tsx:436
 msgid "推奨項目"
 msgstr "Recommended"
 
@@ -6468,7 +6484,7 @@ msgid "新しい言葉はありませんでした。"
 msgstr "No new words."
 
 #: src/components/admin/AdminListTable.tsx:412
-#: src/components/admin/PhotoLibrary.tsx:145
+#: src/components/admin/PhotoLibrary.tsx:148
 msgid "新しい順"
 msgstr "Newest first"
 
@@ -6480,7 +6496,7 @@ msgstr "To create a new custom page, go to \"Posts & Pages\" and set the type to
 msgid "新しく作るには、名前（日本語）が必要です"
 msgstr "A Japanese name is needed to create a new one"
 
-#: src/components/admin/RouteEditor.tsx:141
+#: src/components/admin/RouteEditor.tsx:142
 msgid "新規コース"
 msgstr "New course"
 
@@ -6511,7 +6527,7 @@ msgstr "Daily numbers"
 msgid "日ごとの数の推移"
 msgstr "Daily numbers over the period"
 
-#: src/components/admin/PhotoLibrary.tsx:176
+#: src/components/admin/PhotoLibrary.tsx:179
 msgid "日付"
 msgstr "Date"
 
@@ -6539,7 +6555,7 @@ msgstr "Elsewhere in Japan"
 msgid "日本語"
 msgstr "Japanese"
 
-#: src/components/admin/RouteEditor.tsx:187
+#: src/components/admin/RouteEditor.tsx:188
 msgid "日本語のコース名を入力してください。"
 msgstr "Enter a Japanese course name."
 
@@ -6649,7 +6665,7 @@ msgstr "Unsaved"
 msgid "未保存の変更があります。"
 msgstr "Unsaved changes"
 
-#: src/components/admin/RouteEditor.tsx:422
+#: src/components/admin/RouteEditor.tsx:432
 msgid "未保存の変更も含めてチェックしています。"
 msgstr "Includes unsaved changes in this check."
 
@@ -6670,7 +6686,7 @@ msgstr "If left blank, visitors will see \"Worshipped from [waypoint]\" when a v
 msgid "未回答"
 msgstr "Not answered"
 
-#: src/components/admin/RouteEditor.tsx:436
+#: src/components/admin/RouteEditor.tsx:446
 msgid "未完了"
 msgstr "Pending"
 
@@ -6696,7 +6712,7 @@ msgid "未送信のスタンプが{0}件あります。このアカウントに�
 msgstr "You have {0, plural, one {# unsent stamp} other {# unsent stamps}}. This account already has {1, plural, one {# stamp} other {# stamps}}. Send pending stamps to this account?"
 
 #: src/components/admin/MunicipalitiesField.tsx:65
-#: src/components/admin/RouteEditor.tsx:192
+#: src/components/admin/RouteEditor.tsx:193
 msgid "未選択"
 msgstr "Not selected"
 
@@ -6728,11 +6744,11 @@ msgstr "Text"
 msgid "本文で使われていません"
 msgstr "Not used in the text"
 
-#: src/components/admin/RouteEditor.tsx:293
+#: src/components/admin/RouteEditor.tsx:303
 msgid "本文の参考資料や確認した公式サイトを記載します。コース詳細ページの下部に表示されます。"
 msgstr "List reference materials or official sites verified for this text. Displayed at the bottom of the course page."
 
-#: src/app/layout.tsx:72
+#: src/app/layout.tsx:74
 msgid "本文へ移動"
 msgstr "Skip to main content"
 
@@ -6925,8 +6941,8 @@ msgid "歴史"
 msgstr "History"
 
 #: src/components/admin/PlacePanel.tsx:112
-#: src/components/admin/RouteEditor.tsx:280
-#: src/components/admin/RouteEditor.tsx:281
+#: src/components/admin/RouteEditor.tsx:290
+#: src/components/admin/RouteEditor.tsx:291
 #: src/components/admin/useChecklistLabels.ts:17
 #: src/components/RouteView.tsx:208
 #: src/components/SpotText.tsx:35
@@ -7017,7 +7033,7 @@ msgstr "Pale"
 msgid "港・フェリー乗り場"
 msgstr "Port or ferry"
 
-#: src/app/(public)/rallies/[id]/page.tsx:109
+#: src/app/(public)/rallies/[id]/page.tsx:110
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
@@ -7067,7 +7083,7 @@ msgstr "Delete points (E)"
 msgid "点を追加"
 msgstr "Add points"
 
-#: src/components/admin/RouteEditor.tsx:193
+#: src/components/admin/RouteEditor.tsx:194
 msgid "片道（別地点がゴール）"
 msgstr "One-way (ends at a different spot)"
 
@@ -7108,7 +7124,7 @@ msgstr "Your collected stamps will be kept."
 msgid "獲得日時：{when}"
 msgstr "Collected: {when}"
 
-#: src/components/admin/RouteEditor.tsx:206
+#: src/components/admin/RouteEditor.tsx:207
 msgid "獲得標高（登り）"
 msgstr "Elevation gain"
 
@@ -7146,7 +7162,7 @@ msgstr "Current destination"
 msgid "現在はスタンプを押せません。"
 msgstr "Stamp cannot be collected here right now."
 
-#: src/components/admin/RouteEditor.tsx:284
+#: src/components/admin/RouteEditor.tsx:294
 msgid "現在地がコースからこの距離以上離れている場合、徒歩ではなく電車・バスでのアクセスを案内します（未入力時は 5 km）。"
 msgstr "When the visitor is farther than this distance from the course, navigation suggests train or bus access instead of walking (default: 5 km)."
 
@@ -7706,11 +7722,11 @@ msgstr "Waypoint ({0})"
 #. placeholder {0}: draft.places.length
 #. placeholder {0}: places.length
 #: src/components/admin/map-editor/PlaceList.tsx:70
-#: src/components/admin/RouteEditor.tsx:316
+#: src/components/admin/RouteEditor.tsx:326
 msgid "経由地（{0}か所）"
 msgstr "Waypoints ({0})"
 
-#: src/components/admin/RouteEditor.tsx:354
+#: src/components/admin/RouteEditor.tsx:364
 msgid "経由地がまだありません。"
 msgstr "No waypoints yet."
 
@@ -7718,7 +7734,7 @@ msgstr "No waypoints yet."
 msgid "経由地がまだありません。「経由地を追加」ツールで地図上に配置できます。"
 msgstr "No waypoints yet. Use the \"Add waypoint\" tool to place them on the map."
 
-#: src/components/admin/RouteEditor.tsx:457
+#: src/components/admin/RouteEditor.tsx:467
 msgid "経由地が残っているコースは削除できません。"
 msgstr "Remove all waypoints before deleting this course."
 
@@ -7726,7 +7742,7 @@ msgstr "Remove all waypoints before deleting this course."
 msgid "経由地が残っているコースは削除できません。先に経由地を削除してください。"
 msgstr "Can't delete a route that still has stops. Please remove the stops first."
 
-#: src/components/admin/RallyEditor.tsx:135
+#: src/components/admin/RallyEditor.tsx:148
 msgid "経由地でつくったラリー：えらんだ経由地のスタンプを全部押すと達成。"
 msgstr "A rally of waypoints: complete when every chosen stamp waypoint is stamped."
 
@@ -7897,7 +7913,7 @@ msgstr "Edit and return to draft"
 msgid "編集する内容"
 msgstr "What to edit"
 
-#: src/components/admin/RouteEditor.tsx:148
+#: src/components/admin/RouteEditor.tsx:149
 msgid "編集タブ"
 msgstr "Editor tabs"
 
@@ -7946,7 +7962,7 @@ msgstr "Check each latitude and longitude against an official source, then tick 
 msgid "緯度と経度は、両方書いてください"
 msgstr "Write both latitude and longitude"
 
-#: src/components/admin/RouteEditor.tsx:407
+#: src/components/admin/RouteEditor.tsx:417
 msgid "緯度と経度は両方入力するか、両方空にしてください。"
 msgstr "Enter both latitude and longitude, or leave both blank."
 
@@ -8036,11 +8052,12 @@ msgstr "Fading the colours makes the route and the markers stand out. Strength 1
 msgid "色別標高図（緑〜茶）"
 msgstr "Elevation colours (green to brown)"
 
+#: src/components/admin/PhotoLibrary.tsx:297
 #: src/components/admin/PhotoListEditor.tsx:76
 msgid "英語（なくてもよい）"
 msgstr "English (optional)"
 
-#: src/components/admin/RouteEditor.tsx:238
+#: src/components/admin/RouteEditor.tsx:248
 msgid "英語（任意）"
 msgstr "English (optional)"
 
@@ -8060,24 +8077,24 @@ msgstr "These are English subtitles. Sending again replaces them. Subtitles are 
 msgid "英語は未入力です（日本語を表示します）"
 msgstr "English is empty (the Japanese text is shown)"
 
-#: src/components/admin/RouteEditor.tsx:261
+#: src/components/admin/RouteEditor.tsx:271
 msgid "英語版の動画"
 msgstr "English Video"
 
-#: src/components/admin/RouteEditor.tsx:262
+#: src/components/admin/RouteEditor.tsx:272
 msgid "英語版ページで日本語動画の代わりに表示されます。未入力の場合は日本語動画がそのまま表示されます。"
 msgstr "Shown on the English page instead of the Japanese video. If left blank, the Japanese video is shown."
 
-#: src/components/admin/RouteEditor.tsx:262
+#: src/components/admin/RouteEditor.tsx:272
 msgid "英語版動画URL（YouTube またはアップロード動画）"
 msgstr "English video URL (YouTube or uploaded video)"
 
-#: src/app/layout.tsx:36
+#: src/app/layout.tsx:37
 #: src/components/landing/LandingHero.tsx:55
 msgid "葛城修験"
 msgstr "Katsuragi Shugen"
 
-#: src/app/layout.tsx:39
+#: src/app/layout.tsx:40
 msgctxt "tab title"
 msgid "葛城修験"
 msgstr "Katsuragi Shugen | Ancient Mountain Trails & Stamp Rally"
@@ -8133,12 +8150,12 @@ msgstr "Table"
 msgid "表を消す"
 msgstr "Delete table"
 
-#: src/components/admin/RouteEditor.tsx:326
+#: src/components/admin/RouteEditor.tsx:336
 msgid "表形式で一括入力"
 msgstr "Bulk table view"
 
 #: src/components/admin/PageTextEditor.tsx:127
-#: src/components/admin/PhotoLibrary.tsx:152
+#: src/components/admin/PhotoLibrary.tsx:155
 msgid "表示"
 msgstr "View"
 
@@ -8183,7 +8200,7 @@ msgstr "Display name contains invalid characters or exceeds 40 characters limit.
 msgid "表示専用の地点です（立ち入り禁止の場所などに使用）。スタンプ対象外となり、コースやラリーのスポット数にも含まれません。「状況の補足」に「現在立ち入り禁止」などを記載してください。公開に現地の許可確認は不要です。"
 msgstr "Display-only spot (for inaccessible locations, etc.). Excluded from stamps as well as course and rally totals. Add a note such as \"Currently closed to entry\" under \"Status note\". On-site permission is not required to publish."
 
-#: src/components/admin/RouteEditor.tsx:317
+#: src/components/admin/RouteEditor.tsx:327
 msgid "表示形式"
 msgstr "View mode"
 
@@ -8210,7 +8227,7 @@ msgstr "Note (Japanese)"
 msgid "西"
 msgstr "west"
 
-#: src/components/admin/PhotoListEditor.tsx:133
+#: src/components/admin/PhotoListEditor.tsx:134
 msgid "見つかった写真"
 msgstr "Photos found"
 
@@ -8220,7 +8237,7 @@ msgid "見つからない写真（その写真だけ入りません）：{0}"
 msgstr "Photos not found (only those photos are left out): {0}"
 
 #: src/components/admin/FuriganaWords.tsx:127
-#: src/components/admin/PhotoLibrary.tsx:170
+#: src/components/admin/PhotoLibrary.tsx:173
 #: src/components/admin/RelationPicker.tsx:137
 #: src/components/admin/SharedPlaces.tsx:159
 msgid "見つかりませんでした。"
@@ -8465,7 +8482,7 @@ msgstr "Could not load. Please reload the page in a moment."
 #: src/components/admin/BannerOrder.tsx:119
 #: src/components/admin/BlockEditor.tsx:131
 #: src/components/admin/FuriganaOverview.tsx:146
-#: src/components/admin/PhotoLibrary.tsx:163
+#: src/components/admin/PhotoLibrary.tsx:166
 msgid "読み込んでいます…"
 msgstr "Loading…"
 
@@ -8484,7 +8501,7 @@ msgstr "Visitors cannot see the red items until they are fixed. Press a name to 
 msgid "足りないもの"
 msgstr "What is missing"
 
-#: src/components/admin/RouteEditor.tsx:203
+#: src/components/admin/RouteEditor.tsx:204
 #: src/components/RouteStats.tsx:31
 #: src/components/RouteStats.tsx:66
 #: src/components/RouteStats.tsx:97
@@ -8503,7 +8520,7 @@ msgstr "Distance {0} km, {1}"
 msgid "距離 {0}km、標高 {1}m、{slopeWords}"
 msgstr "Distance {0} km, elevation {1} m, {slopeWords}"
 
-#: src/components/admin/RouteEditor.tsx:201
+#: src/components/admin/RouteEditor.tsx:202
 msgid "距離・時間・難易度"
 msgstr "Distance, Time & Difficulty"
 
@@ -8511,11 +8528,11 @@ msgstr "Distance, Time & Difficulty"
 msgid "距離と時間を入れると、目安が出ます"
 msgstr "Enter distance and time to get a guide"
 
-#: src/components/admin/RouteEditor.tsx:209
+#: src/components/admin/RouteEditor.tsx:210
 msgid "距離と獲得標高から自動計算されます。"
 msgstr "Calculated automatically from distance and elevation gain."
 
-#: src/components/admin/RouteEditor.tsx:209
+#: src/components/admin/RouteEditor.tsx:210
 msgid "距離と獲得標高から自動計算されます（ここでは編集できません）。"
 msgstr "Calculated automatically from distance and elevation gain (read-only here)."
 
@@ -8578,12 +8595,12 @@ msgstr "Added waypoints are marked as unverified. Verify their locations against
 msgid "追加しない"
 msgstr "Skip"
 
-#: src/components/admin/PhotoListEditor.tsx:140
+#: src/components/admin/PhotoListEditor.tsx:141
 msgid "追加しました"
 msgstr "Added"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1230
-#: src/components/admin/PhotoListEditor.tsx:140
+#: src/components/admin/PhotoListEditor.tsx:141
 msgid "追加する"
 msgstr "Add"
 
@@ -8595,14 +8612,14 @@ msgstr "What to add"
 msgid "追加手順"
 msgstr ";"
 
-#: src/components/admin/PhotoUpload.tsx:108
+#: src/components/admin/PhotoUpload.tsx:110
 #: src/components/admin/SubtitleUpload.tsx:62
 msgid "送っています…"
 msgstr "Uploading…"
 
 #. placeholder {0}: progress.done + 1
 #. placeholder {1}: progress.total
-#: src/components/admin/PhotoUpload.tsx:108
+#: src/components/admin/PhotoUpload.tsx:110
 msgid "送っています… {0}/{1}"
 msgstr "Sending… {0}/{1}"
 
@@ -8736,7 +8753,7 @@ msgid "道や建物、記号が細かく描かれた、いちばん詳しい地�
 msgstr "The most detailed map, with roads, buildings and symbols drawn finely."
 
 #. placeholder {0}: saved.completionCount
-#: src/components/admin/RallyEditor.tsx:96
+#: src/components/admin/RallyEditor.tsx:107
 msgid "達成した {0} 人の記録は残ります。"
 msgstr "The records of the {0} people who finished stay. "
 
@@ -8746,16 +8763,16 @@ msgstr "Finished by"
 
 #. placeholder {0}: r.completionCount
 #. placeholder {0}: saved.completionCount
-#: src/components/admin/RallyEditor.tsx:137
+#: src/components/admin/RallyEditor.tsx:150
 #: src/components/admin/RallyList.tsx:179
 msgid "達成した人 {0}"
 msgstr "{0} finished"
 
-#: src/components/admin/RallyEditor.tsx:202
+#: src/components/admin/RallyEditor.tsx:224
 msgid "達成した人の記録は残ります。スタンプは変わりません。"
 msgstr "The records of people who finished stay. Stamps do not change."
 
-#: src/app/(public)/rallies/[id]/page.tsx:126
+#: src/app/(public)/rallies/[id]/page.tsx:127
 msgid "達成日"
 msgstr "Completed on"
 
@@ -8776,7 +8793,7 @@ msgstr "None (every course drawn the same)"
 msgid "選びなおす"
 msgstr "Choose again"
 
-#: src/components/admin/PhotoLibrary.tsx:229
+#: src/components/admin/PhotoLibrary.tsx:240
 msgid "選ぶのをやめる"
 msgstr "Clear the selection"
 
@@ -8804,7 +8821,7 @@ msgstr "Chosen item"
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: allIds.length
-#: src/components/admin/RallyMemberPicker.tsx:44
+#: src/components/admin/RallyMemberPicker.tsx:51
 msgid "選んだ数：{0} / {1}"
 msgstr "Selected: {0} / {1}"
 
@@ -8886,7 +8903,7 @@ msgstr "Friday"
 #: src/components/admin/HomeBanners.tsx:32
 #: src/components/admin/map-editor/MapEditor.tsx:1047
 #: src/components/admin/map-editor/PlaceList.tsx:150
-#: src/components/admin/PhotoLibrary.tsx:130
+#: src/components/admin/PhotoLibrary.tsx:133
 #: src/components/admin/SharedPlaces.tsx:181
 #: src/components/admin/Toaster.tsx:48
 #: src/components/BrowserWarning.tsx:42
@@ -8966,11 +8983,11 @@ msgstr "Leave"
 msgid "難易度"
 msgstr "Difficulty"
 
-#: src/components/admin/RouteEditor.tsx:224
+#: src/components/admin/RouteEditor.tsx:225
 msgid "難易度（自由記述）"
 msgstr "Difficulty (free text)"
 
-#: src/components/admin/RouteEditor.tsx:222
+#: src/components/admin/RouteEditor.tsx:223
 msgid "難易度の自由記述（任意）"
 msgstr "Difficulty note (optional)"
 

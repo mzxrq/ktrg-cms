@@ -34,7 +34,8 @@ export interface PublicRally {
   nameJa: string;
   nameEn: string | null;
   sortOrder: number;
-  places: { id: string; routeId: string; nameJa: string; nameEn: string | null }[];
+  /** `slot`: the place's number in the rally; two places with one slot make one seal (a sutra mound with two places). */
+  places: { id: string; routeId: string; nameJa: string; nameEn: string | null; slot: number }[];
   courses: { routeId: string; nameJa: string; nameEn: string | null; spots: { id: string; status: "open" | "caution" | "closed" | "info"; nameJa: string; nameEn: string | null }[] }[];
 }
 
@@ -91,7 +92,7 @@ export interface RallyAdminStore {
   /** All rally ids, in the new order. */
   reorderRallies(actor: string, ids: string[]): Promise<boolean>;
   /** Replaces the places of a rally of places, in this order. The caller has checked they are allowed. */
-  setPlaces(actor: string, id: string, expected: Date, spotIds: string[]): Promise<RallyRow | "conflict" | null>;
+  setPlaces(actor: string, id: string, expected: Date, spotIds: string[], joined?: string[]): Promise<RallyRow | "conflict" | null>;
   /** Replaces the courses of a rally of courses, in this order. The caller has checked they are allowed. */
   setCourses(actor: string, id: string, expected: Date, routeIds: string[]): Promise<RallyRow | "conflict" | null>;
   /**

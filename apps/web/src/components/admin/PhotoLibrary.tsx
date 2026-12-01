@@ -6,8 +6,11 @@ import { Pager } from "@/components/Pager";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import { errorKeyFromApi, isServerCode, type ErrorKey } from "@/lib/api-error";
 import { pageCount, pageSlice } from "@/lib/pager";
-import { fileName, filterPhotos, formatSize, sortPhotos, type LibraryPhoto, type SortDir, type SortKey } from "@/lib/admin/photo-library";
-import { inputClass } from "./fields";
+import { fileName, filterPhotos, formatSize, sortPhotos, type LibraryPhoto, type PhotoDetails, type SortDir, type SortKey } from "@/lib/admin/photo-library";
+import { inputClass, TextInput } from "./fields";
+import { CreditInput } from "./CreditInput";
+import { api } from "@/lib/api";
+import { outcome } from "@/lib/admin/admin-client";
 import { ChevronDownIcon, ChevronUpIcon, XIcon } from "@/components/admin/admin-icons";
 import { readJson } from "@/lib/read-json";
 
@@ -31,7 +34,7 @@ async function fetchLibrary(): Promise<Loaded> {
  * A button that opens the photo library: the photos already uploaded to the site, so an editor can pick one again
  * instead of uploading it twice. `onPicked` gets the photo's https link, the same as an upload does.
  */
-export function PhotoLibraryButton({ onPicked, disabled = false }: { onPicked: (url: string) => void; disabled?: boolean }) {
+export function PhotoLibraryButton({ onPicked, disabled = false }: { onPicked: (url: string, details: PhotoDetails | null) => void; disabled?: boolean }) {
   const { t } = useLingui();
   const [open, setOpen] = useState(false);
   return (
@@ -47,9 +50,9 @@ export function PhotoLibraryButton({ onPicked, disabled = false }: { onPicked: (
       {open ? (
         <PhotoLibraryDialog
           onClose={() => setOpen(false)}
-          onPick={(url) => {
+          onPick={(photo) => {
             setOpen(false);
-            onPicked(url);
+            onPicked(photo.url, photo.details ?? null);
           }}
         />
       ) : null}
@@ -62,7 +65,7 @@ export function PhotoLibraryButton({ onPicked, disabled = false }: { onPicked: (
  * works like a file picker: a search box, a table sorted by date, name or size (click a heading), or tiles; one click selects
  * a photo, a double click or 「この写真を使う」 chooses it.
  */
-function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: (url: string) => void }) {
+function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: (photo: LibraryPhoto) => void }) {
   const { t, i18n } = useLingui();
   const messages = useErrorMessages();
   const ref = useRef<HTMLDialogElement>(null);
@@ -183,7 +186,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
                   key={p.key}
                   aria-selected={selected === p.key}
                   onClick={() => select(p)}
-                  onDoubleClick={() => onPick(p.url)}
+                  onDoubleClick={() => onPick(p)}
                   className={`cursor-pointer border-b border-line ${selected === p.key ? "bg-surface outline outline-2 -outline-offset-2 outline-accent" : "hover:bg-surface"}`}
                 >
                   <td className="px-3 py-2">
@@ -207,7 +210,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
                   type="button"
                   aria-pressed={selected === p.key}
                   onClick={() => select(p)}
-                  onDoubleClick={() => onPick(p.url)}
+                  onDoubleClick={() => onPick(p)}
                   className={`block w-full overflow-hidden rounded-full border-2 text-left ${selected === p.key ? "border-accent outline outline-2 outline-accent" : "border-line"}`}
                 >
                   {thumb(p, "aspect-video w-full object-cover")}
@@ -222,6 +225,14 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
         </div>
       </div>
 
+      {chosen ? (
+        <PhotoDetailsForm
+          key={chosen.key}
+          photo={chosen}
+          onSaved={(details) => setLoaded((l) => (l.state === "ready" ? { state: "ready", photos: l.photos.map((p) => (p.key === chosen.key ? { ...p, details } : p)) } : l))}
+        />
+      ) : null}
+
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4">
         <p className="flex min-w-0 items-center gap-2 break-all text-base text-muted">
           {chosen ? `${fileName(chosen.key)}（${formatSize(chosen.size)}）` : t`写真を選んでください。`}
@@ -234,12 +245,75 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
         <button
           type="button"
           disabled={!chosen}
-          onClick={() => chosen && onPick(chosen.url)}
+          onClick={() => chosen && onPick(chosen)}
           className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-40"
         >
           {t`この写真を使う`}
         </button>
       </div>
     </dialog>
+  );
+}
+
+/**
+ * The selected photo's own details (credit, source page, what it shows), saved with the photo: any form that picks it fills
+ * its empty fields with them (user, 2026-12-01). A blank clears that detail. The labels are the photo list's own. Notes show
+ * here, not in the toast, which would sit behind the open dialog.
+ */
+function PhotoDetailsForm({ photo, onSaved }: { photo: LibraryPhoto; onSaved: (details: PhotoDetails) => void }) {
+  const { t } = useLingui();
+  const messages = useErrorMessages();
+  const start = photo.details ?? { credit: null, sourceUrl: null, nameJa: null, nameEn: null };
+  const [form, setForm] = useState({ credit: start.credit ?? "", sourceUrl: start.sourceUrl ?? "", nameJa: start.nameJa ?? "", nameEn: start.nameEn ?? "" });
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const changed = (Object.keys(form) as (keyof typeof form)[]).some((k) => form[k].trim() !== (start[k] ?? ""));
+  const edit = (k: keyof typeof form) => (v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    setNote(null);
+  };
+  const orNull = (v: string) => (v.trim() ? v.trim() : null);
+
+  async function save() {
+    setBusy(true);
+    const res = await outcome(api.admin.uploads.details.put({ url: photo.url, credit: orNull(form.credit), sourceUrl: orNull(form.sourceUrl), nameJa: orNull(form.nameJa), nameEn: orNull(form.nameEn) }));
+    setBusy(false);
+    if (!res.ok) return setNote({ ok: false, text: messages[res.key] });
+    const { credit, sourceUrl, nameJa, nameEn } = res.data.details;
+    onSaved({ credit, sourceUrl, nameJa, nameEn });
+    setNote({ ok: true, text: t`保存しました。` });
+  }
+
+  return (
+    <section aria-labelledby="photo-details-title" className="flex flex-col gap-2 border-t border-line p-4">
+      <h3 id="photo-details-title" className="text-lg font-bold">
+        {t`この写真の情報`}
+      </h3>
+      <label htmlFor="photo-details-name" className="text-base text-muted">
+        {t`名前（写っているもの）`}
+      </label>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <TextInput id="photo-details-name" value={form.nameJa} onChange={edit("nameJa")} maxLength={200} placeholder={t`例：本殿`} />
+        <TextInput id="photo-details-name-en" lang="en" value={form.nameEn} onChange={edit("nameEn")} maxLength={200} placeholder={t`英語（なくてもよい）`} ariaLabel={t`名前（英語）`} />
+      </div>
+      <label htmlFor="photo-details-credit" className="text-base text-muted">
+        {t`出どころ（撮った人、使用条件）`}
+      </label>
+      <CreditInput id="photo-details-credit" value={form.credit} onChange={edit("credit")} placeholder={t`例：山田太郎, CC BY-SA 4.0`} />
+      <label htmlFor="photo-details-source" className="text-base text-muted">
+        {t`元のページ`}
+      </label>
+      <TextInput id="photo-details-source" value={form.sourceUrl} onChange={edit("sourceUrl")} maxLength={500} placeholder="https://" />
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="button" onClick={save} disabled={busy || !changed} className="tap-target w-fit rounded-full border border-line px-5 text-lg font-bold disabled:opacity-40">
+          {t`情報を保存`}
+        </button>
+        {note ? (
+          <p role={note.ok ? "status" : "alert"} className={`text-base font-bold ${note.ok ? "" : "text-danger"}`}>
+            {note.text}
+          </p>
+        ) : null}
+      </div>
+    </section>
   );
 }

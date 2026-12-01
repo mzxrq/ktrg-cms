@@ -56,6 +56,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
     places: detail.places.map((p) => ({
       id: p.id,
       routeId: p.routeId,
+      slot: p.slot,
       status: p.status,
       nameJa: p.nameJa,
       nameEn: p.nameEn,

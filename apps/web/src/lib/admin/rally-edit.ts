@@ -18,6 +18,12 @@ export function sameOrder(a: readonly string[], b: readonly string[]): boolean {
   return a.length === b.length && a.every((x, i) => x === b[i]);
 }
 
+/** Each member's number in the rally: 1, 2, 3 ..., a joined one keeping the number above it (the API's slotPositions rule). */
+export function slotNumbers(ids: readonly string[], joined: ReadonlySet<string>): number[] {
+  let n = 0;
+  return ids.map((id, i) => (i > 0 && joined.has(id) ? n : ++n));
+}
+
 /** Group items by a key, keeping the order of first appearance (places by course, in trail order). */
 export function groupBy<T>(items: readonly T[], keyOf: (item: T) => string): { key: string; items: T[] }[] {
   const out = new Map<string, T[]>();

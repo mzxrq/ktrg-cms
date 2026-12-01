@@ -568,6 +568,13 @@
       "when": 1796018286965,
       "tag": "0080_abandoned_sentinels",
       "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1796104427815,
+      "tag": "0081_shallow_lilith",
+      "breakpoints": true
     }
   ]
 }
