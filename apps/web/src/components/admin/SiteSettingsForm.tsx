@@ -81,7 +81,10 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
         {t`ここは、本番のサイト全体の設定です。保存すると、すぐにすべての訪問者の画面が変わります。内容をよく確かめてから保存してください。`}
       </p>
 
-      <section aria-labelledby="map-style" className="flex flex-col gap-5 rounded-3xl bg-surface p-5">
+      {/* On a desk the choices scroll on the left while the preview and Save stay in view on the right, so each change is
+          seen at once (2026-12-01, user: the preview at the bottom made the map hard to tune). A phone keeps one column. */}
+      <section aria-labelledby="map-style" className="flex flex-col gap-5 rounded-3xl bg-surface p-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start lg:gap-8">
+        <div className="flex flex-col gap-5">
         <h2 id="map-style" className="text-2xl font-bold">
           {t`地図の見た目`}
         </h2>
@@ -147,7 +150,9 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
         </fieldset>
 
         {s.base === "large" ? <LargeStyleUpload draft={draft} onDraft={setDraft} /> : null}
+        </div>
 
+        <div className="flex flex-col gap-3 lg:sticky lg:top-4">
         <MapStylePreview settings={s} entries={draft} />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -158,6 +163,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
             {t`初期値にする`}
           </button>
           {dirty ? <span className="text-base text-muted">{t`まだ保存していません。`}</span> : null}
+        </div>
         </div>
       </section>
     </div>
