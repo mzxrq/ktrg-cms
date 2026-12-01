@@ -18,7 +18,7 @@ import type { ListReadStore } from "./admin-lists/list-types";
 import type { AuditListRow, AuditListServices } from "./audit/audit-list";
 import { loadTokenizer } from "./furigana/dictionary";
 import { createFuriganaService, nameReadings, siteTexts, unreadNames, type FuriganaServices, type FuriganaStore } from "./furigana/furigana-words";
-import { todayInJapan } from "./notices/notice-service";
+import { siteToday } from "./lib/site";
 import { createBannerService, type BannerServices, type BannerStore } from "./banners/banner-list";
 import type { PlaceListRow, PlaceListServices } from "./content/place-list";
 import { createPlaceService, type PlaceServices, type PlaceStore } from "./places/place-directory";
@@ -159,7 +159,7 @@ export function createServices(deps: ServiceDeps): Services {
           spots: () => stores.content.listPublishedSpots(),
           places: () => stores.places.listPublic(),
           posts: async () => [...(await posts.publicPosts()), ...(await posts.publicPages())],
-          notices: () => stores.notices.listPublic(todayInJapan(now ? now() : new Date())),
+          notices: () => stores.notices.listPublic(siteToday(now ? now() : new Date())),
         }),
       unread: () => unreadNames(stores.content, stores.places),
     }),

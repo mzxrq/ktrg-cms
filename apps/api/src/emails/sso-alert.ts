@@ -1,3 +1,4 @@
+import { SITE } from "../lib/site";
 import type { SsoProvider } from "../auth/sso";
 import { formatJst, renderEmail, subjectPrefix, type EmailContent, type EmailLocale } from "./layout";
 
@@ -42,7 +43,7 @@ export function buildSsoAlertEmail(opts: { to: string; locale: EmailLocale; acti
     details: [{ label: "Date & time", value: when }],
     footnotes: [
       "If this was you, no action is needed.",
-      "If you didn't make this change, log in to Katsuragi Shugen right away, review “Ways to log in” on your Profile page, and remove any you don't recognize.",
+      `If you didn't make this change, log in to ${SITE.name.en} right away, review “Ways to log in” on your Profile page, and remove any you don't recognize.`,
     ],
   });
 }

@@ -1,6 +1,7 @@
 import { Elysia, t, type Static } from "elysia";
 import { routeKit, type KitServices, type RouteOptions } from "../auth/route-kit";
 import { oneOf } from "../lib/schemas";
+import { siteToday } from "../lib/site";
 import type { SiteSettingsService } from "../site-settings/site-settings";
 import type { VisitService } from "../visits/visits";
 
@@ -58,9 +59,9 @@ export interface Overview {
 }
 
 const DAY_MS = 86_400_000;
-const jstDay = (now: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(now);
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 /** Midnight of a Japan day, as a moment. */
+// shortcut: fixed +09:00 (Japan has no summer time), not SITE.timeZone; needs a real offset lookup for a zone with DST.
 export const startOfJstDay = (day: string) => new Date(`${day}T00:00:00+09:00`);
 
 /** One value per day from `from` to `to`, zero where the store had none. */
@@ -82,7 +83,7 @@ export function createDashboardService(deps: { store: DashboardStore; visits: Vi
 
   return {
     async overview(days: number): Promise<Overview> {
-      const to = jstDay(now());
+      const to = siteToday(now());
       const hit = cache.get(`${days}:${to}`);
       if (hit && now().getTime() - hit.at < ttl) return hit.value;
       const from = addDays(to, -(days - 1));
