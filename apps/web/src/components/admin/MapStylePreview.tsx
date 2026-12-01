@@ -90,7 +90,7 @@ export function MapStylePreview({ settings, entries = null }: { settings: MapSet
         <input type="checkbox" checked={terrain} onChange={(e) => setTerrain(e.target.checked)} className="size-6" />
         {t`「地形」ボタンを押した状態で見る`}
       </label>
-      <div ref={container} role="region" aria-label={t`地図の見本`} className="h-[26rem] w-full overflow-hidden rounded-2xl bg-surface" />
+      <div ref={container} role="region" aria-label={t`地図の見本`} className="h-[26rem] w-full overflow-hidden rounded-2xl bg-surface lg:h-[calc(100dvh-12rem)] lg:min-h-[26rem]" />
     </div>
   );
 }
