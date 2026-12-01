@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE } from "@/lib/site";
 import { useEffect, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { buttonStyle } from "@/components/button";
@@ -50,7 +51,7 @@ export function StatusChecks() {
   const api = result?.api ?? "checking";
   const db = result?.db ?? "checking";
   const at = result?.at ?? null;
-  const checkedAt = at ? at.toLocaleTimeString("ja-JP", { timeZone: "Asia/Tokyo" }) : "";
+  const checkedAt = at ? at.toLocaleTimeString("ja-JP", { timeZone: SITE.timeZone }) : "";
   const check = () => {
     setResult(null);
     void checkAll().then(setResult);

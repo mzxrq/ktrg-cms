@@ -1,3 +1,4 @@
+import { SITE } from "./site";
 import { fetchPublicNotices } from "./api-content";
 import { sampleContentEnabled } from "./content";
 import { sampleNotices } from "./sample-notices";
@@ -36,7 +37,7 @@ export function activeNotices(list: readonly TrailNotice[], today: string): Trai
 
 /** Today as YYYY-MM-DD in Japan time. */
 export function todayInJapan(now = new Date()): string {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(now);
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: SITE.timeZone }).format(now);
 }
 
 // Published notices from the API (written in the admin: /admin/notices). With none, and only while sample content
