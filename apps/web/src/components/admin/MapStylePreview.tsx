@@ -26,8 +26,8 @@ export function MapStylePreview({ settings, entries = null }: { settings: MapSet
   const mapRef = useRef<MapLibreMap | null>(null);
   const first = useRef(settings);
   const [failed, setFailed] = useState(false);
-  const [terrain, setTerrain] = useState(false);
-  const terrainRef = useRef(false);
+  const [terrain, setTerrain] = useState(true); // as visitors first see it (terrain on, 2026-12-01)
+  const terrainRef = useRef(true);
 
   useEffect(() => {
     let cancelled = false;

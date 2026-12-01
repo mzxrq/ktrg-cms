@@ -15,6 +15,8 @@ import {
   sideLineLayers,
   terrainLayerId,
   zoomLimits,
+  showTerrain,
+  terrainToggleIds,
 } from "./map";
 import { defaultMapSettings } from "./map-settings";
 
@@ -41,6 +43,14 @@ describe("GSI tiles", () => {
     const base = style.sources["gsi-base"];
     expect(base && "tiles" in base && base.tiles?.every((t) => t.startsWith("https://cyberjapandata.gsi.go.jp/"))).toBe(true);
     expect(style.layers.find((l) => l.id === terrainLayerId)?.layout?.visibility).toBe("none");
+  });
+
+  test("the terrain button switches the terrain layer and every contour layer, and nothing else", () => {
+    const layers = [{ id: "land" }, { id: "c1", "source-layer": "contour" }, { id: "road", "source-layer": "road" }, { id: terrainLayerId }, { id: "c2", "source-layer": "contour" }];
+    expect(terrainToggleIds(layers)).toEqual(["c1", terrainLayerId, "c2"]);
+    const set: string[] = [];
+    showTerrain({ getStyle: () => ({ layers }), setLayoutProperty: (id, _n, v) => set.push(`${id}:${v}`) }, false);
+    expect(set).toEqual(["c1:none", `${terrainLayerId}:none`, "c2:none"]);
   });
 
   test("a background layer sits under the tiles so missing tiles are not holes", () => {

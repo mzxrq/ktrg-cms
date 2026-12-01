@@ -26,6 +26,10 @@ test("the always-on shade sits under the labels next to the terrain layer, and b
   expect(style.layers[3]).toMatchObject({ type: "hillshade", source: "gsi-dem", layout: { visibility: "visible" }, paint: { "hillshade-shadow-color": "#112233" } });
   expect(Object.keys(style.sources).sort()).toEqual(["gsi-dem", "gsi-terrain", "v"]);
   expect(composeLargeStyle(base, { origin: "o", terrain: "relief", terrainOpacity: 0.4, terrainOn: false }).layers.some((l) => l.id === shadeLayerId)).toBe(false);
+  // With the hillshade as the terrain layer, that layer is the shading: no second one on top.
+  const hill = composeLargeStyle(base, { origin: "o", terrain: "hillshade", terrainOpacity: 0.4, terrainOn: false, shade: true });
+  expect(hill.layers.map((l) => l.id)).toEqual(["land", "bg", "road", terrainLayerId, "name"]);
+  expect(hill.layers[3]).toMatchObject({ type: "hillshade" });
 });
 
 test("the terrain overlay goes under the first label, hidden unless asked for, and the sprite is ours", () => {
