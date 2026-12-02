@@ -20,7 +20,7 @@ import {
   trailNoticeTranslations,
   blogPosts,
   blogPostTranslations,
-} from "./content";
+} from ".";
 
 type Table = Parameters<typeof getTableConfig>[0];
 const cols = (t: Table) => getTableConfig(t).columns.map((c) => c.name);

@@ -18,7 +18,7 @@ import type { PhotoFocus } from "./photo-focus";
 import type { RideSpan } from "./elevation-profile";
 
 // View-models for the public content screens (WBS 3.2.3, 3.2.4, 3.2.5). Each field
-// mirrors a CMS column in apps/api/src/db/schema/content.ts, so what an editor types
+// mirrors a CMS column in apps/api/src/db/schema/trail.ts, so what an editor types
 // in the admin (3.4.x) is exactly what appears here. Japanese is required; English is
 // optional and falls back to Japanese.
 //

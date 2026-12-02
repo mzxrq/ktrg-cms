@@ -1,6 +1,6 @@
 import type { AttentionInput } from "./attention";
 import type { ErrorCode } from "../lib/api-errors";
-import type { AccessPoint, CourseArea, SpotPhoto, spotKinds } from "../db/schema/content";
+import type { AccessPoint, CourseArea, SpotPhoto, spotKinds } from "../db/schema/trail";
 import type { ROUTE_TEXT, SPOT_TEXT, Translations } from "../db/translations";
 import type { LineString } from "./line";
 

@@ -1,5 +1,5 @@
 import type { ErrorCode } from "../lib/api-errors";
-import { stampableByDefault } from "../db/schema/content";
+import { stampableByDefault } from "../db/schema/trail";
 import { cleanTranslations } from "../db/translations";
 import { isHttpsUrl, isPhotoUrl, withWikimedia } from "../lib/https-url";
 import { attention } from "./attention";
