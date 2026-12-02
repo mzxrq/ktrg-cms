@@ -142,10 +142,13 @@ export function AdminListTable({
   /** Go to a page of the list as it is narrowed now. Returns false when it could not be read. */
   async function goTo(n: number): Promise<boolean> {
     if (busy) return false;
+    // The same ticket as a search: words typed while this page loads start a search, and its answer must win.
+    const mine = ++latestSearch.current;
     setBusy(true);
     setError(null);
     setTicked(new Set());
     const res = await listRequest<ListPage>("GET", `${config.key}?${applied ? `${applied}&` : ""}page=${n}`);
+    if (mine !== latestSearch.current) return false;
     setBusy(false);
     if (!res.ok) {
       setError(messages[res.key]);
