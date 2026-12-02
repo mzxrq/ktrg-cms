@@ -25,7 +25,7 @@ describe("parseStampResponse", () => {
       { spotId: "b", nameJa: "前から", nameEn: null, alreadyStamped: true },
       { spotId: "c" },
     ];
-    expect(parseStampResponse(200, { ok: true, stamp: { alreadyStamped: false, also } })).toEqual({ ok: true, already: false, also: [{ nameJa: "友ヶ島・序品", nameEn: "Johon" }] });
+    expect(parseStampResponse(200, { ok: true, stamp: { alreadyStamped: false, also } })).toEqual({ ok: true, already: false, also: [{ nameJa: "友ヶ島・序品", nameEn: "Johon" }], alsoIds: ["a", "b", "c"] });
   });
 
   test("a stamp, and a stamp that was already there", () => {

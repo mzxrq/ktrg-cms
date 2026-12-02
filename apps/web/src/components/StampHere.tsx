@@ -70,7 +70,7 @@ export function StampHere({
   /** Where the rally stood before this stamp: lets the popup show the ring filling. Left out when the screen does not know. */
   progress?: Omit<StampProgress, "after">;
   /** Called once the stamp is given, or is waiting on the phone with no signal, and the moment has played; navigation moves on to the next stop. */
-  onStamped?: () => void;
+  onStamped?: (alsoIds?: string[]) => void;
 }) {
   const { t, i18n } = useLingui();
   const router = useRouter();
@@ -114,7 +114,7 @@ export function StampHere({
       const alsoMs = result.already ? 0 : alsoSealsMs(result.also?.length ?? 0);
       if (!result.already && progress) window.setTimeout(() => announceProgress({ ...progress, after: progress.before + 1 }), alsoMs);
       // Moving on takes this button off the screen, and the press with it: the press plays first.
-      window.setTimeout(() => onStamped?.(), result.already ? 0 : STAMP_PRESS_MS + alsoMs);
+      window.setTimeout(() => onStamped?.(result.alsoIds), result.already ? 0 : STAMP_PRESS_MS + alsoMs);
       router.refresh();
     } else if (result.failure === "network" && !mock && !canQueue(position.reading)) {
       // No signal and a rough reading: it would be refused when sent, so say so now, while the walker can still move.

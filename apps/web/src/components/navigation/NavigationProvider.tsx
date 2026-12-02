@@ -40,7 +40,7 @@ interface NavigationApi {
   start(input: { routeId: string; routeName: string; access: readonly AccessPoint[]; stops: Record<string, NavStopInfo>; model: NavModel }): void;
   stop(): void;
   /** After a successful stamp: head for the next nearest stop at once. */
-  markStamped(stopId: string): void;
+  markStamped(stopId: string, alsoIds?: readonly string[]): void;
   /** Head for this stop instead of the nearest one; null goes back to the nearest. */
   setTarget(stopId: string | null): void;
   /** A stop was walked past: leave it behind, or go back to it. */
@@ -127,7 +127,7 @@ export function NavigationProvider({ children, signedIn, voiceByDefault = false 
     void c.start();
   }, []);
 
-  const markStamped = useCallback((stopId: string) => controller.current?.markStamped(stopId), []);
+  const markStamped = useCallback((stopId: string, alsoIds?: readonly string[]) => controller.current?.markStamped(stopId, alsoIds), []);
   const chooseWalk = useCallback(() => controller.current?.chooseWalk(), []);
   const setTarget = useCallback((stopId: string | null) => controller.current?.setTarget(stopId), []);
   const skipPassed = useCallback(() => controller.current?.skipPassed(), []);

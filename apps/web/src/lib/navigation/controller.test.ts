@@ -321,12 +321,9 @@ describe("a stop walked past", () => {
 });
 
 test("places stamped by the same press are not offered again", async () => {
-  const server = new Set<string>();
-  const s = setup(server);
+  const s = setup();
   await s.c.start();
   s.walk(135.003);
-  server.add("a").add("b"); // one press stamped both
-  s.c.markStamped("a");
-  await new Promise((r) => setTimeout(r, 0));
-  expect(s.c.snapshot.state.targetId).toBe("c");
+  s.c.markStamped("a", ["b"]); // the server's answer names what else the press stamped
+  expect(s.c.snapshot.state.targetId).toBe("c"); // at once: no second request to wait for, or to fail
 });

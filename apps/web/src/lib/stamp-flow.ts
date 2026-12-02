@@ -53,7 +53,7 @@ export interface AlsoName {
   nameEn: string | null;
 }
 
-export type StampResult = { ok: true; already: boolean; finished?: Finished; also?: AlsoName[] } | { ok: false; failure: StampFailure; distanceM?: number };
+export type StampResult = { ok: true; already: boolean; finished?: Finished; also?: AlsoName[]; alsoIds?: string[] } | { ok: false; failure: StampFailure; distanceM?: number };
 
 /** Anything that can go wrong in the flow, in the order a visitor meets it. */
 export type Problem = GeoFailure | StampFailure;
@@ -83,7 +83,12 @@ export function parseStampResponse(status: number, body: unknown): StampResult {
       const x = (typeof a === "object" && a !== null ? a : {}) as { nameJa?: unknown; nameEn?: unknown; alreadyStamped?: unknown };
       return typeof x.nameJa === "string" && x.nameJa !== "" && x.alreadyStamped === false ? [{ nameJa: x.nameJa, nameEn: typeof x.nameEn === "string" ? x.nameEn : null }] : [];
     });
-    return { ok: true, already: s.alreadyStamped === true, ...(finished ? { finished } : {}), ...(also.length > 0 ? { also } : {}) };
+    // Every place the press covered, newly or already held: navigation stops heading for all of them.
+    const alsoIds = (Array.isArray(s.also) ? s.also : []).flatMap((a: unknown): string[] => {
+      const id = (a as { spotId?: unknown } | null)?.spotId;
+      return typeof id === "string" ? [id] : [];
+    });
+    return { ok: true, already: s.alreadyStamped === true, ...(finished ? { finished } : {}), ...(also.length > 0 ? { also } : {}), ...(alsoIds.length > 0 ? { alsoIds } : {}) };
   }
   if (status === 401) return { ok: false, failure: "login_needed" };
   if (status === 429) return { ok: false, failure: "too_many_requests" };
