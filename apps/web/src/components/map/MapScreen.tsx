@@ -18,7 +18,7 @@ import { useNavigation } from "@/components/navigation/NavigationProvider";
 import { StatusWord } from "@/components/StatusWord";
 import { LOW_QUERY, WIDE_QUERY, watchQuery } from "@/lib/screen";
 import { mapMemory, resumeFrom } from "@/lib/map-memory";
-import { sheetHeightPx, type MapScreenPoint, type MapScreenRoute, type MapScreenStop, type SheetSnap } from "@/lib/map-screen";
+import { fenceOf, sheetHeightPx, type MapScreenPoint, type MapScreenRoute, type MapScreenStop, type SheetSnap } from "@/lib/map-screen";
 import type { MapSettings } from "@/lib/map-settings";
 import type { StampMock } from "@/lib/stamp-flow";
 import { MapScreenCanvasLoader } from "./MapScreenCanvasLoader";
@@ -332,6 +332,7 @@ export function MapScreen({
         far={nav.session?.snapshot.state.far ?? false}
         resumeTick={resumeTick}
         guide={nav.session?.snapshot.pathLine ?? null}
+        fence={fenceOf(nav.session?.model.stops ?? [], nav.session?.snapshot.state ?? null)}
       />
       {!wide && snap === "hidden" ? (
         <button
