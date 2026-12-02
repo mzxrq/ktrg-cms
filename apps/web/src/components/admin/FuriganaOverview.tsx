@@ -142,11 +142,13 @@ export function FuriganaOverview() {
   const editHref = (u: Unread) => (u.kind === "route" ? `/admin/routes/${u.id}` : u.kind === "spot" ? `/admin/routes/${u.routeId}?tab=places` : `/admin/directory/${u.id}`);
   const kindName = { route: t`コース`, spot: t`経由地`, place: t`場所` };
 
-  if (error) return <p role="alert" className="rounded-2xl bg-surface p-4 text-lg font-bold text-danger">{messages[error]}</p>;
-  if (!pending) return <p className="text-lg text-muted">{t`読み込んでいます…`}</p>;
+  const alert = error ? <p role="alert" className="rounded-2xl bg-surface p-4 text-lg font-bold text-danger">{messages[error]}</p> : null;
+  // Nothing loaded yet: the error or the wait. A failed reload after an action keeps the list on screen under its error.
+  if (!pending) return alert ?? <p className="text-lg text-muted">{t`読み込んでいます…`}</p>;
 
   return (
     <div className="flex flex-col gap-6">
+      {alert}
       <section aria-labelledby="unread-title" className="flex flex-col gap-3 rounded-2xl bg-surface p-4 sm:p-5">
         <h2 id="unread-title" className="text-xl font-bold text-accent">
           {t`読みを入れてほしい名前`} <span className="text-lg text-muted tabular-nums">{unread.length}</span>
