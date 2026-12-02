@@ -107,6 +107,18 @@ export function editorStyle(): StyleSpecification {
 /** The id of the layer behind the visitor's terrain button (shown or hidden, never removed). */
 export const terrainLayerId = "gsi-terrain";
 
+/**
+ * The layers the visitor's terrain button shows and hides: the shading (or relief) and the contour lines. Contours can only be
+ * hidden on the vector maps (大きい文字, 淡色地図+陰影); GSI's raster pictures have them drawn in (2026-12-01, user).
+ */
+export const terrainToggleIds = (layers: readonly { id: string; "source-layer"?: string }[]) =>
+  layers.filter((l) => l.id === terrainLayerId || l["source-layer"] === "contour").map((l) => l.id);
+
+/** Shows or hides the terrain and the contours on a map whose style has loaded. */
+export function showTerrain(map: { getStyle(): { layers?: readonly { id: string }[] } | undefined; setLayoutProperty(id: string, name: "visibility", value: "visible" | "none"): unknown }, on: boolean): void {
+  for (const id of terrainToggleIds(map.getStyle()?.layers ?? [])) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+}
+
 /** GSI's elevation tiles as a MapLibre source (lib/gsi-dem.ts): the hillshade and the 3D view share it. */
 export const demSourceId = "gsi-dem";
 

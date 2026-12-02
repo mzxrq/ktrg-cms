@@ -4,7 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { ChevronIcon, ChevronLeftIcon, CloseIcon, ExpandIcon, ListIcon, MinusIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
+import { ChevronIcon, ChevronLeftIcon, CloseIcon, ExpandIcon, ListIcon, MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
 import { SampleNoticeButton } from "@/components/SampleNotice";
 import { pinPhotoSrc } from "@/lib/pin-photo";
 import type { MapPhoto } from "@/lib/map-screen";
@@ -19,6 +19,7 @@ import {
   routeLineLayers,
   sideLineCollection,
   sideLineLayers,
+  showTerrain,
   terrainLayerId,
   zoomLimits,
   type Position,
@@ -133,7 +134,9 @@ export function TrailMap({
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [listOpen, setListOpen] = useState(false);
-  const [terrain, setTerrain] = useState(false);
+  const [terrain, setTerrain] = useState(false); // 3D on the enlarged map
+  // The terrain shading and contour lines, shown until the visitor turns them off (2026-12-01, user).
+  const [shade, setShade] = useState(true);
   // The fly-along over the 3D map (useFlyAlong).
   const [flying, setFlying] = useState(false);
   // Side trips (寄り道) are off at first: some places are worth a mention without being a stop on the way.
@@ -332,11 +335,9 @@ export function TrailMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    // Only on a map whose style has finished loading, and only if it has the overlay.
-    if (map && loaded && map.isStyleLoaded() && map.getLayer(terrainLayerId)) {
-      map.setLayoutProperty(terrainLayerId, "visibility", terrain ? "visible" : "none");
-    }
-  }, [terrain, loaded, mapGen]);
+    // Only on a map whose style has finished loading, and only if it has the overlay. The 地形 button: shading and contours.
+    if (map && loaded && map.isStyleLoaded() && map.getLayer(terrainLayerId)) showTerrain(map, shade);
+  }, [shade, loaded, mapGen]);
 
   // 3D (2026-11-26, user): on the enlarged map the terrain pill also raises the ground (GSI heights through lib/gsi-dem.ts,
   // as the /map page's 3D) under a tilted view, so the course line lies on the real slopes. Flat and north-up again when it
@@ -537,6 +538,12 @@ export function TrailMap({
           <button type="button" onClick={() => zoom(-1)} aria-label={t`縮小`} className={hit}>
             <span className={disc}>
               <MinusIcon size={20} />
+            </span>
+          </button>
+          {/* The terrain: shading and contour lines, on at first; filled while on. */}
+          <button type="button" onClick={() => setShade((on) => !on)} aria-pressed={shade} aria-label={t`地形の陰影`} title={t`地形の陰影`} className={hit}>
+            <span className={`flex size-9 items-center justify-center rounded-full border border-ink shadow-sm ${shade ? "bg-ink text-paper" : "bg-paper/95 text-ink"}`}>
+              <MountainIcon />
             </span>
           </button>
           {/* 3D on the enlarged map, with the map's other controls (as map apps do); filled while on. */}

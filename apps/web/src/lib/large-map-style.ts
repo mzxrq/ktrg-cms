@@ -57,7 +57,9 @@ export function composeLargeStyle(
   // Under the first label or symbol, so names stay readable on the shading.
   const at = layers.findIndex((l) => l.type === "symbol");
   const under = [
-    ...(opts.shade ? [hillshadeLayer(shadeLayerId, look, true)] : []),
+    // With the hillshade as the terrain layer, that one is the base's shading (the 地形 button turns it off, with no second
+    // shade on top); with relief, the base keeps its own hillshade under it.
+    ...(opts.shade && opts.terrain === "relief" ? [hillshadeLayer(shadeLayerId, look, true)] : []),
     { ...terrainLayer, layout: { visibility: opts.terrainOn ? "visible" : "none" } } as LayerSpecification,
   ];
   layers.splice(at === -1 ? layers.length : at, 0, ...under);

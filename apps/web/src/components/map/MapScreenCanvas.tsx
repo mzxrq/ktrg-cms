@@ -6,7 +6,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { GeoJSONSource, Map as MapLibreMap, Marker } from "maplibre-gl";
-import { MinusIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
+import { MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
 import { buttonStyle } from "@/components/button";
 import { motionLevel } from "@/lib/motion";
 import { useFlyAlong } from "./useFlyAlong";
@@ -17,7 +17,7 @@ import { groupOf } from "@/lib/places";
 import { PlaceGroupPicture } from "@/components/PlaceIcon";
 import { useGroupNames } from "./PlacesPanel";
 import { mapStyleSource } from "@/lib/large-map-style";
-import { boundsOf, gsiAttribution, lineFeature, markerKind, nextStopId, pinScale, PIN_NUMBER_MIN_ZOOM, routeLineLayers, sideLineCollection, sideLineLayers, zoomLimits, type Position } from "@/lib/map";
+import { boundsOf, gsiAttribution, lineFeature, markerKind, nextStopId, pinScale, PIN_NUMBER_MIN_ZOOM, routeLineLayers, sideLineCollection, sideLineLayers, showTerrain, zoomLimits, type Position } from "@/lib/map";
 import type { MapSettings } from "@/lib/map-settings";
 import { GSI_DEM_SOURCE, registerGsiDem } from "@/lib/gsi-dem";
 import { getRouteLine } from "@/lib/navigation/line-client";
@@ -127,6 +127,8 @@ export function MapScreenCanvas({
   const [view, setView] = useState(0);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // The terrain shading and contour lines, shown until the visitor turns them off (2026-12-01, user).
+  const [shade, setShade] = useState(true);
   // The list that opens when pins stand on the same spot.
   const selectPlaceRef = useRef(onSelectPlace);
   useEffect(() => {
@@ -454,8 +456,14 @@ export function MapScreenCanvas({
       map.off("pitch", read);
     };
   }, [ready, mapGen]);
+  // The 地形 button: shading and contours, again after every new style.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (ready && map?.isStyleLoaded()) showTerrain(map, shade);
+  }, [ready, mapGen, shade]);
+
   const flat = camera.pitch < 5;
-  const toggleTilt = () => mapRef.current?.easeTo({ pitch: flat ? 45 : 0, ...(following ? {} : { bearing: 0 }), duration: 400 });
+  const toggleTilt =() => mapRef.current?.easeTo({ pitch: flat ? 45 : 0, ...(following ? {} : { bearing: 0 }), duration: 400 });
 
   // Back from another page, the view stays as it was until the visitor chooses something else (undefined: nothing kept).
   const keptRoute = useRef(startCamera ? routeId : undefined);
@@ -752,6 +760,16 @@ export function MapScreenCanvas({
             {sign === "in" ? <PlusIcon size={26} /> : <MinusIcon size={26} />}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setShade((on) => !on)}
+          aria-pressed={shade}
+          aria-label={t`地形の陰影`}
+          title={t`地形の陰影`}
+          className={`tap-target inline-flex items-center justify-center rounded-full border border-ink ${shade ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
+        >
+          <MountainIcon />
+        </button>
         <MapHelp />
         <button
           type="button"
