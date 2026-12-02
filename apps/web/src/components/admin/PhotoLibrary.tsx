@@ -97,7 +97,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
   const chosen = all.find((p) => p.key === selected) ?? null;
 
   const heading = (key: SortKey, label: string) => (
-    <th scope="col" aria-sort={sort.key === key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"} className="px-3 py-2 text-left">
+    <th scope="col" aria-sort={sort.key === key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"} className={`px-3 py-2 text-left ${key === "date" ? "hidden sm:table-cell" : ""}`}>
       <button
         type="button"
         onClick={() => setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: key === "name" ? "asc" : "desc" }))}
@@ -119,7 +119,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
       ref={ref}
       aria-labelledby="photo-library-title"
       onClose={onClose}
-      className="m-auto flex max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-ink bg-paper p-0 text-ink backdrop:bg-black/60"
+      className="m-auto flex h-[90vh] w-[calc(100%-2rem)] max-w-6xl flex-col overflow-hidden rounded-xl border-2 border-ink bg-paper p-0 text-ink backdrop:bg-black/60"
     >
       <div className="flex flex-col gap-3 border-b border-line p-4">
         <div className="flex items-start justify-between gap-3">
@@ -129,13 +129,13 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
             </h2>
             <p className="text-base text-muted">{t`アップロード済みの写真です。選んで「この写真を使う」を押すと、その写真のリンクが入ります。`}</p>
           </div>
-          <button type="button" onClick={() => ref.current?.close()} className="tap-target rounded-full border border-line px-5 text-lg font-bold">
+          <button type="button" onClick={() => ref.current?.close()} className="tap-target shrink-0 whitespace-nowrap rounded-full border border-line px-5 text-lg font-bold">
             {t`閉じる`}
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <input type="search" value={query} onChange={(e) => (setQuery(e.target.value), setPage(1))} placeholder={t`名前でさがす`} aria-label={t`名前でさがす`} className={`${inputClass} min-w-48 flex-1`} />
-          <label className="flex items-center gap-2 text-base font-bold">
+          <label className="flex items-center gap-2 whitespace-nowrap text-base font-bold">
             {t`並べ方`}
             <select
               value={`${sort.key}-${sort.dir}`}
@@ -162,76 +162,95 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
         </div>
       </div>
 
-      <div className="min-h-48 flex-1 overflow-y-auto p-4">
-        {loaded.state === "loading" ? <p className="text-lg">{t`読み込んでいます…`}</p> : null}
-        {loaded.state === "error" ? (
-          <p role="alert" className="text-base font-bold text-danger">
-            {messages[loaded.key]}
-          </p>
-        ) : null}
-        {loaded.state === "ready" && all.length === 0 ? <p className="text-lg">{t`まだ写真がありません。`}</p> : null}
-        {loaded.state === "ready" && all.length > 0 && rows.length === 0 ? <p className="text-lg">{t`見つかりませんでした。`}</p> : null}
-        {rows.length > 0 && view === "table" ? (
-          <table className="w-full border-collapse">
-            <thead className="sticky top-0 bg-paper">
-              <tr className="border-b-2 border-line">
-                {heading("name", t`名前`)}
-                {heading("date", t`日付`)}
-                {heading("size", t`サイズ`)}
-              </tr>
-            </thead>
-            <tbody>
-              {pageSlice(rows, here, PAGE).map((p) => (
-                <tr
-                  key={p.key}
-                  aria-selected={selected === p.key}
-                  onClick={() => select(p)}
-                  onDoubleClick={() => onPick(p)}
-                  className={`cursor-pointer border-b border-line ${selected === p.key ? "bg-surface outline outline-2 -outline-offset-2 outline-accent" : "hover:bg-surface"}`}
-                >
-                  <td className="px-3 py-2">
-                    <button type="button" aria-pressed={selected === p.key} onFocus={() => select(p)} className="flex w-full items-center gap-3 text-left text-lg font-bold">
-                      {thumb(p, "h-12 w-16 shrink-0 rounded-full bg-surface object-cover")}
-                      <span className="min-w-0 break-all">{fileName(p.key)}</span>
-                    </button>
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-2 text-base text-muted">{day.format(new Date(p.uploadedAt))}</td>
-                  <td className="whitespace-nowrap px-3 py-2 text-base text-muted tabular-nums">{formatSize(p.size)}</td>
+      {/* One scroll on a narrow screen; on a wide one the photos and the panel scroll apart. */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
+        {/* No top padding here: the table's sticky heading must sit flush with the top, or rows show above it. */}
+        <div className="min-w-0 px-4 pb-4 lg:flex-1 lg:overflow-y-auto">
+          {loaded.state === "loading" ? <p className="mt-4 text-lg">{t`読み込んでいます…`}</p> : null}
+          {loaded.state === "error" ? (
+            <p role="alert" className="mt-4 text-base font-bold text-danger">
+              {messages[loaded.key]}
+            </p>
+          ) : null}
+          {loaded.state === "ready" && all.length === 0 ? <p className="mt-4 text-lg">{t`まだ写真がありません。`}</p> : null}
+          {loaded.state === "ready" && all.length > 0 && rows.length === 0 ? <p className="mt-4 text-lg">{t`見つかりませんでした。`}</p> : null}
+          {rows.length > 0 && view === "table" ? (
+            <table className="w-full border-collapse">
+              <thead className="sticky top-0 z-10 bg-paper">
+                <tr className="border-b-2 border-line">
+                  {heading("name", t`名前`)}
+                  {heading("date", t`日付`)}
+                  {heading("size", t`サイズ`)}
                 </tr>
+              </thead>
+              <tbody>
+                {pageSlice(rows, here, PAGE).map((p) => (
+                  <tr
+                    key={p.key}
+                    aria-selected={selected === p.key}
+                    onClick={() => select(p)}
+                    onDoubleClick={() => onPick(p)}
+                    className={`cursor-pointer border-b border-line ${selected === p.key ? "bg-surface outline outline-2 -outline-offset-2 outline-accent" : "hover:bg-surface"}`}
+                  >
+                    <td className="px-3 py-2">
+                      <button type="button" aria-pressed={selected === p.key} onFocus={() => select(p)} className="flex w-full items-center gap-3 text-left text-lg font-bold">
+                        {thumb(p, "size-12 shrink-0 rounded-md bg-surface object-cover")}
+                        <span className="min-w-0 break-all">{fileName(p.key)}</span>
+                      </button>
+                    </td>
+                    <td className="hidden whitespace-nowrap px-3 py-2 text-base text-muted sm:table-cell">{day.format(new Date(p.uploadedAt))}</td>
+                    <td className="whitespace-nowrap px-3 py-2 text-base text-muted tabular-nums">{formatSize(p.size)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : null}
+          {rows.length > 0 && view === "tiles" ? (
+            <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3">
+              {pageSlice(rows, here, PAGE).map((p) => (
+                <li key={p.key}>
+                  <button
+                    type="button"
+                    aria-pressed={selected === p.key}
+                    onClick={() => select(p)}
+                    onDoubleClick={() => onPick(p)}
+                    className={`block w-full rounded-lg p-1.5 text-left ${selected === p.key ? "bg-surface ring-2 ring-accent" : "hover:bg-surface"}`}
+                  >
+                    {thumb(p, "aspect-square w-full rounded-md bg-surface object-cover")}
+                    <span className="mt-1 block truncate px-0.5 text-base">{fileName(p.key)}</span>
+                  </button>
+                </li>
               ))}
-            </tbody>
-          </table>
-        ) : null}
-        {rows.length > 0 && view === "tiles" ? (
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-            {pageSlice(rows, here, PAGE).map((p) => (
-              <li key={p.key}>
-                <button
-                  type="button"
-                  aria-pressed={selected === p.key}
-                  onClick={() => select(p)}
-                  onDoubleClick={() => onPick(p)}
-                  className={`block w-full overflow-hidden rounded-full border-2 text-left ${selected === p.key ? "border-accent outline outline-2 outline-accent" : "border-line"}`}
-                >
-                  {thumb(p, "aspect-video w-full object-cover")}
-                  <span className="block truncate px-2 py-1 text-base">{fileName(p.key)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <div className="mt-4">
-          <Pager page={here} pages={pages} onPage={setPage} />
+            </ul>
+          ) : null}
+          <div className="mt-4">
+            <Pager page={here} pages={pages} onPage={setPage} />
+          </div>
         </div>
-      </div>
 
-      {chosen ? (
-        <PhotoDetailsForm
-          key={chosen.key}
-          photo={chosen}
-          onSaved={(details) => setLoaded((l) => (l.state === "ready" ? { state: "ready", photos: l.photos.map((p) => (p.key === chosen.key ? { ...p, details } : p)) } : l))}
-        />
-      ) : null}
+        {/* The chosen photo, large, with its details: beside the photos on a wide screen, under them on a narrow one. */}
+        <aside aria-label={t`この写真の情報`} className="shrink-0 border-t border-line lg:w-96 lg:overflow-y-auto lg:border-l lg:border-t-0">
+          {chosen ? (
+            <>
+              <div className="p-4 pb-0">
+                {thumb(chosen, "aspect-[4/3] w-full rounded-md bg-surface object-contain")}
+                <p className="mt-2 break-all text-base font-bold">{fileName(chosen.key)}</p>
+                <p className="flex gap-4 text-base text-muted tabular-nums">
+                  <span>{day.format(new Date(chosen.uploadedAt))}</span>
+                  <span>{formatSize(chosen.size)}</span>
+                </p>
+              </div>
+              <PhotoDetailsForm
+                key={chosen.key}
+                photo={chosen}
+                onSaved={(details) => setLoaded((l) => (l.state === "ready" ? { state: "ready", photos: l.photos.map((p) => (p.key === chosen.key ? { ...p, details } : p)) } : l))}
+              />
+            </>
+          ) : (
+            <p className="p-4 text-lg text-muted">{t`写真を選んでください。`}</p>
+          )}
+        </aside>
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4">
         <p className="flex min-w-0 items-center gap-2 break-all text-base text-muted">
@@ -285,14 +304,14 @@ function PhotoDetailsForm({ photo, onSaved }: { photo: LibraryPhoto; onSaved: (d
   }
 
   return (
-    <section aria-labelledby="photo-details-title" className="flex flex-col gap-2 border-t border-line p-4">
+    <section aria-labelledby="photo-details-title" className="flex flex-col gap-2 p-4">
       <h3 id="photo-details-title" className="text-lg font-bold">
         {t`この写真の情報`}
       </h3>
       <label htmlFor="photo-details-name" className="text-base text-muted">
         {t`名前（写っているもの）`}
       </label>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="flex flex-col gap-2">
         <TextInput id="photo-details-name" value={form.nameJa} onChange={edit("nameJa")} maxLength={200} placeholder={t`例：本殿`} />
         <TextInput id="photo-details-name-en" lang="en" value={form.nameEn} onChange={edit("nameEn")} maxLength={200} placeholder={t`英語（なくてもよい）`} ariaLabel={t`名前（英語）`} />
       </div>
