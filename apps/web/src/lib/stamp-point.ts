@@ -16,3 +16,20 @@ export function stampStatusSource(spot: {
   }
   return { spotId: spot.id, status: spot.status };
 }
+
+/**
+ * Where a place's stamp is pressed and how far around it counts, from what the CMS saved: a 遥拝 place at its waypoint
+ * (stamp-store `usesStampFrom`), any other at its own position. Null without a position or a saved radius: nothing is
+ * made up. A waypoint still in draft sends no `stampFrom`, so the place's own is used (the server then refuses).
+ */
+export function stampAtOf(spot: {
+  position: { lat: number; lng: number } | null;
+  radiusM?: number;
+  detached?: boolean;
+  stampFrom?: { position?: { lat: number; lng: number }; radiusM?: number };
+}): { lat: number; lng: number; radiusM: number; offOrder?: true } | null {
+  const from = spot.detached === true ? spot.stampFrom : undefined;
+  const at = from ? from.position : spot.position;
+  const radiusM = from ? from.radiusM : spot.radiusM;
+  return at && radiusM !== undefined ? { lat: at.lat, lng: at.lng, radiusM, ...(from ? { offOrder: true as const } : {}) } : null;
+}
