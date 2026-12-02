@@ -123,8 +123,8 @@ msgid "{0}を削除"
 msgstr "{0}を削除"
 
 #. placeholder {0}: name(item)
-#: src/components/admin/AdminListTable.tsx:367
-#: src/components/admin/AdminListTable.tsx:432
+#: src/components/admin/AdminListTable.tsx:370
+#: src/components/admin/AdminListTable.tsx:435
 msgid "{0}を選ぶ"
 msgstr "{0}を選ぶ"
 
@@ -164,7 +164,7 @@ msgid "{0}件を削除しました。"
 msgstr "{0}件を削除しました。"
 
 #. placeholder {0}: gone.size
-#: src/components/admin/AdminListTable.tsx:176
+#: src/components/admin/AdminListTable.tsx:179
 msgid "{0}件を削除しました。残りは削除できませんでした：{failure}"
 msgstr "{0}件を削除しました。残りは削除できませんでした：{failure}"
 
@@ -174,12 +174,12 @@ msgid "{0}件を削除します。元に戻せません。よろしいですか�
 msgstr "{0}件を削除します。元に戻せません。よろしいですか？"
 
 #. placeholder {0}: done.added
-#: src/components/admin/PlaceImport.tsx:85
+#: src/components/admin/PlaceImport.tsx:98
 msgid "{0}件を取り込みました（下書き）。"
 msgstr "{0}件を取り込みました（下書き）。"
 
 #. placeholder {0}: preview.added
-#: src/components/admin/PlaceImport.tsx:79
+#: src/components/admin/PlaceImport.tsx:92
 msgid "{0}件を取り込む"
 msgstr "{0}件を取り込む"
 
@@ -191,7 +191,7 @@ msgstr "{0}件を確認待ちに戻しました。"
 #. placeholder {0}: preview.read
 #. placeholder {1}: preview.added
 #. placeholder {2}: preview.skipped
-#: src/components/admin/PlaceImport.tsx:76
+#: src/components/admin/PlaceImport.tsx:89
 msgid "{0}件を読みました。新しい場所：{1}件、すでにある場所：{2}件"
 msgstr "{0}件を読みました。新しい場所：{1}件、すでにある場所：{2}件"
 
@@ -237,7 +237,7 @@ msgstr "{0}時間{1}分"
 msgid "{0}時間前"
 msgstr "{0}時間前"
 
-#: src/components/settings/SsoMethods.tsx:91
+#: src/components/settings/SsoMethods.tsx:94
 msgid "{added} につないだ"
 msgstr "{added} につないだ"
 
@@ -273,11 +273,11 @@ msgstr "{count}か所の公開をやめました。コースは「準備中」�
 msgid "{direction} {distText}"
 msgstr "{direction} {distText}"
 
-#: src/components/ProfileSettings.tsx:185
+#: src/components/ProfileSettings.tsx:186
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。"
 msgstr "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。"
 
-#: src/components/ProfileSettings.tsx:171
+#: src/components/ProfileSettings.tsx:172
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 msgstr "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 
@@ -386,11 +386,11 @@ msgstr "{name} を1つ後ろへ"
 msgid "{name}さん、こんにちは。"
 msgstr "{name}さん、こんにちは。"
 
-#: src/components/auth/SsoButtons.tsx:144
+#: src/components/auth/SsoButtons.tsx:147
 msgid "{name}でログイン"
 msgstr "{name}でログイン"
 
-#: src/components/auth/SsoButtons.tsx:144
+#: src/components/auth/SsoButtons.tsx:147
 msgid "{name}で登録"
 msgstr "{name}で登録"
 
@@ -398,7 +398,7 @@ msgstr "{name}で登録"
 msgid "{name}で確認"
 msgstr "{name}で確認"
 
-#: src/components/settings/SsoMethods.tsx:59
+#: src/components/settings/SsoMethods.tsx:62
 msgid "{name}のログインを外しますか？"
 msgstr "{name}のログインを外しますか？"
 
@@ -495,7 +495,7 @@ msgstr "{text} を1つ後ろへ"
 msgid "{title}（管理）"
 msgstr "{title}（管理）"
 
-#: src/components/admin/AdminListTable.tsx:333
+#: src/components/admin/AdminListTable.tsx:336
 msgid "{title}はまだありません。"
 msgstr "{title}はまだありません。"
 
@@ -517,7 +517,7 @@ msgstr "{TOTAL_MOUNDS}か所"
 msgid "{total}か所"
 msgstr "{total}か所"
 
-#: src/components/admin/AdminListTable.tsx:306
+#: src/components/admin/AdminListTable.tsx:309
 msgid "{total}件"
 msgstr "{total}件"
 
@@ -575,7 +575,7 @@ msgid "「{0}」を保存しました。"
 msgstr "「{0}」を保存しました。"
 
 #. placeholder {0}: name(one)
-#: src/components/admin/AdminListTable.tsx:162
+#: src/components/admin/AdminListTable.tsx:165
 msgid "「{0}」を削除します。元に戻せません。よろしいですか？"
 msgstr "「{0}」を削除します。元に戻せません。よろしいですか？"
 
@@ -765,7 +765,7 @@ msgstr "3D表示"
 msgid "3つ目"
 msgstr "3つ目"
 
-#: src/components/ProfileSettings.tsx:294
+#: src/components/ProfileSettings.tsx:295
 msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 msgstr "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 
@@ -822,7 +822,7 @@ msgstr "Ctrl＋スクロールで地図を拡大・縮小"
 msgid "Google マップで開く"
 msgstr "Google マップで開く"
 
-#: src/components/settings/SsoMethods.tsx:76
+#: src/components/settings/SsoMethods.tsx:79
 msgid "Google・LINE・Apple"
 msgstr "Google・LINE・Apple"
 
@@ -960,7 +960,7 @@ msgstr "アウトドア"
 msgid "アカウント"
 msgstr "アカウント"
 
-#: src/components/ProfileSettings.tsx:239
+#: src/components/ProfileSettings.tsx:240
 msgid "アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。"
 msgstr "アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。"
 
@@ -973,19 +973,19 @@ msgid "アカウントの制限・削除"
 msgstr "アカウントの制限・削除"
 
 #: src/components/admin/UserActions.tsx:97
-#: src/components/ProfileSettings.tsx:237
+#: src/components/ProfileSettings.tsx:238
 msgid "アカウントの削除"
 msgstr "アカウントの削除"
 
-#: src/components/ProfileSettings.tsx:184
+#: src/components/ProfileSettings.tsx:185
 msgid "アカウントの削除を予定しています"
 msgstr "アカウントの削除を予定しています"
 
-#: src/components/ProfileSettings.tsx:291
+#: src/components/ProfileSettings.tsx:292
 msgid "アカウントを削除しますか？"
 msgstr "アカウントを削除しますか？"
 
-#: src/components/ProfileSettings.tsx:241
+#: src/components/ProfileSettings.tsx:242
 msgid "アカウントを削除する"
 msgstr "アカウントを削除する"
 
@@ -1231,13 +1231,13 @@ msgstr "オフライン保存"
 msgid "オフライン保存 ({percent}%)"
 msgstr "オフライン保存 ({percent}%)"
 
-#: src/components/ProfileSettings.tsx:151
+#: src/components/ProfileSettings.tsx:152
 msgid "お住まい"
 msgstr "お住まい"
 
 #: src/components/auth/RegisterFlow.tsx:73
-#: src/components/ProfileSettings.tsx:150
-#: src/components/ProfileSettings.tsx:265
+#: src/components/ProfileSettings.tsx:151
+#: src/components/ProfileSettings.tsx:266
 #: src/components/settings/WelcomeFlow.tsx:154
 msgid "お名前"
 msgstr "お名前"
@@ -1355,7 +1355,7 @@ msgid "カフェ・喫茶"
 msgstr "カフェ・喫茶"
 
 #: src/components/OfflinePack.tsx:105
-#: src/components/ProfileSettings.tsx:300
+#: src/components/ProfileSettings.tsx:301
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:245
 msgid "キャンセル"
@@ -1856,8 +1856,8 @@ msgstr "このブラウザではスタンプが消える場合があります。
 msgid "このページの項目"
 msgstr "このページの項目"
 
-#: src/components/admin/AdminListTable.tsx:343
-#: src/components/admin/AdminListTable.tsx:422
+#: src/components/admin/AdminListTable.tsx:346
+#: src/components/admin/AdminListTable.tsx:425
 msgid "このページをすべて選ぶ"
 msgstr "このページをすべて選ぶ"
 
@@ -2257,7 +2257,7 @@ msgstr "サイトのトップへ"
 msgid "サイトの内容"
 msgstr "サイトの内容"
 
-#: src/components/admin/FuriganaOverview.tsx:183
+#: src/components/admin/FuriganaOverview.tsx:185
 msgid "サイトの文章を辞書が読んで、読みを考えたものです。人が確かめて承認するまで、訪れる人には表示されません。同じ字でも読み方が変わる言葉は、文に合う読みか確かめてください。1時間ごとにも読み直します。"
 msgstr "サイトの文章を辞書が読んで、読みを考えたものです。人が確かめて承認するまで、訪れる人には表示されません。同じ字でも読み方が変わる言葉は、文に合う読みか確かめてください。1時間ごとにも読み直します。"
 
@@ -2272,7 +2272,7 @@ msgstr "サイトマップ"
 msgid "さがしています…"
 msgstr "さがしています…"
 
-#: src/components/admin/AdminListTable.tsx:248
+#: src/components/admin/AdminListTable.tsx:251
 #: src/components/admin/DuplicateFinder.tsx:53
 #: src/components/admin/FuriganaWords.tsx:122
 msgid "さがす"
@@ -2290,7 +2290,7 @@ msgstr "サブコースを描画"
 msgid "さらに広げる"
 msgstr "さらに広げる"
 
-#: src/components/admin/AdminListTable.tsx:316
+#: src/components/admin/AdminListTable.tsx:319
 #: src/components/admin/PlaceImport.tsx:70
 msgid "シート（CSV）から取り込む"
 msgstr "シート（CSV）から取り込む"
@@ -2336,7 +2336,7 @@ msgstr "スタート・ゴールの表示が変わります。"
 msgid "スタート側"
 msgstr "スタート側"
 
-#: src/components/admin/LargeStyleUpload.tsx:81
+#: src/components/admin/LargeStyleUpload.tsx:85
 msgid "スタイルファイルを選ぶ"
 msgstr "スタイルファイルを選ぶ"
 
@@ -2576,7 +2576,7 @@ msgid "ストーリーを読む"
 msgstr "ストーリーを読む"
 
 #: src/app/(public)/blog/page.tsx:63
-#: src/components/admin/AdminListTable.tsx:194
+#: src/components/admin/AdminListTable.tsx:197
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/DirectoryPicker.tsx:159
 #: src/components/admin/list-parts.tsx:31
@@ -2606,7 +2606,7 @@ msgstr "すべてのコースを見る"
 msgid "すべてのスタンプを獲得しました！"
 msgstr "すべてのスタンプを獲得しました！"
 
-#: src/components/admin/FuriganaOverview.tsx:156
+#: src/components/admin/FuriganaOverview.tsx:158
 msgid "すべての名前に読みがあります。"
 msgstr "すべての名前に読みがあります。"
 
@@ -2640,7 +2640,7 @@ msgid "すべて見る（{0}か所）"
 msgstr "すべて見る（{0}か所）"
 
 #: src/components/admin/CommentInbox.tsx:128
-#: src/components/admin/FuriganaOverview.tsx:196
+#: src/components/admin/FuriganaOverview.tsx:198
 #: src/components/admin/RallyMemberPicker.tsx:46
 msgid "すべて選ぶ"
 msgstr "すべて選ぶ"
@@ -2789,11 +2789,11 @@ msgstr "つくり方を変える…"
 msgid "つづきをはじめる"
 msgstr "つづきをはじめる"
 
-#: src/components/settings/SsoMethods.tsx:77
+#: src/components/settings/SsoMethods.tsx:80
 msgid "つなぎました。次からは、このアカウントでもログインできます。"
 msgstr "つなぎました。次からは、このアカウントでもログインできます。"
 
-#: src/components/settings/SsoMethods.tsx:99
+#: src/components/settings/SsoMethods.tsx:102
 msgid "つなぐ"
 msgstr "つなぐ"
 
@@ -2936,7 +2936,7 @@ msgstr "はじめての方のホームを、前の見せ方（画面が止まっ
 msgid "はじめての方は"
 msgstr "はじめての方は"
 
-#: src/components/auth/SsoButtons.tsx:152
+#: src/components/auth/SsoButtons.tsx:155
 msgid "はじめての方は、そのままアカウントがつくられます。メールアドレスが届いたときは、ログインできなくなったときのためだけに使います。くわしくは<0>プライバシーポリシー</0>をご覧ください。"
 msgstr "はじめての方は、そのままアカウントがつくられます。メールアドレスが届いたときは、ログインできなくなったときのためだけに使います。くわしくは<0>プライバシーポリシー</0>をご覧ください。"
 
@@ -3271,7 +3271,7 @@ msgstr "ブログ一覧"
 #: src/app/(public)/settings/passkeys/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:105
 #: src/components/ProfileCard.tsx:42
-#: src/components/ProfileSettings.tsx:193
+#: src/components/ProfileSettings.tsx:194
 msgid "プロフィール"
 msgstr "プロフィール"
 
@@ -3430,11 +3430,11 @@ msgstr "ほかのコースの経由地を加える"
 msgid "ほかのユーザーは先に保存しました。ページを再読み込みしてからやり直してください。"
 msgstr "ほかのユーザーは先に保存しました。ページを再読み込みしてからやり直してください。"
 
-#: src/components/settings/SsoMethods.tsx:59
+#: src/components/settings/SsoMethods.tsx:62
 msgid "ほかの方法では、これまでどおりログインできます。"
 msgstr "ほかの方法では、これまでどおりログインできます。"
 
-#: src/components/admin/AdminListTable.tsx:297
+#: src/components/admin/AdminListTable.tsx:300
 msgid "ほかの絞りこみ"
 msgstr "ほかの絞りこみ"
 
@@ -3472,7 +3472,7 @@ msgstr "まだスタンプがありません。"
 msgid "まだスタンプはありません。"
 msgstr "まだスタンプはありません。"
 
-#: src/components/settings/SsoMethods.tsx:91
+#: src/components/settings/SsoMethods.tsx:94
 msgid "まだつないでいません"
 msgstr "まだつないでいません"
 
@@ -3963,7 +3963,7 @@ msgstr "ログアウトする"
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:136
 #: src/components/landing/LandingHero.tsx:86
-#: src/components/ProfileSettings.tsx:224
+#: src/components/ProfileSettings.tsx:225
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
 #: src/components/SiteHeader.tsx:395
@@ -3988,7 +3988,7 @@ msgstr "ログインに使ったサービスの名前を入れました。コメ
 
 #: src/app/(public)/settings/passkeys/page.tsx:12
 #: src/app/(public)/settings/passkeys/page.tsx:26
-#: src/components/ProfileSettings.tsx:226
+#: src/components/ProfileSettings.tsx:227
 msgid "ログインの方法"
 msgstr "ログインの方法"
 
@@ -4002,7 +4002,7 @@ msgstr "ログインを確認できませんでした。時間切れか、別の
 
 #: src/app/(public)/settings/devices/page.tsx:12
 #: src/app/(public)/settings/devices/page.tsx:26
-#: src/components/ProfileSettings.tsx:230
+#: src/components/ProfileSettings.tsx:231
 msgid "ログイン中の端末"
 msgstr "ログイン中の端末"
 
@@ -4126,7 +4126,7 @@ msgstr "不明"
 msgid "両方を合わせる（おすすめ）"
 msgstr "両方を合わせる（おすすめ）"
 
-#: src/components/admin/AdminListTable.tsx:403
+#: src/components/admin/AdminListTable.tsx:406
 msgid "並べかえ"
 msgstr "並べかえ"
 
@@ -4397,7 +4397,7 @@ msgstr "例えば、所要時間4時間・距離8km・登り500m・下り500mの
 #: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/FuriganaWords.tsx:151
 #: src/components/admin/PageTextEditor.tsx:104
-#: src/components/ProfileSettings.tsx:270
+#: src/components/ProfileSettings.tsx:271
 msgid "保存"
 msgstr "保存"
 
@@ -4438,7 +4438,7 @@ msgstr "保存して次へ"
 #: src/components/admin/PhotoLibrary.tsx:284
 #: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
-#: src/components/ProfileSettings.tsx:216
+#: src/components/ProfileSettings.tsx:217
 #: src/components/settings/PrefsForm.tsx:74
 msgid "保存しました。"
 msgstr "保存しました。"
@@ -4580,7 +4580,7 @@ msgstr "先に言葉を入れてください。"
 msgid "先頭だけ残して、ほかを削除"
 msgstr "先頭だけ残して、ほかを削除"
 
-#: src/components/admin/AdminListTable.tsx:306
+#: src/components/admin/AdminListTable.tsx:309
 msgid "先頭の{total}件を表示しています。"
 msgstr "先頭の{total}件を表示しています。"
 
@@ -5073,7 +5073,7 @@ msgstr "列を追加"
 msgid "初めから入っている設定に戻しました。"
 msgstr "初めから入っている設定に戻しました。"
 
-#: src/components/admin/LargeStyleUpload.tsx:87
+#: src/components/admin/LargeStyleUpload.tsx:91
 msgid "初めの設定に戻す"
 msgstr "初めの設定に戻す"
 
@@ -5131,9 +5131,9 @@ msgstr "制限中"
 
 #: src/components/admin/AccessPointsEditor.tsx:53
 #: src/components/admin/AdminItemForm.tsx:374
-#: src/components/admin/AdminListTable.tsx:357
-#: src/components/admin/AdminListTable.tsx:391
-#: src/components/admin/AdminListTable.tsx:463
+#: src/components/admin/AdminListTable.tsx:360
+#: src/components/admin/AdminListTable.tsx:394
+#: src/components/admin/AdminListTable.tsx:466
 #: src/components/admin/CommentInbox.tsx:143
 #: src/components/admin/CommentInbox.tsx:184
 #: src/components/admin/CourseMapEditor.tsx:152
@@ -5165,7 +5165,7 @@ msgid "削除しました。"
 msgstr "削除しました。"
 
 #: src/components/admin/AdminItemForm.tsx:137
-#: src/components/admin/AdminListTable.tsx:163
+#: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/RallyEditor.tsx:124
@@ -5176,7 +5176,7 @@ msgstr "削除しますか？"
 
 #: src/components/admin/AdminItemForm.tsx:137
 #: src/components/admin/AdminItemForm.tsx:376
-#: src/components/admin/AdminListTable.tsx:163
+#: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/FuriganaWords.tsx:65
@@ -5194,15 +5194,15 @@ msgstr "削除の予約を取り消しました。"
 msgid "削除の予約を取り消す"
 msgstr "削除の予約を取り消す"
 
-#: src/components/ProfileSettings.tsx:187
+#: src/components/ProfileSettings.tsx:188
 msgid "削除を取り消す"
 msgstr "削除を取り消す"
 
-#: src/components/ProfileSettings.tsx:297
+#: src/components/ProfileSettings.tsx:298
 msgid "削除を申請"
 msgstr "削除を申請"
 
-#: src/components/ProfileSettings.tsx:293
+#: src/components/ProfileSettings.tsx:294
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 
@@ -5252,7 +5252,7 @@ msgstr "前へ"
 msgid "前後の記事"
 msgstr "前後の記事"
 
-#: src/components/admin/AdminListTable.tsx:240
+#: src/components/admin/AdminListTable.tsx:243
 msgid "加えました。"
 msgstr "加えました。"
 
@@ -5409,7 +5409,7 @@ msgid "反映しました。訪問者の地図には、数分のうちに変わ�
 msgstr "反映しました。訪問者の地図には、数分のうちに変わります。"
 
 #: src/components/admin/LargeStyleUpload.tsx:55
-#: src/components/admin/LargeStyleUpload.tsx:84
+#: src/components/admin/LargeStyleUpload.tsx:88
 msgid "反映する"
 msgstr "反映する"
 
@@ -5426,12 +5426,12 @@ msgstr "取り込みました：作成 {0}、更新 {1}、取り込めなかっ�
 msgid "取り込み中… {0} / {1}"
 msgstr "取り込み中… {0} / {1}"
 
-#: src/components/admin/PlaceImport.tsx:73
+#: src/components/admin/PlaceImport.tsx:84
 msgid "取り込むCSVファイル"
 msgstr "取り込むCSVファイル"
 
 #. placeholder {0}: items.length
-#: src/components/admin/PlaceImport.tsx:103
+#: src/components/admin/PlaceImport.tsx:116
 msgid "取り込めなかった場所（{0}件）"
 msgstr "取り込めなかった場所（{0}件）"
 
@@ -5529,7 +5529,7 @@ msgstr "名前の一部を入れて探す"
 msgid "名前の一部を入力"
 msgstr "名前の一部を入力"
 
-#: src/components/admin/AdminListTable.tsx:257
+#: src/components/admin/AdminListTable.tsx:260
 msgid "名前やことばの一部を入力"
 msgstr "名前やことばの一部を入力"
 
@@ -5934,8 +5934,8 @@ msgstr "変更を捨てますか？"
 
 #: src/components/admin/PhotoField.tsx:54
 #: src/components/admin/PhotoListEditor.tsx:90
-#: src/components/settings/SsoMethods.tsx:59
-#: src/components/settings/SsoMethods.tsx:95
+#: src/components/settings/SsoMethods.tsx:62
+#: src/components/settings/SsoMethods.tsx:98
 msgid "外す"
 msgstr "外す"
 
@@ -6062,7 +6062,7 @@ msgstr "寄り道を選択中です。サブコースのルート（{legName}）
 msgid "寺社"
 msgstr "寺社"
 
-#: src/components/admin/FuriganaOverview.tsx:154
+#: src/components/admin/FuriganaOverview.tsx:156
 msgid "寺社・経塚・行場などの名前は、辞書には任せず人が読みを入れます。それぞれの編集画面の「名前の読み」で入れてください。"
 msgstr "寺社・経塚・行場などの名前は、辞書には任せず人が読みを入れます。それぞれの編集画面の「名前の読み」で入れてください。"
 
@@ -6143,7 +6143,7 @@ msgid "帰りの移動手段は、下のアクセス案内を確認してくだ�
 msgstr "帰りの移動手段は、下のアクセス案内を確認してください。"
 
 #: src/components/auth/AboutYou.tsx:97
-#: src/components/ProfileSettings.tsx:152
+#: src/components/ProfileSettings.tsx:153
 msgid "年代"
 msgstr "年代"
 
@@ -6234,7 +6234,7 @@ msgid "急な登り下りや、道がわかりにくい所がある。はしご�
 msgstr "急な登り下りや、道がわかりにくい所がある。はしごや鎖がある所もある。"
 
 #: src/components/auth/AboutYou.tsx:125
-#: src/components/ProfileSettings.tsx:153
+#: src/components/ProfileSettings.tsx:154
 msgid "性別"
 msgstr "性別"
 
@@ -6318,7 +6318,7 @@ msgstr "手直しが必要なコースだけ（{needsWorkCount}）"
 msgid "手順"
 msgstr "手順"
 
-#: src/components/admin/FuriganaOverview.tsx:210
+#: src/components/admin/FuriganaOverview.tsx:212
 msgid "承認"
 msgstr "承認"
 
@@ -6491,7 +6491,7 @@ msgstr "新しい点は選択中の点（{chosenNo}番）の次に追加され�
 msgid "新しい言葉はありませんでした。"
 msgstr "新しい言葉はありませんでした。"
 
-#: src/components/admin/AdminListTable.tsx:412
+#: src/components/admin/AdminListTable.tsx:415
 #: src/components/admin/PhotoLibrary.tsx:148
 msgid "新しい順"
 msgstr "新しい順"
@@ -6713,7 +6713,7 @@ msgstr "未獲得"
 msgid "未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。"
 msgstr "未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。"
 
-#: src/components/ProfileSettings.tsx:148
+#: src/components/ProfileSettings.tsx:149
 msgid "未設定"
 msgstr "未設定"
 
@@ -6764,7 +6764,7 @@ msgstr "本文の参考資料や確認した公式サイトを記載します。
 msgid "本文へ移動"
 msgstr "本文へ移動"
 
-#: src/components/admin/AdminListTable.tsx:333
+#: src/components/admin/AdminListTable.tsx:336
 msgid "条件に合う{title}はありません。"
 msgstr "条件に合う{title}はありません。"
 
@@ -6777,7 +6777,7 @@ msgstr "条件に合うコースがありません。"
 msgid "条件に合うラリーがありません。"
 msgstr "条件に合うラリーがありません。"
 
-#: src/components/admin/AdminListTable.tsx:271
+#: src/components/admin/AdminListTable.tsx:274
 msgid "条件をやめる"
 msgstr "条件をやめる"
 
@@ -7297,11 +7297,11 @@ msgstr "画面を常時点灯する（バッテリー消費が増えます）"
 msgid "画面を消さない"
 msgstr "画面を消さない"
 
-#: src/components/ProfileSettings.tsx:175
+#: src/components/ProfileSettings.tsx:176
 msgid "異議の理由"
 msgstr "異議の理由"
 
-#: src/components/ProfileSettings.tsx:173
+#: src/components/ProfileSettings.tsx:174
 msgid "異議を受け付けました。再送信すると内容が上書きされます。"
 msgstr "異議を受け付けました。再送信すると内容が上書きされます。"
 
@@ -7410,11 +7410,11 @@ msgstr "目的地を変更"
 msgid "目的地を選ぶ"
 msgstr "目的地を選ぶ"
 
-#: src/components/admin/FuriganaOverview.tsx:224
+#: src/components/admin/FuriganaOverview.tsx:226
 msgid "直して承認"
 msgstr "直して承認"
 
-#: src/components/admin/FuriganaOverview.tsx:229
+#: src/components/admin/FuriganaOverview.tsx:231
 msgid "直す"
 msgstr "直す"
 
@@ -7443,7 +7443,7 @@ msgstr "直進"
 msgid "省略可"
 msgstr "省略可"
 
-#: src/components/ProfileSettings.tsx:154
+#: src/components/ProfileSettings.tsx:155
 msgid "知ったきっかけ"
 msgstr "知ったきっかけ"
 
@@ -7500,7 +7500,7 @@ msgstr "確認待ち"
 msgid "確認待ちのコメントはありません。"
 msgstr "確認待ちのコメントはありません。"
 
-#: src/components/admin/FuriganaOverview.tsx:185
+#: src/components/admin/FuriganaOverview.tsx:187
 msgid "確認待ちの読みはありません。"
 msgstr "確認待ちの読みはありません。"
 
@@ -7626,7 +7626,7 @@ msgstr "管理者が削除を予約しました。7日たつと、アカウン�
 msgid "管理者によって予約された削除はありません。"
 msgstr "管理者によって予約された削除はありません。"
 
-#: src/components/ProfileSettings.tsx:170
+#: src/components/ProfileSettings.tsx:171
 msgid "管理者によりアカウントの削除が予定されています"
 msgstr "管理者によりアカウントの削除が予定されています"
 
@@ -7856,7 +7856,7 @@ msgstr "経由地名"
 msgid "経由地間のルートは自動で生成されます。"
 msgstr "経由地間のルートは自動で生成されます。"
 
-#: src/components/admin/AdminListTable.tsx:281
+#: src/components/admin/AdminListTable.tsx:284
 msgid "絞りこみ"
 msgstr "絞りこみ"
 
@@ -8463,13 +8463,13 @@ msgstr "読み（ひらがな）"
 msgid "読みが言葉に合いません。ひらがなで入れるか、漢字ごとに「{MARKUP_EXAMPLE}」と入れてください。"
 msgstr "読みが言葉に合いません。ひらがなで入れるか、漢字ごとに「{MARKUP_EXAMPLE}」と入れてください。"
 
-#: src/components/admin/FuriganaOverview.tsx:152
+#: src/components/admin/FuriganaOverview.tsx:154
 msgid "読みを入れてほしい名前"
 msgstr "読みを入れてほしい名前"
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total
-#: src/components/admin/FuriganaOverview.tsx:181
+#: src/components/admin/FuriganaOverview.tsx:183
 msgid "読み直しています… {0} / {1} 件の文章"
 msgstr "読み直しています… {0} / {1} 件の文章"
 
@@ -8497,7 +8497,7 @@ msgstr "読み込めませんでした。しばらくしてから、ページを
 
 #: src/components/admin/BannerOrder.tsx:119
 #: src/components/admin/BlockEditor.tsx:131
-#: src/components/admin/FuriganaOverview.tsx:146
+#: src/components/admin/FuriganaOverview.tsx:147
 #: src/components/admin/PhotoLibrary.tsx:166
 msgid "読み込んでいます…"
 msgstr "読み込んでいます…"
@@ -8560,11 +8560,11 @@ msgstr "車"
 msgid "転落・滑落の危険がある所がある。地図を読む力と、ミスをしない注意が必要。"
 msgstr "転落・滑落の危険がある所がある。地図を読む力と、ミスをしない注意が必要。"
 
-#: src/components/admin/FuriganaOverview.tsx:177
+#: src/components/admin/FuriganaOverview.tsx:179
 msgid "辞書で読み直す"
 msgstr "辞書で読み直す"
 
-#: src/components/admin/FuriganaOverview.tsx:174
+#: src/components/admin/FuriganaOverview.tsx:176
 msgid "辞書の読み（確認待ち）"
 msgstr "辞書の読み（確認待ち）"
 
@@ -8643,7 +8643,7 @@ msgstr "送っています… {0}/{1}"
 msgid "送っています… {percent}%"
 msgstr "送っています… {percent}%"
 
-#: src/components/ProfileSettings.tsx:179
+#: src/components/ProfileSettings.tsx:180
 msgid "送信"
 msgstr "送信"
 
@@ -8814,12 +8814,12 @@ msgid "選ぶのをやめる"
 msgstr "選ぶのをやめる"
 
 #. placeholder {0}: ticked.size
-#: src/components/admin/AdminListTable.tsx:310
+#: src/components/admin/AdminListTable.tsx:313
 msgid "選んだ{0}件を削除"
 msgstr "選んだ{0}件を削除"
 
 #. placeholder {0}: ids.length
-#: src/components/admin/AdminListTable.tsx:162
+#: src/components/admin/AdminListTable.tsx:165
 msgid "選んだ{0}件を削除します。元に戻せません。よろしいですか？"
 msgstr "選んだ{0}件を削除します。元に戻せません。よろしいですか？"
 
@@ -8842,7 +8842,7 @@ msgid "選んだ数：{0} / {1}"
 msgstr "選んだ数：{0} / {1}"
 
 #. placeholder {0}: picked.size
-#: src/components/admin/FuriganaOverview.tsx:199
+#: src/components/admin/FuriganaOverview.tsx:201
 msgid "選んだ読みを承認する（{0}件）"
 msgstr "選んだ読みを承認する（{0}件）"
 
@@ -8902,7 +8902,7 @@ msgstr "都道府県を選択してください"
 msgid "重複しているように見える場所はありません。"
 msgstr "重複しているように見える場所はありません。"
 
-#: src/components/admin/AdminListTable.tsx:319
+#: src/components/admin/AdminListTable.tsx:322
 #: src/components/admin/DuplicateFinder.tsx:49
 msgid "重複している場所をさがす"
 msgstr "重複している場所をさがす"
@@ -8911,7 +8911,7 @@ msgstr "重複している場所をさがす"
 msgid "金曜日"
 msgstr "金曜日"
 
-#: src/components/admin/AdminListTable.tsx:211
+#: src/components/admin/AdminListTable.tsx:214
 #: src/components/admin/BannerOrder.tsx:112
 #: src/components/admin/BlockEditor.tsx:561
 #: src/components/admin/BlockEditor.tsx:599
@@ -8937,7 +8937,7 @@ msgstr "金曜日"
 #: src/components/navigation/NavFarCard.tsx:126
 #: src/components/navigation/NavigationHud.tsx:283
 #: src/components/navigation/NavTargetPicker.tsx:90
-#: src/components/ProfileSettings.tsx:280
+#: src/components/ProfileSettings.tsx:281
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:323
