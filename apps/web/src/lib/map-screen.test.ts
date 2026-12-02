@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { courseDotState, COURSE_DOT_PX, areaCollection, areaContains, circleRing, estimateLabel, fenceData, fenceOf, framePoints, namesThatFit, nextSnap, rectangleRing, revealedRouteId, sheetHeightPx, snapAfterDrag, spreadLabels, type LabelBox, type MapScreenRoute } from "./map-screen";
+import { courseDotState, COURSE_DOT_PX, areaCollection, areaContains, circleRing, estimateLabel, fenceData, fenceOf, framePoints, namesThatFit, nextSnap, rectangleRing, revealedRouteId, sheetHeightPx, snapAfterDrag, spreadLabels, stampAreas, type LabelBox, type MapScreenRoute } from "./map-screen";
 import { distanceMeters } from "./places";
 import { distanceM } from "./navigation/geometry";
 
@@ -276,5 +276,25 @@ describe("the stamp area drawn while navigating", () => {
     const [feature] = fenceData({ ...center, radiusM: 50, inside: true }).features;
     expect(feature!.properties.inside).toBe(true);
     expect(feature!.geometry.coordinates[0]).toHaveLength(65);
+  });
+});
+
+describe("stamp areas while browsing", () => {
+  const at = { lat: 34.68, lng: 135.49, radiusM: 50 };
+  const other = { lat: 34.681, lng: 135.492, radiusM: 120 };
+  const stop = (stampAt: typeof at | undefined, status: "open" | "caution" | "closed" | "info" = "open", noStamp = false) => ({ status, ...(stampAt ? { stampAt } : {}), ...(noStamp ? { noStamp } : {}) });
+
+  test("one circle for each stamp place, with its own radius", () => {
+    const { features } = stampAreas([stop(at), stop(other, "caution")], null);
+    expect(features.map((f) => f.geometry.coordinates[0])).toEqual([at, other].map((a) => circleRing(a, a.radiusM).map((p) => [p.lng, p.lat])));
+  });
+  test("none for a closed or information place, a place with no stamp, or no saved area", () => {
+    expect(stampAreas([stop(at, "closed"), stop(at, "info"), stop(at, "open", true), stop(undefined)], null).features).toEqual([]);
+  });
+  test("places sharing one point draw it once", () => {
+    expect(stampAreas([stop(at), stop(at)], null).features).toHaveLength(1);
+  });
+  test("the navigation target is left to its own circle", () => {
+    expect(stampAreas([stop(at), stop(other)], { ...at, inside: false }).features).toHaveLength(1);
   });
 });

@@ -10,7 +10,7 @@ import { MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } fr
 import { buttonStyle } from "@/components/button";
 import { motionLevel } from "@/lib/motion";
 import { useFlyAlong } from "./useFlyAlong";
-import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, type LabelBox, type MapScreenPoint, type MapScreenStop, type MapScreenRoute, } from "@/lib/map-screen";
+import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, stampAreas, type LabelBox, type MapScreenPoint, type MapScreenStop, type MapScreenRoute, } from "@/lib/map-screen";
 import { pinPhotoSrc } from "@/lib/pin-photo";
 import { defaultLayers, moundStops, offeredLayers, type MapLayer } from "@/lib/map-layers";
 import { groupOf } from "@/lib/places";
@@ -38,6 +38,9 @@ const SIDE = "route-side";
 const GUIDE = "nav-guide";
 /** The target place's stamp area while navigating. */
 const FENCE = "nav-fence";
+/** Every stamp area of the open course, from STAMPS_ZOOM on (further out a circle is a few pixels). */
+const STAMPS = "stamp-areas";
+const STAMPS_ZOOM = 14;
 /** A course's navigation points (toilets, turns ...) show from this zoom on, once the course is open. */
 const POINTS_ZOOM = 13;
 /** From this zoom on, being "inside" a course opens it: its stops appear without anyone choosing it. */
@@ -293,6 +296,9 @@ export function MapScreenCanvas({
           map.addLayer({ id: `${AREAS}-line-soon`, type: "line", source: AREAS, filter: SOON, paint: { "line-color": "#8e2a21", "line-width": ["case", ["get", "selected"], 2.5, 1.5], "line-opacity": ["case", ["get", "selected"], 0.8, 0.28], "line-dasharray": [3, 2] } });
           // Under the paths, so the way stays readable inside it. A thicker green edge once the visitor is inside; the strip and
           // the stamp button say so in words.
+          map.addSource(STAMPS, { type: "geojson", data: EMPTY });
+          map.addLayer({ id: `${STAMPS}-fill`, type: "fill", source: STAMPS, minzoom: STAMPS_ZOOM, paint: { "fill-color": "#cc6256" /* brand (light: the map stays light) */, "fill-opacity": 0.12 } });
+          map.addLayer({ id: `${STAMPS}-line`, type: "line", source: STAMPS, minzoom: STAMPS_ZOOM, paint: { "line-color": "#8e2a21" /* accent (light: the map stays light) */, "line-width": 1.5, "line-opacity": 0.7 } });
           map.addSource(FENCE, { type: "geojson", data: EMPTY });
           map.addLayer({ id: `${FENCE}-fill`, type: "fill", source: FENCE, paint: { "fill-color": "#cc6256" /* brand (light: the map stays light) */, "fill-opacity": ["case", ["get", "inside"], 0.22, 0.1] } });
           map.addLayer({ id: `${FENCE}-line`, type: "line", source: FENCE, paint: { "line-color": ["case", ["get", "inside"], "#14532d" /* moss */, "#8e2a21" /* accent (light: the map stays light) */], "line-width": ["case", ["get", "inside"], 4, 2] } });
@@ -357,6 +363,13 @@ export function MapScreenCanvas({
     const area = fenceLat !== undefined && fenceLng !== undefined && fenceM !== undefined ? { lat: fenceLat, lng: fenceLng, radiusM: fenceM, inside: fenceInside } : null;
     (map.getSource(FENCE) as GeoJSONSource | undefined)?.setData(fenceData(area));
   }, [ready, fenceLat, fenceLng, fenceM, fenceInside, mapGen]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const target = fenceLat !== undefined && fenceLng !== undefined && fenceM !== undefined ? { lat: fenceLat, lng: fenceLng, radiusM: fenceM, inside: false } : null;
+    (map.getSource(STAMPS) as GeoJSONSource | undefined)?.setData(stampAreas(focus?.stops ?? [], target));
+  }, [ready, focus, fenceLat, fenceLng, fenceM, mapGen]);
 
   useEffect(() => {
     const map = mapRef.current;
