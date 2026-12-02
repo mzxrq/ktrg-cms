@@ -1922,11 +1922,12 @@ msgstr "This sign-in method isn't currently available."
 msgid "この内容で取り込む"
 msgstr "Import this"
 
-#: src/components/admin/PhotoLibrary.tsx:290
+#: src/components/admin/PhotoLibrary.tsx:232
+#: src/components/admin/PhotoLibrary.tsx:309
 msgid "この写真の情報"
 msgstr "About this photo"
 
-#: src/components/admin/PhotoLibrary.tsx:251
+#: src/components/admin/PhotoLibrary.tsx:270
 msgid "この写真を使う"
 msgstr "Use this photo"
 
@@ -2226,7 +2227,7 @@ msgstr "Information"
 msgid "さあ、始めましょう"
 msgstr "Let's get started"
 
-#: src/components/admin/PhotoLibrary.tsx:180
+#: src/components/admin/PhotoLibrary.tsx:183
 msgid "サイズ"
 msgstr "Size"
 
@@ -3485,7 +3486,7 @@ msgstr "or"
 msgid "まだ保存していません。"
 msgstr "Not saved yet."
 
-#: src/components/admin/PhotoLibrary.tsx:172
+#: src/components/admin/PhotoLibrary.tsx:175
 msgid "まだ写真がありません。"
 msgstr "There are no photos yet."
 
@@ -4366,13 +4367,13 @@ msgstr "Create"
 msgid "使える写真は見つかりませんでした。"
 msgstr "No usable photos were found."
 
-#: src/components/admin/PhotoLibrary.tsx:302
+#: src/components/admin/PhotoLibrary.tsx:321
 #: src/components/admin/PhotoListEditor.tsx:81
 #: src/components/admin/RouteEditor.tsx:252
 msgid "例：山田太郎, CC BY-SA 4.0"
 msgstr "e.g., Taro Yamada, CC BY-SA 4.0"
 
-#: src/components/admin/PhotoLibrary.tsx:296
+#: src/components/admin/PhotoLibrary.tsx:315
 #: src/components/admin/PhotoListEditor.tsx:75
 msgid "例：本殿"
 msgstr "e.g. Main hall"
@@ -4435,7 +4436,7 @@ msgstr "Save and next"
 #: src/components/admin/AdminItemForm.tsx:131
 #: src/components/admin/GoalsForm.tsx:28
 #: src/components/admin/HomeSectionsForm.tsx:39
-#: src/components/admin/PhotoLibrary.tsx:284
+#: src/components/admin/PhotoLibrary.tsx:303
 #: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
 #: src/components/ProfileSettings.tsx:217
@@ -4554,7 +4555,7 @@ msgstr "Pause duration (sec)"
 msgid "元に戻す"
 msgstr "Undo"
 
-#: src/components/admin/PhotoLibrary.tsx:304
+#: src/components/admin/PhotoLibrary.tsx:323
 #: src/components/admin/PhotoListEditor.tsx:68
 #: src/components/admin/PhotoListEditor.tsx:144
 msgid "元のページ"
@@ -4984,7 +4985,8 @@ msgstr "Could not reach the photo search. Please try again in a moment."
 msgid "写真を消す"
 msgstr "Remove photo"
 
-#: src/components/admin/PhotoLibrary.tsx:238
+#: src/components/admin/PhotoLibrary.tsx:250
+#: src/components/admin/PhotoLibrary.tsx:257
 msgid "写真を選んでください。"
 msgstr "Choose a photo."
 
@@ -5002,16 +5004,16 @@ msgstr "Before you go"
 msgid "出かける前に公式サイトで最新情報を確認してください。"
 msgstr "Check the official website for the latest updates before heading out."
 
-#: src/components/admin/PhotoLibrary.tsx:300
+#: src/components/admin/PhotoLibrary.tsx:319
 #: src/components/admin/PhotoListEditor.tsx:79
 msgid "出どころ（撮った人、使用条件）"
 msgstr "Credit (who took it, terms of use)"
 
-#: src/components/admin/CreditInput.tsx:14
+#: src/components/admin/CreditInput.tsx:16
 msgid "出どころのリンク（なくてもよい）"
 msgstr "Credit link (optional)"
 
-#: src/components/admin/CreditInput.tsx:13
+#: src/components/admin/CreditInput.tsx:15
 msgid "出どころの文字"
 msgstr "Credit text"
 
@@ -5473,7 +5475,7 @@ msgid "同じ番号の行が、前にもあります"
 msgstr "An earlier row has the same number"
 
 #: src/components/admin/AdminListTable.tsx:77
-#: src/components/admin/PhotoLibrary.tsx:178
+#: src/components/admin/PhotoLibrary.tsx:181
 #: src/components/admin/RallyCreate.tsx:80
 #: src/components/admin/RallyEditor.tsx:155
 #: src/components/admin/RallyList.tsx:131
@@ -5481,7 +5483,7 @@ msgstr "An earlier row has the same number"
 msgid "名前"
 msgstr "Name"
 
-#: src/components/admin/PhotoLibrary.tsx:293
+#: src/components/admin/PhotoLibrary.tsx:312
 #: src/components/admin/PhotoListEditor.tsx:72
 msgid "名前（写っているもの）"
 msgstr "Name (what it shows)"
@@ -5490,7 +5492,7 @@ msgstr "Name (what it shows)"
 msgid "名前（日本語）"
 msgstr "Name (Japanese)"
 
-#: src/components/admin/PhotoLibrary.tsx:297
+#: src/components/admin/PhotoLibrary.tsx:316
 #: src/components/admin/PhotoListEditor.tsx:76
 msgid "名前（英語）"
 msgstr "Name (English)"
@@ -6238,7 +6240,7 @@ msgstr "Steep climbs and descents, and some places that are hard to follow. Some
 msgid "性別"
 msgstr "Gender"
 
-#: src/components/admin/PhotoLibrary.tsx:309
+#: src/components/admin/PhotoLibrary.tsx:328
 msgid "情報を保存"
 msgstr "Save details"
 
@@ -6535,7 +6537,7 @@ msgstr "Daily numbers"
 msgid "日ごとの数の推移"
 msgstr "Daily numbers over the period"
 
-#: src/components/admin/PhotoLibrary.tsx:179
+#: src/components/admin/PhotoLibrary.tsx:182
 msgid "日付"
 msgstr "Date"
 
@@ -8068,7 +8070,7 @@ msgstr "Fading the colours makes the route and the markers stand out. Strength 1
 msgid "色別標高図（緑〜茶）"
 msgstr "Elevation colours (green to brown)"
 
-#: src/components/admin/PhotoLibrary.tsx:297
+#: src/components/admin/PhotoLibrary.tsx:316
 #: src/components/admin/PhotoListEditor.tsx:76
 msgid "英語（なくてもよい）"
 msgstr "English (optional)"
@@ -8253,7 +8255,7 @@ msgid "見つからない写真（その写真だけ入りません）：{0}"
 msgstr "Photos not found (only those photos are left out): {0}"
 
 #: src/components/admin/FuriganaWords.tsx:127
-#: src/components/admin/PhotoLibrary.tsx:173
+#: src/components/admin/PhotoLibrary.tsx:176
 #: src/components/admin/RelationPicker.tsx:137
 #: src/components/admin/SharedPlaces.tsx:159
 msgid "見つかりませんでした。"
@@ -8498,7 +8500,7 @@ msgstr "Could not load. Please reload the page in a moment."
 #: src/components/admin/BannerOrder.tsx:119
 #: src/components/admin/BlockEditor.tsx:131
 #: src/components/admin/FuriganaOverview.tsx:147
-#: src/components/admin/PhotoLibrary.tsx:166
+#: src/components/admin/PhotoLibrary.tsx:169
 msgid "読み込んでいます…"
 msgstr "Loading…"
 
@@ -8809,7 +8811,7 @@ msgstr "None (every course drawn the same)"
 msgid "選びなおす"
 msgstr "Choose again"
 
-#: src/components/admin/PhotoLibrary.tsx:240
+#: src/components/admin/PhotoLibrary.tsx:259
 msgid "選ぶのをやめる"
 msgstr "Clear the selection"
 

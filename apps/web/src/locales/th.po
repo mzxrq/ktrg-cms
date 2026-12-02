@@ -1928,11 +1928,12 @@ msgstr ""
 msgid "この内容で取り込む"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:290
+#: src/components/admin/PhotoLibrary.tsx:232
+#: src/components/admin/PhotoLibrary.tsx:309
 msgid "この写真の情報"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:251
+#: src/components/admin/PhotoLibrary.tsx:270
 msgid "この写真を使う"
 msgstr ""
 
@@ -2232,7 +2233,7 @@ msgstr ""
 msgid "さあ、始めましょう"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:180
+#: src/components/admin/PhotoLibrary.tsx:183
 msgid "サイズ"
 msgstr ""
 
@@ -3491,7 +3492,7 @@ msgstr ""
 msgid "まだ保存していません。"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:172
+#: src/components/admin/PhotoLibrary.tsx:175
 msgid "まだ写真がありません。"
 msgstr ""
 
@@ -4372,13 +4373,13 @@ msgstr ""
 msgid "使える写真は見つかりませんでした。"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:302
+#: src/components/admin/PhotoLibrary.tsx:321
 #: src/components/admin/PhotoListEditor.tsx:81
 #: src/components/admin/RouteEditor.tsx:252
 msgid "例：山田太郎, CC BY-SA 4.0"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:296
+#: src/components/admin/PhotoLibrary.tsx:315
 #: src/components/admin/PhotoListEditor.tsx:75
 msgid "例：本殿"
 msgstr ""
@@ -4441,7 +4442,7 @@ msgstr ""
 #: src/components/admin/AdminItemForm.tsx:131
 #: src/components/admin/GoalsForm.tsx:28
 #: src/components/admin/HomeSectionsForm.tsx:39
-#: src/components/admin/PhotoLibrary.tsx:284
+#: src/components/admin/PhotoLibrary.tsx:303
 #: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
 #: src/components/ProfileSettings.tsx:217
@@ -4560,7 +4561,7 @@ msgstr ""
 msgid "元に戻す"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:304
+#: src/components/admin/PhotoLibrary.tsx:323
 #: src/components/admin/PhotoListEditor.tsx:68
 #: src/components/admin/PhotoListEditor.tsx:144
 msgid "元のページ"
@@ -4990,7 +4991,8 @@ msgstr ""
 msgid "写真を消す"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:238
+#: src/components/admin/PhotoLibrary.tsx:250
+#: src/components/admin/PhotoLibrary.tsx:257
 msgid "写真を選んでください。"
 msgstr ""
 
@@ -5008,16 +5010,16 @@ msgstr ""
 msgid "出かける前に公式サイトで最新情報を確認してください。"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:300
+#: src/components/admin/PhotoLibrary.tsx:319
 #: src/components/admin/PhotoListEditor.tsx:79
 msgid "出どころ（撮った人、使用条件）"
 msgstr ""
 
-#: src/components/admin/CreditInput.tsx:14
+#: src/components/admin/CreditInput.tsx:16
 msgid "出どころのリンク（なくてもよい）"
 msgstr ""
 
-#: src/components/admin/CreditInput.tsx:13
+#: src/components/admin/CreditInput.tsx:15
 msgid "出どころの文字"
 msgstr ""
 
@@ -5479,7 +5481,7 @@ msgid "同じ番号の行が、前にもあります"
 msgstr ""
 
 #: src/components/admin/AdminListTable.tsx:77
-#: src/components/admin/PhotoLibrary.tsx:178
+#: src/components/admin/PhotoLibrary.tsx:181
 #: src/components/admin/RallyCreate.tsx:80
 #: src/components/admin/RallyEditor.tsx:155
 #: src/components/admin/RallyList.tsx:131
@@ -5487,7 +5489,7 @@ msgstr ""
 msgid "名前"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:293
+#: src/components/admin/PhotoLibrary.tsx:312
 #: src/components/admin/PhotoListEditor.tsx:72
 msgid "名前（写っているもの）"
 msgstr ""
@@ -5496,7 +5498,7 @@ msgstr ""
 msgid "名前（日本語）"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:297
+#: src/components/admin/PhotoLibrary.tsx:316
 #: src/components/admin/PhotoListEditor.tsx:76
 msgid "名前（英語）"
 msgstr ""
@@ -6244,7 +6246,7 @@ msgstr ""
 msgid "性別"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:309
+#: src/components/admin/PhotoLibrary.tsx:328
 msgid "情報を保存"
 msgstr ""
 
@@ -6541,7 +6543,7 @@ msgstr ""
 msgid "日ごとの数の推移"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:179
+#: src/components/admin/PhotoLibrary.tsx:182
 msgid "日付"
 msgstr ""
 
@@ -8074,7 +8076,7 @@ msgstr ""
 msgid "色別標高図（緑〜茶）"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:297
+#: src/components/admin/PhotoLibrary.tsx:316
 #: src/components/admin/PhotoListEditor.tsx:76
 msgid "英語（なくてもよい）"
 msgstr ""
@@ -8259,7 +8261,7 @@ msgid "見つからない写真（その写真だけ入りません）：{0}"
 msgstr ""
 
 #: src/components/admin/FuriganaWords.tsx:127
-#: src/components/admin/PhotoLibrary.tsx:173
+#: src/components/admin/PhotoLibrary.tsx:176
 #: src/components/admin/RelationPicker.tsx:137
 #: src/components/admin/SharedPlaces.tsx:159
 msgid "見つかりませんでした。"
@@ -8504,7 +8506,7 @@ msgstr ""
 #: src/components/admin/BannerOrder.tsx:119
 #: src/components/admin/BlockEditor.tsx:131
 #: src/components/admin/FuriganaOverview.tsx:147
-#: src/components/admin/PhotoLibrary.tsx:166
+#: src/components/admin/PhotoLibrary.tsx:169
 msgid "読み込んでいます…"
 msgstr ""
 
@@ -8815,7 +8817,7 @@ msgstr ""
 msgid "選びなおす"
 msgstr ""
 
-#: src/components/admin/PhotoLibrary.tsx:240
+#: src/components/admin/PhotoLibrary.tsx:259
 msgid "選ぶのをやめる"
 msgstr ""
 

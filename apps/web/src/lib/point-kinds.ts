@@ -1,7 +1,7 @@
 import type { PlaceCategory } from "./places";
 
 // What a waypoint (a point on a route) can be. Whether visitors can stamp there is a separate switch (`stampable`), not a kind.
-// The API holds the same list (apps/api/src/db/schema/content.ts, `spotKinds`). Pure, so the admin and the public pages share it.
+// The API holds the same list (apps/api/src/db/schema/trail.ts, `spotKinds`). Pure, so the admin and the public pages share it.
 
 export const pointKinds = [
   "temple",

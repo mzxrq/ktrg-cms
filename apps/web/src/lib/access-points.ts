@@ -1,7 +1,7 @@
 import { pointIconSvg } from "./point-icons";
 
 // How to get to a route, as a list of entries shown like the Start / Goal badges: a kind (train, bus ...), the place's name
-// and a short note. The API holds the same list (apps/api/src/db/schema/content.ts, `accessTypes`). Pure, so the admin
+// and a short note. The API holds the same list (apps/api/src/db/schema/trail.ts, `accessTypes`). Pure, so the admin
 // and the public pages share it.
 
 export const accessTypes = ["train", "bus", "ferry", "car", "walk", "other"] as const;
