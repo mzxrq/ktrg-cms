@@ -86,6 +86,7 @@ export function ProfileSettings({
     if (busy) return;
     setBusy(true);
     setError(null);
+    setSaved(false); // an earlier "saved" must not stand beside this save's error
     try {
       const res = await api.me.patch(change as never);
       if (res.error) {

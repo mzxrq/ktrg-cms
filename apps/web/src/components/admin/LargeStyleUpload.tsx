@@ -78,7 +78,11 @@ export function LargeStyleUpload({ draft, onDraft }: { draft: Entry[] | null; on
         {custom === null ? "" : custom ? t`いまは、アップロードしたファイルの設定を使っています。` : t`いまは、初めから入っている設定を使っています。`}{" "}
         {t`国土地理院の「地理院地図Vector」のスタイル編集で保存したJSONファイルから、文字・記号・線の大きさと色を取り込みます。`}
       </p>
-      <input type="file" accept="application/json,.json" onChange={(e) => void pick(e.target.files?.[0])} className="text-lg" aria-label={t`スタイルファイルを選ぶ`} />
+      <input type="file" accept="application/json,.json" onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = ""; // the same file, fixed, can be chosen again after a refusal
+          void pick(file);
+        }} className="text-lg" aria-label={t`スタイルファイルを選ぶ`} />
       <div className="flex flex-wrap gap-3">
         <button type="button" disabled={busy || !draft} onClick={() => draft && void send(draft)} className={`${button} bg-ink text-paper`}>
           {t`反映する`}
