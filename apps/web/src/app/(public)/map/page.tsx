@@ -9,6 +9,7 @@ import { categoryOfKind } from "@/lib/point-kinds";
 import { getMapSettings } from "@/lib/site-settings";
 import { municipalityName } from "@/lib/municipalities";
 import { isStampMock } from "@/lib/stamp-flow";
+import { stampAtOf } from "@/lib/stamp-point";
 import { getViewer, type Viewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 import type { RideSpan } from "@/lib/elevation-profile";
@@ -112,6 +113,8 @@ async function mapRoutes(routes: RouteSummary[], places: PlaceItem[], viewer: Vi
                 if (!spotName) return null;
                 const fly = flyStopOf({ ...item, stampable: t.type === "stamp" }, locale);
                 const stamped = t.type === "stamp" ? t.spot.stamped : null;
+                // The pin stays on the place itself; this is where navigation heads and the stamp area is drawn.
+                const stampAt = t.type === "stamp" ? stampAtOf(t.spot) : null;
                 const status = t.type === "stamp" ? t.spot.status : (t.point.status ?? "open");
                 const parts = [t.number === null ? spotName.text : `${t.number}. ${spotName.text}`];
                 const roleWord = roleLabel(roles.get(item.id), words);
@@ -128,7 +131,7 @@ async function mapRoutes(routes: RouteSummary[], places: PlaceItem[], viewer: Vi
                   kind: item.kind,
                   ...(item.stopBy ? { sideTrip: true } : {}),
                   ...(t.type === "point" ? { noStamp: true } : {}),
-                  ...(t.type === "stamp" && t.spot.radiusM !== undefined ? { stampAt: { lat: item.position.lat, lng: item.position.lng, radiusM: t.spot.radiusM } } : {}),
+                  ...(stampAt ? { stampAt } : {}),
                   ...(roles.has(item.id) ? { role: roles.get(item.id) } : {}),
                   stamped,
                   status,

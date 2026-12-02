@@ -104,7 +104,7 @@ export interface SpotListItem {
   detachedLabelJa?: string | null;
   detachedLabelEn?: string | null;
   /** The waypoint it is worshipped from (遥拝), by name: the label when none was written. */
-  stampFrom?: { id: string; nameJa: string; nameEn: string | null; status?: SpotStatus };
+  stampFrom?: { id: string; nameJa: string; nameEn: string | null; status?: SpotStatus; position?: { lat: number; lng: number }; radiusM?: number };
   /** A stamp can be collected here; false (or left out for sample data it is true) for a place with no stamp. */
   stampable?: boolean;
   /** The stamp radius the CMS saved for this place, in metres; left out only by sample content. */
@@ -136,7 +136,7 @@ export interface RoutePoint {
   detachedLabelJa?: string | null;
   detachedLabelEn?: string | null;
   /** The waypoint it is worshipped from (遥拝), by name: the label when none was written. */
-  stampFrom?: { id: string; nameJa: string; nameEn: string | null; status?: SpotStatus };
+  stampFrom?: { id: string; nameJa: string; nameEn: string | null; status?: SpotStatus; position?: { lat: number; lng: number }; radiusM?: number };
   /** The fly-along (コースをたどる) as admin set it; left out when all automatic. */
   fly?: FlySettings;
   position: SpotPosition | null;

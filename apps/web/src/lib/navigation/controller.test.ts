@@ -319,3 +319,14 @@ describe("a stop walked past", () => {
     expect(c.snapshot.state.targetId).toBe("a");
   });
 });
+
+test("places stamped by the same press are not offered again", async () => {
+  const server = new Set<string>();
+  const s = setup(server);
+  await s.c.start();
+  s.walk(135.003);
+  server.add("a").add("b"); // one press stamped both
+  s.c.markStamped("a");
+  await new Promise((r) => setTimeout(r, 0));
+  expect(s.c.snapshot.state.targetId).toBe("c");
+});

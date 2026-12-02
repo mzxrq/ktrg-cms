@@ -22,6 +22,7 @@ import {
   turnKind,
   pointAlong,
   projectOnLine,
+  STOP_MAX_OFF_LINE_M,
   type LatLng,
   type LinePoint,
   type Stop,
@@ -49,6 +50,8 @@ export interface NavStop extends Stop {
   /** The check-in radius of the place, in metres. */
   radiusM: number;
   status?: "open" | "caution" | "closed" | "info";
+  /** Stamped away from its own place in the walk (遥拝), so its order says nothing about where it lies on the line. */
+  offOrder?: true;
 }
 
 export interface NavReading {
@@ -97,8 +100,15 @@ export interface NavModel extends Track {
 
 export function buildModel(line: readonly LinePoint[], stops: readonly NavStop[], farM: number = DEFAULT_FAR_M): NavModel {
   const track = trackOf(line);
-  const legs = cutLegs(track.line, track.cum, stops);
-  return { ...track, stops, stopAlongM: legs.map((l) => (l.reliable ? l.endM : null)), farM };
+  // The legs are cut over the stops in walking order only: an off-order one would push the search past the rest.
+  const legs = cutLegs(track.line, track.cum, stops.filter((s) => !s.offOrder));
+  const inOrder = new Map(legs.map((l) => [l.toStopId, l.reliable ? l.endM : null]));
+  const stopAlongM = stops.map((s) => {
+    if (!s.offOrder) return inOrder.get(s.id) ?? null;
+    const hit = projectOnLine(track.line, track.cum, s);
+    return hit && hit.offM <= STOP_MAX_OFF_LINE_M ? hit.alongM : null;
+  });
+  return { ...track, stops, stopAlongM, farM };
 }
 
 /**

@@ -325,3 +325,10 @@ describe("stops left behind", () => {
     expect(stopsBehind(model, "b", at(0.0025))).toEqual(["b", "c"]);
   });
 });
+
+test("a stop redirected out of walking order does not disturb the others", () => {
+  const redirected: NavStop = { id: "m", lat: LAT, lng: 135.009, radiusM: 50, offOrder: true };
+  const m = buildModel(line, [redirected, ...stops]);
+  expect(m.stopAlongM.slice(1)).toEqual([...buildModel(line, stops).stopAlongM]);
+  expect(m.stopAlongM[0]).not.toBeNull(); // still guided along the line to its waypoint
+});

@@ -147,6 +147,16 @@ export function createNavigationController(deps: ControllerDeps) {
     });
   }
 
+  /** One press can stamp several places (遥拝): add what the server now holds. Only adds, so a late answer undoes nothing. */
+  async function addStamps() {
+    const gen = generation;
+    const loaded = await deps.loadStamps();
+    if (!alive || gen !== generation || !loaded || [...loaded].every((id) => stamped.has(id))) return;
+    stamped = new Set([...stamped, ...loaded]);
+    if (forced !== null && stamped.has(forced)) forced = null;
+    emit({ stamped, forcedId: forced, state: last ? applyFix(model, snap.state, last, finished(), path, forced) : snap.state });
+  }
+
   return {
     async start() {
       if (alive) return;
@@ -210,6 +220,7 @@ export function createNavigationController(deps: ControllerDeps) {
       stamped = new Set([...stamped, id]);
       if (forced === id) forced = null; // the chosen stop is done: back to the nearest
       emit({ stamped, forcedId: forced, passedId: snap.passedId === id ? null : snap.passedId, state: last ? applyFix(model, snap.state, last, finished(), path, forced) : snap.state });
+      void addStamps();
     },
     refreshStamps,
     /** A walking path from OpenRouteService (or null to drop it); used from the fix already held. */
