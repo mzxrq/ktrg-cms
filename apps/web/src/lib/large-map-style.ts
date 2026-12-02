@@ -32,9 +32,12 @@ export function largeStyleUrl(settings: StyleUrlSettings, terrainOn = false): st
  */
 const LAND_COLOUR = "#fcfaf5";
 
-/** The style to hand to the map: a raster style as an object, a vector one as an address. */
+/**
+ * The style a visitor's map starts with: a raster style as an object, a vector one as an address. The terrain is shown from
+ * the start, in the style itself: switching it on after the map loads raced the tiles and was skipped (2026-12-02).
+ */
 export function mapStyleSource(settings: MapSettings = defaultMapSettings, locale = "ja"): StyleSpecification | string {
-  return isVectorBase(settings.base) ? largeStyleUrl(settings) : mapStyle(settings, locale);
+  return isVectorBase(settings.base) ? largeStyleUrl(settings, true) : mapStyle(settings, locale, true);
 }
 
 /** The id of 淡色地図+陰影's own hillshade, always shown (the terrain button's layer stays separate). */

@@ -17,7 +17,7 @@ import { groupOf } from "@/lib/places";
 import { PlaceGroupPicture } from "@/components/PlaceIcon";
 import { useGroupNames } from "./PlacesPanel";
 import { mapStyleSource } from "@/lib/large-map-style";
-import { boundsOf, gsiAttribution, lineFeature, markerKind, nextStopId, pinScale, PIN_NUMBER_MIN_ZOOM, routeLineLayers, sideLineCollection, sideLineLayers, showTerrain, zoomLimits, type Position } from "@/lib/map";
+import { boundsOf, gsiAttribution, lineFeature, markerKind, nextStopId, pinScale, PIN_NUMBER_MIN_ZOOM, routeLineLayers, sideLineCollection, sideLineLayers, showTerrain, terrainLayerId, zoomLimits, type Position } from "@/lib/map";
 import type { MapSettings } from "@/lib/map-settings";
 import { GSI_DEM_SOURCE, registerGsiDem } from "@/lib/gsi-dem";
 import { getRouteLine } from "@/lib/navigation/line-client";
@@ -459,7 +459,8 @@ export function MapScreenCanvas({
   // The 地形 button: shading and contours, again after every new style.
   useEffect(() => {
     const map = mapRef.current;
-    if (ready && map?.isStyleLoaded()) showTerrain(map, shade);
+    // getLayer, not isStyleLoaded: that stays false while tiles load, and the press would be lost.
+    if (ready && map?.getLayer(terrainLayerId)) showTerrain(map, shade);
   }, [ready, mapGen, shade]);
 
   const flat = camera.pitch < 5;

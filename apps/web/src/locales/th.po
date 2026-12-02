@@ -429,15 +429,15 @@ msgid "{number}番 次のスタンプ"
 msgstr ""
 
 #: src/components/map/MapScreen.tsx:372
-#: src/components/map/MapScreenCanvas.tsx:557
+#: src/components/map/MapScreenCanvas.tsx:558
 msgid "{order}. {name}"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:557
+#: src/components/map/MapScreenCanvas.tsx:558
 msgid "{order}. {name}（スタンプ済み）"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:557
+#: src/components/map/MapScreenCanvas.tsx:558
 msgid "{order}. {name}（準備中）"
 msgstr ""
 
@@ -640,11 +640,11 @@ msgstr ""
 msgid "「地図」ページ、コースのページ、トップページの地図の見え方です。ここで変えたことは、すぐに訪問者の画面に反映されます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:147
+#: src/components/admin/SiteSettingsForm.tsx:148
 msgid "「地図」ページで、山を立体にする"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:106
+#: src/components/admin/SiteSettingsForm.tsx:107
 msgid "「地形」ボタンで重ねるもの"
 msgstr ""
 
@@ -652,7 +652,7 @@ msgstr ""
 msgid "「地形」ボタンを押した状態で見る"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:136
+#: src/components/admin/SiteSettingsForm.tsx:137
 msgid "「大きい文字」の大きさ"
 msgstr ""
 
@@ -701,7 +701,7 @@ msgstr ""
 msgid "⌘＋スクロールで地図を拡大・縮小"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:140
+#: src/components/admin/SiteSettingsForm.tsx:141
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr ""
 
@@ -1404,7 +1404,7 @@ msgstr ""
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:58
 #: src/components/landing/Landing.tsx:332
-#: src/components/map/MapScreenCanvas.tsx:699
+#: src/components/map/MapScreenCanvas.tsx:700
 #: src/components/places/DirectoryView.tsx:81
 #: src/components/site-tabs.tsx:15
 msgid "コース"
@@ -1704,7 +1704,7 @@ msgstr ""
 msgid "ここは、本番のサイトの文章です。保存すると、すぐにすべての訪問者の画面が変わります。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:81
+#: src/components/admin/SiteSettingsForm.tsx:82
 msgid "ここは、本番のサイト全体の設定です。保存すると、すぐにすべての訪問者の画面が変わります。内容をよく確かめてから保存してください。"
 msgstr ""
 
@@ -2045,7 +2045,7 @@ msgstr ""
 msgid "この端末では地図の見本を表示できません。"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:655
+#: src/components/map/MapScreenCanvas.tsx:656
 msgid "この端末では地図を表示できません。下の一覧からコースを選択できます。"
 msgstr ""
 
@@ -2199,7 +2199,7 @@ msgstr ""
 msgid "これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:130
+#: src/components/admin/SiteSettingsForm.tsx:131
 msgid "コントラスト"
 msgstr ""
 
@@ -2680,7 +2680,7 @@ msgstr ""
 msgid "そのほかの見出し"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:130
+#: src/components/admin/SiteSettingsForm.tsx:131
 msgid "そのまま"
 msgstr ""
 
@@ -3346,7 +3346,7 @@ msgstr ""
 msgid "ページ移動"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:94
+#: src/components/admin/SiteSettingsForm.tsx:95
 msgid "ベースの地図"
 msgstr ""
 
@@ -3487,7 +3487,7 @@ msgid "または"
 msgstr ""
 
 #: src/components/admin/HomeSectionsForm.tsx:76
-#: src/components/admin/SiteSettingsForm.tsx:165
+#: src/components/admin/SiteSettingsForm.tsx:166
 msgid "まだ保存していません。"
 msgstr ""
 
@@ -3896,7 +3896,7 @@ msgstr ""
 msgid "ルートを検索しています…"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:734
+#: src/components/map/MapScreenCanvas.tsx:735
 #: src/components/map/TrailMap.tsx:603
 msgid "ルート再生"
 msgstr ""
@@ -4240,7 +4240,7 @@ msgstr ""
 msgid "仮のコース・位置（未確認）"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:721
+#: src/components/map/MapScreenCanvas.tsx:722
 msgid "仮の位置を表示中（目安）"
 msgstr ""
 
@@ -4430,7 +4430,7 @@ msgid "保存していない変更は消えます。"
 msgstr ""
 
 #: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/SiteSettingsForm.tsx:160
+#: src/components/admin/SiteSettingsForm.tsx:161
 msgid "保存しています…"
 msgstr ""
 
@@ -4457,7 +4457,7 @@ msgstr ""
 msgid "保存しました。サイトに反映されています。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:68
+#: src/components/admin/SiteSettingsForm.tsx:69
 msgid "保存しました。サイトの地図に反映されています。"
 msgstr ""
 
@@ -4477,7 +4477,7 @@ msgstr ""
 #: src/components/admin/HomeSectionsForm.tsx:74
 #: src/components/admin/PageTextEditor.tsx:69
 #: src/components/admin/SiteSettingsForm.tsx:54
-#: src/components/admin/SiteSettingsForm.tsx:160
+#: src/components/admin/SiteSettingsForm.tsx:161
 #: src/components/settings/PasskeyManager.tsx:150
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
@@ -4598,7 +4598,7 @@ msgstr ""
 msgid "先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:123
+#: src/components/admin/SiteSettingsForm.tsx:124
 msgid "光の向き"
 msgstr ""
 
@@ -5083,7 +5083,7 @@ msgstr ""
 msgid "初めの設定に戻す"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:163
+#: src/components/admin/SiteSettingsForm.tsx:164
 msgid "初期値にする"
 msgstr ""
 
@@ -5655,7 +5655,7 @@ msgstr ""
 msgid "国土地理院のスタイルファイル"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:149
+#: src/components/admin/SiteSettingsForm.tsx:150
 msgid "国土地理院の標高タイルで、傾けた地図の山を高く見せます。読みこむタイルが増えるので、電波の弱い山の中では重くなります。下の見本は平らなままです。「地図」ページで確かめてください。"
 msgstr ""
 
@@ -5668,7 +5668,7 @@ msgstr ""
 msgid "地名・スポット名で検索"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:137
+#: src/components/admin/SiteSettingsForm.tsx:138
 msgid "地名の大きさ"
 msgstr ""
 
@@ -5756,13 +5756,13 @@ msgstr ""
 msgid "地図の表示"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:668
+#: src/components/map/MapScreenCanvas.tsx:669
 msgid "地図の表示切替"
 msgstr ""
 
 #: src/app/(admin)/admin/settings/page.tsx:24
 #: src/components/admin/admin-menu.tsx:58
-#: src/components/admin/SiteSettingsForm.tsx:89
+#: src/components/admin/SiteSettingsForm.tsx:90
 msgid "地図の見た目"
 msgstr ""
 
@@ -5778,7 +5778,7 @@ msgstr ""
 msgid "地図の見本"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:778
+#: src/components/map/MapScreenCanvas.tsx:779
 msgid "地図を2D表示にする（北が上）"
 msgstr ""
 
@@ -5827,7 +5827,7 @@ msgid "地図を保存中… {percent}%"
 msgstr ""
 
 #: src/components/map/MapHelp.tsx:16
-#: src/components/map/MapScreenCanvas.tsx:778
+#: src/components/map/MapScreenCanvas.tsx:779
 msgid "地図を傾ける"
 msgstr ""
 
@@ -5836,7 +5836,7 @@ msgstr ""
 msgid "地図を表示できませんでした。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:128
+#: src/components/admin/SiteSettingsForm.tsx:129
 msgid "地図を見やすくする"
 msgstr ""
 
@@ -5847,7 +5847,7 @@ msgstr ""
 #: src/components/admin/map-editor/MapEditor.tsx:1178
 #: src/components/admin/map-editor/MapEditorLoader.tsx:11
 #: src/components/admin/one-map/OneMapLoader.tsx:11
-#: src/components/map/MapScreenCanvas.tsx:664
+#: src/components/map/MapScreenCanvas.tsx:665
 #: src/components/map/MapScreenCanvasLoader.tsx:12
 #: src/components/map/TrailMap.tsx:508
 #: src/components/map/TrailMapLoader.tsx:12
@@ -5878,14 +5878,14 @@ msgstr ""
 msgid "地域で絞り込む"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:114
+#: src/components/admin/SiteSettingsForm.tsx:115
 msgid "地形の濃さ"
 msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1172
 #: src/components/admin/map-editor/MapEditor.tsx:1172
-#: src/components/map/MapScreenCanvas.tsx:767
 #: src/components/map/MapScreenCanvas.tsx:768
+#: src/components/map/MapScreenCanvas.tsx:769
 #: src/components/map/TrailMap.tsx:544
 #: src/components/map/TrailMap.tsx:544
 msgid "地形の陰影"
@@ -6056,7 +6056,7 @@ msgstr ""
 msgid "寄り道におすすめ"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:699
+#: src/components/map/MapScreenCanvas.tsx:700
 msgid "寄り道ルート"
 msgstr ""
 
@@ -6163,7 +6163,7 @@ msgstr ""
 msgid "店舗・施設"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:121
+#: src/components/admin/SiteSettingsForm.tsx:122
 msgid "影の色"
 msgstr ""
 
@@ -6346,7 +6346,7 @@ msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1163
 #: src/components/admin/map-editor/MapEditor.tsx:1163
-#: src/components/map/MapScreenCanvas.tsx:757
+#: src/components/map/MapScreenCanvas.tsx:758
 #: src/components/map/TrailMap.tsx:533
 msgid "拡大"
 msgstr ""
@@ -6589,7 +6589,7 @@ msgstr ""
 msgid "日本遺産「葛城修験」PR動画（180秒）"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:122
+#: src/components/admin/SiteSettingsForm.tsx:123
 msgid "明るい面の色"
 msgstr ""
 
@@ -6831,7 +6831,7 @@ msgstr ""
 
 #. placeholder {0}: flightAt.m
 #. placeholder {1}: flightAt.km
-#: src/components/map/MapScreenCanvas.tsx:746
+#: src/components/map/MapScreenCanvas.tsx:747
 #: src/components/map/TrailMap.tsx:528
 msgid "標高 {0} m・{1} km"
 msgstr ""
@@ -7208,7 +7208,7 @@ msgstr ""
 msgid "現在地は{ageS}秒前の情報です。"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:791
+#: src/components/map/MapScreenCanvas.tsx:792
 msgid "現在地を中心に表示（進行方向が上）"
 msgstr ""
 
@@ -7573,7 +7573,7 @@ msgstr ""
 msgid "空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:144
+#: src/components/admin/SiteSettingsForm.tsx:145
 msgid "立体の地図（3D）"
 msgstr ""
 
@@ -7705,12 +7705,12 @@ msgstr ""
 #: src/components/landing/DeskPanel.tsx:42
 #: src/components/landing/Journey.tsx:60
 #: src/components/landing/Landing.tsx:334
-#: src/components/map/MapScreenCanvas.tsx:699
+#: src/components/map/MapScreenCanvas.tsx:700
 #: src/components/PointKindName.tsx:9
 msgid "経塚"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:598
+#: src/components/map/MapScreenCanvas.tsx:599
 msgid "経塚 {name}"
 msgstr ""
 
@@ -7905,7 +7905,7 @@ msgstr ""
 msgid "線と経由地から作りなおす"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:139
+#: src/components/admin/SiteSettingsForm.tsx:140
 msgid "線の太さ"
 msgstr ""
 
@@ -7994,7 +7994,7 @@ msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1166
 #: src/components/admin/map-editor/MapEditor.tsx:1166
-#: src/components/map/MapScreenCanvas.tsx:757
+#: src/components/map/MapScreenCanvas.tsx:758
 #: src/components/map/TrailMap.tsx:538
 msgid "縮小"
 msgstr ""
@@ -8062,11 +8062,11 @@ msgstr ""
 msgid "色がおだやかで、道と名前が見やすい地図です。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:129
+#: src/components/admin/SiteSettingsForm.tsx:130
 msgid "色の濃さ"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:131
+#: src/components/admin/SiteSettingsForm.tsx:132
 msgid "色を薄くすると、道すじや印が目立ちます。濃さ100%、コントラスト「そのまま」が、国土地理院の地図のままです。"
 msgstr ""
 
@@ -8373,7 +8373,7 @@ msgstr ""
 msgid "記事内のコース・スポット"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:138
+#: src/components/admin/SiteSettingsForm.tsx:139
 msgid "記号の大きさ"
 msgstr ""
 
@@ -8381,7 +8381,7 @@ msgstr ""
 msgid "訪れる人の、全体の地図に出る四角です。ふだんは、確かめた線のまわりに自動で決まります。ここで手で決めると、まだ公開していないコースも、「準備中」として地図に出ます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:91
+#: src/components/admin/SiteSettingsForm.tsx:92
 msgid "訪問者が見る地図（マップ画面、コースのページ）の見た目です。地図を作る管理画面の地図は、見やすさのため、いつも「標準」です。"
 msgstr ""
 
@@ -8993,7 +8993,7 @@ msgstr ""
 msgid "陰影（やわらかい影）"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:120
+#: src/components/admin/SiteSettingsForm.tsx:121
 msgid "陰影の色"
 msgstr ""
 

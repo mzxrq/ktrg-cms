@@ -59,7 +59,8 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
         method: "PUT",
         credentials: "same-origin",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ base: s.base, terrain: s.terrain, terrainOpacity: s.terrainOpacity, saturation: s.saturation, contrast: s.contrast, labelScale: s.labelScale, iconScale: s.iconScale, lineScale: s.lineScale, terrain3d: s.terrain3d }),
+        // Every field, never a list typed out here: a hand list once left the hillshade colours unsaved (2026-12-02).
+        body: JSON.stringify(s),
       });
       const json = await readJson<{ ok?: unknown; error?: unknown }>(res);
       if (res.ok && json?.ok === true) {

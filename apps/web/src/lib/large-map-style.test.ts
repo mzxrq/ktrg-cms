@@ -16,7 +16,7 @@ const base = {
 
 test("淡色地図+陰影 is its own address, without 大きい文字's sizes, with the hillshade's colours only when changed", () => {
   const pale = { ...defaultMapSettings, base: "paleShade" as const, labelScale: 1.5 };
-  expect(mapStyleSource(pale)).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5");
+  expect(mapStyleSource(pale)).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5&on=1"); // terrain shown from the start
   expect(largeStyleUrl({ ...pale, shadeShadow: "#112233", shadeDirection: 90 })).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5&sh=112233&dir=90");
 });
 
@@ -48,7 +48,7 @@ test("the map paints its own land, in a fixed colour, so the page and its theme 
 
 test("only the 'large' base map is an address", () => {
   expect(typeof mapStyleSource({ ...defaultMapSettings, base: "pale" })).toBe("object");
-  expect(mapStyleSource({ ...defaultMapSettings, base: "large", terrain: "relief", terrainOpacity: 0.3 })).toBe("/map-style/large?terrain=relief&opacity=0.3");
+  expect(mapStyleSource({ ...defaultMapSettings, base: "large", terrain: "relief", terrainOpacity: 0.3 })).toBe("/map-style/large?terrain=relief&opacity=0.3&on=1");
   expect(largeStyleUrl(defaultMapSettings, true)).toContain("on=1");
 });
 
