@@ -3,6 +3,7 @@
 import { accountLocale } from "@/i18n/locales";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { useBackToPage } from "@/components/useBackToPage";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ssoProviders, startSso, type SsoProvider } from "@/lib/auth-client";
 import type { AuthFailure } from "@/lib/auth-flow";
@@ -123,6 +124,8 @@ export function SsoButtons({
   const providers = useSsoProviders();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AuthFailure | null>(initialError);
+  // Back from the provider: the page returns as it left, still busy.
+  useBackToPage(() => setBusy(false));
 
   async function go(provider: SsoProvider) {
     setBusy(true);

@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useBackToPage } from "@/components/useBackToPage";
 import { useLingui } from "@lingui/react/macro";
 import { AuthError } from "@/components/auth/authUi";
 import { buttonStyle } from "@/components/button";
@@ -22,6 +23,8 @@ export function SsoMethods() {
   const providers = useSsoProviders();
   const [items, setItems] = useState<SsoIdentityItem[] | null>(null);
   const [busy, setBusy] = useState(false);
+  // Back from the provider: the page returns as it left, still busy.
+  useBackToPage(() => setBusy(false));
   // What the provider's trip came back with: read once, then dropped from the address so a reload does not repeat it.
   const query = useSearchParams();
   const [error, setError] = useState<AuthFailure | null>(() => {
