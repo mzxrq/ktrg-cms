@@ -62,6 +62,11 @@ export interface MapScreenStop {
   /** The spoken name of the marker, for example "3. 猿坂峠, stamped". */
   label: string;
   position: Position;
+  /**
+   * Where this place's stamp is pressed and how far around it counts, from the CMS. Set only for a stamp place; without it
+   * navigation does not head there. `offOrder`: stamped away from its own place in the walk (遥拝).
+   */
+  stampAt?: { lat: number; lng: number; radiusM: number; offOrder?: true };
   /** What the place is; the map can show the sutra mounds on their own. */
   kind?: PointKind;
   /** An optional visit beside the way (寄り道): its pin has no number. */
