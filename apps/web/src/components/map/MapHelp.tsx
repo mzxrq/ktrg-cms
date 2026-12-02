@@ -11,6 +11,7 @@ export function MapHelp() {
   const [step, setStep] = useState(0);
   const steps: { name: string; how: string }[] = [
     { name: t`コースを見る`, how: t`コースを選ぶと、ルートとスタンプスポットが表示されます。` },
+    { name: t`スタンプの範囲`, how: t`地図の赤い丸は、それぞれの場所でスタンプを押せる範囲です。丸の中に入るとスタンプを押せます。拡大すると見えます。` },
     { name: t`地図の動かす`, how: t`指1本でなぞって動かします。` },
     { name: t`拡大・縮小`, how: t`指2本で画面を広げたり狭めたり縮めたりします。` },
     { name: t`地図を傾ける`, how: t`指3本で上下になぞります。` },

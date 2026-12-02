@@ -235,6 +235,20 @@ export function fenceData(fence: Fence | null) {
   };
 }
 
+/** The open course's stamp areas while browsing, each once. The navigation target is left to its own, stronger circle. */
+export function stampAreas(stops: readonly Pick<MapScreenStop, "noStamp" | "stampAt" | "status">[], fence: Fence | null) {
+  const taken = new Set(fence ? [`${fence.lat},${fence.lng}`] : []);
+  return {
+    type: "FeatureCollection" as const,
+    features: stops.flatMap(({ noStamp, stampAt, status }) => {
+      const key = stampAt && `${stampAt.lat},${stampAt.lng}`;
+      if (noStamp || !stampAt || status === "closed" || status === "info" || taken.has(key!)) return [];
+      taken.add(key!);
+      return fenceData({ ...stampAt, inside: false }).features;
+    }),
+  };
+}
+
 /** Is this point inside the area? */
 export function areaContains(area: RouteArea, point: Position): boolean {
   const { dLat, dLng } = halfSpan(area);
