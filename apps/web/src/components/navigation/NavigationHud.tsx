@@ -376,7 +376,7 @@ export function NavigationToast() {
         loginHref={`/login?next=${encodeURIComponent(pathname)}`}
         inSheet
         progress={snap.stampsKnown ? { rallyName: routeName, place: target.name, before: Object.keys(session.stops).filter((id) => snap.stamped.has(id)).length, total: Object.keys(session.stops).length } : undefined}
-        onStamped={() => markStamped(st.targetId!)}
+        onStamped={(alsoIds) => markStamped(st.targetId!, alsoIds)}
       />
     ) : null;
 
