@@ -148,7 +148,7 @@ export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainO
  * turns it on). Raster tiles only. The overlay's tiles stop at their own maximum zoom, so they
  * are stretched beyond it.
  */
-export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "ja"): StyleSpecification {
+export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "ja", terrainOn = false): StyleSpecification {
   const paint = { ...(settings.saturation !== 0 ? { "raster-saturation": settings.saturation } : {}), ...(settings.contrast !== 0 ? { "raster-contrast": settings.contrast } : {}) };
   // Over the two drawn maps: it is the standard map with other names, so it does not fit a photo or a blank map.
   const english = locale === "en" && (settings.base === "std" || settings.base === "pale");
@@ -185,8 +185,8 @@ export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "j
       },
       ...(english ? [{ id: "gsi-english", type: "raster" as const, source: "gsi-english", maxzoom: englishMaxZoom + 1, paint }] : []),
       settings.terrain === "hillshade"
-        ? hillshadeLayer(terrainLayerId, settings, false)
-        : { id: terrainLayerId, type: "raster", source: "gsi-terrain", layout: { visibility: "none" }, paint: { "raster-opacity": settings.terrainOpacity } },
+        ? hillshadeLayer(terrainLayerId, settings, terrainOn)
+        : { id: terrainLayerId, type: "raster", source: "gsi-terrain", layout: { visibility: terrainOn ? "visible" : "none" }, paint: { "raster-opacity": settings.terrainOpacity } },
     ],
   };
 }

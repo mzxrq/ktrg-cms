@@ -336,7 +336,7 @@ export function TrailMap({
   useEffect(() => {
     const map = mapRef.current;
     // Only on a map whose style has finished loading, and only if it has the overlay. The 地形 button: shading and contours.
-    if (map && loaded && map.isStyleLoaded() && map.getLayer(terrainLayerId)) showTerrain(map, shade);
+    if (map && loaded && map.getLayer(terrainLayerId)) showTerrain(map, shade);
   }, [shade, loaded, mapGen]);
 
   // 3D (2026-11-26, user): on the enlarged map the terrain pill also raises the ground (GSI heights through lib/gsi-dem.ts,

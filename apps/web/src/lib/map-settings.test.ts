@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { MAP_STYLE } from "../../../api/src/site-settings/site-settings";
 import { defaultMapSettings, sanitizeMapSettings } from "./map-settings";
 
 describe("map settings", () => {
@@ -24,6 +25,12 @@ describe("map settings", () => {
     expect(sanitizeMapSettings({ terrainOpacity: -1 }).terrainOpacity).toBe(0.2);
     expect(sanitizeMapSettings({ terrainOpacity: "high" }).terrainOpacity).toBe(0.5);
     expect(sanitizeMapSettings({ base: "satellite" }).base).toBe("pale");
+  });
+
+  // The admin saves every field (SiteSettingsForm) and the API checks them: the two lists must not drift (2026-12-02: the
+  // hillshade colours showed in the preview but were never saved).
+  test("the web settings and the API's map style schema have the same fields", () => {
+    expect(Object.keys(defaultMapSettings).sort()).toEqual(Object.keys(MAP_STYLE.properties).sort());
   });
 
   test("the hillshade's colours are #rrggbb only (lower case) and its light a whole degree from 0 to 359", () => {

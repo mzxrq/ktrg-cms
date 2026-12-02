@@ -1,6 +1,6 @@
 import type { RouteArea } from "./map-screen";
 import { baseRasterLayer, gsiTileUrl, vectorTileUrl, zoomLimits } from "./map";
-import { largeStyleUrl } from "./large-map-style";
+import { mapStyleSource } from "./large-map-style";
 import { defaultMapSettings, isVectorBase, type MapSettings } from "./map-settings";
 import { GSI_DEM_SOURCE } from "./gsi-dem";
 import { tileUrls } from "./offline-tiles";
@@ -41,7 +41,8 @@ export function packTileUrls(area: RouteArea, settings: Pick<MapSettings, "base"
   // The hillshade is drawn from elevation tiles (GSI has them to 14); 淡色地図+陰影 always draws it.
   const elevation = settings.terrain === "hillshade" || settings.base === "paleShade";
   return [
-    ...(vector ? [largeStyleUrl({ ...defaultMapSettings, ...settings }), ...SPRITE_FILES] : []),
+    // The style at the very address the map asks for (mapStyleSource), so offline it is found.
+    ...(vector ? [mapStyleSource({ ...defaultMapSettings, ...settings }) as string, ...SPRITE_FILES] : []),
     ...tileUrls(area, baseTemplate, MIN_ZOOM, baseMax, PER_LAYER_LIMIT),
     ...(settings.terrain === "relief" ? tileUrls(area, gsiTileUrl("relief"), MIN_ZOOM, Math.min(MAX_ZOOM, zoomLimits.reliefMax), PER_LAYER_LIMIT) : []),
     ...(elevation ? tileUrls(area, gsiTileUrl("dem_png"), MIN_ZOOM, GSI_DEM_SOURCE.maxzoom, PER_LAYER_LIMIT) : []),
