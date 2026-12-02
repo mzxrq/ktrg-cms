@@ -10,7 +10,7 @@ import { MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } fr
 import { buttonStyle } from "@/components/button";
 import { motionLevel } from "@/lib/motion";
 import { useFlyAlong } from "./useFlyAlong";
-import { areaCollection, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, type LabelBox, type MapScreenPoint, type MapScreenStop, type MapScreenRoute, } from "@/lib/map-screen";
+import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, type LabelBox, type MapScreenPoint, type MapScreenStop, type MapScreenRoute, } from "@/lib/map-screen";
 import { pinPhotoSrc } from "@/lib/pin-photo";
 import { defaultLayers, moundStops, offeredLayers, type MapLayer } from "@/lib/map-layers";
 import { groupOf } from "@/lib/places";
@@ -36,6 +36,8 @@ const DETAIL = "route-detail";
 const SIDE = "route-side";
 /** The walking path from OpenRouteService while navigating off the course line. */
 const GUIDE = "nav-guide";
+/** The target place's stamp area while navigating. */
+const FENCE = "nav-fence";
 /** A course's navigation points (toilets, turns ...) show from this zoom on, once the course is open. */
 const POINTS_ZOOM = 13;
 /** From this zoom on, being "inside" a course opens it: its stops appear without anyone choosing it. */
@@ -72,6 +74,7 @@ export function MapScreenCanvas({
   far = false,
   resumeTick = 0,
   guide = null,
+  fence = null,
 }: {
   routes: MapScreenRoute[];
   routeId: string | null;
@@ -105,6 +108,8 @@ export function MapScreenCanvas({
   resumeTick?: number;
   /** While navigating off the course line: the walking path being followed, as [lng, lat] points. */
   guide?: readonly (readonly [number, number, number?])[] | null;
+  /** While navigating: the target's stamp area. */
+  fence?: Fence | null;
 }) {
   const userMarker = useRef<Marker | null>(null);
   // Following the visitor: the map stays centred on them, turned so the way they walk is up. Moving the map by hand
@@ -286,6 +291,11 @@ export function MapScreenCanvas({
           map.addLayer({ id: `${AREAS}-fill`, type: "fill", source: AREAS, paint: { "fill-color": "#cc6256", "fill-opacity": ["case", ["get", "soon"], 0.025, ["get", "selected"], 0.06, 0.05] } });
           map.addLayer({ id: `${AREAS}-line`, type: "line", source: AREAS, filter: OPEN, paint: { "line-color": "#8e2a21" /* accent (light: the map stays light) */, "line-width": ["case", ["get", "selected"], 3, 1.5], "line-opacity": ["case", ["get", "selected"], 0.95, 0.35] } });
           map.addLayer({ id: `${AREAS}-line-soon`, type: "line", source: AREAS, filter: SOON, paint: { "line-color": "#8e2a21", "line-width": ["case", ["get", "selected"], 2.5, 1.5], "line-opacity": ["case", ["get", "selected"], 0.8, 0.28], "line-dasharray": [3, 2] } });
+          // Under the paths, so the way stays readable inside it. A thicker green edge once the visitor is inside; the strip and
+          // the stamp button say so in words.
+          map.addSource(FENCE, { type: "geojson", data: EMPTY });
+          map.addLayer({ id: `${FENCE}-fill`, type: "fill", source: FENCE, paint: { "fill-color": "#cc6256" /* brand (light: the map stays light) */, "fill-opacity": ["case", ["get", "inside"], 0.22, 0.1] } });
+          map.addLayer({ id: `${FENCE}-line`, type: "line", source: FENCE, paint: { "line-color": ["case", ["get", "inside"], "#14532d" /* moss */, "#8e2a21" /* accent (light: the map stays light) */], "line-width": ["case", ["get", "inside"], 4, 2] } });
           map.addSource(SIDE, { type: "geojson", data: EMPTY });
           for (const layer of sideLineLayers(SIDE)) map.addLayer(layer);
           map.addSource(DETAIL, { type: "geojson", data: EMPTY });
@@ -338,6 +348,15 @@ export function MapScreenCanvas({
     if (!map || !ready) return;
     (map.getSource(GUIDE) as GeoJSONSource | undefined)?.setData(guide && guide.length > 1 ? lineFeature(guide.map(([lng, lat]) => ({ lat, lng }))) : EMPTY);
   }, [ready, guide, mapGen]);
+
+  // Redrawn only when the area or the inside state changes, not on every fix.
+  const { lat: fenceLat, lng: fenceLng, radiusM: fenceM, inside: fenceInside = false } = fence ?? {};
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const area = fenceLat !== undefined && fenceLng !== undefined && fenceM !== undefined ? { lat: fenceLat, lng: fenceLng, radiusM: fenceM, inside: fenceInside } : null;
+    (map.getSource(FENCE) as GeoJSONSource | undefined)?.setData(fenceData(area));
+  }, [ready, fenceLat, fenceLng, fenceM, fenceInside, mapGen]);
 
   useEffect(() => {
     const map = mapRef.current;

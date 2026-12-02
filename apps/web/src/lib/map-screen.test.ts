@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { courseDotState, COURSE_DOT_PX, areaCollection, areaContains, estimateLabel, framePoints, namesThatFit, nextSnap, rectangleRing, revealedRouteId, sheetHeightPx, snapAfterDrag, spreadLabels, type LabelBox, type MapScreenRoute } from "./map-screen";
+import { courseDotState, COURSE_DOT_PX, areaCollection, areaContains, circleRing, estimateLabel, fenceData, fenceOf, framePoints, namesThatFit, nextSnap, rectangleRing, revealedRouteId, sheetHeightPx, snapAfterDrag, spreadLabels, type LabelBox, type MapScreenRoute } from "./map-screen";
 import { distanceMeters } from "./places";
+import { distanceM } from "./navigation/geometry";
 
 const route = (id: string, order: number, over: Partial<MapScreenRoute> = {}): MapScreenRoute => ({
   id,
@@ -247,5 +248,33 @@ describe("the bottom sheet", () => {
     expect(nextSnap("hidden")).toBe("half");
     expect(nextSnap("half")).toBe("full");
     expect(nextSnap("full")).toBe("half");
+  });
+});
+
+describe("the stamp area drawn while navigating", () => {
+  const center = { lat: 34.4, lng: 135.5 };
+  const stops = [{ id: "a", ...center, radiusM: 300 }];
+
+  test("every point of the ring is the radius away, and the ring is closed", () => {
+    for (const r of [10, 300, 1000]) {
+      const ring = circleRing(center, r);
+      expect(ring).toHaveLength(65);
+      expect(ring[64]).toEqual(ring[0]!);
+      for (const p of ring) expect(Math.abs(distanceM(center, p) - r)).toBeLessThan(r * 0.01);
+    }
+  });
+  test("the fence is the target's, with its radius, and says whether the visitor is in it", () => {
+    expect(fenceOf(stops, { targetId: "a", inRadius: true, far: false })).toEqual({ ...center, radiusM: 300, inside: true });
+  });
+  test("no fence without a session, a target, or when far from the course", () => {
+    expect(fenceOf(stops, null)).toBeNull();
+    expect(fenceOf(stops, { targetId: null, inRadius: false, far: false })).toBeNull();
+    expect(fenceOf(stops, { targetId: "a", inRadius: false, far: true })).toBeNull();
+    expect(fenceData(null).features).toEqual([]);
+  });
+  test("the drawn shape is one polygon carrying the inside flag", () => {
+    const [feature] = fenceData({ ...center, radiusM: 50, inside: true }).features;
+    expect(feature!.properties.inside).toBe(true);
+    expect(feature!.geometry.coordinates[0]).toHaveLength(65);
   });
 });

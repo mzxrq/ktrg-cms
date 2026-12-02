@@ -192,6 +192,49 @@ export function rectangleRing(area: RouteArea): Position[] {
   ];
 }
 
+/** The target place's stamp area while navigating: its saved radius, and whether the visitor is in it. */
+export interface Fence {
+  lat: number;
+  lng: number;
+  radiusM: number;
+  inside: boolean;
+}
+
+/** A circle of `radiusM` metres as a closed ring: MapLibre's circle layer is sized in pixels, so it cannot show metres. */
+export function circleRing(center: Position, radiusM: number, steps = 64): Position[] {
+  const { dLat, dLng } = halfSpan({ lat: center.lat, lng: center.lng, widthM: radiusM * 2, heightM: radiusM * 2, verified: true });
+  const ring = Array.from({ length: steps }, (_, i) => {
+    const a = (i / steps) * 2 * Math.PI;
+    return { lat: center.lat + dLat * Math.cos(a), lng: center.lng + dLng * Math.sin(a) };
+  });
+  return [...ring, ring[0]!];
+}
+
+/** None without a target, or far from the course (the screen then offers transport, not a stamp). */
+export function fenceOf(
+  stops: readonly { id: string; lat: number; lng: number; radiusM: number }[],
+  state: { targetId: string | null; inRadius: boolean; far: boolean } | null,
+): Fence | null {
+  if (!state || state.far) return null;
+  const stop = stops.find((s) => s.id === state.targetId);
+  return stop ? { lat: stop.lat, lng: stop.lng, radiusM: stop.radiusM, inside: state.inRadius } : null;
+}
+
+export function fenceData(fence: Fence | null) {
+  return {
+    type: "FeatureCollection" as const,
+    features: fence
+      ? [
+          {
+            type: "Feature" as const,
+            properties: { inside: fence.inside },
+            geometry: { type: "Polygon" as const, coordinates: [circleRing(fence, fence.radiusM).map((p): [number, number] => [p.lng, p.lat])] },
+          },
+        ]
+      : [],
+  };
+}
+
 /** Is this point inside the area? */
 export function areaContains(area: RouteArea, point: Position): boolean {
   const { dLat, dLng } = halfSpan(area);
