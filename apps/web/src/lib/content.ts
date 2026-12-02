@@ -107,6 +107,8 @@ export interface SpotListItem {
   stampFrom?: { id: string; nameJa: string; nameEn: string | null; status?: SpotStatus };
   /** A stamp can be collected here; false (or left out for sample data it is true) for a place with no stamp. */
   stampable?: boolean;
+  /** The stamp radius the CMS saved for this place, in metres; left out only by sample content. */
+  radiusM?: number;
   /** The walk from the stop before this one: left out for the first stop or when the line does not fit the stops. */
   fromPrev?: { km: number; minutes: number; mode?: "ferry" | "bus" | "train" | "other" };
   /** null when not signed in. */
@@ -138,6 +140,8 @@ export interface RoutePoint {
   /** The fly-along (コースをたどる) as admin set it; left out when all automatic. */
   fly?: FlySettings;
   position: SpotPosition | null;
+  /** The stamp radius the CMS saved, in metres (a 遥拝 stamp can be pressed at this point); left out by sample content. */
+  radiusM?: number;
   /** Its status (案内のみ, 閉鎖中 ...) and the editor's note; left out on old data, which means open. */
   status?: SpotStatus;
   statusNoteJa?: string | null;

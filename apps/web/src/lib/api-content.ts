@@ -76,6 +76,7 @@ export function spotListItemFromApi(s: PublicSpot, stamped = false): SpotListIte
     // Also an on-trail place's 閉鎖時のスタンプ地点: its page follows that waypoint's status while it is closed.
     ...(s.stampFrom ? { stampFrom: { id: s.stampFrom.id, nameJa: s.stampFrom.nameJa, nameEn: s.stampFrom.nameEn, status: s.stampFrom.status } } : {}),
     stampable: s.stampable,
+    radiusM: s.radiusM,
     stamped,
     position: s.position ? { lat: s.position.lat, lng: s.position.lng, verified: true } : null,
     descriptionJa: s.descriptionJa,
@@ -127,6 +128,7 @@ export function routePointFromApi(s: PublicSpot): RoutePoint | null {
   return {
     id: s.id,
     kind: s.kind,
+    radiusM: s.radiusM,
     nameJa: s.nameJa,
     nameEn: s.nameEn,
     descriptionJa: s.descriptionJa,

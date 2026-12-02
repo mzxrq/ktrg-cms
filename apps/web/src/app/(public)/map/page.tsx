@@ -128,6 +128,7 @@ async function mapRoutes(routes: RouteSummary[], places: PlaceItem[], viewer: Vi
                   kind: item.kind,
                   ...(item.stopBy ? { sideTrip: true } : {}),
                   ...(t.type === "point" ? { noStamp: true } : {}),
+                  ...(t.type === "stamp" && t.spot.radiusM !== undefined ? { stampAt: { lat: item.position.lat, lng: item.position.lng, radiusM: t.spot.radiusM } } : {}),
                   ...(roles.has(item.id) ? { role: roles.get(item.id) } : {}),
                   stamped,
                   status,

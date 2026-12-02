@@ -80,7 +80,7 @@ export const NAV_HANDOFF_MS = 200;
  * guidance falls back to the stops only. Returns false when the course has no stamp places to head for.
  */
 async function beginNavigation(route: MapScreenRoute, start: ReturnType<typeof useNavigation>["start"]): Promise<boolean> {
-  const stampStops = route.stops?.filter((s) => !s.noStamp) ?? [];
+  const stampStops = route.stops?.filter((s) => !s.noStamp && s.stampAt) ?? [];
   if (stampStops.length === 0) return false;
   const fetched = route.line === null && route.hasLine ? await getRouteLine(route.id) : null;
   const stops: Record<string, NavStopInfo> = Object.fromEntries(stampStops.map((s) => [s.id, { name: s.name, nameLang: s.nameLang, status: s.status, photo: s.photo ?? route.photo }]));
@@ -111,7 +111,7 @@ export function NavigationStart({ route, more }: { route: MapScreenRoute; more: 
   const { t, i18n } = useLingui();
   const { session, start, voiceByDefault } = useNavigation();
   const [starting, setStarting] = useState(false);
-  if (!route.stops?.some((s) => !s.noStamp)) return more;
+  if (!route.stops?.some((s) => !s.noStamp && s.stampAt)) return more;
   if (session?.routeId === route.id) return more; // the toast already shows it
   return (
     <section className="flex flex-col gap-2">
