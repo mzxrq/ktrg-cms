@@ -72,8 +72,10 @@ describe("GSI tiles", () => {
     const hill = mapStyle({ ...defaultMapSettings, base: "std", terrainOpacity: 0.6, shadeShadow: "#112233", shadeHighlight: "#ffeedd", shadeDirection: 90 });
     expect(hill.sources["gsi-terrain"]).toBeUndefined();
     const layer = hill.layers.find((l) => l.id === terrainLayerId);
-    expect(layer).toMatchObject({ type: "hillshade", source: "gsi-dem", layout: { visibility: "none" } });
-    expect(layer?.paint).toMatchObject({ "hillshade-shadow-color": "#112233", "hillshade-highlight-color": "#ffeedd", "hillshade-illumination-direction": 90, "hillshade-exaggeration": 0.6 });
+    expect(layer).toMatchObject({ type: "hillshade", source: "gsi-dem", minzoom: 6, layout: { visibility: "none" } });
+    expect(layer?.paint).toMatchObject({ "hillshade-shadow-color": "#112233", "hillshade-highlight-color": "#ffeedd", "hillshade-accent-color": "#7b8a96", "hillshade-illumination-direction": 90 });
+    // The strength curve by zoom, scaled by the slider: 0.6 is 1.2 times the curve drawn at 0.5.
+    expect(layer?.paint).toMatchObject({ "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 6, 0.096, 10, 0.264, 14, 0.24, 16, 0.096] });
   });
 
   test("the other base maps and the calming settings reach the style", () => {
@@ -82,11 +84,12 @@ describe("GSI tiles", () => {
     expect(photoBase && "tiles" in photoBase ? photoBase.tiles?.[0] : "").toBe("https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg");
     const blank = mapStyle({ ...defaultMapSettings, base: "blank" }).sources["gsi-base"];
     expect(blank && "maxzoom" in blank ? blank.maxzoom : 0).toBe(14);
-    expect(mapStyle({ ...defaultMapSettings, saturation: 0, contrast: 0 }).layers.find((l) => l.id === "gsi-base")?.paint).toEqual({});
-    // The built-in look is calmed (2026-11-16): less colour and contrast than GSI draws.
-    expect(mapStyle(defaultMapSettings).layers.find((l) => l.id === "gsi-base")?.paint).toEqual({ "raster-saturation": -0.5, "raster-contrast": -0.1 });
+    const fixed = { "raster-brightness-min": 0.02, "raster-brightness-max": 0.96, "raster-fade-duration": 150 };
+    expect(mapStyle({ ...defaultMapSettings, saturation: 0, contrast: 0 }).layers.find((l) => l.id === "gsi-base")?.paint).toEqual(fixed);
+    // The built-in look (2026-12-03): a touch more colour and contrast than GSI draws.
+    expect(mapStyle(defaultMapSettings).layers.find((l) => l.id === "gsi-base")?.paint).toEqual({ "raster-saturation": 0.05, "raster-contrast": 0.12, ...fixed });
     const calm = mapStyle({ ...defaultMapSettings, saturation: -0.4, contrast: -0.1 });
-    expect(calm.layers.find((l) => l.id === "gsi-base")?.paint).toEqual({ "raster-saturation": -0.4, "raster-contrast": -0.1 });
+    expect(calm.layers.find((l) => l.id === "gsi-base")?.paint).toEqual({ "raster-saturation": -0.4, "raster-contrast": -0.1, ...fixed });
   });
 
   test("zoom limits match the real tile ranges", () => {
