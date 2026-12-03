@@ -9040,8 +9040,8 @@ msgid "陰影の色"
 msgstr "陰影の色"
 
 #: src/components/admin/SiteSettingsForm.tsx:124
-msgid "険しい所の色"
-msgstr "険しい所の色"
+msgid "陰影起伏図の急斜面の色"
+msgstr "陰影起伏図の急斜面の色"
 
 #: src/components/RouteStats.tsx:49
 msgid "険しさ"

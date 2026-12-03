@@ -9040,8 +9040,8 @@ msgid "陰影の色"
 msgstr "Shading colours"
 
 #: src/components/admin/SiteSettingsForm.tsx:124
-msgid "険しい所の色"
-msgstr "Steep ground colour"
+msgid "陰影起伏図の急斜面の色"
+msgstr "Hillshade steep slope colour"
 
 #: src/components/RouteStats.tsx:49
 msgid "険しさ"

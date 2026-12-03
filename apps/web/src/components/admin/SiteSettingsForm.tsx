@@ -121,7 +121,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
             <legend className="mb-1 text-lg font-bold">{t`陰影の色`}</legend>
             <ColourField label={t`影の色`} value={s.shadeShadow} onChange={(v) => set({ shadeShadow: v })} />
             <ColourField label={t`明るい面の色`} value={s.shadeHighlight} onChange={(v) => set({ shadeHighlight: v })} />
-            <ColourField label={t`険しい所の色`} value={s.shadeAccent} onChange={(v) => set({ shadeAccent: v })} />
+            <ColourField label={t`陰影起伏図の急斜面の色`} value={s.shadeAccent} onChange={(v) => set({ shadeAccent: v })} />
             <Slider label={t`光の向き`} value={s.shadeDirection} min={0} max={359} step={1} shown={`${s.shadeDirection}°`} onChange={(v) => set({ shadeDirection: v })} />
           </fieldset>
         ) : null}
