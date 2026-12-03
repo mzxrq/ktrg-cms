@@ -615,6 +615,17 @@ export function infoPatch(on: boolean, p: Pick<PlaceDraft, "statusNoteJa" | "sta
   return { status: "info", statusNoteJa: p.statusNoteJa.trim() ? p.statusNoteJa : INFO_NOTE_JA, statusNoteEn: p.statusNoteEn.trim() ? p.statusNoteEn : INFO_NOTE_EN };
 }
 
+// Closed: the stamp is pressed at 閉鎖時のスタンプ地点 with that waypoint's radius (stamp-store usesStampFrom), so this
+// place's own radius is not edited. The saved value stays: a stamp pressed offline before the closure uses it.
+export function radiusEditable(p: Pick<PlaceDraft, "stampable" | "status">): boolean {
+  return p.stampable && p.status !== "info" && p.status !== "closed";
+}
+
+/** A closed stamp place with no stamp point set: nobody can stamp it. */
+export function closedUnstampable(p: Pick<PlaceDraft, "stampable" | "status" | "stampSpotId">): boolean {
+  return p.stampable && p.status === "closed" && !p.stampSpotId;
+}
+
 // ---- the live preview ---------------------------------------------------------------------------------------
 
 const nz = (v: string) => (v.trim() === "" ? null : v);
