@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { draftFromServer, draftReducer, emptyDraft, infoPatch, initialState, isDirty, placeFromServer, previewRoute, publishBlockers, type DraftAction, type DraftState } from "./route-draft";
+import { closedUnstampable, draftFromServer, draftReducer, emptyDraft, infoPatch, initialState, isDirty, placeFromServer, previewRoute, publishBlockers, radiusEditable, type DraftAction, type DraftState } from "./route-draft";
 import { draftProblems, placeChanged, planSave, placeBody, keepLaterEdits, restoreHeld, routeBody, videoLinkLooksValid, withLegIds } from "./save-plan";
 import type { AdminRoute, AdminSpot } from "./types";
 import { estimateWalkMinutes } from "./walk-time";
@@ -641,5 +641,25 @@ describe("the course photo's middle", () => {
     s = run(s, { type: "text", field: "photoUrl", value: "https://example.com/b.jpg" });
     expect(s.present.photoFocus).toBeNull();
     expect(routeBody(s.present)).toMatchObject({ photoFocusX: null, photoFocusY: null });
+  });
+});
+
+describe("closed waypoints", () => {
+  const base = { stampable: true, status: "open" as const, stampSpotId: null };
+
+  test("the radius is edited only while the place can be stamped and is not closed", () => {
+    expect(radiusEditable({ stampable: true, status: "open" })).toBe(true);
+    expect(radiusEditable({ stampable: true, status: "caution" })).toBe(true);
+    expect(radiusEditable({ stampable: true, status: "closed" })).toBe(false);
+    expect(radiusEditable({ stampable: true, status: "info" })).toBe(false);
+    expect(radiusEditable({ stampable: false, status: "open" })).toBe(false);
+  });
+
+  test("a closed stamp place with no stamp point is flagged; with one, or not a stamp place, it is not", () => {
+    expect(closedUnstampable({ ...base, status: "closed" })).toBe(true);
+    expect(closedUnstampable({ ...base, status: "closed", stampSpotId: "some-id" })).toBe(false);
+    expect(closedUnstampable({ ...base, status: "closed", stampable: false })).toBe(false);
+    expect(closedUnstampable(base)).toBe(false);
+    expect(closedUnstampable({ ...base, status: "info" })).toBe(false);
   });
 });

@@ -2090,7 +2090,7 @@ msgstr "Courses in this area"
 msgid "この経由地から指定した半径内にいる場合、スタンプを獲得できます。"
 msgstr "Visitors can collect the stamp when within this radius of the waypoint."
 
-#: src/components/admin/PlacePanel.tsx:277
+#: src/components/admin/PlacePanel.tsx:282
 msgid "この経由地は公開されています。"
 msgstr "This waypoint is published."
 
@@ -2102,7 +2102,7 @@ msgstr "This waypoint was taken off the site."
 msgid "この経由地を保存しました。"
 msgstr "This waypoint was saved."
 
-#: src/components/admin/PlacePanel.tsx:321
+#: src/components/admin/PlacePanel.tsx:326
 msgid "この経由地を削除"
 msgstr "Delete this waypoint"
 
@@ -4482,7 +4482,7 @@ msgstr "Saved. No more places waiting to be checked."
 msgid "保存する"
 msgstr "Save"
 
-#: src/components/admin/PlacePanel.tsx:273
+#: src/components/admin/PlacePanel.tsx:278
 msgid "保存するとこの経由地は下書きに戻ります。"
 msgstr "Saving will revert this waypoint to draft."
 
@@ -4569,7 +4569,7 @@ msgstr "Original page"
 msgid "先に「経由地を保存」を押してください。"
 msgstr "Save the waypoint first."
 
-#: src/components/admin/PlacePanel.tsx:273
+#: src/components/admin/PlacePanel.tsx:278
 msgid "先にコースを保存してください。"
 msgstr "Save the course first."
 
@@ -4681,7 +4681,7 @@ msgstr "Published."
 
 #: src/components/admin/CommentInbox.tsx:135
 #: src/components/admin/CommentInbox.tsx:173
-#: src/components/admin/PlacePanel.tsx:285
+#: src/components/admin/PlacePanel.tsx:290
 #: src/components/admin/RallyEditor.tsx:144
 msgid "公開する"
 msgstr "Publish"
@@ -4767,7 +4767,7 @@ msgstr "A published waypoint cannot be deleted. Editing it turns it back into a 
 msgid "公開中の経由地をすべて下書きに戻します。コースは「準備中」として一覧に残ります。"
 msgstr "Reverts all published waypoints to draft. The course remains in the list as \"Coming soon\"."
 
-#: src/components/admin/PlacePanel.tsx:324
+#: src/components/admin/PlacePanel.tsx:329
 msgid "公開中の経由地を削除するには、先に「非公開にする」を押してください。"
 msgstr "Unpublish this waypoint before deleting it."
 
@@ -7138,7 +7138,7 @@ msgstr "Status not checked"
 msgid "状況"
 msgstr "Status"
 
-#: src/components/admin/PlacePanel.tsx:253
+#: src/components/admin/PlacePanel.tsx:258
 msgid "状況の補足"
 msgstr "Status note"
 
@@ -7249,7 +7249,7 @@ msgstr "Checking your location..."
 msgid "現地に到着した利用者がスタンプを獲得できます。公開には現地の許可確認が必要です。"
 msgstr "Visitors can collect a stamp when they arrive here. On-site permission is required to publish."
 
-#: src/components/admin/PlacePanel.tsx:257
+#: src/components/admin/PlacePanel.tsx:262
 msgid "現地の許可"
 msgstr "Permission from the site"
 
@@ -7817,7 +7817,7 @@ msgstr "Add stampable spots to a spot rally, or routes to a route rally (no dupl
 msgid "経由地を作った"
 msgstr "Created a waypoint"
 
-#: src/components/admin/PlacePanel.tsx:271
+#: src/components/admin/PlacePanel.tsx:276
 msgid "経由地を保存"
 msgstr "Save waypoint"
 
@@ -8401,7 +8401,7 @@ msgstr "Displayed in place of the default red seal. A square image with a transp
 msgid "設定はあとから「メニュー」の「表示設定」で変更できます。"
 msgstr "You can change these anytime in Menu → Display Settings."
 
-#: src/components/admin/PlacePanel.tsx:261
+#: src/components/admin/PlacePanel.tsx:266
 msgid "許可元・担当者"
 msgstr "Permission granted by"
 
@@ -8409,7 +8409,7 @@ msgstr "Permission granted by"
 msgid "許可未確認"
 msgstr "Permission unconfirmed"
 
-#: src/components/admin/PlacePanel.tsx:259
+#: src/components/admin/PlacePanel.tsx:264
 msgid "許可確認済み"
 msgstr "Permission confirmed"
 
@@ -8714,6 +8714,14 @@ msgstr "Closures and the like will be shown here."
 #: src/components/landing/useHomeWords.ts:23
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返しください。"
 msgstr "If a trail is closed or impassable, do not push forward-turn back safely."
+
+#: src/components/admin/PlacePanel.tsx:255
+msgid "通行止め中で、遥拝場所が未設定のため、この場所ではスタンプできません。"
+msgstr "This place is closed and has no stamp vantage point set, so its stamp cannot be collected."
+
+#: src/components/admin/PlacePanel.tsx:255
+msgid "通行止め中で、閉鎖時のスタンプ地点が未設定のため、この場所ではスタンプできません。"
+msgstr "This place is closed and has no fallback stamp spot set, so its stamp cannot be collected."
 
 #: src/components/admin/PlacePanel.tsx:161
 msgid "通過する"
@@ -9056,7 +9064,7 @@ msgstr "About {minutes} min by train"
 msgid "電車で約{n}分"
 msgstr "About {n} min by train"
 
-#: src/components/admin/PlacePanel.tsx:279
+#: src/components/admin/PlacePanel.tsx:284
 msgid "非公開にする"
 msgstr "Unpublish"
 
@@ -9090,12 +9098,12 @@ msgid "順番"
 msgstr "Order"
 
 #: src/components/admin/map-editor/PlaceList.tsx:102
-#: src/components/admin/PlacePanel.tsx:313
+#: src/components/admin/PlacePanel.tsx:318
 msgid "順番を前へ"
 msgstr "Move earlier"
 
 #: src/components/admin/map-editor/PlaceList.tsx:105
-#: src/components/admin/PlacePanel.tsx:316
+#: src/components/admin/PlacePanel.tsx:321
 msgid "順番を後ろへ"
 msgstr "Move later"
 
