@@ -121,6 +121,7 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
   const { stampedCount, spotCount } = route;
   const history = pickText(locale, route.historyJa, route.historyEn);
   const access = pickText(locale, route.accessJa, route.accessEn);
+  const advice = pickText(locale, route.adviceJa ?? null, route.adviceEn ?? null);
   const source = pickText(locale, route.sourceJa ?? null, route.sourceEn ?? null);
   // The places to visit are pins of their own; only the guiding points (turns, dangers) stay among the small place marks.
   const mapPlaces = [...places, ...pointsAsPlaces(route.points.filter((p) => isGuidanceOnly(p.kind)), locale)];
@@ -257,6 +258,22 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
                     </div>
                   ) : null}
                 </div>
+              </Fold>
+            </section>
+          ) : null}
+
+          {advice ? (
+            // Right after the access, as in the pamphlet (same order number, so the page's own order decides).
+            <section id="advice" className="order-6 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
+              <Fold open title={<span className="border-l-4 border-brand pl-3 font-serif text-accent"><Trans>アドバイス</Trans></span>}>
+                <ExpandableText text={advice.text} className="max-w-prose whitespace-pre-line text-lg leading-8">
+                  <RichText text={advice.text} lang={advice.lang} />
+                </ExpandableText>
+                {advice.fallback ? (
+                  <p className="mt-2 text-base text-muted">
+                    <Trans>この文章は日本語のみです。</Trans>
+                  </p>
+                ) : null}
               </Fold>
             </section>
           ) : null}
