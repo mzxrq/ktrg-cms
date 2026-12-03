@@ -293,12 +293,12 @@ export function MapScreenCanvas({
           map.addLayer({ id: `${AREAS}-fill`, type: "fill", source: AREAS, paint: { "fill-color": "#cc6256", "fill-opacity": ["case", ["get", "soon"], 0.025, ["get", "selected"], 0.06, 0.05] } });
           map.addLayer({ id: `${AREAS}-line`, type: "line", source: AREAS, filter: OPEN, paint: { "line-color": "#8e2a21" /* accent (light: the map stays light) */, "line-width": ["case", ["get", "selected"], 3, 1.5], "line-opacity": ["case", ["get", "selected"], 0.95, 0.35] } });
           map.addLayer({ id: `${AREAS}-line-soon`, type: "line", source: AREAS, filter: SOON, paint: { "line-color": "#8e2a21", "line-width": ["case", ["get", "selected"], 2.5, 1.5], "line-opacity": ["case", ["get", "selected"], 0.8, 0.28], "line-dasharray": [3, 2] } });
-          // Under the paths, so the way stays readable inside it. A thicker green edge once the visitor is inside; the strip and
+          // Under the paths, so the way stays readable inside it. Green with a thicker edge once the visitor is inside; the strip and
           // the stamp button say so in words.
           map.addSource(STAMPS, { type: "geojson", data: EMPTY });
           for (const layer of stampAreaLayers(STAMPS)) map.addLayer(layer);
           map.addSource(FENCE, { type: "geojson", data: EMPTY });
-          map.addLayer({ id: `${FENCE}-fill`, type: "fill", source: FENCE, paint: { "fill-color": "#cc6256" /* brand (light: the map stays light) */, "fill-opacity": ["case", ["get", "inside"], 0.22, 0.1] } });
+          map.addLayer({ id: `${FENCE}-fill`, type: "fill", source: FENCE, paint: { "fill-color": ["case", ["get", "inside"], "#14532d" /* moss */, "#cc6256" /* brand (light: the map stays light) */], "fill-opacity": ["case", ["get", "inside"], 0.3, 0.1] } });
           map.addLayer({ id: `${FENCE}-line`, type: "line", source: FENCE, paint: { "line-color": ["case", ["get", "inside"], "#14532d" /* moss */, "#8e2a21" /* accent (light: the map stays light) */], "line-width": ["case", ["get", "inside"], 4, 2] } });
           map.addSource(SIDE, { type: "geojson", data: EMPTY });
           for (const layer of sideLineLayers(SIDE)) map.addLayer(layer);
