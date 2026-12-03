@@ -139,7 +139,7 @@ export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainO
     paint: {
       "hillshade-shadow-color": settings.shadeShadow,
       "hillshade-highlight-color": settings.shadeHighlight,
-      "hillshade-accent-color": "#7b8a96",
+      "hillshade-accent-color": settings.shadeShadow,
       "hillshade-illumination-direction": settings.shadeDirection,
       "hillshade-illumination-anchor": "map",
       "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], ...strength] as ExpressionSpecification,

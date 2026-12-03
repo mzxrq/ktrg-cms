@@ -73,7 +73,7 @@ describe("GSI tiles", () => {
     expect(hill.sources["gsi-terrain"]).toBeUndefined();
     const layer = hill.layers.find((l) => l.id === terrainLayerId);
     expect(layer).toMatchObject({ type: "hillshade", source: "gsi-dem", minzoom: 6, layout: { visibility: "none" } });
-    expect(layer?.paint).toMatchObject({ "hillshade-shadow-color": "#112233", "hillshade-highlight-color": "#ffeedd", "hillshade-accent-color": "#7b8a96", "hillshade-illumination-direction": 90 });
+    expect(layer?.paint).toMatchObject({ "hillshade-shadow-color": "#112233", "hillshade-highlight-color": "#ffeedd", "hillshade-accent-color": "#112233", "hillshade-illumination-direction": 90 });
     // The strength curve by zoom, scaled by the slider: 0.6 is 1.2 times the curve drawn at 0.5.
     expect(layer?.paint).toMatchObject({ "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 6, 0.096, 10, 0.264, 14, 0.24, 16, 0.096] });
   });
