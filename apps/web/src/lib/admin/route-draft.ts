@@ -178,6 +178,8 @@ function legsFromServer(route: AdminRoute, places: PlaceDraft[], line: LngLatEle
     ...(l.back ? { back: true as const } : {}),
     ...(l.ride ? { ride: l.ride } : {}),
     ...(l.via && l.via.length > 0 ? { via: l.via } : {}),
+    // Its hand-drawn anchors, so it reopens smooth instead of as 30 corners worked out from its points.
+    ...(l.anchors && l.anchors.length > 0 ? { anchors: l.anchors, ...(l.curves ? { curves: l.curves } : {}) } : {}),
     ...(l.auto ? { auto: true as const } : {}),
   }));
   // Opening a course never routes anything by itself: a saved leg whose end no longer meets its stop is not marked to redo.

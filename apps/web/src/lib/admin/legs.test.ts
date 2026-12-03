@@ -170,7 +170,7 @@ describe("cutting a line into legs", () => {
     const legs = capLegs([
       { from: "a", to: "b", points: long.slice(0, 2700) },
       { from: "b", to: "c", points: long.slice(2700) },
-    ]);
+    ], 2000);
     const total = legs.reduce((n, l) => n + l.points.length, 0);
     expect(total).toBeLessThanOrEqual(2100);
     expect(legs[0]!.points.length).toBeGreaterThan(legs[1]!.points.length);

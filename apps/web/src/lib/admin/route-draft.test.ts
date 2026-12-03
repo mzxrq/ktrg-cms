@@ -176,6 +176,15 @@ describe("legs", () => {
     const saved = routeBody(opened).geometry as { legs?: { ride?: unknown; via?: unknown }[] } | null;
     expect(saved?.legs?.[0]).toMatchObject({ ride, via });
   });
+  test("a hand-drawn leg keeps its anchors and curves through saving and opening again", () => {
+    const spots = [serverSpot("s1", { lat: 34, lng: 135 }), serverSpot("s2", { lat: 34.01, lng: 135.01 })];
+    const anchors: [number, number][] = [[34.003, 135.006], [34.007, 135.004]];
+    const curves = ["auto" as const, { in: [34.006, 135.003] as [number, number], out: [34.008, 135.005] as [number, number] }];
+    const opened = draftFromServer(serverRoute({ geometry: { type: "LineString", coordinates: [[135, 34], [135.01, 34.01]], legs: [{ from: "s1", to: "s2", coordinates: [[135, 34], [135.01, 34.01]], anchors, curves }] } }), spots);
+    expect(opened.legs[0]).toMatchObject({ anchors, curves });
+    const saved = routeBody(opened).geometry as { legs?: unknown[] } | null;
+    expect(saved?.legs?.[0]).toMatchObject({ anchors, curves });
+  });
 });
 
 describe("a line ticked as checked without a source", () => {
