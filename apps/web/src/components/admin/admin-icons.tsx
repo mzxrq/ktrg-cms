@@ -15,6 +15,7 @@ import {
   CircleCheck,
   Clock,
   ExternalLink,
+  Eye,
   FileText,
   Fingerprint,
   Flag,
@@ -80,6 +81,7 @@ export const CommentIcon = lucide(MessageSquare, "CommentIcon");
 export const CursorIcon = lucide(MousePointer2, "CursorIcon");
 export const DocumentIcon = lucide(FileText, "DocumentIcon");
 export const ExternalIcon = lucide(ExternalLink, "ExternalIcon");
+export const EyeIcon = lucide(Eye, "EyeIcon");
 export const FingerprintIcon = lucide(Fingerprint, "FingerprintIcon");
 export const FitIcon = lucide(Maximize, "FitIcon");
 export const FlagIcon = lucide(Flag, "FlagIcon");

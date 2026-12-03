@@ -30,13 +30,13 @@ msgstr ""
 msgid "（名前なし）"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:97
+#: src/components/admin/map-editor/PlaceList.tsx:98
 msgid "（名称を入力）"
 msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:265
 #: src/components/admin/map-editor/MapEditor.tsx:1228
-#: src/components/admin/map-editor/PlaceList.tsx:178
+#: src/components/admin/map-editor/PlaceList.tsx:179
 #: src/components/admin/PlacePanel.tsx:93
 #: src/components/admin/PlacePanel.tsx:96
 #: src/components/admin/RouteEditor.tsx:142
@@ -68,7 +68,7 @@ msgid "{0} · {1}km"
 msgstr ""
 
 #. placeholder {0}: nameOfKey(l.from)
-#: src/components/admin/map-editor/PlaceList.tsx:210
+#: src/components/admin/map-editor/PlaceList.tsx:211
 msgid "{0} から来た道を戻ります"
 msgstr ""
 
@@ -135,7 +135,7 @@ msgid "{0}を選ぶ"
 msgstr ""
 
 #. placeholder {0}: labels.tab[i.tab]
-#: src/components/admin/RouteEditor.tsx:457
+#: src/components/admin/RouteEditor.tsx:459
 msgid "{0}を開く"
 msgstr ""
 
@@ -322,11 +322,11 @@ msgstr ""
 msgid "{label}でしぼりこむ"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:112
+#: src/components/admin/map-editor/PlaceList.tsx:113
 msgid "{label}の位置を地図で設定"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:108
+#: src/components/admin/map-editor/PlaceList.tsx:109
 msgid "{label}の次に経由地を追加"
 msgstr ""
 
@@ -334,15 +334,15 @@ msgstr ""
 msgid "{label}の言語"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:119
+#: src/components/admin/map-editor/PlaceList.tsx:120
 msgid "{label}を削除"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:102
+#: src/components/admin/map-editor/PlaceList.tsx:103
 msgid "{label}を前へ"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:105
+#: src/components/admin/map-editor/PlaceList.tsx:106
 msgid "{label}を後ろへ"
 msgstr ""
 
@@ -571,7 +571,7 @@ msgid "「{0}」の読みを直して承認しました。"
 msgstr ""
 
 #. placeholder {0}: firstAlong.nameJa || t`1番目の経由地`
-#: src/components/admin/RouteEditor.tsx:355
+#: src/components/admin/RouteEditor.tsx:357
 msgid "「{0}」をゴールにも設定する（出発地点に戻る）"
 msgstr ""
 
@@ -632,7 +632,7 @@ msgstr ""
 msgid "「はい」か「いいえ」で書いてください"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:373
+#: src/components/admin/RouteEditor.tsx:375
 msgid "「地図・ルート」で経由地を追加"
 msgstr ""
 
@@ -705,7 +705,7 @@ msgstr ""
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:343
+#: src/components/admin/RouteEditor.tsx:345
 msgid "1か所ずつ詳細編集"
 msgstr ""
 
@@ -726,7 +726,7 @@ msgstr ""
 msgid "1日あたり"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:355
+#: src/components/admin/RouteEditor.tsx:357
 msgid "1番目の経由地"
 msgstr ""
 
@@ -890,7 +890,7 @@ msgstr ""
 msgid "https:// から始まるアドレス。入れると、場所の名前がリンクになります。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:265
+#: src/components/admin/RouteEditor.tsx:267
 msgid "https:// で始まるURLを入力してください。空にすると動画は表示されません。"
 msgstr ""
 
@@ -947,8 +947,8 @@ msgstr ""
 msgid "Yahoo!マップ"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:268
-#: src/components/admin/RouteEditor.tsx:279
+#: src/components/admin/RouteEditor.tsx:270
+#: src/components/admin/RouteEditor.tsx:281
 msgid "YouTube またはアップロード動画の https:// で始まるURLを入力してください。"
 msgstr ""
 
@@ -1010,13 +1010,13 @@ msgstr ""
 msgid "アクセス"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:297
+#: src/components/admin/RouteEditor.tsx:299
 #: src/components/admin/useChecklistLabels.ts:18
 #: src/components/RouteView.tsx:244
 msgid "アクセス・交通"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:302
+#: src/components/admin/RouteEditor.tsx:304
 msgid "アクセス・交通の補足"
 msgstr ""
 
@@ -1081,8 +1081,8 @@ msgstr ""
 msgid "あとで足すもの"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:305
-#: src/components/admin/RouteEditor.tsx:306
+#: src/components/admin/RouteEditor.tsx:307
+#: src/components/admin/RouteEditor.tsx:308
 #: src/components/RouteView.tsx:268
 msgid "アドバイス"
 msgstr ""
@@ -1389,7 +1389,7 @@ msgstr ""
 msgid "グルメ"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:255
+#: src/components/admin/RouteEditor.tsx:257
 msgid "クレジット・出典"
 msgstr ""
 
@@ -1545,8 +1545,8 @@ msgstr ""
 msgid "コースの線を確認済み"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:291
-#: src/components/admin/RouteEditor.tsx:292
+#: src/components/admin/RouteEditor.tsx:293
+#: src/components/admin/RouteEditor.tsx:294
 msgid "コースの説明"
 msgstr ""
 
@@ -1640,11 +1640,11 @@ msgstr ""
 msgid "コース内のすべてのスポットでスタンプを集めると、そのコースのバッジを獲得できます。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:238
+#: src/components/admin/RouteEditor.tsx:240
 msgid "コース写真"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:184
+#: src/components/admin/RouteEditor.tsx:186
 msgid "コース名"
 msgstr ""
 
@@ -1652,7 +1652,7 @@ msgstr ""
 msgid "コース名（日本語）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:185
+#: src/components/admin/RouteEditor.tsx:187
 msgid "コース名のふりがな（読み）"
 msgstr ""
 
@@ -1672,7 +1672,7 @@ msgstr ""
 msgid "コース定数 ＝ 1.8 × 時間（h） ＋ 0.3 × 距離（km） ＋ 10 × 登り（km） ＋ 0.6 × 下り（km）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:191
+#: src/components/admin/RouteEditor.tsx:193
 #: src/components/RouteStats.tsx:28
 msgid "コース形式"
 msgstr ""
@@ -1803,7 +1803,7 @@ msgstr ""
 msgid "このコースは現在地から離れています。電車やバスなどで向かってください。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:472
+#: src/components/admin/RouteEditor.tsx:474
 msgid "このコースを削除"
 msgstr ""
 
@@ -2298,11 +2298,11 @@ msgstr ""
 msgid "さがす"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:171
+#: src/components/admin/map-editor/PlaceList.tsx:172
 msgid "サブコースの分岐点"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:184
+#: src/components/admin/map-editor/PlaceList.tsx:185
 msgid "サブコースを描画"
 msgstr ""
 
@@ -2352,7 +2352,7 @@ msgstr ""
 msgid "スタート"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:191
+#: src/components/admin/RouteEditor.tsx:193
 msgid "スタート・ゴールの表示が変わります。"
 msgstr ""
 
@@ -2370,7 +2370,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/page.tsx:77
 #: src/app/(public)/rallies/[id]/page.tsx:180
-#: src/components/admin/map-editor/PlaceList.tsx:131
+#: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:138
 #: src/components/JourneyFacts.tsx:27
 #: src/components/landing/HomeProgress.tsx:110
@@ -2681,7 +2681,7 @@ msgstr ""
 msgid "すべて選ぶ"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:429
+#: src/components/admin/RouteEditor.tsx:431
 msgid "すべて非公開にする"
 msgstr ""
 
@@ -3266,7 +3266,7 @@ msgstr ""
 
 #: src/components/admin/PageTextEditor.tsx:135
 #: src/components/admin/PreviewFrame.tsx:32
-#: src/components/admin/RouteEditor.tsx:169
+#: src/components/admin/RouteEditor.tsx:171
 msgid "プレビュー"
 msgstr ""
 
@@ -3905,7 +3905,7 @@ msgstr ""
 msgid "ルートに沿わせる機能は現在利用できません。管理者にルート案内サービスの設定を依頼してください（手動での描画は可能です）。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:211
+#: src/components/admin/RouteEditor.tsx:213
 msgid "ルートの標高から自動計算されます（ここでは編集できません）。"
 msgstr ""
 
@@ -3913,7 +3913,7 @@ msgstr ""
 msgid "ルートを取得できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:214
+#: src/components/admin/map-editor/PlaceList.tsx:215
 msgid "ルートを描画"
 msgstr ""
 
@@ -3935,7 +3935,7 @@ msgstr ""
 msgid "ルート区分"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:133
+#: src/components/admin/map-editor/PlaceList.tsx:134
 #: src/components/admin/WaypointTypeFields.tsx:94
 #: src/components/SideWord.tsx:24
 msgid "ルート外"
@@ -3953,7 +3953,7 @@ msgstr ""
 msgid "ルート線がまだありません。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:208
+#: src/components/admin/RouteEditor.tsx:210
 msgid "ルート線から自動計算されます（ここでは編集できません）。"
 msgstr ""
 
@@ -3961,11 +3961,11 @@ msgstr ""
 msgid "ルート線をクリックすると区間を選択できます。ピンをドラッグすると経由地を移動できます。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:211
+#: src/components/admin/RouteEditor.tsx:213
 msgid "ルート線を引くと標高から自動で入力されます。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:208
+#: src/components/admin/RouteEditor.tsx:210
 msgid "ルート線を引くと自動で入力されます。"
 msgstr ""
 
@@ -4103,7 +4103,7 @@ msgstr ""
 msgid "上と同じ番号にする"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:303
+#: src/components/admin/RouteEditor.tsx:305
 msgid "上の一覧に収まらないアクセス情報（乗り換え、時刻、帰路の案内など）を自由に記入できます。"
 msgstr ""
 
@@ -4360,7 +4360,7 @@ msgstr ""
 msgid "位置情報は未確認です（仮の位置を表示しています）。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:140
+#: src/components/admin/map-editor/PlaceList.tsx:141
 msgid "位置未設定"
 msgstr ""
 
@@ -4412,7 +4412,7 @@ msgstr ""
 
 #: src/components/admin/PhotoLibrary.tsx:321
 #: src/components/admin/PhotoListEditor.tsx:81
-#: src/components/admin/RouteEditor.tsx:256
+#: src/components/admin/RouteEditor.tsx:258
 msgid "例：山田太郎, CC BY-SA 4.0"
 msgstr ""
 
@@ -4429,7 +4429,7 @@ msgstr ""
 msgid "例：臥薪嘗胆"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:251
+#: src/components/admin/RouteEditor.tsx:253
 msgid "例：金剛山の山頂"
 msgstr ""
 
@@ -4644,7 +4644,7 @@ msgstr ""
 msgid "入れる"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:185
+#: src/components/admin/RouteEditor.tsx:187
 msgid "入力した漢字の上にふりがなが小さく表示されます（ひらがな）。"
 msgstr ""
 
@@ -4759,7 +4759,7 @@ msgstr ""
 #: src/components/admin/BannerOrder.tsx:105
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/CommentInbox.tsx:31
-#: src/components/admin/map-editor/PlaceList.tsx:137
+#: src/components/admin/map-editor/PlaceList.tsx:138
 #: src/components/admin/PlaceOrderList.tsx:69
 #: src/components/admin/PlacePanel.tsx:99
 #: src/components/admin/RallyEditor.tsx:137
@@ -4790,7 +4790,7 @@ msgstr ""
 msgid "公開中の経由地"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:121
+#: src/components/admin/map-editor/PlaceList.tsx:122
 msgid "公開中の経由地は削除できません。先に「経由地」タブで非公開にしてください"
 msgstr ""
 
@@ -4798,11 +4798,11 @@ msgstr ""
 msgid "公開中の経由地は削除できません。先に「非公開にする」を押してください。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:136
+#: src/components/admin/map-editor/PlaceList.tsx:137
 msgid "公開中の経由地は削除できません。編集すると下書きに戻ります。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:431
+#: src/components/admin/RouteEditor.tsx:433
 msgid "公開中の経由地をすべて下書きに戻します。コースは「準備中」として一覧に残ります。"
 msgstr ""
 
@@ -4814,7 +4814,7 @@ msgstr ""
 msgid "公開中の経由地を編集します"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:438
+#: src/components/admin/RouteEditor.tsx:440
 msgid "公開前チェック"
 msgstr ""
 
@@ -4897,7 +4897,7 @@ msgstr ""
 #: src/components/admin/BlockEditor.tsx:505
 #: src/components/admin/map-editor/MapEditor.tsx:1160
 #: src/components/admin/PlacePanel.tsx:137
-#: src/components/admin/RouteEditor.tsx:237
+#: src/components/admin/RouteEditor.tsx:239
 #: src/components/admin/SiteSettingsForm.tsx:46
 #: src/components/admin/useChecklistLabels.ts:19
 #: src/components/landing/HeroSlides.tsx:68
@@ -4933,7 +4933,7 @@ msgid "写真「{0}」は入りませんでした（{1}）"
 msgstr ""
 
 #: src/components/admin/PlacePanel.tsx:145
-#: src/components/admin/RouteEditor.tsx:261
+#: src/components/admin/RouteEditor.tsx:263
 msgid "写真URLは https:// で始まる形式で入力してください。"
 msgstr ""
 
@@ -4945,11 +4945,11 @@ msgstr ""
 msgid "写真と文章の一部は、"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:252
+#: src/components/admin/RouteEditor.tsx:254
 msgid "写真のタイトル（英語）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:249
+#: src/components/admin/RouteEditor.tsx:251
 msgid "写真のタイトル（被写体）"
 msgstr ""
 
@@ -4957,7 +4957,7 @@ msgstr ""
 msgid "写真の上の言葉"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:255
+#: src/components/admin/RouteEditor.tsx:257
 msgid "写真の上下に ℹ︎ アイコン付きで表示されます。左に撮影者やライセンス、右に掲載元ページのURL（任意）を入力してください。"
 msgstr ""
 
@@ -5033,7 +5033,7 @@ msgstr ""
 msgid "写真を選んでください。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:429
+#: src/components/admin/RouteEditor.tsx:431
 msgid "処理中…"
 msgstr ""
 
@@ -5061,8 +5061,8 @@ msgid "出どころの文字"
 msgstr ""
 
 #: src/components/admin/PlacePanel.tsx:115
-#: src/components/admin/RouteEditor.tsx:308
-#: src/components/admin/RouteEditor.tsx:309
+#: src/components/admin/RouteEditor.tsx:310
+#: src/components/admin/RouteEditor.tsx:311
 #: src/components/RouteView.tsx:234
 #: src/components/SpotText.tsx:51
 msgid "出典"
@@ -5086,7 +5086,7 @@ msgid "出発点"
 msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1213
-#: src/components/admin/RouteEditor.tsx:215
+#: src/components/admin/RouteEditor.tsx:217
 msgid "分"
 msgstr ""
 
@@ -5094,7 +5094,7 @@ msgstr ""
 msgid "分岐"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:183
+#: src/components/admin/map-editor/PlaceList.tsx:184
 msgid "分岐点からこの寄り道までのルート線を描画します（本線は維持されます）"
 msgstr ""
 
@@ -5187,7 +5187,7 @@ msgstr ""
 #: src/components/admin/fields.tsx:156
 #: src/components/admin/FuriganaWords.tsx:160
 #: src/components/admin/HoursInput.tsx:36
-#: src/components/admin/map-editor/PlaceList.tsx:121
+#: src/components/admin/map-editor/PlaceList.tsx:122
 #: src/components/admin/PlacePanel.tsx:130
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
@@ -5322,13 +5322,13 @@ msgid "動きなし"
 msgstr ""
 
 #: src/components/admin/HomeTextFields.tsx:43
-#: src/components/admin/RouteEditor.tsx:264
+#: src/components/admin/RouteEditor.tsx:266
 #: src/components/admin/useChecklistLabels.ts:20
 #: src/components/RouteView.tsx:135
 msgid "動画"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:265
+#: src/components/admin/RouteEditor.tsx:267
 msgid "動画URL（YouTube またはアップロード動画）"
 msgstr ""
 
@@ -5509,7 +5509,7 @@ msgstr ""
 msgid "同じ名前で、位置が近い（150m以内、または位置が未入力）場所を、グループにして出します。各グループの先頭が、いちばん情報がそろっている場所です（残すのにおすすめ）。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:165
+#: src/components/admin/map-editor/PlaceList.tsx:166
 msgid "同じ場所に終点を追加"
 msgstr ""
 
@@ -5590,7 +5590,7 @@ msgstr ""
 msgid "名前順"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:96
+#: src/components/admin/map-editor/PlaceList.tsx:97
 #: src/components/PlaceFacts.tsx:28
 msgid "名称"
 msgstr ""
@@ -5604,11 +5604,11 @@ msgstr ""
 msgid "名称未設定の経由地"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:195
+#: src/components/admin/RouteEditor.tsx:197
 msgid "周回（出発地点に戻る）"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:164
+#: src/components/admin/map-editor/PlaceList.tsx:165
 msgid "周回コースの場合、同じ位置にスタンプなしの終点を追加します。"
 msgstr ""
 
@@ -5728,7 +5728,7 @@ msgstr ""
 msgid "地図"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:317
+#: src/components/admin/RouteEditor.tsx:319
 msgid "地図・ルート"
 msgstr ""
 
@@ -5736,7 +5736,7 @@ msgstr ""
 msgid "地図（管理）"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:160
+#: src/components/admin/map-editor/PlaceList.tsx:161
 msgid "地図から選択"
 msgstr ""
 
@@ -5748,7 +5748,7 @@ msgstr ""
 msgid "地図で位置を見る（新しいタブ）"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:112
+#: src/components/admin/map-editor/PlaceList.tsx:113
 msgid "地図で位置を設定"
 msgstr ""
 
@@ -5825,7 +5825,7 @@ msgstr ""
 msgid "地図を2D表示にする（北が上）"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:108
+#: src/components/admin/map-editor/PlaceList.tsx:109
 msgid "地図をクリックして、この経由地の次に新しい経由地を追加します"
 msgstr ""
 
@@ -5837,11 +5837,11 @@ msgstr ""
 msgid "地図をクリックして「{locatingName}」の位置を指定してください。キャンセルするには、もう一度ボタンを押すか Esc キーを押します。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:140
+#: src/components/admin/map-editor/PlaceList.tsx:141
 msgid "地図をクリックしてください"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:112
+#: src/components/admin/map-editor/PlaceList.tsx:113
 msgid "地図をクリックして位置を設定してください（もう一度押すとキャンセル）"
 msgstr ""
 
@@ -5897,7 +5897,7 @@ msgstr ""
 msgid "地図を読み込み中…"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:159
+#: src/components/admin/map-editor/PlaceList.tsx:160
 msgid "地図上で遥拝場所となる経由地のピンをクリックしてください"
 msgstr ""
 
@@ -5905,7 +5905,7 @@ msgstr ""
 msgid "地図上のスポット表示は準備中です。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:160
+#: src/components/admin/map-editor/PlaceList.tsx:161
 msgid "地図上のピンをクリック"
 msgstr ""
 
@@ -5935,7 +5935,7 @@ msgid "地形の陰影"
 msgstr ""
 
 #: src/components/admin/PlacePanel.tsx:108
-#: src/components/admin/RouteEditor.tsx:183
+#: src/components/admin/RouteEditor.tsx:185
 msgid "基本情報"
 msgstr ""
 
@@ -6012,7 +6012,7 @@ msgstr ""
 msgid "大きく左"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:249
+#: src/components/admin/RouteEditor.tsx:251
 msgid "大きな写真の下にクレジットと一緒に表示されます。"
 msgstr ""
 
@@ -6077,7 +6077,7 @@ msgid "季節営業"
 msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1140
-#: src/components/admin/RouteEditor.tsx:453
+#: src/components/admin/RouteEditor.tsx:455
 msgid "完了"
 msgstr ""
 
@@ -6085,7 +6085,7 @@ msgstr ""
 msgid "宿泊"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:132
+#: src/components/admin/map-editor/PlaceList.tsx:133
 #: src/components/map/TrailMap.tsx:642
 #: src/components/SideWord.tsx:17
 msgid "寄り道"
@@ -6218,7 +6218,7 @@ msgstr ""
 msgid "往復"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:196
+#: src/components/admin/RouteEditor.tsx:198
 msgid "往復（同じルートを戻る）"
 msgstr ""
 
@@ -6247,12 +6247,12 @@ msgstr ""
 msgid "徒歩ルートを見る"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:214
+#: src/components/admin/RouteEditor.tsx:216
 #: src/components/SpotStats.tsx:35
 msgid "徒歩時間"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:298
+#: src/components/admin/RouteEditor.tsx:300
 msgid "徒歩案内の距離上限"
 msgstr ""
 
@@ -6274,7 +6274,7 @@ msgstr ""
 msgid "必須"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:442
+#: src/components/admin/RouteEditor.tsx:444
 msgid "必須項目"
 msgstr ""
 
@@ -6295,11 +6295,11 @@ msgstr ""
 msgid "情報源を入力しないと、確認済みとして保存できません。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:246
+#: src/components/admin/map-editor/PlaceList.tsx:247
 msgid "戻りルートを追加"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:357
+#: src/components/admin/RouteEditor.tsx:359
 msgid "戻り用の経由地を別に作成する必要はありません。利用者にはスタートとゴールの両方にこのスポットが表示されます。"
 msgstr ""
 
@@ -6315,15 +6315,15 @@ msgstr ""
 msgid "戻る"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:209
+#: src/components/admin/map-editor/PlaceList.tsx:210
 msgid "戻る：{to}"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:229
+#: src/components/admin/map-editor/PlaceList.tsx:230
 msgid "戻る先"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:230
+#: src/components/admin/map-editor/PlaceList.tsx:231
 msgid "戻る先を選択"
 msgstr ""
 
@@ -6339,15 +6339,15 @@ msgstr ""
 msgid "手で決める"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:208
+#: src/components/admin/RouteEditor.tsx:210
 msgid "手動入力（空にするとルート線から自動計算）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:211
+#: src/components/admin/RouteEditor.tsx:213
 msgid "手動入力（空にすると標高から自動計算）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:214
+#: src/components/admin/RouteEditor.tsx:216
 msgid "手動入力（空にすると距離と獲得標高から自動計算）"
 msgstr ""
 
@@ -6435,7 +6435,7 @@ msgstr ""
 msgid "探す"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:443
+#: src/components/admin/RouteEditor.tsx:445
 msgid "推奨項目"
 msgstr ""
 
@@ -6612,7 +6612,7 @@ msgstr ""
 msgid "日本語"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:188
+#: src/components/admin/RouteEditor.tsx:190
 msgid "日本語のコース名を入力してください。"
 msgstr ""
 
@@ -6726,7 +6726,7 @@ msgstr ""
 msgid "未保存の変更があります。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:439
+#: src/components/admin/RouteEditor.tsx:441
 msgid "未保存の変更も含めてチェックしています。"
 msgstr ""
 
@@ -6747,7 +6747,7 @@ msgstr ""
 msgid "未回答"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:453
+#: src/components/admin/RouteEditor.tsx:455
 msgid "未完了"
 msgstr ""
 
@@ -6773,12 +6773,12 @@ msgid "未送信のスタンプが{0}件あります。このアカウントに�
 msgstr ""
 
 #: src/components/admin/MunicipalitiesField.tsx:65
-#: src/components/admin/RouteEditor.tsx:193
+#: src/components/admin/RouteEditor.tsx:195
 msgid "未選択"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:217
-#: src/components/admin/map-editor/PlaceList.tsx:217
+#: src/components/admin/map-editor/PlaceList.tsx:218
+#: src/components/admin/map-editor/PlaceList.tsx:218
 msgid "末尾の戻りルートを削除"
 msgstr ""
 
@@ -6805,7 +6805,7 @@ msgstr ""
 msgid "本文で使われていません"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:310
+#: src/components/admin/RouteEditor.tsx:312
 msgid "本文の参考資料や確認した公式サイトを記載します。コース詳細ページの下部に表示されます。"
 msgstr ""
 
@@ -6834,7 +6834,7 @@ msgstr ""
 msgid "東"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:134
+#: src/components/admin/map-editor/PlaceList.tsx:135
 #: src/components/admin/PlacePanel.tsx:73
 #: src/components/StatusWord.tsx:21
 msgid "案内のみ"
@@ -7002,8 +7002,8 @@ msgid "歴史"
 msgstr ""
 
 #: src/components/admin/PlacePanel.tsx:114
-#: src/components/admin/RouteEditor.tsx:294
-#: src/components/admin/RouteEditor.tsx:295
+#: src/components/admin/RouteEditor.tsx:296
+#: src/components/admin/RouteEditor.tsx:297
 #: src/components/admin/useChecklistLabels.ts:17
 #: src/components/RouteView.tsx:218
 #: src/components/SpotText.tsx:35
@@ -7148,7 +7148,7 @@ msgstr ""
 msgid "点を追加"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:194
+#: src/components/admin/RouteEditor.tsx:196
 msgid "片道（別地点がゴール）"
 msgstr ""
 
@@ -7189,7 +7189,7 @@ msgstr ""
 msgid "獲得日時：{when}"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:211
+#: src/components/admin/RouteEditor.tsx:213
 msgid "獲得標高（登り）"
 msgstr ""
 
@@ -7227,7 +7227,7 @@ msgstr ""
 msgid "現在はスタンプを押せません。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:298
+#: src/components/admin/RouteEditor.tsx:300
 msgid "現在地がコースからこの距離以上離れている場合、徒歩ではなく電車・バスでのアクセスを案内します（未入力時は 5 km）。"
 msgstr ""
 
@@ -7671,7 +7671,7 @@ msgstr ""
 msgid "管理者が削除を予約しました。7日たつと、アカウントとスタンプが消えます。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:202
+#: src/components/admin/RouteEditor.tsx:204
 #: src/components/AdminOnlyBadge.tsx:10
 msgid "管理者だけに表示"
 msgstr ""
@@ -7792,11 +7792,11 @@ msgstr ""
 #. placeholder {0}: draft.places.length
 #. placeholder {0}: places.length
 #: src/components/admin/map-editor/PlaceList.tsx:70
-#: src/components/admin/RouteEditor.tsx:333
+#: src/components/admin/RouteEditor.tsx:335
 msgid "経由地（{0}か所）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:371
+#: src/components/admin/RouteEditor.tsx:373
 msgid "経由地がまだありません。"
 msgstr ""
 
@@ -7804,7 +7804,7 @@ msgstr ""
 msgid "経由地がまだありません。「経由地を追加」ツールで地図上に配置できます。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:474
+#: src/components/admin/RouteEditor.tsx:476
 msgid "経由地が残っているコースは削除できません。"
 msgstr ""
 
@@ -8032,7 +8032,7 @@ msgstr ""
 msgid "緯度と経度は、両方書いてください"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:424
+#: src/components/admin/RouteEditor.tsx:426
 msgid "緯度と経度は両方入力するか、両方空にしてください。"
 msgstr ""
 
@@ -8127,7 +8127,7 @@ msgstr ""
 msgid "英語（なくてもよい）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:252
+#: src/components/admin/RouteEditor.tsx:254
 msgid "英語（任意）"
 msgstr ""
 
@@ -8147,15 +8147,15 @@ msgstr ""
 msgid "英語は未入力です（日本語を表示します）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:275
+#: src/components/admin/RouteEditor.tsx:277
 msgid "英語版の動画"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:276
+#: src/components/admin/RouteEditor.tsx:278
 msgid "英語版ページで日本語動画の代わりに表示されます。未入力の場合は日本語動画がそのまま表示されます。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:276
+#: src/components/admin/RouteEditor.tsx:278
 msgid "英語版動画URL（YouTube またはアップロード動画）"
 msgstr ""
 
@@ -8220,7 +8220,7 @@ msgstr ""
 msgid "表を消す"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:343
+#: src/components/admin/RouteEditor.tsx:345
 msgid "表形式で一括入力"
 msgstr ""
 
@@ -8270,7 +8270,7 @@ msgstr ""
 msgid "表示専用の地点です（立ち入り禁止の場所などに使用）。スタンプ対象外となり、コースやラリーのスポット数にも含まれません。「状況の補足」に「現在立ち入り禁止」などを記載してください。公開に現地の許可確認は不要です。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:334
+#: src/components/admin/RouteEditor.tsx:336
 msgid "表示形式"
 msgstr ""
 
@@ -8433,7 +8433,7 @@ msgstr ""
 msgid "訪問者が見る地図（マップ画面、コースのページ）の見た目です。地図を作る管理画面の地図は、見やすさのため、いつも「標準」です。"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:150
+#: src/components/admin/map-editor/PlaceList.tsx:151
 msgid "設定"
 msgstr ""
 
@@ -8575,7 +8575,7 @@ msgstr ""
 msgid "足りないもの"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:208
+#: src/components/admin/RouteEditor.tsx:210
 #: src/components/RouteStats.tsx:31
 #: src/components/RouteStats.tsx:66
 #: src/components/RouteStats.tsx:97
@@ -8594,7 +8594,7 @@ msgstr ""
 msgid "距離 {0}km、標高 {1}m、{slopeWords}"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:206
+#: src/components/admin/RouteEditor.tsx:208
 msgid "距離・時間・難易度"
 msgstr ""
 
@@ -8602,11 +8602,11 @@ msgstr ""
 msgid "距離と時間を入れると、目安が出ます"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:214
+#: src/components/admin/RouteEditor.tsx:216
 msgid "距離と獲得標高から自動計算されます。"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:214
+#: src/components/admin/RouteEditor.tsx:216
 msgid "距離と獲得標高から自動計算されます（ここでは編集できません）。"
 msgstr ""
 
@@ -8924,7 +8924,7 @@ msgstr ""
 msgid "選択した端末からログアウトしますか？"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:174
+#: src/components/admin/map-editor/PlaceList.tsx:175
 msgid "選択してください"
 msgstr ""
 
@@ -8984,7 +8984,7 @@ msgstr ""
 #: src/components/admin/BlockEditor.tsx:612
 #: src/components/admin/HomeBanners.tsx:32
 #: src/components/admin/map-editor/MapEditor.tsx:1051
-#: src/components/admin/map-editor/PlaceList.tsx:150
+#: src/components/admin/map-editor/PlaceList.tsx:151
 #: src/components/admin/PhotoLibrary.tsx:133
 #: src/components/admin/SharedPlaces.tsx:181
 #: src/components/admin/Toaster.tsx:48
@@ -9077,11 +9077,11 @@ msgstr ""
 msgid "難易度"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:229
+#: src/components/admin/RouteEditor.tsx:231
 msgid "難易度（自由記述）"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:227
+#: src/components/admin/RouteEditor.tsx:229
 msgid "難易度の自由記述（任意）"
 msgstr ""
 
@@ -9153,12 +9153,12 @@ msgstr ""
 msgid "順番"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:102
+#: src/components/admin/map-editor/PlaceList.tsx:103
 #: src/components/admin/PlacePanel.tsx:321
 msgid "順番を前へ"
 msgstr ""
 
-#: src/components/admin/map-editor/PlaceList.tsx:105
+#: src/components/admin/map-editor/PlaceList.tsx:106
 #: src/components/admin/PlacePanel.tsx:324
 msgid "順番を後ろへ"
 msgstr ""
