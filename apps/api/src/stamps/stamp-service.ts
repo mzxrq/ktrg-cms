@@ -47,12 +47,13 @@ export interface AlsoStamped {
 /** A place a visitor can head for and stamp: published, a stamp place, with a checked position. */
 type StampPlace = StampSpot & { lat: number; lng: number };
 
-// A draft, a navigation point and a place without a checked position all look like a place that is not there.
-const isStampPlace = (spot: StampSpot | null): spot is StampPlace =>
-  !!spot && spot.published && spot.stampable && spot.status !== "info" && spot.positionVerified && spot.lat !== null && spot.lng !== null;
+// A draft, a navigation point and a place without a checked position all look like a place that is not there; so does a
+// place on an admin-only course, unless an admin asks (`preview`).
+const isStampPlace = (spot: StampSpot | null, preview = false): spot is StampPlace =>
+  !!spot && spot.published && spot.stampable && spot.status !== "info" && spot.positionVerified && spot.lat !== null && spot.lng !== null && (preview || !spot.adminOnly);
 
 /** The place checks of a stamp (open, close enough, accurate enough), shared by an account's stamp and a guest's. */
-async function check(r: Reading, store: StampStore, now: Date): Promise<Result<{ spot: StampPlace; flagged: boolean; scannedAt: Date | null; atPlace: boolean }>> {
+async function check(r: Reading, store: StampStore, now: Date, preview = false): Promise<Result<{ spot: StampPlace; flagged: boolean; scannedAt: Date | null; atPlace: boolean }>> {
   const found = await store.findSpot(r.spotId);
   let scannedAt: Date | null = null;
   if (r.scannedAt !== undefined) {
@@ -66,7 +67,7 @@ async function check(r: Reading, store: StampStore, now: Date): Promise<Result<{
   const atOwnPlace = !!(found?.alsoOwn && found.ownLat != null && found.ownLng != null && found.ownRadiusM != null && distanceMeters({ lat: r.lat, lng: r.lng }, { lat: found.ownLat, lng: found.ownLng }) <= found.ownRadiusM);
   const spot: StampSpot | null =
     found && (pressedBeforeClosing || atOwnPlace) ? { ...found, lat: found.ownLat!, lng: found.ownLng!, radiusM: found.ownRadiusM ?? found.radiusM, status: "open", stampSpotId: null } : found;
-  if (!isStampPlace(spot)) return { ok: false, reason: "not_found" };
+  if (!isStampPlace(spot, preview)) return { ok: false, reason: "not_found" };
   // Closed now: refused, unless the phone pressed the stamp before the closure was set (it was open when they stood there).
   if (spot.status === "closed" && !(scannedAt && spot.statusUpdatedAt && scannedAt < spot.statusUpdatedAt)) return { ok: false, reason: "spot_closed" };
   if (r.accuracyM > MAX_ACCURACY_M) return { ok: false, reason: "gps_accuracy_poor" };
@@ -78,10 +79,10 @@ async function check(r: Reading, store: StampStore, now: Date): Promise<Result<{
 
 export function createStampService({ store, now = () => new Date() }: { store: StampStore; now?: () => Date }) {
   /** The other places this press also stamps, each passing the same checks with the same reading (遥拝 links). */
-  async function linked(r: Reading, spot: StampSpot): Promise<{ spot: StampPlace; flagged: boolean; nameJa: string; nameEn: string | null }[]> {
+  async function linked(r: Reading, spot: StampSpot, preview = false): Promise<{ spot: StampPlace; flagged: boolean; nameJa: string; nameEn: string | null }[]> {
     const out: { spot: StampPlace; flagged: boolean; nameJa: string; nameEn: string | null }[] = [];
     for (const other of await store.linkedSpots(spot)) {
-      const c = await check({ ...r, spotId: other.id }, store, now());
+      const c = await check({ ...r, spotId: other.id }, store, now(), preview);
       if (c.ok) out.push({ spot: c.value.spot, flagged: c.value.flagged, nameJa: other.nameJa, nameEn: other.nameEn });
     }
     return out;
@@ -89,18 +90,18 @@ export function createStampService({ store, now = () => new Date() }: { store: S
 
   return {
     /** The place, if visitors may head for it and stamp it (also used by navigation); null otherwise. */
-    async stampPlace(spotId: string): Promise<StampPlace | null> {
+    async stampPlace(spotId: string, preview = false): Promise<StampPlace | null> {
       const spot = await store.findSpot(spotId);
-      return isStampPlace(spot) ? spot : null;
+      return isStampPlace(spot, preview) ? spot : null;
     },
 
     /** The stamp places among these ids, in one query; an id that is not (or no longer) a stamp place is left out. */
-    async stampPlaces(spotIds: string[]): Promise<Map<string, StampPlace>> {
-      const found = (await store.findSpots([...new Set(spotIds)])).filter(isStampPlace);
+    async stampPlaces(spotIds: string[], preview = false): Promise<Map<string, StampPlace>> {
+      const found = (await store.findSpots([...new Set(spotIds)])).filter((s): s is StampPlace => isStampPlace(s, preview));
       return new Map(found.map((s) => [s.id, s]));
     },
 
-    check: (r: Reading) => check(r, store, now()),
+    check: (r: Reading, preview = false) => check(r, store, now(), preview),
 
     linked,
 
@@ -108,8 +109,8 @@ export function createStampService({ store, now = () => new Date() }: { store: S
     awardMany: (userId: string, items: { spotId: string; flagged: boolean; flagReason?: string | null; createdAt: Date }[]) => store.awardMany(userId, items),
     award: (userId: string, spotId: string, flagged: boolean) => store.award(userId, spotId, { flagged, flagReason: flagged ? "low_accuracy" : null }),
 
-    async collect(userId: string, r: Reading): Promise<Result<Collected>> {
-      const checked = await check(r, store, now());
+    async collect(userId: string, r: Reading, preview = false): Promise<Result<Collected>> {
+      const checked = await check(r, store, now(), preview);
       if (!checked.ok) return checked;
       const { spot, flagged, scannedAt, atPlace } = checked.value;
       const got = await store.award(userId, spot.id, { flagged, flagReason: flagged ? "low_accuracy" : null, scannedAt, travel: { lat: spot.lat, lng: spot.lng, at: scannedAt ?? now() } });
@@ -117,7 +118,7 @@ export function createStampService({ store, now = () => new Date() }: { store: S
       if (got.revoked) return { ok: false, reason: "stamp_revoked" };
       const finished: Finished = { routeIds: [...got.finished.routeIds], rallyIds: [...got.finished.rallyIds] };
       const also: AlsoStamped[] = [];
-      for (const o of r.alone ? [] : await linked(r, spot)) {
+      for (const o of r.alone ? [] : await linked(r, spot, preview)) {
         const more = await store.award(userId, o.spot.id, { flagged: o.flagged, flagReason: o.flagged ? "low_accuracy" : null, scannedAt });
         if (more.revoked) continue;
         also.push({ spotId: o.spot.id, nameJa: o.nameJa, nameEn: o.nameEn, alreadyStamped: !more.created });

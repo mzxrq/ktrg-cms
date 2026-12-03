@@ -165,11 +165,14 @@ export async function unreadNames(
 
 /** The readings people typed with course names and with published waypoint and place names (a draft's name never shows). */
 export async function nameReadings(
-  content: { listRoutes(): Promise<Named[]>; listPublishedSpots(): Promise<Named[]> },
+  content: { listRoutes(): Promise<(Named & { id: string; adminOnly?: boolean })[]>; listPublishedSpots(): Promise<(Named & { routeId: string })[]> },
   places: { listPublic(): Promise<Named[]> },
 ): Promise<{ word: string; reading: string }[]> {
-  const routes = await content.listRoutes();
-  const spots = await content.listPublishedSpots();
+  const all = await content.listRoutes();
+  // An admin-only course and the places whose home course it is are not public: their names stay out too.
+  const hidden = new Set(all.filter((r) => r.adminOnly).map((r) => r.id));
+  const routes = all.filter((r) => !hidden.has(r.id));
+  const spots = (await content.listPublishedSpots()).filter((s) => !hidden.has(s.routeId));
   const listed = await places.listPublic();
   return [...routes, ...spots, ...listed].flatMap((r) => (r.nameKana ? [{ word: r.nameJa, reading: r.nameKana }] : []));
 }

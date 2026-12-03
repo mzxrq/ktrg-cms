@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import { fail } from "../auth/http";
 import { publicCache } from "../lib/public-cache";
+import type { PreviewCheck } from "../auth/guards";
 import type { ContentService } from "../content/content-service";
 import type { RallyAdminService } from "./rally-admin-service";
 
@@ -12,24 +13,46 @@ import type { RallyAdminService } from "./rally-admin-service";
  * Building the answer takes a handful of queries however many rallies there are, and it is kept for `ttlMs` (like the
  * public route list): a change in the admin shows after at most that long. One rally's own page is kept the same way.
  */
-export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminService; content: ContentService }, ttlMs = 0) {
-  const build = async () => ({ ok: true as const, rallies: await getServices().rallyAdmin.publicRallies() });
+export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminService; content: ContentService }, ttlMs = 0, mayPreview: PreviewCheck = async () => false) {
+  /**
+   * Without `preview`, an admin-only course is not there: its own rally goes, and its places leave every other rally
+   * (a place whose home course it is). With `preview` (an admin) everything stays; that answer is never kept.
+   */
+  const build = async (preview = false) => {
+    const all = await getServices().rallyAdmin.publicRallies();
+    if (preview) return { ok: true as const, rallies: all };
+    const hidden = await getServices().content.adminOnlyRouteIds();
+    const rallies = all.flatMap((r) => {
+      const courses = r.courses.filter((c) => !hidden.has(c.routeId));
+      if (r.courses.length > 0 && courses.length === 0) return [];
+      return [{ ...r, courses, places: r.places.filter((p) => !hidden.has(p.routeId)) }];
+    });
+    return { ok: true as const, rallies };
+  };
 
   /**
    * One published rally with what its own page needs: every stamp place with its checked position, radius and status (so a
    * visitor near one can stamp it from the rally page), the route to open on the map, a photo, and when it was last changed.
    * A place without a checked position is left out, like everywhere else. Null for a draft or a rally that is not there.
    */
-  const buildOne = async (id: string) => {
+  const buildOne = async (id: string, preview = false) => {
     const { rallyAdmin, content } = getServices();
     const found = await rallyAdmin.getRally(id);
     if (!found || !found.rally.published) return null;
+    // Without preview, an admin-only course is left out (publicRoute answers null for it, so its places go too); a rally
+    // made only of such courses is not there.
+    if ("courses" in found && !preview) {
+      const hidden = await content.adminOnlyRouteIds();
+      const shown = found.courses.filter((c) => !hidden.has(c.routeId));
+      if (found.courses.length > 0 && shown.length === 0) return null;
+      found.courses = shown;
+    }
     const routeIds = "places" in found ? [...new Set(found.places.filter((p) => p.published).map((p) => p.routeId))] : found.courses.map((c) => c.routeId);
     const routes = new Map<string, NonNullable<Awaited<ReturnType<typeof content.publicRoute>>>>();
     // Three courses at a time: the mound rally spans about 19, one after another was slow, and more at once hangs the pool.
     for (let i = 0; i < routeIds.length; i += 3) {
       const batch = routeIds.slice(i, i + 3);
-      const got = await Promise.all(batch.map((rid) => content.publicRoute(rid)));
+      const got = await Promise.all(batch.map((rid) => content.publicRoute(rid, preview)));
       got.forEach((r, k) => r && routes.set(batch[k]!, r));
     }
     const spotOf = (rid: string, spotId: string) => routes.get(rid)?.spots.find((s) => s.id === spotId);
@@ -107,17 +130,23 @@ export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminSer
   return new Elysia({ detail: { tags: ["Content"] } })
     .get(
       "/rallies/:id",
-      async ({ params, set }) => {
-        const rally = await one(params.id);
+      async ({ params, set, headers }) => {
+        const preview = await mayPreview(headers, set);
+        const rally = preview ? await buildOne(params.id, true) : await one(params.id);
         if (!rally) return fail(set, 404, "not_found");
-        publicCache(set, 60);
+        if (preview) set.headers["cache-control"] = "private, no-store";
+        else publicCache(set, 60);
         return { ok: true as const, rally };
       },
       { params: t.Object({ id: t.String({ format: "uuid" }) }), detail: { summary: "One published rally, with its places and their positions" } },
     )
     .get(
     "/rallies",
-    () => {
+    async ({ set, headers }) => {
+      if (await mayPreview(headers, set)) {
+        set.headers["cache-control"] = "private, no-store";
+        return build(true);
+      }
       if (ttlMs > 0 && kept && Date.now() - kept.at < ttlMs) return kept.value;
       const value = build();
       if (ttlMs > 0) {

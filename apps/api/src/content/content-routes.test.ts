@@ -30,7 +30,7 @@ function setup(routing: RoutingService = NO_ROUTING) {
   const app = new Elysia({ prefix: "/api/v1" })
     .use(apiBase())
     .use(adminContentRoutes(() => services, { secureCookies: false }))
-    .use(publicContentRoutes(() => content));
+    .use(publicContentRoutes(() => services, { secureCookies: false }));
   const call = (method: string, path: string, opts: { cookie?: string; body?: unknown; ifNoneMatch?: string } = {}) =>
     app.handle(
       new Request(`http://localhost/api/v1${path}`, {
@@ -487,5 +487,58 @@ describe("snapping a line to trails", () => {
       expect(res.status).toBe(422);
     }
     expect(asked).toBe(0);
+  });
+});
+
+describe("an admin-only course (a test course on the live site)", () => {
+  /** A course switched to admin-only, with one published stamp place on it, and a normal course beside it. */
+  async function hiddenCourse() {
+    const s = setup();
+    const cookie = await s.login(admin);
+    const make = async (nameJa: string) => ((await (await s.call("POST", "/admin/routes", { cookie, body: { nameJa } })).json()) as Json).route as Json;
+    const route = await make("テスト用コース");
+    const open = await make("ふつうのコース");
+    const hidden = await s.call("PATCH", `/admin/routes/${route.id}`, { cookie, body: { updatedAt: route.updatedAt, adminOnly: true } });
+    expect(hidden.status).toBe(200);
+    let spot = ((await (await s.call("POST", `/admin/routes/${route.id}/spots`, { cookie, body: { nameJa: "試しの経塚", lat: 34.3, lng: 135.1 } })).json()) as Json).spot as Json;
+    spot = ((await (await s.call("PATCH", `/admin/spots/${spot.id}`, { cookie, body: { updatedAt: spot.updatedAt, positionVerified: true, positionSource: "テスト", permissionConfirmed: true } })).json()) as Json).spot as Json;
+    expect((await s.call("POST", `/admin/spots/${spot.id}/publish`, { cookie })).status).toBe(200);
+    return { ...s, cookie, route, open, spot };
+  }
+
+  test("signed out or a participant: the course, its place and its status are not there", async () => {
+    const { call, login, route, open, spot } = await hiddenCourse();
+    for (const cookie of [undefined, await login(alice)]) {
+      const list = (await (await call("GET", "/routes", { cookie })).json()) as Json;
+      expect(list.routes.map((r: Json) => r.id)).toEqual([open.id]);
+      expect((await call("GET", `/routes/${route.id}`, { cookie })).status).toBe(404);
+      expect((await call("GET", `/spots/${spot.id}`, { cookie })).status).toBe(404);
+      const statuses = (await (await call("GET", "/spots/status", { cookie })).json()) as Json;
+      expect(statuses.spots.map((x: Json) => x.id)).not.toContain(spot.id);
+    }
+  });
+
+  test("an admin sees it all, and that answer is private: never kept by the edge or a shared cache", async () => {
+    const { call, cookie, route, open, spot } = await hiddenCourse();
+    const list = await call("GET", "/routes", { cookie });
+    expect(list.headers.get("cache-control")).toBe("private, no-store");
+    const routes = ((await list.json()) as Json).routes as Json[];
+    expect(routes.map((r) => r.id).sort()).toEqual([route.id, open.id].sort());
+    expect(routes.find((r) => r.id === route.id)?.adminOnly).toBe(true);
+    const one = await call("GET", `/routes/${route.id}`, { cookie });
+    expect([one.status, one.headers.get("cache-control")]).toEqual([200, "private, no-store"]);
+    expect((((await one.json()) as Json).spots as Json[]).map((s) => s.id)).toEqual([spot.id]);
+    expect((await call("GET", `/spots/${spot.id}`, { cookie })).status).toBe(200);
+    // A visitor right after the admin still gets the public answer, publicly cacheable.
+    const after = await call("GET", "/routes");
+    expect(after.headers.get("cache-control")).toBe("public, max-age=60");
+    expect((((await after.json()) as Json).routes as Json[]).map((r) => r.id)).toEqual([open.id]);
+  });
+
+  test("switched back off, everyone sees the course again", async () => {
+    const { call, cookie, route } = await hiddenCourse();
+    const current = ((await (await call("GET", `/admin/routes/${route.id}`, { cookie })).json()) as Json).route as Json;
+    expect((await call("PATCH", `/admin/routes/${route.id}`, { cookie, body: { updatedAt: current.updatedAt, adminOnly: false } })).status).toBe(200);
+    expect((await call("GET", `/routes/${route.id}`)).status).toBe(200);
   });
 });

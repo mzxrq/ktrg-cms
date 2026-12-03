@@ -1,0 +1,1 @@
+ALTER TABLE "routes" ADD COLUMN "admin_only" boolean DEFAULT false NOT NULL;

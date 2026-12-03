@@ -14,6 +14,8 @@ export interface StampSpot {
   lng: number | null;
   radiusM: number;
   status: SpotStatus;
+  /** Its home course is admin-only: only a caller with `course.preview` may stamp it or be guided to it. */
+  adminOnly?: boolean;
   /** The waypoint its stamp is pressed at, only while in use (遥拝 always, any other place while closed); lat/lng, radius
    *  and status above are then already that waypoint's. */
   stampSpotId?: string | null;
