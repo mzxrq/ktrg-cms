@@ -9,7 +9,7 @@ import { categoryOfKind } from "@/lib/point-kinds";
 import { getMapSettings } from "@/lib/site-settings";
 import { municipalityName } from "@/lib/municipalities";
 import { isStampMock } from "@/lib/stamp-flow";
-import { stampAtOf } from "@/lib/stamp-point";
+import { stampAtOf, stampedAtOf, stampStatusSource } from "@/lib/stamp-point";
 import { getViewer, type Viewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 import type { RideSpan } from "@/lib/elevation-profile";
@@ -115,6 +115,9 @@ async function mapRoutes(routes: RouteSummary[], places: PlaceItem[], viewer: Vi
                 const stamped = t.type === "stamp" ? t.spot.stamped : null;
                 // The pin stays on the place itself; this is where navigation heads and the stamp area is drawn.
                 const stampAt = t.type === "stamp" ? stampAtOf(t.spot) : null;
+                // The same rule as the stop's own page (SpotSheet): which spot's status decides, and what one press also gives.
+                const stampSource = t.type === "stamp" ? stampStatusSource(t.spot) : null;
+                const alsoHere = t.type === "stamp" ? stampedAtOf(t.spot.id, detail.spots).map((s) => ({ nameJa: s.nameJa, nameEn: s.nameEn })) : [];
                 const status = t.type === "stamp" ? t.spot.status : (t.point.status ?? "open");
                 const parts = [t.number === null ? spotName.text : `${t.number}. ${spotName.text}`];
                 const roleWord = roleLabel(roles.get(item.id), words);
@@ -132,6 +135,8 @@ async function mapRoutes(routes: RouteSummary[], places: PlaceItem[], viewer: Vi
                   ...(item.stopBy ? { sideTrip: true } : {}),
                   ...(t.type === "point" ? { noStamp: true } : {}),
                   ...(stampAt ? { stampAt } : {}),
+                  ...(stampSource ? { stampSource } : {}),
+                  ...(alsoHere.length > 0 ? { alsoHere } : {}),
                   ...(roles.has(item.id) ? { role: roles.get(item.id) } : {}),
                   stamped,
                   status,

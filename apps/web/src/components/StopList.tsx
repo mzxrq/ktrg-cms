@@ -12,7 +12,7 @@ import { Localized } from "./Localized";
 import { PointKindName } from "./PointKindName";
 import { RoutePhoto } from "./RoutePhoto";
 import { StatusWord } from "./StatusWord";
-import { SideWord } from "@/components/SideWord";
+import { SideWord, StampElsewhere } from "@/components/SideWord";
 import { TrailNode } from "./TrailNode";
 import { offersNoStamp } from "@/lib/spot-status";
 
@@ -127,6 +127,7 @@ export function StopList({ rows, hrefFor, locale }: { rows: WalkRow[]; hrefFor: 
                     ) : null}
                   </span>
                 ) : null}
+                {stop.type === "stamp" ? <StampElsewhere item={stop.spot} locale={locale} className="mt-1 block text-lg font-bold" /> : null}
                 {description && description.text.trim() ? (
                   // A long description stops after three lines with "…": the whole card opens the stop's page, which has all of it
                   // (2026-11-16, user: no "read more" words, the card itself invites the tap).

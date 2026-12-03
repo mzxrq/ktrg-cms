@@ -21,9 +21,15 @@ describe("nearestToStamp", () => {
   });
 
   test("a place worshipped from afar (遥拝) is near at its stamp point, not at its pin", () => {
-    const mound = place("mound", 34.3, { stampPosition: { lat: 34.2001, lng: 135.1 } });
+    const mound = place("mound", 34.3, { detached: true, stampPosition: { lat: 34.2001, lng: 135.1 }, stampFrom: { id: "w", status: "open", radiusM: 40 } });
     const got = nearestToStamp(here, [place("other", 34.25), mound], new Set());
     expect(got?.place.id).toBe("mound");
     expect(got?.near).toBe(true);
+  });
+  test("a closed 遥拝 place still counts while its stamp point is open; a closed stamp point does not", () => {
+    const at = { lat: 34.2001, lng: 135.1 };
+    const shut = place("mound", 34.3, { status: "closed", detached: true, stampPosition: at, stampFrom: { id: "w", status: "open", radiusM: 40 } });
+    expect(nearestToStamp(here, [shut], new Set())?.near).toBe(true);
+    expect(nearestToStamp(here, [{ ...shut, stampFrom: { id: "w", status: "closed", radiusM: 40 } }], new Set())).toBeNull();
   });
 });

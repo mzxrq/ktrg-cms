@@ -49,6 +49,7 @@ export function stampRoutes(getServices: () => StampServices, opts: RouteOptions
           lng: t.Number({ minimum: -180, maximum: 180 }),
           accuracyM: t.Number({ minimum: 0, maximum: 100_000 }),
           scannedAt: t.Optional(t.String({ format: "date-time" })),
+          alone: t.Optional(t.Boolean()),
         }),
       },
     )

@@ -13,6 +13,7 @@ import { LastUpdated } from "@/components/LastUpdated";
 import { NearestPlaces, type NearestGroup } from "./NearestPlaces";
 import { SpotGallery } from "./SpotGallery";
 import { StampHere } from "./StampHere";
+import { StampElsewhere } from "./SideWord";
 import { stampStatusSource } from "@/lib/stamp-point";
 import { StatusBanner } from "./StatusBanner";
 import type { StampMock } from "@/lib/stamp-flow";
@@ -92,6 +93,7 @@ export function SpotSheet({
       {stampable ? (
       <StampCard className="mx-4" stamped={spot.stamped === true} image={spot.stampImageUrl} />
       ) : null}
+      {stampable ? <StampElsewhere item={spot} locale={locale} className="mx-4 -mt-4 block text-lg" /> : null}
       {/* A waypoint other places are stamped at (遥拝, or a closed place's 閉鎖時のスタンプ地点): one press gives those too. */}
       {stampable && spot.stampedHere?.length ? (
         <p className="mx-4 -mt-4 text-lg">
@@ -136,7 +138,7 @@ export function SpotSheet({
       <LastUpdated iso={spot.updatedAt} locale={locale} className="px-4" />
 
       {stampable ? (
-        <StampHere spotId={spot.id} statusSpotId={stampSource.spotId} status={stampStatus} alreadyStamped={spot.stamped === true} stampImage={spot.stampImageUrl} loginHref={loginHref} mock={stampMock} progress={stampProgress} />
+        <StampHere spotId={spot.id} statusSpotId={stampSource.spotId} status={stampStatus} alsoHere={spot.stampedHere} alreadyStamped={spot.stamped === true} stampImage={spot.stampImageUrl} loginHref={loginHref} mock={stampMock} progress={stampProgress} />
       ) : null}
     </article>
   );

@@ -54,6 +54,9 @@ export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminSer
       lng: s.position ? s.position.lng : null,
       // Where the stamp is pressed when not at the place (遥拝); null: at lat/lng.
       stampPosition: s.stampFrom?.position ?? null,
+      // Which spot's status decides its stamp (the phone works it out with stampStatusSource, as the stop page does).
+      detached: s.detached,
+      stampFrom: s.stampFrom ? { id: s.stampFrom.id, status: s.stampFrom.status, radiusM: s.stampFrom.radiusM } : null,
     });
     const places =
       "places" in found

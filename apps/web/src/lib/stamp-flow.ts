@@ -53,7 +53,7 @@ export interface AlsoName {
   nameEn: string | null;
 }
 
-export type StampResult = { ok: true; already: boolean; finished?: Finished; also?: AlsoName[]; alsoIds?: string[] } | { ok: false; failure: StampFailure; distanceM?: number };
+export type StampResult = { ok: true; already: boolean; finished?: Finished; also?: AlsoName[]; alsoIds?: string[]; /** Pressed at the 遥拝 place itself, not its waypoint. */ atPlace?: true } | { ok: false; failure: StampFailure; distanceM?: number };
 
 /** Anything that can go wrong in the flow, in the order a visitor meets it. */
 export type Problem = GeoFailure | StampFailure;
@@ -76,7 +76,7 @@ export function parseStampResponse(status: number, body: unknown): StampResult {
   if (status === 200 && b.ok === true) {
     // A stamp is only a stamp when the answer carries one.
     if (typeof b.stamp !== "object" || b.stamp === null) return { ok: false, failure: "failed" };
-    const s = b.stamp as { alreadyStamped?: unknown; finished?: unknown; also?: unknown };
+    const s = b.stamp as { alreadyStamped?: unknown; finished?: unknown; also?: unknown; atPlace?: unknown };
     const finished = finishedFrom(s.finished);
     // Only the places newly stamped are named; anything malformed is left out (the stamp itself still counts).
     const also = (Array.isArray(s.also) ? s.also : []).flatMap((a: unknown): AlsoName[] => {
@@ -88,7 +88,7 @@ export function parseStampResponse(status: number, body: unknown): StampResult {
       const id = (a as { spotId?: unknown } | null)?.spotId;
       return typeof id === "string" ? [id] : [];
     });
-    return { ok: true, already: s.alreadyStamped === true, ...(finished ? { finished } : {}), ...(also.length > 0 ? { also } : {}), ...(alsoIds.length > 0 ? { alsoIds } : {}) };
+    return { ok: true, already: s.alreadyStamped === true, ...(finished ? { finished } : {}), ...(also.length > 0 ? { also } : {}), ...(alsoIds.length > 0 ? { alsoIds } : {}), ...(s.atPlace === true ? { atPlace: true as const } : {}) };
   }
   if (status === 401) return { ok: false, failure: "login_needed" };
   if (status === 429) return { ok: false, failure: "too_many_requests" };

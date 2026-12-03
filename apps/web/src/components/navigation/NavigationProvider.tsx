@@ -33,6 +33,10 @@ export interface NavStopInfo {
   status: "open" | "caution" | "closed" | "info";
   /** Shown in the arrival strip (ArrivalStrip). */
   photo: MapPhoto | null;
+  /** The spot polled for its status (stampStatusSource): itself, or its 遥拝 / closure waypoint. */
+  statusSpotId?: string;
+  /** The other places one press here also stamps, asked about first. */
+  alsoHere?: { nameJa: string; nameEn: string | null }[];
 }
 
 interface NavigationApi {
@@ -97,6 +101,8 @@ export function NavigationProvider({ children, signedIn, voiceByDefault = false 
   }, []);
   // Read when a path is wanted, so signing in or out during a session takes effect without restarting it.
   const signedInRef = useRef(signedIn);
+  // For the status poll: which spot each stop's status is read from (itself, or the waypoint its stamp follows).
+  const statusFrom = useRef<Record<string, string>>({});
   useEffect(() => {
     signedInRef.current = signedIn;
   }, [signedIn]);
@@ -110,6 +116,7 @@ export function NavigationProvider({ children, signedIn, voiceByDefault = false 
 
   const start = useCallback<NavigationApi["start"]>(({ routeId, routeName, access, stops, model }) => {
     controller.current?.stop();
+    statusFrom.current = Object.fromEntries(Object.entries(stops).map(([id, info]) => [id, info.statusSpotId ?? id]));
     const c = createNavigationController({
       model,
       geo: typeof navigator !== "undefined" ? navigator.geolocation : undefined,
@@ -166,8 +173,10 @@ export function NavigationProvider({ children, signedIn, voiceByDefault = false 
     if (!running) return;
     const poll = async () => {
       if (document.hidden) return;
-      const statuses = await fetchStatuses();
-      if (!statuses) return;
+      const polled = await fetchStatuses();
+      if (!polled) return;
+      // Each stop reads the status of the spot its stamp follows (a 遥拝 / closure waypoint), as on the stop's page.
+      const statuses = new Map(Object.entries(statusFrom.current).flatMap(([id, from]) => (polled.has(from) ? [[id, polled.get(from)!] as const] : [])));
       controller.current?.setStatuses(statuses);
       setSession((s) => s && { ...s, stops: Object.fromEntries(Object.entries(s.stops).map(([id, info]) => [id, { ...info, status: statuses.get(id) ?? info.status }])) });
     };

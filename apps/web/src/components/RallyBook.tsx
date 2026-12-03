@@ -137,7 +137,7 @@ export function RallyBook({ pages, children }: { pages: readonly BookPage[]; chi
               {/* The same status block and words as the place's own page (StatusBanner, SpotText): links and notes included. */}
               {page.status !== "open" || note ? (
                 <div className="-mx-5 px-1">
-                  <StatusBanner status={page.status} noteJa={page.statusNoteJa} noteEn={page.statusNoteEn} updatedAt={null} locale={locale} />
+                  <StatusBanner status={page.status} noteJa={page.statusNoteJa} noteEn={page.statusNoteEn} updatedAt={null} locale={locale} stampOpen={page.stampOpen !== false} />
                 </div>
               ) : null}
               <SpotText description={line} history={history} className="" level={3} />

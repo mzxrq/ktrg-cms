@@ -1,6 +1,7 @@
 import type { PublicRallyDetail } from "./api-content-types";
 import { distanceMeters } from "./places";
 import { offersNoStamp } from "@/lib/spot-status";
+import { stampStatusSource } from "@/lib/stamp-point";
 
 export type RallyPlace = PublicRallyDetail["places"][number];
 
@@ -17,12 +18,16 @@ export function nearestToStamp(
   places: readonly RallyPlace[],
   held: ReadonlySet<string>,
 ): { place: RallyPlace; distanceM: number; near: boolean } | null {
-  let best: { place: RallyPlace; distanceM: number } | null = null;
+  let best: { place: RallyPlace; distanceM: number; radiusM: number } | null = null;
   for (const p of places) {
-    if (held.has(p.id) || offersNoStamp(p.status) || p.lat === null || p.lng === null) continue;
-    // A place worshipped from afar (遥拝) is stamped at its stamp point, not where its pin is.
-    const distanceM = distanceMeters(at, p.stampPosition ?? { lat: p.lat, lng: p.lng });
-    if (!best || distanceM < best.distanceM) best = { place: p, distanceM };
+    // The status of the spot its stamp follows (a 遥拝 / closure waypoint), as on the stop's page: closed itself is not enough.
+    const source = stampStatusSource({ id: p.id, status: p.status, detached: p.detached, stampFrom: p.stampFrom ?? undefined });
+    if (held.has(p.id) || offersNoStamp(source.status) || p.lat === null || p.lng === null) continue;
+    // A place worshipped from afar (遥拝) is stamped at its stamp point, not where its pin is, and within that point's range.
+    const atPoint = !!p.stampPosition && p.detached === true;
+    const distanceM = distanceMeters(at, atPoint ? p.stampPosition! : { lat: p.lat, lng: p.lng });
+    const radiusM = atPoint ? (p.stampFrom?.radiusM ?? p.radiusM) : p.radiusM;
+    if (!best || distanceM < best.distanceM) best = { place: p, distanceM, radiusM };
   }
-  return best ? { ...best, near: best.distanceM <= best.place.radiusM + SLACK_M } : null;
+  return best ? { place: best.place, distanceM: best.distanceM, near: best.distanceM <= best.radiusM + SLACK_M } : null;
 }

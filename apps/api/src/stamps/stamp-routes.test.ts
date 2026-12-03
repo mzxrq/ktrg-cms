@@ -116,15 +116,44 @@ describe("collecting a stamp", () => {
     expect(((await (await stamp(cookies.bob)).json()) as Json).stamp).toMatchObject({ alreadyStamped: true, also: [{ spotId: MOUND, alreadyStamped: true }, { spotId: CLOSED, alreadyStamped: true }] });
   });
 
-  test("遥拝: the stamp follows the waypoint, so a closed waypoint gives neither; a place set to 情報のみ is never stamped", async () => {
+  test("遥拝: pressed at the waypoint, the stamp follows the waypoint, so a closed one gives none; a place set to 情報のみ is never stamped", async () => {
     const { stamp, cookies, answer, mem } = await setup();
     const MOUND = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
     const INFO = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
-    mem.spots.set(MOUND, spot({ id: MOUND, stampSpotId: SPOT_ID, detached: true }));
+    // Away from the waypoint (HERE), so the press at HERE is a press at the waypoint.
+    mem.spots.set(MOUND, spot({ id: MOUND, stampSpotId: SPOT_ID, detached: true, lat: 34.5, lng: 135.5 }));
     mem.spots.set(INFO, spot({ id: INFO, stampSpotId: SPOT_ID, detached: true, status: "info" }));
     expect((((await (await stamp(cookies.alice)).json()) as Json).stamp.also as Json[]).map((s) => s.spotId)).toEqual([MOUND]);
     mem.spots.set(SPOT_ID, { ...mem.spots.get(SPOT_ID)!, status: "closed", statusUpdatedAt: new Date() });
     expect(await answer(await stamp(cookies.bob, { spotId: MOUND }))).toEqual([409, "spot_closed"]);
+  });
+
+  test("遥拝: a visitor who says no to the other stamps (alone) gets only this one", async () => {
+    const { stamp, cookies, mem } = await setup();
+    const MOUND = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    mem.spots.set(MOUND, spot({ id: MOUND, stampSpotId: SPOT_ID, detached: true, lat: 34.5, lng: 135.5 }));
+    expect(((await (await stamp(cookies.alice, { alone: true })).json()) as Json).stamp).toMatchObject({ spotId: SPOT_ID, alreadyStamped: false, also: [] });
+    expect(((await (await stamp(cookies.bob)).json()) as Json).stamp.also.map((s: Json) => s.spotId)).toEqual([MOUND]);
+  });
+
+  test("遥拝 (2026-12-03): an open place is also stamped at itself, alone and cheered; closed, only at its waypoint", async () => {
+    const { stamp, cookies, answer, mem } = await setup();
+    const MOUND = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    const SHUT = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+    const THERE = { lat: 34.5, lng: 135.5 };
+    mem.spots.set(MOUND, spot({ id: MOUND, stampSpotId: SPOT_ID, detached: true, ...THERE }));
+    mem.spots.set(SHUT, spot({ id: SHUT, stampSpotId: SPOT_ID, detached: true, status: "closed", ...THERE }));
+    const atMound = (await (await stamp(cookies.alice, { spotId: MOUND, ...THERE })).json()) as Json;
+    // Only the place itself: being at the mound is not being at the waypoint, so its stamps are not given.
+    expect(atMound.stamp).toMatchObject({ spotId: MOUND, alreadyStamped: false, atPlace: true, also: [] });
+    // Even with its waypoint closed, the open place itself still gives its stamp.
+    mem.spots.set(SPOT_ID, { ...mem.spots.get(SPOT_ID)!, status: "closed", statusUpdatedAt: new Date() });
+    expect(((await (await stamp(cookies.bob, { spotId: MOUND, ...THERE })).json()) as Json).stamp).toMatchObject({ spotId: MOUND, atPlace: true });
+    // Closed itself: only its waypoint counts, so standing at it is too far.
+    mem.spots.set(SPOT_ID, { ...mem.spots.get(SPOT_ID)!, status: "open" });
+    expect(await answer(await stamp(cookies.bob, { spotId: SHUT, ...THERE }))).toEqual([409, "too_far"]);
+    // At the waypoint: no cheer.
+    expect(((await (await stamp(cookies.bob, { spotId: SHUT })).json()) as Json).stamp.atPlace).toBeUndefined();
   });
 
   test("閉鎖時のスタンプ地点: an on-trail place is stamped at its waypoint only while it is closed", async () => {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
+import { confirmDialog } from "@/components/ConfirmDialog";
 import { canQueue, getOutbox } from "@/lib/stamp-outbox";
 import { locationAlreadyAllowed, mockPosition, mockStamp, readPosition, requestStamp } from "@/lib/stamp-client";
 import { distanceParts, type Problem, type StampMock, type AlsoName } from "@/lib/stamp-flow";
@@ -26,7 +27,7 @@ type Phase =
   | { name: "explain" }
   | { name: "locating" }
   | { name: "sending" }
-  | { name: "done"; already: boolean; also: AlsoName[] }
+  | { name: "done"; already: boolean; also: AlsoName[]; atPlace: boolean }
   | { name: "queued" }
   | { name: "problem"; problem: Problem; distanceM?: number };
 
@@ -51,8 +52,11 @@ export function StampHere({
   aside,
   progress,
   onStamped,
+  alsoHere,
 }: {
   spotId: string;
+  /** The other places one press here also stamps (遥拝 links): the visitor is asked first whether to take them too. */
+  alsoHere?: readonly { nameJa: string; nameEn: string | null }[];
   /** The spot whose status decides the stamp, when it is not this one (遥拝, 閉鎖時のスタンプ地点): `status` is that spot's. */
   statusSpotId?: string;
   status: "open" | "caution" | "closed" | "info";
@@ -81,6 +85,8 @@ export function StampHere({
   const busy = phase.name === "locating" || phase.name === "sending";
   // Which press is current: "やめる" while finding the position bumps it, so a reading that arrives later is ignored.
   const attempt = useRef(0);
+  // The answer to "take the other stamps too?", kept for the press after the location explanation.
+  const aloneRef = useRef(false);
 
   // The explanation is a native modal dialog: focus is trapped in it and Escape closes it.
   useEffect(() => {
@@ -90,7 +96,7 @@ export function StampHere({
     if (phase.name !== "explain" && el.open) el.close();
   }, [phase.name]);
 
-  async function start() {
+  async function start(alone = false) {
     unlockAudio();
     const mine = ++attempt.current;
     setPhase({ name: "locating" });
@@ -101,9 +107,9 @@ export function StampHere({
       return;
     }
     setPhase({ name: "sending" });
-    const result = mock ? await mockStamp(mock) : await requestStamp(spotId, position.reading);
+    const result = mock ? await mockStamp(mock) : await requestStamp(spotId, position.reading, undefined, alone);
     if (result.ok) {
-      setPhase({ name: "done", already: result.already, also: result.also ?? [] });
+      setPhase({ name: "done", already: result.already, also: result.also ?? [], atPlace: result.atPlace === true });
       if (!result.already) {
         playThud();
         buzz();
@@ -129,8 +135,20 @@ export function StampHere({
   }
 
   async function press() {
+    // Other stamps come with this press (遥拝): asked first, and "no" (also Esc) takes only this one (2026-12-03, user).
+    const others = alsoHere ?? [];
+    const alone =
+      others.length > 0 && !alreadyStamped
+        ? !(await confirmDialog({
+            title: t`一緒に獲得しますか？`,
+            body: t`この地点で獲得できる他のスタンプ：${others.map((o) => (i18n.locale === "ja" ? o.nameJa : (o.nameEn ?? o.nameJa))).join(i18n.locale === "ja" ? "、" : ", ")}`,
+            yes: t`一緒に獲得する`,
+            no: t`このスタンプだけ`,
+          }))
+        : false;
+    aloneRef.current = alone;
     // Explain why the position is needed before the browser's own prompt; skip it once location is allowed.
-    if (mock || (await locationAlreadyAllowed())) void start();
+    if (mock || (await locationAlreadyAllowed())) void start(alone);
     else setPhase({ name: "explain" });
   }
 
@@ -145,7 +163,11 @@ export function StampHere({
         <div role="status" className="flex flex-col gap-3 rounded-lg bg-surface py-4 shadow-lg">
           <div className="flex items-center gap-4 px-4">
             <StampFace state="stamped" number={1} image={stampImage} rough className="stamp-land h-16 w-16 shrink-0" />
-            <p className="text-xl font-bold leading-snug">{phase.already ? t`このスタンプは獲得済みです。` : t`スタンプを押しました！`}</p>
+            <div>
+              <p className="text-xl font-bold leading-snug">{phase.already ? t`このスタンプは獲得済みです。` : t`スタンプを押しました！`}</p>
+              {/* A hidden bonus: the map only shows the 遥拝 waypoint, so reaching the place itself earns a cheer (2026-12-03, user). */}
+              {phase.atPlace && !phase.already ? <p className="text-lg leading-snug">{t`すごい！勇敢な行者ですね！`}</p> : null}
+            </div>
           </div>
           <AlsoSeals also={phase.also} startMs={phase.already ? 0 : PRESS_HOLD_MS} />
         </div>
@@ -238,7 +260,7 @@ export function StampHere({
         <p className="mt-3 text-lg leading-8">{t`スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。`}</p>
         <p className="mt-2 text-lg leading-8">{t`位置情報は保存されません。記録されるのはスタンプの獲得履歴のみです。`}</p>
         <div className="mt-6 flex flex-col gap-3">
-          <button type="button" onClick={() => void start()} className={button}>
+          <button type="button" onClick={() => void start(aloneRef.current)} className={button}>
             {t`現在地を確認してスタンプを押す`}
           </button>
           <button type="button" onClick={() => setPhase({ name: "idle" })} className={quietButton}>
