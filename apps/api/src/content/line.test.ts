@@ -34,6 +34,14 @@ describe("parseLine legs", () => {
   const A = "11111111-1111-4111-8111-111111111111";
   const B = "22222222-2222-4222-8222-222222222222";
   const coordinates: [number, number][] = [[135, 34], [135.01, 34.01]];
+  test("keeps a leg's hand-drawn anchors and curves, and refuses broken ones", () => {
+    const anchors = [[34.5, 135.5]];
+    const ok = parseLine({ type: "LineString", coordinates, legs: [{ from: A, to: B, coordinates, anchors, curves: [{ in: [34.4, 135.4], out: [34.6, 135.6] }] }] });
+    expect(ok.ok && ok.line.legs?.[0]).toMatchObject({ anchors, curves: [{ in: [34.4, 135.4], out: [34.6, 135.6] }] });
+    expect(parseLine({ type: "LineString", coordinates, legs: [{ from: A, to: B, coordinates, anchors: [[135.5, 34.5]] }] }).ok).toBe(false); // [lng, lat]: outside Japan read as [lat, lng]
+    expect(parseLine({ type: "LineString", coordinates, legs: [{ from: A, to: B, coordinates, anchors, curves: ["auto", null] }] }).ok).toBe(false); // one curve per anchor
+    expect(parseLine({ type: "LineString", coordinates, legs: [{ from: A, to: B, coordinates, anchors, curves: ["round"] }] }).ok).toBe(false);
+  });
   test("keeps well-formed legs, and no legs is fine", () => {
     const r = parseLine({ type: "LineString", coordinates, legs: [{ from: A, to: B, coordinates }] });
     expect(r.ok && r.line.legs).toEqual([{ from: A, to: B, coordinates }]);
