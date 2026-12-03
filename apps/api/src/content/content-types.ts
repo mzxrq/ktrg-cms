@@ -54,6 +54,8 @@ export interface RouteRow {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   /** Where the words come from (出典); may hold links. */
   sourceJa: string | null;
   sourceEn: string | null;
@@ -181,6 +183,8 @@ export interface RouteFields {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   sourceJa: string | null;
   sourceEn: string | null;
   translations: RouteTranslations;

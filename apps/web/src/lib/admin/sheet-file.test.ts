@@ -22,7 +22,7 @@ describe("readSheets", () => {
     const wb = new ExcelJS.Workbook();
     const routes = wb.addWorksheet(ROUTE_SHEET);
     routes.addRow(ROUTE_COLUMNS.map((c) => c.header));
-    routes.addRow([1, "友ヶ島", "Tomogashima", "和歌山県", "和歌山市", 12.5, 300, "ふつう", 180, "", "", "", "", "", "", "", "a.jpg"]);
+    routes.addRow([1, "友ヶ島", "Tomogashima", "和歌山県", "和歌山市", 12.5, 300, "ふつう", 180, "", "", "", "", "", "", "", "", "", "a.jpg"]);
     const places = wb.addWorksheet(PLACE_SHEET);
     places.addRow(PLACE_COLUMNS.map((c) => c.header));
     places.addRow([1, 1, "虎島", "", "経塚", "はい", "", "", 34.28, 135.02, "公式サイト", ""]);

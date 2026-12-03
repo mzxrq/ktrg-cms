@@ -40,6 +40,8 @@ export const ROUTE_COLUMNS: readonly Column[] = [
   { key: "historyEn", header: "歴史（英語）", kind: "text" },
   { key: "accessJa", header: "行き方（日本語）", kind: "text" },
   { key: "accessEn", header: "行き方（英語）", kind: "text" },
+  { key: "adviceJa", header: "アドバイス（日本語）", kind: "text" },
+  { key: "adviceEn", header: "アドバイス（英語）", kind: "text" },
   { key: "videoUrl", header: "動画のリンク", kind: "text" },
   { key: "photo", header: "写真（ファイル名かリンク）", kind: "text" },
 ];
@@ -110,7 +112,7 @@ export type RouteChanges = Partial<
   Pick<
     AdminRoute,
     | "nameJa" | "nameEn" | "prefecture" | "municipalities" | "distanceKm" | "elevationGainM" | "difficulty" | "expectedTimeMin"
-    | "descriptionJa" | "descriptionEn" | "historyJa" | "historyEn" | "accessJa" | "accessEn" | "videoUrl"
+    | "descriptionJa" | "descriptionEn" | "historyJa" | "historyEn" | "accessJa" | "accessEn" | "adviceJa" | "adviceEn" | "videoUrl"
   >
 >;
 export type PlaceChanges = Partial<Pick<AdminSpot, "nameJa" | "nameEn" | "kind" | "stampable" | "descriptionJa" | "descriptionEn" | "lat" | "lng" | "positionSource">>;

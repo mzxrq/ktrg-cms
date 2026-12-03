@@ -50,6 +50,8 @@ export interface RouteBody {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   sourceJa: string | null;
   sourceEn: string | null;
   photoUrl: string | null;
@@ -151,6 +153,8 @@ export function routeBody(d: RouteDraft): RouteBody {
     historyEn: nullIfEmpty(d.historyEn),
     accessJa: nullIfEmpty(d.accessJa),
     accessEn: nullIfEmpty(d.accessEn),
+    adviceJa: nullIfEmpty(d.adviceJa),
+    adviceEn: nullIfEmpty(d.adviceEn),
     sourceJa: nullIfEmpty(d.sourceJa),
     sourceEn: nullIfEmpty(d.sourceEn),
     photoUrl: nullIfEmpty(d.photoUrl),

@@ -418,9 +418,10 @@ describe("history, access and photo", () => {
       historyJa: "  役行者が修行した道  ",
       historyEn: "",
       accessJa: "近鉄御所駅から徒歩",
+      adviceJa: "  登山靴で。道標を確かめること  ",
       photoUrl: "https://example.com/koyama.jpg",
     });
-    expect(saved.ok && saved.value).toMatchObject({ historyJa: "役行者が修行した道", historyEn: null, accessJa: "近鉄御所駅から徒歩", photoUrl: "https://example.com/koyama.jpg" });
+    expect(saved.ok && saved.value).toMatchObject({ historyJa: "役行者が修行した道", historyEn: null, accessJa: "近鉄御所駅から徒歩", adviceJa: "登山靴で。道標を確かめること", photoUrl: "https://example.com/koyama.jpg" });
     const cur = saved.ok ? saved.value : r;
     for (const bad of ["http://example.com/a.jpg", "javascript:alert(1)", "/images/a.jpg", "x".repeat(501)]) {
       expect(await svc.updateRoute(ADMIN, r.id, cur.updatedAt, { photoUrl: bad })).toEqual({ ok: false, reason: "invalid_photo_url" });

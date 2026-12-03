@@ -242,6 +242,8 @@ const skeleton = (order: number, ja: string, en: string): RouteDetail => ({
   historyEn: null,
   accessJa: null,
   accessEn: null,
+  adviceJa: null,
+  adviceEn: null,
   spots: [],
   points: [],
   line: null,
