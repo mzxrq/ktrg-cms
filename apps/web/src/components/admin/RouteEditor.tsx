@@ -145,7 +145,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
         </p>
         <SaveButton d={d} />
         {/* The tabs stay in the bar, so another part of the course is one click away however far down the page is. */}
-        <div className="order-last flex basis-full items-center gap-3">
+        <div className="order-last flex min-w-0 basis-full items-center gap-3">
           <nav aria-label={t`編集タブ`} className={`${adminTabRow} min-w-0 flex-1`} role="tablist">
             {TABS.map((id) => (
               <button

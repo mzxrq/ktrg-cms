@@ -19,7 +19,7 @@ export function InfoTip({ label, hint, indent = false }: { label: ReactNode; hin
       <div className="flex flex-wrap items-center gap-x-1">
         {label}
         {/* The box is 48 px for a finger; the negative margin keeps it from making the row taller. */}
-        <button type="button" aria-expanded={open} aria-controls={id} aria-label={t`説明`} onClick={() => setOpen(!open)} className="tap-target -my-3 inline-flex items-center justify-center rounded-full text-muted hover:text-ink aria-expanded:text-ink">
+        <button type="button" aria-expanded={open} aria-controls={id} aria-label={t({ message: "説明", context: "info button" })} onClick={() => setOpen(!open)} className="tap-target -my-3 inline-flex items-center justify-center rounded-full text-muted hover:text-ink aria-expanded:text-ink">
           <InfoIcon />
         </button>
       </div>

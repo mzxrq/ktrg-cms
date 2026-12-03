@@ -318,8 +318,8 @@ export function RequiredMark() {
 export function Check({ id, checked, onChange, children, disabled, required = false }: { id: string; checked: boolean; onChange: (v: boolean) => void; children: ReactNode; disabled?: boolean; required?: boolean }) {
   return (
     <label htmlFor={id} className="tap-target flex items-center gap-3 text-lg">
-      <input id={id} type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="size-6 accent-[var(--color-brand)]" />
-      <span>
+      <input id={id} type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="size-6 shrink-0 accent-[var(--color-brand)]" />
+      <span className="min-w-0 [overflow-wrap:anywhere]">
         {children}
         {required ? <RequiredMark /> : null}
       </span>
