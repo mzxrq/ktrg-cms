@@ -48,6 +48,8 @@ export interface PublicRoute {
   photoFocusY?: number | null;
   sortOrder: number;
   status: "ready" | "soon";
+  /** Only admins are ever sent such a course (a test course on the live site); absent in older cached answers. */
+  adminOnly?: boolean;
   publishedSpotCount: number;
   /** [lng, lat] with the height when the line has one. */
   sketch: [lng: number, lat: number, ele?: number][] | null;

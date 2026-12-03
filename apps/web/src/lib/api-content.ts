@@ -33,6 +33,7 @@ export function routeSummaryFromApi(r: PublicRoute, order: number, stampedCount 
     id: r.id,
     order,
     status: r.status,
+    adminOnly: r.adminOnly === true,
     nameJa: r.nameJa,
     nameEn: r.nameEn,
     prefecture: prefectureOf(r.prefecture),

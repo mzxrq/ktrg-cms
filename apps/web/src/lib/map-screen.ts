@@ -138,6 +138,8 @@ export interface MapScreenRoute {
   walkStyle?: WalkStyle | null;
   /** "soon" = no published spots yet. */
   status: "ready" | "soon";
+  /** A test course only admins can see (they get a badge saying so). */
+  adminOnly?: boolean;
   spotCount: number;
   /** null when signed out. */
   stampedCount: number | null;

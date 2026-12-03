@@ -8,6 +8,7 @@ import { Fold } from "@/components/Fold";
 import { FoldJumps } from "@/components/FoldJumps";
 import { CoverPhoto } from "@/components/CoverPhoto";
 import { NameRuby } from "@/components/Ruby";
+import { AdminOnlyBadge } from "@/components/AdminOnlyBadge";
 import { AccessList } from "@/components/AccessList";
 import { FileVideoPlayer } from "@/components/FileVideo";
 import { IntroVideo } from "@/components/IntroVideo";
@@ -172,6 +173,11 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
             <h1 className="min-w-0 font-serif text-4xl font-bold leading-tight text-accent has-[rt]:pt-4">
               <NameRuby title={title} reading={route.nameKana} />
             </h1>
+            {route.adminOnly ? (
+              <p className="mt-2">
+                <AdminOnlyBadge />
+              </p>
+            ) : null}
             {route.prefecture || route.municipalities.length > 0 ? (
               <p className="mt-2 text-lg text-muted">
                 <PlaceLine prefecture={route.prefecture} place={municipalityName(locale, route.municipalities)} locale={locale} />

@@ -2,6 +2,7 @@ import type { PhotoFocus } from "@/lib/photo-focus";
 import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { RouteSummary } from "@/lib/content";
+import { AdminOnlyBadge } from "./AdminOnlyBadge";
 import { Medal } from "./Medal";
 import { Coin } from "./MedalRow";
 import { RoutePhoto } from "./RoutePhoto";
@@ -9,7 +10,7 @@ import { RouteStats } from "./RouteStats";
 
 type PillRoute = Pick<
   RouteSummary,
-  "order" | "status" | "spotCount" | "stampedCount" | "distanceKm" | "elevationGainM" | "expectedTimeMin" | "difficulty" | "physicalLevel" | "technicalLevel"
+  "order" | "status" | "adminOnly" | "spotCount" | "stampedCount" | "distanceKm" | "elevationGainM" | "expectedTimeMin" | "difficulty" | "physicalLevel" | "technicalLevel"
 >;
 
 /**
@@ -32,10 +33,11 @@ export function RoutePill({ route, name, place, photo, focus, brief = false }: {
         <span aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-surface from-20% to-transparent to-85%" />
       </span>
       <span className="relative flex min-h-24 flex-1 flex-col justify-center py-3 pl-4 pr-[34%] @2xl:py-4 @2xl:pl-5 @2xl:pr-[38%]">
-        {!brief || soon ? (
-          <span className="flex flex-wrap items-center gap-x-2 text-base leading-snug text-muted">
-            {place ? <span>{place}</span> : null}
+        {!brief || soon || route.adminOnly ? (
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base leading-snug text-muted">
+            {place && (!brief || soon) ? <span>{place}</span> : null}
             {soon ? <span className="rounded-full bg-line/25 px-2 text-base font-bold">{t`準備中`}</span> : null}
+            {route.adminOnly ? <AdminOnlyBadge /> : null}
           </span>
         ) : null}
         <span className={`block text-xl font-bold leading-snug @2xl:text-2xl ${soon ? "text-muted" : "text-ink"}`}>{name}</span>

@@ -1006,13 +1006,13 @@ msgstr ""
 #: src/app/(admin)/admin/page.tsx:67
 #: src/components/navigation/NavFarCard.tsx:50
 #: src/components/RallyBook.tsx:158
-#: src/components/RouteView.tsx:134
+#: src/components/RouteView.tsx:135
 msgid "アクセス"
 msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:297
 #: src/components/admin/useChecklistLabels.ts:18
-#: src/components/RouteView.tsx:237
+#: src/components/RouteView.tsx:243
 msgid "アクセス・交通"
 msgstr ""
 
@@ -1501,7 +1501,7 @@ msgstr ""
 msgid "コースの出発地点から近い順（直線距離）"
 msgstr ""
 
-#: src/components/RouteView.tsx:267
+#: src/components/RouteView.tsx:273
 msgid "コースの動画"
 msgstr ""
 
@@ -1683,7 +1683,7 @@ msgstr ""
 msgid "コース編集（管理）"
 msgstr ""
 
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:218
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:39
@@ -2011,8 +2011,8 @@ msgstr ""
 msgid "この文章は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr ""
 
-#: src/components/RouteView.tsx:217
-#: src/components/RouteView.tsx:248
+#: src/components/RouteView.tsx:223
+#: src/components/RouteView.tsx:254
 msgid "この文章は日本語のみです。"
 msgstr ""
 
@@ -2336,7 +2336,7 @@ msgstr ""
 msgid "すごい！勇敢な行者ですね！"
 msgstr ""
 
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:218
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:36
@@ -2381,14 +2381,14 @@ msgstr ""
 msgid "スタンプ {0} / {1}"
 msgstr ""
 
-#: src/components/RoutePill.tsx:53
+#: src/components/RoutePill.tsx:55
 msgid "スタンプ {spotCount}か所"
 msgstr ""
 
 #: src/components/map/MapScreen.tsx:502
-#: src/components/RoutePill.tsx:53
-#: src/components/RouteView.tsx:293
-#: src/components/TrailRibbon.tsx:74
+#: src/components/RoutePill.tsx:55
+#: src/components/RouteView.tsx:299
+#: src/components/TrailRibbon.tsx:80
 msgid "スタンプ {stampedCount} / {spotCount}"
 msgstr ""
 
@@ -2543,7 +2543,7 @@ msgstr ""
 msgid "スタンプ一覧"
 msgstr ""
 
-#: src/components/TrailRibbon.tsx:74
+#: src/components/TrailRibbon.tsx:80
 msgid "スタンプ場所 {spotCount}か所"
 msgstr ""
 
@@ -2567,7 +2567,7 @@ msgstr ""
 msgid "スタンプ機能は現在利用できません。"
 msgstr ""
 
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:218
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/MapScreen.tsx:445
@@ -2683,7 +2683,7 @@ msgstr ""
 msgid "スポットを順に見る"
 msgstr ""
 
-#: src/components/RouteView.tsx:282
+#: src/components/RouteView.tsx:288
 msgid "スポット情報は準備中です。"
 msgstr ""
 
@@ -4702,7 +4702,7 @@ msgstr ""
 msgid "公開され次第、ここにコースが表示されます。"
 msgstr ""
 
-#: src/components/RouteView.tsx:283
+#: src/components/RouteView.tsx:289
 msgid "公開され次第、ここにスポット一覧が表示されます。"
 msgstr ""
 
@@ -5056,7 +5056,7 @@ msgstr ""
 #: src/components/admin/PlacePanel.tsx:115
 #: src/components/admin/RouteEditor.tsx:305
 #: src/components/admin/RouteEditor.tsx:306
-#: src/components/RouteView.tsx:227
+#: src/components/RouteView.tsx:233
 #: src/components/SpotText.tsx:51
 msgid "出典"
 msgstr ""
@@ -5317,7 +5317,7 @@ msgstr ""
 #: src/components/admin/HomeTextFields.tsx:43
 #: src/components/admin/RouteEditor.tsx:264
 #: src/components/admin/useChecklistLabels.ts:20
-#: src/components/RouteView.tsx:133
+#: src/components/RouteView.tsx:134
 msgid "動画"
 msgstr ""
 
@@ -5716,8 +5716,8 @@ msgstr ""
 #: src/components/admin/admin-menu.tsx:46
 #: src/components/map/TrailMap.tsx:478
 #: src/components/navigation/NavigationHud.tsx:489
-#: src/components/RouteView.tsx:136
-#: src/components/RouteView.tsx:309
+#: src/components/RouteView.tsx:137
+#: src/components/RouteView.tsx:315
 msgid "地図"
 msgstr ""
 
@@ -6990,7 +6990,7 @@ msgstr ""
 msgid "歩行時間・距離・高低差から、必要な体力を星1（やさしい）～星5（とてもきつい）で表した目安です。"
 msgstr ""
 
-#: src/components/RouteView.tsx:131
+#: src/components/RouteView.tsx:132
 msgid "歴史"
 msgstr ""
 
@@ -6998,7 +6998,7 @@ msgstr ""
 #: src/components/admin/RouteEditor.tsx:294
 #: src/components/admin/RouteEditor.tsx:295
 #: src/components/admin/useChecklistLabels.ts:17
-#: src/components/RouteView.tsx:211
+#: src/components/RouteView.tsx:217
 #: src/components/SpotText.tsx:35
 msgid "歴史・由来"
 msgstr ""
@@ -7096,8 +7096,8 @@ msgstr ""
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
 #: src/components/RallyViews.tsx:181
-#: src/components/RoutePill.tsx:38
-#: src/components/TrailRibbon.tsx:64
+#: src/components/RoutePill.tsx:39
+#: src/components/TrailRibbon.tsx:70
 msgid "準備中"
 msgstr ""
 
@@ -7665,6 +7665,7 @@ msgid "管理者が削除を予約しました。7日たつと、アカウント
 msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:202
+#: src/components/AdminOnlyBadge.tsx:10
 msgid "管理者だけに表示"
 msgstr ""
 
@@ -8797,8 +8798,8 @@ msgstr ""
 msgid "道のけわしさ（技術的難易度）"
 msgstr ""
 
-#: src/components/RouteView.tsx:135
-#: src/components/RouteView.tsx:290
+#: src/components/RouteView.tsx:136
+#: src/components/RouteView.tsx:296
 msgid "道のり"
 msgstr ""
 
@@ -9011,7 +9012,7 @@ msgstr ""
 msgid "閉店・撤去"
 msgstr ""
 
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:218
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/navigation/NavTargetPicker.tsx:76

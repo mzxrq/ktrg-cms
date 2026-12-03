@@ -179,6 +179,7 @@ async function mapRoutes(routes: RouteSummary[], places: PlaceItem[], viewer: Vi
           physicalLevel: r.physicalLevel,
           technicalLevel: r.technicalLevel,
           status: r.status,
+          adminOnly: r.adminOnly,
           spotCount: r.spotCount,
           stampedCount: r.stampedCount,
           area: r.area,

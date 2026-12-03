@@ -723,6 +723,7 @@ export function previewRoute(d: RouteDraft, order: number): RouteDetail {
     videoUrlEn: nz(d.videoUrlEn),
     videoSubtitlesEn: d.videoSubtitlesEn,
     videoSubtitles: d.videoSubtitles,
+    adminOnly: d.adminOnly,
     photoUrl: nz(d.photoUrl),
     photoCredit: nz(d.photoCredit),
     photoFocus: d.photoFocus,
