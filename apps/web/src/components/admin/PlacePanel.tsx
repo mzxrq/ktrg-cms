@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { usePointKindNames } from "@/components/PointKindName";
-import { publishBlockers, type PlaceDraft, type PublishBlocker } from "@/lib/admin/route-draft";
+import { closedUnstampable, publishBlockers, radiusEditable, type PlaceDraft, type PublishBlocker } from "@/lib/admin/route-draft";
 import type { SpotStatus } from "@/lib/admin/types";
 import { RubyEditor } from "./RubyEditor";
 import { Check, Field, inputClass, MultilingualField, NumberInput, TextInput } from "./fields";
@@ -235,7 +235,7 @@ export function PlacePanel(p: PlacePanelProps) {
               {place.permissionConfirmed ? null : <span className="rounded-full border-2 border-danger px-2 text-base text-danger">{t`許可未確認`}</span>}
             </summary>
             <div className="mt-3 flex flex-col gap-5">
-              {isStamp && !isInfo ? (
+              {radiusEditable(place) ? (
                 <Field label={t`スタンプ獲得範囲（m）`} htmlFor={`${id}-radius`} hint={t`この経由地から指定した半径内にいる場合、スタンプを獲得できます。`}>
                   <div className="flex items-center gap-3">
                     <input id={`${id}-radius`} type="range" min={10} max={1000} step={5} value={place.radiusM} disabled={stampedAt !== null} aria-describedby={stampedAt !== null ? `${id}-radius-locked` : undefined} onChange={(e) => p.onChange({ radiusM: Number(e.target.value) })} className="h-10 w-full max-w-sm accent-[var(--color-brand)] disabled:opacity-50" />
@@ -253,6 +253,11 @@ export function PlacePanel(p: PlacePanelProps) {
                   <option value="closed">{statusName.closed}</option>
                   <option value="info">{statusName.info}</option>
                 </select>
+                {closedUnstampable(place) ? (
+                  <p role="note" className="rounded-2xl border-2 border-caution bg-paper p-4 text-lg font-bold leading-snug">
+                    {place.detached ? t`通行止め中で、遥拝場所が未設定のため、この場所ではスタンプできません。` : t`通行止め中で、閉鎖時のスタンプ地点が未設定のため、この場所ではスタンプできません。`}
+                  </p>
+                ) : null}
                 <MultilingualField id={`${id}-note`} label={t`状況の補足`} field="statusNote" ja={place.statusNoteJa} en={place.statusNoteEn} translations={place.translations} onJa={(v) => p.onChange({ statusNoteJa: v })} onEn={(v) => p.onChange({ statusNoteEn: v })} onTranslations={(v) => p.onChange({ translations: v })} required={isInfo} />
               </fieldset>
 

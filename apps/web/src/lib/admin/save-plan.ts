@@ -1,5 +1,6 @@
 import { translationsChange, type Translations } from "./content-locales";
 import type { Ride } from "./legs";
+import type { AnchorCurve } from "./drawn-path";
 import type { PlaceDraft, RouteDraft } from "./route-draft";
 import type { GalleryPhoto } from "../content";
 import { parseVideoFile } from "../video";
@@ -19,7 +20,7 @@ type Coordinates = [number, number, number?][];
 export interface RouteLine {
   type: "LineString";
   coordinates: Coordinates;
-  legs?: { from: string; to: string; coordinates: Coordinates; side?: true; back?: true; ride?: Ride; via?: [number, number][] }[];
+  legs?: { from: string; to: string; coordinates: Coordinates; side?: true; back?: true; ride?: Ride; via?: [number, number][]; anchors?: [number, number][]; curves?: AnchorCurve[]; auto?: true }[];
 }
 
 export interface RouteBody {
@@ -156,7 +157,7 @@ export function routeBody(d: RouteDraft): RouteBody {
     photoNameEn: nullIfEmpty(d.photoNameEn),
     photoFocusX: d.photoFocus?.x ?? null,
     photoFocusY: d.photoFocus?.y ?? null,
-    geometry: d.line.length >= 2 ? { type: "LineString", coordinates: d.line.map(coordinate), ...(d.legs.length > 0 ? { legs: d.legs.map((l) => ({ from: l.from, to: l.to, coordinates: l.points.map(coordinate), ...(l.side ? { side: true as const } : {}), ...(l.back ? { back: true as const } : {}), ...(l.ride ? { ride: l.ride } : {}), ...(l.via && l.via.length > 0 ? { via: l.via } : {}), ...(l.auto ? { auto: true as const } : {}) })) } : {}) } : null,
+    geometry: d.line.length >= 2 ? { type: "LineString", coordinates: d.line.map(coordinate), ...(d.legs.length > 0 ? { legs: d.legs.map((l) => ({ from: l.from, to: l.to, coordinates: l.points.map(coordinate), ...(l.side ? { side: true as const } : {}), ...(l.back ? { back: true as const } : {}), ...(l.ride ? { ride: l.ride } : {}), ...(l.via && l.via.length > 0 ? { via: l.via } : {}), ...(l.anchors && l.anchors.length > 0 ? { anchors: l.anchors, ...(l.curves ? { curves: l.curves } : {}) } : {}), ...(l.auto ? { auto: true as const } : {}) })) } : {}) } : null,
     // "Checked" needs a named source (the server refuses it otherwise): without one the line is saved as not checked yet.
     lineVerified: d.lineVerified && d.lineSource.trim() !== "",
     lineSource: nullIfEmpty(d.lineSource),

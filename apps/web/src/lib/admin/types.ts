@@ -1,4 +1,5 @@
 import type { Translations } from "./content-locales";
+import type { AnchorCurve } from "./drawn-path";
 // What the admin API sends (apps/api/src/content/admin-routes.ts). Times are ISO text; `updatedAt` goes back with
 // every save so the API can tell when someone else saved first.
 
@@ -16,7 +17,7 @@ export interface AdminLine {
   type: "LineString";
   coordinates: [number, number, number?][];
   /** The route cut into the stretches between waypoints (ids of the waypoints), when it was drawn that way. */
-  legs?: { from: string; to: string; coordinates: [number, number, number?][]; side?: true; back?: true; ride?: { mode: "ferry" | "bus" | "train" | "other"; minutes: number }; via?: [number, number][]; auto?: true }[];
+  legs?: { from: string; to: string; coordinates: [number, number, number?][]; side?: true; back?: true; ride?: { mode: "ferry" | "bus" | "train" | "other"; minutes: number }; via?: [number, number][]; anchors?: [number, number][]; curves?: AnchorCurve[]; auto?: true }[];
 }
 
 export interface AdminRoute {

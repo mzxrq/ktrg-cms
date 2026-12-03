@@ -6,13 +6,18 @@ type Coordinates = [lng: number, lat: number, ele?: number][];
  * One stretch of the route between two waypoints (their ids), as the editor draws it. `side` marks a side trip (寄り道):
  * a stretch from a waypoint on the route out to a stop-by place, shown to visitors apart from the main line.
  */
-export type RouteLeg = { from: string; to: string; coordinates: Coordinates; side?: true; /** A stretch walked again after the last stop, back over earlier stops (a loop): joined after the route's own legs. */ back?: true; ride?: Ride; via?: GuidePoint[]; /** It follows the trails by itself (歩く): the editor routes it again when one of its ends moves. Without it the line is kept as drawn. */ auto?: true };
+export type RouteLeg = { from: string; to: string; coordinates: Coordinates; side?: true; /** A stretch walked again after the last stop, back over earlier stops (a loop): joined after the route's own legs. */ back?: true; ride?: Ride; via?: GuidePoint[]; /** The hand-drawn anchors ([lat, lng]) and how each bends, so a reopened leg is edited as it was drawn. */ anchors?: Anchor[]; curves?: AnchorCurve[]; /** It follows the trails by itself (歩く): the editor routes it again when one of its ends moves. Without it the line is kept as drawn. */ auto?: true };
 
 /**
  * A guide point ([lng, lat]) of a leg: an invisible mark the editor gives the route-finding service so it knows which way to
  * go between the two stops. It only steers the search; the leg's own coordinates are the line. Visitors never get it.
  */
 export type GuidePoint = [lng: number, lat: number];
+/** A hand-drawn anchor of a leg, in the editor's (Navivi's) order: [lat, lng]. */
+export type Anchor = [lat: number, lng: number];
+/** How an anchor bends the path: null = corner, "auto" = smooth, or the handles the admin dragged. */
+export type AnchorCurve = "auto" | { in: [number, number]; out: [number, number] } | null;
+const MAX_ANCHORS = 2000;
 const MAX_GUIDE_POINTS = 20;
 
 /** A stretch that is not walked (a ferry, a bus ...): what it is, and how long it takes, as the editor typed it. */
@@ -59,6 +64,34 @@ function parseGuidePoints(input: unknown): GuidePoint[] | null {
   return out;
 }
 
+function parseAnchors(input: unknown): Anchor[] | null {
+  if (!Array.isArray(input) || input.length > MAX_ANCHORS) return null;
+  const out: Anchor[] = [];
+  for (const p of input) {
+    if (!Array.isArray(p) || p.length !== 2) return null;
+    const [lat, lng] = p as unknown[];
+    if (!isNum(lng) || !isNum(lat) || lng < LNG[0] || lng > LNG[1] || lat < LAT[0] || lat > LAT[1]) return null;
+    out.push([lat, lng]);
+  }
+  return out;
+}
+
+const isPair = (v: unknown): v is [number, number] => Array.isArray(v) && v.length === 2 && isNum(v[0]) && isNum(v[1]);
+
+/** One curve per anchor: null, "auto", or dragged handles (two finite pairs). */
+function parseCurves(input: unknown, anchors: number): AnchorCurve[] | null {
+  if (!Array.isArray(input) || input.length !== anchors) return null;
+  const out: AnchorCurve[] = [];
+  for (const c of input) {
+    if (c === null || c === "auto") out.push(c);
+    else if (typeof c === "object" && isPair((c as { in?: unknown }).in) && isPair((c as { out?: unknown }).out)) {
+      const h = c as { in: [number, number]; out: [number, number] };
+      out.push({ in: [h.in[0], h.in[1]], out: [h.out[0], h.out[1]] });
+    } else return null;
+  }
+  return out;
+}
+
 function parseRide(input: unknown): Ride | null {
   if (typeof input !== "object" || input === null) return null;
   const { mode, minutes } = input as { mode?: unknown; minutes?: unknown };
@@ -79,7 +112,7 @@ export function parseLine(input: unknown): { ok: true; line: LineString } | { ok
   let points = 0;
   for (const leg of legs) {
     if (typeof leg !== "object" || leg === null) return { ok: false };
-    const { from, to, coordinates: legCoordinates, side, back, ride, via, auto } = leg as { from?: unknown; to?: unknown; coordinates?: unknown; side?: unknown; back?: unknown; ride?: unknown; via?: unknown; auto?: unknown };
+    const { from, to, coordinates: legCoordinates, side, back, ride, via, anchors, curves, auto } = leg as { from?: unknown; to?: unknown; coordinates?: unknown; side?: unknown; back?: unknown; ride?: unknown; via?: unknown; anchors?: unknown; curves?: unknown; auto?: unknown };
     const c = parseCoordinates(legCoordinates);
     if (typeof from !== "string" || typeof to !== "string" || !ID.test(from) || !ID.test(to) || !c) return { ok: false };
     points += c.length;
@@ -88,7 +121,13 @@ export function parseLine(input: unknown): { ok: true; line: LineString } | { ok
     if (ride !== undefined && ride !== null && !parsedRide) return { ok: false };
     const parsedVia = via === undefined || via === null ? [] : parseGuidePoints(via);
     if (!parsedVia) return { ok: false };
-    parsedLegs.push({ from, to, coordinates: c, ...(side === true ? { side: true as const } : {}), ...(back === true ? { back: true as const } : {}), ...(parsedRide ? { ride: parsedRide } : {}), ...(parsedVia.length > 0 ? { via: parsedVia } : {}), ...(auto === true ? { auto: true as const } : {}) });
+    const parsedAnchors = anchors === undefined || anchors === null ? [] : parseAnchors(anchors);
+    if (!parsedAnchors) return { ok: false };
+    points += parsedAnchors.length;
+    if (points > MAX_POINTS_ACCEPTED) return { ok: false };
+    const parsedCurves = curves === undefined || curves === null ? null : parseCurves(curves, parsedAnchors.length);
+    if (curves !== undefined && curves !== null && !parsedCurves) return { ok: false };
+    parsedLegs.push({ from, to, coordinates: c, ...(side === true ? { side: true as const } : {}), ...(back === true ? { back: true as const } : {}), ...(parsedRide ? { ride: parsedRide } : {}), ...(parsedVia.length > 0 ? { via: parsedVia } : {}), ...(parsedAnchors.length > 0 ? { anchors: parsedAnchors } : {}), ...(parsedAnchors.length > 0 && parsedCurves ? { curves: parsedCurves } : {}), ...(auto === true ? { auto: true as const } : {}) });
   }
   return { ok: true, line: { type: "LineString", coordinates: out, ...(parsedLegs.length > 0 ? { legs: parsedLegs } : {}) } };
 }

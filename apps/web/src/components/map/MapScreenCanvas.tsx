@@ -17,7 +17,7 @@ import { groupOf } from "@/lib/places";
 import { PlaceGroupPicture } from "@/components/PlaceIcon";
 import { useGroupNames } from "./PlacesPanel";
 import { mapStyleSource } from "@/lib/large-map-style";
-import { boundsOf, gsiAttribution, lineFeature, markerKind, nextStopId, pinScale, PIN_NUMBER_MIN_ZOOM, routeLineLayers, sideLineCollection, sideLineLayers, showTerrain, terrainLayerId, zoomLimits, type Position } from "@/lib/map";
+import { boundsOf, gsiAttribution, lineFeature, markerKind, nextStopId, pinScale, PIN_NUMBER_MIN_ZOOM, routeLineLayers, sideLineCollection, sideLineLayers, stampAreaLayers, showTerrain, terrainLayerId, zoomLimits, type Position } from "@/lib/map";
 import type { MapSettings } from "@/lib/map-settings";
 import { GSI_DEM_SOURCE, registerGsiDem } from "@/lib/gsi-dem";
 import { getRouteLine } from "@/lib/navigation/line-client";
@@ -38,9 +38,8 @@ const SIDE = "route-side";
 const GUIDE = "nav-guide";
 /** The target place's stamp area while navigating. */
 const FENCE = "nav-fence";
-/** Every stamp area of the open course, from STAMPS_ZOOM on (further out a circle is a few pixels). */
+/** Every stamp area of the open course (lib/map.ts stampAreaLayers). */
 const STAMPS = "stamp-areas";
-const STAMPS_ZOOM = 14;
 /** A course's navigation points (toilets, turns ...) show from this zoom on, once the course is open. */
 const POINTS_ZOOM = 13;
 /** From this zoom on, being "inside" a course opens it: its stops appear without anyone choosing it. */
@@ -297,8 +296,7 @@ export function MapScreenCanvas({
           // Under the paths, so the way stays readable inside it. A thicker green edge once the visitor is inside; the strip and
           // the stamp button say so in words.
           map.addSource(STAMPS, { type: "geojson", data: EMPTY });
-          map.addLayer({ id: `${STAMPS}-fill`, type: "fill", source: STAMPS, minzoom: STAMPS_ZOOM, paint: { "fill-color": "#cc6256" /* brand (light: the map stays light) */, "fill-opacity": 0.12 } });
-          map.addLayer({ id: `${STAMPS}-line`, type: "line", source: STAMPS, minzoom: STAMPS_ZOOM, paint: { "line-color": "#8e2a21" /* accent (light: the map stays light) */, "line-width": 1.5, "line-opacity": 0.7 } });
+          for (const layer of stampAreaLayers(STAMPS)) map.addLayer(layer);
           map.addSource(FENCE, { type: "geojson", data: EMPTY });
           map.addLayer({ id: `${FENCE}-fill`, type: "fill", source: FENCE, paint: { "fill-color": "#cc6256" /* brand (light: the map stays light) */, "fill-opacity": ["case", ["get", "inside"], 0.22, 0.1] } });
           map.addLayer({ id: `${FENCE}-line`, type: "line", source: FENCE, paint: { "line-color": ["case", ["get", "inside"], "#14532d" /* moss */, "#8e2a21" /* accent (light: the map stays light) */], "line-width": ["case", ["get", "inside"], 4, 2] } });

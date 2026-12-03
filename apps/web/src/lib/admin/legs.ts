@@ -30,7 +30,7 @@ export interface Leg {
   to: string;
   /** The leg as points, both ends exactly on the stops. This is what is saved. */
   points: LngLatEle[];
-  /** Only while it is being edited: the hand-drawn anchors between the stops, and how each bends the path (Navivi's anchors). */
+  /** Saved with the leg: the hand-drawn anchors between the stops, and how each bends the path (Navivi's anchors). */
   anchors?: LatLng[];
   curves?: AnchorCurve[];
   /** A side trip (寄り道): out from a stop of the route to a stop-by place. It is not part of the joined line. */
@@ -95,7 +95,8 @@ export const guideRoute = (from: Stop, to: Stop, via: readonly GuidePoint[] = []
 ];
 
 /** The most points the whole line may have (the API keeps the line at this size too). */
-export const LINE_BUDGET = 2000;
+// The server keeps the legs as sent (up to 50,000 points) and thins only the line visitors get; 2,000 here thinned every leg each time another was drawn.
+export const LINE_BUDGET = 10_000;
 /** The most points one hand-drawn leg may have before it is thinned. */
 const LEG_MAX = 1500;
 

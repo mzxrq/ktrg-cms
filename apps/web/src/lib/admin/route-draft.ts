@@ -178,6 +178,8 @@ function legsFromServer(route: AdminRoute, places: PlaceDraft[], line: LngLatEle
     ...(l.back ? { back: true as const } : {}),
     ...(l.ride ? { ride: l.ride } : {}),
     ...(l.via && l.via.length > 0 ? { via: l.via } : {}),
+    // Its hand-drawn anchors, so it reopens smooth instead of as 30 corners worked out from its points.
+    ...(l.anchors && l.anchors.length > 0 ? { anchors: l.anchors, ...(l.curves ? { curves: l.curves } : {}) } : {}),
     ...(l.auto ? { auto: true as const } : {}),
   }));
   // Opening a course never routes anything by itself: a saved leg whose end no longer meets its stop is not marked to redo.
@@ -613,6 +615,17 @@ const INFO_NOTE_EN = "This place is currently closed to visitors (no entry).";
 export function infoPatch(on: boolean, p: Pick<PlaceDraft, "statusNoteJa" | "statusNoteEn">): Pick<Partial<PlaceDraft>, "status" | "statusNoteJa" | "statusNoteEn"> {
   if (!on) return { status: "open" };
   return { status: "info", statusNoteJa: p.statusNoteJa.trim() ? p.statusNoteJa : INFO_NOTE_JA, statusNoteEn: p.statusNoteEn.trim() ? p.statusNoteEn : INFO_NOTE_EN };
+}
+
+// Closed: the stamp is pressed at 閉鎖時のスタンプ地点 with that waypoint's radius (stamp-store usesStampFrom), so this
+// place's own radius is not edited. The saved value stays: a stamp pressed offline before the closure uses it.
+export function radiusEditable(p: Pick<PlaceDraft, "stampable" | "status">): boolean {
+  return p.stampable && p.status !== "info" && p.status !== "closed";
+}
+
+/** A closed stamp place with no stamp point set: nobody can stamp it. */
+export function closedUnstampable(p: Pick<PlaceDraft, "stampable" | "status" | "stampSpotId">): boolean {
+  return p.stampable && p.status === "closed" && !p.stampSpotId;
 }
 
 // ---- the live preview ---------------------------------------------------------------------------------------

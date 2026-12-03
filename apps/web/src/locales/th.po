@@ -37,8 +37,8 @@ msgstr ""
 #: src/components/admin/map-editor/MapEditor.tsx:263
 #: src/components/admin/map-editor/MapEditor.tsx:1226
 #: src/components/admin/map-editor/PlaceList.tsx:178
-#: src/components/admin/PlacePanel.tsx:93
-#: src/components/admin/PlacePanel.tsx:96
+#: src/components/admin/PlacePanel.tsx:91
+#: src/components/admin/PlacePanel.tsx:94
 #: src/components/admin/RouteEditor.tsx:142
 #: src/components/admin/WaypointTypeFields.tsx:33
 msgid "（名称未設定）"
@@ -104,7 +104,7 @@ msgid "{0}m · {1}km · {slopeWords}"
 msgstr ""
 
 #. placeholder {0}: rally.total
-#: src/app/(public)/rallies/[id]/page.tsx:126
+#: src/app/(public)/rallies/[id]/page.tsx:124
 msgid "{0}か所、すべてそろいました。"
 msgstr ""
 
@@ -296,7 +296,7 @@ msgstr ""
 msgid "{email} に、6桁の番号を送りました。"
 msgstr ""
 
-#: src/components/SideWord.tsx:22
+#: src/components/SideWord.tsx:21
 msgid "{from}から遥拝"
 msgstr ""
 
@@ -469,11 +469,11 @@ msgstr ""
 msgid "{row}行目を削除"
 msgstr ""
 
-#: src/components/StopList.tsx:173
+#: src/components/StopList.tsx:172
 msgid "{shownKm} km"
 msgstr ""
 
-#: src/components/StopList.tsx:171
+#: src/components/StopList.tsx:170
 msgid "{shownKm} km・徒歩約{minutes}分"
 msgstr ""
 
@@ -615,7 +615,7 @@ msgstr ""
 msgid "「{stopName}」から近い順"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:71
+#: src/components/admin/PlacePanel.tsx:69
 msgid "「「状況の補足」（日本語）を入力してください。「現在立ち入り禁止」など、訪問者に伝えたい内容を記載します。"
 msgstr ""
 
@@ -754,11 +754,11 @@ msgstr ""
 msgid "30代"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:153
+#: src/components/admin/PlacePanel.tsx:151
 msgid "3Dマップでルートを再生した際、この地点で一時停止して紹介カードを表示するかどうかを設定します。「自動」ではスタンプスポットと寄り道で停止します。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:149
+#: src/components/admin/PlacePanel.tsx:147
 msgid "3D再生の設定"
 msgstr ""
 
@@ -1056,7 +1056,7 @@ msgstr ""
 #. placeholder {0}: near.left
 #. placeholder {0}: rally.total - stamped
 #: src/app/(public)/badges/page.tsx:69
-#: src/app/(public)/rallies/[id]/page.tsx:147
+#: src/app/(public)/rallies/[id]/page.tsx:145
 msgid "あと{0}か所"
 msgstr ""
 
@@ -1138,7 +1138,7 @@ msgstr ""
 msgid "いつも表示する（とても難しい字や四字熟語に）"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:155
+#: src/app/(public)/rallies/[id]/page.tsx:153
 msgid "いますぐはじめる"
 msgstr ""
 
@@ -1151,7 +1151,7 @@ msgid "いまのラリー"
 msgstr ""
 
 #: src/components/admin/CommentInbox.tsx:102
-#: src/components/admin/PlacePanel.tsx:249
+#: src/components/admin/PlacePanel.tsx:246
 msgid "いまの状態"
 msgstr ""
 
@@ -1363,7 +1363,7 @@ msgstr ""
 #: src/components/OfflinePack.tsx:105
 #: src/components/ProfileSettings.tsx:301
 #: src/components/RallyNearbyStamp.tsx:114
-#: src/components/StampHere.tsx:267
+#: src/components/StampHere.tsx:245
 msgid "キャンセル"
 msgstr ""
 
@@ -1683,7 +1683,7 @@ msgstr ""
 msgid "コース編集（管理）"
 msgstr ""
 
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:212
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:39
@@ -1817,11 +1817,7 @@ msgstr ""
 msgid "このコメントを削除します。元に戻せません。"
 msgstr ""
 
-#: src/components/StampHere.tsx:146
-msgid "このスタンプだけ"
-msgstr ""
-
-#: src/components/StampHere.tsx:167
+#: src/components/StampHere.tsx:148
 msgid "このスタンプは獲得済みです。"
 msgstr ""
 
@@ -1833,11 +1829,11 @@ msgstr ""
 msgid "このスタンプラリーは現在開催されていません。"
 msgstr ""
 
-#: src/components/StampHere.tsx:225
+#: src/components/StampHere.tsx:203
 msgid "このスポットにスタンプはありません。"
 msgstr ""
 
-#: src/components/StampHere.tsx:234
+#: src/components/StampHere.tsx:212
 msgid "このスポットは現在閉鎖中です。"
 msgstr ""
 
@@ -1968,10 +1964,8 @@ msgstr ""
 msgid "この地点で押す（指定なし）"
 msgstr ""
 
-#. placeholder {0}: others.map((o) => (i18n.locale === "ja" ? o.nameJa : (o.nameEn ?? o.nameJa))).join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: stampFrom.here.join(i18n.locale === "ja" ? "、" : ", ")
 #: src/components/admin/WaypointTypeFields.tsx:76
-#: src/components/StampHere.tsx:144
 msgid "この地点で獲得できる他のスタンプ：{0}"
 msgstr ""
 
@@ -2082,7 +2076,7 @@ msgstr ""
 msgid "この端末には保存しました。"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:445
+#: src/components/navigation/NavigationHud.tsx:443
 msgid "この端末はバイブレーションに対応していません。"
 msgstr ""
 
@@ -2098,11 +2092,11 @@ msgstr ""
 msgid "この範囲のコース"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:239
+#: src/components/admin/PlacePanel.tsx:237
 msgid "この経由地から指定した半径内にいる場合、スタンプを獲得できます。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:280
+#: src/components/admin/PlacePanel.tsx:282
 msgid "この経由地は公開されています。"
 msgstr ""
 
@@ -2114,7 +2108,7 @@ msgstr ""
 msgid "この経由地を保存しました。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:324
+#: src/components/admin/PlacePanel.tsx:326
 msgid "この経由地を削除"
 msgstr ""
 
@@ -2214,7 +2208,7 @@ msgstr ""
 msgid "コンビニ・商店"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:123
+#: src/app/(public)/rallies/[id]/page.tsx:121
 #: src/components/StampProgressPopup.tsx:50
 msgid "コンプリート！"
 msgstr ""
@@ -2332,11 +2326,7 @@ msgstr ""
 msgid "スクロール"
 msgstr ""
 
-#: src/components/StampHere.tsx:169
-msgid "すごい！勇敢な行者ですね！"
-msgstr ""
-
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:212
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:36
@@ -2362,7 +2352,7 @@ msgid "スタッフの確認後、公開されます。"
 msgstr ""
 
 #: src/app/(admin)/admin/page.tsx:77
-#: src/app/(public)/rallies/[id]/page.tsx:180
+#: src/app/(public)/rallies/[id]/page.tsx:178
 #: src/components/admin/map-editor/PlaceList.tsx:131
 #: src/components/admin/PlaceTable.tsx:138
 #: src/components/JourneyFacts.tsx:27
@@ -2396,7 +2386,7 @@ msgstr ""
 msgid "スタンプ {stamps}・その他 {others}"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:234
+#: src/components/admin/PlacePanel.tsx:232
 msgid "スタンプ・状態・許可の設定"
 msgstr ""
 
@@ -2413,7 +2403,7 @@ msgstr ""
 msgid "スタンプスポットの付近でボタンを押すと、スタンプを獲得できます。現在地はボタンを押したときに1回だけ確認し、位置情報は保存されません。"
 msgstr ""
 
-#: src/components/StampHere.tsx:260
+#: src/components/StampHere.tsx:238
 msgid "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
 msgstr ""
 
@@ -2458,21 +2448,13 @@ msgstr ""
 msgid "スタンプの経由地 {0}"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:146
+#: src/app/(public)/rallies/[id]/page.tsx:144
 #: src/components/RallyViews.tsx:199
 msgid "スタンプの進み具合"
 msgstr ""
 
 #: src/components/RallyViews.tsx:108
 msgid "スタンプの進捗"
-msgstr ""
-
-#: src/components/SideWord.tsx:35
-msgid "スタンプは{from}でも獲得できます"
-msgstr ""
-
-#: src/components/SideWord.tsx:35
-msgid "スタンプは{from}で獲得できます"
 msgstr ""
 
 #: src/app/(public)/badges/page.tsx:38
@@ -2513,8 +2495,8 @@ msgstr ""
 msgid "スタンプを押した人"
 msgstr ""
 
-#: src/components/StampHere.tsx:208
-#: src/components/StampHere.tsx:243
+#: src/components/StampHere.tsx:186
+#: src/components/StampHere.tsx:221
 msgid "スタンプを押しています…"
 msgstr ""
 
@@ -2522,12 +2504,12 @@ msgstr ""
 msgid "スタンプを押してから48時間以上経過しているため、受け付けられませんでした。"
 msgstr ""
 
-#: src/components/StampHere.tsx:167
+#: src/components/StampHere.tsx:148
 msgid "スタンプを押しました！"
 msgstr ""
 
-#: src/components/StampHere.tsx:231
-#: src/components/StampHere.tsx:246
+#: src/components/StampHere.tsx:209
+#: src/components/StampHere.tsx:224
 msgid "スタンプを押す"
 msgstr ""
 
@@ -2567,11 +2549,11 @@ msgstr ""
 msgid "スタンプ機能は現在利用できません。"
 msgstr ""
 
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:212
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/MapScreen.tsx:445
-#: src/components/StopList.tsx:210
+#: src/components/StopList.tsx:209
 msgid "スタンプ済み"
 msgstr ""
 
@@ -2583,7 +2565,7 @@ msgstr ""
 msgid "スタンプ獲得済み"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:239
+#: src/components/admin/PlacePanel.tsx:237
 msgid "スタンプ獲得範囲（m）"
 msgstr ""
 
@@ -2687,7 +2669,7 @@ msgstr ""
 msgid "スポット情報は準備中です。"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:599
+#: src/components/map/MapScreen.tsx:596
 msgid "スポット詳細を見る"
 msgstr ""
 
@@ -2814,7 +2796,7 @@ msgstr ""
 msgid "つくり方を変える…"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:155
+#: src/app/(public)/rallies/[id]/page.tsx:153
 msgid "つづきをはじめる"
 msgstr ""
 
@@ -2906,11 +2888,11 @@ msgid "なし"
 msgstr ""
 
 #: src/components/map/MapScreen.tsx:284
-#: src/components/navigation/NavigationHud.tsx:441
+#: src/components/navigation/NavigationHud.tsx:439
 msgid "ナビに戻る"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:449
+#: src/components/navigation/NavigationHud.tsx:447
 msgid "ナビの操作"
 msgstr ""
 
@@ -2918,8 +2900,8 @@ msgstr ""
 msgid "ナビを準備中…"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:466
-#: src/components/navigation/NavigationHud.tsx:492
+#: src/components/navigation/NavigationHud.tsx:464
+#: src/components/navigation/NavigationHud.tsx:490
 #: src/components/navigation/NavPrompts.tsx:98
 msgid "ナビを終了"
 msgstr ""
@@ -2940,8 +2922,8 @@ msgstr ""
 msgid "ナビを開始します"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:409
-#: src/components/navigation/NavigationHud.tsx:479
+#: src/components/navigation/NavigationHud.tsx:407
+#: src/components/navigation/NavigationHud.tsx:477
 msgid "ナビ中：{routeName}"
 msgstr ""
 
@@ -2993,7 +2975,7 @@ msgstr ""
 msgid "はずす"
 msgstr ""
 
-#: src/components/StopList.tsx:164
+#: src/components/StopList.tsx:163
 msgid "バスで約{minutes}分"
 msgstr ""
 
@@ -3192,7 +3174,7 @@ msgstr ""
 msgid "フェリー"
 msgstr ""
 
-#: src/components/StopList.tsx:162
+#: src/components/StopList.tsx:161
 msgid "フェリーで約{minutes}分"
 msgstr ""
 
@@ -3249,7 +3231,7 @@ msgstr ""
 msgid "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:110
+#: src/components/admin/PlacePanel.tsx:108
 msgid "ふりがな（読み）"
 msgstr ""
 
@@ -3495,7 +3477,7 @@ msgstr ""
 msgid "まだスタンプがありません。"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:147
+#: src/app/(public)/rallies/[id]/page.tsx:145
 #: src/components/landing/HomeProgress.tsx:53
 #: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
@@ -3587,7 +3569,7 @@ msgstr ""
 msgid "メールを開いて番号を見たら、この画面にもどって入力してください。届かないときは、迷惑メールのフォルダも見てください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:188
+#: src/components/admin/PlacePanel.tsx:186
 msgid "メインの写真"
 msgstr ""
 
@@ -3600,7 +3582,7 @@ msgstr ""
 msgid "メイン写真"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:165
+#: src/app/(public)/rallies/[id]/page.tsx:163
 msgid "めぐる場所"
 msgstr ""
 
@@ -3649,7 +3631,7 @@ msgid "もう一度公開するときは、「経由地」タブで「公開す�
 msgstr ""
 
 #: src/app/offline/page.tsx:43
-#: src/components/StampHere.tsx:245
+#: src/components/StampHere.tsx:223
 msgid "もう一度試す"
 msgstr ""
 
@@ -3739,7 +3721,7 @@ msgid "ライト"
 msgstr ""
 
 #: src/app/(admin)/admin/rallies/page.tsx:23
-#: src/app/(public)/rallies/[id]/page.tsx:99
+#: src/app/(public)/rallies/[id]/page.tsx:97
 #: src/app/(public)/rallies/page.tsx:21
 #: src/app/(public)/rallies/page.tsx:37
 #: src/components/admin/admin-menu.tsx:48
@@ -3930,7 +3912,7 @@ msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:133
 #: src/components/admin/WaypointTypeFields.tsx:94
-#: src/components/SideWord.tsx:24
+#: src/components/SideWord.tsx:23
 msgid "ルート外"
 msgstr ""
 
@@ -4003,7 +3985,7 @@ msgstr ""
 msgid "ログインがキャンセルされました。"
 msgstr ""
 
-#: src/components/StampHere.tsx:218
+#: src/components/StampHere.tsx:196
 msgid "ログインする"
 msgstr ""
 
@@ -4059,20 +4041,12 @@ msgstr ""
 msgid "一度に取り込める数をこえています（{writes} 回の保存が必要で、上限は {IMPORT_WRITE_LIMIT} 回です）。ファイルを分けて、時間をおいて取り込んでください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:151
+#: src/components/admin/PlacePanel.tsx:149
 msgid "一時停止の設定"
 msgstr ""
 
 #: src/components/useErrorMessages.ts:17
 msgid "一時的なエラーが発生しました。しばらく時間をおいてから再度お試しください。"
-msgstr ""
-
-#: src/components/StampHere.tsx:143
-msgid "一緒に獲得しますか？"
-msgstr ""
-
-#: src/components/StampHere.tsx:145
-msgid "一緒に獲得する"
 msgstr ""
 
 #: src/components/admin/PhotoLibrary.tsx:158
@@ -4134,7 +4108,7 @@ msgstr ""
 #: src/components/admin/one-map/OneMap.tsx:311
 #: src/components/admin/one-map/OneMap.tsx:346
 #: src/components/admin/PlaceOrderList.tsx:69
-#: src/components/admin/PlacePanel.tsx:99
+#: src/components/admin/PlacePanel.tsx:97
 #: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
@@ -4214,7 +4188,7 @@ msgstr ""
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr ""
 
-#: src/components/StopList.tsx:168
+#: src/components/StopList.tsx:167
 msgid "乗り物で約{minutes}分"
 msgstr ""
 
@@ -4259,7 +4233,7 @@ msgid "他のすべての端末からログアウト"
 msgstr ""
 
 #. placeholder {0}: spot.stampedHere.map((p) => (locale === "ja" ? p.nameJa : (p.nameEn ?? p.nameJa))).join(locale === "ja" ? "、" : ", ")
-#: src/components/SpotSheet.tsx:100
+#: src/components/SpotSheet.tsx:98
 msgid "他の獲得できるスタンプ：{0}"
 msgstr ""
 
@@ -4293,7 +4267,7 @@ msgstr ""
 msgid "休業日"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:212
+#: src/components/admin/PlacePanel.tsx:210
 msgid "位置"
 msgstr ""
 
@@ -4325,7 +4299,7 @@ msgstr ""
 msgid "位置を確認していない"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:68
+#: src/components/admin/PlacePanel.tsx:66
 msgid "位置を設定してください（地図上で指定するか、緯度・経度を入力します）。"
 msgstr ""
 
@@ -4341,11 +4315,11 @@ msgstr ""
 msgid "位置情報の利用が許可されていません。ブラウザの設定でこのサイトの位置情報を許可してから、もう一度お試しください。"
 msgstr ""
 
-#: src/components/StampHere.tsx:261
+#: src/components/StampHere.tsx:239
 msgid "位置情報は保存されません。記録されるのはスタンプの獲得履歴のみです。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:221
+#: src/components/admin/PlacePanel.tsx:219
 msgid "位置情報は公式データをもとに設定し、地図上で確認してください（推測での入力は不可）。"
 msgstr ""
 
@@ -4357,7 +4331,7 @@ msgstr ""
 msgid "位置未設定"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:224
+#: src/components/admin/PlacePanel.tsx:222
 msgid "位置確認済み"
 msgstr ""
 
@@ -4514,7 +4488,7 @@ msgstr ""
 msgid "保存する"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:276
+#: src/components/admin/PlacePanel.tsx:278
 msgid "保存するとこの経由地は下書きに戻ります。"
 msgstr ""
 
@@ -4571,7 +4545,7 @@ msgstr ""
 msgid "停止"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:162
+#: src/components/admin/PlacePanel.tsx:160
 msgid "停止する"
 msgstr ""
 
@@ -4579,7 +4553,7 @@ msgstr ""
 msgid "停止中"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:166
+#: src/components/admin/PlacePanel.tsx:164
 msgid "停止時間（秒）"
 msgstr ""
 
@@ -4597,11 +4571,11 @@ msgstr ""
 msgid "元のページ"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:67
+#: src/components/admin/PlacePanel.tsx:65
 msgid "先に「経由地を保存」を押してください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:276
+#: src/components/admin/PlacePanel.tsx:278
 msgid "先にコースを保存してください。"
 msgstr ""
 
@@ -4689,7 +4663,7 @@ msgstr ""
 msgid "公式サイトで詳しく見る"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:69
+#: src/components/admin/PlacePanel.tsx:67
 msgid "公式情報で位置を確認し、「位置確認済み」にチェックを入れて情報源を入力してください。"
 msgstr ""
 
@@ -4713,7 +4687,7 @@ msgstr ""
 
 #: src/components/admin/CommentInbox.tsx:135
 #: src/components/admin/CommentInbox.tsx:173
-#: src/components/admin/PlacePanel.tsx:288
+#: src/components/admin/PlacePanel.tsx:290
 #: src/components/admin/RallyEditor.tsx:144
 msgid "公開する"
 msgstr ""
@@ -4731,7 +4705,7 @@ msgid "公開は、作ったあとのラリーの画面からできます。"
 msgstr ""
 
 #. placeholder {0}: blockers.filter((b) => b !== "unsaved").length
-#: src/components/admin/PlacePanel.tsx:102
+#: src/components/admin/PlacePanel.tsx:100
 msgid "公開まであと{0}項目"
 msgstr ""
 
@@ -4754,7 +4728,7 @@ msgstr ""
 #: src/components/admin/CommentInbox.tsx:31
 #: src/components/admin/map-editor/PlaceList.tsx:137
 #: src/components/admin/PlaceOrderList.tsx:69
-#: src/components/admin/PlacePanel.tsx:99
+#: src/components/admin/PlacePanel.tsx:97
 #: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
@@ -4799,7 +4773,7 @@ msgstr ""
 msgid "公開中の経由地をすべて下書きに戻します。コースは「準備中」として一覧に残ります。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:327
+#: src/components/admin/PlacePanel.tsx:329
 msgid "公開中の経由地を削除するには、先に「非公開にする」を押してください。"
 msgstr ""
 
@@ -4856,7 +4830,7 @@ msgid "最大"
 msgstr ""
 
 #: src/components/NearestPlaces.tsx:37
-#: src/components/SpotSheet.tsx:130
+#: src/components/SpotSheet.tsx:128
 msgid "最寄りアクセス"
 msgstr ""
 
@@ -4889,19 +4863,19 @@ msgstr ""
 #: src/components/admin/BlockEditor.tsx:358
 #: src/components/admin/BlockEditor.tsx:505
 #: src/components/admin/map-editor/MapEditor.tsx:1158
-#: src/components/admin/PlacePanel.tsx:137
+#: src/components/admin/PlacePanel.tsx:135
 #: src/components/admin/RouteEditor.tsx:233
 #: src/components/admin/SiteSettingsForm.tsx:46
 #: src/components/admin/useChecklistLabels.ts:19
 #: src/components/landing/HeroSlides.tsx:68
 #: src/components/SpotGallery.tsx:16
-#: src/components/SpotSheet.tsx:109
+#: src/components/SpotSheet.tsx:107
 #: src/components/Zoomable.tsx:100
 msgid "写真"
 msgstr ""
 
 #. placeholder {0}: i + 2
-#: src/components/admin/PlacePanel.tsx:193
+#: src/components/admin/PlacePanel.tsx:191
 msgid "写真 {0}"
 msgstr ""
 
@@ -4925,7 +4899,7 @@ msgstr ""
 msgid "写真「{0}」は入りませんでした（{1}）"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:145
+#: src/components/admin/PlacePanel.tsx:143
 #: src/components/admin/RouteEditor.tsx:257
 msgid "写真URLは https:// で始まる形式で入力してください。"
 msgstr ""
@@ -5053,7 +5027,7 @@ msgstr ""
 msgid "出どころの文字"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:115
+#: src/components/admin/PlacePanel.tsx:113
 #: src/components/admin/RouteEditor.tsx:301
 #: src/components/admin/RouteEditor.tsx:302
 #: src/components/RouteView.tsx:224
@@ -5181,7 +5155,7 @@ msgstr ""
 #: src/components/admin/FuriganaWords.tsx:160
 #: src/components/admin/HoursInput.tsx:36
 #: src/components/admin/map-editor/PlaceList.tsx:121
-#: src/components/admin/PlacePanel.tsx:130
+#: src/components/admin/PlacePanel.tsx:128
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
 #: src/components/admin/RallyEditor.tsx:227
@@ -5622,7 +5596,7 @@ msgstr ""
 #: src/components/map/PlacesPanel.tsx:149
 #: src/components/map/TrailMap.tsx:641
 #: src/components/NearbyPlaces.tsx:25
-#: src/components/SpotSheet.tsx:119
+#: src/components/SpotSheet.tsx:117
 msgid "周辺の施設"
 msgstr ""
 
@@ -5715,7 +5689,7 @@ msgstr ""
 #: src/app/(admin)/admin/map/page.tsx:26
 #: src/components/admin/admin-menu.tsx:46
 #: src/components/map/TrailMap.tsx:471
-#: src/components/navigation/NavigationHud.tsx:489
+#: src/components/navigation/NavigationHud.tsx:487
 #: src/components/RouteView.tsx:133
 #: src/components/RouteView.tsx:306
 msgid "地図"
@@ -5752,7 +5726,7 @@ msgstr ""
 #: src/app/(public)/blog/[id]/page.tsx:189
 #: src/app/(public)/places/[id]/page.tsx:84
 #: src/components/PlaceDialog.tsx:30
-#: src/components/SpotSheet.tsx:83
+#: src/components/SpotSheet.tsx:82
 msgid "地図で見る"
 msgstr ""
 
@@ -5927,7 +5901,7 @@ msgstr ""
 msgid "地形の陰影"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:108
+#: src/components/admin/PlacePanel.tsx:106
 #: src/components/admin/RouteEditor.tsx:183
 msgid "基本情報"
 msgstr ""
@@ -6080,7 +6054,7 @@ msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/map/TrailMap.tsx:635
-#: src/components/SideWord.tsx:17
+#: src/components/SideWord.tsx:16
 msgid "寄り道"
 msgstr ""
 
@@ -6112,7 +6086,7 @@ msgstr ""
 msgid "対象の場所から離れています。近づいてからもう一度お試しください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:124
+#: src/components/admin/PlacePanel.tsx:122
 msgid "専用スタンプ画像"
 msgstr ""
 
@@ -6711,7 +6685,7 @@ msgstr ""
 
 #: src/components/admin/PlaceOrderList.tsx:65
 #: src/components/admin/PlaceOrderList.tsx:66
-#: src/components/admin/PlacePanel.tsx:100
+#: src/components/admin/PlacePanel.tsx:98
 msgid "未保存"
 msgstr ""
 
@@ -6828,7 +6802,7 @@ msgid "東"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:134
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:71
 #: src/components/StatusWord.tsx:21
 msgid "案内のみ"
 msgstr ""
@@ -6994,7 +6968,7 @@ msgstr ""
 msgid "歴史"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:114
+#: src/components/admin/PlacePanel.tsx:112
 #: src/components/admin/RouteEditor.tsx:290
 #: src/components/admin/RouteEditor.tsx:291
 #: src/components/admin/useChecklistLabels.ts:17
@@ -7035,7 +7009,7 @@ msgstr ""
 msgid "注の文がありません"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:71
 #: src/components/StatusWord.tsx:31
 msgid "注意"
 msgstr ""
@@ -7091,7 +7065,7 @@ msgstr ""
 msgid "港・フェリー乗り場"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:113
+#: src/app/(public)/rallies/[id]/page.tsx:111
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
@@ -7158,7 +7132,7 @@ msgstr ""
 msgid "状態"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:234
+#: src/components/admin/PlacePanel.tsx:232
 msgid "状態・許可の設定"
 msgstr ""
 
@@ -7170,7 +7144,7 @@ msgstr ""
 msgid "状況"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:256
+#: src/components/admin/PlacePanel.tsx:258
 msgid "状況の補足"
 msgstr ""
 
@@ -7207,7 +7181,7 @@ msgstr ""
 msgid "現在のルート線を経由地の順に区間分割します（経由地が線と離れている場合は直線になります）"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:250
+#: src/components/admin/PlacePanel.tsx:247
 #: src/components/PlaceFacts.tsx:34
 msgid "現在の状況"
 msgstr ""
@@ -7228,11 +7202,11 @@ msgstr ""
 msgid "現在地から最寄りのスタンプスポットまで案内します。"
 msgstr ""
 
-#: src/components/StampHere.tsx:214
+#: src/components/StampHere.tsx:192
 msgid "現在地から約{km}km"
 msgstr ""
 
-#: src/components/StampHere.tsx:214
+#: src/components/StampHere.tsx:192
 msgid "現在地から約{m}m"
 msgstr ""
 
@@ -7259,21 +7233,21 @@ msgstr ""
 #: src/components/navigation/NavigationHud.tsx:210
 #: src/components/navigation/NavigationHud.tsx:309
 #: src/components/RallyNearbyStamp.tsx:96
-#: src/components/StampHere.tsx:201
+#: src/components/StampHere.tsx:179
 msgid "現在地を取得中…"
 msgstr ""
 
 #: src/components/RallyNearbyStamp.tsx:111
-#: src/components/StampHere.tsx:264
+#: src/components/StampHere.tsx:242
 msgid "現在地を確認してスタンプを押す"
 msgstr ""
 
 #: src/components/RallyNearbyStamp.tsx:106
-#: src/components/StampHere.tsx:258
+#: src/components/StampHere.tsx:236
 msgid "現在地を確認します"
 msgstr ""
 
-#: src/components/StampHere.tsx:241
+#: src/components/StampHere.tsx:219
 msgid "現在地を確認中…"
 msgstr ""
 
@@ -7281,7 +7255,7 @@ msgstr ""
 msgid "現地に到着した利用者がスタンプを獲得できます。公開には現地の許可確認が必要です。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:260
+#: src/components/admin/PlacePanel.tsx:262
 msgid "現地の許可"
 msgstr ""
 
@@ -7289,7 +7263,7 @@ msgstr ""
 msgid "現地の許可が確認されていません。許可を得たうえで「許可確認済み」にチェックを入れてください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:70
+#: src/components/admin/PlacePanel.tsx:68
 msgid "現地の許可を確認し、「許可確認済み」にチェックを入れてください。"
 msgstr ""
 
@@ -7330,8 +7304,8 @@ msgstr ""
 msgid "画像を保存できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:417
-#: src/components/navigation/NavigationHud.tsx:418
+#: src/components/navigation/NavigationHud.tsx:415
+#: src/components/navigation/NavigationHud.tsx:416
 msgid "画面を常時点灯する（バッテリー消費が増えます）"
 msgstr ""
 
@@ -7529,7 +7503,7 @@ msgstr ""
 msgid "確認中…"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:226
+#: src/components/admin/PlacePanel.tsx:224
 msgid "確認元の情報源（サイト名・URLなど）"
 msgstr ""
 
@@ -7593,7 +7567,7 @@ msgstr ""
 msgid "種類"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:119
+#: src/components/admin/PlacePanel.tsx:117
 msgid "種類とスタンプ"
 msgstr ""
 
@@ -7721,7 +7695,7 @@ msgstr ""
 msgid "納経帳"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:201
+#: src/components/admin/PlacePanel.tsx:199
 msgid "紹介コメント"
 msgstr ""
 
@@ -7733,7 +7707,7 @@ msgstr ""
 msgid "終わりの日"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:493
+#: src/components/navigation/NavigationHud.tsx:491
 msgid "終了"
 msgstr ""
 
@@ -7756,7 +7730,7 @@ msgstr ""
 
 #: src/components/admin/AccessPointsEditor.tsx:78
 #: src/components/admin/CourseAreaEditor.tsx:282
-#: src/components/admin/PlacePanel.tsx:217
+#: src/components/admin/PlacePanel.tsx:215
 #: src/components/admin/PlaceTable.tsx:140
 msgid "経度"
 msgstr ""
@@ -7849,7 +7823,7 @@ msgstr ""
 msgid "経由地を作った"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:274
+#: src/components/admin/PlacePanel.tsx:276
 msgid "経由地を保存"
 msgstr ""
 
@@ -7890,7 +7864,7 @@ msgstr ""
 msgid "経由地一覧に戻る"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:109
+#: src/components/admin/PlacePanel.tsx:107
 msgid "経由地名"
 msgstr ""
 
@@ -8007,7 +7981,7 @@ msgstr ""
 
 #: src/components/admin/AccessPointsEditor.tsx:75
 #: src/components/admin/CourseAreaEditor.tsx:278
-#: src/components/admin/PlacePanel.tsx:214
+#: src/components/admin/PlacePanel.tsx:212
 #: src/components/admin/PlaceTable.tsx:139
 msgid "緯度"
 msgstr ""
@@ -8063,7 +8037,7 @@ msgstr ""
 msgid "自分の権限は変更できません。他の管理者に依頼してください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:161
+#: src/components/admin/PlacePanel.tsx:159
 #: src/components/ThemeSwitcher.tsx:30
 msgid "自動"
 msgstr ""
@@ -8230,7 +8204,7 @@ msgstr ""
 msgid "表示する"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:181
+#: src/components/admin/PlacePanel.tsx:179
 msgid "表示する写真"
 msgstr ""
 
@@ -8425,7 +8399,7 @@ msgstr ""
 msgid "設定"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:125
+#: src/components/admin/PlacePanel.tsx:123
 msgid "設定すると、標準の赤いスタンプの代わりにこの画像が表示されます。正方形・背景透過の画像を推奨します。"
 msgstr ""
 
@@ -8433,15 +8407,15 @@ msgstr ""
 msgid "設定はあとから「メニュー」の「表示設定」で変更できます。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:264
+#: src/components/admin/PlacePanel.tsx:266
 msgid "許可元・担当者"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:235
+#: src/components/admin/PlacePanel.tsx:233
 msgid "許可未確認"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:262
+#: src/components/admin/PlacePanel.tsx:264
 msgid "許可確認済み"
 msgstr ""
 
@@ -8487,7 +8461,7 @@ msgstr ""
 #: src/components/admin/HomeTextFields.tsx:22
 #: src/components/admin/HomeTextFields.tsx:36
 #: src/components/admin/InfoTip.tsx:22
-#: src/components/admin/PlacePanel.tsx:113
+#: src/components/admin/PlacePanel.tsx:111
 #: src/components/SpotText.tsx:18
 msgid "説明"
 msgstr ""
@@ -8726,15 +8700,15 @@ msgstr ""
 msgid "通信が回復すると自動で送信されます。接続が不安定な場合は30秒ごとに再試行します。"
 msgstr ""
 
-#: src/components/StampHere.tsx:181
+#: src/components/StampHere.tsx:159
 msgid "通信できないため、あとで自動送信します。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:71
 msgid "通常"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:71
 #: src/components/landing/TrailNotices.tsx:38
 msgid "通行止め"
 msgstr ""
@@ -8747,7 +8721,15 @@ msgstr ""
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返しください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:163
+#: src/components/admin/PlacePanel.tsx:255
+msgid "通行止め中で、遥拝場所が未設定のため、この場所ではスタンプできません。"
+msgstr ""
+
+#: src/components/admin/PlacePanel.tsx:255
+msgid "通行止め中で、閉鎖時のスタンプ地点が未設定のため、この場所ではスタンプできません。"
+msgstr ""
+
+#: src/components/admin/PlacePanel.tsx:161
 msgid "通過する"
 msgstr ""
 
@@ -8830,7 +8812,7 @@ msgstr ""
 msgid "達成した人の記録は残ります。スタンプは変わりません。"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:130
+#: src/app/(public)/rallies/[id]/page.tsx:128
 msgid "達成日"
 msgstr ""
 
@@ -8999,16 +8981,12 @@ msgstr ""
 msgid "閉店・撤去"
 msgstr ""
 
-#: src/app/(public)/map/page.tsx:217
+#: src/app/(public)/map/page.tsx:212
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/navigation/NavTargetPicker.tsx:76
 #: src/components/StatusWord.tsx:13
 msgid "閉鎖中"
-msgstr ""
-
-#: src/components/admin/PlacePanel.tsx:244
-msgid "閉鎖中は{stampedAt}の範囲でスタンプを獲得できます。"
 msgstr ""
 
 #: src/components/admin/WaypointTypeFields.tsx:71
@@ -9062,7 +9040,7 @@ msgstr ""
 msgid "電波が不安定なため、「{0}」のスタンプは後ほど送信します。送信時に受け付けられない場合があります。"
 msgstr ""
 
-#: src/components/StampHere.tsx:182
+#: src/components/StampHere.tsx:160
 msgid "電波が回復すると自動で送信されます。送信時に確認を行うため、スポットが閉鎖中になっている場合などは獲得できないことがあります。"
 msgstr ""
 
@@ -9084,7 +9062,7 @@ msgstr ""
 msgid "電車・バスなどで向かう"
 msgstr ""
 
-#: src/components/StopList.tsx:166
+#: src/components/StopList.tsx:165
 msgid "電車で約{minutes}分"
 msgstr ""
 
@@ -9092,7 +9070,7 @@ msgstr ""
 msgid "電車で約{n}分"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:282
+#: src/components/admin/PlacePanel.tsx:284
 msgid "非公開にする"
 msgstr ""
 
@@ -9107,8 +9085,8 @@ msgstr ""
 msgid "非表示にする"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:430
-#: src/components/navigation/NavigationHud.tsx:431
+#: src/components/navigation/NavigationHud.tsx:428
+#: src/components/navigation/NavigationHud.tsx:429
 msgid "音声案内"
 msgstr ""
 
@@ -9126,12 +9104,12 @@ msgid "順番"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:102
-#: src/components/admin/PlacePanel.tsx:316
+#: src/components/admin/PlacePanel.tsx:318
 msgid "順番を前へ"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:105
-#: src/components/admin/PlacePanel.tsx:319
+#: src/components/admin/PlacePanel.tsx:321
 msgid "順番を後ろへ"
 msgstr ""
 
@@ -9215,4 +9193,32 @@ msgstr ""
 
 #: src/app/(public)/grading/page.tsx:68
 msgid "鹿屋体育大学の山本正嘉教授らによる基準式を使用します。歩く時間、距離、登りと下りの高さから、「コース定数」という数字を出します。この数字が大きいほど体力を消耗します。"
+msgstr ""
+
+#: src/components/StampHere.tsx:146
+msgid "このスタンプだけ"
+msgstr ""
+
+#: src/components/StampHere.tsx:169
+msgid "すごい！勇敢な行者ですね！"
+msgstr ""
+
+#: src/components/SideWord.tsx:35
+msgid "スタンプは{from}でも獲得できます"
+msgstr ""
+
+#: src/components/SideWord.tsx:35
+msgid "スタンプは{from}で獲得できます"
+msgstr ""
+
+#: src/components/StampHere.tsx:143
+msgid "一緒に獲得しますか？"
+msgstr ""
+
+#: src/components/StampHere.tsx:145
+msgid "一緒に獲得する"
+msgstr ""
+
+#: src/components/admin/PlacePanel.tsx:244
+msgid "閉鎖中は{stampedAt}の範囲でスタンプを獲得できます。"
 msgstr ""

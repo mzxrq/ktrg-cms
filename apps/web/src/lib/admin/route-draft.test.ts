@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { draftFromServer, draftReducer, emptyDraft, infoPatch, initialState, isDirty, placeFromServer, previewRoute, publishBlockers, type DraftAction, type DraftState } from "./route-draft";
+import { closedUnstampable, draftFromServer, draftReducer, emptyDraft, infoPatch, initialState, isDirty, placeFromServer, previewRoute, publishBlockers, radiusEditable, type DraftAction, type DraftState } from "./route-draft";
 import { draftProblems, placeChanged, planSave, placeBody, keepLaterEdits, restoreHeld, routeBody, videoLinkLooksValid, withLegIds } from "./save-plan";
 import type { AdminRoute, AdminSpot } from "./types";
 import { estimateWalkMinutes } from "./walk-time";
@@ -175,6 +175,15 @@ describe("legs", () => {
     expect(opened.legs[0]).toMatchObject({ ride, via });
     const saved = routeBody(opened).geometry as { legs?: { ride?: unknown; via?: unknown }[] } | null;
     expect(saved?.legs?.[0]).toMatchObject({ ride, via });
+  });
+  test("a hand-drawn leg keeps its anchors and curves through saving and opening again", () => {
+    const spots = [serverSpot("s1", { lat: 34, lng: 135 }), serverSpot("s2", { lat: 34.01, lng: 135.01 })];
+    const anchors: [number, number][] = [[34.003, 135.006], [34.007, 135.004]];
+    const curves = ["auto" as const, { in: [34.006, 135.003] as [number, number], out: [34.008, 135.005] as [number, number] }];
+    const opened = draftFromServer(serverRoute({ geometry: { type: "LineString", coordinates: [[135, 34], [135.01, 34.01]], legs: [{ from: "s1", to: "s2", coordinates: [[135, 34], [135.01, 34.01]], anchors, curves }] } }), spots);
+    expect(opened.legs[0]).toMatchObject({ anchors, curves });
+    const saved = routeBody(opened).geometry as { legs?: unknown[] } | null;
+    expect(saved?.legs?.[0]).toMatchObject({ anchors, curves });
   });
 });
 
@@ -641,5 +650,25 @@ describe("the course photo's middle", () => {
     s = run(s, { type: "text", field: "photoUrl", value: "https://example.com/b.jpg" });
     expect(s.present.photoFocus).toBeNull();
     expect(routeBody(s.present)).toMatchObject({ photoFocusX: null, photoFocusY: null });
+  });
+});
+
+describe("closed waypoints", () => {
+  const base = { stampable: true, status: "open" as const, stampSpotId: null };
+
+  test("the radius is edited only while the place can be stamped and is not closed", () => {
+    expect(radiusEditable({ stampable: true, status: "open" })).toBe(true);
+    expect(radiusEditable({ stampable: true, status: "caution" })).toBe(true);
+    expect(radiusEditable({ stampable: true, status: "closed" })).toBe(false);
+    expect(radiusEditable({ stampable: true, status: "info" })).toBe(false);
+    expect(radiusEditable({ stampable: false, status: "open" })).toBe(false);
+  });
+
+  test("a closed stamp place with no stamp point is flagged; with one, or not a stamp place, it is not", () => {
+    expect(closedUnstampable({ ...base, status: "closed" })).toBe(true);
+    expect(closedUnstampable({ ...base, status: "closed", stampSpotId: "some-id" })).toBe(false);
+    expect(closedUnstampable({ ...base, status: "closed", stampable: false })).toBe(false);
+    expect(closedUnstampable(base)).toBe(false);
+    expect(closedUnstampable({ ...base, status: "info" })).toBe(false);
   });
 });
