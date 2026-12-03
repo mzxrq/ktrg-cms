@@ -27,6 +27,7 @@ import type { MapSettings } from "@/lib/map-settings";
 import { municipalityName } from "@/lib/municipalities";
 import { pickText } from "@/lib/pick-text";
 import { flyStopOf } from "@/lib/fly-along";
+import { stampAtOf } from "@/lib/stamp-point";
 import { pointsAsPlaces } from "@/lib/point-places";
 import { isGuidanceOnly, journeyOf, roleLabel, stopRoles, trailStops, walkRows } from "@/lib/route-stops";
 import type { MapPlace } from "@/lib/places";
@@ -56,6 +57,7 @@ export function buildStops(
     if (status === "closed") parts.push(labels.closed);
     // Whether the fly-along stops here, and what it shows (the admin's settings, else automatic).
     const fly = flyStopOf({ ...item, stampable: stop.type === "stamp" }, locale);
+    const stampAt = stop.type === "stamp" ? stampAtOf(stop.spot) : null;
     return [
       {
         id: item.id,
@@ -73,6 +75,7 @@ export function buildStops(
         ...(stop.type === "point" ? { noStamp: true } : {}),
         ...(roles.has(item.id) ? { role: roles.get(item.id) } : {}),
         ...(fly ? { fly } : {}),
+        ...(stampAt ? { stampAt } : {}),
       },
     ];
   });
