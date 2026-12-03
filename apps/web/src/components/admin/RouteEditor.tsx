@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { useErrorMessages } from "@/components/useErrorMessages";
-import { CheckIcon, DocumentIcon, ListIcon, MapIcon, PinIcon } from "@/components/admin/admin-icons";
+import { CheckIcon, DocumentIcon, EyeIcon, ListIcon, MapIcon, PinIcon } from "@/components/admin/admin-icons";
 import { api } from "@/lib/api";
 import { outcome } from "@/lib/admin/admin-client";
 import { checklist, factsFromDraft, progress, type EditorTab } from "@/lib/admin/checklist";
@@ -145,7 +145,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
         </p>
         <SaveButton d={d} />
         {/* The tabs stay in the bar, so another part of the course is one click away however far down the page is. */}
-        <div className="order-last flex basis-full items-center gap-3">
+        <div className="order-last flex min-w-0 basis-full items-center gap-3">
           <nav aria-label={t`編集タブ`} className={`${adminTabRow} min-w-0 flex-1`} role="tablist">
             {TABS.map((id) => (
               <button
@@ -165,7 +165,9 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             ))}
           </nav>
           {section !== "map" ? (
-            <button type="button" aria-pressed={preview} onClick={() => setPreview(!preview)} className={`tap-target shrink-0 rounded-full border px-5 text-lg font-bold ${preview ? "border-ink bg-ink text-paper" : "border-line"}`}>
+            // Looks like the tabs beside it (same size, underlined when on), though it is a switch, not a tab.
+            <button type="button" aria-pressed={preview} onClick={() => setPreview(!preview)} className={adminTab(preview)}>
+              <EyeIcon />
               {t`プレビュー`}
             </button>
           ) : null}
@@ -197,6 +199,10 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                       </select>
                     </Field>
                   </div>
+                  {/* A test course on the live site: visitors never see it or its places; admins see, walk and stamp it. */}
+                  <Check id="route-admin-only" checked={draft.adminOnly} onChange={(value) => dispatch({ type: "adminOnly", value })}>
+                    {t`管理者だけに表示`}
+                  </Check>
                 </Section>
 
                 <Section title={t`距離・時間・難易度`}>
@@ -297,6 +303,9 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                   <AccessPointsEditor value={draft.accessPoints} onChange={(value) => dispatch({ type: "accessPoints", value })} />
                   <MultilingualField id="route-access" field="access" translations={draft.translations} onTranslations={(v) => dispatch({ type: "translations", value: v })} label={t`アクセス・交通の補足`} ja={draft.accessJa} en={draft.accessEn} onJa={text("accessJa")} onEn={text("accessEn")} long="short" />
                   <p className="text-base text-muted">{t`上の一覧に収まらないアクセス情報（乗り換え、時刻、帰路の案内など）を自由に記入できます。`}</p>
+                </Section>
+                <Section title={t`アドバイス`}>
+                  <MultilingualField id="route-advice" field="advice" translations={draft.translations} onTranslations={(v) => dispatch({ type: "translations", value: v })} label={t`アドバイス`} ja={draft.adviceJa} en={draft.adviceEn} onJa={text("adviceJa")} onEn={text("adviceEn")} long="short" />
                 </Section>
                 <Section title={t`出典`}>
                   <MultilingualField id="route-source" field="source" translations={draft.translations} onTranslations={(v) => dispatch({ type: "translations", value: v })} label={t`出典`} ja={draft.sourceJa} en={draft.sourceEn} onJa={text("sourceJa")} onEn={text("sourceEn")} long="short" />

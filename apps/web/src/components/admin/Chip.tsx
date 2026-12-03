@@ -12,10 +12,11 @@ const TONES: Record<Tone, { box: string; mark: ReactNode }> = {
   info: { box: "border-accent bg-paper", mark: null },
 };
 
-export function Chip({ tone = "neutral", children }: { tone?: Tone; children: string }) {
+export function Chip({ tone = "neutral", wrap = false, children }: { tone?: Tone; /** A sentence-length chip may wrap on a narrow screen; a short state stays on one line. */ wrap?: boolean; children: string }) {
   const { box, mark } = TONES[tone];
+  const shape = wrap ? "max-w-full rounded-2xl [overflow-wrap:anywhere]" : "whitespace-nowrap rounded-full";
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 px-3 py-0.5 text-base font-bold text-ink ${box}`}>
+    <span className={`inline-flex items-center gap-1 ${shape} border-2 px-3 py-0.5 text-base font-bold text-ink ${box}`}>
       {mark}
       {children}
     </span>

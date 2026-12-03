@@ -103,6 +103,8 @@ export interface PublicRoute {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   sourceJa: string | null;
   sourceEn: string | null;
   photoUrl: string | null;
@@ -113,6 +115,8 @@ export interface PublicRoute {
   photoFocusX: number | null;
   photoFocusY: number | null;
   sortOrder: number;
+  /** Only admins are ever sent such a course (a test course on the live site). */
+  adminOnly: boolean;
   /** "soon" until at least one place is published. */
   status: "ready" | "soon";
   publishedSpotCount: number;
@@ -169,6 +173,8 @@ const NOT_YET_PUBLIC: Partial<PublicRoute> = {
   historyEn: null,
   accessJa: null,
   accessEn: null,
+  adviceJa: null,
+  adviceEn: null,
   sourceJa: null,
   sourceEn: null,
 };
@@ -204,6 +210,8 @@ function toPublicRoute(r: RouteRow, publishedSpotCount: number, withLine: boolea
     historyEn: r.historyEn,
     accessJa: r.accessJa,
     accessEn: r.accessEn,
+    adviceJa: r.adviceJa,
+    adviceEn: r.adviceEn,
     sourceJa: r.sourceJa,
     sourceEn: r.sourceEn,
     photoUrl: r.photoUrl,
@@ -213,6 +221,7 @@ function toPublicRoute(r: RouteRow, publishedSpotCount: number, withLine: boolea
     photoFocusX: r.photoFocusX,
     photoFocusY: r.photoFocusY,
     sortOrder: r.sortOrder,
+    adminOnly: r.adminOnly,
     status: publishedSpotCount > 0 ? "ready" : "soon",
     publishedSpotCount,
     sketch: shown ? sketchOf(shown) : null,
@@ -328,10 +337,12 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
   // `publicRoutesTtlMs`, so a change shows up there after at most that long; precompute sketch/bounds columns if it must be instant.
   let routesCache: { at: number; value: Promise<PublicRoute[]> } | null = null;
   // The status poll reads every published place, so it shares the same short per-process cache.
-  const listStatuses = () =>
-    store.listPublishedSpots().then((rows) =>
-      rows.map((s) => ({ id: s.id, status: s.status, statusNoteJa: s.statusNoteJa, statusNoteEn: s.statusNoteEn, statusUpdatedAt: s.statusUpdatedAt })),
+  const listStatuses = async (preview = false) => {
+    const hidden = preview ? new Set<string>() : await store.adminOnlyRouteIds();
+    return store.listPublishedSpots().then((rows) =>
+      rows.filter((s) => !hidden.has(s.routeId)).map((s) => ({ id: s.id, status: s.status, statusNoteJa: s.statusNoteJa, statusNoteEn: s.statusNoteEn, statusUpdatedAt: s.statusUpdatedAt })),
     );
+  };
   let statusCache: { at: number; value: ReturnType<typeof listStatuses> } | null = null;
   const photoHosts = withWikimedia(deps.photoHosts ?? []);
 
@@ -343,7 +354,7 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       if (!n) return bad("validation_failed");
       out.nameJa = n;
     }
-    for (const k of ["nameEn", "descriptionJa", "descriptionEn", "difficulty", "nameKana", "historyJa", "historyEn", "accessJa", "accessEn", "sourceJa", "sourceEn", "photoCredit", "photoNameJa", "photoNameEn"] as const) {
+    for (const k of ["nameEn", "descriptionJa", "descriptionEn", "difficulty", "nameKana", "historyJa", "historyEn", "accessJa", "accessEn", "adviceJa", "adviceEn", "sourceJa", "sourceEn", "photoCredit", "photoNameJa", "photoNameEn"] as const) {
       const v = text(input[k]);
       if (v !== undefined) out[k] = v;
     }
@@ -391,6 +402,7 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       out.videoUrl = v;
     }
     if (input.videoSubtitles !== undefined) out.videoSubtitles = input.videoSubtitles;
+    if (input.adminOnly !== undefined) out.adminOnly = input.adminOnly;
     if (input.videoUrlEn !== undefined) {
       const v = text(input.videoUrlEn);
       if (v && !isAllowedVideoUrl(v, photoHosts)) return bad("invalid_video_url");
@@ -659,11 +671,19 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
     },
 
     // ---- public --------------------------------------------------------------------------
-    /** All routes, ready or coming soon, in walking order. */
-    publicRoutes(): Promise<PublicRoute[]> {
+    /** The admin-only courses: everything public leaves them (and the places whose home course they are) out. */
+    adminOnlyRouteIds: () => store.adminOnlyRouteIds(),
+
+    /**
+     * All routes, ready or coming soon, in walking order. Admin-only courses only with `preview` (an admin asking); that
+     * answer is never kept here, so the shared copy never holds one.
+     */
+    publicRoutes(preview = false): Promise<PublicRoute[]> {
+      const all = () => store.listRoutes().then((rows) => rows.filter((r) => preview || !r.adminOnly).map((r) => toPublicRoute(r, r.publishedSpotCount, false)));
+      if (preview) return all();
       const ttl = deps.publicRoutesTtlMs ?? 0;
       if (ttl > 0 && routesCache && Date.now() - routesCache.at < ttl) return routesCache.value;
-      const value = store.listRoutes().then((rows) => rows.map((r) => toPublicRoute(r, r.publishedSpotCount, false)));
+      const value = all();
       if (ttl > 0) {
         routesCache = { at: Date.now(), value };
         value.catch(() => (routesCache = null)); // never keep a failure
@@ -672,10 +692,12 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
     },
 
     /** The route, its published stamp places, and its published navigation points (turns, toilets, danger ...). */
-    async publicRoute(id: string): Promise<{ route: PublicRoute; spots: PublicSpot[]; points: PublicSpot[] } | null> {
+    async publicRoute(id: string, preview = false): Promise<{ route: PublicRoute; spots: PublicSpot[]; points: PublicSpot[] } | null> {
       const found = await store.getRoute(id);
-      if (!found) return null;
-      const published = withShared(found.spots, found.shared).filter((s) => s.published);
+      if (!found || (found.route.adminOnly && !preview)) return null;
+      // A place lent by an admin-only course stays hidden on this one too (read only when the course borrows places).
+      const hidden = !preview && found.shared.length > 0 ? await store.adminOnlyRouteIds() : new Set<string>();
+      const published = withShared(found.spots, found.shared).filter((s) => s.published && !hidden.has(s.routeId));
       const stamps = published.filter((s) => s.stampable);
       const points = published.filter((s) => !s.stampable);
       // A side trip is shown only once the place it leads to is published, like the place itself.
@@ -687,7 +709,8 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
     },
 
     /** Status of every published place, nothing else: small enough to poll every minute. */
-    async publicSpotStatuses() {
+    async publicSpotStatuses(preview = false) {
+      if (preview) return listStatuses(true);
       const ttl = deps.publicRoutesTtlMs ?? 0;
       if (ttl > 0 && statusCache && Date.now() - statusCache.at < ttl) return statusCache.value;
       const value = listStatuses();
@@ -699,9 +722,10 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
     },
 
     /** A draft place looks like a missing one. */
-    async publicSpot(id: string): Promise<PublicSpot | null> {
+    async publicSpot(id: string, preview = false): Promise<PublicSpot | null> {
       const s = await store.getSpot(id);
       if (!s || !s.published) return null;
+      if (!preview && (await store.adminOnlyRouteIds()).has(s.routeId)) return null;
       const from = s.stampSpotId ? await store.getSpot(s.stampSpotId) : null;
       // Only a waypoint can have places stamped at it; one more read for those (same course, see stampFromOk).
       const course = s.stampSpotId ? null : await store.getRoute(s.routeId);

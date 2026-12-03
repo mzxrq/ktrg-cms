@@ -9,7 +9,7 @@ import { demSourceId, hillshadeLayer, mapStyle, terrainLayerId } from "./map";
 export const largeStylePath = "/map-style/large";
 export const paleShadeStylePath = "/map-style/pale-shade";
 
-type StyleUrlSettings = Pick<MapSettings, "terrain" | "terrainOpacity" | "labelScale" | "iconScale" | "lineScale" | "shadeShadow" | "shadeHighlight" | "shadeDirection"> & { base?: MapSettings["base"] };
+type StyleUrlSettings = Pick<MapSettings, "terrain" | "terrainOpacity" | "labelScale" | "iconScale" | "lineScale" | "shadeShadow" | "shadeHighlight" | "shadeAccent" | "shadeDirection"> & { base?: MapSettings["base"] };
 
 /** The address a map loads its style from. `terrainOn` is only for the settings preview, where the terrain can be shown at once. */
 export function largeStyleUrl(settings: StyleUrlSettings, terrainOn = false): string {
@@ -21,6 +21,7 @@ export function largeStyleUrl(settings: StyleUrlSettings, terrainOn = false): st
   if (!paleShade && settings.lineScale !== 1) q.set("ws", String(settings.lineScale));
   if (settings.shadeShadow !== defaultMapSettings.shadeShadow) q.set("sh", settings.shadeShadow.slice(1));
   if (settings.shadeHighlight !== defaultMapSettings.shadeHighlight) q.set("hl", settings.shadeHighlight.slice(1));
+  if (settings.shadeAccent !== defaultMapSettings.shadeAccent) q.set("ac", settings.shadeAccent.slice(1));
   if (settings.shadeDirection !== defaultMapSettings.shadeDirection) q.set("dir", String(settings.shadeDirection));
   if (terrainOn) q.set("on", "1");
   return `${paleShade ? paleShadeStylePath : largeStylePath}?${q}`;
@@ -49,7 +50,7 @@ export const shadeLayerId = "gsi-shade";
  */
 export function composeLargeStyle(
   base: StyleSpecification,
-  opts: { origin: string; terrain: MapSettings["terrain"]; terrainOpacity: number; terrainOn: boolean; labelScale?: number; iconScale?: number; lineScale?: number; shade?: boolean } & Partial<Pick<MapSettings, "shadeShadow" | "shadeHighlight" | "shadeDirection">>,
+  opts: { origin: string; terrain: MapSettings["terrain"]; terrainOpacity: number; terrainOn: boolean; labelScale?: number; iconScale?: number; lineScale?: number; shade?: boolean } & Partial<Pick<MapSettings, "shadeShadow" | "shadeHighlight" | "shadeAccent" | "shadeDirection">>,
 ): StyleSpecification {
   const look = { ...defaultMapSettings, ...Object.fromEntries(Object.entries(opts).filter(([, v]) => v !== undefined)), terrain: opts.terrain, terrainOpacity: opts.terrainOpacity } as MapSettings;
   const raster = mapStyle(look);

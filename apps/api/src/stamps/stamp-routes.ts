@@ -34,14 +34,15 @@ export function stampRoutes(getServices: () => StampServices, opts: RouteOptions
     .use(plugins)
     .post(
       "/",
-      async ({ user, body, set }) => {
-        const r = await svc().collect(user.id, body);
+      async ({ user, body, set, preview }) => {
+        const r = await svc().collect(user.id, body, preview);
         if (!r.ok) return fail(set, statusOf(r.reason), r.reason);
         const { createdAt, ...rest } = r.value;
         return { ok: true as const, stamp: { ...rest, createdAt: createdAt.toISOString() } };
       },
       {
         auth: "stamp.create",
+        preview: true,
         rateLimit: { stampUser: "user.id" },
         body: t.Object({
           spotId: t.String({ format: "uuid" }),

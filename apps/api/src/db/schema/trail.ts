@@ -126,6 +126,9 @@ export const routes = pgTable(
     photoFocusX: smallint("photo_focus_x"),
     photoFocusY: smallint("photo_focus_y"),
     sortOrder: integer("sort_order").notNull().default(0),
+    // A course for testing on the live site: only admins see it, walk it and stamp on it; to everyone else it and the
+    // places whose home course it is do not exist (2026-12-03, user).
+    adminOnly: boolean("admin_only").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -419,6 +422,8 @@ export const routeTranslations = pgTable(
     // The story of the route, and how to get there and back.
     history: text("history"),
     access: text("access"),
+    // Tips for walking it (the pamphlet's アドバイス): shoes, which signposts to watch, how often the bus runs.
+    advice: text("advice"),
     // Where the words come from (出典), in this language.
     source: text("source"),
     // The video for this language (YouTube / an uploaded file). The Japanese video stays in routes.video_url; the English site shows this one when the English row has it, and the Japanese video otherwise.

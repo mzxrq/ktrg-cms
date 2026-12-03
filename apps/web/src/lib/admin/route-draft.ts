@@ -92,6 +92,8 @@ export interface RouteDraft {
   historyEn: string;
   accessJa: string;
   accessEn: string;
+  adviceJa: string;
+  adviceEn: string;
   /** The other content languages ({ de: { name } }). */
   translations: Translations;
   photoUrl: string;
@@ -133,6 +135,8 @@ export interface RouteDraft {
   videoSubtitlesEn: boolean;
   /** Subtitles were uploaded for the video. */
   videoSubtitles: boolean;
+  /** Only admins see the course and its places (a test course on the live site). */
+  adminOnly: boolean;
   /** The whole line: the legs joined in order. Only a track imported before there are two stops to cut it at is held here alone. */
   line: LngLatEle[];
   /** The line cut into one leg for each pair of stops; redrawing a leg leaves the others alone (see legs.ts). */
@@ -146,9 +150,9 @@ export interface RouteDraft {
 
 export const emptyDraft = (): RouteDraft => ({
   id: null, updatedAt: null, nameJa: "", nameEn: "", descriptionJa: "", descriptionEn: "", historyJa: "", historyEn: "",
-  accessJa: "", accessEn: "", translations: {}, photoUrl: "", photoCredit: "", photoNameJa: "", photoNameEn: "", photoFocus: null, sourceJa: "", sourceEn: "", prefecture: null, walkStyle: null, municipalities: [],
+  accessJa: "", accessEn: "", adviceJa: "", adviceEn: "", translations: {}, photoUrl: "", photoCredit: "", photoNameJa: "", photoNameEn: "", photoFocus: null, sourceJa: "", sourceEn: "", prefecture: null, walkStyle: null, municipalities: [],
   distanceKm: null, distanceManual: false, elevationGainM: null, climbManual: false, expectedTimeMin: null, timeManual: false,
-  difficulty: "", nameKana: "", accessPoints: [], farDistanceM: null, area: null, physicalLevel: null, technicalLevel: null, videoUrl: "", videoUrlEn: "", videoSubtitlesEn: false, videoSubtitles: false, line: [], legs: [], lineVerified: false, lineSource: "", places: [],
+  difficulty: "", nameKana: "", accessPoints: [], farDistanceM: null, area: null, physicalLevel: null, technicalLevel: null, videoUrl: "", videoUrlEn: "", videoSubtitlesEn: false, videoSubtitles: false, adminOnly: false, line: [], legs: [], lineVerified: false, lineSource: "", places: [],
 });
 
 const s = (v: string | null | undefined) => v ?? "";
@@ -195,7 +199,7 @@ export function draftFromServer(route: AdminRoute, spots: AdminSpot[]): RouteDra
   return {
     id: route.id, updatedAt: route.updatedAt, nameJa: route.nameJa, nameEn: s(route.nameEn), descriptionJa: s(route.descriptionJa),
     descriptionEn: s(route.descriptionEn), historyJa: s(route.historyJa), historyEn: s(route.historyEn),
-    accessJa: s(route.accessJa), accessEn: s(route.accessEn), translations: route.translations ?? {}, photoUrl: s(route.photoUrl),
+    accessJa: s(route.accessJa), accessEn: s(route.accessEn), adviceJa: s(route.adviceJa), adviceEn: s(route.adviceEn), translations: route.translations ?? {}, photoUrl: s(route.photoUrl),
     photoCredit: s(route.photoCredit), photoNameJa: s(route.photoNameJa), photoNameEn: s(route.photoNameEn), sourceJa: s(route.sourceJa), sourceEn: s(route.sourceEn),
     photoFocus: route.photoFocusX != null && route.photoFocusY != null ? { x: route.photoFocusX, y: route.photoFocusY } : null,
     prefecture: route.prefecture, walkStyle: route.walkStyle, municipalities: [...route.municipalities],
@@ -207,7 +211,7 @@ export function draftFromServer(route: AdminRoute, spots: AdminSpot[]): RouteDra
     expectedTimeMin: route.expectedTimeMin,
     // A saved time that is not what the distance and climb give was typed by hand.
     timeManual: route.expectedTimeMin !== null && route.expectedTimeMin !== estimateWalkMinutes(route.distanceKm, route.elevationGainM),
-    difficulty: s(route.difficulty), nameKana: s(route.nameKana), accessPoints: route.accessPoints ?? [], farDistanceM: route.farDistanceM ?? null, area: route.area ?? null, physicalLevel: route.physicalLevel, technicalLevel: route.technicalLevel, videoUrl: s(route.videoUrl), videoUrlEn: s(route.videoUrlEn), videoSubtitlesEn: route.videoSubtitlesEn === true, videoSubtitles: route.videoSubtitles === true,
+    difficulty: s(route.difficulty), nameKana: s(route.nameKana), accessPoints: route.accessPoints ?? [], farDistanceM: route.farDistanceM ?? null, area: route.area ?? null, physicalLevel: route.physicalLevel, technicalLevel: route.technicalLevel, videoUrl: s(route.videoUrl), videoUrlEn: s(route.videoUrlEn), videoSubtitlesEn: route.videoSubtitlesEn === true, videoSubtitles: route.videoSubtitles === true, adminOnly: route.adminOnly === true,
     line: legs.length > 0 ? joinLegs(pathStops(places), legs).line : line, legs, lineVerified: route.lineVerified, lineSource: s(route.lineSource),
     places,
   };
@@ -244,6 +248,8 @@ export type TextField =
   | "historyEn"
   | "accessJa"
   | "accessEn"
+  | "adviceJa"
+  | "adviceEn"
   | "photoUrl"
   | "photoCredit"
   | "photoNameJa"
@@ -274,6 +280,7 @@ export type DraftAction =
   | { type: "time"; value: number | null }
   | { type: "lineVerified"; value: boolean }
   | { type: "videoSubtitles"; value: boolean }
+  | { type: "adminOnly"; value: boolean }
   | { type: "videoSubtitlesEn"; value: boolean }
   /** A whole line (an imported track): cut into legs at the stops when there are two or more. */
   | { type: "line"; points: LngLatEle[] }
@@ -384,6 +391,8 @@ function apply(d: RouteDraft, a: DraftAction): RouteDraft {
       // Another video has no subtitles until they are uploaded for it.
       // A new photo starts from its own middle.
       return { ...d, [a.field]: a.value, ...(a.field === "videoUrl" && a.value !== d.videoUrl ? { videoSubtitles: false } : {}), ...(a.field === "videoUrlEn" && a.value !== d.videoUrlEn ? { videoSubtitlesEn: false } : {}), ...(a.field === "photoUrl" && a.value !== d.photoUrl ? { photoFocus: null } : {}) };
+    case "adminOnly":
+      return { ...d, adminOnly: a.value };
     case "videoSubtitles":
       return { ...d, videoSubtitles: a.value };
     case "videoSubtitlesEn":
@@ -692,6 +701,8 @@ export function previewRoute(d: RouteDraft, order: number): RouteDetail {
     historyEn: nz(d.historyEn),
     accessJa: nz(d.accessJa),
     accessEn: nz(d.accessEn),
+    adviceJa: nz(d.adviceJa),
+    adviceEn: nz(d.adviceEn),
     sourceJa: nz(d.sourceJa),
     sourceEn: nz(d.sourceEn),
     spots: stamps.map((p) => ({
@@ -718,6 +729,7 @@ export function previewRoute(d: RouteDraft, order: number): RouteDetail {
     videoUrlEn: nz(d.videoUrlEn),
     videoSubtitlesEn: d.videoSubtitlesEn,
     videoSubtitles: d.videoSubtitles,
+    adminOnly: d.adminOnly,
     photoUrl: nz(d.photoUrl),
     photoCredit: nz(d.photoCredit),
     photoFocus: d.photoFocus,

@@ -9,6 +9,7 @@ import { municipalityName } from "@/lib/municipalities";
 import { buildStops, type NodeState, type Stop } from "@/lib/ribbon";
 import { PinIcon, StampIcon } from "./icons";
 import { NameRuby } from "@/components/Ruby";
+import { AdminOnlyBadge } from "@/components/AdminOnlyBadge";
 import { PrefectureIcon } from "./PrefectureIcon";
 import { PlaceLine } from "./PlaceLine";
 import { PrefectureName } from "./PrefectureName";
@@ -49,6 +50,11 @@ function RouteRow({ route, state, locale }: { route: RouteSummary; state: NodeSt
             <NameRuby title={name} reading={route.nameKana} />
           </span>
         </span>
+        {route.adminOnly ? (
+          <span className="mt-2 block">
+            <AdminOnlyBadge />
+          </span>
+        ) : null}
         {route.prefecture || place ? (
           <span className="mt-2 flex items-start gap-1.5 text-lg leading-snug text-muted">
             <span aria-hidden="true" className="mt-0.5 shrink-0 text-brand [&_svg]:size-5">

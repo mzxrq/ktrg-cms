@@ -17,7 +17,7 @@ const base = {
 test("淡色地図+陰影 is its own address, without 大きい文字's sizes, with the hillshade's colours only when changed", () => {
   const pale = { ...defaultMapSettings, base: "paleShade" as const, labelScale: 1.5 };
   expect(mapStyleSource(pale)).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5&on=1"); // terrain shown from the start
-  expect(largeStyleUrl({ ...pale, shadeShadow: "#112233", shadeDirection: 90 })).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5&sh=112233&dir=90");
+  expect(largeStyleUrl({ ...pale, shadeShadow: "#112233", shadeAccent: "#445566", shadeDirection: 90 })).toBe("/map-style/pale-shade?terrain=hillshade&opacity=0.5&sh=112233&ac=445566&dir=90");
 });
 
 test("the always-on shade sits under the labels next to the terrain layer, and brings the elevation tiles even with relief", () => {

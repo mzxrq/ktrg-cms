@@ -47,10 +47,13 @@ export interface AdminRoute {
   videoUrlEn: string | null;
   videoSubtitlesEn: boolean;
   videoSubtitles: boolean;
+  adminOnly?: boolean;
   historyJa: string | null;
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   /** Where the words come from (出典); may hold links. */
   sourceJa?: string | null;
   sourceEn?: string | null;

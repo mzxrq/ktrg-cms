@@ -19,7 +19,7 @@ test("the course title is Mincho in the readable red and keeps its furigana", ()
 test("every group title on the course page has the brand bar", () => {
   const v = view();
   const folds = [...v.matchAll(/<Fold[^>]*title=\{<span className="([^"]*)">/g)].map((m) => m[1]);
-  expect(folds.length).toBe(5);
+  expect(folds.length).toBe(6);
   for (const c of folds) expect(c).toBe("border-l-4 border-brand pl-3 font-serif text-accent");
   expect(v).not.toMatch(/<Fold[^>]*title=\{<Trans>/);
   expect(v).toContain(`<h2 className="${GROUP_TITLE}">`);

@@ -43,10 +43,10 @@ describe("site settings", () => {
   });
 
   test("淡色地図+陰影 is a base map; the hillshade takes #rrggbb colours and a whole degree from 0 to 359, all optional", () => {
-    const shade = { ...style, base: "paleShade", shadeShadow: "#5b4636", shadeHighlight: "#FFFAF0", shadeDirection: 315 };
+    const shade = { ...style, base: "paleShade", shadeShadow: "#5b4636", shadeHighlight: "#FFFAF0", shadeAccent: "#5B4636", shadeDirection: 315 };
     expect(Value.Check(MAP_STYLE, shade)).toBe(true);
     expect(Value.Check(MAP_STYLE, style)).toBe(true); // a value saved before these existed
-    for (const bad of [{ shadeShadow: "red" }, { shadeShadow: "#12345" }, { shadeHighlight: "#5b4636; x" }, { shadeDirection: 360 }, { shadeDirection: 12.5 }]) {
+    for (const bad of [{ shadeShadow: "red" }, { shadeShadow: "#12345" }, { shadeHighlight: "#5b4636; x" }, { shadeAccent: "green" }, { shadeDirection: 360 }, { shadeDirection: 12.5 }]) {
       expect(Value.Check(MAP_STYLE, { ...shade, ...bad })).toBe(false);
     }
   });

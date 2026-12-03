@@ -38,6 +38,8 @@ export interface RouteSummary {
   order: number;
   /** "soon" = no published spots yet: shown as 準備中. */
   status: "ready" | "soon";
+  /** A test course only admins can see: they get a badge saying so. */
+  adminOnly?: boolean;
   nameJa: string;
   nameEn: string | null;
   prefecture: Prefecture | null;
@@ -156,6 +158,8 @@ export interface RouteDetail extends RouteSummary {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   /** Where the words come from (出典); may hold links. */
   sourceJa?: string | null;
   sourceEn?: string | null;
@@ -283,6 +287,7 @@ function toSummary(r: RouteDetail): RouteSummary {
     id: r.id,
     order: r.order,
     status: r.status,
+    adminOnly: r.adminOnly,
     nameJa: r.nameJa,
     nameEn: r.nameEn,
     prefecture: r.prefecture,

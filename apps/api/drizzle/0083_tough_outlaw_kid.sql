@@ -1,0 +1,1 @@
+ALTER TABLE "route_translations" ADD COLUMN "advice" text;

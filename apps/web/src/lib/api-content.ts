@@ -33,6 +33,7 @@ export function routeSummaryFromApi(r: PublicRoute, order: number, stampedCount 
     id: r.id,
     order,
     status: r.status,
+    adminOnly: r.adminOnly === true,
     nameJa: r.nameJa,
     nameEn: r.nameEn,
     prefecture: prefectureOf(r.prefecture),
@@ -168,6 +169,8 @@ export function routeDetailFromApi(
     historyEn: r.historyEn,
     accessJa: r.accessJa,
     accessEn: r.accessEn,
+    adviceJa: r.adviceJa ?? null,
+    adviceEn: r.adviceEn ?? null,
     sourceJa: r.sourceJa ?? null,
     sourceEn: r.sourceEn ?? null,
     spots: spots.map((s) => {
@@ -230,11 +233,28 @@ export function isEmptyRoute(r: Pick<PublicRoute, "bounds" | "publishedSpotCount
 const PUBLIC_REVALIDATE_S = 30;
 const origin = () => process.env.API_ORIGIN ?? "http://localhost:3001";
 
+/**
+ * An admin's cookie, or null. An admin may also be sent admin-only courses (test courses on the live site; the API decides
+ * from the cookie), so their questions go with the cookie and the answers are never kept for anyone else.
+ */
+async function adminCookie(): Promise<string | null> {
+  try {
+    const { getViewer } = await import("./viewer"); // loaded here: the pure helpers above are also used by tests
+    if ((await getViewer()).role !== "admin") return null;
+    const { headers } = await import("next/headers");
+    return (await headers()).get("cookie");
+  } catch {
+    return null; // outside a request (a build): the public answer
+  }
+}
+
 async function getJson(path: string): Promise<{ status: number; body: unknown } | null> {
   try {
+    const cookie = await adminCookie();
     // Public content is the same for everyone, so Next keeps the answer for a while: opening a tab or switching language
     // then costs no trip to the API. An edit in the admin reaches visitors within this time (plus the API's own 10 s).
-    const res = await fetch(`${origin()}/api/v1${path}`, { next: { revalidate: PUBLIC_REVALIDATE_S }, signal: AbortSignal.timeout(3000) });
+    const how: RequestInit = cookie ? { headers: { cookie }, cache: "no-store" } : { next: { revalidate: PUBLIC_REVALIDATE_S } };
+    const res = await fetch(`${origin()}/api/v1${path}`, { ...how, signal: AbortSignal.timeout(3000) });
     return { status: res.status, body: await readJson(res) };
   } catch {
     return null; // the API is not reachable: the caller shows an empty state, never a crash

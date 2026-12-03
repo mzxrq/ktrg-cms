@@ -58,6 +58,15 @@ async function setup() {
   return { call, cookies, stamp, answer, mem, audit };
 }
 
+describe("a place on an admin-only course", () => {
+  test("a participant is told it is not there and gets no stamp; an admin can stamp it", async () => {
+    const { stamp, cookies, answer, mem } = await setup();
+    mem.spots.set(SPOT_ID, spot({ adminOnly: true }));
+    expect(await answer(await stamp(cookies.alice))).toEqual([404, "not_found"]);
+    expect((await stamp(cookies.admin)).status).toBe(200);
+  });
+});
+
 describe("a stamp queued offline and uploaded later", () => {
   const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
   const H = 60 * 60 * 1000;

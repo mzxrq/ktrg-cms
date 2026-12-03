@@ -73,7 +73,7 @@ export function MapStylePreview({ settings, entries = null }: { settings: MapSet
       if (settings.base === "large" && entries) {
         const { default: std } = await import("@/lib/map-style/gsi-std.json");
         const base = applyEntries(std as unknown as { layers: StdLayer[] }, entries).style;
-        if (alive) mapRef.current?.setStyle(composeLargeStyle(base as never, { origin: location.origin, terrain: settings.terrain, terrainOpacity: settings.terrainOpacity, terrainOn: terrain, labelScale: settings.labelScale, iconScale: settings.iconScale, lineScale: settings.lineScale, shadeShadow: settings.shadeShadow, shadeHighlight: settings.shadeHighlight, shadeDirection: settings.shadeDirection }));
+        if (alive) mapRef.current?.setStyle(composeLargeStyle(base as never, { origin: location.origin, terrain: settings.terrain, terrainOpacity: settings.terrainOpacity, terrainOn: terrain, labelScale: settings.labelScale, iconScale: settings.iconScale, lineScale: settings.lineScale, shadeShadow: settings.shadeShadow, shadeHighlight: settings.shadeHighlight, shadeAccent: settings.shadeAccent, shadeDirection: settings.shadeDirection }));
       } else if (alive) mapRef.current?.setStyle(withTerrain(settings, terrain));
     }, 250);
     return () => {

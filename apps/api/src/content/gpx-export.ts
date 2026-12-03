@@ -46,14 +46,14 @@ export function gpxExportRoutes(getServices: () => ContentServices, opts: RouteO
   const { plugins } = routeKit(getServices, opts);
   return new Elysia({ detail: { tags: ["Content"] } }).use(plugins).get(
     "/routes/:id/gpx",
-    async ({ params, set }) => {
-      const found = await getServices().content.publicRoute(params.id);
+    async ({ params, set, preview }) => {
+      const found = await getServices().content.publicRoute(params.id, preview);
       if (!found?.route.line) return fail(set, 404, "not_found");
       const waypoints = found.spots.flatMap((s) => (s.position ? [{ name: s.nameJa, lat: s.position.lat, lng: s.position.lng }] : []));
       return new Response(buildGpx(found.route.nameJa, found.route.line, waypoints), {
         headers: { "content-type": "application/gpx+xml; charset=utf-8", "content-disposition": `attachment; filename="${fileName(params.id)}"`, "cache-control": "private, no-store" },
       });
     },
-    { auth: "route.gpx", params: t.Object({ id: t.String({ format: "uuid" }) }) },
+    { auth: "route.gpx", preview: true, params: t.Object({ id: t.String({ format: "uuid" }) }) },
   );
 }
