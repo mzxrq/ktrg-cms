@@ -127,6 +127,8 @@ const guideClass =
 const chipClass = "inline-flex h-11 min-h-0 min-w-0 items-center justify-center gap-1.5 rounded-full border border-line bg-paper px-3 text-sm font-bold hover:bg-surface disabled:opacity-40 disabled:hover:bg-paper";
 const floatClass = "flex items-center gap-0.5 rounded-xl border border-line bg-paper/95 p-1 shadow-md backdrop-blur-sm";
 const iconBtn = "inline-flex shrink-0 whitespace-nowrap h-11 min-h-0 min-w-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-bold [&:not([aria-pressed=true])]:hover:bg-surface disabled:opacity-40 disabled:hover:bg-transparent";
+// The four tools: like iconBtn, but the name may take two lines on a narrow screen (long English names) instead of running out of its box.
+const toolBtn = "inline-flex h-11 min-h-0 min-w-0 items-center justify-start gap-1.5 rounded-xl px-2 text-left text-sm font-bold leading-tight sm:whitespace-nowrap [&>svg]:shrink-0 [&:not([aria-pressed=true])]:hover:bg-surface";
 const toolClass = "tap-target inline-flex items-center justify-center rounded-full border-2 px-3 text-base font-bold disabled:opacity-40";
 
 type Actions = {
@@ -856,7 +858,7 @@ export function MapEditor(props: MapEditorProps) {
         aria-keyshortcuts={shortcut}
         title={`${label} (${shortcut})`}
         onClick={() => actions.current.chooseTool(tool)}
-        className={`${iconBtn} justify-start px-1.5 text-xs sm:px-2 sm:text-sm ${pressed ? "bg-ink text-paper hover:bg-ink" : "text-ink"}`}
+        className={`${toolBtn} ${pressed ? "bg-ink text-paper hover:bg-ink" : "text-ink"}`}
       >
         {icon}
         <span>{label}</span>
@@ -1074,15 +1076,15 @@ export function MapEditor(props: MapEditorProps) {
         onDrop={onDrop}
       >
         <div ref={container} className="h-full w-full" />
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-2">
-          <div role="toolbar" aria-label={t`地図ツール`} className={`${floatClass} grid max-w-[calc(100%-4.5rem)] grid-cols-[repeat(2,max-content)] sm:flex sm:flex-wrap`}>
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-col items-start gap-2 [&>*]:pointer-events-auto">
+          <div role="toolbar" aria-label={t`地図ツール`} className={`${floatClass} grid max-w-full grid-cols-2 sm:flex sm:flex-wrap`}>
             {toolButton("select", t`選択・移動`, "V", <CursorIcon />)}
             {toolButton("place", t`経由地を追加`, "P", <PinIcon />)}
             {toolButton("draw", t`線を描く`, "L", <PencilIcon />)}
             {toolButton("guide", t`ガイド点`, "G", <GuideIcon />)}
           </div>
           {mode === "draw" || mode === "guide" ? (
-            <div role="group" aria-label={mode === "guide" ? t`ガイド点を追加` : t`区間を描く`} className={`${floatClass} max-w-[calc(100vw-6rem)] flex-wrap`}>
+            <div role="group" aria-label={mode === "guide" ? t`ガイド点を追加` : t`区間を描く`} className={`${floatClass} max-w-full flex-wrap`}>
               <label htmlFor="leg-pick" className="sr-only">
                 {t`描く区間`}
               </label>

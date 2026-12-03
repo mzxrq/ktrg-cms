@@ -35,7 +35,7 @@ export function RallyMemberPicker({
   const idOf = (x: AdminRallyPlace | AdminRallyCourse) => ("spotId" in x ? x.spotId : x.routeId);
   const label = new Map<string, string>(candidates.items.map((x) => [idOf(x), name(x)]));
   const allIds = candidates.items.map(idOf);
-  const box = "size-6 accent-[var(--color-brand)]";
+  const box = "size-6 shrink-0 accent-[var(--color-brand)]";
   // The number each row shows: a row joined to the one above keeps its number.
   const numbers = slotNumbers(selected, new Set(joined ?? []));
 
@@ -74,7 +74,7 @@ export function RallyMemberPicker({
                 {group.items.map((p) => (
                   <label key={p.spotId} className="tap-target flex items-center gap-3 text-lg">
                     <input type="checkbox" className={box} checked={selected.includes(p.spotId)} disabled={disabled} onChange={() => onChange(toggleMember(selected, p.spotId))} />
-                    <span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
                       {name(p)}
                       {p.published ? null : <span className="ml-2 text-base text-muted">{t`下書き`}</span>}
                     </span>
@@ -89,7 +89,7 @@ export function RallyMemberPicker({
           {candidates.items.map((c) => (
             <label key={c.routeId} className="tap-target flex items-center gap-3 text-lg">
               <input type="checkbox" className={box} checked={selected.includes(c.routeId)} disabled={disabled} onChange={() => onChange(toggleMember(selected, c.routeId))} />
-              <span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">
                 {name(c)}
                 <span className="ml-2 text-base text-muted">
                   {c.publishedStampPlaceCount === 0 ? t`公開中のスタンプの経由地なし（達成できません）` : t`スタンプの経由地 ${c.publishedStampPlaceCount}`}
@@ -112,7 +112,7 @@ export function RallyMemberPicker({
                   <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-full text-base font-bold ${isJoined ? "border-2 border-brand-strong text-ink" : "bg-brand-strong text-on-brand-strong"}`}>
                     {numbers[i]}
                   </span>
-                  <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="flex min-w-[min(12rem,100%)] flex-1 flex-col [overflow-wrap:anywhere]">
                     <span id={`rally-member-${id}`} className="text-lg">{text}</span>
                     {joined && onJoinedChange && i > 0 ? (
                       <label className="tap-target flex items-center gap-3 text-base">

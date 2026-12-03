@@ -89,13 +89,14 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
 
   // What the route still lacks: each required item is a pill of its own (the person must act on those); the nice-to-have
   // ones are folded into one pill with a count, so a route with many of them does not make a tall row.
-  const missing = (r: AdminRouteSummary) => {
+  /** The missing items as chips; on the phone list (wrap) a long one may take two lines, in the table it keeps one. */
+  const missing = (r: AdminRouteSummary, wrap = false) => {
     const open = (items.get(r.id) ?? []).filter((i) => !i.done);
     const wanted = open.filter((i) => !i.required);
     const pill = (key: string, tab: string, tone: "bad" | "neutral", text: string, title?: string) => (
       <li key={key}>
-        <Link href={`/admin/routes/${r.id}?tab=${tab}`} title={title} className="inline-flex rounded-full no-underline hover:opacity-80">
-          <Chip tone={tone}>{text}</Chip>
+        <Link href={`/admin/routes/${r.id}?tab=${tab}`} title={title} className="inline-flex max-w-full rounded-full no-underline hover:opacity-80">
+          <Chip tone={tone} wrap={wrap}>{text}</Chip>
         </Link>
       </li>
     );
@@ -244,7 +245,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
                     <span className="text-base text-muted">{t`更新 ${formatUpdated(locale, r.updatedAt)}`}</span>
                   </div>
                   <ul className="flex flex-wrap gap-1.5" aria-label={t`足りないもの`}>
-                    {missing(r)}
+                    {missing(r, true)}
                   </ul>
                   <MoveButtons name={name(r)} canEarlier={canMove && index > 0} canLater={canMove && index < routes.length - 1} onMove={(step) => void move(r.id, step)} busy={busy} />
                 </li>

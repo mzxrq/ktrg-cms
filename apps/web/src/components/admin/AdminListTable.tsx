@@ -403,7 +403,7 @@ export function AdminListTable({
           </div>
           <div className="flex flex-wrap items-center gap-3 md:hidden">
             <label className="flex items-center gap-2 text-base font-bold">
-              {t`並べかえ`}
+              <span className="shrink-0">{t`並べかえ`}</span>
               <select
                 value={sort ? `${sort.key}:${sort.dir}` : ""}
                 onChange={(e) => {
