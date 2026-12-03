@@ -7,7 +7,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { ChevronIcon, ChevronLeftIcon, CloseIcon, ExpandIcon, ListIcon, MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
 import { SampleNoticeButton } from "@/components/SampleNotice";
 import { pinPhotoSrc } from "@/lib/pin-photo";
-import type { MapPhoto } from "@/lib/map-screen";
+import { stampAreas, type MapPhoto, type MapScreenStop } from "@/lib/map-screen";
 import type { SpotStatus } from "@/lib/content";
 import {
   boundsOf,
@@ -19,6 +19,7 @@ import {
   routeLineLayers,
   sideLineCollection,
   sideLineLayers,
+  stampAreaLayers,
   showTerrain,
   terrainLayerId,
   zoomLimits,
@@ -58,6 +59,8 @@ export interface MapStop {
   sideTrip?: boolean;
   /** A place where no stamp can be collected (a toilet, a station ...): a square pin, never "next to stamp". */
   noStamp?: boolean;
+  /** Where its stamp is pressed and how far around it counts: drawn as a circle when zoomed in. */
+  stampAt?: MapScreenStop["stampAt"];
   /** Where the walk starts and ends: the pin takes the Start (blue), Goal (orange) or both colours. */
   role?: StopRole;
   /** What the place is, shown as a small picture on the pin. */
@@ -72,6 +75,7 @@ type Selection = { kind: "stop" | "place"; id: string } | null;
 
 const LINE_SOURCE = "route";
 const SIDE_SOURCE = "route-side";
+const STAMPS_SOURCE = "stamp-areas";
 // A constant, not `[]` in the parameter list: a new array each render would rebuild the map each render.
 const NO_SIDE_LINES: Position[][] = [];
 // Keep every stop clear of the buttons: zoom buttons at the top right, the chip at the top left,
@@ -216,6 +220,9 @@ export function TrailMap({
         const start = () => {
           if (started || cancelled || !map || !map.isStyleLoaded()) return;
           started = true;
+          // The stamp areas lie under the paths, so the way stays readable inside them.
+          map.addSource(STAMPS_SOURCE, { type: "geojson", data: stampAreas(stops, null) });
+          for (const layer of stampAreaLayers(STAMPS_SOURCE)) map.addLayer(layer);
           // Side trips first, so the route's own line is drawn over them.
           map.addSource(SIDE_SOURCE, { type: "geojson", data: sideLineCollection(sideLines) });
           for (const layer of sideLineLayers(SIDE_SOURCE)) map.addLayer(layer);
