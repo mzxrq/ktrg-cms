@@ -52,6 +52,8 @@ export interface AdminRoute {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   /** Where the words come from (出典); may hold links. */
   sourceJa?: string | null;
   sourceEn?: string | null;

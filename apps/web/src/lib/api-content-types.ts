@@ -37,6 +37,8 @@ export interface PublicRoute {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   sourceJa?: string | null;
   sourceEn?: string | null;
   photoUrl: string | null;

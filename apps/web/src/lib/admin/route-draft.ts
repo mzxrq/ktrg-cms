@@ -92,6 +92,8 @@ export interface RouteDraft {
   historyEn: string;
   accessJa: string;
   accessEn: string;
+  adviceJa: string;
+  adviceEn: string;
   /** The other content languages ({ de: { name } }). */
   translations: Translations;
   photoUrl: string;
@@ -148,7 +150,7 @@ export interface RouteDraft {
 
 export const emptyDraft = (): RouteDraft => ({
   id: null, updatedAt: null, nameJa: "", nameEn: "", descriptionJa: "", descriptionEn: "", historyJa: "", historyEn: "",
-  accessJa: "", accessEn: "", translations: {}, photoUrl: "", photoCredit: "", photoNameJa: "", photoNameEn: "", photoFocus: null, sourceJa: "", sourceEn: "", prefecture: null, walkStyle: null, municipalities: [],
+  accessJa: "", accessEn: "", adviceJa: "", adviceEn: "", translations: {}, photoUrl: "", photoCredit: "", photoNameJa: "", photoNameEn: "", photoFocus: null, sourceJa: "", sourceEn: "", prefecture: null, walkStyle: null, municipalities: [],
   distanceKm: null, distanceManual: false, elevationGainM: null, climbManual: false, expectedTimeMin: null, timeManual: false,
   difficulty: "", nameKana: "", accessPoints: [], farDistanceM: null, area: null, physicalLevel: null, technicalLevel: null, videoUrl: "", videoUrlEn: "", videoSubtitlesEn: false, videoSubtitles: false, adminOnly: false, line: [], legs: [], lineVerified: false, lineSource: "", places: [],
 });
@@ -197,7 +199,7 @@ export function draftFromServer(route: AdminRoute, spots: AdminSpot[]): RouteDra
   return {
     id: route.id, updatedAt: route.updatedAt, nameJa: route.nameJa, nameEn: s(route.nameEn), descriptionJa: s(route.descriptionJa),
     descriptionEn: s(route.descriptionEn), historyJa: s(route.historyJa), historyEn: s(route.historyEn),
-    accessJa: s(route.accessJa), accessEn: s(route.accessEn), translations: route.translations ?? {}, photoUrl: s(route.photoUrl),
+    accessJa: s(route.accessJa), accessEn: s(route.accessEn), adviceJa: s(route.adviceJa), adviceEn: s(route.adviceEn), translations: route.translations ?? {}, photoUrl: s(route.photoUrl),
     photoCredit: s(route.photoCredit), photoNameJa: s(route.photoNameJa), photoNameEn: s(route.photoNameEn), sourceJa: s(route.sourceJa), sourceEn: s(route.sourceEn),
     photoFocus: route.photoFocusX != null && route.photoFocusY != null ? { x: route.photoFocusX, y: route.photoFocusY } : null,
     prefecture: route.prefecture, walkStyle: route.walkStyle, municipalities: [...route.municipalities],
@@ -246,6 +248,8 @@ export type TextField =
   | "historyEn"
   | "accessJa"
   | "accessEn"
+  | "adviceJa"
+  | "adviceEn"
   | "photoUrl"
   | "photoCredit"
   | "photoNameJa"
@@ -697,6 +701,8 @@ export function previewRoute(d: RouteDraft, order: number): RouteDetail {
     historyEn: nz(d.historyEn),
     accessJa: nz(d.accessJa),
     accessEn: nz(d.accessEn),
+    adviceJa: nz(d.adviceJa),
+    adviceEn: nz(d.adviceEn),
     sourceJa: nz(d.sourceJa),
     sourceEn: nz(d.sourceEn),
     spots: stamps.map((p) => ({

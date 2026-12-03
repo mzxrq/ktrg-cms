@@ -169,6 +169,8 @@ export function routeDetailFromApi(
     historyEn: r.historyEn,
     accessJa: r.accessJa,
     accessEn: r.accessEn,
+    adviceJa: r.adviceJa ?? null,
+    adviceEn: r.adviceEn ?? null,
     sourceJa: r.sourceJa ?? null,
     sourceEn: r.sourceEn ?? null,
     spots: spots.map((s) => {

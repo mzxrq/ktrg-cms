@@ -103,6 +103,8 @@ export interface PublicRoute {
   historyEn: string | null;
   accessJa: string | null;
   accessEn: string | null;
+  adviceJa: string | null;
+  adviceEn: string | null;
   sourceJa: string | null;
   sourceEn: string | null;
   photoUrl: string | null;
@@ -171,6 +173,8 @@ const NOT_YET_PUBLIC: Partial<PublicRoute> = {
   historyEn: null,
   accessJa: null,
   accessEn: null,
+  adviceJa: null,
+  adviceEn: null,
   sourceJa: null,
   sourceEn: null,
 };
@@ -206,6 +210,8 @@ function toPublicRoute(r: RouteRow, publishedSpotCount: number, withLine: boolea
     historyEn: r.historyEn,
     accessJa: r.accessJa,
     accessEn: r.accessEn,
+    adviceJa: r.adviceJa,
+    adviceEn: r.adviceEn,
     sourceJa: r.sourceJa,
     sourceEn: r.sourceEn,
     photoUrl: r.photoUrl,
@@ -348,7 +354,7 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       if (!n) return bad("validation_failed");
       out.nameJa = n;
     }
-    for (const k of ["nameEn", "descriptionJa", "descriptionEn", "difficulty", "nameKana", "historyJa", "historyEn", "accessJa", "accessEn", "sourceJa", "sourceEn", "photoCredit", "photoNameJa", "photoNameEn"] as const) {
+    for (const k of ["nameEn", "descriptionJa", "descriptionEn", "difficulty", "nameKana", "historyJa", "historyEn", "accessJa", "accessEn", "adviceJa", "adviceEn", "sourceJa", "sourceEn", "photoCredit", "photoNameJa", "photoNameEn"] as const) {
       const v = text(input[k]);
       if (v !== undefined) out[k] = v;
     }

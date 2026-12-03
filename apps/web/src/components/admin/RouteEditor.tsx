@@ -302,6 +302,9 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                   <MultilingualField id="route-access" field="access" translations={draft.translations} onTranslations={(v) => dispatch({ type: "translations", value: v })} label={t`アクセス・交通の補足`} ja={draft.accessJa} en={draft.accessEn} onJa={text("accessJa")} onEn={text("accessEn")} long="short" />
                   <p className="text-base text-muted">{t`上の一覧に収まらないアクセス情報（乗り換え、時刻、帰路の案内など）を自由に記入できます。`}</p>
                 </Section>
+                <Section title={t`アドバイス`}>
+                  <MultilingualField id="route-advice" field="advice" translations={draft.translations} onTranslations={(v) => dispatch({ type: "translations", value: v })} label={t`アドバイス`} ja={draft.adviceJa} en={draft.adviceEn} onJa={text("adviceJa")} onEn={text("adviceEn")} long="short" />
+                </Section>
                 <Section title={t`出典`}>
                   <MultilingualField id="route-source" field="source" translations={draft.translations} onTranslations={(v) => dispatch({ type: "translations", value: v })} label={t`出典`} ja={draft.sourceJa} en={draft.sourceEn} onJa={text("sourceJa")} onEn={text("sourceEn")} long="short" />
                   <p className="text-base text-muted">{t`本文の参考資料や確認した公式サイトを記載します。コース詳細ページの下部に表示されます。`}</p>
