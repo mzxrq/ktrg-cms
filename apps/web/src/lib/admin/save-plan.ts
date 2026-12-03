@@ -45,6 +45,7 @@ export interface RouteBody {
   videoUrlEn: string | null;
   videoSubtitlesEn: boolean;
   videoSubtitles: boolean;
+  adminOnly: boolean;
   historyJa: string | null;
   historyEn: string | null;
   accessJa: string | null;
@@ -145,6 +146,7 @@ export function routeBody(d: RouteDraft): RouteBody {
     videoUrlEn: nullIfEmpty(d.videoUrlEn),
     videoSubtitlesEn: d.videoSubtitlesEn,
     videoSubtitles: d.videoSubtitles,
+    adminOnly: d.adminOnly,
     historyJa: nullIfEmpty(d.historyJa),
     historyEn: nullIfEmpty(d.historyEn),
     accessJa: nullIfEmpty(d.accessJa),

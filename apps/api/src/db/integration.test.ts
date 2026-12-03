@@ -953,6 +953,22 @@ describe.skipIf(!url)("seed on real PostgreSQL", () => {
     });
   });
 
+  test("an admin-only course: listed by the content store, and its places carry the flag to the stamp checks", async () => {
+    await inRollback(async (tx) => {
+      await seed(tx);
+      const content = createDrizzleContentStore(tx as unknown as typeof db);
+      const stampStore = createDrizzleStampStore(tx as unknown as typeof db);
+      const [route] = await tx.select().from(routes).orderBy(asc(routes.sortOrder)).limit(1);
+      const [place] = await tx.select().from(spots).where(eq(spots.routeId, route!.id)).limit(1);
+      expect(await content.adminOnlyRouteIds()).toEqual(new Set());
+      expect(await stampStore.findSpot(place!.id)).toMatchObject({ adminOnly: false });
+      await tx.update(routes).set({ adminOnly: true }).where(eq(routes.id, route!.id));
+      expect(await content.adminOnlyRouteIds()).toEqual(new Set([route!.id]));
+      expect(await stampStore.findSpot(place!.id)).toMatchObject({ adminOnly: true });
+      expect((await stampStore.findSpots([place!.id]))[0]).toMatchObject({ adminOnly: true });
+    });
+  });
+
   test("stamp store: one stamp per visitor and place, finishes saved in the same step, revoke hides it and is audited", async () => {
     await inRollback(async (tx) => {
       await seed(tx);

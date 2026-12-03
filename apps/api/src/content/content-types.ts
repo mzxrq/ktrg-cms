@@ -68,6 +68,8 @@ export interface RouteRow {
   photoFocusX: number | null;
   photoFocusY: number | null;
   sortOrder: number;
+  /** Only admins see this course and its places (a test course on the live site). */
+  adminOnly: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -172,6 +174,7 @@ export interface RouteFields {
   lineSource: string | null;
   videoUrl: string | null;
   videoSubtitles: boolean;
+  adminOnly: boolean;
   videoUrlEn: string | null;
   videoSubtitlesEn: boolean;
   historyJa: string | null;
@@ -258,6 +261,8 @@ export interface ContentStore {
   /** `sharedWith`: for each of the course's own places that is also on other courses, those courses' ids. */
   getRoute(id: string): Promise<{ route: RouteRow; spots: SpotRow[]; shared: SharedSpotRow[]; sharedWith: Record<string, string[]> } | null>;
   getSpot(id: string): Promise<SpotRow | null>;
+  /** The admin-only courses (usually none). A place whose home course is one of them is hidden with it. */
+  adminOnlyRouteIds(): Promise<Set<string>>;
   /** Every published place of every route (for the status poll). */
   listPublishedSpots(): Promise<SpotRow[]>;
   /** Waypoints (drafts too) with a position inside the box, at most `limit` (the admin's one map); `alsoOn`: the other courses holding each. */

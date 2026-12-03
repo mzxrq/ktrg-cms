@@ -18,6 +18,7 @@ import { stampAdminRoutes } from "./stamps/stamp-admin-routes";
 import { stampRoutes } from "./stamps/stamp-routes";
 import { createDrizzleStampListStore, stampList } from "./stamps/stamp-list";
 import { createDrizzleStampStore } from "./stamps/stamp-store";
+import { previewChecker } from "./auth/guards";
 import { publicContentRoutes } from "./content/public-routes";
 import { passkeyRoutes } from "./auth/passkey-routes";
 import { passwordRoutes } from "./auth/password-routes";
@@ -198,12 +199,12 @@ export function createApp(
     .use(exportRoutes(getServices, opts, EXPORT_PARTS))
     .use(adminContentRoutes(getServices, opts))
     .use(mapOverviewRoutes(getServices, opts))
-    .use(publicContentRoutes(() => getServices().content))
+    .use(publicContentRoutes(getServices, opts))
     .use(gpxExportRoutes(getServices, opts))
     .use(uploadRoutes(getServices, opts))
     .use(subtitleRoutes(getServices, opts))
     .use(rallyAdminRoutes(getServices, opts))
-    .use(rallyPublicRoutes(getServices, env.NODE_ENV === "production" ? 10_000 : 0))
+    .use(rallyPublicRoutes(getServices, env.NODE_ENV === "production" ? 10_000 : 0, previewChecker({ getSession: () => getServices().session, secureCookies: opts.secureCookies })))
     .use(stampRoutes(getServices, opts))
     .use(guestRoutes(getServices, opts))
     .use(navigationRoutes(getServices, opts))

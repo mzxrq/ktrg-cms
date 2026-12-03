@@ -197,6 +197,10 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                       </select>
                     </Field>
                   </div>
+                  {/* A test course on the live site: visitors never see it or its places; admins see, walk and stamp it. */}
+                  <Check id="route-admin-only" checked={draft.adminOnly} onChange={(value) => dispatch({ type: "adminOnly", value })}>
+                    {t`管理者だけに表示`}
+                  </Check>
                 </Section>
 
                 <Section title={t`距離・時間・難易度`}>

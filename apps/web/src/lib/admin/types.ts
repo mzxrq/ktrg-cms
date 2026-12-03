@@ -47,6 +47,7 @@ export interface AdminRoute {
   videoUrlEn: string | null;
   videoSubtitlesEn: boolean;
   videoSubtitles: boolean;
+  adminOnly?: boolean;
   historyJa: string | null;
   historyEn: string | null;
   accessJa: string | null;

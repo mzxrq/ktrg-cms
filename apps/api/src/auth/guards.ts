@@ -1,6 +1,6 @@
 import { Elysia } from "elysia";
 import type { ApiError } from "../lib/api-errors";
-import { createHttpHelpers } from "./http";
+import { createHttpHelpers, type HttpHelpers, type SetLike } from "./http";
 import { SESSION_SECURITY } from "../openapi";
 import { BLOCKED_WHEN_RESTRICTED, can, needsFreshLogin, needsStaffCheck, type Permission } from "./permissions";
 import type { SessionService } from "./session-service";
@@ -63,5 +63,25 @@ export function authGuards(opts: { getSession: () => SessionService; secureCooki
         return { user, authSession: { id: auth.sessionId, expiresAt: auth.expiresAt, rotateDue: auth.rotateDue, freshUntil: auth.freshUntil, staffChecked: auth.staffChecked } };
       },
     }),
+    /**
+     * For public reads: never refuses, only says whether the caller may also see admin-only courses (`course.preview`,
+     * staff check included). No cookie, no database read. A route using it must not let a shared cache keep a preview answer.
+     */
+    preview: (on: boolean) => ({
+      resolve: async ({ headers, set }) => ({ preview: on && (await mayPreview(http, headers, set)) }),
+    }),
   });
 }
+
+/** May the caller also see admin-only courses? Signed in, `course.preview`, admin check current. No cookie: no read. */
+async function mayPreview(http: Pick<HttpHelpers, "session">, headers: Record<string, string | undefined>, set: SetLike): Promise<boolean> {
+  const auth = await http.session(headers, set);
+  return !!auth && can(auth.user.role, "course.preview") && auth.staffChecked;
+}
+
+/** The same check for route files that do not use the guards plugin (the public rallies). */
+export function previewChecker(opts: { getSession: () => SessionService; secureCookies: boolean }) {
+  const http = createHttpHelpers({ secureCookies: opts.secureCookies, trustProxy: false, getSession: opts.getSession });
+  return (headers: Record<string, string | undefined>, set: SetLike) => mayPreview(http, headers, set);
+}
+export type PreviewCheck = ReturnType<typeof previewChecker>;

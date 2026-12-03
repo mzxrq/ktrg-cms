@@ -84,7 +84,7 @@ describe("rally admin routes need an admin", () => {
     const s = setup();
     let reads = 0;
     const store = { ...s.mem.store, publicRallies: async () => (reads++, s.mem.store.publicRallies()) };
-    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: {} as never }), 60_000));
+    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: { adminOnlyRouteIds: async () => new Set<string>() } as never }), 60_000));
     for (let i = 0; i < 3; i++) await app.handle(new Request("http://localhost/api/v1/rallies"));
     expect(reads).toBe(1); // the list is built once for three requests
   });
@@ -126,7 +126,7 @@ describe("listing and reading", () => {
     const s = setup();
     let reads = 0;
     const store = { ...s.mem.store, publicRallies: async () => (reads++, s.mem.store.publicRallies()) };
-    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: {} as never }), 60_000));
+    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: { adminOnlyRouteIds: async () => new Set<string>() } as never }), 60_000));
     for (let i = 0; i < 3; i++) await app.handle(new Request("http://localhost/api/v1/rallies"));
     expect(reads).toBe(1); // the list is built once for three requests
   });
@@ -239,7 +239,7 @@ describe("creating, changing, ordering and deleting", () => {
     const s = setup();
     let reads = 0;
     const store = { ...s.mem.store, publicRallies: async () => (reads++, s.mem.store.publicRallies()) };
-    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: {} as never }), 60_000));
+    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: { adminOnlyRouteIds: async () => new Set<string>() } as never }), 60_000));
     for (let i = 0; i < 3; i++) await app.handle(new Request("http://localhost/api/v1/rallies"));
     expect(reads).toBe(1); // the list is built once for three requests
   });
@@ -309,7 +309,7 @@ describe("what is in a rally", () => {
     const s = setup();
     let reads = 0;
     const store = { ...s.mem.store, publicRallies: async () => (reads++, s.mem.store.publicRallies()) };
-    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: {} as never }), 60_000));
+    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: { adminOnlyRouteIds: async () => new Set<string>() } as never }), 60_000));
     for (let i = 0; i < 3; i++) await app.handle(new Request("http://localhost/api/v1/rallies"));
     expect(reads).toBe(1); // the list is built once for three requests
   });
@@ -370,7 +370,7 @@ describe("what visitors read about rallies", () => {
     const s = setup();
     s.mem.addRally({ kind: "places", nameJa: "下書き", sortOrder: 3, published: false }, [A1]);
     s.mem.addPlace({ spotId: A1, routeId: ROUTE_A, nameJa: "A一", stampable: true, sortOrder: 1, published: true, status: "closed" });
-    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store: s.mem.store }), content: {} as never })));
+    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store: s.mem.store }), content: { adminOnlyRouteIds: async () => new Set<string>() } as never })));
     const res = await app.handle(new Request("http://localhost/api/v1/rallies"));
     expect(res.status).toBe(200);
     const body = (await res.json()) as Json;
@@ -384,7 +384,7 @@ describe("what visitors read about rallies", () => {
     const s = setup();
     let reads = 0;
     const store = { ...s.mem.store, publicRallies: async () => (reads++, s.mem.store.publicRallies()) };
-    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: {} as never }), 60_000));
+    const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store }), content: { adminOnlyRouteIds: async () => new Set<string>() } as never }), 60_000));
     for (let i = 0; i < 3; i++) await app.handle(new Request("http://localhost/api/v1/rallies"));
     expect(reads).toBe(1); // the list is built once for three requests
   });
@@ -393,6 +393,7 @@ describe("what visitors read about rallies", () => {
 describe("one rally for its own page", () => {
   const spot = (id: string, routeId: string, lat: number | null) => ({ id, routeId, nameJa: id, nameEn: null, status: "open", radiusM: 40, photoUrl: `https://example.com/${id}.jpg`, descriptionJa: `${id}の説明`, descriptionEn: null, nameKana: `${id}かな`, historyJa: `${id}の歴史`, historyEn: null, statusNoteJa: null, statusNoteEn: null, position: lat === null ? null : { lat, lng: 135.1, verified: true } });
   const content = {
+    adminOnlyRouteIds: async () => new Set<string>(),
     publicRoute: async (id: string) =>
       id === ROUTE_A
         ? { route: { photoUrl: "https://example.com/a.jpg", photoCredit: "x", accessJa: "駅からバス", accessEn: null }, spots: [spot(A1, ROUTE_A, 34.2)], points: [] }
@@ -433,10 +434,22 @@ describe("one rally for its own page", () => {
     expect(rally.places.map((p: Json) => p.id)).toEqual([A1]);
   });
 
+  test("a rally made only of admin-only courses is not there for visitors, and is there (privately) for an admin", async () => {
+    const s = setup();
+    const hiding = { ...content, adminOnlyRouteIds: async () => new Set([ROUTE_A]) };
+    const app = (admin: boolean) =>
+      new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store: s.mem.store }), content: hiding as never }), 0, async () => admin));
+    expect((await app(false).handle(new Request(`http://localhost/api/v1/rallies/${s.courses.id}`))).status).toBe(404);
+    const list = (await (await app(false).handle(new Request("http://localhost/api/v1/rallies"))).json()) as Json;
+    expect(list.rallies.map((r: Json) => r.id)).not.toContain(s.courses.id);
+    const seen = await app(true).handle(new Request(`http://localhost/api/v1/rallies/${s.courses.id}`));
+    expect([seen.status, seen.headers.get("cache-control")]).toEqual([200, "private, no-store"]);
+  });
+
   test("one rally's answer is kept for the time given (each rally its own), and a 404 is never kept", async () => {
     const s = setup();
     let courseReads = 0;
-    const counted = { publicRoute: async (id: string) => (courseReads++, content.publicRoute(id)) };
+    const counted = { ...content, publicRoute: async (id: string) => (courseReads++, content.publicRoute(id)) };
     const app = new Elysia({ prefix: "/api/v1" }).use(apiBase()).use(rallyPublicRoutes(() => ({ rallyAdmin: createRallyAdminService({ store: s.mem.store }), content: counted as never }), 60_000));
     for (let i = 0; i < 3; i++) expect((await app.handle(new Request(`http://localhost/api/v1/rallies/${s.mounds.id}`))).status).toBe(200);
     const once = courseReads;

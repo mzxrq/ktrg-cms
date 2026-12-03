@@ -116,6 +116,8 @@ const routeProps = {
   lineSource: nullable(t.String({ maxLength: 500 })),
   videoUrl: nullable(t.String({ maxLength: 500 })),
   videoSubtitles: t.Boolean(),
+  // Only admins see the course and its places (a test course on the live site).
+  adminOnly: t.Boolean(),
   videoUrlEn: nullable(t.String({ maxLength: 500 })),
   videoSubtitlesEn: t.Boolean(),
   historyJa: nullable(t.String({ maxLength: 20000 })),

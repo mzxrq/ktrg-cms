@@ -58,6 +58,8 @@ export const PERMISSIONS = {
   "banner.manage": ["editor", "admin"],
   /** The words furigana is drawn over, and their readings. */
   "furigana.manage": ["editor", "admin"],
+  /** See, walk and stamp on an admin-only course (a test course on the live site). */
+  "course.preview": ["admin"],
   /** Settings for the whole site (the map style): they change the live site at once. */
   "site.manage": ["admin"],
   /** Review flagged stamps and revoke them. */

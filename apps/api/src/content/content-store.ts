@@ -191,6 +191,10 @@ export function createDrizzleContentStore(db: Db): ContentStore {
       return s ? spotFromDb(db, s) : null;
     },
 
+    async adminOnlyRouteIds() {
+      return new Set((await db.select({ id: routes.id }).from(routes).where(eq(routes.adminOnly, true))).map((r) => r.id));
+    },
+
     async listPublishedSpots() {
       return withSpotTexts(db, await db.select().from(spots).where(eq(spots.published, true)));
     },
