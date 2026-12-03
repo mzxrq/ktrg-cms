@@ -4215,6 +4215,14 @@ msgstr "Contents"
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr "Can't publish an empty rally, or remove all items from a published rally."
 
+#: src/components/map/MapHelp.tsx:14
+msgid "丸はスタンプを押せる範囲です。\n"
+"赤：まだ押していません\n"
+"緑：今押せます（ナビの目的地）\n"
+"灰色の点線：押しました\n"
+"地図を拡大すると見えます。"
+msgstr "Zoom in to see them."
+
 #: src/components/StopList.tsx:168
 msgid "乗り物で約{minutes}分"
 msgstr "About {minutes} min by vehicle"
@@ -5810,10 +5818,6 @@ msgstr "Map heading"
 #: src/components/admin/MapStylePreview.tsx:93
 msgid "地図の見本"
 msgstr "Map preview"
-
-#: src/components/map/MapHelp.tsx:14
-msgid "地図の赤い丸は、それぞれの場所でスタンプを押せる範囲です。丸の中に入るとスタンプを押せます。拡大すると見えます。"
-msgstr "The red circles on the map show where you can stamp each place. Go inside a circle to stamp. Zoom in to see them."
 
 #: src/components/map/MapScreenCanvas.tsx:809
 msgid "地図を2D表示にする（北が上）"

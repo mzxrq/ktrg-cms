@@ -242,17 +242,19 @@ export function fenceData(fence: Fence | null) {
 }
 
 /** The open course's stamp areas while browsing, each once. The navigation target is left to its own, stronger circle. */
-export function stampAreas(stops: readonly Pick<MapScreenStop, "noStamp" | "stampAt" | "status" | "stampSource">[], fence: Fence | null) {
-  const taken = new Set(fence ? [`${fence.lat},${fence.lng}`] : []);
+export function stampAreas(stops: readonly Pick<MapScreenStop, "noStamp" | "stampAt" | "status" | "stampSource" | "stamped">[], fence: Fence | null) {
+  const target = fence && `${fence.lat},${fence.lng}`;
+  const areas = new Map<string, { at: NonNullable<MapScreenStop["stampAt"]>; stamped: boolean }>();
+  for (const { noStamp, stampAt, stampSource, status: own, stamped } of stops) {
+    const status = stampSource?.status ?? own; // a closed place stamped at its waypoint keeps the waypoint's circle
+    if (noStamp || !stampAt || status === "closed" || status === "info") continue;
+    const key = `${stampAt.lat},${stampAt.lng}`;
+    // A shared point is done only when every place on it is.
+    if (key !== target) areas.set(key, { at: stampAt, stamped: stamped === true && (areas.get(key)?.stamped ?? true) });
+  }
   return {
     type: "FeatureCollection" as const,
-    features: stops.flatMap(({ noStamp, stampAt, stampSource, status: own }) => {
-      const status = stampSource?.status ?? own; // a closed place stamped at its waypoint keeps the waypoint's circle
-      const key = stampAt && `${stampAt.lat},${stampAt.lng}`;
-      if (noStamp || !stampAt || status === "closed" || status === "info" || taken.has(key!)) return [];
-      taken.add(key!);
-      return fenceData({ ...stampAt, inside: false }).features;
-    }),
+    features: [...areas.values()].flatMap(({ at, stamped }) => fenceData({ ...at, inside: false }).features.map((f) => ({ ...f, properties: { ...f.properties, stamped } }))),
   };
 }
 

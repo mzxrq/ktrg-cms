@@ -4221,6 +4221,14 @@ msgstr ""
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr ""
 
+#: src/components/map/MapHelp.tsx:14
+msgid "丸はスタンプを押せる範囲です。\n"
+"赤：まだ押していません\n"
+"緑：今押せます（ナビの目的地）\n"
+"灰色の点線：押しました\n"
+"地図を拡大すると見えます。"
+msgstr ""
+
 #: src/components/StopList.tsx:168
 msgid "乗り物で約{minutes}分"
 msgstr ""
@@ -5815,10 +5823,6 @@ msgstr ""
 
 #: src/components/admin/MapStylePreview.tsx:93
 msgid "地図の見本"
-msgstr ""
-
-#: src/components/map/MapHelp.tsx:14
-msgid "地図の赤い丸は、それぞれの場所でスタンプを押せる範囲です。丸の中に入るとスタンプを押せます。拡大すると見えます。"
 msgstr ""
 
 #: src/components/map/MapScreenCanvas.tsx:809

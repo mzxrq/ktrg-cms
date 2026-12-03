@@ -282,7 +282,9 @@ const STAMPS_ZOOM = 14;
 /** The stamp areas (lib/map-screen.ts stampAreas), the same on the big map and a course page's. Add them under the paths. */
 export function stampAreaLayers(sourceId: string): LayerSpecification[] {
   return [
-    { id: `${sourceId}-fill`, type: "fill", source: sourceId, minzoom: STAMPS_ZOOM, paint: { "fill-color": "#cc6256" /* brand (light: the map stays light) */, "fill-opacity": 0.12 } },
-    { id: `${sourceId}-line`, type: "line", source: sourceId, minzoom: STAMPS_ZOOM, paint: { "line-color": "#8e2a21" /* accent (light: the map stays light) */, "line-width": 1.5, "line-opacity": 0.7 } },
+    { id: `${sourceId}-fill`, type: "fill", source: sourceId, minzoom: STAMPS_ZOOM, paint: { "fill-color": ["case", ["get", "stamped"], "#5c5c5c" /* grey: already stamped */, "#cc6256" /* brand (light: the map stays light) */], "fill-opacity": 0.12 } },
+    { id: `${sourceId}-line`, type: "line", source: sourceId, minzoom: STAMPS_ZOOM, filter: ["!", ["get", "stamped"]], paint: { "line-color": "#8e2a21" /* accent (light: the map stays light) */, "line-width": 1.5, "line-opacity": 0.7 } },
+    // Its own layer: a dash pattern cannot vary by feature, and the dashes say "stamped" without relying on colour.
+    { id: `${sourceId}-line-stamped`, type: "line", source: sourceId, minzoom: STAMPS_ZOOM, filter: ["get", "stamped"], paint: { "line-color": "#5c5c5c", "line-width": 2, "line-dasharray": [3, 2] } },
   ];
 }

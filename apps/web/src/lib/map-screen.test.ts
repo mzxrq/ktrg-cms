@@ -282,7 +282,7 @@ describe("the stamp area drawn while navigating", () => {
 describe("stamp areas while browsing", () => {
   const at = { lat: 34.68, lng: 135.49, radiusM: 50 };
   const other = { lat: 34.681, lng: 135.492, radiusM: 120 };
-  const stop = (stampAt: typeof at | undefined, status: "open" | "caution" | "closed" | "info" = "open", noStamp = false) => ({ status, ...(stampAt ? { stampAt } : {}), ...(noStamp ? { noStamp } : {}) });
+  const stop = (stampAt: typeof at | undefined, status: "open" | "caution" | "closed" | "info" = "open", noStamp = false) => ({ status, stamped: null, ...(stampAt ? { stampAt } : {}), ...(noStamp ? { noStamp } : {}) });
 
   test("one circle for each stamp place, with its own radius", () => {
     const { features } = stampAreas([stop(at), stop(other, "caution")], null);
@@ -294,6 +294,12 @@ describe("stamp areas while browsing", () => {
   test("a closed place stamped at its open waypoint keeps that waypoint's circle; a closed waypoint draws none", () => {
     expect(stampAreas([{ ...stop(at, "closed"), stampSource: { spotId: "w", status: "open" } }], null).features).toHaveLength(1);
     expect(stampAreas([{ ...stop(at, "open"), stampSource: { spotId: "w", status: "closed" } }], null).features).toEqual([]);
+  });
+  test("a stamped place's circle is marked; a shared point only when every place on it is stamped", () => {
+    const flags = (...stops: Parameters<typeof stampAreas>[0][number][]) => stampAreas(stops, null).features.map((f) => f.properties.stamped);
+    expect(flags({ ...stop(at), stamped: true }, { ...stop(other), stamped: null })).toEqual([true, false]);
+    expect(flags({ ...stop(at), stamped: true }, { ...stop(at), stamped: false })).toEqual([false]);
+    expect(flags({ ...stop(at), stamped: true }, { ...stop(at), stamped: true })).toEqual([true]);
   });
   test("places sharing one point draw it once", () => {
     expect(stampAreas([stop(at), stop(at)], null).features).toHaveLength(1);

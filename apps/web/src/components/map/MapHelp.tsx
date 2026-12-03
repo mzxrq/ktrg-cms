@@ -11,7 +11,7 @@ export function MapHelp() {
   const [step, setStep] = useState(0);
   const steps: { name: string; how: string }[] = [
     { name: t`コースを見る`, how: t`コースを選ぶと、ルートとスタンプスポットが表示されます。` },
-    { name: t`スタンプの範囲`, how: t`地図の赤い丸は、それぞれの場所でスタンプを押せる範囲です。丸の中に入るとスタンプを押せます。拡大すると見えます。` },
+    { name: t`スタンプの範囲`, how: t`丸はスタンプを押せる範囲です。\n赤：まだ押していません\n緑：今押せます（ナビの目的地）\n灰色の点線：押しました\n地図を拡大すると見えます。` },
     { name: t`地図の動かす`, how: t`指1本でなぞって動かします。` },
     { name: t`拡大・縮小`, how: t`指2本で画面を広げたり狭めたり縮めたりします。` },
     { name: t`地図を傾ける`, how: t`指3本で上下になぞります。` },
@@ -41,7 +41,7 @@ export function MapHelp() {
           <h2 id="map-help-title" className="mt-1 text-2xl font-bold">
             {current.name}
           </h2>
-          <p className="mt-2 min-h-[3.5rem] text-lg leading-snug">{current.how}</p>
+          <p className="mt-2 min-h-[3.5rem] whitespace-pre-line text-lg leading-snug">{current.how}</p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             {step > 0 ? (
               <button type="button" onClick={() => setStep(step - 1)} className={buttonStyle("secondary", "md", "flex w-full")}>
