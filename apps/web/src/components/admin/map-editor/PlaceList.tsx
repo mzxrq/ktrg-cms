@@ -82,7 +82,8 @@ export function PlaceList({ places, selectedKey, onSelectPlace, onRemovePlace, o
               onClick={() => onSelectPlace(p.key)}
               className={`flex min-w-0 flex-col gap-2 rounded-xl border bg-paper p-3 ${open ? "border-ink ring-2 ring-ink" : "border-line"}`}
             >
-              <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3">
+              {/* Wraps rather than a grid: in the narrow floating list the name (at least 9rem) slid under the buttons; now the buttons take the next line. */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span
                   aria-hidden="true"
                   className={`flex shrink-0 items-center justify-center rounded-full text-base font-bold ${p.stampable ? "size-9 bg-brand-strong text-on-brand-strong" : "size-7 border-2 border-ink bg-paper"} ${p.stopBy ? "border-dashed" : ""}`}
@@ -96,9 +97,9 @@ export function PlaceList({ places, selectedKey, onSelectPlace, onRemovePlace, o
                   aria-label={t`名称`}
                   placeholder={t`（名称を入力）`}
                   maxLength={200}
-                  className={`${fieldClass} w-full text-lg font-bold`}
+                  className={`${fieldClass} min-w-0 flex-1 basis-40 text-lg font-bold`}
                 />
-                <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                <div className="ml-auto flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
                   <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={t`${label}を前へ`} title={t`順番を前へ`} className={iconButton(false)}>
                     <ArrowUpIcon size={22} />
                   </button>
