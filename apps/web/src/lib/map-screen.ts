@@ -67,6 +67,10 @@ export interface MapScreenStop {
    * navigation does not head there. `offOrder`: stamped away from its own place in the walk (遥拝).
    */
   stampAt?: { lat: number; lng: number; radiusM: number; offOrder?: true };
+  /** The spot whose status decides its stamp and is polled for it (stampStatusSource): itself, or its 遥拝 / closure waypoint. */
+  stampSource?: { spotId: string; status: SpotStatus };
+  /** The other places one press here also stamps (遥拝 links), asked about before they are given. */
+  alsoHere?: { nameJa: string; nameEn: string | null }[];
   /** What the place is; the map can show the sutra mounds on their own. */
   kind?: PointKind;
   /** An optional visit beside the way (寄り道): its pin has no number. */
@@ -236,11 +240,12 @@ export function fenceData(fence: Fence | null) {
 }
 
 /** The open course's stamp areas while browsing, each once. The navigation target is left to its own, stronger circle. */
-export function stampAreas(stops: readonly Pick<MapScreenStop, "noStamp" | "stampAt" | "status">[], fence: Fence | null) {
+export function stampAreas(stops: readonly Pick<MapScreenStop, "noStamp" | "stampAt" | "status" | "stampSource">[], fence: Fence | null) {
   const taken = new Set(fence ? [`${fence.lat},${fence.lng}`] : []);
   return {
     type: "FeatureCollection" as const,
-    features: stops.flatMap(({ noStamp, stampAt, status }) => {
+    features: stops.flatMap(({ noStamp, stampAt, stampSource, status: own }) => {
+      const status = stampSource?.status ?? own; // a closed place stamped at its waypoint keeps the waypoint's circle
       const key = stampAt && `${stampAt.lat},${stampAt.lng}`;
       if (noStamp || !stampAt || status === "closed" || status === "info" || taken.has(key!)) return [];
       taken.add(key!);

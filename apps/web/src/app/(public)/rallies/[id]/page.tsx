@@ -12,6 +12,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { RallyNearbyStamp } from "@/components/RallyNearbyStamp";
 import { Bar } from "@/components/RallyViews";
 import { RallyBook } from "@/components/RallyBook";
+import { stampStatusSource } from "@/lib/stamp-point";
 import { BOOK_SIDE_ID } from "@/lib/rally-book";
 import { RallyTrail } from "@/components/RallyTrail";
 import { Medal } from "@/components/Medal";
@@ -71,6 +72,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
       statusNoteEn: p.statusNoteEn ?? null,
       lat: p.lat,
       lng: p.lng,
+      stampOpen: stampStatusSource({ id: p.id, status: p.status, detached: p.detached, position: p.lat !== null ? p : null, stampFrom: p.stampFrom ?? undefined }).status !== "closed",
     })),
     held: heldSet,
     stampedAt: mine.at,

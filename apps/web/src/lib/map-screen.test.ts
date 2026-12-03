@@ -291,6 +291,10 @@ describe("stamp areas while browsing", () => {
   test("none for a closed or information place, a place with no stamp, or no saved area", () => {
     expect(stampAreas([stop(at, "closed"), stop(at, "info"), stop(at, "open", true), stop(undefined)], null).features).toEqual([]);
   });
+  test("a closed place stamped at its open waypoint keeps that waypoint's circle; a closed waypoint draws none", () => {
+    expect(stampAreas([{ ...stop(at, "closed"), stampSource: { spotId: "w", status: "open" } }], null).features).toHaveLength(1);
+    expect(stampAreas([{ ...stop(at, "open"), stampSource: { spotId: "w", status: "closed" } }], null).features).toEqual([]);
+  });
   test("places sharing one point draw it once", () => {
     expect(stampAreas([stop(at), stop(at)], null).features).toHaveLength(1);
   });

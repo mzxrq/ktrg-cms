@@ -13,6 +13,8 @@ export interface Reading {
   accuracyM: number;
   /** ISO time the phone pressed the stamp, sent only when it was queued offline. Checked, not trusted. */
   scannedAt?: string;
+  /** Only this place: the visitor said no to the other stamps the same press would give (遥拝 links, 2026-12-03, user). */
+  alone?: boolean;
 }
 
 /** A queued stamp may be this old when it is uploaded, and no more than this far ahead of the server's clock. */
@@ -115,7 +117,7 @@ export function createStampService({ store, now = () => new Date() }: { store: S
       if (got.revoked) return { ok: false, reason: "stamp_revoked" };
       const finished: Finished = { routeIds: [...got.finished.routeIds], rallyIds: [...got.finished.rallyIds] };
       const also: AlsoStamped[] = [];
-      for (const o of await linked(r, spot)) {
+      for (const o of r.alone ? [] : await linked(r, spot)) {
         const more = await store.award(userId, o.spot.id, { flagged: o.flagged, flagReason: o.flagged ? "low_accuracy" : null, scannedAt });
         if (more.revoked) continue;
         also.push({ spotId: o.spot.id, nameJa: o.nameJa, nameEn: o.nameEn, alreadyStamped: !more.created });

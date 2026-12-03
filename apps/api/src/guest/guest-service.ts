@@ -42,7 +42,7 @@ export function createGuestService({ stamps, secret, now = () => new Date() }: {
       const mine = held.find((s) => s.spotId === r.spotId);
       if (!mine && add(r.spotId, checked.value.flagged) === "full") return { ok: false, reason: "guest_full" };
       const also: AlsoStamped[] = [];
-      for (const o of await stamps.linked(r, checked.value.spot)) {
+      for (const o of r.alone ? [] : await stamps.linked(r, checked.value.spot)) {
         const added = add(o.spot.id, o.flagged);
         if (added !== "full") also.push({ spotId: o.spot.id, nameJa: o.nameJa, nameEn: o.nameEn, alreadyStamped: !added });
       }

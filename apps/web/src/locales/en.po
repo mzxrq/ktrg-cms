@@ -98,7 +98,7 @@ msgid "{0}m · {1}km · {slopeWords}"
 msgstr "{0} m · {1} km · {slopeWords}"
 
 #. placeholder {0}: rally.total
-#: src/app/(public)/rallies/[id]/page.tsx:124
+#: src/app/(public)/rallies/[id]/page.tsx:126
 msgid "{0}か所、すべてそろいました。"
 msgstr "Every stamp collected."
 
@@ -1050,7 +1050,7 @@ msgstr "These are the photos already uploaded. Choose one and press \"Use this p
 #. placeholder {0}: near.left
 #. placeholder {0}: rally.total - stamped
 #: src/app/(public)/badges/page.tsx:69
-#: src/app/(public)/rallies/[id]/page.tsx:145
+#: src/app/(public)/rallies/[id]/page.tsx:147
 msgid "あと{0}か所"
 msgstr "{0} to go"
 
@@ -1132,7 +1132,7 @@ msgstr "Always shown"
 msgid "いつも表示する（とても難しい字や四字熟語に）"
 msgstr "Always show (for very hard kanji or four-character idioms)"
 
-#: src/app/(public)/rallies/[id]/page.tsx:153
+#: src/app/(public)/rallies/[id]/page.tsx:155
 msgid "いますぐはじめる"
 msgstr "Start now"
 
@@ -1357,7 +1357,7 @@ msgstr "Cafe"
 #: src/components/OfflinePack.tsx:105
 #: src/components/ProfileSettings.tsx:301
 #: src/components/RallyNearbyStamp.tsx:114
-#: src/components/StampHere.tsx:249
+#: src/components/StampHere.tsx:267
 msgid "キャンセル"
 msgstr "Cancel"
 
@@ -1677,7 +1677,7 @@ msgstr "Courses"
 msgid "コース編集（管理）"
 msgstr "Edit course (Admin)"
 
-#: src/app/(public)/map/page.tsx:212
+#: src/app/(public)/map/page.tsx:217
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:39
@@ -1811,7 +1811,11 @@ msgstr "Choose this course"
 msgid "このコメントを削除します。元に戻せません。"
 msgstr "Delete this comment? This cannot be undone."
 
-#: src/components/StampHere.tsx:149
+#: src/components/StampHere.tsx:146
+msgid "このスタンプだけ"
+msgstr "Only this stamp"
+
+#: src/components/StampHere.tsx:167
 msgid "このスタンプは獲得済みです。"
 msgstr "You already have this stamp."
 
@@ -1823,11 +1827,11 @@ msgstr "This stamp has been revoked for review. Please contact support if you ha
 msgid "このスタンプラリーは現在開催されていません。"
 msgstr "This stamp rally is currently not active."
 
-#: src/components/StampHere.tsx:207
+#: src/components/StampHere.tsx:225
 msgid "このスポットにスタンプはありません。"
 msgstr "There is no stamp at this spot."
 
-#: src/components/StampHere.tsx:216
+#: src/components/StampHere.tsx:234
 msgid "このスポットは現在閉鎖中です。"
 msgstr "This spot is currently closed."
 
@@ -1958,8 +1962,10 @@ msgstr "There are no courses in this area yet."
 msgid "この地点で押す（指定なし）"
 msgstr "Collect here (none selected)"
 
+#. placeholder {0}: others.map((o) => (i18n.locale === "ja" ? o.nameJa : (o.nameEn ?? o.nameJa))).join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: stampFrom.here.join(i18n.locale === "ja" ? "、" : ", ")
 #: src/components/admin/WaypointTypeFields.tsx:76
+#: src/components/StampHere.tsx:144
 msgid "この地点で獲得できる他のスタンプ：{0}"
 msgstr "Other stamps collectible here: {0}"
 
@@ -2070,7 +2076,7 @@ msgstr "This device has {0} stamps and the account has {1}."
 msgid "この端末には保存しました。"
 msgstr "Your preferences have been saved."
 
-#: src/components/navigation/NavigationHud.tsx:443
+#: src/components/navigation/NavigationHud.tsx:445
 msgid "この端末はバイブレーションに対応していません。"
 msgstr "Vibration is not supported on this device."
 
@@ -2202,7 +2208,7 @@ msgstr "Contrast"
 msgid "コンビニ・商店"
 msgstr "Convenience store / local shop"
 
-#: src/app/(public)/rallies/[id]/page.tsx:121
+#: src/app/(public)/rallies/[id]/page.tsx:123
 #: src/components/StampProgressPopup.tsx:50
 msgid "コンプリート！"
 msgstr "Rally complete!"
@@ -2320,11 +2326,11 @@ msgstr "{turnWord} now"
 msgid "スクロール"
 msgstr "Scroll"
 
-#: src/components/StampHere.tsx:151
+#: src/components/StampHere.tsx:169
 msgid "すごい！勇敢な行者ですね！"
 msgstr "Wow! You're such a brave hiker!"
 
-#: src/app/(public)/map/page.tsx:212
+#: src/app/(public)/map/page.tsx:217
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:36
@@ -2350,7 +2356,7 @@ msgid "スタッフの確認後、公開されます。"
 msgstr "Your comment will be published after staff review."
 
 #: src/app/(admin)/admin/page.tsx:77
-#: src/app/(public)/rallies/[id]/page.tsx:178
+#: src/app/(public)/rallies/[id]/page.tsx:180
 #: src/components/admin/map-editor/PlaceList.tsx:131
 #: src/components/admin/PlaceTable.tsx:138
 #: src/components/JourneyFacts.tsx:27
@@ -2401,7 +2407,7 @@ msgstr "Stamp spots"
 msgid "スタンプスポットの付近でボタンを押すと、スタンプを獲得できます。現在地はボタンを押したときに1回だけ確認し、位置情報は保存されません。"
 msgstr "Tap the button when you're near a stamp spot to collect its stamp. Your location is checked once when you tap and is never stored."
 
-#: src/components/StampHere.tsx:242
+#: src/components/StampHere.tsx:260
 msgid "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
 msgstr "We'll check your device's location once to verify that you're near this stamp spot."
 
@@ -2446,7 +2452,7 @@ msgstr "Stamp area"
 msgid "スタンプの経由地 {0}"
 msgstr "{0} stamp waypoints"
 
-#: src/app/(public)/rallies/[id]/page.tsx:144
+#: src/app/(public)/rallies/[id]/page.tsx:146
 #: src/components/RallyViews.tsx:199
 msgid "スタンプの進み具合"
 msgstr "Stamp progress"
@@ -2501,8 +2507,8 @@ msgstr "Restore stamps"
 msgid "スタンプを押した人"
 msgstr "People with a stamp"
 
-#: src/components/StampHere.tsx:190
-#: src/components/StampHere.tsx:225
+#: src/components/StampHere.tsx:208
+#: src/components/StampHere.tsx:243
 msgid "スタンプを押しています…"
 msgstr "Collecting the stamp…"
 
@@ -2510,12 +2516,12 @@ msgstr "Collecting the stamp…"
 msgid "スタンプを押してから48時間以上経過しているため、受け付けられませんでした。"
 msgstr "This stamp couldn't be accepted because more than 48 hours have passed since it was collected."
 
-#: src/components/StampHere.tsx:149
+#: src/components/StampHere.tsx:167
 msgid "スタンプを押しました！"
 msgstr "Stamp collected!"
 
-#: src/components/StampHere.tsx:213
-#: src/components/StampHere.tsx:228
+#: src/components/StampHere.tsx:231
+#: src/components/StampHere.tsx:246
 msgid "スタンプを押す"
 msgstr "Stamp here"
 
@@ -2555,7 +2561,7 @@ msgstr "Stamps"
 msgid "スタンプ機能は現在利用できません。"
 msgstr "Stamping is currently unavailable."
 
-#: src/app/(public)/map/page.tsx:212
+#: src/app/(public)/map/page.tsx:217
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/MapScreen.tsx:445
@@ -2675,7 +2681,7 @@ msgstr "View stops in order"
 msgid "スポット情報は準備中です。"
 msgstr "Spot information is under preparation."
 
-#: src/components/map/MapScreen.tsx:596
+#: src/components/map/MapScreen.tsx:599
 msgid "スポット詳細を見る"
 msgstr "View spot details"
 
@@ -2802,7 +2808,7 @@ msgstr "Change how it is made"
 msgid "つくり方を変える…"
 msgstr "Change how it is made…"
 
-#: src/app/(public)/rallies/[id]/page.tsx:153
+#: src/app/(public)/rallies/[id]/page.tsx:155
 msgid "つづきをはじめる"
 msgstr "Continue"
 
@@ -2894,11 +2900,11 @@ msgid "なし"
 msgstr "None"
 
 #: src/components/map/MapScreen.tsx:284
-#: src/components/navigation/NavigationHud.tsx:439
+#: src/components/navigation/NavigationHud.tsx:441
 msgid "ナビに戻る"
 msgstr "Back to navigation"
 
-#: src/components/navigation/NavigationHud.tsx:447
+#: src/components/navigation/NavigationHud.tsx:449
 msgid "ナビの操作"
 msgstr "Navigation controls"
 
@@ -2906,8 +2912,8 @@ msgstr "Navigation controls"
 msgid "ナビを準備中…"
 msgstr "Preparing navigation…"
 
-#: src/components/navigation/NavigationHud.tsx:464
-#: src/components/navigation/NavigationHud.tsx:490
+#: src/components/navigation/NavigationHud.tsx:466
+#: src/components/navigation/NavigationHud.tsx:492
 #: src/components/navigation/NavPrompts.tsx:98
 msgid "ナビを終了"
 msgstr "End navigation"
@@ -2928,8 +2934,8 @@ msgstr "Start navigation"
 msgid "ナビを開始します"
 msgstr "Starting navigation..."
 
-#: src/components/navigation/NavigationHud.tsx:407
-#: src/components/navigation/NavigationHud.tsx:477
+#: src/components/navigation/NavigationHud.tsx:409
+#: src/components/navigation/NavigationHud.tsx:479
 msgid "ナビ中：{routeName}"
 msgstr "Navigating: {routeName}"
 
@@ -3483,7 +3489,7 @@ msgstr "No waypoints yet. Use “+ Add a row” to put waypoints in the table."
 msgid "まだスタンプがありません。"
 msgstr "No stamps yet."
 
-#: src/app/(public)/rallies/[id]/page.tsx:145
+#: src/app/(public)/rallies/[id]/page.tsx:147
 #: src/components/landing/HomeProgress.tsx:53
 #: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
@@ -3588,7 +3594,7 @@ msgstr "Main menu"
 msgid "メイン写真"
 msgstr "Main photo"
 
-#: src/app/(public)/rallies/[id]/page.tsx:163
+#: src/app/(public)/rallies/[id]/page.tsx:165
 msgid "めぐる場所"
 msgstr "Places to visit"
 
@@ -3637,7 +3643,7 @@ msgid "もう一度公開するときは、「経由地」タブで「公開す�
 msgstr "To publish it again, press \"Publish\" in the Waypoints tab."
 
 #: src/app/offline/page.tsx:43
-#: src/components/StampHere.tsx:227
+#: src/components/StampHere.tsx:245
 msgid "もう一度試す"
 msgstr "Try again"
 
@@ -3727,7 +3733,7 @@ msgid "ライト"
 msgstr "Light"
 
 #: src/app/(admin)/admin/rallies/page.tsx:23
-#: src/app/(public)/rallies/[id]/page.tsx:97
+#: src/app/(public)/rallies/[id]/page.tsx:99
 #: src/app/(public)/rallies/page.tsx:21
 #: src/app/(public)/rallies/page.tsx:37
 #: src/components/admin/admin-menu.tsx:48
@@ -3991,7 +3997,7 @@ msgstr "Log in"
 msgid "ログインがキャンセルされました。"
 msgstr "Sign-in was cancelled."
 
-#: src/components/StampHere.tsx:200
+#: src/components/StampHere.tsx:218
 msgid "ログインする"
 msgstr "Log in"
 
@@ -4054,6 +4060,14 @@ msgstr "Pause behavior"
 #: src/components/useErrorMessages.ts:17
 msgid "一時的なエラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr "Something went wrong. Please wait a moment and try again."
+
+#: src/components/StampHere.tsx:143
+msgid "一緒に獲得しますか？"
+msgstr "Get these stamps too?"
+
+#: src/components/StampHere.tsx:145
+msgid "一緒に獲得する"
+msgstr "Get them too"
 
 #: src/components/admin/PhotoLibrary.tsx:158
 msgid "一覧"
@@ -4321,7 +4335,7 @@ msgstr "Location access is blocked. Please allow location access for this site i
 msgid "位置情報の利用が許可されていません。ブラウザの設定でこのサイトの位置情報を許可してから、もう一度お試しください。"
 msgstr "Location access isn't allowed. Please allow location access for this site in your browser settings and try again."
 
-#: src/components/StampHere.tsx:243
+#: src/components/StampHere.tsx:261
 msgid "位置情報は保存されません。記録されるのはスタンプの獲得履歴のみです。"
 msgstr "Your location is never stored - only your stamp record is saved."
 
@@ -5695,7 +5709,7 @@ msgstr "Could not reach the place search service. Please try again later."
 #: src/app/(admin)/admin/map/page.tsx:26
 #: src/components/admin/admin-menu.tsx:46
 #: src/components/map/TrailMap.tsx:471
-#: src/components/navigation/NavigationHud.tsx:487
+#: src/components/navigation/NavigationHud.tsx:489
 #: src/components/RouteView.tsx:133
 #: src/components/RouteView.tsx:306
 msgid "地図"
@@ -7071,7 +7085,7 @@ msgstr "Pale + shading"
 msgid "港・フェリー乗り場"
 msgstr "Port or ferry"
 
-#: src/app/(public)/rallies/[id]/page.tsx:111
+#: src/app/(public)/rallies/[id]/page.tsx:113
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
@@ -7208,11 +7222,11 @@ msgstr "When the visitor is farther than this distance from the course, navigati
 msgid "現在地から最寄りのスタンプスポットまで案内します。"
 msgstr "Guides you from your current location to the nearest stamp spot."
 
-#: src/components/StampHere.tsx:196
+#: src/components/StampHere.tsx:214
 msgid "現在地から約{km}km"
 msgstr "About {km}km away"
 
-#: src/components/StampHere.tsx:196
+#: src/components/StampHere.tsx:214
 msgid "現在地から約{m}m"
 msgstr "About {m}m away"
 
@@ -7239,21 +7253,21 @@ msgstr "Couldn't get your location. Please try again in an open area."
 #: src/components/navigation/NavigationHud.tsx:210
 #: src/components/navigation/NavigationHud.tsx:309
 #: src/components/RallyNearbyStamp.tsx:96
-#: src/components/StampHere.tsx:183
+#: src/components/StampHere.tsx:201
 msgid "現在地を取得中…"
 msgstr "Getting your location..."
 
 #: src/components/RallyNearbyStamp.tsx:111
-#: src/components/StampHere.tsx:246
+#: src/components/StampHere.tsx:264
 msgid "現在地を確認してスタンプを押す"
 msgstr "Check location & collect stamp"
 
 #: src/components/RallyNearbyStamp.tsx:106
-#: src/components/StampHere.tsx:240
+#: src/components/StampHere.tsx:258
 msgid "現在地を確認します"
 msgstr "Check your location"
 
-#: src/components/StampHere.tsx:223
+#: src/components/StampHere.tsx:241
 msgid "現在地を確認中…"
 msgstr "Checking your location..."
 
@@ -7310,8 +7324,8 @@ msgstr "Photo URL must start with https://"
 msgid "画像を保存できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr "Couldn't save the photo. Please wait a moment and try again."
 
-#: src/components/navigation/NavigationHud.tsx:415
-#: src/components/navigation/NavigationHud.tsx:416
+#: src/components/navigation/NavigationHud.tsx:417
+#: src/components/navigation/NavigationHud.tsx:418
 msgid "画面を常時点灯する（バッテリー消費が増えます）"
 msgstr "Keep screen on (uses more battery)"
 
@@ -7713,7 +7727,7 @@ msgstr "Skip introduction"
 msgid "終わりの日"
 msgstr "To"
 
-#: src/components/navigation/NavigationHud.tsx:491
+#: src/components/navigation/NavigationHud.tsx:493
 msgid "終了"
 msgstr "End"
 
@@ -8706,7 +8720,7 @@ msgstr "Connection error. Please try again where you have a signal."
 msgid "通信が回復すると自動で送信されます。接続が不安定な場合は30秒ごとに再試行します。"
 msgstr "Stamps will send automatically once you're back online. If your signal is weak, we'll retry every 30 seconds."
 
-#: src/components/StampHere.tsx:163
+#: src/components/StampHere.tsx:181
 msgid "通信できないため、あとで自動送信します。"
 msgstr "No connection - your stamp will be sent automatically later."
 
@@ -8810,7 +8824,7 @@ msgstr "{0} finished"
 msgid "達成した人の記録は残ります。スタンプは変わりません。"
 msgstr "The records of people who finished stay. Stamps do not change."
 
-#: src/app/(public)/rallies/[id]/page.tsx:128
+#: src/app/(public)/rallies/[id]/page.tsx:130
 msgid "達成日"
 msgstr "Completed on"
 
@@ -8979,7 +8993,7 @@ msgstr "A period closes before it opens. For hours past midnight, enter one peri
 msgid "閉店・撤去"
 msgstr "Closed for good"
 
-#: src/app/(public)/map/page.tsx:212
+#: src/app/(public)/map/page.tsx:217
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/navigation/NavTargetPicker.tsx:76
@@ -9042,7 +9056,7 @@ msgstr "Difficulty note (optional)"
 msgid "電波が不安定なため、「{0}」のスタンプは後ほど送信します。送信時に受け付けられない場合があります。"
 msgstr "Weak or no signal—your stamp for \"{0}\" is queued to send later. It may not be accepted once submitted."
 
-#: src/components/StampHere.tsx:164
+#: src/components/StampHere.tsx:182
 msgid "電波が回復すると自動で送信されます。送信時に確認を行うため、スポットが閉鎖中になっている場合などは獲得できないことがあります。"
 msgstr "It will be sent automatically once you're back online. Because it's verified when sent, it may not be accepted if the spot has since closed."
 
@@ -9087,8 +9101,8 @@ msgstr "Hidden"
 msgid "非表示にする"
 msgstr "Hide"
 
-#: src/components/navigation/NavigationHud.tsx:428
-#: src/components/navigation/NavigationHud.tsx:429
+#: src/components/navigation/NavigationHud.tsx:430
+#: src/components/navigation/NavigationHud.tsx:431
 msgid "音声案内"
 msgstr "Voice guidance"
 

@@ -39,7 +39,7 @@ export async function locationAlreadyAllowed(): Promise<boolean> {
  */
 export const STAMP_REQUEST_TIMEOUT_MS = 12_000;
 
-export async function postStamp(path: string, spotId: string, reading: Reading, scannedAt?: string, timeoutMs = STAMP_REQUEST_TIMEOUT_MS): Promise<StampResult> {
+export async function postStamp(path: string, spotId: string, reading: Reading, scannedAt?: string, timeoutMs = STAMP_REQUEST_TIMEOUT_MS, alone = false): Promise<StampResult> {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeoutMs); // AbortSignal.timeout is not in older iPhones
   try {
@@ -48,7 +48,7 @@ export async function postStamp(path: string, spotId: string, reading: Reading, 
       method: "POST",
       credentials: "same-origin",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ spotId, lat: reading.lat, lng: reading.lng, accuracyM: reading.accuracyM, ...(scannedAt ? { scannedAt } : {}) }),
+      body: JSON.stringify({ spotId, lat: reading.lat, lng: reading.lng, accuracyM: reading.accuracyM, ...(scannedAt ? { scannedAt } : {}), ...(alone ? { alone: true } : {}) }),
     });
     let body: unknown = null;
     try {
@@ -68,9 +68,9 @@ export async function postStamp(path: string, spotId: string, reading: Reading, 
  * Ask the server for the stamp (contract in stamp-flow.ts). Never throws. Signed out, the same request goes to the guest
  * endpoint, which checks the same things and keeps the stamp in a signed cookie instead of an account.
  */
-export async function requestStamp(spotId: string, reading: Reading, scannedAt?: string): Promise<StampResult> {
-  const result = await postStamp("/api/v1/stamps", spotId, reading, scannedAt);
-  return !result.ok && result.failure === "login_needed" ? postStamp("/api/v1/guest/stamps", spotId, reading, scannedAt) : result;
+export async function requestStamp(spotId: string, reading: Reading, scannedAt?: string, alone = false): Promise<StampResult> {
+  const result = await postStamp("/api/v1/stamps", spotId, reading, scannedAt, undefined, alone);
+  return !result.ok && result.failure === "login_needed" ? postStamp("/api/v1/guest/stamps", spotId, reading, scannedAt, undefined, alone) : result;
 }
 
 /**

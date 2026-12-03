@@ -128,6 +128,14 @@ describe("collecting a stamp", () => {
     expect(await answer(await stamp(cookies.bob, { spotId: MOUND }))).toEqual([409, "spot_closed"]);
   });
 
+  test("遥拝: a visitor who says no to the other stamps (alone) gets only this one", async () => {
+    const { stamp, cookies, mem } = await setup();
+    const MOUND = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    mem.spots.set(MOUND, spot({ id: MOUND, stampSpotId: SPOT_ID, detached: true, lat: 34.5, lng: 135.5 }));
+    expect(((await (await stamp(cookies.alice, { alone: true })).json()) as Json).stamp).toMatchObject({ spotId: SPOT_ID, alreadyStamped: false, also: [] });
+    expect(((await (await stamp(cookies.bob)).json()) as Json).stamp.also.map((s: Json) => s.spotId)).toEqual([MOUND]);
+  });
+
   test("遥拝 (2026-12-03): an open place is also stamped at itself, alone and cheered; closed, only at its waypoint", async () => {
     const { stamp, cookies, answer, mem } = await setup();
     const MOUND = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";

@@ -27,6 +27,8 @@ export interface BookPlace extends TrailPlace {
   statusNoteEn: string | null;
   lat: number | null;
   lng: number | null;
+  /** False when its stamp cannot be pressed now (stampStatusSource closed); the banner then says so. Left out: true. */
+  stampOpen?: boolean;
 }
 
 export interface BookInput {

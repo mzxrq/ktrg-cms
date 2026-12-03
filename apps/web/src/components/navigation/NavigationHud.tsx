@@ -83,7 +83,7 @@ async function beginNavigation(route: MapScreenRoute, start: ReturnType<typeof u
   const stampStops = route.stops?.filter((s) => !s.noStamp && s.stampAt) ?? [];
   if (stampStops.length === 0) return false;
   const fetched = route.line === null && route.hasLine ? await getRouteLine(route.id) : null;
-  const stops: Record<string, NavStopInfo> = Object.fromEntries(stampStops.map((s) => [s.id, { name: s.name, nameLang: s.nameLang, status: s.status, photo: s.photo ?? route.photo }]));
+  const stops: Record<string, NavStopInfo> = Object.fromEntries(stampStops.map((s) => [s.id, { name: s.name, nameLang: s.nameLang, status: s.stampSource?.status ?? s.status, photo: s.photo ?? route.photo, ...(s.stampSource ? { statusSpotId: s.stampSource.spotId } : {}), ...(s.alsoHere ? { alsoHere: s.alsoHere } : {}) }]));
   start({ routeId: route.id, routeName: route.name, access: route.accessPoints, stops, model: modelFromMapRoute(route, fetched) });
   return true;
 }
@@ -371,7 +371,9 @@ export function NavigationToast() {
       <StampHere
         aside={aside}
         spotId={st.targetId}
+        statusSpotId={target.statusSpotId}
         status={target.status}
+        alsoHere={target.alsoHere}
         alreadyStamped={false}
         loginHref={`/login?next=${encodeURIComponent(pathname)}`}
         inSheet

@@ -22,6 +22,6 @@ export function modelFromMapRoute(route: Pick<MapScreenRoute, "line" | "stops" |
   // The fetched line carries elevations; the page's own (sample) line does not.
   const line: readonly LinePoint[] = linePoints ?? (route.line ?? []).map((p): LinePoint => [p.lng, p.lat]);
   // Navigation heads for stamp places: a place with no stamp is on the map but is never its destination.
-  const stops: NavStop[] = (route.stops ?? []).flatMap((s) => (!s.noStamp && s.stampAt ? [{ id: s.id, lat: s.stampAt.lat, lng: s.stampAt.lng, radiusM: s.stampAt.radiusM, status: s.status, ...(s.stampAt.offOrder ? { offOrder: true as const } : {}) }] : []));
+  const stops: NavStop[] = (route.stops ?? []).flatMap((s) => (!s.noStamp && s.stampAt ? [{ id: s.id, lat: s.stampAt.lat, lng: s.stampAt.lng, radiusM: s.stampAt.radiusM, status: s.stampSource?.status ?? s.status, ...(s.stampAt.offOrder ? { offOrder: true as const } : {}) }] : []));
   return buildModel(line, stops, route.farDistanceM ?? undefined);
 }

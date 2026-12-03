@@ -55,3 +55,11 @@ export function stampAtOf(spot: {
   const radiusM = from ? from.radiusM : spot.radiusM;
   return at && radiusM !== undefined ? { lat: at.lat, lng: at.lng, radiusM, ...(from ? { offOrder: true as const } : {}) } : null;
 }
+
+/**
+ * The places one press at this spot also stamps, as the server links them (stamp-store `usesStampFrom`): those that name it as
+ * their waypoint, 遥拝 always and any other only while closed; never an info place. For the "get these too?" question.
+ */
+export function stampedAtOf<T extends { stampFrom?: { id: string }; status?: SpotStatus; detached?: boolean }>(spotId: string, places: readonly T[]): T[] {
+  return places.filter((p) => p.stampFrom?.id === spotId && p.status !== "info" && (p.detached === true || p.status === "closed"));
+}

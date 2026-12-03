@@ -560,11 +560,12 @@ function StopPanel({
   stampMock?: StampMock;
 }) {
   const { t } = useLingui();
+  const source = stop.stampSource ?? { spotId: stop.id, status: stop.status };
   return (
     <div className="flex flex-col gap-5 px-4">
       {/* The same pieces as the stop's own page (SpotSheet) and the course map's card (StopCard). */}
       <div className="-mx-4">
-        <StatusBanner status={stop.status} noteJa={stop.statusNoteJa} noteEn={stop.statusNoteEn} updatedAt={stop.statusUpdatedAt} locale={locale} />
+        <StatusBanner status={stop.status} noteJa={stop.statusNoteJa} noteEn={stop.statusNoteEn} updatedAt={stop.statusUpdatedAt} locale={locale} stampOpen={source.status !== "closed"} />
       </div>
 
       {route.draft ? <DraftPositionNote /> : null}
@@ -582,7 +583,9 @@ function StopPanel({
           <StampCard stamped={stop.stamped === true} number={showNumber ? (stop.order ?? undefined) : undefined} />
           <StampHere
             spotId={stop.id}
-            status={stop.status}
+            statusSpotId={source.spotId}
+            status={source.status}
+            alsoHere={stop.alsoHere}
             alreadyStamped={stop.stamped === true}
             loginHref={loginHref}
             mock={stampMock}

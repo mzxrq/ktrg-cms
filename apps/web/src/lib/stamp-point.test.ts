@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { stampAtOf, stampElsewhereOf, stampStatusSource } from "./stamp-point";
+import { stampAtOf, stampedAtOf, stampElsewhereOf, stampStatusSource } from "./stamp-point";
 
 const from = { id: "w", status: "open" as const };
 
@@ -63,5 +63,18 @@ describe("stampElsewhereOf: the line naming where else the stamp is collected", 
     expect(stampElsewhereOf({ status: "open", detached: true, position: pos, stampFrom: { ...w, status: "closed" } })).toBeNull();
     expect(stampElsewhereOf({ status: "info", detached: true, position: pos, stampFrom: w })).toBeNull();
     expect(stampElsewhereOf({ status: "open", stampable: false, detached: true, position: pos, stampFrom: w })).toBeNull();
+  });
+});
+
+describe("stampedAtOf: what one press at a waypoint also stamps, as the server links them", () => {
+  test("遥拝 places always, on-trail places only while closed, never info", () => {
+    const places = [
+      { id: "m", detached: true, status: "open" as const, stampFrom: { id: "w" } },
+      { id: "t", status: "open" as const, stampFrom: { id: "w" } },
+      { id: "c", status: "closed" as const, stampFrom: { id: "w" } },
+      { id: "i", detached: true, status: "info" as const, stampFrom: { id: "w" } },
+      { id: "x", detached: true, status: "open" as const, stampFrom: { id: "other" } },
+    ];
+    expect(stampedAtOf("w", places).map((p) => p.id)).toEqual(["m", "c"]);
   });
 });
