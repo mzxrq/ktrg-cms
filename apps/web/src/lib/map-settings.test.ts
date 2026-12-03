@@ -3,8 +3,8 @@ import { MAP_STYLE } from "../../../api/src/site-settings/site-settings";
 import { defaultMapSettings, sanitizeMapSettings } from "./map-settings";
 
 describe("map settings", () => {
-  test("the defaults: the quiet pale map, hillshade terrain, colour and contrast calmed", () => {
-    expect(defaultMapSettings).toEqual({ base: "pale", terrain: "hillshade", terrainOpacity: 0.5, saturation: -0.5, contrast: -0.1, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false, shadeShadow: "#5b4636", shadeHighlight: "#fffaf0", shadeDirection: 315 });
+  test("the defaults: the pale map, hillshade terrain, a touch more colour and contrast", () => {
+    expect(defaultMapSettings).toEqual({ base: "pale", terrain: "hillshade", terrainOpacity: 0.5, saturation: 0.05, contrast: 0.12, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false, shadeShadow: "#95bf8d", shadeHighlight: "#a8be76", shadeAccent: "#95bf8d", shadeDirection: 315 });
   });
 
   test("each field falls back on its own, and the numbers are kept in range", () => {
@@ -18,8 +18,9 @@ describe("map settings", () => {
       iconScale: 1,
       lineScale: 1,
       terrain3d: false,
-      shadeShadow: "#5b4636",
-      shadeHighlight: "#fffaf0",
+      shadeShadow: "#95bf8d",
+      shadeHighlight: "#a8be76",
+      shadeAccent: "#95bf8d",
       shadeDirection: 315,
     });
     expect(sanitizeMapSettings({ terrainOpacity: -1 }).terrainOpacity).toBe(0.2);
@@ -35,8 +36,8 @@ describe("map settings", () => {
 
   test("the hillshade's colours are #rrggbb only (lower case) and its light a whole degree from 0 to 359", () => {
     const s = sanitizeMapSettings({ shadeShadow: "#AA3311", shadeHighlight: "red", shadeDirection: 400.4 });
-    expect([s.shadeShadow, s.shadeHighlight, s.shadeDirection]).toEqual(["#aa3311", "#fffaf0", 359]);
-    expect(sanitizeMapSettings({ shadeShadow: "#12345", shadeDirection: "north" })).toMatchObject({ shadeShadow: "#5b4636", shadeDirection: 315 });
+    expect([s.shadeShadow, s.shadeHighlight, s.shadeDirection]).toEqual(["#aa3311", "#a8be76", 359]);
+    expect(sanitizeMapSettings({ shadeShadow: "#12345", shadeDirection: "north" })).toMatchObject({ shadeShadow: "#95bf8d", shadeDirection: 315 });
     expect(sanitizeMapSettings({ base: "paleShade" }).base).toBe("paleShade");
   });
 

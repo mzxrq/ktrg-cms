@@ -634,7 +634,7 @@ msgstr "Add waypoints in \"Map & Route\""
 msgid "「地図」ページ、コースのページ、トップページの地図の見え方です。ここで変えたことは、すぐに訪問者の画面に反映されます。"
 msgstr "How the maps look on the Map page, the course pages and the home page. What you change here shows on visitors' screens at once."
 
-#: src/components/admin/SiteSettingsForm.tsx:148
+#: src/components/admin/SiteSettingsForm.tsx:149
 msgid "「地図」ページで、山を立体にする"
 msgstr "Raise the mountains in 3D on the Map page"
 
@@ -646,7 +646,7 @@ msgstr "What the \"Terrain\" button adds"
 msgid "「地形」ボタンを押した状態で見る"
 msgstr "Show it as when \"Terrain\" is pressed"
 
-#: src/components/admin/SiteSettingsForm.tsx:137
+#: src/components/admin/SiteSettingsForm.tsx:138
 msgid "「大きい文字」の大きさ"
 msgstr "Size of the Large text map"
 
@@ -695,7 +695,7 @@ msgstr "You passed <0>{name}</0>"
 msgid "⌘＋スクロールで地図を拡大・縮小"
 msgstr "Use ⌘ + scroll to zoom the map"
 
-#: src/components/admin/SiteSettingsForm.tsx:141
+#: src/components/admin/SiteSettingsForm.tsx:142
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr "100% is GSI's map with our own adjustments. Too large and the names overlap and become unreadable. Check the preview below."
 
@@ -2200,7 +2200,7 @@ msgstr "The comments could not be loaded. Please try opening the page again in a
 msgid "これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。"
 msgstr "This is the only way to log in to this account. If you remove it, you won't be able to log in. Add an email address, or a face or fingerprint login on another device, first."
 
-#: src/components/admin/SiteSettingsForm.tsx:131
+#: src/components/admin/SiteSettingsForm.tsx:132
 msgid "コントラスト"
 msgstr "Contrast"
 
@@ -2697,7 +2697,7 @@ msgstr "Your session has expired. Please reload the page to verify your identity
 msgid "そのほかの見出し"
 msgstr "Other headings"
 
-#: src/components/admin/SiteSettingsForm.tsx:131
+#: src/components/admin/SiteSettingsForm.tsx:132
 msgid "そのまま"
 msgstr "As is"
 
@@ -3504,7 +3504,7 @@ msgid "または"
 msgstr "or"
 
 #: src/components/admin/HomeSectionsForm.tsx:76
-#: src/components/admin/SiteSettingsForm.tsx:166
+#: src/components/admin/SiteSettingsForm.tsx:167
 msgid "まだ保存していません。"
 msgstr "Not saved yet."
 
@@ -4455,7 +4455,7 @@ msgid "保存していない変更は消えます。"
 msgstr "Your unsaved changes will be lost."
 
 #: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/SiteSettingsForm.tsx:161
+#: src/components/admin/SiteSettingsForm.tsx:162
 msgid "保存しています…"
 msgstr "Saving…"
 
@@ -4502,7 +4502,7 @@ msgstr "Saved. No more places waiting to be checked."
 #: src/components/admin/HomeSectionsForm.tsx:74
 #: src/components/admin/PageTextEditor.tsx:69
 #: src/components/admin/SiteSettingsForm.tsx:54
-#: src/components/admin/SiteSettingsForm.tsx:161
+#: src/components/admin/SiteSettingsForm.tsx:162
 #: src/components/settings/PasskeyManager.tsx:150
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
@@ -4623,7 +4623,7 @@ msgstr "The first photo is the main photo of this waypoint. The others are shown
 msgid "先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr "The first photo is the main one (shown on the map and in lists). The others follow in order on the page. For a photo someone else took, write who took it and its terms of use in the credit."
 
-#: src/components/admin/SiteSettingsForm.tsx:124
+#: src/components/admin/SiteSettingsForm.tsx:125
 msgid "光の向き"
 msgstr "Light direction"
 
@@ -5109,7 +5109,7 @@ msgstr "Back to the settings that came with the app."
 msgid "初めの設定に戻す"
 msgstr "Go back to the first settings"
 
-#: src/components/admin/SiteSettingsForm.tsx:164
+#: src/components/admin/SiteSettingsForm.tsx:165
 msgid "初期値にする"
 msgstr "Use the default"
 
@@ -5681,7 +5681,7 @@ msgstr "Takes the sizes and colours of text, symbols and lines from a JSON file 
 msgid "国土地理院のスタイルファイル"
 msgstr "GSI style file"
 
-#: src/components/admin/SiteSettingsForm.tsx:150
+#: src/components/admin/SiteSettingsForm.tsx:151
 msgid "国土地理院の標高タイルで、傾けた地図の山を高く見せます。読みこむタイルが増えるので、電波の弱い山の中では重くなります。下の見本は平らなままです。「地図」ページで確かめてください。"
 msgstr "Uses GSI elevation tiles to raise the mountains on the tilted map. It downloads more tiles, so it is heavier on a weak signal in the mountains. The preview below stays flat; check it on the Map page."
 
@@ -5694,7 +5694,7 @@ msgstr "Saturday"
 msgid "地名・スポット名で検索"
 msgstr "Search by place or spot name"
 
-#: src/components/admin/SiteSettingsForm.tsx:138
+#: src/components/admin/SiteSettingsForm.tsx:139
 msgid "地名の大きさ"
 msgstr "Place names"
 
@@ -5866,7 +5866,7 @@ msgstr "Tilt the map"
 msgid "地図を表示できませんでした。"
 msgstr "The map could not be shown."
 
-#: src/components/admin/SiteSettingsForm.tsx:129
+#: src/components/admin/SiteSettingsForm.tsx:130
 msgid "地図を見やすくする"
 msgstr "Make the map easier on the eyes"
 
@@ -7603,7 +7603,7 @@ msgstr "A map of aerial photographs."
 msgid "空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。"
 msgstr "If left empty, a course's photo is used. A photo set in the Japanese box is also used on the English screen."
 
-#: src/components/admin/SiteSettingsForm.tsx:145
+#: src/components/admin/SiteSettingsForm.tsx:146
 msgid "立体の地図（3D）"
 msgstr "3D map"
 
@@ -7935,7 +7935,7 @@ msgstr "Everything below the line becomes the closing note at the bottom of the 
 msgid "線と経由地から作りなおす"
 msgstr "Rebuild from the line and stops"
 
-#: src/components/admin/SiteSettingsForm.tsx:140
+#: src/components/admin/SiteSettingsForm.tsx:141
 msgid "線の太さ"
 msgstr "Line width"
 
@@ -8092,11 +8092,11 @@ msgstr "About {n} min by boat"
 msgid "色がおだやかで、道と名前が見やすい地図です。"
 msgstr "Gentle colours, with roads and names easy to read."
 
-#: src/components/admin/SiteSettingsForm.tsx:130
+#: src/components/admin/SiteSettingsForm.tsx:131
 msgid "色の濃さ"
 msgstr "Colour strength"
 
-#: src/components/admin/SiteSettingsForm.tsx:132
+#: src/components/admin/SiteSettingsForm.tsx:133
 msgid "色を薄くすると、道すじや印が目立ちます。濃さ100%、コントラスト「そのまま」が、国土地理院の地図のままです。"
 msgstr "Fading the colours makes the route and the markers stand out. Strength 100% and contrast \"As is\" is the GSI map unchanged."
 
@@ -8403,7 +8403,7 @@ msgstr "View all posts"
 msgid "記事内のコース・スポット"
 msgstr "Feature in this post"
 
-#: src/components/admin/SiteSettingsForm.tsx:139
+#: src/components/admin/SiteSettingsForm.tsx:140
 msgid "記号の大きさ"
 msgstr "Symbols"
 
@@ -9038,6 +9038,10 @@ msgstr "Shading (soft shadow)"
 #: src/components/admin/SiteSettingsForm.tsx:121
 msgid "陰影の色"
 msgstr "Shading colours"
+
+#: src/components/admin/SiteSettingsForm.tsx:124
+msgid "陰影起伏図の急斜面の色"
+msgstr "Hillshade steep slope colour"
 
 #: src/components/RouteStats.tsx:49
 msgid "険しさ"

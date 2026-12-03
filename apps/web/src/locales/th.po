@@ -640,7 +640,7 @@ msgstr ""
 msgid "「地図」ページ、コースのページ、トップページの地図の見え方です。ここで変えたことは、すぐに訪問者の画面に反映されます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:148
+#: src/components/admin/SiteSettingsForm.tsx:149
 msgid "「地図」ページで、山を立体にする"
 msgstr ""
 
@@ -652,7 +652,7 @@ msgstr ""
 msgid "「地形」ボタンを押した状態で見る"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:137
+#: src/components/admin/SiteSettingsForm.tsx:138
 msgid "「大きい文字」の大きさ"
 msgstr ""
 
@@ -701,7 +701,7 @@ msgstr ""
 msgid "⌘＋スクロールで地図を拡大・縮小"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:141
+#: src/components/admin/SiteSettingsForm.tsx:142
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr ""
 
@@ -2206,7 +2206,7 @@ msgstr ""
 msgid "これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:131
+#: src/components/admin/SiteSettingsForm.tsx:132
 msgid "コントラスト"
 msgstr ""
 
@@ -2703,7 +2703,7 @@ msgstr ""
 msgid "そのほかの見出し"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:131
+#: src/components/admin/SiteSettingsForm.tsx:132
 msgid "そのまま"
 msgstr ""
 
@@ -3510,7 +3510,7 @@ msgid "または"
 msgstr ""
 
 #: src/components/admin/HomeSectionsForm.tsx:76
-#: src/components/admin/SiteSettingsForm.tsx:166
+#: src/components/admin/SiteSettingsForm.tsx:167
 msgid "まだ保存していません。"
 msgstr ""
 
@@ -4461,7 +4461,7 @@ msgid "保存していない変更は消えます。"
 msgstr ""
 
 #: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/SiteSettingsForm.tsx:161
+#: src/components/admin/SiteSettingsForm.tsx:162
 msgid "保存しています…"
 msgstr ""
 
@@ -4508,7 +4508,7 @@ msgstr ""
 #: src/components/admin/HomeSectionsForm.tsx:74
 #: src/components/admin/PageTextEditor.tsx:69
 #: src/components/admin/SiteSettingsForm.tsx:54
-#: src/components/admin/SiteSettingsForm.tsx:161
+#: src/components/admin/SiteSettingsForm.tsx:162
 #: src/components/settings/PasskeyManager.tsx:150
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
@@ -4629,7 +4629,7 @@ msgstr ""
 msgid "先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:124
+#: src/components/admin/SiteSettingsForm.tsx:125
 msgid "光の向き"
 msgstr ""
 
@@ -5115,7 +5115,7 @@ msgstr ""
 msgid "初めの設定に戻す"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:164
+#: src/components/admin/SiteSettingsForm.tsx:165
 msgid "初期値にする"
 msgstr ""
 
@@ -5687,7 +5687,7 @@ msgstr ""
 msgid "国土地理院のスタイルファイル"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:150
+#: src/components/admin/SiteSettingsForm.tsx:151
 msgid "国土地理院の標高タイルで、傾けた地図の山を高く見せます。読みこむタイルが増えるので、電波の弱い山の中では重くなります。下の見本は平らなままです。「地図」ページで確かめてください。"
 msgstr ""
 
@@ -5700,7 +5700,7 @@ msgstr ""
 msgid "地名・スポット名で検索"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:138
+#: src/components/admin/SiteSettingsForm.tsx:139
 msgid "地名の大きさ"
 msgstr ""
 
@@ -5872,7 +5872,7 @@ msgstr ""
 msgid "地図を表示できませんでした。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:129
+#: src/components/admin/SiteSettingsForm.tsx:130
 msgid "地図を見やすくする"
 msgstr ""
 
@@ -7609,7 +7609,7 @@ msgstr ""
 msgid "空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:145
+#: src/components/admin/SiteSettingsForm.tsx:146
 msgid "立体の地図（3D）"
 msgstr ""
 
@@ -7941,7 +7941,7 @@ msgstr ""
 msgid "線と経由地から作りなおす"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:140
+#: src/components/admin/SiteSettingsForm.tsx:141
 msgid "線の太さ"
 msgstr ""
 
@@ -8098,11 +8098,11 @@ msgstr ""
 msgid "色がおだやかで、道と名前が見やすい地図です。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:130
+#: src/components/admin/SiteSettingsForm.tsx:131
 msgid "色の濃さ"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:132
+#: src/components/admin/SiteSettingsForm.tsx:133
 msgid "色を薄くすると、道すじや印が目立ちます。濃さ100%、コントラスト「そのまま」が、国土地理院の地図のままです。"
 msgstr ""
 
@@ -8409,7 +8409,7 @@ msgstr ""
 msgid "記事内のコース・スポット"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:139
+#: src/components/admin/SiteSettingsForm.tsx:140
 msgid "記号の大きさ"
 msgstr ""
 
@@ -9043,6 +9043,10 @@ msgstr ""
 
 #: src/components/admin/SiteSettingsForm.tsx:121
 msgid "陰影の色"
+msgstr ""
+
+#: src/components/admin/SiteSettingsForm.tsx:124
+msgid "陰影起伏図の急斜面の色"
 msgstr ""
 
 #: src/components/RouteStats.tsx:49

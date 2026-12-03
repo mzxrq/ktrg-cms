@@ -124,21 +124,25 @@ export const demSourceId = "gsi-dem";
 
 /**
  * The hillshade, drawn by MapLibre from the elevation tiles (not GSI's grey hillshade pictures), so its colours and light
- * can be chosen in 管理 > 地図の見た目. Its strength is the terrain strength slider. The light stays with the map when it turns.
+ * can be chosen in 管理 > 地図の見た目. Its strength follows the zoom (soft far out and up close, strongest around 10 to 14),
+ * scaled by the terrain strength slider (0.5 = the curve as drawn). The light stays with the map when it turns.
  */
-export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainOpacity" | "shadeShadow" | "shadeHighlight" | "shadeDirection">, visible: boolean): LayerSpecification {
+export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainOpacity" | "shadeShadow" | "shadeHighlight" | "shadeAccent" | "shadeDirection">, visible: boolean): LayerSpecification {
+  const k = settings.terrainOpacity / 0.5;
+  const strength = ([[6, 0.08], [10, 0.22], [14, 0.2], [16, 0.08]] as const).flatMap(([z, v]) => [z, Math.round(v * k * 1000) / 1000]);
   return {
     id,
     type: "hillshade",
     source: demSourceId,
+    minzoom: 6,
     layout: { visibility: visible ? "visible" : "none" },
     paint: {
       "hillshade-shadow-color": settings.shadeShadow,
       "hillshade-highlight-color": settings.shadeHighlight,
-      "hillshade-accent-color": settings.shadeShadow,
+      "hillshade-accent-color": settings.shadeAccent,
       "hillshade-illumination-direction": settings.shadeDirection,
       "hillshade-illumination-anchor": "map",
-      "hillshade-exaggeration": settings.terrainOpacity,
+      "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], ...strength] as ExpressionSpecification,
     },
   };
 }
@@ -149,7 +153,12 @@ export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainO
  * are stretched beyond it.
  */
 export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "ja", terrainOn = false): StyleSpecification {
-  const paint = { ...(settings.saturation !== 0 ? { "raster-saturation": settings.saturation } : {}), ...(settings.contrast !== 0 ? { "raster-contrast": settings.contrast } : {}) };
+  const paint = { ...(settings.saturation !== 0 ? { "raster-saturation": settings.saturation } : {}), ...(settings.contrast !== 0 ? { "raster-contrast": settings.contrast } : {}),
+    // Keeps the darkest ink off black and the paper off pure white; tiles fade in quickly.
+    "raster-brightness-min": 0.02,
+    "raster-brightness-max": 0.96,
+    "raster-fade-duration": 150,
+  };
   // Over the two drawn maps: it is the standard map with other names, so it does not fit a photo or a blank map.
   const english = locale === "en" && (settings.base === "std" || settings.base === "pale");
   return {
@@ -175,7 +184,7 @@ export function mapStyle(settings: MapSettings = defaultMapSettings, locale = "j
     },
     layers: [
       // A calm colour shows where tiles have not arrived yet (weak signal), instead of a hole.
-      { id: "background", type: "background", paint: { "background-color": "#dfe7e1" } },
+      { id: "background", type: "background", paint: { "background-color": "#e6eef2" } },
       {
         id: "gsi-base",
         type: "raster",
