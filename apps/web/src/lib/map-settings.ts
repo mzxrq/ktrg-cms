@@ -53,9 +53,9 @@ export const defaultMapSettings: MapSettings = {
   iconScale: 1,
   lineScale: 1,
   terrain3d: false,
-  // Cool blue-grey shadows and a white lit side (2026-12-03); light from the north-west.
-  shadeShadow: "#5a6b78",
-  shadeHighlight: "#ffffff",
+  // Soft green shadows and an olive lit side (2026-12-03, user); light from the north-west.
+  shadeShadow: "#95bf8d",
+  shadeHighlight: "#a8be76",
   shadeDirection: 315,
 };
 
