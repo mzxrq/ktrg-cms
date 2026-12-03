@@ -25,7 +25,7 @@ export function createGuestService({ stamps, secret, now = () => new Date() }: {
       });
     },
 
-    async collect(cookie: string | null | undefined, r: Reading): Promise<Result<{ spotId: string; createdAt: Date; flagged: boolean; alreadyStamped: boolean; finished: Finished; also: AlsoStamped[]; cookie: string }>> {
+    async collect(cookie: string | null | undefined, r: Reading): Promise<Result<{ spotId: string; createdAt: Date; flagged: boolean; alreadyStamped: boolean; finished: Finished; also: AlsoStamped[]; atPlace?: true; cookie: string }>> {
       const checked = await stamps.check(r);
       if (!checked.ok) return checked;
       const held = list(cookie);
@@ -47,7 +47,7 @@ export function createGuestService({ stamps, secret, now = () => new Date() }: {
         if (added !== "full") also.push({ spotId: o.spot.id, nameJa: o.nameJa, nameEn: o.nameEn, alreadyStamped: !added });
       }
       const createdAt = mine ? new Date(mine.at * 1000) : new Date(at * 1000);
-      return { ok: true, value: { spotId: r.spotId, createdAt, flagged: mine ? mine.flagged : checked.value.flagged, alreadyStamped: !!mine, finished, also, cookie: encodeGuest(next, secret) } };
+      return { ok: true, value: { spotId: r.spotId, createdAt, flagged: mine ? mine.flagged : checked.value.flagged, alreadyStamped: !!mine, finished, also, ...(checked.value.atPlace ? { atPlace: true as const } : {}), cookie: encodeGuest(next, secret) } };
     },
 
     /** The cookie's own value, to be kept as a backup (empty when there are no stamps). */

@@ -26,7 +26,7 @@ type Phase =
   | { name: "explain" }
   | { name: "locating" }
   | { name: "sending" }
-  | { name: "done"; already: boolean; also: AlsoName[] }
+  | { name: "done"; already: boolean; also: AlsoName[]; atPlace: boolean }
   | { name: "queued" }
   | { name: "problem"; problem: Problem; distanceM?: number };
 
@@ -103,7 +103,7 @@ export function StampHere({
     setPhase({ name: "sending" });
     const result = mock ? await mockStamp(mock) : await requestStamp(spotId, position.reading);
     if (result.ok) {
-      setPhase({ name: "done", already: result.already, also: result.also ?? [] });
+      setPhase({ name: "done", already: result.already, also: result.also ?? [], atPlace: result.atPlace === true });
       if (!result.already) {
         playThud();
         buzz();
@@ -145,7 +145,11 @@ export function StampHere({
         <div role="status" className="flex flex-col gap-3 rounded-lg bg-surface py-4 shadow-lg">
           <div className="flex items-center gap-4 px-4">
             <StampFace state="stamped" number={1} image={stampImage} rough className="stamp-land h-16 w-16 shrink-0" />
-            <p className="text-xl font-bold leading-snug">{phase.already ? t`このスタンプは獲得済みです。` : t`スタンプを押しました！`}</p>
+            <div>
+              <p className="text-xl font-bold leading-snug">{phase.already ? t`このスタンプは獲得済みです。` : t`スタンプを押しました！`}</p>
+              {/* A hidden bonus: the map only shows the 遥拝 waypoint, so reaching the place itself earns a cheer (2026-12-03, user). */}
+              {phase.atPlace && !phase.already ? <p className="text-lg leading-snug">{t`すごい！勇敢な行者ですね！`}</p> : null}
+            </div>
           </div>
           <AlsoSeals also={phase.also} startMs={phase.already ? 0 : PRESS_HOLD_MS} />
         </div>

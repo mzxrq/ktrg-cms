@@ -28,6 +28,11 @@ describe("parseStampResponse", () => {
     expect(parseStampResponse(200, { ok: true, stamp: { alreadyStamped: false, also } })).toEqual({ ok: true, already: false, also: [{ nameJa: "友ヶ島・序品", nameEn: "Johon" }], alsoIds: ["a", "b", "c"] });
   });
 
+  test("a stamp pressed at the 遥拝 place itself is read as such; anything else is not", () => {
+    expect(parseStampResponse(200, { ok: true, stamp: { alreadyStamped: false, atPlace: true } })).toEqual({ ok: true, already: false, atPlace: true });
+    expect(parseStampResponse(200, { ok: true, stamp: { alreadyStamped: false, atPlace: "yes" } })).toEqual({ ok: true, already: false });
+  });
+
   test("a stamp, and a stamp that was already there", () => {
     expect(parseStampResponse(200, { ok: true, stamp: { alreadyStamped: false } })).toEqual({ ok: true, already: false });
     expect(parseStampResponse(200, { ok: true, stamp: { alreadyStamped: true } })).toEqual({ ok: true, already: true });

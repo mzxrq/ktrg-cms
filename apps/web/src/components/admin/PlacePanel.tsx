@@ -61,6 +61,8 @@ export function PlacePanel(p: PlacePanelProps) {
   const kindName = usePointKindNames();
   const isStamp = place.stampable;
   const isInfo = place.status === "info";
+  // Closed and stamped at another spot: only that spot's range counts, so this one is locked (2026-12-03, user).
+  const stampedAt = place.status === "closed" && place.stampSpotId ? (p.stampFrom.choices.find((c) => c.id === place.stampSpotId)?.name ?? null) : null;
   const blockerText: Record<PublishBlocker, string> = {
     unsaved: t`先に「経由地を保存」を押してください。`,
     no_coordinates: t`位置を設定してください（地図上で指定するか、緯度・経度を入力します）。`,
@@ -236,9 +238,10 @@ export function PlacePanel(p: PlacePanelProps) {
               {isStamp && !isInfo ? (
                 <Field label={t`スタンプ獲得範囲（m）`} htmlFor={`${id}-radius`} hint={t`この経由地から指定した半径内にいる場合、スタンプを獲得できます。`}>
                   <div className="flex items-center gap-3">
-                    <input id={`${id}-radius`} type="range" min={10} max={1000} step={5} value={place.radiusM} onChange={(e) => p.onChange({ radiusM: Number(e.target.value) })} className="h-10 w-full max-w-sm accent-[var(--color-brand)]" />
+                    <input id={`${id}-radius`} type="range" min={10} max={1000} step={5} value={place.radiusM} disabled={stampedAt !== null} aria-describedby={stampedAt !== null ? `${id}-radius-locked` : undefined} onChange={(e) => p.onChange({ radiusM: Number(e.target.value) })} className="h-10 w-full max-w-sm accent-[var(--color-brand)] disabled:opacity-50" />
                     <span className="w-20 text-lg font-bold tabular-nums">{place.radiusM} m</span>
                   </div>
+                  {stampedAt !== null ? <p id={`${id}-radius-locked`} className="mt-1 text-base">{t`閉鎖中は${stampedAt}の範囲でスタンプを獲得できます。`}</p> : null}
                 </Field>
               ) : null}
 

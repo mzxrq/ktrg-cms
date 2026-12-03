@@ -1,20 +1,42 @@
 import type { SpotStatus } from "./content";
 
 /**
- * The spot whose status decides this place's stamp, as the server decides (stamp-store `usesStampFrom`): a 遥拝 place
- * always uses its waypoint, any other place only while it is closed (閉鎖時のスタンプ地点); an info place never stamps.
+ * The spot whose status decides this place's stamp, as the server decides (stamp-store `usesStampFrom`, `alsoOwn`): an open
+ * 遥拝 place with a position is stamped at itself too, so its own status decides (2026-12-03, user); a closed one, or one
+ * without a position, uses its waypoint; any other place uses it only while closed (閉鎖時のスタンプ地点); info never stamps.
  */
 export function stampStatusSource(spot: {
   id: string;
   status: SpotStatus;
   detached?: boolean;
+  position?: unknown;
   stampFrom?: { id: string; status?: SpotStatus };
 }): { spotId: string; status: SpotStatus } {
   const from = spot.stampFrom;
-  if (from?.status && spot.status !== "info" && (spot.detached === true || spot.status === "closed")) {
-    return { spotId: from.id, status: from.status };
-  }
-  return { spotId: spot.id, status: spot.status };
+  const own = { spotId: spot.id, status: spot.status };
+  if (!from?.status || spot.status === "info") return own;
+  if (spot.detached === true) return spot.status !== "closed" && spot.position ? own : { spotId: from.id, status: from.status };
+  return spot.status === "closed" ? { spotId: from.id, status: from.status } : own;
+}
+
+/**
+ * The other spot a place's stamp can be collected at, for the line under its name: `also` when the place itself gives it too
+ * (an open 遥拝 place with a position), otherwise only there (closed, or on the trail and closed). Null when the place offers
+ * no stamp, the link is not in use, or that spot gives no stamp now (closed itself).
+ */
+export function stampElsewhereOf(spot: {
+  status?: SpotStatus;
+  stampable?: boolean;
+  detached?: boolean;
+  position?: unknown;
+  stampFrom?: { nameJa: string; nameEn: string | null; status?: SpotStatus };
+}): { nameJa: string; nameEn: string | null; also: boolean } | null {
+  const from = spot.stampFrom;
+  const status = spot.status ?? "open";
+  if (!from || spot.stampable === false || status === "info" || from.status === "closed") return null;
+  const closed = status === "closed";
+  if (spot.detached !== true && !closed) return null;
+  return { nameJa: from.nameJa, nameEn: from.nameEn, also: spot.detached === true && !closed && !!spot.position };
 }
 
 /**

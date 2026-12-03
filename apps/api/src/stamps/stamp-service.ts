@@ -27,6 +27,8 @@ export interface Collected {
   finished: Finished;
   /** Other places stamped by the same press (遥拝, see StampStore.linkedSpots), newly or already held. */
   also: AlsoStamped[];
+  /** Pressed at an open 遥拝 place itself, not at its waypoint: the map only shows the waypoint, so the phone cheers (2026-12-03, user). */
+  atPlace?: true;
 }
 
 export interface AlsoStamped {
@@ -48,7 +50,7 @@ const isStampPlace = (spot: StampSpot | null): spot is StampPlace =>
   !!spot && spot.published && spot.stampable && spot.status !== "info" && spot.positionVerified && spot.lat !== null && spot.lng !== null;
 
 /** The place checks of a stamp (open, close enough, accurate enough), shared by an account's stamp and a guest's. */
-async function check(r: Reading, store: StampStore, now: Date): Promise<Result<{ spot: StampPlace; flagged: boolean; scannedAt: Date | null }>> {
+async function check(r: Reading, store: StampStore, now: Date): Promise<Result<{ spot: StampPlace; flagged: boolean; scannedAt: Date | null; atPlace: boolean }>> {
   const found = await store.findSpot(r.spotId);
   let scannedAt: Date | null = null;
   if (r.scannedAt !== undefined) {
@@ -58,8 +60,10 @@ async function check(r: Reading, store: StampStore, now: Date): Promise<Result<{
   }
   // Pressed (offline) at a closed on-trail place before it closed: it was open there then, so its own position decides.
   const pressedBeforeClosing = !!(found && scannedAt && found.closedAt && scannedAt < found.closedAt && found.ownLat != null && found.ownLng != null);
+  // An open 遥拝 place pressed within its own range: stamped at the place itself, and only it (its waypoint's places are not).
+  const atOwnPlace = !!(found?.alsoOwn && found.ownLat != null && found.ownLng != null && found.ownRadiusM != null && distanceMeters({ lat: r.lat, lng: r.lng }, { lat: found.ownLat, lng: found.ownLng }) <= found.ownRadiusM);
   const spot: StampSpot | null =
-    found && pressedBeforeClosing ? { ...found, lat: found.ownLat!, lng: found.ownLng!, radiusM: found.ownRadiusM ?? found.radiusM, status: "open", stampSpotId: null } : found;
+    found && (pressedBeforeClosing || atOwnPlace) ? { ...found, lat: found.ownLat!, lng: found.ownLng!, radiusM: found.ownRadiusM ?? found.radiusM, status: "open", stampSpotId: null } : found;
   if (!isStampPlace(spot)) return { ok: false, reason: "not_found" };
   // Closed now: refused, unless the phone pressed the stamp before the closure was set (it was open when they stood there).
   if (spot.status === "closed" && !(scannedAt && spot.statusUpdatedAt && scannedAt < spot.statusUpdatedAt)) return { ok: false, reason: "spot_closed" };
@@ -67,7 +71,7 @@ async function check(r: Reading, store: StampStore, now: Date): Promise<Result<{
   if (distanceMeters({ lat: r.lat, lng: r.lng }, { lat: spot.lat, lng: spot.lng }) > spot.radiusM) {
     return { ok: false, reason: "too_far" };
   }
-  return { ok: true, value: { spot, flagged: r.accuracyM >= FLAG_ACCURACY_M, scannedAt } };
+  return { ok: true, value: { spot, flagged: r.accuracyM >= FLAG_ACCURACY_M, scannedAt, atPlace: atOwnPlace } };
 }
 
 export function createStampService({ store, now = () => new Date() }: { store: StampStore; now?: () => Date }) {
@@ -105,7 +109,7 @@ export function createStampService({ store, now = () => new Date() }: { store: S
     async collect(userId: string, r: Reading): Promise<Result<Collected>> {
       const checked = await check(r, store, now());
       if (!checked.ok) return checked;
-      const { spot, flagged, scannedAt } = checked.value;
+      const { spot, flagged, scannedAt, atPlace } = checked.value;
       const got = await store.award(userId, spot.id, { flagged, flagReason: flagged ? "low_accuracy" : null, scannedAt, travel: { lat: spot.lat, lng: spot.lng, at: scannedAt ?? now() } });
       // A revoked stamp stays on record and blocks a new one; say so instead of "already stamped" with nothing to show.
       if (got.revoked) return { ok: false, reason: "stamp_revoked" };
@@ -120,7 +124,7 @@ export function createStampService({ store, now = () => new Date() }: { store: S
       }
       return {
         ok: true,
-        value: { spotId: spot.id, createdAt: got.createdAt, flagged: got.flagged, alreadyStamped: !got.created, finished, also },
+        value: { spotId: spot.id, createdAt: got.createdAt, flagged: got.flagged, alreadyStamped: !got.created, finished, also, ...(atPlace ? { atPlace: true as const } : {}) },
       };
     },
 

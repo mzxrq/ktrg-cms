@@ -26,6 +26,8 @@ export interface StampSpot {
    * range. A stamp pressed (offline) before then was pressed at the place itself while it was open, so it is checked there.
    */
   closedAt?: Date | null;
+  /** An open 遥拝 place: besides its waypoint it can be stamped at the place itself (ownLat/ownLng/ownRadiusM). Closed: waypoint only. */
+  alsoOwn?: boolean;
   ownLat?: number | null;
   ownLng?: number | null;
   ownRadiusM?: number | null;

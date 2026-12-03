@@ -33,9 +33,11 @@ const spotColumns = {
   stampSpotId: sql<string | null>`case when ${usesStampFrom} then ${spots.stampSpotId} end`,
   // A closed on-trail place (not 遥拝): when it closed and where it stands itself, for a stamp pressed there before.
   closedAt: sql<Date | null>`case when ${usesStampFrom} and not ${spots.detached} then ${spots.statusUpdatedAt} end`.mapWith(spots.statusUpdatedAt),
-  ownLat: sql<number | null>`case when ${usesStampFrom} and not ${spots.detached} and ${spots.positionVerified} then ${spots.lat} end`.mapWith(Number),
-  ownLng: sql<number | null>`case when ${usesStampFrom} and not ${spots.detached} and ${spots.positionVerified} then ${spots.lng} end`.mapWith(Number),
-  ownRadiusM: sql<number | null>`case when ${usesStampFrom} and not ${spots.detached} then ${spots.radiusM} end`.mapWith(Number),
+  // An open 遥拝 place (not closed) can also be stamped at the place itself, in its own range (2026-12-03, user).
+  alsoOwn: sql<boolean>`(${usesStampFrom} and ${spots.detached} and ${spots.status} <> 'closed')`.mapWith(Boolean),
+  ownLat: sql<number | null>`case when ${usesStampFrom} and (not ${spots.detached} or ${spots.status} <> 'closed') and ${spots.positionVerified} then ${spots.lat} end`.mapWith(Number),
+  ownLng: sql<number | null>`case when ${usesStampFrom} and (not ${spots.detached} or ${spots.status} <> 'closed') and ${spots.positionVerified} then ${spots.lng} end`.mapWith(Number),
+  ownRadiusM: sql<number | null>`case when ${usesStampFrom} and (not ${spots.detached} or ${spots.status} <> 'closed') then ${spots.radiusM} end`.mapWith(Number),
 };
 
 const nameJa = alias(spotTranslations, "name_ja");
