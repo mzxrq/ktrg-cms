@@ -20,7 +20,7 @@ export function vectorStyleResponse(request: NextRequest, entries: Entry[], shad
     return Number.isFinite(n) && q.has(name) ? Math.min(2, Math.max(0.8, n)) : 1;
   };
   // The hillshade's colours and light, checked the same way as the saved settings.
-  const look = sanitizeMapSettings({ shadeShadow: `#${q.get("sh") ?? ""}`, shadeHighlight: `#${q.get("hl") ?? ""}`, shadeDirection: q.has("dir") ? Number(q.get("dir")) : undefined });
+  const look = sanitizeMapSettings({ shadeShadow: `#${q.get("sh") ?? ""}`, shadeHighlight: `#${q.get("hl") ?? ""}`, shadeAccent: `#${q.get("ac") ?? ""}`, shadeDirection: q.has("dir") ? Number(q.get("dir")) : undefined });
   const base = applyEntries(std as unknown as { layers: StdLayer[] }, entries).style;
   const style = composeLargeStyle(base as unknown as StyleSpecification, {
     origin: request.nextUrl.origin,
@@ -33,6 +33,7 @@ export function vectorStyleResponse(request: NextRequest, entries: Entry[], shad
     shade,
     shadeShadow: look.shadeShadow,
     shadeHighlight: look.shadeHighlight,
+    shadeAccent: look.shadeAccent,
     shadeDirection: look.shadeDirection,
   });
   return NextResponse.json(style, { headers: { "Cache-Control": "public, max-age=300" } });

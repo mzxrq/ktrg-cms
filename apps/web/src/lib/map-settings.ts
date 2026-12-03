@@ -39,6 +39,8 @@ export interface MapSettings {
   /** The hillshade, drawn from GSI's elevation tiles: its shadow and lit-side colours (#rrggbb) and where the light comes from (degrees, 0 = north). */
   shadeShadow: string;
   shadeHighlight: string;
+  /** The colour MapLibre adds on steep ground (cliffs, gorges), to make it stand out. */
+  shadeAccent: string;
   shadeDirection: number;
 }
 
@@ -56,6 +58,7 @@ export const defaultMapSettings: MapSettings = {
   // Soft green shadows and an olive lit side (2026-12-03, user); light from the north-west.
   shadeShadow: "#95bf8d",
   shadeHighlight: "#a8be76",
+  shadeAccent: "#95bf8d",
   shadeDirection: 315,
 };
 
@@ -83,6 +86,7 @@ export function sanitizeMapSettings(value: unknown): MapSettings {
     terrain3d: v.terrain3d === true,
     shadeShadow: hex(v.shadeShadow, defaultMapSettings.shadeShadow),
     shadeHighlight: hex(v.shadeHighlight, defaultMapSettings.shadeHighlight),
+    shadeAccent: hex(v.shadeAccent, defaultMapSettings.shadeAccent),
     shadeDirection: Math.round(clamp(v.shadeDirection, 0, 359, defaultMapSettings.shadeDirection)),
   };
 }

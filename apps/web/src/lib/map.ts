@@ -127,7 +127,7 @@ export const demSourceId = "gsi-dem";
  * can be chosen in 管理 > 地図の見た目. Its strength follows the zoom (soft far out and up close, strongest around 10 to 14),
  * scaled by the terrain strength slider (0.5 = the curve as drawn). The light stays with the map when it turns.
  */
-export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainOpacity" | "shadeShadow" | "shadeHighlight" | "shadeDirection">, visible: boolean): LayerSpecification {
+export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainOpacity" | "shadeShadow" | "shadeHighlight" | "shadeAccent" | "shadeDirection">, visible: boolean): LayerSpecification {
   const k = settings.terrainOpacity / 0.5;
   const strength = ([[6, 0.08], [10, 0.22], [14, 0.2], [16, 0.08]] as const).flatMap(([z, v]) => [z, Math.round(v * k * 1000) / 1000]);
   return {
@@ -139,7 +139,7 @@ export function hillshadeLayer(id: string, settings: Pick<MapSettings, "terrainO
     paint: {
       "hillshade-shadow-color": settings.shadeShadow,
       "hillshade-highlight-color": settings.shadeHighlight,
-      "hillshade-accent-color": settings.shadeShadow,
+      "hillshade-accent-color": settings.shadeAccent,
       "hillshade-illumination-direction": settings.shadeDirection,
       "hillshade-illumination-anchor": "map",
       "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], ...strength] as ExpressionSpecification,

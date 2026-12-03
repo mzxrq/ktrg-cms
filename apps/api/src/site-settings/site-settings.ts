@@ -33,6 +33,7 @@ export const MAP_STYLE = t.Object({
   // Optional, like the sizes, so an older settings value stays valid.
   shadeShadow: t.Optional(t.String({ pattern: "^#[0-9a-fA-F]{6}$" })),
   shadeHighlight: t.Optional(t.String({ pattern: "^#[0-9a-fA-F]{6}$" })),
+  shadeAccent: t.Optional(t.String({ pattern: "^#[0-9a-fA-F]{6}$" })),
   shadeDirection: t.Optional(t.Integer({ minimum: 0, maximum: 359 })),
 });
 export type MapStyleSetting = Static<typeof MAP_STYLE>;

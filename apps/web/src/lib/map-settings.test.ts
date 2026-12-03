@@ -4,7 +4,7 @@ import { defaultMapSettings, sanitizeMapSettings } from "./map-settings";
 
 describe("map settings", () => {
   test("the defaults: the pale map, hillshade terrain, a touch more colour and contrast", () => {
-    expect(defaultMapSettings).toEqual({ base: "pale", terrain: "hillshade", terrainOpacity: 0.5, saturation: 0.05, contrast: 0.12, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false, shadeShadow: "#95bf8d", shadeHighlight: "#a8be76", shadeDirection: 315 });
+    expect(defaultMapSettings).toEqual({ base: "pale", terrain: "hillshade", terrainOpacity: 0.5, saturation: 0.05, contrast: 0.12, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false, shadeShadow: "#95bf8d", shadeHighlight: "#a8be76", shadeAccent: "#95bf8d", shadeDirection: 315 });
   });
 
   test("each field falls back on its own, and the numbers are kept in range", () => {
@@ -20,6 +20,7 @@ describe("map settings", () => {
       terrain3d: false,
       shadeShadow: "#95bf8d",
       shadeHighlight: "#a8be76",
+      shadeAccent: "#95bf8d",
       shadeDirection: 315,
     });
     expect(sanitizeMapSettings({ terrainOpacity: -1 }).terrainOpacity).toBe(0.2);

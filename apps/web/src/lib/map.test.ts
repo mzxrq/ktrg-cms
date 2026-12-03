@@ -60,7 +60,7 @@ describe("GSI tiles", () => {
   });
 
   test("the settings choose the tiles: base map, terrain kind, strength", () => {
-    const plain = mapStyle({ base: "pale", terrain: "relief", terrainOpacity: 0.3, saturation: 0, contrast: 0, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false, shadeShadow: "#5b4636", shadeHighlight: "#fffaf0", shadeDirection: 315 });
+    const plain = mapStyle({ base: "pale", terrain: "relief", terrainOpacity: 0.3, saturation: 0, contrast: 0, labelScale: 1, iconScale: 1, lineScale: 1, terrain3d: false, shadeShadow: "#5b4636", shadeHighlight: "#fffaf0", shadeAccent: "#5b4636", shadeDirection: 315 });
     const base = plain.sources["gsi-base"];
     const terrain = plain.sources["gsi-terrain"];
     expect(base && "tiles" in base ? base.tiles?.[0] : "").toContain("/pale/");
@@ -69,11 +69,11 @@ describe("GSI tiles", () => {
     expect(plain.layers.find((l) => l.id === terrainLayerId)?.paint).toEqual({ "raster-opacity": 0.3 });
 
     // The hillshade is drawn by MapLibre from the elevation tiles, in the chosen colours and light, at the terrain strength.
-    const hill = mapStyle({ ...defaultMapSettings, base: "std", terrainOpacity: 0.6, shadeShadow: "#112233", shadeHighlight: "#ffeedd", shadeDirection: 90 });
+    const hill = mapStyle({ ...defaultMapSettings, base: "std", terrainOpacity: 0.6, shadeShadow: "#112233", shadeHighlight: "#ffeedd", shadeAccent: "#445566", shadeDirection: 90 });
     expect(hill.sources["gsi-terrain"]).toBeUndefined();
     const layer = hill.layers.find((l) => l.id === terrainLayerId);
     expect(layer).toMatchObject({ type: "hillshade", source: "gsi-dem", minzoom: 6, layout: { visibility: "none" } });
-    expect(layer?.paint).toMatchObject({ "hillshade-shadow-color": "#112233", "hillshade-highlight-color": "#ffeedd", "hillshade-accent-color": "#112233", "hillshade-illumination-direction": 90 });
+    expect(layer?.paint).toMatchObject({ "hillshade-shadow-color": "#112233", "hillshade-highlight-color": "#ffeedd", "hillshade-accent-color": "#445566", "hillshade-illumination-direction": 90 });
     // The strength curve by zoom, scaled by the slider: 0.6 is 1.2 times the curve drawn at 0.5.
     expect(layer?.paint).toMatchObject({ "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 6, 0.096, 10, 0.264, 14, 0.24, 16, 0.096] });
   });
