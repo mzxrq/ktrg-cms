@@ -203,7 +203,7 @@ export function MapSheet({
           {tapLabel}
         </span>
       </div>
-      {topEnd ? <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 gap-1">{topEnd}</div> : null}
+      {topEnd ? <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2">{topEnd}</div> : null}
       </div>
       {header ? <div className={`shrink-0 px-4 pb-2 ${panel ? "pr-16 pt-5" : ""}`}>{header}</div> : null}
       <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ paddingBottom: tabPx + 24 }}>

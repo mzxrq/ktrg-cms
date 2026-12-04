@@ -428,7 +428,7 @@ msgstr ""
 msgid "{number}番 次のスタンプ"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:462
+#: src/components/map/MapScreen.tsx:482
 #: src/components/map/MapScreenCanvas.tsx:587
 msgid "{order}. {name}"
 msgstr ""
@@ -1615,7 +1615,7 @@ msgstr ""
 msgid "コースを選ぶと、ルートとスタンプスポットが表示されます。"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:458
+#: src/components/map/MapScreen.tsx:478
 msgid "コースを選択"
 msgstr ""
 
@@ -1631,7 +1631,7 @@ msgstr ""
 msgid "コース一覧にもどる"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:378
+#: src/components/map/MapScreen.tsx:398
 msgid "コース一覧を見る"
 msgstr ""
 
@@ -1680,7 +1680,7 @@ msgstr ""
 msgid "コース形式"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:378
+#: src/components/map/MapScreen.tsx:398
 msgid "コース情報を見る"
 msgstr ""
 
@@ -1797,7 +1797,7 @@ msgstr ""
 msgid "このコースの経由地をすべて"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:586
+#: src/components/map/MapScreen.tsx:606
 msgid "このコースは準備中です。"
 msgstr ""
 
@@ -2309,7 +2309,7 @@ msgstr ""
 msgid "サブコースを描画"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:114
+#: src/components/map/MapSheet.tsx:119
 msgid "さらに広げる"
 msgstr ""
 
@@ -2318,7 +2318,7 @@ msgstr ""
 msgid "シート（CSV）から取り込む"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:178
+#: src/components/map/MapSheet.tsx:186
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr ""
 
@@ -2377,7 +2377,8 @@ msgstr ""
 #: src/components/admin/PlaceTable.tsx:138
 #: src/components/JourneyFacts.tsx:27
 #: src/components/landing/HomeProgress.tsx:110
-#: src/components/map/MapScreen.tsx:447
+#: src/components/map/MapScreen.tsx:462
+#: src/components/map/MapScreen.tsx:609
 #: src/components/site-tabs.tsx:16
 #: src/components/SpotStats.tsx:38
 msgid "スタンプ"
@@ -2396,7 +2397,6 @@ msgstr ""
 msgid "スタンプ {spotCount}か所"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:591
 #: src/components/RoutePill.tsx:55
 #: src/components/RouteView.tsx:316
 #: src/components/TrailRibbon.tsx:80
@@ -2415,7 +2415,7 @@ msgstr ""
 msgid "スタンプが多いコース"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:516
+#: src/components/map/MapScreen.tsx:536
 #: src/components/StopParts.tsx:46
 msgid "スタンプスポット"
 msgstr ""
@@ -2436,7 +2436,7 @@ msgstr ""
 msgid "スタンプスポットの近くにいるか確認するため、端末の現在地を1度だけ取得します。"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:605
+#: src/components/map/MapScreen.tsx:622
 msgid "スタンプスポットは準備中です。"
 msgstr ""
 
@@ -2581,7 +2581,7 @@ msgstr ""
 #: src/app/(public)/map/page.tsx:218
 #: src/app/(public)/routes/[id]/page.tsx:67
 #: src/components/admin/LivePreview.tsx:38
-#: src/components/map/MapScreen.tsx:534
+#: src/components/map/MapScreen.tsx:554
 #: src/components/StopList.tsx:210
 msgid "スタンプ済み"
 msgstr ""
@@ -2675,7 +2675,7 @@ msgid "すべて見る"
 msgstr ""
 
 #. placeholder {0}: route.spots.length
-#: src/components/map/MapScreen.tsx:559
+#: src/components/map/MapScreen.tsx:579
 msgid "すべて見る（{0}か所）"
 msgstr ""
 
@@ -2698,7 +2698,7 @@ msgstr ""
 msgid "スポット情報は準備中です。"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:693
+#: src/components/map/MapScreen.tsx:710
 msgid "スポット詳細を見る"
 msgstr ""
 
@@ -2916,7 +2916,7 @@ msgstr ""
 msgid "なし"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:299
+#: src/components/map/MapScreen.tsx:282
 #: src/components/navigation/NavigationHud.tsx:445
 msgid "ナビに戻る"
 msgstr ""
@@ -3012,7 +3012,7 @@ msgstr ""
 msgid "バスで約{minutes}分"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:513
+#: src/components/map/MapScreen.tsx:533
 msgid "バスで約{n}分"
 msgstr ""
 
@@ -4245,7 +4245,7 @@ msgstr ""
 msgid "交通を追加"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:513
+#: src/components/map/MapScreen.tsx:533
 msgid "交通機関で約{n}分"
 msgstr ""
 
@@ -4687,7 +4687,7 @@ msgstr ""
 
 #: src/app/(public)/sitemap/page.tsx:64
 #: src/components/landing/useHomeWords.ts:13
-#: src/components/map/MapScreen.tsx:299
+#: src/components/map/MapScreen.tsx:282
 msgid "全体マップ"
 msgstr ""
 
@@ -4874,7 +4874,7 @@ msgstr ""
 msgid "最初のスタンプを集めてみましょう。スポットは全{total}か所です。"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:183
+#: src/components/map/MapSheet.tsx:191
 msgid "最大"
 msgstr ""
 
@@ -4883,7 +4883,7 @@ msgstr ""
 msgid "最寄りアクセス"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:183
+#: src/components/map/MapSheet.tsx:191
 msgid "最小"
 msgstr ""
 
@@ -4992,7 +4992,7 @@ msgstr ""
 msgid "写真の出典"
 msgstr ""
 
-#: src/components/map/SheetHero.tsx:89
+#: src/components/map/SheetHero.tsx:76
 msgid "写真の出典を表示"
 msgstr ""
 
@@ -5438,7 +5438,7 @@ msgstr ""
 msgid "匿名"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:183
+#: src/components/map/MapSheet.tsx:191
 msgid "半分"
 msgstr ""
 
@@ -5905,7 +5905,7 @@ msgstr ""
 msgid "地図を見やすくする"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:114
+#: src/components/map/MapSheet.tsx:119
 msgid "地図を見る"
 msgstr ""
 
@@ -5923,7 +5923,7 @@ msgstr ""
 msgid "地図上で遥拝場所となる経由地のピンをクリックしてください"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:563
+#: src/components/map/MapScreen.tsx:583
 msgid "地図上のスポット表示は準備中です。"
 msgstr ""
 
@@ -6221,7 +6221,7 @@ msgstr ""
 msgid "年代"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:114
+#: src/components/map/MapSheet.tsx:119
 msgid "広げる"
 msgstr ""
 
@@ -6282,7 +6282,7 @@ msgid "徒歩案内の距離上限"
 msgstr ""
 
 #. placeholder {0}: leg.minutes
-#: src/components/map/MapScreen.tsx:535
+#: src/components/map/MapScreen.tsx:555
 msgid "徒歩約{0}分"
 msgstr ""
 
@@ -6334,7 +6334,6 @@ msgstr ""
 #: src/components/ConfirmDialog.tsx:97
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:282
-#: src/components/map/MapScreen.tsx:299
 #: src/components/navigation/NavPrompts.tsx:147
 #: src/components/SiteHeader.tsx:237
 msgid "戻る"
@@ -6356,7 +6355,7 @@ msgstr ""
 msgid "所要時間（分）"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:562
+#: src/components/map/MapScreen.tsx:582
 msgid "所要時間は前のスポットからの目安です（休憩を含みません）。実際と異なる場合があります。"
 msgstr ""
 
@@ -6396,9 +6395,9 @@ msgstr ""
 msgid "承認"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:559
-#: src/components/map/MapSheet.tsx:166
-#: src/components/map/MapSheet.tsx:167
+#: src/components/map/MapScreen.tsx:579
+#: src/components/map/MapSheet.tsx:171
+#: src/components/map/MapSheet.tsx:172
 msgid "折りたたむ"
 msgstr ""
 
@@ -6673,11 +6672,12 @@ msgstr ""
 msgid "時刻表"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:622
+#: src/components/map/MapScreen.tsx:639
 #: src/components/map/PlacesPanel.tsx:244
 #: src/components/RouteStats.tsx:41
 #: src/components/RouteStats.tsx:66
 #: src/components/RouteStats.tsx:97
+#: src/components/RouteStats.tsx:121
 msgid "時間"
 msgstr ""
 
@@ -8142,7 +8142,7 @@ msgstr ""
 msgid "船"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:513
+#: src/components/map/MapScreen.tsx:533
 msgid "船で約{n}分"
 msgstr ""
 
@@ -8510,13 +8510,13 @@ msgid "該当する店舗・施設はありません。"
 msgstr ""
 
 #: src/components/InfoTip.tsx:42
-#: src/components/map/MapScreen.tsx:581
-#: src/components/map/MapScreen.tsx:633
+#: src/components/map/MapScreen.tsx:601
+#: src/components/map/MapScreen.tsx:650
 msgid "詳しく見る"
 msgstr ""
 
 #: src/components/admin/AdminItemForm.tsx:352
-#: src/components/map/MapScreen.tsx:442
+#: src/components/map/MapScreen.tsx:467
 msgid "詳細"
 msgstr ""
 
@@ -8525,8 +8525,8 @@ msgstr ""
 msgid "詳細を見る"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:408
-#: src/components/map/MapSheet.tsx:142
+#: src/components/map/MapScreen.tsx:428
+#: src/components/map/MapSheet.tsx:147
 msgid "詳細情報"
 msgstr ""
 
@@ -9042,8 +9042,8 @@ msgstr ""
 #: src/components/map/MapHelp.tsx:70
 #: src/components/map/MapHelp.tsx:74
 #: src/components/map/MapLayersSheet.tsx:68
-#: src/components/map/MapScreen.tsx:417
-#: src/components/map/MapScreen.tsx:417
+#: src/components/map/MapScreen.tsx:437
+#: src/components/map/MapScreen.tsx:437
 #: src/components/map/PlacesPanel.tsx:219
 #: src/components/map/StopCard.tsx:44
 #: src/components/map/TrailMap.tsx:490
@@ -9088,8 +9088,8 @@ msgstr ""
 msgid "閉鎖時のスタンプ地点"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:166
-#: src/components/map/MapSheet.tsx:167
+#: src/components/map/MapSheet.tsx:171
+#: src/components/map/MapSheet.tsx:172
 #: src/components/TabBar.tsx:167
 msgid "開く"
 msgstr ""
@@ -9165,7 +9165,7 @@ msgstr ""
 msgid "電車で約{minutes}分"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:513
+#: src/components/map/MapScreen.tsx:533
 msgid "電車で約{n}分"
 msgstr ""
 
@@ -9175,7 +9175,7 @@ msgstr ""
 
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/CommentInbox.tsx:31
-#: src/components/map/MapSheet.tsx:183
+#: src/components/map/MapSheet.tsx:191
 msgid "非表示"
 msgstr ""
 

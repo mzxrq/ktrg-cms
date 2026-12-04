@@ -290,12 +290,14 @@ export function MapScreen({
     ) : null;
   const topEnd =
     !wide && (place || route) ? (
-      <>
+      // As big as the number badge (2026-12-04, user: the 48 px buttons sat too close to the edge): 36 px, an agreed
+      // exception to the 48 px tap target.
+      <span className="flex items-center gap-1.5 [&_.tap-target]:size-9 [&_.tap-target]:min-h-9 [&_.tap-target]:min-w-9 [&_svg]:size-5">
         {route && !stop && !place ? <BookmarkButton id={route.id} compact noteAtEnd /> : null}
-        <button type="button" onClick={onBack} aria-label={backLabel} title={backLabel} className="tap-target inline-flex items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40">
+        <button type="button" onClick={onBack} aria-label={backLabel} title={backLabel} className="inline-flex size-9 min-h-9 items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40">
           <CloseIcon />
         </button>
-      </>
+      </span>
     ) : null;
   const hero = place ? (
     <SheetHero short photo={place.photo ?? null} title={place.name} lang={place.nameLang} eyebrow={route ? <span lang={route.nameLang}>{routeName}</span> : null} backLabel={backLabel} onBack={onBack} />
@@ -603,11 +605,8 @@ function RoutePanel({
     <div className="flex flex-col gap-4 px-4">
       {route.status === "soon" ? <p className="rounded-lg bg-surface p-4 text-lg font-bold">{t`このコースは準備中です。`}</p> : null}
 
-      <RouteStats route={route} icons />
-
-      {stampedCount !== null && spotCount > 0 ? (
-        <p className="text-lg font-bold tabular-nums">{t`スタンプ ${stampedCount} / ${spotCount}`}</p>
-      ) : null}
+      {/* The stamp count is one of the figures, after the time (2026-12-04, user). */}
+      <RouteStats route={route} icons extra={stampedCount !== null && spotCount > 0 ? { label: t`スタンプ`, value: `${stampedCount} / ${spotCount}`, icon: <StampIcon /> } : null} />
 
       {/* What can be done from the map comes first, so it is seen at half height. The reading is on the course's own page. */}
       {/* A phone has these in the row under the name (CourseActions); a desktop panel keeps the big buttons. */}
