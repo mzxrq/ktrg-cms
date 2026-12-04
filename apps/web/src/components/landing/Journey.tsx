@@ -26,7 +26,7 @@ import { RIDGE_HEIGHT, RIDGE_WIDTH, ridgePath } from "@/lib/ridge";
  * adds to it, through the data-* markers: data-journey (the whole), data-beat 0..2, data-ridge (the line), data-seal.
  * The words are the editable home words, so an editor's text shows here too.
  */
-export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = false, still = false }: { slides: BannerSlide[]; routes: RouteSummary[]; locale: string; w: Record<HomeSlot, string>; chapterPhotos?: (string | null)[]; /** The page scrolls on, nothing is pinned (JourneyFlow); off = the older pinned scene (詳細設定). */ flow?: boolean; /** No scene at all: the stacked page (the admin's preview). */ still?: boolean }) {
+export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = false, still = false, hasBlog = false }: { slides: BannerSlide[]; /** Posts are published: the quick access blog link goes down to them. */ hasBlog?: boolean; routes: RouteSummary[]; locale: string; w: Record<HomeSlot, string>; chapterPhotos?: (string | null)[]; /** The page scrolls on, nothing is pinned (JourneyFlow); off = the older pinned scene (詳細設定). */ flow?: boolean; /** No scene at all: the stacked page (the admin's preview). */ still?: boolean }) {
   const ridge = ridgePath(routes);
   const line = stageLine(ridge);
   // One seal for every stamp place, grouped by mound: a mound with two places (3, 14, 28) gets a pair.
@@ -41,7 +41,7 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
       </a>
       <div data-journey-stage>
         <div data-beat="0">
-          <LandingHero slides={slides} locale={locale} line={w.heroLine} bare />
+          <LandingHero slides={slides} locale={locale} line={w.heroLine} bare hasBlog={hasBlog} />
         </div>
 
         <div data-beat="1">

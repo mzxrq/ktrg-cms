@@ -23,7 +23,7 @@ export function SiteFooter({ locale }: { locale: string }) {
           <Trans>システム状況</Trans>
         </Link>
         <Link prefetch={false} href="/sitemap" className={link}>
-          <Trans>サイトマップ</Trans>
+          <Trans>すべてのページ</Trans>
         </Link>
         <Link prefetch={false} href="/terms" className={link}>
           <Trans>利用規約</Trans>
