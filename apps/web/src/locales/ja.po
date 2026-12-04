@@ -475,6 +475,10 @@ msgstr "{shownKm} km・徒歩約{minutes}分"
 msgid "{skipped}枚は、写真の数の上限を超えるので送りませんでした。"
 msgstr "{skipped}枚は、写真の数の上限を超えるので送りませんでした。"
 
+#: src/components/map/MapScreen.tsx:609
+msgid "{spotCount}個"
+msgstr "{spotCount}個"
+
 #: src/components/Stars.tsx:8
 msgid "{STAR_COUNT}段階中{n}"
 msgstr "{STAR_COUNT}段階中{n}"

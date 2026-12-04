@@ -605,8 +605,8 @@ function RoutePanel({
     <div className="flex flex-col gap-4 px-4">
       {route.status === "soon" ? <p className="rounded-lg bg-surface p-4 text-lg font-bold">{t`このコースは準備中です。`}</p> : null}
 
-      {/* The stamp count is one of the figures, after the time (2026-12-04, user). */}
-      <RouteStats route={route} icons extra={stampedCount !== null && spotCount > 0 ? { label: t`スタンプ`, value: `${stampedCount} / ${spotCount}`, icon: <StampIcon /> } : null} />
+      {/* The stamp count is one of the figures, after the time (2026-12-04, user): signed out how many there are, signed in got / all. */}
+      <RouteStats route={route} icons extra={spotCount > 0 ? { label: t`スタンプ`, value: stampedCount === null ? t`${spotCount}個` : `${stampedCount} / ${spotCount}`, icon: <StampIcon /> } : null} />
 
       {/* What can be done from the map comes first, so it is seen at half height. The reading is on the course's own page. */}
       {/* A phone has these in the row under the name (CourseActions); a desktop panel keeps the big buttons. */}

@@ -475,6 +475,10 @@ msgstr "{shownKm} km · About {minutes} min walk"
 msgid "{skipped}枚は、写真の数の上限を超えるので送りませんでした。"
 msgstr "{skipped, plural, one {# photo was} other {# photos were}} not sent: that would go past the photo limit."
 
+#: src/components/map/MapScreen.tsx:609
+msgid "{spotCount}個"
+msgstr "{spotCount} available"
+
 #: src/components/Stars.tsx:8
 msgid "{STAR_COUNT}段階中{n}"
 msgstr "{n} of {STAR_COUNT}"
@@ -8860,7 +8864,7 @@ msgstr "Choose by hand, based on the condition of the path."
 
 #: src/components/RouteStats.tsx:49
 msgid "道の険しさ"
-msgstr "Trail difficulty"
+msgstr "Difficulty"
 
 #: src/components/RouteStats.tsx:58
 msgid "道の険しさとは"

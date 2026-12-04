@@ -481,6 +481,10 @@ msgstr ""
 msgid "{skipped}枚は、写真の数の上限を超えるので送りませんでした。"
 msgstr ""
 
+#: src/components/map/MapScreen.tsx:609
+msgid "{spotCount}個"
+msgstr ""
+
 #: src/components/Stars.tsx:8
 msgid "{STAR_COUNT}段階中{n}"
 msgstr ""
