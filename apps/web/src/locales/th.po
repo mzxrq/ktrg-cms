@@ -962,7 +962,7 @@ msgstr ""
 msgid "アウトドア"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:112
+#: src/app/(public)/sitemap/page.tsx:122
 #: src/components/admin/AdminProfileMenu.tsx:118
 #: src/components/SiteHeader.tsx:353
 msgid "アカウント"
@@ -989,7 +989,7 @@ msgstr ""
 msgid "アカウントの削除を予定しています"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:116
+#: src/app/(public)/sitemap/page.tsx:126
 msgid "アカウントを作成できます。"
 msgstr ""
 
@@ -1101,15 +1101,15 @@ msgstr ""
 msgid "アニメーション"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:123
+#: src/app/(public)/sitemap/page.tsx:133
 msgid "アプリが正常に動いているかを確認できます。"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:126
+#: src/app/(public)/sitemap/page.tsx:136
 msgid "アプリで使っているソフトウェアと地図のライセンスです。"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:124
+#: src/app/(public)/sitemap/page.tsx:134
 msgid "アプリを利用するときの決まりです。"
 msgstr ""
 
@@ -1272,7 +1272,7 @@ msgstr ""
 msgid "お名前"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:113
+#: src/app/(public)/sitemap/page.tsx:123
 msgid "お名前などの登録内容を確認、変更できます。"
 msgstr ""
 
@@ -1315,7 +1315,7 @@ msgstr ""
 
 #: src/app/(public)/notices/page.tsx:13
 #: src/app/(public)/notices/page.tsx:27
-#: src/app/(public)/sitemap/page.tsx:103
+#: src/app/(public)/sitemap/page.tsx:113
 #: src/components/landing/TrailNotices.tsx:90
 msgid "お知らせ"
 msgstr ""
@@ -1334,7 +1334,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:24
 #: src/app/(public)/rallies/page.tsx:44
-#: src/app/(public)/sitemap/page.tsx:109
+#: src/app/(public)/sitemap/page.tsx:119
 #: src/components/admin/PageTextEditor.tsx:62
 #: src/components/landing/QuickLinks.tsx:37
 #: src/components/pages/PageViews.tsx:63
@@ -1440,7 +1440,7 @@ msgstr ""
 #: src/app/(admin)/admin/routes/page.tsx:23
 #: src/app/(public)/blog/[id]/page.tsx:106
 #: src/app/(public)/routes/page.tsx:17
-#: src/app/(public)/sitemap/page.tsx:90
+#: src/app/(public)/sitemap/page.tsx:100
 #: src/components/admin/admin-menu.tsx:47
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
@@ -1586,7 +1586,7 @@ msgstr ""
 msgid "コースの説明"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:87
+#: src/app/(public)/sitemap/page.tsx:97
 msgid "コースの近くのお店やトイレ、休憩所などを探せます。"
 msgstr ""
 
@@ -1622,7 +1622,7 @@ msgstr ""
 msgid "コースを探す"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:108
+#: src/app/(public)/sitemap/page.tsx:118
 msgid "コースを歩き終えるともらえるバッジを見られます。"
 msgstr ""
 
@@ -1664,7 +1664,7 @@ msgstr ""
 #: src/app/(public)/routes/[id]/page.tsx:40
 #: src/app/(public)/routes/[id]/page.tsx:59
 #: src/app/(public)/routes/page.tsx:42
-#: src/app/(public)/sitemap/page.tsx:91
+#: src/app/(public)/sitemap/page.tsx:101
 msgid "コース一覧"
 msgstr ""
 
@@ -2282,7 +2282,7 @@ msgstr ""
 msgid "ご入力いただいた情報は、利用状況の把握のみに使用し、個人を特定できない形で集計します。詳しくは<0>プライバシーポリシー</0>をご覧ください。（回答は任意です）"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:121
+#: src/app/(public)/sitemap/page.tsx:131
 msgid "ご案内"
 msgstr ""
 
@@ -2356,7 +2356,7 @@ msgstr ""
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:123
+#: src/app/(public)/sitemap/page.tsx:133
 #: src/app/(public)/status/page.tsx:10
 #: src/app/(public)/status/page.tsx:22
 #: src/components/SiteFooter.tsx:23
@@ -2507,7 +2507,7 @@ msgstr ""
 msgid "スタンプの進捗"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:109
+#: src/app/(public)/sitemap/page.tsx:119
 msgid "スタンプの集め方と、アプリの使い方を説明しています。"
 msgstr ""
 
@@ -2520,7 +2520,7 @@ msgid "スタンプは{from}で獲得できます"
 msgstr ""
 
 #: src/app/(public)/badges/page.tsx:38
-#: src/app/(public)/sitemap/page.tsx:106
+#: src/app/(public)/sitemap/page.tsx:116
 #: src/components/admin/HomeTextFields.tsx:18
 #: src/components/landing/useHomeWords.ts:9
 #: src/components/pages/PageViews.tsx:33
@@ -2583,7 +2583,7 @@ msgstr ""
 msgid "スタンプを獲得しました！"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:107
+#: src/app/(public)/sitemap/page.tsx:117
 msgid "スタンプ一覧"
 msgstr ""
 
@@ -2667,7 +2667,7 @@ msgstr ""
 msgid "すべてのコース・経由地・店舗や施設をひとつの地図で確認できます。コースを選択すると前面に表示され、地図が該当エリアへ移動します。「このコースを編集」から、この画面のままでルートや経由地を編集できます。"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:86
+#: src/app/(public)/sitemap/page.tsx:96
 msgid "すべてのコースとスタンプスポットを地図で見られます。ナビもここから始めます。"
 msgstr ""
 
@@ -2675,7 +2675,7 @@ msgstr ""
 msgid "すべてのコースと場所の地図"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:91
+#: src/app/(public)/sitemap/page.tsx:101
 msgid "すべてのコースを、距離や時間、難しさで比べられます。"
 msgstr ""
 
@@ -2688,7 +2688,7 @@ msgid "すべてのスタンプを獲得しました！"
 msgstr ""
 
 #: src/app/(public)/sitemap/page.tsx:16
-#: src/app/(public)/sitemap/page.tsx:68
+#: src/app/(public)/sitemap/page.tsx:71
 #: src/components/landing/QuickLinks.tsx:53
 #: src/components/SiteFooter.tsx:26
 #: src/components/SiteHeader.tsx:468
@@ -3047,7 +3047,7 @@ msgstr ""
 msgid "バス"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:118
+#: src/app/(public)/sitemap/page.tsx:128
 msgid "パスキーなど、ログインの方法を管理できます。"
 msgstr ""
 
@@ -3170,7 +3170,7 @@ msgstr ""
 #: src/app/(public)/badges/page.tsx:16
 #: src/app/(public)/badges/page.tsx:41
 #: src/app/(public)/rallies/page.tsx:40
-#: src/app/(public)/sitemap/page.tsx:108
+#: src/app/(public)/sitemap/page.tsx:118
 #: src/components/landing/HomeProgress.tsx:113
 #: src/components/SiteHeader.tsx:282
 msgid "バッジ"
@@ -3270,7 +3270,7 @@ msgstr ""
 
 #: src/app/(public)/bookmarks/page.tsx:12
 #: src/app/(public)/bookmarks/page.tsx:26
-#: src/app/(public)/sitemap/page.tsx:114
+#: src/app/(public)/sitemap/page.tsx:124
 #: src/components/landing/HomeProgress.tsx:116
 #: src/components/SiteHeader.tsx:101
 #: src/components/SiteHeader.tsx:413
@@ -3302,7 +3302,7 @@ msgid "フッター"
 msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:26
-#: src/app/(public)/sitemap/page.tsx:125
+#: src/app/(public)/sitemap/page.tsx:135
 #: src/components/admin/PageTextEditor.tsx:62
 #: src/components/SiteFooter.tsx:32
 #: src/components/SiteHeader.tsx:466
@@ -3334,7 +3334,7 @@ msgstr ""
 #: src/app/(public)/blog/[id]/page.tsx:100
 #: src/app/(public)/blog/page.tsx:16
 #: src/app/(public)/blog/page.tsx:53
-#: src/app/(public)/sitemap/page.tsx:101
+#: src/app/(public)/sitemap/page.tsx:111
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/BlogCard.tsx:23
 #: src/components/landing/QuickLinks.tsx:43
@@ -3356,7 +3356,7 @@ msgstr ""
 msgid "ブログをすべて見る"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:102
+#: src/app/(public)/sitemap/page.tsx:112
 msgid "ブログ一覧"
 msgstr ""
 
@@ -3364,7 +3364,7 @@ msgstr ""
 #: src/app/(public)/profile/page.tsx:26
 #: src/app/(public)/settings/devices/page.tsx:23
 #: src/app/(public)/settings/passkeys/page.tsx:23
-#: src/app/(public)/sitemap/page.tsx:113
+#: src/app/(public)/sitemap/page.tsx:123
 #: src/components/ProfileCard.tsx:42
 #: src/components/ProfileSettings.tsx:194
 msgid "プロフィール"
@@ -3448,9 +3448,9 @@ msgstr ""
 #: src/app/(public)/places/page.tsx:33
 #: src/app/(public)/register/page.tsx:28
 #: src/app/(public)/settings/page.tsx:25
-#: src/app/(public)/sitemap/page.tsx:65
-#: src/app/(public)/sitemap/page.tsx:80
-#: src/app/(public)/sitemap/page.tsx:81
+#: src/app/(public)/sitemap/page.tsx:67
+#: src/app/(public)/sitemap/page.tsx:90
+#: src/app/(public)/sitemap/page.tsx:91
 #: src/app/(public)/status/page.tsx:19
 #: src/app/(public)/story/page.tsx:41
 #: src/components/admin/PageTextEditor.tsx:62
@@ -3589,7 +3589,7 @@ msgid "まだ言葉がありません。"
 msgstr ""
 
 #: src/app/(public)/map/page.tsx:19
-#: src/app/(public)/sitemap/page.tsx:85
+#: src/app/(public)/sitemap/page.tsx:95
 #: src/components/site-tabs.tsx:14
 msgid "マップ"
 msgstr ""
@@ -3774,14 +3774,14 @@ msgid "やり直す"
 msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:23
-#: src/app/(public)/sitemap/page.tsx:122
+#: src/app/(public)/sitemap/page.tsx:132
 #: src/components/admin/PageTextEditor.tsx:62
 #: src/components/SiteFooter.tsx:20
 #: src/components/SiteHeader.tsx:463
 msgid "よくあるご質問"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:122
+#: src/app/(public)/sitemap/page.tsx:132
 msgid "よく寄せられる質問と、その答えをまとめています。"
 msgstr ""
 
@@ -3797,7 +3797,7 @@ msgstr ""
 msgid "より引用しています。"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:126
+#: src/app/(public)/sitemap/page.tsx:136
 #: src/components/SiteFooter.tsx:35
 #: src/components/SiteHeader.tsx:467
 msgid "ライセンス情報"
@@ -4053,7 +4053,7 @@ msgstr ""
 
 #: src/app/(public)/login/page.tsx:16
 #: src/app/(public)/login/page.tsx:33
-#: src/app/(public)/sitemap/page.tsx:115
+#: src/app/(public)/sitemap/page.tsx:125
 #: src/components/auth/LoginFlow.tsx:97
 #: src/components/auth/LoginFlow.tsx:131
 #: src/components/auth/PasswordUndo.tsx:35
@@ -4109,7 +4109,7 @@ msgstr ""
 msgid "ログイン前に押したスタンプがあります"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:118
+#: src/app/(public)/sitemap/page.tsx:128
 msgid "ログイン方法"
 msgstr ""
 
@@ -4153,7 +4153,8 @@ msgstr ""
 msgid "一覧にない地名"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:75
+#: src/app/(public)/sitemap/page.tsx:80
+#: src/app/(public)/sitemap/page.tsx:83
 msgid "一覧のみ"
 msgstr ""
 
@@ -4512,7 +4513,7 @@ msgstr ""
 msgid "保存"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:114
+#: src/app/(public)/sitemap/page.tsx:124
 msgid "保存したコースや場所をまとめて見られます。"
 msgstr ""
 
@@ -4645,7 +4646,7 @@ msgstr ""
 msgid "保存済み（最終更新：{0}）"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:125
+#: src/app/(public)/sitemap/page.tsx:135
 msgid "個人情報と位置情報の扱いについて説明しています。"
 msgstr ""
 
@@ -4748,7 +4749,7 @@ msgstr ""
 msgid "全{total}か所のスタンプを獲得しました"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:86
+#: src/app/(public)/sitemap/page.tsx:96
 #: src/components/landing/useHomeWords.ts:13
 #: src/components/map/MapScreen.tsx:284
 msgid "全体マップ"
@@ -5217,7 +5218,7 @@ msgid "別のコメントを書く"
 msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:25
-#: src/app/(public)/sitemap/page.tsx:124
+#: src/app/(public)/sitemap/page.tsx:134
 #: src/components/admin/PageTextEditor.tsx:62
 #: src/components/SiteFooter.tsx:29
 #: src/components/SiteHeader.tsx:465
@@ -6280,7 +6281,7 @@ msgstr ""
 
 #: src/app/(public)/places/[id]/page.tsx:49
 #: src/app/(public)/places/page.tsx:37
-#: src/app/(public)/sitemap/page.tsx:87
+#: src/app/(public)/sitemap/page.tsx:97
 msgid "店舗・施設"
 msgstr ""
 
@@ -6573,7 +6574,7 @@ msgstr ""
 msgid "文字のみ小さくなります。ボタンの大きさは標準のままです。"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:117
+#: src/app/(public)/sitemap/page.tsx:127
 msgid "文字の大きさや画面の見え方を変更できます。"
 msgstr ""
 
@@ -6641,7 +6642,7 @@ msgstr ""
 
 #: src/app/(public)/register/page.tsx:15
 #: src/app/(public)/register/page.tsx:31
-#: src/app/(public)/sitemap/page.tsx:116
+#: src/app/(public)/sitemap/page.tsx:126
 #: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:125
@@ -7514,7 +7515,7 @@ msgstr ""
 msgid "登録済みの方は"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:115
+#: src/app/(public)/sitemap/page.tsx:125
 msgid "登録済みの方は、ここからログインします。"
 msgstr ""
 
@@ -8270,7 +8271,7 @@ msgstr ""
 msgid "葛城修験とは"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:102
+#: src/app/(public)/sitemap/page.tsx:112
 msgid "葛城修験にまつわる記事を読めます。"
 msgstr ""
 
@@ -8282,11 +8283,11 @@ msgstr ""
 msgid "葛城修験の基礎知識"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:82
+#: src/app/(public)/sitemap/page.tsx:92
 msgid "葛城修験の歴史と見どころを読めます。"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:82
+#: src/app/(public)/sitemap/page.tsx:92
 msgid "葛城修験の物語"
 msgstr ""
 
@@ -8354,7 +8355,7 @@ msgstr ""
 msgid "表示と操作"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:70
+#: src/app/(public)/sitemap/page.tsx:73
 msgid "表示のしかた"
 msgstr ""
 
@@ -8388,7 +8389,7 @@ msgstr ""
 
 #: src/app/(public)/settings/page.tsx:12
 #: src/app/(public)/settings/page.tsx:28
-#: src/app/(public)/sitemap/page.tsx:117
+#: src/app/(public)/sitemap/page.tsx:127
 #: src/components/SiteHeader.tsx:454
 msgid "表示設定"
 msgstr ""
@@ -8616,7 +8617,8 @@ msgctxt "info button"
 msgid "説明"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:72
+#: src/app/(public)/sitemap/page.tsx:74
+#: src/app/(public)/sitemap/page.tsx:77
 msgid "説明つき"
 msgstr ""
 
@@ -8867,7 +8869,7 @@ msgstr ""
 msgid "通行止め"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:103
+#: src/app/(public)/sitemap/page.tsx:113
 msgid "通行止めなど、運営からのお知らせを確認できます。"
 msgstr ""
 
@@ -8895,7 +8897,7 @@ msgstr ""
 msgid "連携されていないアカウントで認証されました。連携済みのアカウントでお試しください。"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:81
+#: src/app/(public)/sitemap/page.tsx:91
 msgid "進み具合、次に向かう場所、お知らせをまとめて確認できます。"
 msgstr ""
 
@@ -9180,7 +9182,7 @@ msgstr ""
 msgid "険しさ"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:107
+#: src/app/(public)/sitemap/page.tsx:117
 msgid "集めたスタンプと、ラリーの進み具合を確認できます。"
 msgstr ""
 

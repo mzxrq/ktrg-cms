@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { BackLink } from "@/components/BackLink";
-import { ChevronIcon } from "@/components/icons";
+import { ChevronIcon, DetailListIcon, ListIcon } from "@/components/icons";
 import { Localized } from "@/components/Localized";
 import { SectionBanner } from "@/components/SectionBanner";
 import { initLingui } from "@/i18n/server";
@@ -43,7 +43,9 @@ function Group({ title, children }: { title: ReactNode; children: ReactNode }) {
   );
 }
 
-const choice = (on: boolean) => `tap-target inline-flex items-center justify-center rounded-xl border border-ink px-4 text-lg font-bold ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`;
+// Like a grid/list switch (2026-12-04, user): beside the title, an icon each; the word shows where there is room.
+const choice = (on: boolean) => `tap-target inline-flex items-center justify-center gap-1.5 rounded-xl border border-ink px-2.5 text-lg font-bold wide:px-3 ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`;
+const word = "sr-only wide:not-sr-only";
 
 // Every page of the app on one screen, each with what a visitor can do there (2026-12-04, user: 「すべてのページ」, until then
 // サイトマップ); `?view=list` is the plain list. The search engines' list is /sitemap.xml.
@@ -64,17 +66,25 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
         <BackLink href="/">
           <Trans>ホーム</Trans>
         </BackLink>
-        <h1 className="font-serif text-3xl font-bold text-accent">
-          <Trans>すべてのページ</Trans>
-        </h1>
-        <nav aria-label={i18n._(msg`表示のしかた`)} className="flex flex-wrap gap-2">
-          <Link href="/sitemap" aria-current={plain ? undefined : "page"} className={choice(!plain)}>
-            <Trans>説明つき</Trans>
-          </Link>
-          <Link href="/sitemap?view=list" aria-current={plain ? "page" : undefined} className={choice(plain)}>
-            <Trans>一覧のみ</Trans>
-          </Link>
-        </nav>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="font-serif text-3xl font-bold text-accent">
+            <Trans>すべてのページ</Trans>
+          </h1>
+          <nav aria-label={i18n._(msg`表示のしかた`)} className="flex shrink-0 gap-2">
+            <Link href="/sitemap" aria-current={plain ? undefined : "page"} title={i18n._(msg`説明つき`)} className={choice(!plain)}>
+              <DetailListIcon />
+              <span className={word}>
+                <Trans>説明つき</Trans>
+              </span>
+            </Link>
+            <Link href="/sitemap?view=list" aria-current={plain ? "page" : undefined} title={i18n._(msg`一覧のみ`)} className={choice(plain)}>
+              <ListIcon />
+              <span className={word}>
+                <Trans>一覧のみ</Trans>
+              </span>
+            </Link>
+          </nav>
+        </div>
       </div>
 
       <Group title={<Trans>ホーム</Trans>}>
