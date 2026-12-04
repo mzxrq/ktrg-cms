@@ -42,16 +42,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   if (!viewer.signedIn && stamped === 0) return <Landing {...page} flow={!sections.pinnedJourney} />;
 
   const total = routes.reduce((n, r) => n + r.spotCount, 0) || TOTAL_STAMPS;
-  const name = viewer.name;
   const target = courseToContinue(routes);
   const [prefs, found] = await Promise.all([getPrefs(), target ? getRoute(target.id) : undefined]);
 
   const ready = routes.filter((r) => r.status === "ready");
   const badges = ready.filter((r) => nodeState({ status: r.status, stamped: r.stampedCount, total: r.spotCount }) === "complete").length;
 
-  // The greeting over the photos; under them, the first chapter reads as a sentence: the course to go on with, its next place,
+  // Under the photos the first chapter reads as a sentence: the course to go on with, its next place,
   // its seals, and the counts as plain links (docs/design-language.md, phase 2), then the chapters of the home page.
-  const greeting = name ? <Trans>{name}さん、こんにちは。</Trans> : <Trans>おかえりなさい。</Trans>;
   const top = (
     <div className="flex flex-col gap-8">
       <HomeProgress
@@ -81,5 +79,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   );
 
   // flow here only sets the chapter headings across on a desktop (there is no journey for a returning visitor).
-  return <Landing {...page} top={top} greeting={greeting} flow={!sections.pinnedJourney} />;
+  return <Landing {...page} top={top} flow={!sections.pinnedJourney} />;
 }

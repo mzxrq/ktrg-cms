@@ -11,8 +11,8 @@ msgstr " (until {0})"
 msgid "（{ageText}・{0} MB）"
 msgstr "({ageText}, {0} MB)"
 
-#: src/components/landing/Landing.tsx:192
-#: src/components/landing/Landing.tsx:225
+#: src/components/landing/Landing.tsx:189
+#: src/components/landing/Landing.tsx:222
 msgid "（公式サイト、新しいタブで開きます）"
 msgstr "(official site, opens in a new tab)"
 
@@ -39,8 +39,8 @@ msgid "（名称未設定）"
 msgstr "(Untitled)"
 
 #: src/components/AccessList.tsx:29
-#: src/components/landing/Landing.tsx:202
-#: src/components/landing/QuickLinks.tsx:72
+#: src/components/landing/Landing.tsx:199
+#: src/components/landing/QuickLinks.tsx:76
 #: src/components/navigation/NavFarCard.tsx:37
 msgid "（外部サイトを新しいタブで開きます）"
 msgstr "(opens external site in a new tab)"
@@ -377,10 +377,6 @@ msgstr "Move {name} one step earlier"
 msgid "{name} を1つ後ろへ"
 msgstr "Move {name} one step later"
 
-#: src/app/(public)/page.tsx:54
-msgid "{name}さん、こんにちは。"
-msgstr "Hello, {name}."
-
 #: src/components/auth/SsoButtons.tsx:147
 msgid "{name}でログイン"
 msgstr "Log in with {name}"
@@ -508,7 +504,7 @@ msgid "{title}を読み込めませんでした。しばらくしてから、ペ
 msgstr "{title} could not be loaded. Please reload the page in a little while."
 
 #: src/components/landing/Journey.tsx:60
-#: src/components/landing/Landing.tsx:349
+#: src/components/landing/Landing.tsx:346
 msgid "{TOTAL_MOUNDS}か所"
 msgstr "{TOTAL_MOUNDS} places"
 
@@ -663,7 +659,7 @@ msgstr "For \"Info only\" spots, please enter a \"Status note\" (in Japanese) be
 
 #: src/components/landing/useHomeWords.ts:8
 msgid "「祈り」を見つめる再発見の旅"
-msgstr "A Journey of Renewed Discovery Through Contemplation of the “Prayer”"
+msgstr "A journey of prayer and discovery"
 
 #. placeholder {0}: p.line
 #: src/components/admin/RouteImport.tsx:75
@@ -1218,10 +1214,6 @@ msgstr "Complete when every chosen course is finished. A course is finished when
 msgid "えらんだ経由地のスタンプを全部押すと達成（経塚のラリーなど）。"
 msgstr "Complete when every chosen stamp waypoint is stamped (like the sutra mound rally)."
 
-#: src/app/(public)/page.tsx:54
-msgid "おかえりなさい。"
-msgstr "Welcome back."
-
 #: src/components/map/MapLayersSheet.tsx:86
 msgid "おすすめ"
 msgstr "Recommended"
@@ -1279,7 +1271,7 @@ msgstr "After your name and a few details, we email you a confirmation number."
 msgid "お名前は未設定です"
 msgstr "No name set"
 
-#: src/components/landing/Landing.tsx:215
+#: src/components/landing/Landing.tsx:212
 msgid "お土産"
 msgstr "Souvenirs"
 
@@ -1331,7 +1323,7 @@ msgstr "Remove card"
 #: src/app/(public)/rallies/page.tsx:44
 #: src/app/(public)/sitemap/page.tsx:119
 #: src/components/admin/PageTextEditor.tsx:62
-#: src/components/landing/QuickLinks.tsx:45
+#: src/components/landing/QuickLinks.tsx:49
 #: src/components/pages/PageViews.tsx:63
 #: src/components/SiteHeader.tsx:290
 msgid "ガイド"
@@ -1404,7 +1396,7 @@ msgstr "Cancel"
 msgid "キャンプ場"
 msgstr "Campsite"
 
-#: src/components/landing/QuickLinks.tsx:33
+#: src/components/landing/QuickLinks.tsx:37
 msgid "クイックアクセス"
 msgstr "Quick access"
 
@@ -1416,7 +1408,7 @@ msgstr "Bold display"
 msgid "クリックでこの点を削除"
 msgstr "Click to delete this point"
 
-#: src/components/landing/Landing.tsx:214
+#: src/components/landing/Landing.tsx:211
 msgid "グルメ"
 msgstr "Gourmet"
 
@@ -1440,7 +1432,7 @@ msgstr "You've reached the stamp limit for guest mode. Sign up to keep collectin
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:58
-#: src/components/landing/Landing.tsx:347
+#: src/components/landing/Landing.tsx:344
 #: src/components/places/DirectoryView.tsx:81
 #: src/components/site-tabs.tsx:15
 msgid "コース"
@@ -1611,8 +1603,8 @@ msgstr "Find a course"
 msgid "コースを作った"
 msgstr "Created the course"
 
-#: src/components/landing/Landing.tsx:129
-#: src/components/landing/LandingHero.tsx:89
+#: src/components/landing/Landing.tsx:126
+#: src/components/landing/LandingHero.tsx:85
 msgid "コースを探す"
 msgstr "Explore Courses"
 
@@ -2639,7 +2631,7 @@ msgid "すでに公開をやめた経由地があります（{names}）。「経
 msgstr "These waypoints were already unpublished: {names}. Check them in the Waypoints tab."
 
 #: src/components/landing/Journey.tsx:51
-#: src/components/landing/Landing.tsx:344
+#: src/components/landing/Landing.tsx:341
 msgid "ストーリーを読む"
 msgstr "Read the story"
 
@@ -2684,7 +2676,7 @@ msgstr "You've collected every stamp!"
 
 #: src/app/(public)/sitemap/page.tsx:16
 #: src/app/(public)/sitemap/page.tsx:71
-#: src/components/landing/QuickLinks.tsx:64
+#: src/components/landing/QuickLinks.tsx:68
 #: src/components/SiteFooter.tsx:26
 #: src/components/SiteHeader.tsx:472
 msgid "すべてのページ"
@@ -3336,8 +3328,8 @@ msgstr "Preview (the video visitors see)"
 #: src/app/(public)/sitemap/page.tsx:111
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/BlogCard.tsx:23
-#: src/components/landing/QuickLinks.tsx:52
-#: src/components/landing/QuickLinks.tsx:57
+#: src/components/landing/QuickLinks.tsx:56
+#: src/components/landing/QuickLinks.tsx:61
 #: src/components/SiteHeader.tsx:104
 #: src/components/SiteHeader.tsx:422
 msgid "ブログ"
@@ -3792,7 +3784,7 @@ msgstr "Most viewed pages"
 msgid "よみ"
 msgstr "Reading"
 
-#: src/components/landing/Landing.tsx:407
+#: src/components/landing/Landing.tsx:404
 msgid "より引用しています。"
 msgstr "."
 
@@ -3887,7 +3879,7 @@ msgstr "Deleting a rally keeps visitors' stamps and finished courses. Only the c
 msgid "ラリーを直す（管理）"
 msgstr "Edit rally (admin)"
 
-#: src/components/landing/Landing.tsx:132
+#: src/components/landing/Landing.tsx:129
 #: src/components/RestoreStamps.tsx:44
 msgid "ラリーを見る"
 msgstr "See the rallies"
@@ -4063,8 +4055,8 @@ msgstr "Log out"
 #: src/components/auth/RegisterFlow.tsx:194
 #: src/components/blog/CommentSection.tsx:127
 #: src/components/GuestNag.tsx:88
-#: src/components/landing/Landing.tsx:138
-#: src/components/landing/LandingHero.tsx:95
+#: src/components/landing/Landing.tsx:135
+#: src/components/landing/LandingHero.tsx:91
 #: src/components/ProfileSettings.tsx:225
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
@@ -4465,7 +4457,7 @@ msgstr "About the effort stars"
 msgid "体力の目安と道のけわしさについて"
 msgstr "About the effort and trail difficulty ratings"
 
-#: src/components/landing/Landing.tsx:216
+#: src/components/landing/Landing.tsx:213
 msgid "体験"
 msgstr "Experiences"
 
@@ -4739,12 +4731,12 @@ msgstr "Map showing the locations of all {count} sections."
 msgid "全{TOTAL_ROUTES}コース"
 msgstr "{TOTAL_ROUTES} courses"
 
-#: src/components/landing/Landing.tsx:347
+#: src/components/landing/Landing.tsx:344
 msgid "全{TOTAL_ROUTES}区間"
 msgstr "{TOTAL_ROUTES} sections"
 
-#: src/components/landing/Landing.tsx:307
-#: src/components/landing/Landing.tsx:381
+#: src/components/landing/Landing.tsx:304
+#: src/components/landing/Landing.tsx:378
 msgid "全{TOTAL_ROUTES}区間を見る"
 msgstr "See all {TOTAL_ROUTES} sections"
 
@@ -5025,7 +5017,7 @@ msgstr "Photo URLs must start with https://."
 msgid "写真がない"
 msgstr "No photo"
 
-#: src/components/landing/Landing.tsx:403
+#: src/components/landing/Landing.tsx:400
 msgid "写真と文章の一部は、"
 msgstr "Some of the photos and text are from the "
 
@@ -6172,7 +6164,7 @@ msgstr "Seasonal"
 msgid "完了"
 msgstr "Done"
 
-#: src/components/landing/Landing.tsx:217
+#: src/components/landing/Landing.tsx:214
 msgid "宿泊"
 msgstr "Stay"
 
@@ -6590,7 +6582,7 @@ msgstr "Only text becomes smaller. Buttons stay standard size."
 msgid "文字の大きさや画面の見え方を変更できます。"
 msgstr "Change the text size and how the screen looks."
 
-#: src/app/(public)/page.tsx:75
+#: src/app/(public)/page.tsx:73
 msgid "文字やボタンの大きさを変更できます。"
 msgstr "You can change the text and button size."
 
@@ -6657,8 +6649,8 @@ msgstr "New course"
 #: src/app/(public)/sitemap/page.tsx:126
 #: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
-#: src/components/landing/Landing.tsx:126
-#: src/components/landing/LandingHero.tsx:86
+#: src/components/landing/Landing.tsx:123
+#: src/components/landing/LandingHero.tsx:82
 #: src/components/navigation/NavFarCard.tsx:114
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
@@ -6719,16 +6711,16 @@ msgstr "Japanese only"
 msgid "日本語の字幕です。もう一度送ると、置き換わります。字幕は動画の横に保存され、動画を入れ替えたときは、字幕も送りなおしてください。"
 msgstr "Japanese subtitles. Sending again replaces them. They are stored beside the video, so when you replace the video, send the subtitles again."
 
-#: src/components/landing/Landing.tsx:200
-#: src/components/landing/QuickLinks.tsx:70
+#: src/components/landing/Landing.tsx:197
+#: src/components/landing/QuickLinks.tsx:74
 msgid "日本遺産"
 msgstr "Japan Heritage"
 
-#: src/components/landing/Landing.tsx:184
+#: src/components/landing/Landing.tsx:181
 msgid "日本遺産 葛城修験ストーリー"
 msgstr "The Japan Heritage Katsuragi Shugen Story"
 
-#: src/components/landing/Landing.tsx:173
+#: src/components/landing/Landing.tsx:170
 msgid "日本遺産「葛城修験」PR動画（180秒）"
 msgstr "Japan Heritage \"Katsuragi Shugen\" promotional video (180 seconds)"
 
@@ -6964,12 +6956,12 @@ msgstr "Search results"
 msgid "概要"
 msgstr "Overview"
 
-#: src/components/landing/QuickLinks.tsx:39
+#: src/components/landing/QuickLinks.tsx:43
 msgctxt "quick-access"
 msgid "概要"
 msgstr "About"
 
-#: src/components/landing/Landing.tsx:186
+#: src/components/landing/Landing.tsx:183
 msgid "構成文化財"
 msgstr "Constituent cultural properties"
 
@@ -7535,8 +7527,8 @@ msgid "登録に失敗しました。もう一度お試しください。"
 msgstr "Registration failed. Please try again."
 
 #: src/components/auth/RegisterFlow.tsx:192
-#: src/components/landing/Landing.tsx:136
-#: src/components/landing/LandingHero.tsx:93
+#: src/components/landing/Landing.tsx:133
+#: src/components/landing/LandingHero.tsx:89
 msgid "登録済みの方は"
 msgstr "Already registered?"
 
@@ -7847,7 +7839,7 @@ msgid "約{n}m"
 msgstr "about {n} m"
 
 #: src/components/landing/Journey.tsx:59
-#: src/components/landing/Landing.tsx:348
+#: src/components/landing/Landing.tsx:345
 msgid "約{TRAIL_KM}km"
 msgstr "About {TRAIL_KM} km"
 
@@ -7874,7 +7866,7 @@ msgstr "End"
 #: src/components/admin/HomeTextFields.tsx:60
 #: src/components/landing/DeskPanel.tsx:42
 #: src/components/landing/Journey.tsx:60
-#: src/components/landing/Landing.tsx:349
+#: src/components/landing/Landing.tsx:346
 #: src/components/PointKindName.tsx:9
 msgid "経塚"
 msgstr "Sutra mounds"
@@ -8049,7 +8041,7 @@ msgstr "Read more"
 
 #: src/components/JourneyFacts.tsx:32
 #: src/components/landing/Journey.tsx:59
-#: src/components/landing/Landing.tsx:348
+#: src/components/landing/Landing.tsx:345
 msgid "総距離"
 msgstr "Total Distance"
 
@@ -8285,7 +8277,7 @@ msgid "英語版動画URL（YouTube またはアップロード動画）"
 msgstr "English video URL (YouTube or uploaded video)"
 
 #: src/app/layout.tsx:37
-#: src/components/landing/LandingHero.tsx:64
+#: src/components/landing/LandingHero.tsx:60
 msgid "葛城修験"
 msgstr "Katsuragi Shugen"
 
@@ -8307,7 +8299,7 @@ msgstr "Read articles about Katsuragi Shugen."
 msgid "葛城修験のコース情報や、現地の様子をお届けします。"
 msgstr "Trail updates and field notes from Katsuragi Shugendō."
 
-#: src/components/landing/Landing.tsx:185
+#: src/components/landing/Landing.tsx:182
 msgid "葛城修験の基礎知識"
 msgstr "Basics of Katsuragi Shugen"
 
@@ -8323,7 +8315,7 @@ msgstr "The Story of Katsuragi Shugen"
 msgid "葛城修験の道のり"
 msgstr "The Journey of Katsuragi Shugen"
 
-#: src/components/landing/Landing.tsx:405
+#: src/components/landing/Landing.tsx:402
 msgid "葛城修験日本遺産活用推進協議会の公式サイト"
 msgstr "official site of the Katsuragi Shugen Japan Heritage Promotion Council"
 
@@ -8395,7 +8387,7 @@ msgstr "Display label (Japanese)"
 msgid "表示ラベル（英語・任意）"
 msgstr "Display label (English, optional)"
 
-#: src/app/(public)/page.tsx:72
+#: src/app/(public)/page.tsx:70
 msgid "表示を見やすく設定しませんか？"
 msgstr "Adjust your display settings?"
 
@@ -8477,7 +8469,7 @@ msgstr "Heading"
 msgid "見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。"
 msgstr "A heading is the question in the FAQ and the name of a step in the guide. Write the text under it."
 
-#: src/components/landing/Landing.tsx:213
+#: src/components/landing/Landing.tsx:210
 msgid "観光"
 msgstr "Sightseeing"
 

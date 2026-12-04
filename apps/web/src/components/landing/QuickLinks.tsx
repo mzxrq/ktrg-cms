@@ -14,17 +14,21 @@ const text =
   "tap-target inline-flex items-center px-2 text-lg font-bold underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:decoration-brand-strong focus-visible:decoration-brand-strong";
 // The phone's buttons: a brand-red icon before each word, on the warmer surface, so the grid does not read as four blank boxes
 // (2026-12-04, user: "more life").
-const button = buttonStyle("secondary", "sm", "flex w-full justify-start gap-2.5 whitespace-nowrap border-line bg-surface px-4 [&_svg]:size-6 [&_svg]:shrink-0 [&_svg]:text-brand-strong");
+const grid = "flex w-full justify-start gap-2.5 whitespace-nowrap px-4 [&_svg]:size-6 [&_svg]:shrink-0";
+const button = buttonStyle("secondary", "sm", `${grid} border-line bg-surface [&_svg]:text-brand-strong`);
+// On the dark ground (the journey's story chapter under the banner): light words, a faint light fill, the plain brand red for
+// the icons (about 3.5:1 on night; brand is for icons, never for words).
+const nightButton = `tap-target inline-flex items-center rounded-xl border border-on-night/40 bg-on-night/10 text-base font-bold text-on-night hover:bg-on-night/20 ${grid} [&_svg]:text-brand`;
 
 /**
  * The home page's quick access (2026-12-04, user): about, guides, blog and all pages; the bar also links the Japan Heritage
  * portal (on a phone that link is in the official links near the end of the page, Landing.tsx). `hasBlog`: with posts
  * published the blog link goes down to them on this page, without any it opens the blog.
  */
-export function QuickLinks({ hasBlog, bar = false, className = "" }: { hasBlog: boolean; bar?: boolean; className?: string }) {
+export function QuickLinks({ hasBlog, bar = false, night = false, className = "" }: { hasBlog: boolean; bar?: boolean; night?: boolean; className?: string }) {
   // Two copies are on the page (the phone's grid and the desktop's bar, one hidden by CSS): each needs its own id.
   const titleId = useId();
-  const look = bar ? text : button;
+  const look = bar ? text : night ? nightButton : button;
   // Icons only on the phone's buttons; the bar stays plain words.
   const icon = (svg: ReactNode) => (bar ? null : svg);
   return (
