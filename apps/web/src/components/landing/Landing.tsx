@@ -61,7 +61,6 @@ export function Landing({
   posts,
   showTourism,
   top,
-  greeting,
   text,
   chapterPhotos,
   mapLook,
@@ -78,8 +77,6 @@ export function Landing({
   showTourism: boolean;
   /** For a signed-in visitor: shown under the hero (and the stamp rally's explanation is left out). */
   top?: ReactNode;
-  /** For a signed-in visitor: the greeting over the hero's photo. */
-  greeting?: ReactNode;
   /** What an editor wrote in place of the app's words. */
   text?: HomeText;
   /** The editor's own photos for the desktop picture panel (ridge, rally); null where none is set. */
@@ -254,10 +251,10 @@ export function Landing({
     <CoverWatch />
     {top || still ? null : <ScrollProgress />}
     <div data-landing-top="" className="grid grid-cols-1 gap-10 @[42rem]:grid-cols-2 @[42rem]:gap-x-8">
-      {/* The same photos for everyone; a signed-in visitor's greeting takes the line's place, and their walk is the first chapter below. */}
+      {/* The same photos and line for everyone; a signed-in visitor's walk is the first chapter below. */}
       {top ? (
         <div className="@[42rem]:col-span-2 @[42rem]:mx-[calc((100%-100vw+var(--rail))/2)]">
-          <LandingHero slides={slides} locale={locale} line={w.heroLine} title={greeting} bare hasBlog={posts.length > 0} />
+          <LandingHero slides={slides} locale={locale} line={w.heroLine} bare hasBlog={posts.length > 0} />
         </div>
       ) : (
         // A first-time visitor: the journey (the photos, what it is, the rally, where to start), edge to edge like the hero.

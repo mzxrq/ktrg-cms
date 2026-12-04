@@ -19,16 +19,17 @@ const secondary = buttonStyle("secondary", "lg", "inline-flex");
 const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unoptimized: false };
 
 /**
- * `title` (a signed-in visitor's greeting) takes the line's place, with the line kept small above it; `children` take the
+ * No greeting over the photos any more, signed in or not (2026-12-04, user): the line only. `children` take the
  * buttons' place on the patterned band below (their progress, instead of signing up). `bare` leaves the band out: the
  * home page's banner (signed in, and the first beat of the journey, Journey.tsx), with the quick access links instead.
  * Since 2026-12-04 (user) that banner is short: a third of a phone screen; on a desktop a bar above it holds the language
- * and the links. `hasBlog` decides where the blog link goes (QuickLinks).
+ * and the links. `hasBlog` decides where the blog link goes (QuickLinks); `night`: the phone's links stand on the dark
+ * ground of the chapter right under them (the journey's story), so the banner runs straight into it.
  */
 /** The logo in white: its colours are theme tokens, so they are set to white for this one. Not where the sidebar already shows it (2026-12-04, user). */
 const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-0 wide:hidden [--color-brand:#fff] [--color-ink:#fff] [filter:drop-shadow(0_1px_4px_rgb(0_0_0/0.6))]`} />;
 
-export function LandingHero({ slides, locale, line, title, children, bare = false, hasBlog = false }: { slides: BannerSlide[]; locale: string; line: string; title?: ReactNode; children?: ReactNode; bare?: boolean; hasBlog?: boolean }) {
+export function LandingHero({ slides, locale, line, children, bare = false, hasBlog = false, night = false }: { slides: BannerSlide[]; locale: string; line: string; children?: ReactNode; bare?: boolean; hasBlog?: boolean; night?: boolean }) {
   const photos: HeroSlide[] = slides.flatMap((s) => (s.src ? [{ src: s.src, alt: locale === "ja" ? s.altJa : s.altEn, credit: s.credit, unoptimized: true }] : []));
   return (
     // data-cover: like a course page's photo, the picture runs behind the status bar of the installed app (globals.css).
@@ -42,28 +43,23 @@ export function LandingHero({ slides, locale, line, title, children, bare = fals
       ) : null}
       {/* The line and the logo sit in the middle of the photos. A first-time visitor gets a taller picture with the line set
           vertically (the reading register); a low screen keeps it across, still centred. */}
-      <div className={`relative ${bare ? "h-80 @[42rem]:h-[27rem]" : "h-80 tall:h-[min(78svh,44rem)] @[34rem]:h-96 @[42rem]:h-[30rem]"}`}>
+      <div className={`relative overflow-hidden ${bare ? "h-80 @[42rem]:h-[27rem]" : "h-80 tall:h-[min(78svh,44rem)] @[34rem]:h-96 @[42rem]:h-[30rem]"}`}>
         <HeroSlides slides={photos.length > 0 ? photos : [FALLBACK]}>
           <div className="absolute inset-0 bg-black/40" />
           <div className={`absolute inset-0 mx-auto flex max-w-6xl flex-col items-center justify-center gap-5 px-12 py-6 ${bare ? "pb-4 pt-16 @[42rem]:pt-6" : ""} text-center`}>
-            {/* The line and the title are one block: set vertically on a tall screen (the line to the right of the title, as
-                columns run right to left), across and centred on a low one. Signed in or not. */}
-            {/* A greeting holds the visitor's name, of any length, so it is set across: a vertical column is capped at the picture's height
-                and a long one broke mid-phrase ("adminさ / ん、こんに / ちは。") on a low window. Only the line alone is vertical. */}
+            {/* The line: set vertically on a tall screen, across and centred on a low one. overflow-hidden above keeps it inside the
+                picture (a long English line ran down over the links, 2026-12-04). */}
             {/* The logo first and bigger (2026-11-18: too small under the line): the column already starts below the language menu
                 and the photo dots, so a phone keeps them apart. The vertical line gives up the logo's height. */}
             {logo(bare ? "h-14 @[42rem]:h-24" : "h-20 @[42rem]:h-24")}
             {/* From @[34rem] (a tablet or a desktop) the picture is only 24-30rem tall, too low for the line set down at that size
                 (it broke into scraps on a tablet, 2026-11-19), so there it runs across. */}
-            <div className={`flex flex-col items-center gap-2 ${title || bare ? "" : "tall:block tall:max-h-[calc(100%-9.5rem)] tall:tracking-[0.04em] tall:[writing-mode:vertical-rl] @[34rem]:flex! @[34rem]:max-h-none! @[34rem]:tracking-normal! @[34rem]:[writing-mode:horizontal-tb]!"}`}>
-              {title ? (
-                <p className="font-serif text-lg font-bold text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.7)] tall:ml-4 @[34rem]:text-xl">{line}</p>
-              ) : null}
+            <div className={`flex flex-col items-center gap-2 ${bare ? "" : "tall:block tall:max-h-[calc(100%-9.5rem)] tall:tracking-[0.04em] tall:[writing-mode:vertical-rl] @[34rem]:flex! @[34rem]:max-h-none! @[34rem]:tracking-normal! @[34rem]:[writing-mode:horizontal-tb]!"}`}>
               <h1 id="hero-title" className="font-serif text-3xl font-bold leading-snug text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] @[34rem]:text-4xl @[42rem]:text-5xl">
                 <span className="sr-only">
                   <Trans>葛城修験</Trans>{" "}
                 </span>
-                {title ?? line}
+                {line}
               </h1>
             </div>
           </div>
@@ -77,7 +73,7 @@ export function LandingHero({ slides, locale, line, title, children, bare = fals
           </div>
         ) : null}
       </div>
-      {bare ? <QuickLinks hasBlog={hasBlog} className="bg-paper @[42rem]:hidden" /> : null}
+      {bare ? <QuickLinks hasBlog={hasBlog} night={night} className={`${night ? "bg-night" : "bg-paper"} @[42rem]:hidden`} /> : null}
       {bare ? null : <div className="pattern-shippo">
       {children ? <div className="mx-auto max-w-6xl py-6 @[34rem]:px-6">{children}</div> : (
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 py-6 text-center @[34rem]:px-10 @[42rem]:flex-row @[42rem]:justify-between @[42rem]:text-left">

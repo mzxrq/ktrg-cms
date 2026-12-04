@@ -68,5 +68,8 @@ test("the short banner has no scroll cue and keeps its words clear of the langua
   const hero = readFileSync(join(src, "components", "landing", "LandingHero.tsx"), "utf8");
   expect(hero).not.toMatch(/ScrollCue/);
   expect(hero).toMatch(/bare \? "pb-4 pt-16 @\[42rem\]:pt-6"/);
-  expect(hero).toMatch(/title \|\| bare \? "" : "tall:block/);
+  expect(hero).toMatch(/\$\{bare \? "" : "tall:block/);
+  // No greeting over the photos (2026-12-04, user), and the words stay inside the picture.
+  expect(hero).not.toMatch(/title\?: ReactNode/);
+  expect(hero).toMatch(/relative overflow-hidden \$\{bare/);
 });
