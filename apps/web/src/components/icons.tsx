@@ -72,8 +72,8 @@ export const MapIcon = () => (
   </Icon>
 );
 
-export const StampIcon = () => (
-  <Icon>
+export const StampIcon = ({ size }: Sized = {}) => (
+  <Icon size={size}>
     <path d="M9.5 12V8a2.5 2.5 0 1 1 5 0v4" />
     <path d="M5 12h14v4H5z" />
     <path d="M4 20h16" />
@@ -131,8 +131,8 @@ export const LinkIcon = () => (
   </Icon>
 );
 
-export const ExternalIcon = () => (
-  <Icon size={22}>
+export const ExternalIcon = ({ size = 22 }: Sized = {}) => (
+  <Icon size={size}>
     <path d="M14 4h6v6" />
     <path d="M20 4 11 13" />
     <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
@@ -184,9 +184,10 @@ export const AutoThemeIcon = () => (
   </Icon>
 );
 
-export const PlayIcon = () => (
-  <Icon>
-    <path d="M8 5.5v13l10.5-6.5z" />
+/** filled: a solid triangle (a button that starts something, like the map's ナビ開始). */
+export const PlayIcon = ({ size, filled = false }: Sized & { filled?: boolean } = {}) => (
+  <Icon size={size}>
+    <path d="M8 5.5v13l10.5-6.5z" fill={filled ? "currentColor" : undefined} />
   </Icon>
 );
 

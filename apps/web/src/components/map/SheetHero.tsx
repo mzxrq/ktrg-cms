@@ -26,7 +26,10 @@ export function SheetHero({
   onBack,
   actions,
   bookmark,
+  number = null,
 }: {
+  /** The course's or stop's number: a round badge before the name on a phone, "1. " on a desktop. */
+  number?: number | null;
   /** A phone: a row of next steps right under the name, before the photo (a course's CourseActions). */
   actions?: ReactNode;
   /** A phone: a button just left of the ✕ (a course's bookmark). */
@@ -52,10 +55,19 @@ export function SheetHero({
       <div className="flex items-start gap-3 px-4 pb-3 pt-2 wide:sr-only">
         <div className="min-w-0 flex-1">
           {/* The page's one h1 while a course or stop is chosen (the home header, which has it otherwise, is not drawn then). */}
-          <h1 lang={lang} className="text-2xl font-bold leading-tight">
-            {title}
+          {/* One line, cut off with … (2026-12-04, user): the number as a badge, so it takes less room than "1. ". */}
+          <h1 lang={lang} className="flex min-w-0 items-center gap-2 text-xl font-bold leading-snug">
+            {number !== null ? (
+              <>
+                <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base text-on-brand-strong">
+                  {number}
+                </span>
+                <span className="sr-only">{number}. </span>
+              </>
+            ) : null}
+            <span className="truncate">{title}</span>
           </h1>
-          {eyebrow ? <p className="mt-1 text-lg leading-snug text-muted">{eyebrow}</p> : null}
+          {eyebrow ? <p className="mt-0.5 truncate text-base leading-snug text-muted">{eyebrow}</p> : null}
         </div>
         {bookmark ? <div className="shrink-0 wide:hidden">{bookmark}</div> : null}
         <button type="button" onClick={onBack} aria-label={backLabel} title={backLabel} className="tap-target inline-flex shrink-0 items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40 wide:hidden">
@@ -95,6 +107,7 @@ export function SheetHero({
         </button>
         <div aria-hidden="true" className="relative hidden px-4 pb-3 text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.7)] wide:block">
           <p lang={lang} className="text-3xl font-bold leading-tight text-white">
+            {number !== null ? `${number}. ` : ""}
             {title}
           </p>
           {eyebrow ? <p className="mt-1 text-lg leading-snug">{eyebrow}</p> : null}

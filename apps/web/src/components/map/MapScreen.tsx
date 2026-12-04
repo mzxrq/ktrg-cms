@@ -284,7 +284,8 @@ export function MapScreen({
     <SheetHero
       short={!stop}
       photo={photo}
-      title={stop ? `${stop.order === null || viaMounds ? "" : `${stop.order}. `}${stop.name}` : `${route.order}. ${route.name}`}
+      number={stop ? (stop.order === null || viaMounds ? null : stop.order) : route.order}
+      title={stop ? stop.name : route.name}
       lang={stop ? stop.nameLang : route.nameLang}
       eyebrow={
         stop ? (
@@ -430,18 +431,19 @@ function CourseActions({ route, onStamps, className = "" }: { route: MapScreenRo
   const { t } = useLingui();
   // One line each, small text (2026-12-04, user: never two lines). ナビ開始 is ink, not brand red: white on the red is only
   // allowed as large bold text (contrast.test.ts), which does not fit a third of a phone's width.
-  const small = "inline-flex min-w-0 gap-1.5 whitespace-nowrap px-2 [&_svg]:size-6";
+  // shrink-0: an English label is long enough that flex squeezed the icon to a dot.
+  const small = "inline-flex min-w-0 gap-1.5 whitespace-nowrap px-2 [&_svg]:shrink-0";
   const chip = buttonStyle("secondary", "sm", small);
   return (
-    // Equal widths; with no navigation to start (no checked stamp place yet) the other two share the row.
-    <div className={`flex gap-2 [&>*]:flex-1 [&>*]:basis-0 ${className}`}>
+    // Each as wide as its words, the rest of the row shared; with no navigation to start the other two share it.
+    <div className={`flex gap-2 [&>*]:flex-auto ${className}`}>
       <Link href={route.href} className={chip}>
-        <ExternalIcon />
+        <ExternalIcon size={22} />
         {t`詳細`}
       </Link>
-      {route.status === "ready" ? <NavigationStart route={route} more={null} compact={buttonStyle("primary", "sm", `${small} [&_path]:fill-current`)} /> : null}
+      {route.status === "ready" ? <NavigationStart route={route} more={null} compact={buttonStyle("primary", "sm", small)} /> : null}
       <button type="button" onClick={onStamps} className={chip}>
-        <StampIcon />
+        <StampIcon size={24} />
         {t`スタンプ`}
       </button>
     </div>

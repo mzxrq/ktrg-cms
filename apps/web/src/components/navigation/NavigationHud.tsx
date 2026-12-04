@@ -124,7 +124,7 @@ export function NavigationStart({ route, more, compact }: { route: MapScreenRout
   if (compact !== undefined) {
     return (
       <button type="button" className={compact} disabled={starting} onClick={go}>
-        <PlayIcon />
+        <PlayIcon size={24} filled />
         {t`ナビ開始`}
       </button>
     );
