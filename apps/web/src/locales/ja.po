@@ -1387,7 +1387,7 @@ msgstr "カフェ・喫茶"
 #: src/components/OfflinePack.tsx:105
 #: src/components/ProfileSettings.tsx:301
 #: src/components/RallyNearbyStamp.tsx:114
-#: src/components/StampHere.tsx:267
+#: src/components/StampHere.tsx:268
 msgid "キャンセル"
 msgstr "キャンセル"
 
@@ -1852,11 +1852,11 @@ msgstr "このコースを選ぶ"
 msgid "このコメントを削除します。元に戻せません。"
 msgstr "このコメントを削除します。元に戻せません。"
 
-#: src/components/StampHere.tsx:146
+#: src/components/StampHere.tsx:147
 msgid "このスタンプだけ"
 msgstr "このスタンプだけ"
 
-#: src/components/StampHere.tsx:167
+#: src/components/StampHere.tsx:168
 msgid "このスタンプは獲得済みです。"
 msgstr "このスタンプは獲得済みです。"
 
@@ -1868,11 +1868,11 @@ msgstr "このスタンプは確認のため取り消されています。ご不
 msgid "このスタンプラリーは現在開催されていません。"
 msgstr "このスタンプラリーは現在開催されていません。"
 
-#: src/components/StampHere.tsx:225
+#: src/components/StampHere.tsx:226
 msgid "このスポットにスタンプはありません。"
 msgstr "このスポットにスタンプはありません。"
 
-#: src/components/StampHere.tsx:234
+#: src/components/StampHere.tsx:235
 msgid "このスポットは現在閉鎖中です。"
 msgstr "このスポットは現在閉鎖中です。"
 
@@ -2003,10 +2003,12 @@ msgstr "この地域のコースはまだありません。"
 msgid "この地点で押す（指定なし）"
 msgstr "この地点で押す（指定なし）"
 
-#. placeholder {0}: others.map((o) => (i18n.locale === "ja" ? o.nameJa : (o.nameEn ?? o.nameJa))).join(i18n.locale === "ja" ? "、" : ", ")
+#: src/components/StampHere.tsx:144
+msgid "この地点で獲得できる他のスタンプ"
+msgstr "この地点で獲得できる他のスタンプ"
+
 #. placeholder {0}: stampFrom.here.join(i18n.locale === "ja" ? "、" : ", ")
 #: src/components/admin/WaypointTypeFields.tsx:76
-#: src/components/StampHere.tsx:144
 msgid "この地点で獲得できる他のスタンプ：{0}"
 msgstr "この地点で獲得できる他のスタンプ：{0}"
 
@@ -2357,7 +2359,7 @@ msgstr "スキップ"
 msgid "すぐ{turnWord}"
 msgstr "すぐ{turnWord}"
 
-#: src/components/StampHere.tsx:169
+#: src/components/StampHere.tsx:170
 msgid "すごい！勇敢な行者ですね！"
 msgstr "すごい！勇敢な行者ですね！"
 
@@ -2439,7 +2441,7 @@ msgstr "スタンプスポット"
 msgid "スタンプスポットの付近でボタンを押すと、スタンプを獲得できます。現在地はボタンを押したときに1回だけ確認し、位置情報は保存されません。"
 msgstr "スタンプスポットの付近でボタンを押すと、スタンプを獲得できます。現在地はボタンを押したときに1回だけ確認し、位置情報は保存されません。"
 
-#: src/components/StampHere.tsx:260
+#: src/components/StampHere.tsx:261
 msgid "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
 msgstr "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
 
@@ -2543,8 +2545,8 @@ msgstr "スタンプをもどす"
 msgid "スタンプを押した人"
 msgstr "スタンプを押した人"
 
-#: src/components/StampHere.tsx:208
-#: src/components/StampHere.tsx:243
+#: src/components/StampHere.tsx:209
+#: src/components/StampHere.tsx:244
 msgid "スタンプを押しています…"
 msgstr "スタンプを押しています…"
 
@@ -2552,12 +2554,12 @@ msgstr "スタンプを押しています…"
 msgid "スタンプを押してから48時間以上経過しているため、受け付けられませんでした。"
 msgstr "スタンプを押してから48時間以上経過しているため、受け付けられませんでした。"
 
-#: src/components/StampHere.tsx:167
+#: src/components/StampHere.tsx:168
 msgid "スタンプを押しました！"
 msgstr "スタンプを押しました！"
 
-#: src/components/StampHere.tsx:231
-#: src/components/StampHere.tsx:246
+#: src/components/StampHere.tsx:232
+#: src/components/StampHere.tsx:247
 msgid "スタンプを押す"
 msgstr "スタンプを押す"
 
@@ -3705,7 +3707,7 @@ msgid "もう一度公開するときは、「経由地」タブで「公開す�
 msgstr "もう一度公開するときは、「経由地」タブで「公開する」を押してください。"
 
 #: src/app/offline/page.tsx:43
-#: src/components/StampHere.tsx:245
+#: src/components/StampHere.tsx:246
 msgid "もう一度試す"
 msgstr "もう一度試す"
 
@@ -4067,7 +4069,7 @@ msgstr "ログイン"
 msgid "ログインがキャンセルされました。"
 msgstr "ログインがキャンセルされました。"
 
-#: src/components/StampHere.tsx:218
+#: src/components/StampHere.tsx:219
 msgid "ログインする"
 msgstr "ログインする"
 
@@ -4135,7 +4137,7 @@ msgstr "一時的なエラーが発生しました。しばらく時間をおい
 msgid "一緒に獲得しますか？"
 msgstr "一緒に獲得しますか？"
 
-#: src/components/StampHere.tsx:145
+#: src/components/StampHere.tsx:146
 msgid "一緒に獲得する"
 msgstr "一緒に獲得する"
 
@@ -4410,7 +4412,7 @@ msgstr "位置情報が許可されていません。ブラウザの設定でこ
 msgid "位置情報の利用が許可されていません。ブラウザの設定でこのサイトの位置情報を許可してから、もう一度お試しください。"
 msgstr "位置情報の利用が許可されていません。ブラウザの設定でこのサイトの位置情報を許可してから、もう一度お試しください。"
 
-#: src/components/StampHere.tsx:261
+#: src/components/StampHere.tsx:262
 msgid "位置情報は保存されません。記録されるのはスタンプの獲得履歴のみです。"
 msgstr "位置情報は保存されません。記録されるのはスタンプの獲得履歴のみです。"
 
@@ -6389,7 +6391,7 @@ msgstr "戻り用の経由地を別に作成する必要はありません。利
 #: src/app/(admin)/admin/routes/[id]/page.tsx:37
 #: src/components/auth/RegisterFlow.tsx:131
 #: src/components/auth/RegisterFlow.tsx:152
-#: src/components/ConfirmDialog.tsx:97
+#: src/components/ConfirmDialog.tsx:112
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:282
 #: src/components/navigation/NavPrompts.tsx:147
@@ -7343,11 +7345,11 @@ msgstr "現在地がコースからこの距離以上離れている場合、徒
 msgid "現在地から最寄りのスタンプスポットまで案内します。"
 msgstr "現在地から最寄りのスタンプスポットまで案内します。"
 
-#: src/components/StampHere.tsx:214
+#: src/components/StampHere.tsx:215
 msgid "現在地から約{km}km"
 msgstr "現在地から約{km}km"
 
-#: src/components/StampHere.tsx:214
+#: src/components/StampHere.tsx:215
 msgid "現在地から約{m}m"
 msgstr "現在地から約{m}m"
 
@@ -7374,21 +7376,21 @@ msgstr "現在地を取得できませんでした。空の開けた場所で、
 #: src/components/navigation/NavigationHud.tsx:215
 #: src/components/navigation/NavigationHud.tsx:314
 #: src/components/RallyNearbyStamp.tsx:96
-#: src/components/StampHere.tsx:201
+#: src/components/StampHere.tsx:202
 msgid "現在地を取得中…"
 msgstr "現在地を取得中…"
 
 #: src/components/RallyNearbyStamp.tsx:111
-#: src/components/StampHere.tsx:264
+#: src/components/StampHere.tsx:265
 msgid "現在地を確認してスタンプを押す"
 msgstr "現在地を確認してスタンプを押す"
 
 #: src/components/RallyNearbyStamp.tsx:106
-#: src/components/StampHere.tsx:258
+#: src/components/StampHere.tsx:259
 msgid "現在地を確認します"
 msgstr "現在地を確認します"
 
-#: src/components/StampHere.tsx:241
+#: src/components/StampHere.tsx:242
 msgid "現在地を確認中…"
 msgstr "現在地を確認中…"
 
@@ -8884,7 +8886,7 @@ msgstr "通信エラーが発生しました。もう一度お試しください
 msgid "通信が回復すると自動で送信されます。接続が不安定な場合は30秒ごとに再試行します。"
 msgstr "通信が回復すると自動で送信されます。接続が不安定な場合は30秒ごとに再試行します。"
 
-#: src/components/StampHere.tsx:181
+#: src/components/StampHere.tsx:182
 msgid "通信できないため、あとで自動送信します。"
 msgstr "通信できないため、あとで自動送信します。"
 
@@ -9238,7 +9240,7 @@ msgstr "難易度の自由記述（任意）"
 msgid "電波が不安定なため、「{0}」のスタンプは後ほど送信します。送信時に受け付けられない場合があります。"
 msgstr "電波が不安定なため、「{0}」のスタンプは後ほど送信します。送信時に受け付けられない場合があります。"
 
-#: src/components/StampHere.tsx:182
+#: src/components/StampHere.tsx:183
 msgid "電波が回復すると自動で送信されます。送信時に確認を行うため、スポットが閉鎖中になっている場合などは獲得できないことがあります。"
 msgstr "電波が回復すると自動で送信されます。送信時に確認を行うため、スポットが閉鎖中になっている場合などは獲得できないことがあります。"
 

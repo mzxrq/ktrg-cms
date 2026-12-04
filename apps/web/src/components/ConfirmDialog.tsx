@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { buttonStyle } from "@/components/button";
-import { WarningIcon } from "@/components/icons";
+import { StampIcon, WarningIcon } from "@/components/icons";
 
 const CONFIRM_EVENT = "ktrg:confirm";
 
@@ -12,6 +12,8 @@ export interface ConfirmAsk {
   title: string;
   /** What will happen, if the question alone does not say. */
   body?: string;
+  /** Stamps the answer is about (遥拝: the others pressed with this one), each in its own centred box with the stamp icon. */
+  items?: string[];
   /** Names the action ("削除する"), never just "OK". */
   yes: string;
   no?: string;
@@ -83,6 +85,19 @@ export function ConfirmHost() {
               ) : null}
             </div>
           </div>
+          {asked.items?.length ? (
+            // One box per stamp, centred: easier to read on a phone than a list run into the sentence (2026-12-04, user).
+            <ul className="mt-4 flex flex-col items-center gap-2">
+              {asked.items.map((item) => (
+                <li key={item} className="inline-flex max-w-full items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-lg font-bold leading-snug">
+                  <span className="shrink-0 text-brand-strong">
+                    <StampIcon size={22} />
+                  </span>
+                  <span className="min-w-0">{item}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"
