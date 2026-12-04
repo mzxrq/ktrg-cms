@@ -25,8 +25,8 @@ const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unopti
  * Since 2026-12-04 (user) that banner is short: a third of a phone screen; on a desktop a bar above it holds the language
  * and the links. `hasBlog` decides where the blog link goes (QuickLinks).
  */
-/** The logo in white: its colours are theme tokens, so they are set to white for this one. */
-const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-0 [--color-brand:#fff] [--color-ink:#fff] [filter:drop-shadow(0_1px_4px_rgb(0_0_0/0.6))]`} />;
+/** The logo in white: its colours are theme tokens, so they are set to white for this one. Not where the sidebar already shows it (2026-12-04, user). */
+const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-0 wide:hidden [--color-brand:#fff] [--color-ink:#fff] [filter:drop-shadow(0_1px_4px_rgb(0_0_0/0.6))]`} />;
 
 export function LandingHero({ slides, locale, line, title, children, bare = false, hasBlog = false }: { slides: BannerSlide[]; locale: string; line: string; title?: ReactNode; children?: ReactNode; bare?: boolean; hasBlog?: boolean }) {
   const photos: HeroSlide[] = slides.flatMap((s) => (s.src ? [{ src: s.src, alt: locale === "ja" ? s.altJa : s.altEn, credit: s.credit, unoptimized: true }] : []));
@@ -37,7 +37,7 @@ export function LandingHero({ slides, locale, line, title, children, bare = fals
       {bare ? (
         <div className="hidden items-center justify-between gap-4 bg-paper px-4 py-2 @[42rem]:flex [&_select]:min-h-11">
           <LocaleSelect />
-          <QuickLinks hasBlog={hasBlog} />
+          <QuickLinks hasBlog={hasBlog} bar />
         </div>
       ) : null}
       {/* The line and the logo sit in the middle of the photos. A first-time visitor gets a taller picture with the line set

@@ -7,6 +7,7 @@ import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Notice } from "@/components/Notice";
 import { CoverWatch } from "@/components/CoverWatch";
 import { LandingHero } from "@/components/landing/LandingHero";
+import { JAPAN_HERITAGE_URL } from "@/components/landing/QuickLinks";
 import { ScrollProgress } from "@/components/landing/ScrollProgress";
 import { LandingMap } from "@/components/landing/LandingMap";
 import type { MapSettings } from "@/lib/map-settings";
@@ -192,6 +193,15 @@ export function Landing({
               </a>
             </li>
           ))}
+          {/* A phone's banner has no room for this link; a tablet or desktop has it in the bar above the banner (QuickLinks). */}
+          <li className="@[42rem]:hidden">
+            <a href={JAPAN_HERITAGE_URL} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex items-center text-xl font-bold underline underline-offset-4">
+              <Trans>日本遺産</Trans>
+              <span className="sr-only">
+                <Trans>（外部サイトを新しいタブで開きます）</Trans>
+              </span>
+            </a>
+          </li>
         </ul>
       </Chapter>
 
