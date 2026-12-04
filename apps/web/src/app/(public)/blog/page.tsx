@@ -49,7 +49,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           <Trans>ホーム</Trans>
         </BackLink>
         <div className="flex flex-col gap-1">
-          <h1 className="font-serif text-3xl font-bold text-accent">
+          <h1 className="sr-only font-serif text-3xl font-bold text-accent wide:not-sr-only">
             <Trans>ブログ</Trans>
           </h1>
           <p className="max-w-prose text-lg leading-8 text-muted">
