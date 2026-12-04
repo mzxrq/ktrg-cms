@@ -1,8 +1,8 @@
-import { and, desc, eq, gte, inArray, isNull, or, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { writeAudit } from "../audit/audit-store";
 import { afterCursor, newestFirst, sameInstant } from "../admin-lists/list-sql";
 import type { Db } from "../db/client";
-import { routes, trailNotices, trailNoticeTranslations } from "../db/schema";
+import { blogPosts, routes, trailNotices, trailNoticeTranslations } from "../db/schema";
 import { emptyTexts, flattenTexts, NOTICE_TEXT, splitTexts, type Texts } from "../db/translations";
 import { NOTICE_AUDIT } from "./notice-memory-store";
 import type { NoticeRow, NoticeStore } from "./notice-types";
@@ -35,6 +35,7 @@ async function withTexts(q: Reader, rows: (typeof trailNotices.$inferSelect)[]):
       verifiedOn: r.verifiedOn,
       expiresOn: r.expiresOn,
       closure: r.closure,
+      postId: r.postId,
       published: r.published,
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
@@ -114,13 +115,29 @@ export function createDrizzleNoticeStore(db: Db): NoticeStore {
       return row !== undefined;
     },
 
+    async postExists(id) {
+      const [row] = await db.select({ id: blogPosts.id }).from(blogPosts).where(eq(blogPosts.id, id)).limit(1);
+      return row !== undefined;
+    },
+
     async listPublic(today) {
       const rows = await db
         .select()
         .from(trailNotices)
         .where(and(eq(trailNotices.published, true), or(isNull(trailNotices.expiresOn), gte(trailNotices.expiresOn, today))))
         .orderBy(desc(trailNotices.closure), desc(trailNotices.verifiedOn), desc(trailNotices.createdAt));
-      return withTexts(db, rows);
+      const notices = await withTexts(db, rows);
+      // The linked posts, in one query: only published ones whose day has come, so a draft is never pointed at.
+      const ids = [...new Set(notices.flatMap((n) => (n.postId ? [n.postId] : [])))];
+      const posts =
+        ids.length === 0
+          ? []
+          : await db
+              .select({ id: blogPosts.id, kind: blogPosts.kind, slug: blogPosts.slug })
+              .from(blogPosts)
+              .where(and(inArray(blogPosts.id, ids), eq(blogPosts.published, true), lte(blogPosts.publishedOn, today)));
+      const byId = new Map(posts.map((p) => [p.id, p]));
+      return notices.map((n) => ({ ...n, post: (n.postId && byId.get(n.postId)) || null }));
     },
   };
 }

@@ -5,6 +5,8 @@ import { Landing } from "@/components/landing/Landing";
 import { listBanners, slidesToShow } from "@/lib/banners";
 import { getRoute, listRoutes, sampleContentEnabled, type RouteSummary } from "@/lib/content";
 import { listNotices } from "@/lib/notices";
+import { HOME_NOTICES } from "@/lib/notice-link";
+import { TrailNotices } from "@/components/landing/TrailNotices";
 import { homePhotosFor, homeTextFor } from "@/lib/page-text-server";
 import { listPosts } from "@/lib/posts";
 import { getHomeSections, getMapSettings } from "@/lib/site-settings";
@@ -61,6 +63,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         badges={badges}
         readyCount={ready.length}
         bookmarks={viewer.bookmarks.length}
+        aside={notices.length > 0 ? <TrailNotices notices={notices} locale={i18n.locale} limit={HOME_NOTICES} className="" /> : undefined}
       />
       {prefs.setupDone ? null : (
         <Link href="/welcome" className="tap-target mx-auto flex w-full max-w-5xl flex-col px-5 @[34rem]:px-6">

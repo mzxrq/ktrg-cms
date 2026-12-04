@@ -26,6 +26,8 @@ export interface TrailNotice {
   closure: boolean;
   /** The route it is about, or null for the whole trail. */
   routeId: string | null;
+  /** A published blog post or page with more about it (the API sends it only while it is published). Missing on older answers. */
+  post?: { id: string; kind: "post" | "page"; slug: string | null } | null;
 }
 
 /** Notices that have not expired as of `today` (YYYY-MM-DD, Japan time): closures first, so they survive the short list on the home page, then the most recently checked. */
