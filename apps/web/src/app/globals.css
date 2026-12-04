@@ -76,14 +76,13 @@
   --color-line: #8a7f7a; /* borders of inputs and buttons, the trail line */
 
   /* System fonts only: nothing to download on a weak mountain connection.
-     UD (universal design) fonts first: BIZ UDPGothic ships with Windows 10+. */
+     Hiragino Sans everywhere, headings too (2026-12-04, user; Mincho headings before). It ships with Apple devices only:
+     Windows falls back to BIZ UDPGothic (a UD font, Windows 10+), Android to Noto Sans JP. */
   --font-sans:
-    "BIZ UDPGothic", "BIZ UDGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "BIZ UDGothic",
     "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
-  /* Headings use a Mincho (serif) face from the system, for the quiet feel of a temple book. BIZ UDPMincho ships with
-     Windows 10+, like the gothic above; the body text stays gothic. */
-  --font-serif:
-    "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "MS PMincho", serif;
+  /* Kept as a name (font-serif in many places), now the same face as the body. */
+  --font-serif: var(--font-sans);
 
   /* Nearly square, like paper and wood: 4, 6, 8, 8 px (it was 12 to 24). */
   --radius-lg: 0.25rem;
