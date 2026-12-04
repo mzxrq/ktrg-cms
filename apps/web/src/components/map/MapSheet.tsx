@@ -112,7 +112,8 @@ export function MapSheet({
   const atTop = !panel && !belowBanner && height >= sheetHeightPx("full", available) - 1;
   // The handle says in words what a tap does (a thin grey bar alone is not understood by everyone).
   const tapLabel = snap === "full" ? t`地図を見る` : snap === "half" ? t`さらに広げる` : t`広げる`;
-  // Hidden (and not being pulled): after sliding down, nothing is drawn; the map screen shows a button to bring it back.
+  // Hidden (and not being pulled): after sliding down, nothing is drawn; the map screen shows its minimized bar (a course) or,
+  // during a navigation, a button to bring it back.
   // Coming back it slides up from the bottom instead of appearing at once, so it reads as one thing replacing another
   // (during a navigation: the controls go first, then the sheet rises).
   const hidden = !panel && snap === "hidden" && dragPx === null;
@@ -150,7 +151,7 @@ export function MapSheet({
           ? undefined
           : ({
               height: (hidden ? lastPx : height) + tabPx,
-              paddingTop: atTop && header ? "var(--top-clear)" : undefined,
+              paddingTop: atTop ? "var(--top-clear)" : undefined,
               "--sheet-top": atTop ? "var(--top-clear)" : "0px",
               transform: raised ? "translateY(0)" : "translateY(100%)",
               transition: dragPx === null ? `height ${SLIDE_MS}ms ease-out, transform ${SLIDE_MS}ms ease-out` : "none",
@@ -185,11 +186,10 @@ export function MapSheet({
         onPointerUp={up}
         onPointerCancel={up}
         onKeyDown={key}
-        // With a banner it lies over the photo, so the photo reaches the top of the sheet.
-        style={header ? undefined : { top: "var(--sheet-top)" }}
-        className={`min-h-14 shrink-0 cursor-grab touch-none flex-col items-center justify-center gap-1 rounded-t-3xl pt-2 active:cursor-grabbing ${panel ? "hidden" : "flex"} ${header ? "" : "absolute inset-x-0 z-10"}`}
+        // No grey grip line (2026-12-04, user): the worded button already says the sheet can grow. Always above the content,
+        // which now starts with the name, not a photo.
+        className={`min-h-12 shrink-0 cursor-grab touch-none flex-col items-center justify-center rounded-t-3xl pt-2 pb-1 active:cursor-grabbing ${panel ? "hidden" : "flex"}`}
       >
-        <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-muted/60" />
         <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1 text-base font-bold text-ink">
           {snap === "full" ? <ChevronDownIcon size={20} /> : <ChevronUpIcon size={20} />}
           {tapLabel}

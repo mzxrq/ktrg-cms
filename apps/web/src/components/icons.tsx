@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Layers } from "lucide-react";
 
 // Plain, heavy-stroke icons, shown next to a word. The one exception: the English course rows (RouteStats), where the word is screen-reader text and a title.
 function Icon({ children, size = 28 }: { children: ReactNode; size?: number }) {
@@ -497,3 +498,6 @@ export const MountainIcon = () => (
     <path d="M2 20 9 7l4 7 2.5-4L22 20z" />
   </Icon>
 );
+
+/** The map's layers button (2026-12-04, user: lucide's Layers for this one, drawn with the same heavy stroke as ours). */
+export const LayersIcon = ({ size = 28 }: { size?: number }) => <Layers aria-hidden="true" size={size} strokeWidth={2.5} />;

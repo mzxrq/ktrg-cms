@@ -6,10 +6,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { GeoJSONSource, Map as MapLibreMap, Marker } from "maplibre-gl";
-import { MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
-import { buttonStyle } from "@/components/button";
-import { motionLevel } from "@/lib/motion";
-import { useFlyAlong } from "./useFlyAlong";
+import { LayersIcon, MinusIcon, MountainIcon, PlusIcon, WarningIcon } from "@/components/icons";
 import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, stampAreas, type LabelBox, type MapScreenPoint, type MapScreenStop, type MapScreenRoute, } from "@/lib/map-screen";
 import { pinPhotoSrc } from "@/lib/pin-photo";
 import { defaultLayers, moundStops, offeredLayers, type MapLayer } from "@/lib/map-layers";
@@ -54,7 +51,6 @@ const START_CENTER: [number, number] = [135.35, 34.4];
 
 /** One empty list for every render, so the pins are not drawn again for a new `[]`. */
 const NO_POINTS: MapScreenPoint[] = [];
-const NO_STOPS: readonly MapScreenStop[] = [];
 
 export function MapScreenCanvas({
   routes,
@@ -136,6 +132,8 @@ export function MapScreenCanvas({
   const [failed, setFailed] = useState(false);
   // The terrain shading and contour lines, shown until the visitor turns them off (2026-12-01, user).
   const [shade, setShade] = useState(true);
+  // A phone's layers panel (terrain, place groups, side trips) is open.
+  const [layersOpen, setLayersOpen] = useState(false);
   // The list that opens when pins stand on the same spot.
   const selectPlaceRef = useRef(onSelectPlace);
   useEffect(() => {
@@ -185,30 +183,7 @@ export function MapScreenCanvas({
   }, [wanted]);
   const draftShown = focus ? focus.draft || focus.area?.verified === false : routes.some((r) => r.area && !r.area.verified);
 
-  // The fly-along of the open course (2026-11-27, user: as on the course page; the same player, useFlyAlong). It plays the
-  // course chosen when it started: choosing another stops it. Not while navigating (the camera follows the visitor then).
-  const [flyingId, setFlyingId] = useState<string | null>(null);
-  const flying = flyingId !== null && flyingId === route?.id;
-  const flyingRef = useRef(false);
-  useEffect(() => {
-    flyingRef.current = flying;
-  }, [flying]);
-  const [pausedId, setPausedId] = useState<string | null>(null);
-  const flyLine = route && focus?.id === route.id ? focus.line : null;
-  const canFly = route !== null && (route.stops?.length ?? 0) > 1 && !user && motionLevel() === "full";
-  const { flightAt } = useFlyAlong({
-    mapRef,
-    on: flying,
-    line: flyLine,
-    stops: route?.stops ?? NO_STOPS,
-    mapGen,
-    onPause: setPausedId,
-    onEnd: () => {
-      setFlyingId(null);
-      setPausedId(null);
-    },
-  });
-  const pausedStop = flying && pausedId ? route?.stops?.find((st) => st.id === pausedId) : undefined;
+  // ルート再生 (the fly-along) is on the course page only since 2026-12-04 (user: it serves no purpose on the map).
 
   // Keep what is framed above the sheet and clear of the buttons (menu on the left, zoom on the right).
   const padding = () => ({ top: 144, left: 36 + leftRef.current, right: 72, bottom: coveredRef.current + 28 });
@@ -266,8 +241,7 @@ export function MapScreenCanvas({
         map.on("zoom", sizePins);
         sizePins();
         map.on("moveend", () => {
-          // The fly-along moves the camera every frame: the pins and the course shown are read again once it ends.
-          if (!map || flyingRef.current) return;
+          if (!map) return;
           const c = map.getCenter();
           mapMemory.camera = { center: [c.lng, c.lat], zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding() };
           setAutoId(revealedRouteId(routesRef.current, { lat: c.lat, lng: c.lng }, map.getZoom(), REVEAL_ZOOM));
@@ -477,7 +451,7 @@ export function MapScreenCanvas({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const read = () => !flyingRef.current && setCamera({ bearing: map.getBearing(), pitch: map.getPitch() });
+    const read = () => setCamera({ bearing: map.getBearing(), pitch: map.getPitch() });
     read();
     map.on("rotate", read);
     map.on("pitch", read);
@@ -723,7 +697,7 @@ export function MapScreenCanvas({
         }}
         // A row that scrolls sideways under the finger: no scrollbar, the page's edges fade where there is more, and a swipe on it
         // moves the row, not the map.
-        className="map-layer-pills absolute inset-x-0 top-[calc(0.5rem+var(--top-clear))] z-[4] flex touch-pan-x snap-x scroll-pl-[6.75rem] scroll-pr-3 md:right-[12rem] wide:right-0 wide:scroll-pl-3 gap-2 overflow-x-auto overscroll-x-contain pl-[6.75rem] pr-3 pb-1 wide:pl-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)]"
+        className="map-layer-pills absolute inset-x-0 top-[calc(0.5rem+var(--top-clear))] z-[4] flex touch-pan-x snap-x scroll-pl-[4.25rem] scroll-pr-3 md:right-[12rem] wide:right-0 wide:scroll-pl-3 gap-2 overflow-x-auto overscroll-x-contain pl-[4.25rem] pr-3 pb-1 wide:pl-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)]"
       >
         {offeredLayers(routes).map((layer) => {
           const on = layers.has(layer);
@@ -734,7 +708,9 @@ export function MapScreenCanvas({
               type="button"
               aria-pressed={on}
               onClick={() => toggleLayer(layer)}
-              className={`tap-target flex shrink-0 snap-start items-center gap-2 rounded-full border border-ink px-4 text-lg font-bold shadow-md ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
+              // A phone keeps only the courses and the mounds up here; the places and side trips are in the layers button
+              // (2026-12-04, user: the top as empty as possible).
+              className={`tap-target ${layer === "courses" || layer === "mounds" ? "flex" : "hidden wide:flex"} shrink-0 snap-start items-center gap-2 rounded-full border border-ink px-4 text-lg font-bold shadow-md ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
             >
               {layer === "courses" || layer === "mounds" || layer === "side" ? null : <PlaceGroupPicture group={layer} size={22} />}
               {name}
@@ -752,41 +728,56 @@ export function MapScreenCanvas({
             {t`仮の位置を表示中（目安）`}
           </p>
         ) : null}
-        {/* Labelled, apart from the filter pills (user, 2026-11-26); the line must have come first, or the flight would restart. */}
-        {canFly ? (
-          <button
-            type="button"
-            onClick={() => setFlyingId(flying ? null : route.id)}
-            disabled={route.hasLine && !flyLine}
-            aria-pressed={flying}
-            className={buttonStyle("primary", "md", "inline-flex shadow-md")}
-          >
-            {flying ? <StopIcon /> : <PlayIcon />}
-            {t`ルート再生`}
-          </button>
-        ) : null}
-        {/* Where the flight is (as on the course page), and the stop it is paused at. */}
-        {flightAt ? (
-          <p aria-live="off" className="rounded-lg bg-paper/95 px-3 py-1 text-lg font-bold tabular-nums text-ink shadow-sm">
-            {pausedStop ? (
-              <span lang={pausedStop.nameLang} className="block">
-                {pausedStop.order === null ? "" : `${pausedStop.order}. `}
-                {pausedStop.name}
-              </span>
-            ) : null}
-            {flightAt.m === null ? `${flightAt.km} km` : t`標高 ${flightAt.m} m・${flightAt.km} km`}
-          </p>
-        ) : null}
       </div>
 
-      <div style={controlsTopPx > 0 ? { top: controlsTopPx } : undefined} className="absolute right-[calc(0.75rem+env(safe-area-inset-right))] top-[calc(4.5rem+var(--top-clear))] z-[4] flex flex-col gap-2">
+      {/* While the layers panel is open the column rises over the sheet and the pins (z 5), so the panel is never cut off. */}
+      <div style={controlsTopPx > 0 ? { top: controlsTopPx } : undefined} className={`absolute right-[calc(0.75rem+env(safe-area-inset-right))] top-[calc(4.5rem+var(--top-clear))] flex flex-col gap-2 ${layersOpen ? "z-[8]" : "z-[4]"}`}>
+        {/* A phone: one layers button holds the terrain and the place groups (2026-12-04, user); a desktop keeps its pills. */}
+        {/* z-10: the panel lies over the buttons below it in this column (the help and the compass). */}
+        <div className="relative z-10 wide:hidden">
+          <button
+            type="button"
+            onClick={() => setLayersOpen((o) => !o)}
+            aria-expanded={layersOpen}
+            aria-controls="map-layers"
+            aria-label={t`レイヤー`}
+            title={t`レイヤー`}
+            className={`tap-target inline-flex items-center justify-center rounded-full border border-ink shadow-md ${layersOpen ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
+          >
+            <LayersIcon size={24} />
+          </button>
+          {layersOpen ? (
+            <>
+              {/* A tap anywhere else closes it. */}
+              <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => setLayersOpen(false)} className="fixed inset-0 z-[-1] cursor-default" />
+              <div id="map-layers" role="group" aria-label={t`レイヤー`} onKeyDown={(e) => e.key === "Escape" && setLayersOpen(false)} className="absolute right-0 top-full mt-2 flex w-64 flex-col rounded-lg bg-paper p-2 shadow-[0_4px_24px_rgb(0_0_0/0.28)]">
+                {[
+                  { key: "shade", on: shade, name: t`地形の陰影`, icon: <MountainIcon />, flip: () => setShade((on) => !on) },
+                  ...offeredLayers(routes)
+                    .filter((layer) => layer !== "courses" && layer !== "mounds")
+                    .map((layer) => ({ key: layer, on: layers.has(layer), name: layer === "side" ? t`寄り道ルート` : groupNames[layer], icon: layer === "side" ? null : <PlaceGroupPicture group={layer} size={24} />, flip: () => toggleLayer(layer) })),
+                ].map((row) => (
+                  <button key={row.key} type="button" role="switch" aria-checked={row.on} onClick={row.flip} className="tap-target flex items-center gap-3 rounded-lg px-2 text-left text-lg font-bold hover:bg-surface">
+                    <span className="inline-flex size-7 shrink-0 items-center justify-center">{row.icon}</span>
+                    <span className="min-w-0 flex-1">{row.name}</span>
+                    {/* The switch's own state, drawn: a filled pill when on. */}
+                    <span aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full border-2 border-ink ${row.on ? "bg-ink" : "bg-paper"}`}>
+                      <span className={`absolute top-0.5 size-4 rounded-full transition-[left] motion-reduce:transition-none ${row.on ? "left-[1.1rem] bg-paper" : "left-0.5 bg-ink"}`} />
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : null}
+        </div>
         {(["in", "out"] as const).map((sign) => (
           <button
             key={sign}
             type="button"
             onClick={() => zoom(sign === "in" ? 1 : -1)}
             aria-label={sign === "in" ? t`拡大` : t`縮小`}
-            className="tap-target inline-flex items-center justify-center rounded-full border border-ink bg-paper text-2xl font-bold text-ink hover:bg-surface"
+            // A phone zooms with two fingers (2026-12-04, user: no zoom buttons there).
+            className="tap-target hidden wide:inline-flex items-center justify-center rounded-full border border-ink bg-paper text-2xl font-bold text-ink hover:bg-surface"
           >
             {sign === "in" ? <PlusIcon size={26} /> : <MinusIcon size={26} />}
           </button>
@@ -797,7 +788,7 @@ export function MapScreenCanvas({
           aria-pressed={shade}
           aria-label={t`地形の陰影`}
           title={t`地形の陰影`}
-          className={`tap-target inline-flex items-center justify-center rounded-full border border-ink ${shade ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
+          className={`tap-target hidden wide:inline-flex items-center justify-center rounded-full border border-ink ${shade ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
         >
           <MountainIcon />
         </button>

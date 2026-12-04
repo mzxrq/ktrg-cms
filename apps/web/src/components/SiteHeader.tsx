@@ -26,6 +26,7 @@ import { isTabActive, isTabPage } from "@/lib/tabs";
 import { panelGround } from "./TabBar";
 import { WIDE_QUERY } from "@/lib/screen";
 import { ProfileCard, type ProfileCardProps } from "./ProfileCard";
+import Image from "next/image";
 import { KatsuragiLogo } from "./KatsuragiLogo";
 import { LocaleSelect, LocaleSwitcher } from "./LocaleSwitcher";
 import { foundationEn, foundationJa } from "@/lib/terms-content";
@@ -247,10 +248,12 @@ export function SiteHeader({
               aria-label={t`ホーム`}
               className={`rounded-lg p-1 ${onMap ? "justify-self-start" : ""}`}
             >
-              <KatsuragiLogo
-                compact
-                className={`h-9 w-auto ${onMap ? "[filter:drop-shadow(0_0_1px_var(--color-paper))_drop-shadow(0_0_3px_var(--color-paper))_drop-shadow(0_0_6px_var(--color-paper))]" : ""}`}
-              />
+              {onMap ? (
+                // On the map, the site's icon (修 in the red circle) instead of the whole logo: more map (2026-12-04, user).
+                <Image src="/icon.svg" alt="" width={44} height={44} unoptimized draggable={false} className="pointer-events-none size-11 select-none drop-shadow-md" />
+              ) : (
+                <KatsuragiLogo compact className="h-9 w-auto" />
+              )}
             </Link>
           ) : (
             <span />
