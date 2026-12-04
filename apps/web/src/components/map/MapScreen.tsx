@@ -278,13 +278,32 @@ export function MapScreen({
   // The banner at the top of the chosen course or stop: its photo (a stop without one shows its course's) with the
   // name written over it. A course's is lower, so its buttons are in view with the sheet at half height.
   const photo = stop?.photo ?? route?.photo ?? null;
+  const heroNumber = place ? null : stop ? (stop.order === null || viaMounds ? null : stop.order) : (route?.order ?? null);
+  const backLabel = place || stop ? t`戻る` : navigating ? t`ナビに戻る` : t`全体マップ`;
+  const onBack = !place && !stop && navigating ? () => window.dispatchEvent(new Event(NAV_RESUME_EVENT)) : back;
+  // A phone (2026-12-04, user): the number, the bookmark and the ✕ beside the sheet's drag row, so the name has the whole width.
+  const topStart =
+    !wide && !place && heroNumber !== null ? (
+      <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-brand-strong text-lg font-bold text-on-brand-strong">
+        {heroNumber}
+      </span>
+    ) : null;
+  const topEnd =
+    !wide && (place || route) ? (
+      <>
+        {route && !stop && !place ? <BookmarkButton id={route.id} compact noteAtEnd /> : null}
+        <button type="button" onClick={onBack} aria-label={backLabel} title={backLabel} className="tap-target inline-flex items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40">
+          <CloseIcon />
+        </button>
+      </>
+    ) : null;
   const hero = place ? (
-    <SheetHero short photo={place.photo ?? null} title={place.name} lang={place.nameLang} eyebrow={route ? <span lang={route.nameLang}>{routeName}</span> : null} backLabel={t`戻る`} onBack={back} />
+    <SheetHero short photo={place.photo ?? null} title={place.name} lang={place.nameLang} eyebrow={route ? <span lang={route.nameLang}>{routeName}</span> : null} backLabel={backLabel} onBack={onBack} />
   ) : route ? (
     <SheetHero
       short={!stop}
       photo={photo}
-      number={stop ? (stop.order === null || viaMounds ? null : stop.order) : route.order}
+      number={heroNumber}
       title={stop ? stop.name : route.name}
       lang={stop ? stop.nameLang : route.nameLang}
       eyebrow={
@@ -296,10 +315,9 @@ export function MapScreen({
           </>
         ) : null
       }
-      backLabel={stop ? t`戻る` : navigating ? t`ナビに戻る` : t`全体マップ`}
-      onBack={!stop && navigating ? () => window.dispatchEvent(new Event(NAV_RESUME_EVENT)) : back}
+      backLabel={backLabel}
+      onBack={onBack}
       actions={stop ? undefined : <CourseActions route={route} onStamps={toStamps} />}
-      bookmark={stop ? undefined : <BookmarkButton id={route.id} compact noteAtEnd />}
     />
   ) : null;
 
@@ -378,7 +396,7 @@ export function MapScreen({
           {route ? t`コース情報を見る` : t`コース一覧を見る`}
         </button>
       ) : null}
-      <MapSheet panel={wide} folded={wide && folded} onFold={() => setFolded(!folded)} rail={<RouteChips column routes={routes} onChoose={chooseRoute} selectedId={routeId} />} snap={snap} onSnap={settle} available={available} belowBanner={!wide && navBannerPx > 0} tabPx={bottomPx} header={showDetailInSheet ? null : homeHeader} contentKey={`${routeId ?? ""}/${stopId ?? ""}/${place?.id ?? ""}`}>
+      <MapSheet panel={wide} folded={wide && folded} onFold={() => setFolded(!folded)} rail={<RouteChips column routes={routes} onChoose={chooseRoute} selectedId={routeId} />} snap={snap} onSnap={settle} available={available} topStart={showDetailInSheet ? topStart : null} topEnd={showDetailInSheet ? topEnd : null} belowBanner={!wide && navBannerPx > 0} tabPx={bottomPx} header={showDetailInSheet ? null : homeHeader} contentKey={`${routeId ?? ""}/${stopId ?? ""}/${place?.id ?? ""}`}>
         {showDetailInSheet ? (
           <div className="flex flex-col gap-4">
             {hero}
@@ -437,15 +455,15 @@ function CourseActions({ route, onStamps, className = "" }: { route: MapScreenRo
   return (
     // Each as wide as its words, the rest of the row shared; with no navigation to start the other two share it.
     <div className={`flex gap-2 [&>*]:flex-auto ${className}`}>
-      <Link href={route.href} className={chip}>
-        <ExternalIcon size={22} />
-        {t`詳細`}
-      </Link>
-      {route.status === "ready" ? <NavigationStart route={route} more={null} compact={buttonStyle("primary", "sm", small)} /> : null}
       <button type="button" onClick={onStamps} className={chip}>
         <StampIcon size={24} />
         {t`スタンプ`}
       </button>
+      {route.status === "ready" ? <NavigationStart route={route} more={null} compact={buttonStyle("primary", "sm", small)} /> : null}
+      <Link href={route.href} className={chip}>
+        <ExternalIcon size={22} />
+        {t`詳細`}
+      </Link>
     </div>
   );
 }
@@ -513,7 +531,7 @@ function StopRows({ route, onChooseStop }: { route: MapScreenRoute; onChooseStop
   const rides = { ferry: (n: number) => t`船で約${n}分`, bus: (n: number) => t`バスで約${n}分`, train: (n: number) => t`電車で約${n}分`, other: (n: number) => t`交通機関で約${n}分` };
   return (
     <section>
-      <h2 id="sheet-stamps" className="scroll-mt-2 pb-2 text-xl font-bold">{t`スタンプスポット`}</h2>
+      <h2 id="sheet-stamps" className="scroll-mt-2 pb-2 text-lg font-bold">{t`スタンプスポット`}</h2>
       <ol className="flex flex-col gap-2">
         {shown.map((spot) => {
           const onMap = route.stops?.some((x) => x.id === spot.id) ?? false;
@@ -525,8 +543,8 @@ function StopRows({ route, onChooseStop }: { route: MapScreenRoute; onChooseStop
                 <RoutePhoto src={spot.photo?.src ?? null} alt="" />
                 <span aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-surface from-20% to-transparent to-85%" />
               </span>
-              <span className="relative flex min-h-24 flex-col justify-center py-3 pl-4 pr-[34%]">
-                <span lang={spot.nameLang} className="block text-xl font-bold leading-snug">
+              <span className="relative flex min-h-20 flex-col justify-center py-2.5 pl-4 pr-[34%]">
+                <span lang={spot.nameLang} className="block text-lg font-bold leading-snug">
                   {spot.name}
                 </span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-base leading-snug">
@@ -585,7 +603,7 @@ function RoutePanel({
     <div className="flex flex-col gap-4 px-4">
       {route.status === "soon" ? <p className="rounded-lg bg-surface p-4 text-lg font-bold">{t`このコースは準備中です。`}</p> : null}
 
-      <RouteStats route={route} compact />
+      <RouteStats route={route} icons />
 
       {stampedCount !== null && spotCount > 0 ? (
         <p className="text-lg font-bold tabular-nums">{t`スタンプ ${stampedCount} / ${spotCount}`}</p>

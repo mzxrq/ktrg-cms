@@ -28,8 +28,13 @@ export function MapSheet({
   tabPx,
   header,
   contentKey,
+  topStart,
+  topEnd,
   children,
 }: {
+  /** A phone: beside the drag row, at its left and right (the number; the bookmark and ✕), so the name has the full width. */
+  topStart?: ReactNode;
+  topEnd?: ReactNode;
   /** A desktop: not a bottom sheet to pull, but a panel floating at the left of the map. */
   panel?: boolean;
   /** The panel folded to a narrow rail, which shows `rail` in place of the content. */
@@ -172,6 +177,9 @@ export function MapSheet({
       ) : null}
       {folded ? rail : null}
       <div className={folded ? "hidden" : "contents"}>
+      {/* The slots are beside the drag row, not in it: a tap on them must not start a drag, and a slider has no buttons. */}
+      <div className={`relative shrink-0 ${panel ? "hidden" : ""}`}>
+      {topStart ? <div className="absolute left-4 top-1/2 z-10 -translate-y-1/2">{topStart}</div> : null}
       <div
         role="slider"
         tabIndex={0}
@@ -188,12 +196,14 @@ export function MapSheet({
         onKeyDown={key}
         // No grey grip line (2026-12-04, user): the worded button already says the sheet can grow. Always above the content,
         // which now starts with the name, not a photo.
-        className={`min-h-12 shrink-0 cursor-grab touch-none flex-col items-center justify-center rounded-t-3xl pt-2 pb-1 active:cursor-grabbing ${panel ? "hidden" : "flex"}`}
+        className={`min-h-14 shrink-0 cursor-grab touch-none flex-col justify-center ${topStart || topEnd ? "items-start pl-16" : "items-center"} rounded-t-3xl pt-2 pb-1 active:cursor-grabbing ${panel ? "hidden" : "flex"}`}
       >
         <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1 text-base font-bold text-ink">
           {snap === "full" ? <ChevronDownIcon size={20} /> : <ChevronUpIcon size={20} />}
           {tapLabel}
         </span>
+      </div>
+      {topEnd ? <div className="absolute right-3 top-1/2 z-10 flex -translate-y-1/2 gap-2">{topEnd}</div> : null}
       </div>
       {header ? <div className={`shrink-0 px-4 pb-2 ${panel ? "pr-16 pt-5" : ""}`}>{header}</div> : null}
       <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ paddingBottom: tabPx + 24 }}>

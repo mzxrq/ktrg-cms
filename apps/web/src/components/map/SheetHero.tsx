@@ -4,7 +4,7 @@ import { focusStyle } from "@/lib/photo-focus";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { ChevronLeftIcon, CloseIcon } from "@/components/icons";
+import { ChevronLeftIcon } from "@/components/icons";
 import { CreditBadge, CreditCaption } from "@/components/PhotoCredit";
 import type { MapPhoto } from "@/lib/map-screen";
 
@@ -25,15 +25,12 @@ export function SheetHero({
   backLabel,
   onBack,
   actions,
-  bookmark,
   number = null,
 }: {
   /** The course's or stop's number: a round badge before the name on a phone, "1. " on a desktop. */
   number?: number | null;
   /** A phone: a row of next steps right under the name, before the photo (a course's CourseActions). */
   actions?: ReactNode;
-  /** A phone: a button just left of the ✕ (a course's bookmark). */
-  bookmark?: ReactNode;
   /** Lower, for a sheet whose buttons must be in view at half height. */
   short?: boolean;
   photo: MapPhoto | null;
@@ -57,22 +54,12 @@ export function SheetHero({
           {/* The page's one h1 while a course or stop is chosen (the home header, which has it otherwise, is not drawn then). */}
           {/* One line, cut off with … (2026-12-04, user): the number as a badge, so it takes less room than "1. ". */}
           <h1 lang={lang} className="flex min-w-0 items-center gap-2 text-xl font-bold leading-snug">
-            {number !== null ? (
-              <>
-                <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base text-on-brand-strong">
-                  {number}
-                </span>
-                <span className="sr-only">{number}. </span>
-              </>
-            ) : null}
+            {/* The number is drawn as a badge beside the sheet's drag row (MapScreen); here it is for screen readers. */}
+            {number !== null ? <span className="sr-only">{number}. </span> : null}
             <span className="truncate">{title}</span>
           </h1>
           {eyebrow ? <p className="mt-0.5 truncate text-base leading-snug text-muted">{eyebrow}</p> : null}
         </div>
-        {bookmark ? <div className="shrink-0 wide:hidden">{bookmark}</div> : null}
-        <button type="button" onClick={onBack} aria-label={backLabel} title={backLabel} className="tap-target inline-flex shrink-0 items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40 wide:hidden">
-          <CloseIcon />
-        </button>
       </div>
       {actions ? <div className="px-4 pb-3 wide:hidden">{actions}</div> : null}
       <div
