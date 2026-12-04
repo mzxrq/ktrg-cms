@@ -3446,7 +3446,7 @@ msgstr "Base map"
 #: src/app/(public)/sitemap/page.tsx:90
 #: src/app/(public)/sitemap/page.tsx:91
 #: src/app/(public)/status/page.tsx:19
-#: src/app/(public)/story/page.tsx:41
+#: src/app/(public)/story/page.tsx:42
 #: src/components/admin/PageTextEditor.tsx:62
 #: src/components/pages/PageViews.tsx:88
 #: src/components/pages/PageViews.tsx:151
