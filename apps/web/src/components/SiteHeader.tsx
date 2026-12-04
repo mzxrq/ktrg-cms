@@ -283,7 +283,7 @@ export function SiteHeader({
             </Link>
             <Link
               href="/guide"
-              aria-label={t`遊び方`}
+              aria-label={t`ガイド`}
               className="inline-flex size-11 items-center justify-center rounded-full bg-surface text-xl font-bold text-accent"
             >
               ?
@@ -465,7 +465,7 @@ export function SiteHeader({
                     <MenuLink href="/terms" label={t`利用規約`} />
                     <MenuLink href="/privacy" label={t`プライバシーポリシー`} />
                     <MenuLink href="/licenses" label={t`ライセンス情報`} />
-                    <MenuLink href="/sitemap" label={t`サイトマップ`} />
+                    <MenuLink href="/sitemap" label={t`すべてのページ`} />
                   </MenuLinks>
                 </MenuGroup>
                 <p

@@ -302,6 +302,13 @@ export const ListIcon = () => (
   </Icon>
 );
 
+/** Rows with a name and a shorter line under each: a list with descriptions (すべてのページ's 説明つき). */
+export const DetailListIcon = () => (
+  <Icon>
+    <path d="M4 5h16M4 9h10M4 15h16M4 19h10" />
+  </Icon>
+);
+
 /** A window with a side panel: the button that hides and shows the admin menu. */
 export const PrintIcon = () => (
   <Icon>
