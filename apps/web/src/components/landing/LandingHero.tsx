@@ -22,8 +22,8 @@ const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unopti
  * No greeting over the photos any more, signed in or not (2026-12-04, user): the line only. `children` take the
  * buttons' place on the patterned band below (their progress, instead of signing up). `bare` leaves the band out: the
  * home page's banner (signed in, and the first beat of the journey, Journey.tsx), with the quick access links instead.
- * Since 2026-12-04 (user) that banner is short: a third of a phone screen; on a desktop a bar above it holds the language
- * and the links. `hasBlog` decides where the blog link goes (QuickLinks); `night`: the phone's links stand on the dark
+ * Since 2026-12-04 (user) that banner is short: a third of a phone screen; the four quick access buttons sit under it on
+ * every screen, the language on the photo. `hasBlog` decides where the blog link goes (QuickLinks); `night`: the phone's links stand on the dark
  * ground of the chapter right under them (the journey's story), so the banner runs straight into it.
  */
 /** The logo in white: its colours are theme tokens, so they are set to white for this one. Not where the sidebar already shows it (2026-12-04, user). */
@@ -35,12 +35,6 @@ export function LandingHero({ slides, locale, line, children, bare = false, hasB
     // data-cover: like a course page's photo, the picture runs behind the status bar of the installed app (globals.css).
     // data-hero-logo: the phone's top bar hides its own small logo over this one (globals.css).
     <section data-cover data-hero-logo={bare ? "" : undefined} aria-labelledby="hero-title" className="overflow-hidden bg-surface">
-      {bare ? (
-        <div className="hidden items-center justify-between gap-4 bg-paper px-4 py-2 @[42rem]:flex [&_select]:min-h-11">
-          <LocaleSelect />
-          <QuickLinks hasBlog={hasBlog} bar />
-        </div>
-      ) : null}
       {/* The line and the logo sit in the middle of the photos. A first-time visitor gets a taller picture with the line set
           vertically (the reading register); a low screen keeps it across, still centred. */}
       <div className={`relative overflow-hidden ${bare ? "h-80 @[42rem]:h-[27rem]" : "h-80 tall:h-[min(78svh,44rem)] @[34rem]:h-96 @[42rem]:h-[30rem]"}`}>
@@ -68,12 +62,12 @@ export function LandingHero({ slides, locale, line, children, bare = false, hasB
             dots are top right), as one drop-down rather than two buttons so it keeps clear of the vertical line (2026-11-17). On a tablet
             it lines up with the メニュー button (same top and height). */}
         {bare ? (
-          <div className="absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11 @[42rem]:hidden">
+          <div className="absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11">
             <LocaleSelect />
           </div>
         ) : null}
       </div>
-      {bare ? <QuickLinks hasBlog={hasBlog} night={night} className={`${night ? "bg-night" : "bg-paper"} @[42rem]:hidden`} /> : null}
+      {bare ? <QuickLinks hasBlog={hasBlog} night={night} className={night ? "bg-night" : "bg-paper"} /> : null}
       {bare ? null : <div className="pattern-shippo">
       {children ? <div className="mx-auto max-w-6xl py-6 @[34rem]:px-6">{children}</div> : (
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 py-6 text-center @[34rem]:px-10 @[42rem]:flex-row @[42rem]:justify-between @[42rem]:text-left">

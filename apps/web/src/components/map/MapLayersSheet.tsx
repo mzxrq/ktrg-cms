@@ -71,7 +71,7 @@ export function MapLayersSheet({ base, adminBase, onBase, rows }: { base: BaseLa
         </div>
         <div className="min-h-0 overflow-y-auto pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
           {/* Which map: a row that slides sideways when it does not fit. */}
-          <ul className="flex gap-4 overflow-x-auto px-5 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex justify-center-safe gap-4 overflow-x-auto px-5 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {bases.map((b) => (
               <li key={b} className="shrink-0">
                 <button type="button" aria-pressed={b === base} onClick={() => onBase(b)} className="flex w-24 flex-col items-center gap-1.5 py-1 text-center">
@@ -91,7 +91,7 @@ export function MapLayersSheet({ base, adminBase, onBase, rows }: { base: BaseLa
 
           <h2 className="border-t border-line/40 px-5 pb-2 pt-4 text-xl font-bold">{t`地図の詳細`}</h2>
           {/* What on it: a grid of tiles, each on or off. */}
-          <ul className="grid grid-cols-4 gap-x-1 gap-y-3 px-3">
+          <ul className="mx-auto grid max-w-xl grid-cols-4 gap-x-1 gap-y-3 px-3">
             {rows.map((row) => (
               <li key={row.key}>
                 <button type="button" role="switch" aria-checked={row.on} onClick={row.flip} className="flex w-full flex-col items-center gap-1.5 py-1 text-center">

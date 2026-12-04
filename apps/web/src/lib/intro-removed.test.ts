@@ -61,7 +61,8 @@ test("the home banner hides the bar's logo and carries the quick access links", 
   expect(hero).toMatch(/data-hero-logo=\{bare \? "" : undefined\}/);
   expect(readFileSync(join(src, "app", "globals.css"), "utf8")).toMatch(/body:has\(\[data-hero-logo\]\) \.site-header-bar a\[href="\/"\] \{\s*visibility: hidden;/);
   const quick = readFileSync(join(src, "components", "landing", "QuickLinks.tsx"), "utf8").replace(/\r\n/g, "\n"); // a Windows checkout has CRLF
-  for (const href of ['href="#story-title"', 'hasBlog ? (\n            <a href="#blog"', '<Link href="/blog"', 'href="/guide"', 'href="/sitemap"', "href={JAPAN_HERITAGE_URL}"]) expect(quick).toContain(href);
+  for (const href of ['href="#story-title"', 'hasBlog ? (\n            <a href="#blog"', '<Link href="/blog"', 'href="/guide"', 'href="/sitemap"']) expect(quick).toContain(href);
+  expect(readFileSync(join(src, "components", "landing", "Landing.tsx"), "utf8")).toContain("href={JAPAN_HERITAGE_URL}");
 });
 
 test("the short banner has no scroll cue and keeps its words clear of the language drop-down", () => {

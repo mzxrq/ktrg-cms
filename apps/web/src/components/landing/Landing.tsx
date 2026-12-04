@@ -191,8 +191,8 @@ export function Landing({
               </a>
             </li>
           ))}
-          {/* A phone's banner has no room for this link; a tablet or desktop has it in the bar above the banner (QuickLinks). */}
-          <li className="@[42rem]:hidden">
+          {/* The national Japan Heritage portal (QuickLinks keeps its address). */}
+          <li>
             <a href={JAPAN_HERITAGE_URL} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex items-center text-xl font-bold underline underline-offset-4">
               <Trans>日本遺産</Trans>
               <span className="sr-only">

@@ -22,7 +22,7 @@ export default async function BookmarksPage() {
           <Trans>ホーム</Trans>
         </BackLink>
       </div>
-      <h1 className="px-4 font-serif text-3xl font-bold text-accent wide:text-4xl">
+      <h1 className="sr-only px-4 font-serif text-3xl font-bold text-accent wide:not-sr-only wide:text-4xl">
         <Trans>ブックマーク</Trans>
       </h1>
       <BookmarkList locale={i18n.locale} routes={await listRoutes()} rallies={await listRallies()} posts={await listPosts()} />
