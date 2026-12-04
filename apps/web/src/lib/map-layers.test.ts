@@ -30,7 +30,7 @@ describe("moundStops", () => {
 
 describe("offeredLayers", () => {
   test("offers only what there is to show", () => {
-    expect(offeredLayers([route()])).toEqual(["courses"]);
+    expect(offeredLayers([route()])).toEqual([]);
     const withData = route({
       stops: [stop("a", "mound")],
       points: [
@@ -39,12 +39,12 @@ describe("offeredLayers", () => {
       ],
     });
     // "other" has no button; toilets belong to the "rest" group.
-    expect(offeredLayers([withData])).toEqual(["courses", "mounds", "rest"]);
+    expect(offeredLayers([withData])).toEqual(["rest"]);
   });
 
   test("side trips get a button only when a course has one, and are not on at first", () => {
     const withSide = route({ sideLines: [[{ lat: 1, lng: 2 }, { lat: 1.1, lng: 2.1 }]] });
-    expect(offeredLayers([withSide])).toEqual(["courses", "side"]);
+    expect(offeredLayers([withSide])).toEqual(["side"]);
     expect(defaultLayers.has("side")).toBe(false);
   });
 });

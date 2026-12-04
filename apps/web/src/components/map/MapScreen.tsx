@@ -5,7 +5,8 @@ import { DraftPositionNote, NoStampChip, StampCard } from "@/components/StopPart
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { ChevronUpIcon } from "@/components/icons";
+import { ChevronUpIcon, CloseIcon, ExternalIcon, StampIcon } from "@/components/icons";
+import { BookmarkButton } from "@/components/BookmarkButton";
 import { ElevationProfile } from "@/components/ElevationProfile";
 import { PlaceLine } from "@/components/PlaceLine";
 import { RichText } from "@/components/RichText";
@@ -252,6 +253,19 @@ export function MapScreen({
 
   const routeName = route?.name ?? "";
 
+  // スタンプ in a course's action row: the sheet rises (if it was down) and its list of stamp places comes into view.
+  const toStamps = () => {
+    if (snap !== "half" && snap !== "full") setSnap("half");
+    // After MapSheet's slide (240 ms), so the list is laid out where it will stay. Only the sheet's own list scrolls:
+    // scrollIntoView also scrolled the page under the map, which pushed the whole screen up.
+    window.setTimeout(() => {
+      const heading = document.getElementById("sheet-stamps");
+      const list = heading?.closest<HTMLElement>(".overflow-y-auto");
+      if (!heading || !list) return;
+      list.scrollTo({ top: list.scrollTop + heading.getBoundingClientRect().top - list.getBoundingClientRect().top, behavior: "smooth" });
+    }, 300);
+  };
+
   const homeHeader = (
     <div>
       <h1 className="sr-only font-serif text-2xl font-bold leading-snug text-accent wide:not-sr-only">{t`コースの一覧`}</h1>
@@ -264,13 +278,35 @@ export function MapScreen({
   // The banner at the top of the chosen course or stop: its photo (a stop without one shows its course's) with the
   // name written over it. A course's is lower, so its buttons are in view with the sheet at half height.
   const photo = stop?.photo ?? route?.photo ?? null;
+  const heroNumber = place ? null : stop ? (stop.order === null || viaMounds ? null : stop.order) : (route?.order ?? null);
+  const backLabel = place || stop ? t`戻る` : navigating ? t`ナビに戻る` : t`全体マップ`;
+  const onBack = !place && !stop && navigating ? () => window.dispatchEvent(new Event(NAV_RESUME_EVENT)) : back;
+  // A phone (2026-12-04, user): the number, the bookmark and the ✕ beside the sheet's drag row, so the name has the whole width.
+  const topStart =
+    !wide && !place && heroNumber !== null ? (
+      <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-brand-strong text-lg font-bold text-on-brand-strong">
+        {heroNumber}
+      </span>
+    ) : null;
+  const topEnd =
+    !wide && (place || route) ? (
+      // As big as the number badge (2026-12-04, user: the 48 px buttons sat too close to the edge): 36 px, an agreed
+      // exception to the 48 px tap target.
+      <span className="flex items-center gap-1.5 [&_.tap-target]:size-9 [&_.tap-target]:min-h-9 [&_.tap-target]:min-w-9 [&_svg]:size-5">
+        {route && !stop && !place ? <BookmarkButton id={route.id} compact noteAtEnd /> : null}
+        <button type="button" onClick={onBack} aria-label={backLabel} title={backLabel} className="inline-flex size-9 min-h-9 items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40">
+          <CloseIcon />
+        </button>
+      </span>
+    ) : null;
   const hero = place ? (
-    <SheetHero short photo={place.photo ?? null} title={place.name} lang={place.nameLang} eyebrow={route ? <span lang={route.nameLang}>{routeName}</span> : null} backLabel={t`戻る`} onBack={back} />
+    <SheetHero short photo={place.photo ?? null} title={place.name} lang={place.nameLang} eyebrow={route ? <span lang={route.nameLang}>{routeName}</span> : null} backLabel={backLabel} onBack={onBack} />
   ) : route ? (
     <SheetHero
       short={!stop}
       photo={photo}
-      title={stop ? `${stop.order === null || viaMounds ? "" : `${stop.order}. `}${stop.name}` : `${route.order}. ${route.name}`}
+      number={heroNumber}
+      title={stop ? stop.name : route.name}
       lang={stop ? stop.nameLang : route.nameLang}
       eyebrow={
         stop ? (
@@ -281,8 +317,9 @@ export function MapScreen({
           </>
         ) : null
       }
-      backLabel={stop ? t`戻る` : navigating ? t`ナビに戻る` : t`全体マップ`}
-      onBack={!stop && navigating ? () => window.dispatchEvent(new Event(NAV_RESUME_EVENT)) : back}
+      backLabel={backLabel}
+      onBack={onBack}
+      actions={stop ? undefined : <CourseActions route={route} onStamps={toStamps} />}
     />
   ) : null;
 
@@ -305,6 +342,10 @@ export function MapScreen({
   // or stop.
   const showDetailInSheet = hasDetail;
 
+  // The course list is never put away completely (2026-12-04, user): pulled down, it stays at its lowest height. A chosen course
+  // or place goes down to its minimized bar; a navigation still sends the sheet away for its own strip.
+  const settle = (next: SheetSnap) => setSnap(next === "hidden" && !navigating && !route && !place ? "peek" : next);
+
   return (
     <div className="relative">
     <div
@@ -323,7 +364,7 @@ export function MapScreen({
         focusPlace={initialPlace}
         loosePoints={loosePoints}
         startCamera={returning?.camera ?? null}
-        coveredPx={wide ? 0 : sheetHeightPx(snap, available) + bottomPx}
+        coveredPx={wide ? 0 : snap === "hidden" && !navigating && (route || place) ? MINI_BAR_PX : sheetHeightPx(snap, available) + bottomPx}
         coveredLeftPx={panelPx}
         controlsTopPx={wide ? 0 : navBannerPx}
         settings={settings}
@@ -334,7 +375,19 @@ export function MapScreen({
         guide={nav.session?.snapshot.pathLine ?? null}
         fence={fenceOf(nav.session?.model.stops ?? [], nav.session?.snapshot.state ?? null)}
       />
-      {!wide && snap === "hidden" ? (
+      {/* A phone, a course (or place) chosen, put away: not gone, but a small bar with its name and what to do next (2026-12-04,
+          user). During a navigation the sheet still steps fully aside for the navigation's own strip. */}
+      {!wide && snap === "hidden" && !navigating && (route || place) ? (
+        <MiniBar
+          title={place ? place.name : stop ? stop.name : `${route!.order}. ${route!.name}`}
+          lang={place ? place.nameLang : stop ? stop.nameLang : route!.nameLang}
+          route={place ? null : route}
+          onOpen={() => setSnap("half")}
+          onClose={back}
+          onStamps={toStamps}
+        />
+      ) : null}
+      {!wide && snap === "hidden" && (navigating || (!route && !place)) ? (
         <button
           type="button"
           onClick={() => openSheet(route ? "half" : "peek")}
@@ -345,7 +398,7 @@ export function MapScreen({
           {route ? t`コース情報を見る` : t`コース一覧を見る`}
         </button>
       ) : null}
-      <MapSheet panel={wide} folded={wide && folded} onFold={() => setFolded(!folded)} rail={<RouteChips column routes={routes} onChoose={chooseRoute} selectedId={routeId} />} snap={snap} onSnap={setSnap} available={available} belowBanner={!wide && navBannerPx > 0} tabPx={bottomPx} header={showDetailInSheet ? null : homeHeader} contentKey={`${routeId ?? ""}/${stopId ?? ""}/${place?.id ?? ""}`}>
+      <MapSheet panel={wide} folded={wide && folded} onFold={() => setFolded(!folded)} rail={<RouteChips column routes={routes} onChoose={chooseRoute} selectedId={routeId} />} snap={snap} onSnap={settle} available={available} topStart={showDetailInSheet ? topStart : null} topEnd={showDetailInSheet ? topEnd : null} belowBanner={!wide && navBannerPx > 0} tabPx={bottomPx} header={showDetailInSheet ? null : homeHeader} contentKey={`${routeId ?? ""}/${stopId ?? ""}/${place?.id ?? ""}`}>
         {showDetailInSheet ? (
           <div className="flex flex-col gap-4">
             {hero}
@@ -357,6 +410,62 @@ export function MapScreen({
       </MapSheet>
     </div>
 
+    </div>
+  );
+}
+
+/** How much of the map the minimized bar covers, for framing what is in view above it. */
+const MINI_BAR_PX = 140;
+
+/**
+ * A chosen course put away on a phone (2026-12-04, user, in place of hiding the sheet and a 「コース情報を見る」 button): its name
+ * (cut short when long; a tap raises the sheet), a bookmark and a ✕ back to the overview, and under them the course page, the
+ * navigation and its stamp places. A nearby place shows only its name and the ✕.
+ */
+function MiniBar({ title, lang, route, onOpen, onClose, onStamps }: { title: string; lang: "ja" | "en"; route: MapScreenRoute | null; onOpen: () => void; onClose: () => void; onStamps: () => void }) {
+  const { t } = useLingui();
+  return (
+    <section aria-label={t`詳細情報`} className="fixed inset-x-0 bottom-0 z-[6] flex flex-col gap-2 rounded-t-2xl bg-paper px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_24px_rgb(0_0_0/0.28)]">
+      <div className="flex items-center gap-2">
+        <button type="button" onClick={onOpen} aria-expanded={false} className="tap-target flex min-w-0 flex-1 items-center gap-2 text-left">
+          <ChevronUpIcon size={20} />
+          <span lang={lang} className="min-w-0 truncate text-xl font-bold">
+            {title}
+          </span>
+        </button>
+        {route ? <BookmarkButton id={route.id} compact noteAtEnd /> : null}
+        <button type="button" onClick={onClose} aria-label={t`閉じる`} title={t`閉じる`} className="tap-target inline-flex shrink-0 items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40">
+          <CloseIcon />
+        </button>
+      </div>
+      {route ? <CourseActions route={route} onStamps={onStamps} /> : null}
+    </section>
+  );
+}
+
+/**
+ * A course's three next steps on a phone, one row: its page, the navigation, and its stamp places. The same row under the name
+ * in the half-height sheet and in the minimized bar (one copy, CLAUDE.md working default 9).
+ */
+function CourseActions({ route, onStamps, className = "" }: { route: MapScreenRoute; onStamps: () => void; className?: string }) {
+  const { t } = useLingui();
+  // One line each, small text (2026-12-04, user: never two lines). ナビ開始 is ink, not brand red: white on the red is only
+  // allowed as large bold text (contrast.test.ts), which does not fit a third of a phone's width.
+  // shrink-0: an English label is long enough that flex squeezed the icon to a dot.
+  const small = "inline-flex min-w-0 gap-1.5 whitespace-nowrap px-2 [&_svg]:shrink-0";
+  const chip = buttonStyle("secondary", "sm", small);
+  return (
+    // Each as wide as its words, the rest of the row shared; with no navigation to start the other two share it.
+    <div className={`flex gap-2 [&>*]:flex-auto ${className}`}>
+      <button type="button" onClick={onStamps} className={chip}>
+        <StampIcon size={24} />
+        {t`スタンプ`}
+      </button>
+      {route.status === "ready" ? <NavigationStart route={route} more={null} compact={buttonStyle("primary", "sm", small)} /> : null}
+      <Link href={route.href} className={chip}>
+        <ExternalIcon size={22} />
+        {t`詳細`}
+      </Link>
     </div>
   );
 }
@@ -424,7 +533,7 @@ function StopRows({ route, onChooseStop }: { route: MapScreenRoute; onChooseStop
   const rides = { ferry: (n: number) => t`船で約${n}分`, bus: (n: number) => t`バスで約${n}分`, train: (n: number) => t`電車で約${n}分`, other: (n: number) => t`交通機関で約${n}分` };
   return (
     <section>
-      <h2 className="pb-2 text-xl font-bold">{t`スタンプスポット`}</h2>
+      <h2 id="sheet-stamps" className="scroll-mt-2 pb-2 text-lg font-bold">{t`スタンプスポット`}</h2>
       <ol className="flex flex-col gap-2">
         {shown.map((spot) => {
           const onMap = route.stops?.some((x) => x.id === spot.id) ?? false;
@@ -436,8 +545,8 @@ function StopRows({ route, onChooseStop }: { route: MapScreenRoute; onChooseStop
                 <RoutePhoto src={spot.photo?.src ?? null} alt="" />
                 <span aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-surface from-20% to-transparent to-85%" />
               </span>
-              <span className="relative flex min-h-24 flex-col justify-center py-3 pl-4 pr-[34%]">
-                <span lang={spot.nameLang} className="block text-xl font-bold leading-snug">
+              <span className="relative flex min-h-20 flex-col justify-center py-2.5 pl-4 pr-[34%]">
+                <span lang={spot.nameLang} className="block text-lg font-bold leading-snug">
                   {spot.name}
                 </span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-base leading-snug">
@@ -496,14 +605,16 @@ function RoutePanel({
     <div className="flex flex-col gap-4 px-4">
       {route.status === "soon" ? <p className="rounded-lg bg-surface p-4 text-lg font-bold">{t`このコースは準備中です。`}</p> : null}
 
-      <RouteStats route={route} compact />
-
-      {stampedCount !== null && spotCount > 0 ? (
-        <p className="text-lg font-bold tabular-nums">{t`スタンプ ${stampedCount} / ${spotCount}`}</p>
-      ) : null}
+      {/* The stamp count is one of the figures, after the time (2026-12-04, user): signed out how many there are, signed in got / all. */}
+      <RouteStats route={route} icons extra={spotCount > 0 ? { label: t`スタンプ`, value: stampedCount === null ? t`${spotCount}個` : `${stampedCount} / ${spotCount}`, icon: <StampIcon /> } : null} />
 
       {/* What can be done from the map comes first, so it is seen at half height. The reading is on the course's own page. */}
-      {route.status === "ready" ? <NavigationStart route={route} more={more} /> : null}
+      {/* A phone has these in the row under the name (CourseActions); a desktop panel keeps the big buttons. */}
+      {route.status === "ready" ? (
+        <div className="hidden wide:block">
+          <NavigationStart route={route} more={more} />
+        </div>
+      ) : null}
 
       {route.spots.length > 0 ? (
         <StopRows key={route.id} route={route} onChooseStop={onChooseStop} />

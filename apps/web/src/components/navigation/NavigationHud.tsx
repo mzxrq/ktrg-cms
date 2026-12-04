@@ -25,7 +25,7 @@ import { NavFarCard } from "./NavFarCard";
 import { NavTargetPicker } from "./NavTargetPicker";
 import { useNavigation, type NavStopInfo } from "./NavigationProvider";
 import { buttonStyle } from "@/components/button";
-import { CloseIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
+import { CloseIcon, PlayIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
 
 // The navigation toast: a small card floating at the bottom of the screen while a navigation runs, on every tab (on a
 // phone just above the tab bar and the phone's own bar, on a wider screen at the bottom right). Two lines: which way and
@@ -108,27 +108,31 @@ export function NavigationResume({ routes, onResume }: { routes: readonly MapScr
 }
 
 /** `more` is the sheet's other button: it sits right under this one, above the note, and stands alone when there is nothing to start. */
-export function NavigationStart({ route, more }: { route: MapScreenRoute; more: ReactNode }) {
+export function NavigationStart({ route, more, compact }: { route: MapScreenRoute; more: ReactNode; /** One small button (the map's minimized bar, 2026-12-04): its class, and no note under it. */ compact?: string }) {
   const { t, i18n } = useLingui();
   const { session, start, voiceByDefault } = useNavigation();
   const [starting, setStarting] = useState(false);
   if (!route.stops?.some((s) => !s.noStamp && s.stampAt)) return more;
   if (session?.routeId === route.id) return more; // the toast already shows it
+  const go = () => {
+    setStarting(true);
+    // Said inside the tap: an iPhone lets a page speak only after a touch, and the voice may be on without one.
+    if (voiceIsOn(voiceByDefault)) say(t`ナビを開始します`, i18n.locale);
+    // The compass, also inside the tap: an iPhone shows its permission question only then (Android needs none).
+    void askCompass();
+    void beginNavigation(route, start).finally(() => setStarting(false));
+  };
+  if (compact !== undefined) {
+    return (
+      <button type="button" className={compact} disabled={starting} onClick={go}>
+        <PlayIcon size={24} filled />
+        {t`ナビ開始`}
+      </button>
+    );
+  }
   return (
     <section className="flex flex-col gap-2">
-      <button
-        type="button"
-        className={primary}
-        disabled={starting}
-        onClick={() => {
-          setStarting(true);
-          // Said inside the tap: an iPhone lets a page speak only after a touch, and the voice may be on without one.
-          if (voiceIsOn(voiceByDefault)) say(t`ナビを開始します`, i18n.locale);
-          // The compass, also inside the tap: an iPhone shows its permission question only then (Android needs none).
-          void askCompass();
-          void beginNavigation(route, start).finally(() => setStarting(false));
-        }}
-      >
+      <button type="button" className={primary} disabled={starting} onClick={go}>
         {starting ? t`ナビを準備中…` : session ? t`このコースのナビに切り替え` : t`ナビを開始`}
       </button>
       {more}

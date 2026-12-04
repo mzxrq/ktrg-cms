@@ -28,8 +28,13 @@ export function MapSheet({
   tabPx,
   header,
   contentKey,
+  topStart,
+  topEnd,
   children,
 }: {
+  /** A phone: beside the drag row, at its left and right (the number; the bookmark and ✕), so the name has the full width. */
+  topStart?: ReactNode;
+  topEnd?: ReactNode;
   /** A desktop: not a bottom sheet to pull, but a panel floating at the left of the map. */
   panel?: boolean;
   /** The panel folded to a narrow rail, which shows `rail` in place of the content. */
@@ -112,7 +117,8 @@ export function MapSheet({
   const atTop = !panel && !belowBanner && height >= sheetHeightPx("full", available) - 1;
   // The handle says in words what a tap does (a thin grey bar alone is not understood by everyone).
   const tapLabel = snap === "full" ? t`地図を見る` : snap === "half" ? t`さらに広げる` : t`広げる`;
-  // Hidden (and not being pulled): after sliding down, nothing is drawn; the map screen shows a button to bring it back.
+  // Hidden (and not being pulled): after sliding down, nothing is drawn; the map screen shows its minimized bar (a course) or,
+  // during a navigation, a button to bring it back.
   // Coming back it slides up from the bottom instead of appearing at once, so it reads as one thing replacing another
   // (during a navigation: the controls go first, then the sheet rises).
   const hidden = !panel && snap === "hidden" && dragPx === null;
@@ -150,7 +156,7 @@ export function MapSheet({
           ? undefined
           : ({
               height: (hidden ? lastPx : height) + tabPx,
-              paddingTop: atTop && header ? "var(--top-clear)" : undefined,
+              paddingTop: atTop ? "var(--top-clear)" : undefined,
               "--sheet-top": atTop ? "var(--top-clear)" : "0px",
               transform: raised ? "translateY(0)" : "translateY(100%)",
               transition: dragPx === null ? `height ${SLIDE_MS}ms ease-out, transform ${SLIDE_MS}ms ease-out` : "none",
@@ -171,6 +177,9 @@ export function MapSheet({
       ) : null}
       {folded ? rail : null}
       <div className={folded ? "hidden" : "contents"}>
+      {/* The slots are beside the drag row, not in it: a tap on them must not start a drag, and a slider has no buttons. */}
+      <div className={`relative shrink-0 ${panel ? "hidden" : ""}`}>
+      {topStart ? <div className="absolute left-4 top-1/2 z-10 -translate-y-1/2">{topStart}</div> : null}
       <div
         role="slider"
         tabIndex={0}
@@ -185,15 +194,16 @@ export function MapSheet({
         onPointerUp={up}
         onPointerCancel={up}
         onKeyDown={key}
-        // With a banner it lies over the photo, so the photo reaches the top of the sheet.
-        style={header ? undefined : { top: "var(--sheet-top)" }}
-        className={`min-h-14 shrink-0 cursor-grab touch-none flex-col items-center justify-center gap-1 rounded-t-3xl pt-2 active:cursor-grabbing ${panel ? "hidden" : "flex"} ${header ? "" : "absolute inset-x-0 z-10"}`}
+        // No grey grip line (2026-12-04, user): the worded button already says the sheet can grow. Always above the content,
+        // which now starts with the name, not a photo.
+        className={`min-h-14 shrink-0 cursor-grab touch-none flex-col justify-center items-center rounded-t-3xl pt-2 pb-1 active:cursor-grabbing ${panel ? "hidden" : "flex"}`}
       >
-        <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-muted/60" />
-        <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1 text-base font-bold text-ink">
+        <span className={`inline-flex items-center rounded-full bg-surface py-1 text-base font-bold text-ink ${topStart || topEnd ? "gap-1.5 px-3" : "gap-2 px-4"}`}>
           {snap === "full" ? <ChevronDownIcon size={20} /> : <ChevronUpIcon size={20} />}
           {tapLabel}
         </span>
+      </div>
+      {topEnd ? <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2">{topEnd}</div> : null}
       </div>
       {header ? <div className={`shrink-0 px-4 pb-2 ${panel ? "pr-16 pt-5" : ""}`}>{header}</div> : null}
       <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ paddingBottom: tabPx + 24 }}>

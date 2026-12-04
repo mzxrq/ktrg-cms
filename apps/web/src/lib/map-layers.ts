@@ -18,9 +18,10 @@ export function moundStops(routes: readonly MapScreenRoute[]): { route: MapScree
 }
 
 /** The buttons to offer: a layer with nothing to show is left out, so no button does nothing. */
-export function offeredLayers(routes: readonly MapScreenRoute[]): MapLayer[] {
+export function offeredLayers(routes: readonly MapScreenRoute[]): Exclude<MapLayer, "courses" | "mounds">[] {
   const groups = new Set(routes.flatMap((r) => r.points.map((p) => groupOf(p.category))));
   const hasSide = routes.some((r) => r.sideLines?.length);
   // Side trips (寄り道) are off at first: some places are worth a mention without being a stop on the way.
-  return ["courses", ...(moundStops(routes).length > 0 ? (["mounds"] as const) : []), ...(hasSide ? (["side"] as const) : []), ...pillGroups.filter((g) => groups.has(g))];
+  // No コース / 経塚 buttons (2026-12-04, user: nobody would use them): courses always show, the mounds-only view is gone.
+  return [...(hasSide ? (["side"] as const) : []), ...pillGroups.filter((g) => groups.has(g))];
 }
