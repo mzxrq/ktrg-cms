@@ -4216,12 +4216,16 @@ msgid "中身が空のラリーは公開できません。公開中のスタン�
 msgstr "Can't publish an empty rally, or remove all items from a published rally."
 
 #: src/components/map/MapHelp.tsx:14
-msgid "丸はスタンプを押せる範囲です。\n"
-"赤：まだ押していません\n"
-"緑：今押せます（ナビの目的地）\n"
-"灰色の点線：押しました\n"
-"地図を拡大すると見えます。"
-msgstr "Zoom in to see them."
+msgid ""
+"円はスタンプを押せるエリアです。（地図を拡大すると表示されます）\n"
+"・赤：未獲得\n"
+"・緑：獲得可能（ナビの目的地）\n"
+"・灰色の点線：獲得済み"
+msgstr ""
+"Circles show where you can collect stamps. (Zoom in to view)\n"
+"• Red: Not collected\n"
+"• Green: Available now (Navigation destination)\n"
+"• Gray dashed line: Collected"
 
 #: src/components/StopList.tsx:168
 msgid "乗り物で約{minutes}分"
