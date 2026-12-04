@@ -6,8 +6,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { GeoJSONSource, Map as MapLibreMap, Marker } from "maplibre-gl";
-import { LayersIcon, MinusIcon, MountainIcon, PlusIcon, WarningIcon } from "@/components/icons";
-import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, stampAreas, type LabelBox, type MapScreenPoint, type MapScreenStop, type MapScreenRoute, } from "@/lib/map-screen";
+import { MinusIcon, MountainIcon, PlusIcon, RouteIcon, WarningIcon } from "@/components/icons";
+import { MapLayersSheet, VISITOR_BASES } from "./MapLayersSheet";
+import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, stampAreas, type LabelBox, type MapScreenPoint, type MapScreenRoute, } from "@/lib/map-screen";
 import { pinPhotoSrc } from "@/lib/pin-photo";
 import { defaultLayers, moundStops, offeredLayers, type MapLayer } from "@/lib/map-layers";
 import { groupOf } from "@/lib/places";
@@ -15,7 +16,7 @@ import { PlaceGroupPicture } from "@/components/PlaceIcon";
 import { useGroupNames } from "./PlacesPanel";
 import { mapStyleSource } from "@/lib/large-map-style";
 import { boundsOf, gsiAttribution, lineFeature, markerKind, nextStopId, pinScale, PIN_NUMBER_MIN_ZOOM, routeLineLayers, sideLineCollection, sideLineLayers, stampAreaLayers, showTerrain, terrainLayerId, zoomLimits, type Position } from "@/lib/map";
-import type { MapSettings } from "@/lib/map-settings";
+import type { BaseLayer, MapSettings } from "@/lib/map-settings";
 import { GSI_DEM_SOURCE, registerGsiDem } from "@/lib/gsi-dem";
 import { getRouteLine } from "@/lib/navigation/line-client";
 import { smoothHeading, turnBetween, watchCompass } from "@/lib/navigation/compass";
@@ -51,6 +52,8 @@ const START_CENTER: [number, number] = [135.35, 34.4];
 
 /** One empty list for every render, so the pins are not drawn again for a new `[]`. */
 const NO_POINTS: MapScreenPoint[] = [];
+/** Where a visitor's own choice of map is kept on this device (a viewing preference, like the screen-on switch). */
+const BASE_KEY = "ktrg-map-base";
 
 export function MapScreenCanvas({
   routes,
@@ -66,7 +69,7 @@ export function MapScreenCanvas({
   coveredPx,
   coveredLeftPx = 0,
   controlsTopPx = 0,
-  settings,
+  settings: adminSettings,
   user = null,
   towardsDeg = null,
   far = false,
@@ -132,8 +135,6 @@ export function MapScreenCanvas({
   const [failed, setFailed] = useState(false);
   // The terrain shading and contour lines, shown until the visitor turns them off (2026-12-01, user).
   const [shade, setShade] = useState(true);
-  // A phone's layers panel (terrain, place groups, side trips) is open.
-  const [layersOpen, setLayersOpen] = useState(false);
   // The list that opens when pins stand on the same spot.
   const selectPlaceRef = useRef(onSelectPlace);
   useEffect(() => {
@@ -188,9 +189,30 @@ export function MapScreenCanvas({
   // Keep what is framed above the sheet and clear of the buttons (menu on the left, zoom on the right).
   const padding = () => ({ top: 144, left: 36 + leftRef.current, right: 72, bottom: coveredRef.current + 28 });
 
+  // The visitor's own choice of map (the layers sheet, 2026-12-04, user), kept on this device; until they choose, the admin's.
+  // Read once at the start: this canvas is drawn in the browser only (ssr: false). A base the site no longer offers is ignored.
+  const [ownBase, setOwnBase] = useState<BaseLayer | null>(() => {
+    try {
+      const saved = window.localStorage.getItem(BASE_KEY);
+      return saved && (VISITOR_BASES as readonly string[]).includes(saved) ? (saved as BaseLayer) : null;
+    } catch {
+      return null; // private window: the admin's map
+    }
+  });
+  const chooseBase = (b: BaseLayer) => {
+    setOwnBase(b);
+    try {
+      window.localStorage.setItem(BASE_KEY, b);
+    } catch {
+      // private window: the choice lasts for this visit only
+    }
+  };
+  const settings = useMemo(() => (ownBase ? { ...adminSettings, base: ownBase } : adminSettings), [adminSettings, ownBase]);
+
   // router.refresh() (after a stamp, the outbox sending) hands over equal settings as a new object: keyed by value, the map
-  // keeps its camera, tiles and a running ルート再生 instead of being rebuilt.
+  // keeps its camera and tiles instead of being rebuilt. A new base does rebuild it, from where the visitor was looking.
   const settingsKey = JSON.stringify(settings);
+  const built = useRef(false);
   // Create the map once for these settings; remove it again on unmount (CLAUDE.md: map.remove()).
   useEffect(() => {
     let cancelled = false;
@@ -203,14 +225,17 @@ export function MapScreenCanvas({
         if (cancelled || !containerRef.current) return;
         setReady(false);
         ml.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
+        // Built again (another base, another language): from the last view (saved on every move), not the first one.
+        const camera = built.current ? (mapMemory.camera ?? startCamera) : startCamera;
+        built.current = true;
         map = new ml.Map({
           container: containerRef.current,
           style: mapStyleSource(settings, i18n.locale),
-          center: startCamera?.center ?? START_CENTER,
-          zoom: startCamera?.zoom ?? 8.6,
+          center: camera?.center ?? START_CENTER,
+          zoom: camera?.zoom ?? 8.6,
           // Tilted a little from the start, so the mountains read as a landscape. Three fingers change it (MapHelp).
-          pitch: startCamera?.pitch ?? 45,
-          bearing: startCamera?.bearing ?? 0,
+          pitch: camera?.pitch ?? 45,
+          bearing: camera?.bearing ?? 0,
           minZoom: zoomLimits.min,
           maxZoom: zoomLimits.max,
           dragRotate: false,
@@ -218,7 +243,7 @@ export function MapScreenCanvas({
           attributionControl: { compact: false },
         });
         // The saved centre is measured inside the padding it was saved with.
-        if (startCamera) map.setPadding(startCamera.padding);
+        if (camera) map.setPadding(camera.padding);
         map.touchZoomRotate.disableRotation();
         // A drag by the visitor (not the camera following them) ends following, and north goes back up.
         map.on("dragstart", () => {
@@ -730,46 +755,19 @@ export function MapScreenCanvas({
         ) : null}
       </div>
 
-      {/* While the layers panel is open the column rises over the sheet and the pins (z 5), so the panel is never cut off. */}
-      <div style={controlsTopPx > 0 ? { top: controlsTopPx } : undefined} className={`absolute right-[calc(0.75rem+env(safe-area-inset-right))] top-[calc(4.5rem+var(--top-clear))] flex flex-col gap-2 ${layersOpen ? "z-[8]" : "z-[4]"}`}>
-        {/* A phone: one layers button holds the terrain and the place groups (2026-12-04, user); a desktop keeps its pills. */}
-        {/* z-10: the panel lies over the buttons below it in this column (the help and the compass). */}
-        <div className="relative z-10 wide:hidden">
-          <button
-            type="button"
-            onClick={() => setLayersOpen((o) => !o)}
-            aria-expanded={layersOpen}
-            aria-controls="map-layers"
-            aria-label={t`レイヤー`}
-            title={t`レイヤー`}
-            className={`tap-target inline-flex items-center justify-center rounded-full border border-ink shadow-md ${layersOpen ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
-          >
-            <LayersIcon size={24} />
-          </button>
-          {layersOpen ? (
-            <>
-              {/* A tap anywhere else closes it. */}
-              <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => setLayersOpen(false)} className="fixed inset-0 z-[-1] cursor-default" />
-              <div id="map-layers" role="group" aria-label={t`レイヤー`} onKeyDown={(e) => e.key === "Escape" && setLayersOpen(false)} className="absolute right-0 top-full mt-2 flex w-64 flex-col rounded-lg bg-paper p-2 shadow-[0_4px_24px_rgb(0_0_0/0.28)]">
-                {[
-                  { key: "shade", on: shade, name: t`地形の陰影`, icon: <MountainIcon />, flip: () => setShade((on) => !on) },
-                  ...offeredLayers(routes)
-                    .filter((layer) => layer !== "courses" && layer !== "mounds")
-                    .map((layer) => ({ key: layer, on: layers.has(layer), name: layer === "side" ? t`寄り道ルート` : groupNames[layer], icon: layer === "side" ? null : <PlaceGroupPicture group={layer} size={24} />, flip: () => toggleLayer(layer) })),
-                ].map((row) => (
-                  <button key={row.key} type="button" role="switch" aria-checked={row.on} onClick={row.flip} className="tap-target flex items-center gap-3 rounded-lg px-2 text-left text-lg font-bold hover:bg-surface">
-                    <span className="inline-flex size-7 shrink-0 items-center justify-center">{row.icon}</span>
-                    <span className="min-w-0 flex-1">{row.name}</span>
-                    {/* The switch's own state, drawn: a filled pill when on. */}
-                    <span aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full border-2 border-ink ${row.on ? "bg-ink" : "bg-paper"}`}>
-                      <span className={`absolute top-0.5 size-4 rounded-full transition-[left] motion-reduce:transition-none ${row.on ? "left-[1.1rem] bg-paper" : "left-0.5 bg-ink"}`} />
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </>
-          ) : null}
-        </div>
+      <div style={controlsTopPx > 0 ? { top: controlsTopPx } : undefined} className="absolute right-[calc(0.75rem+env(safe-area-inset-right))] top-[calc(4.5rem+var(--top-clear))] z-[4] flex flex-col gap-2">
+        {/* A phone: one layers button opens a sheet with the map's kind and what is on it (2026-12-04, user); a desktop keeps its pills. */}
+        <MapLayersSheet
+          base={settings.base}
+          adminBase={adminSettings.base}
+          onBase={chooseBase}
+          rows={[
+            { key: "shade", on: shade, name: t`地形の陰影`, icon: <MountainIcon />, flip: () => setShade((on) => !on) },
+            ...offeredLayers(routes)
+              .filter((layer) => layer !== "courses" && layer !== "mounds")
+              .map((layer) => ({ key: layer, on: layers.has(layer), name: layer === "side" ? t`寄り道ルート` : groupNames[layer], icon: layer === "side" ? <RouteIcon /> : <PlaceGroupPicture group={layer} size={36} />, flip: () => toggleLayer(layer) })),
+          ]}
+        />
         {(["in", "out"] as const).map((sign) => (
           <button
             key={sign}
