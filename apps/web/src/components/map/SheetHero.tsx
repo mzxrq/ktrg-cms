@@ -25,9 +25,12 @@ export function SheetHero({
   backLabel,
   onBack,
   actions,
+  bookmark,
 }: {
   /** A phone: a row of next steps right under the name, before the photo (a course's CourseActions). */
   actions?: ReactNode;
+  /** A phone: a button just left of the ✕ (a course's bookmark). */
+  bookmark?: ReactNode;
   /** Lower, for a sheet whose buttons must be in view at half height. */
   short?: boolean;
   photo: MapPhoto | null;
@@ -54,6 +57,7 @@ export function SheetHero({
           </h1>
           {eyebrow ? <p className="mt-1 text-lg leading-snug text-muted">{eyebrow}</p> : null}
         </div>
+        {bookmark ? <div className="shrink-0 wide:hidden">{bookmark}</div> : null}
         <button type="button" onClick={onBack} aria-label={backLabel} title={backLabel} className="tap-target inline-flex shrink-0 items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40 wide:hidden">
           <CloseIcon />
         </button>

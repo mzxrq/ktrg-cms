@@ -298,6 +298,7 @@ export function MapScreen({
       backLabel={stop ? t`戻る` : navigating ? t`ナビに戻る` : t`全体マップ`}
       onBack={!stop && navigating ? () => window.dispatchEvent(new Event(NAV_RESUME_EVENT)) : back}
       actions={stop ? undefined : <CourseActions route={route} onStamps={toStamps} />}
+      bookmark={stop ? undefined : <BookmarkButton id={route.id} compact noteAtEnd />}
     />
   ) : null;
 
@@ -411,7 +412,7 @@ function MiniBar({ title, lang, route, onOpen, onClose, onStamps }: { title: str
             {title}
           </span>
         </button>
-        {route ? <BookmarkButton id={route.id} compact /> : null}
+        {route ? <BookmarkButton id={route.id} compact noteAtEnd /> : null}
         <button type="button" onClick={onClose} aria-label={t`閉じる`} title={t`閉じる`} className="tap-target inline-flex shrink-0 items-center justify-center rounded-full bg-surface text-ink hover:bg-line/40">
           <CloseIcon />
         </button>
