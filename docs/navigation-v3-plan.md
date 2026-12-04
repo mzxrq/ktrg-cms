@@ -4,7 +4,7 @@ Status: **plan only** (2026-12-04). No app code until the user says go. Builds o
 `docs/navigation-transit-plan.md`, `docs/navigation-geofence-plan.md` and `docs/navigation-v2-plan.md` (v2: dialog shape,
 Android insets, arrival strip, compass, wake lock, target sheet; all built 2026-11-16).
 The user allowed going beyond CLAUDE.md for this plan (except the attribution rule); every item that does is marked
-**[beyond CLAUDE.md]** and listed again under "Needs a yes".
+**[beyond CLAUDE.md]** and answered under "Answers".
 
 v2 fixed the *screens*. v3 is about the *guidance*: numbers a walker can trust, cues at the places where a choice is
 made, a map that shows where you are without jitter, and safety on a mountain trail. All new visitor text is 相談 first
@@ -64,9 +64,10 @@ The rest is risky without it (W8).
 - **Simulator on the real map (dev and Preview only, like `NEXT_PUBLIC_PREVIEW_LOCALES`):** `?navsim=1` replaces the
   `GeoApi` given to the controller with one that walks the course line at a chosen speed, with a noise slider and a
   "drop signal" button. The controller already takes `geo` as a dependency, so no engine change.
-- **Recording a real walk (optional, ask):** a dev-only switch that keeps the fixes on the phone and lets the tester
+- **Recording a real walk (user's answer pending, Q2):** a switch that keeps the fixes on the phone and lets the tester
   download them as GPX for a fixture. Coordinates stay on the device and leave only by the tester's own download.
-  **Needs a yes** (CLAUDE.md: coordinates are never stored; this is the tester's own file, never the server).
+  The user wants it on their phone only: proposed gate = **admin role + an off-by-default switch on that device**
+  (not an email in code or env: that would put PII in the repo). Never sent to the server.
 
 ### N3-2 Times you can trust (W1, W9)
 - Remaining time = `estimateWalkMinutes` on the **remaining part of the line** (length and climb from the course line's
@@ -82,8 +83,11 @@ The rest is risky without it (W8).
 - **分岐 from the data:** `turn` waypoints on the course (already entered by the admin, with a JA/EN note) become the
   main cue: 「100m先 分岐」 then at 30 m 「分岐を右へ ○○方面」 (direction from the line's bearing at the point, words from
   its note). Voice and a vibration pattern (Android) at each.
-- **Shape turns demoted:** on the course line, a geometric turn is shown only when it is sharp (≥ 90°) and no `turn`
-  waypoint is within 40 m; slight bends never. On a walking path from ORS (roads), keep today's shape turns.
+- **Shape turns, smarter (the main cue for now: only one `turn` waypoint exists, some courses have none; 2026-12-04):**
+  on the course line, slight bends are never announced; a run of alternating left/right turns within ~150 m is a
+  switchback section and is announced once (「つづら折り」, wording 相談), not turn by turn; a single sharp turn (≥ 90°) outside
+  such a run is still announced. A `turn` waypoint within 40 m always wins. On a walking path from ORS (roads), keep
+  today's shape turns. The team adds 分岐 waypoints over time (content pass, not blocking).
 - **Danger ahead:** a `danger` waypoint within 150 m ahead shows a caution row (graphic `caution` colour, its note) and
   speaks once.
 - **Wrong way:** on the line, `alongM` moving away from the target for 50 m in a row (and not at a stop) shows
@@ -106,17 +110,16 @@ The rest is risky without it (W8).
   (< 150 m), 16 otherwise.
 
 ### N3-5 Daylight warning (W6) **[beyond CLAUDE.md]**
-- Sunset for the course area and date from a small solar formula on the device (no API, no new library; NOAA equation,
-  ~40 lines with a test against published Osaka times).
+- Sunset for the walker's area and date from the NOAA solar equations on the device (no API, no network, no new
+  library, about 1 min accurate), tested against 国立天文台 暦計算室 sunset tables for Osaka. Ridges and forest get dark
+  before the flat-ground sunset: hence the 30 min margin.
 - When the remaining time (N3-2) would end after sunset minus 30 min, a caution row: 「日没（17:02）までに歩き終えない
   見込みです」 with the nearest exit (a `bus_stop`/`station`/`parking` waypoint ahead or behind) if one is known.
   Shown once at start and again when it first becomes true; never blocks.
 
-### N3-6 「現在地を伝える」 emergency card **[beyond CLAUDE.md]**
-- A button in the navigation menu (not on the main strip) opens a card with: the course name, the last passed and the
-  next stop, km along the course, and the coordinates in large type, plus a 119 / 110 call link.
-  Coordinates are shown on screen only, never sent or stored (fits the privacy rule; showing is new).
-- Text and the 119/110 wording are 相談 with the user and, ideally, the council.
+### N3-6 Dropped (2026-12-04)
+The 「現在地を伝える」 card: Japanese carriers already send the phone's GPS position with a 119/110 call, so the card would
+only add course context (between which stops, km along). Too little for a new screen; kept as an idea only.
 
 ### N3-7 Signal-free walking (Phase B, after the offline pack)
 - Navigation already works from the saved line with no network except paths. With the offline pack: corridor tiles in
@@ -132,14 +135,13 @@ The rest is risky without it (W8).
 - A sensor-fusion filter (Kalman) on the raw fixes: snap-for-display plus the existing hysteresis gives most of the
   benefit; revisit only if replay fixtures show the engine itself jumping.
 
-## Needs a yes (user)
+## Answers (user, 2026-12-04)
 
-- **Q1** Go with the order N3-0 → N3-4, and N3-5/N3-6 after? (N3-0 can go now on its own.)
-- **Q2** N3-1 dev-only walk recording kept on the tester's phone and downloaded as GPX: OK? (coordinates on the device only)
-- **Q3** N3-5 daylight warning: OK to add? Wording 相談.
-- **Q4** N3-6 emergency card showing coordinates on screen (never stored or sent): OK? Wording 相談.
-- **Q5** How many 分岐 (`turn`) waypoints are entered on the 19 courses today? If few, N3-3 needs a content pass by
-  the team before the cue is useful; shape turns stay the fallback meanwhile.
+- **Q1 order:** OK. N3-0 built first on its own branch.
+- **Q2 walk recording:** thinking it over; wants it on their phone only (proposed gate above). Open.
+- **Q3 daylight warning:** yes. Sunset is computed on the phone (see N3-5).
+- **Q4 emergency card:** dropped (see N3-6).
+- **Q5 分岐 waypoints:** only one today, some courses have none: shape turns stay the main cue (N3-3 changed).
 
 ## Testing (each slice)
 
