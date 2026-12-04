@@ -2450,7 +2450,7 @@ msgstr "The stamp timestamp is invalid. Please check your device's date and time
 msgid "スタンプの履歴を読み込めませんでした。"
 msgstr "Could not load your stamp history."
 
-#: src/components/map/MapHelp.tsx:14
+#: src/components/map/MapHelp.tsx:15
 msgid "スタンプの範囲"
 msgstr "Stamp area"
 
@@ -2946,7 +2946,7 @@ msgstr "Starting navigation..."
 msgid "ナビ中：{routeName}"
 msgstr "Navigating: {routeName}"
 
-#: src/components/map/MapHelp.tsx:18
+#: src/components/map/MapHelp.tsx:36
 msgid "ナビ中は画面が消えません。上の太陽ボタンで切り替えられます。電池の減りが早くなるため、長いコースでは残量にご注意ください。"
 msgstr "Your screen stays on during navigation. Toggle this with the sun button at the top. Because this uses more battery, keep an eye on your charge on longer courses."
 
@@ -4215,18 +4215,6 @@ msgstr "Contents"
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr "Can't publish an empty rally, or remove all items from a published rally."
 
-#: src/components/map/MapHelp.tsx:14
-msgid ""
-"円はスタンプを押せるエリアです。（地図を拡大すると表示されます）\n"
-"・赤：未獲得\n"
-"・緑：獲得可能（ナビの目的地）\n"
-"・灰色の点線：獲得済み"
-msgstr ""
-"Circles show where you can collect stamps. (Zoom in to view)\n"
-"• Red: Not collected\n"
-"• Green: Available now (Navigation destination)\n"
-"• Gray dashed line: Collected"
-
 #: src/components/StopList.tsx:168
 msgid "乗り物で約{minutes}分"
 msgstr "About {minutes} min by vehicle"
@@ -4843,6 +4831,10 @@ msgstr "Content"
 #: src/components/admin/RouteImport.tsx:181
 msgid "内容を確認する"
 msgstr "Check the contents"
+
+#: src/components/map/MapHelp.tsx:18
+msgid "円はスタンプを押せるエリアです。（地図を拡大すると表示されます）"
+msgstr "Circles show where you can collect stamps. (Zoom in to view)"
 
 #: src/components/StatusChecks.tsx:97
 msgid "再確認する"
@@ -5785,11 +5777,11 @@ msgstr "The course and places on the map are provisional. They are not published
 msgid "地図のデータを読み込めませんでした。"
 msgstr "The map data could not be loaded."
 
-#: src/components/map/MapHelp.tsx:31
+#: src/components/map/MapHelp.tsx:49
 msgid "地図の使い方"
 msgstr "How to use the map"
 
-#: src/components/map/MapHelp.tsx:15
+#: src/components/map/MapHelp.tsx:33
 msgid "地図の動かす"
 msgstr "Move the map"
 
@@ -5871,7 +5863,7 @@ msgstr "Save map"
 msgid "地図を保存中… {percent}%"
 msgstr "Saving map... {percent}%"
 
-#: src/components/map/MapHelp.tsx:17
+#: src/components/map/MapHelp.tsx:35
 #: src/components/map/MapScreenCanvas.tsx:809
 msgid "地図を傾ける"
 msgstr "Tilt the map"
@@ -6309,7 +6301,7 @@ msgstr "No need to add a separate return waypoint. Visitors will see this spot a
 #: src/components/auth/RegisterFlow.tsx:131
 #: src/components/auth/RegisterFlow.tsx:152
 #: src/components/ConfirmDialog.tsx:97
-#: src/components/map/MapHelp.tsx:48
+#: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:268
 #: src/components/map/MapScreen.tsx:284
 #: src/components/navigation/NavPrompts.tsx:147
@@ -6396,7 +6388,7 @@ msgstr "By {0}"
 msgid "拡大"
 msgstr "Zoom in"
 
-#: src/components/map/MapHelp.tsx:16
+#: src/components/map/MapHelp.tsx:34
 msgid "拡大・縮小"
 msgstr "Zoom in and out"
 
@@ -6404,15 +6396,15 @@ msgstr "Zoom in and out"
 msgid "拡大する"
 msgstr "Zoom in"
 
-#: src/components/map/MapHelp.tsx:15
+#: src/components/map/MapHelp.tsx:33
 msgid "指1本でなぞって動かします。"
 msgstr "Drag with one finger to pan."
 
-#: src/components/map/MapHelp.tsx:16
+#: src/components/map/MapHelp.tsx:34
 msgid "指2本で画面を広げたり狭めたり縮めたりします。"
 msgstr "Pinch with two fingers to zoom in or out."
 
-#: src/components/map/MapHelp.tsx:17
+#: src/components/map/MapHelp.tsx:35
 msgid "指3本で上下になぞります。"
 msgstr "Swipe up or down with three fingers."
 
@@ -6753,6 +6745,7 @@ msgstr "Not answered"
 msgid "未完了"
 msgstr "Pending"
 
+#: src/components/map/MapHelp.tsx:21
 #: src/components/RallyBook.tsx:133
 #: src/components/RallyTrail.tsx:39
 #: src/components/RallyViews.tsx:159
@@ -6949,7 +6942,7 @@ msgstr "Next post"
 
 #: src/app/(public)/blog/page.tsx:102
 #: src/components/admin/CommentInbox.tsx:213
-#: src/components/map/MapHelp.tsx:56
+#: src/components/map/MapHelp.tsx:74
 #: src/components/Pager.tsx:44
 msgid "次へ"
 msgstr "Next"
@@ -7130,6 +7123,10 @@ msgstr "Copy Monday's hours to Tuesday–Friday"
 msgid "火曜日"
 msgstr "Tuesday"
 
+#: src/components/map/MapHelp.tsx:23
+msgid "灰色の点線"
+msgstr "Gray dashed line"
+
 #: src/components/admin/map-editor/MapEditor.tsx:1133
 msgid "点 {pointCount}"
 msgstr "{pointCount} pts"
@@ -7187,6 +7184,10 @@ msgstr "Status note"
 msgid "獲得したスタンプは消えません。"
 msgstr "Your collected stamps will be kept."
 
+#: src/components/map/MapHelp.tsx:22
+msgid "獲得可能（ナビの目的地）"
+msgstr "Available now (Navigation destination)"
+
 #: src/components/RallyBook.tsx:126
 msgid "獲得日時：{when}"
 msgstr "Collected: {when}"
@@ -7196,6 +7197,7 @@ msgid "獲得標高（登り）"
 msgstr "Elevation gain"
 
 #: src/app/(public)/badges/page.tsx:91
+#: src/components/map/MapHelp.tsx:23
 #: src/components/RallyBook.tsx:128
 #: src/components/RallyTrail.tsx:39
 #: src/components/RallyViews.tsx:159
@@ -7344,7 +7346,7 @@ msgstr "Couldn't save the photo. Please wait a moment and try again."
 msgid "画面を常時点灯する（バッテリー消費が増えます）"
 msgstr "Keep screen on (uses more battery)"
 
-#: src/components/map/MapHelp.tsx:18
+#: src/components/map/MapHelp.tsx:36
 msgid "画面を消さない"
 msgstr "Keep screen on"
 
@@ -7938,6 +7940,10 @@ msgstr "Total Distance"
 #: src/components/admin/map-editor/MapEditor.tsx:1334
 msgid "総距離 {0} km"
 msgstr "Total distance: {0} km"
+
+#: src/components/map/MapHelp.tsx:22
+msgid "緑"
+msgstr "Green"
 
 #: src/components/admin/BlockEditor.tsx:359
 msgid "線（ここから下は注意書き）"
@@ -8566,6 +8572,10 @@ msgstr "Loading…"
 msgid "質問と回答の一覧。"
 msgstr "List of questions and answers."
 
+#: src/components/map/MapHelp.tsx:21
+msgid "赤"
+msgstr "Red"
+
 #: src/app/(admin)/admin/attention/page.tsx:80
 msgid "赤いものは、直すまで訪問者に見えません。名前を押すと、そのコースの編集画面が開きます。"
 msgstr "Visitors cannot see the red items until they are fixed. Press a name to open that course in the editor."
@@ -8995,8 +9005,8 @@ msgstr "Friday"
 #: src/components/ExpandableText.tsx:32
 #: src/components/GuestClaim.tsx:85
 #: src/components/InstallNudge.tsx:107
-#: src/components/map/MapHelp.tsx:52
-#: src/components/map/MapHelp.tsx:56
+#: src/components/map/MapHelp.tsx:70
+#: src/components/map/MapHelp.tsx:74
 #: src/components/map/PlacesPanel.tsx:219
 #: src/components/map/StopCard.tsx:44
 #: src/components/map/TrailMap.tsx:490

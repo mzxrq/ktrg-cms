@@ -2450,7 +2450,7 @@ msgstr "スタンプの取得時刻が正しくありません。端末の日時
 msgid "スタンプの履歴を読み込めませんでした。"
 msgstr "スタンプの履歴を読み込めませんでした。"
 
-#: src/components/map/MapHelp.tsx:14
+#: src/components/map/MapHelp.tsx:15
 msgid "スタンプの範囲"
 msgstr "スタンプの範囲"
 
@@ -2946,7 +2946,7 @@ msgstr "ナビを開始します"
 msgid "ナビ中：{routeName}"
 msgstr "ナビ中：{routeName}"
 
-#: src/components/map/MapHelp.tsx:18
+#: src/components/map/MapHelp.tsx:36
 msgid "ナビ中は画面が消えません。上の太陽ボタンで切り替えられます。電池の減りが早くなるため、長いコースでは残量にご注意ください。"
 msgstr "ナビ中は画面が消えません。上の太陽ボタンで切り替えられます。電池の減りが早くなるため、長いコースでは残量にご注意ください。"
 
@@ -4215,18 +4215,6 @@ msgstr "中身"
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 
-#: src/components/map/MapHelp.tsx:14
-msgid "丸はスタンプを押せる範囲です。\n"
-"赤：まだ押していません\n"
-"緑：今押せます（ナビの目的地）\n"
-"灰色の点線：押しました\n"
-"地図を拡大すると見えます。"
-msgstr "丸はスタンプを押せる範囲です。\n"
-"赤：まだ押していません\n"
-"緑：今押せます（ナビの目的地）\n"
-"灰色の点線：押しました\n"
-"地図を拡大すると見えます。"
-
 #: src/components/StopList.tsx:168
 msgid "乗り物で約{minutes}分"
 msgstr "乗り物で約{minutes}分"
@@ -4843,6 +4831,10 @@ msgstr "内容"
 #: src/components/admin/RouteImport.tsx:181
 msgid "内容を確認する"
 msgstr "内容を確認する"
+
+#: src/components/map/MapHelp.tsx:18
+msgid "円はスタンプを押せるエリアです。（地図を拡大すると表示されます）"
+msgstr "円はスタンプを押せるエリアです。（地図を拡大すると表示されます）"
 
 #: src/components/StatusChecks.tsx:97
 msgid "再確認する"
@@ -5785,11 +5777,11 @@ msgstr "地図のコースと場所は仮のものです。実際の公開情報
 msgid "地図のデータを読み込めませんでした。"
 msgstr "地図のデータを読み込めませんでした。"
 
-#: src/components/map/MapHelp.tsx:31
+#: src/components/map/MapHelp.tsx:49
 msgid "地図の使い方"
 msgstr "地図の使い方"
 
-#: src/components/map/MapHelp.tsx:15
+#: src/components/map/MapHelp.tsx:33
 msgid "地図の動かす"
 msgstr "地図の動かす"
 
@@ -5871,7 +5863,7 @@ msgstr "地図を保存"
 msgid "地図を保存中… {percent}%"
 msgstr "地図を保存中… {percent}%"
 
-#: src/components/map/MapHelp.tsx:17
+#: src/components/map/MapHelp.tsx:35
 #: src/components/map/MapScreenCanvas.tsx:809
 msgid "地図を傾ける"
 msgstr "地図を傾ける"
@@ -6309,7 +6301,7 @@ msgstr "戻り用の経由地を別に作成する必要はありません。利
 #: src/components/auth/RegisterFlow.tsx:131
 #: src/components/auth/RegisterFlow.tsx:152
 #: src/components/ConfirmDialog.tsx:97
-#: src/components/map/MapHelp.tsx:48
+#: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:268
 #: src/components/map/MapScreen.tsx:284
 #: src/components/navigation/NavPrompts.tsx:147
@@ -6396,7 +6388,7 @@ msgstr "担当 {0}"
 msgid "拡大"
 msgstr "拡大"
 
-#: src/components/map/MapHelp.tsx:16
+#: src/components/map/MapHelp.tsx:34
 msgid "拡大・縮小"
 msgstr "拡大・縮小"
 
@@ -6404,15 +6396,15 @@ msgstr "拡大・縮小"
 msgid "拡大する"
 msgstr "拡大する"
 
-#: src/components/map/MapHelp.tsx:15
+#: src/components/map/MapHelp.tsx:33
 msgid "指1本でなぞって動かします。"
 msgstr "指1本でなぞって動かします。"
 
-#: src/components/map/MapHelp.tsx:16
+#: src/components/map/MapHelp.tsx:34
 msgid "指2本で画面を広げたり狭めたり縮めたりします。"
 msgstr "指2本で画面を広げたり狭めたり縮めたりします。"
 
-#: src/components/map/MapHelp.tsx:17
+#: src/components/map/MapHelp.tsx:35
 msgid "指3本で上下になぞります。"
 msgstr "指3本で上下になぞります。"
 
@@ -6753,6 +6745,7 @@ msgstr "未回答"
 msgid "未完了"
 msgstr "未完了"
 
+#: src/components/map/MapHelp.tsx:21
 #: src/components/RallyBook.tsx:133
 #: src/components/RallyTrail.tsx:39
 #: src/components/RallyViews.tsx:159
@@ -6949,7 +6942,7 @@ msgstr "次の記事"
 
 #: src/app/(public)/blog/page.tsx:102
 #: src/components/admin/CommentInbox.tsx:213
-#: src/components/map/MapHelp.tsx:56
+#: src/components/map/MapHelp.tsx:74
 #: src/components/Pager.tsx:44
 msgid "次へ"
 msgstr "次へ"
@@ -7130,6 +7123,10 @@ msgstr "火〜金に同じ時間を入れる"
 msgid "火曜日"
 msgstr "火曜日"
 
+#: src/components/map/MapHelp.tsx:23
+msgid "灰色の点線"
+msgstr "灰色の点線"
+
 #: src/components/admin/map-editor/MapEditor.tsx:1133
 msgid "点 {pointCount}"
 msgstr "点 {pointCount}"
@@ -7187,6 +7184,10 @@ msgstr "状況の補足"
 msgid "獲得したスタンプは消えません。"
 msgstr "獲得したスタンプは消えません。"
 
+#: src/components/map/MapHelp.tsx:22
+msgid "獲得可能（ナビの目的地）"
+msgstr "獲得可能（ナビの目的地）"
+
 #: src/components/RallyBook.tsx:126
 msgid "獲得日時：{when}"
 msgstr "獲得日時：{when}"
@@ -7196,6 +7197,7 @@ msgid "獲得標高（登り）"
 msgstr "獲得標高（登り）"
 
 #: src/app/(public)/badges/page.tsx:91
+#: src/components/map/MapHelp.tsx:23
 #: src/components/RallyBook.tsx:128
 #: src/components/RallyTrail.tsx:39
 #: src/components/RallyViews.tsx:159
@@ -7344,7 +7346,7 @@ msgstr "画像を保存できませんでした。しばらく時間をおいて
 msgid "画面を常時点灯する（バッテリー消費が増えます）"
 msgstr "画面を常時点灯する（バッテリー消費が増えます）"
 
-#: src/components/map/MapHelp.tsx:18
+#: src/components/map/MapHelp.tsx:36
 msgid "画面を消さない"
 msgstr "画面を消さない"
 
@@ -7938,6 +7940,10 @@ msgstr "総距離"
 #: src/components/admin/map-editor/MapEditor.tsx:1334
 msgid "総距離 {0} km"
 msgstr "総距離 {0} km"
+
+#: src/components/map/MapHelp.tsx:22
+msgid "緑"
+msgstr "緑"
 
 #: src/components/admin/BlockEditor.tsx:359
 msgid "線（ここから下は注意書き）"
@@ -8566,6 +8572,10 @@ msgstr "読み込んでいます…"
 msgid "質問と回答の一覧。"
 msgstr "質問と回答の一覧。"
 
+#: src/components/map/MapHelp.tsx:21
+msgid "赤"
+msgstr "赤"
+
 #: src/app/(admin)/admin/attention/page.tsx:80
 msgid "赤いものは、直すまで訪問者に見えません。名前を押すと、そのコースの編集画面が開きます。"
 msgstr "赤いものは、直すまで訪問者に見えません。名前を押すと、そのコースの編集画面が開きます。"
@@ -8995,8 +9005,8 @@ msgstr "金曜日"
 #: src/components/ExpandableText.tsx:32
 #: src/components/GuestClaim.tsx:85
 #: src/components/InstallNudge.tsx:107
-#: src/components/map/MapHelp.tsx:52
-#: src/components/map/MapHelp.tsx:56
+#: src/components/map/MapHelp.tsx:70
+#: src/components/map/MapHelp.tsx:74
 #: src/components/map/PlacesPanel.tsx:219
 #: src/components/map/StopCard.tsx:44
 #: src/components/map/TrailMap.tsx:490
