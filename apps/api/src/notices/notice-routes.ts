@@ -3,7 +3,7 @@ import { Elysia } from "elysia";
 import type { ListDef } from "../admin-lists/list-routes";
 import type { KitServices } from "../auth/route-kit";
 import type { NoticeService } from "./notice-service";
-import { NOTICE_FIELDS, type NoticeRow } from "./notice-types";
+import { NOTICE_FIELDS, type NoticeLink, type NoticeRow } from "./notice-types";
 
 export interface NoticeServices extends KitServices {
   notices: NoticeService;
@@ -75,6 +75,17 @@ export const noticeList: ListDef<"notices", typeof NOTICE_FIELDS, NoticeRow, Not
         inList: { yes: { ja: "通行止め", en: "Closed" } },
       },
       {
+        name: "postId",
+        kind: "relation",
+        to: "posts",
+        label: { ja: "詳しい記事・ページ", en: "Post or page with more" },
+        hint: {
+          ja: "このお知らせについて詳しく書いたブログ記事やページがあれば選びます。公開中のものだけが、訪れる人に表示されます。",
+          en: "If a blog post or page tells more about this notice, choose it. Visitors see the link only while it is published.",
+        },
+        noneLabel: { ja: "（なし）", en: "(none)" },
+      },
+      {
         name: "published",
         kind: "boolean",
         label: { ja: "公開する（訪れる人に見せる）", en: "Publish (show to visitors)" },
@@ -84,8 +95,11 @@ export const noticeList: ListDef<"notices", typeof NOTICE_FIELDS, NoticeRow, Not
   },
 };
 
-/** What a visitor sees of a notice: no draft flag, no edit times, no other languages (the site speaks ja / en). */
-const publicOut = ({ published: _p, createdAt: _c, updatedAt: _u, translations: _t, ...n }: NoticeRow) => n;
+/**
+ * What a visitor sees of a notice: no draft flag, no edit times, no other languages (the site speaks ja / en), and the
+ * linked post only as `post` (null while it is a draft), never its bare id.
+ */
+const publicOut = ({ published: _p, createdAt: _c, updatedAt: _u, translations: _t, postId: _l, ...n }: NoticeRow & { post: NoticeLink | null }) => n;
 
 /** What visitors read, no login: published notices that have not expired (Japan time), closures first, then the most recently checked. */
 export function publicNoticeRoutes(getNotices: () => NoticeService) {

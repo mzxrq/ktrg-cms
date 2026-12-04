@@ -26,8 +26,18 @@ export const NOTICE_FIELDS = {
   expiresOn: t.Union([t.String({ format: "date" }), t.Null()]),
   /** A way or place is shut: a red mark for visitors, shown before other notices. */
   closure: t.Boolean(),
+  /** A blog post or made page with more about it (a row of the posts list), or none. */
+  postId: t.Optional(t.Union([t.String({ format: "uuid" }), t.Null()])),
   published: t.Boolean(),
 };
+
+/** The post a notice links to, as visitors get it: only while it is published and its day has come. */
+export interface NoticeLink {
+  id: string;
+  kind: "post" | "page";
+  /** A page's address (/p/<slug>); null for a blog post. */
+  slug: string | null;
+}
 
 const noticeFields = t.Object(NOTICE_FIELDS);
 export type NoticeFields = Static<typeof noticeFields>;
@@ -35,6 +45,10 @@ export type NoticeRow = ListRow & NoticeFields;
 
 export interface NoticeStore extends ListStore<NoticeRow, NoticeFields> {
   routeExists(id: string): Promise<boolean>;
-  /** Published notices that have not expired on `today` (YYYY-MM-DD): closures first, then the most recently checked. */
-  listPublic(today: string): Promise<NoticeRow[]>;
+  postExists(id: string): Promise<boolean>;
+  /**
+   * Published notices that have not expired on `today` (YYYY-MM-DD): closures first, then the most recently checked. Each
+   * carries its linked post while that post is published and dated `today` or earlier, else null.
+   */
+  listPublic(today: string): Promise<(NoticeRow & { post: NoticeLink | null })[]>;
 }

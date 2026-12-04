@@ -25,6 +25,7 @@ import { useHomeWords } from "@/components/landing/useHomeWords";
 import type { BannerSlide } from "@/lib/banners";
 import type { RouteSummary } from "@/lib/content";
 import type { HomeText } from "@/lib/home-text";
+import { HOME_NOTICES } from "@/lib/notice-link";
 import type { TrailNotice } from "@/lib/notices";
 import type { BlogPost } from "@/lib/posts";
 import { previewRoutes } from "@/lib/landing-story";
@@ -152,7 +153,7 @@ export function Landing({
     return (
       <div data-ground className={`${base} ${underMountains ? "relative isolate pb-28" : "pb-20"} flex flex-col gap-10`}>
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 @[42rem]:px-6">
-          <TrailNotices notices={notices} locale={locale} limit={2} />
+          <TrailNotices notices={notices} locale={locale} limit={HOME_NOTICES} />
           <BlogCard posts={posts} locale={locale} />
         </div>
         {underMountains ? (
@@ -267,6 +268,12 @@ export function Landing({
             <section data-ground className={`${ground()} @container relative isolate overflow-hidden py-16 @[42rem]:py-24`}>
               <SutraScroll />
               {top}
+              {/* The blog right under the walk and the notices beside it (2026-12-04, user), not further down the page. */}
+              {posts.length > 0 ? (
+                <div className="mt-12">
+                  <BlogCard posts={posts} locale={locale} />
+                </div>
+              ) : null}
             </section>
 
             {/* 2: the courses. */}
@@ -307,8 +314,6 @@ export function Landing({
             >
               {null}
             </Chapter>
-
-            {noticesAndBlog(false)}
 
             {/* 4: what it is, in a few words, on the dark ground as in the story. */}
             <Chapter

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, check, date, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, check, date, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid, type AnyPgColumn } from "drizzle-orm/pg-core";
 import { users } from "./auth";
 import { contentLocale, createdAt, updatedAt, jaRequires } from "./shared";
 import { places, routes, spots } from "./trail";
@@ -26,6 +26,9 @@ export const trailNotices = pgTable(
     expiresOn: date("expires_at", { mode: "string" }),
     // A way or place is shut: visitors see a red mark, and it comes before other notices.
     closure: boolean("closure").notNull().default(false),
+    // A blog post or a made page with more about the news (2026-12-04, user); visitors get it only while it is published.
+    // Kept as none when the post is deleted.
+    postId: uuid("post_id").references((): AnyPgColumn => blogPosts.id, { onDelete: "set null" }),
     published: boolean("published").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: updatedAt(),

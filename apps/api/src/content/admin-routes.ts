@@ -176,9 +176,9 @@ const spotProps = {
   sourceEn: nullable(t.String({ maxLength: 2000 })),
   photos: photoListSchema,
   status,
-  statusNoteJa: nullable(t.String({ maxLength: 1000 })),
-  statusNoteEn: nullable(t.String({ maxLength: 1000 })),
-  translations: translationsSchema({ name: 200, description: 20000, history: 20000, statusNote: 1000, source: 2000, flyNote: 200 }),
+  statusNoteJa: nullable(t.String({ maxLength: 5000 })),
+  statusNoteEn: nullable(t.String({ maxLength: 5000 })),
+  translations: translationsSchema({ name: 200, description: 20000, history: 20000, statusNote: 5000, source: 2000, flyNote: 200 }),
   permissionConfirmed: t.Boolean(),
   permissionNote: nullable(t.String({ maxLength: 500 })),
 };

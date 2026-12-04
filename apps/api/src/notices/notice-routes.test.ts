@@ -15,6 +15,10 @@ import { createNoticeService } from "./notice-service";
 const admin: AuthUser = { id: "11111111-1111-4111-8111-111111111111", email: "admin@example.com", role: "admin", locale: "ja" };
 const alice: AuthUser = { id: "22222222-2222-4222-8222-222222222222", email: "alice@example.com", role: "participant", locale: "ja" };
 const ROUTE = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+// Posts a notice may link to: a published blog post, a published page, and a draft.
+const POST = { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", kind: "post" as const, slug: null, published: true, publishedOn: "2026-10-01" };
+const PAGE = { id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", kind: "page" as const, slug: "closure-2026", published: true, publishedOn: "2026-10-01" };
+const DRAFT = { id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd", kind: "post" as const, slug: null, published: false, publishedOn: "2026-10-01" };
 
 const notice = (over: Record<string, unknown> = {}) => ({
   routeId: ROUTE,
@@ -37,7 +41,7 @@ function setup(now = () => new Date("2026-10-20T15:30:00Z")) {
   const users = new Map<string, AuthUser>([[admin.id, { ...admin }], [alice.id, { ...alice }]]);
   const session = createSessionService({ store: createMemorySessionStore(users).store });
   const audit = createMemoryAuditWriter();
-  const mem = createMemoryNoticeStore(audit.writer, { routes: [ROUTE] });
+  const mem = createMemoryNoticeStore(audit.writer, { routes: [ROUTE], posts: [POST, PAGE, DRAFT] });
   const notices = createNoticeService({ store: mem.store, now });
   const rateLimit = createRateLimiter({ store: createMemoryRateLimitStore().store, secret: "m".repeat(32) });
   const services = { session, rateLimit, audit: audit.writer, notices };
@@ -195,5 +199,26 @@ describe("visitors read published notices", () => {
     expect(res.body.notices.map((n: Json) => n.titleJa)).toEqual(["期限なし", "今日まで"]);
     expect(Object.keys(res.body.notices[0])).not.toContain("published");
     expect(Object.keys(res.body.notices[0])).not.toContain("updatedAt");
+  });
+});
+
+describe("a notice can link to a post or page with more", () => {
+  test("visitors get the link only while the post is published; the bare id never reaches them; an unknown post is refused", async () => {
+    const s = setup();
+    const cookie = await s.login(admin);
+    const make = (over: Record<string, unknown>) => s.call("POST", "/admin/lists/notices", { cookie, body: notice({ published: true, expiresOn: null, ...over }) });
+    expect((await make({ titleJa: "記事", postId: POST.id })).status).toBe(201);
+    expect((await make({ titleJa: "ページ", postId: PAGE.id })).status).toBe(201);
+    expect((await make({ titleJa: "下書き", postId: DRAFT.id })).status).toBe(201);
+    expect((await make({ titleJa: "なし" })).status).toBe(201);
+    expect((await make({ titleJa: "ない記事", postId: crypto.randomUUID() })).body).toEqual({ ok: false, error: "validation_failed" });
+
+    const res = await s.call("GET", "/notices");
+    const byTitle = Object.fromEntries(res.body.notices.map((n: Json) => [n.titleJa, n]));
+    expect(byTitle["記事"].post).toEqual({ id: POST.id, kind: "post", slug: null });
+    expect(byTitle["ページ"].post).toEqual({ id: PAGE.id, kind: "page", slug: "closure-2026" });
+    expect(byTitle["下書き"].post).toBeNull();
+    expect(byTitle["なし"].post).toBeNull();
+    for (const n of res.body.notices) expect(Object.keys(n)).not.toContain("postId");
   });
 });
