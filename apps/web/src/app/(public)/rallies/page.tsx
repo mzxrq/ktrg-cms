@@ -41,7 +41,7 @@ export default async function StampsPage({ searchParams }: { searchParams: Promi
         </Link>
         <Link
           href="/guide"
-          aria-label={i18n._(msg`遊び方`)}
+          aria-label={i18n._(msg`ガイド`)}
           className="tap-target inline-flex size-12 items-center justify-center md:hidden wide:inline-flex rounded-full bg-surface text-2xl font-bold text-accent"
         >
           ?

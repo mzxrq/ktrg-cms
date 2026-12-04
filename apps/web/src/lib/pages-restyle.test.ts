@@ -22,5 +22,5 @@ test("the three headings are Mincho in the readable red, as on the course list",
 test("the home page's blog block has no raised panel", () => {
   const card = read("components", "landing", "BlogCard.tsx");
   expect(card).not.toMatch(/rounded-3xl bg-surface p-5/);
-  expect(card).toMatch(/<section className="mx-auto w-full max-w-5xl px-5/);
+  expect(card).toMatch(/<section id="blog" className="mx-auto w-full max-w-5xl scroll-mt-6 px-5/);
 });

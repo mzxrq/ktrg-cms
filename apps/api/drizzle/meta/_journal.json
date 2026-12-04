@@ -589,6 +589,13 @@
       "when": 1796283148873,
       "tag": "0083_tough_outlaw_kid",
       "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1796350743176,
+      "tag": "0084_chemical_moonstone",
+      "breakpoints": true
     }
   ]
 }

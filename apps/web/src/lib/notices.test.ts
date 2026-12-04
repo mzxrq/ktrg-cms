@@ -1,6 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import { isWebUrl } from "./format";
 import { activeNotices, todayInJapan, type TrailNotice } from "./notices";
+import { noticeHref } from "./notice-link";
+
+test("a notice's read-more goes to its post or page, or nowhere", () => {
+  expect(noticeHref({ post: { id: "p1", kind: "post", slug: null } })).toBe("/blog/p1");
+  expect(noticeHref({ post: { id: "p2", kind: "page", slug: "closure" } })).toBe("/p/closure");
+  expect(noticeHref({ post: { id: "p3", kind: "page", slug: null } })).toBeNull(); // a page without an address cannot be opened
+  expect(noticeHref({ post: null })).toBeNull();
+  expect(noticeHref({})).toBeNull(); // an older answer without the field
+});
 
 const make = (id: string, verifiedOn: string, expiresOn: string | null): TrailNotice => ({
   id,

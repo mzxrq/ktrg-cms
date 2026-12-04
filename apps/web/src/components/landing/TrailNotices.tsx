@@ -5,6 +5,7 @@ import { ChevronIcon, ClosedIcon } from "@/components/icons";
 import { Localized } from "@/components/Localized";
 import { pickText } from "@/lib/pick-text";
 import { daysBetween, formatDay, japanDay, isWebUrl } from "@/lib/format";
+import { noticeHref } from "@/lib/notice-link";
 import type { TrailNotice } from "@/lib/notices";
 
 const BellIcon = () => (
@@ -58,6 +59,12 @@ export function NoticeRows({ notices, locale }: { notices: TrailNotice[]; locale
                 <p className="text-lg leading-7">
                   <Localized value={pickText(locale, n.bodyJa, n.bodyEn)} tag={false} />
                 </p>
+                {noticeHref(n) ? (
+                  <Link href={noticeHref(n)!} className="tap-target inline-flex w-fit items-center gap-1 text-lg font-bold text-accent underline">
+                    <Trans>詳しく読む</Trans>
+                    <ChevronIcon size={20} />
+                  </Link>
+                ) : null}
                 {isWebUrl(n.sourceUrl) ? (
                   <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex w-fit items-center text-lg font-bold underline">
                     <Trans>出典：{source?.text ?? n.sourceNameJa}</Trans>
@@ -80,10 +87,10 @@ export function NoticeRows({ notices, locale }: { notices: TrailNotice[]; locale
  * home page short; the rest are on /notices. Renders nothing when there are none: an empty block would only worry
  * people, and we never invent one.
  */
-export function TrailNotices({ notices, locale, limit }: { notices: TrailNotice[]; locale: string; limit?: number }) {
+export function TrailNotices({ notices, locale, limit, className = "mx-4" }: { notices: TrailNotice[]; locale: string; limit?: number; className?: string }) {
   if (notices.length === 0) return null;
   return (
-    <section className="mx-4 rounded-lg bg-surface px-4 py-2">
+    <section className={`${className} rounded-lg bg-surface px-4 py-2`}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-bold text-accent">
           <BellIcon />

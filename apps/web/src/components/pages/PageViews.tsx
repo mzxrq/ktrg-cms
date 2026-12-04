@@ -60,7 +60,7 @@ export function FaqView({ help, open = false }: { help: Help; open?: boolean }) 
     <div className="page-narrow flex flex-col gap-6 pt-2">
       <div className="flex flex-col gap-6 px-4">
         <BackLink href="/guide">
-          <Trans>遊び方</Trans>
+          <Trans>ガイド</Trans>
         </BackLink>
         <h1 className="font-serif text-3xl font-bold text-accent">{help.faqTitle}</h1>
       </div>

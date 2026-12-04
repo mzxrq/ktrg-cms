@@ -949,6 +949,10 @@ body.map-screen-active .site-footer {
   body:has([data-cover]) .site-header-bar a[href="/"] {
     filter: drop-shadow(0 0 1px var(--color-paper)) drop-shadow(0 0 3px var(--color-paper)) drop-shadow(0 0 6px var(--color-paper));
   }
+  /* The home banner carries the big white logo: the bar's small one would be a second logo on the same photo (2026-12-04). */
+  body:has([data-hero-logo]) .site-header-bar a[href="/"] {
+    visibility: hidden;
+  }
   body:has([data-cover]) .site-header-bar {
     position: absolute;
     inset-inline: 0;
@@ -1960,23 +1964,6 @@ body.map-nav-mode .map-layer-pills {
   .fold-bare > div {
     height: 100%;
     padding-bottom: 0;
-  }
-}
-
-/* The "scroll" cue's arrow (components/landing/ScrollCue.tsx) bobs only when motion is allowed and calm is off. */
-@keyframes scroll-cue-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-calm]) .scroll-cue-arrow {
-    display: inline-block;
-    animation: scroll-cue-bob 1.6s ease-in-out infinite;
   }
 }
 
