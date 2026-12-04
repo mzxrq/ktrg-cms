@@ -61,7 +61,7 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
               </dl>
               <figure className="flex w-28 shrink-0 flex-col gap-1 @[34rem]:w-36">
                 <EnNoGyoja className="h-auto w-full" />
-                <figcaption className="text-base opacity-90">{w.storyCaption}</figcaption>
+                <figcaption className="text-base opacity-90">{keepBracketWhole(w.storyCaption)}</figcaption>
               </figure>
             </div>
           </Chapter>
@@ -112,11 +112,23 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
   );
 }
 
+/** A name with a second name in brackets breaks only before the bracket: 「(En no Gyoja)」 stays on one line (2026-12-04, user). */
+function keepBracketWhole(text: string) {
+  const at = text.search(/[(（]/);
+  if (at <= 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="whitespace-nowrap">{text.slice(at)}</span>
+    </>
+  );
+}
+
 function Fact({ term, value }: { term: ReactNode; value: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-t border-current pt-3 @[34rem]:flex-col @[34rem]:items-stretch @[34rem]:justify-start @[34rem]:gap-1">
+    <div className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-3 border-t border-current pt-3 @[34rem]:flex @[34rem]:flex-col @[34rem]:gap-1">
       <dt className="text-base opacity-90">{term}</dt>
-      <dd className="text-lg font-bold @[34rem]:text-xl">{value}</dd>
+      <dd className="whitespace-nowrap text-lg font-bold @[34rem]:text-xl">{value}</dd>
     </div>
   );
 }
