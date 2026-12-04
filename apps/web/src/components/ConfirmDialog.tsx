@@ -86,10 +86,10 @@ export function ConfirmHost() {
             </div>
           </div>
           {asked.items?.length ? (
-            // One box per stamp, centred: easier to read on a phone than a list run into the sentence (2026-12-04, user).
-            <ul className="mt-4 flex flex-col items-center gap-2">
+            // One box per stamp, all as wide as the longest and centred: easier to read on a phone than a list run into the sentence (2026-12-04, user).
+            <ul className="mx-auto mt-4 flex w-fit max-w-full flex-col gap-2">
               {asked.items.map((item) => (
-                <li key={item} className="inline-flex max-w-full items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-lg font-bold leading-snug">
+                <li key={item} className="flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-lg font-bold leading-snug">
                   <span className="shrink-0 text-brand-strong">
                     <StampIcon size={22} />
                   </span>
