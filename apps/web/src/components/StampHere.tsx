@@ -141,7 +141,8 @@ export function StampHere({
       others.length > 0 && !alreadyStamped
         ? !(await confirmDialog({
             title: t`一緒に獲得しますか？`,
-            body: t`この地点で獲得できる他のスタンプ：${others.map((o) => (i18n.locale === "ja" ? o.nameJa : (o.nameEn ?? o.nameJa))).join(i18n.locale === "ja" ? "、" : ", ")}`,
+            body: t`この地点で獲得できる他のスタンプ`,
+            items: others.map((o) => (i18n.locale === "ja" ? o.nameJa : (o.nameEn ?? o.nameJa))),
             yes: t`一緒に獲得する`,
             no: t`このスタンプだけ`,
           }))
