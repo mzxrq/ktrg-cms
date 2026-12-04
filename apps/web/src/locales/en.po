@@ -8828,7 +8828,7 @@ msgstr "What to add"
 
 #: src/components/InstallNudge.tsx:96
 msgid "追加手順"
-msgstr ";"
+msgstr "How to add"
 
 #: src/components/admin/PhotoUpload.tsx:110
 #: src/components/admin/SubtitleUpload.tsx:62
