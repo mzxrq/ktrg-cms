@@ -726,18 +726,17 @@ export function MapScreenCanvas({
       >
         {offeredLayers(routes).map((layer) => {
           const on = layers.has(layer);
-          const name = layer === "courses" ? t`コース` : layer === "mounds" ? t`経塚` : layer === "side" ? t`寄り道ルート` : groupNames[layer];
+          const name = layer === "side" ? t`寄り道ルート` : groupNames[layer];
           return (
             <button
               key={layer}
               type="button"
               aria-pressed={on}
               onClick={() => toggleLayer(layer)}
-              // A phone keeps only the courses and the mounds up here; the places and side trips are in the layers button
-              // (2026-12-04, user: the top as empty as possible).
-              className={`tap-target ${layer === "courses" || layer === "mounds" ? "flex" : "hidden wide:flex"} shrink-0 snap-start items-center gap-2 rounded-full border border-ink px-4 text-lg font-bold shadow-md ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
+              // A desktop only: a phone has them in the layers button (2026-12-04, user: the top as empty as possible).
+              className={`tap-target hidden shrink-0 wide:flex snap-start items-center gap-2 rounded-full border border-ink px-4 text-lg font-bold shadow-md ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-surface"}`}
             >
-              {layer === "courses" || layer === "mounds" || layer === "side" ? null : <PlaceGroupPicture group={layer} size={22} />}
+              {layer === "side" ? null : <PlaceGroupPicture group={layer} size={22} />}
               {name}
             </button>
           );
@@ -764,7 +763,6 @@ export function MapScreenCanvas({
           rows={[
             { key: "shade", on: shade, name: t`地形の陰影`, icon: <MountainIcon />, flip: () => setShade((on) => !on) },
             ...offeredLayers(routes)
-              .filter((layer) => layer !== "courses" && layer !== "mounds")
               .map((layer) => ({ key: layer, on: layers.has(layer), name: layer === "side" ? t`寄り道ルート` : groupNames[layer], icon: layer === "side" ? <RouteIcon /> : <PlaceGroupPicture group={layer} size={28} />, flip: () => toggleLayer(layer) })),
           ]}
         />
