@@ -15,6 +15,7 @@ import { compassPoint, OFF_ROUTE_LOCKED_M, offRouteCardShown, type CompassPoint,
 import { modelFromMapRoute } from "@/lib/navigation/input";
 import type { MapScreenRoute } from "@/lib/map-screen";
 import { courseProgress } from "@/lib/navigation/progress";
+import { walkTime } from "@/lib/rally-journey";
 import { distanceParts } from "@/lib/stamp-flow";
 import { say, useNavVoice, voiceIsOn } from "./useNavVoice";
 import { ArrivalStrip, EndPrompt, PassedPrompt } from "./NavPrompts";
@@ -341,7 +342,11 @@ export function NavigationToast() {
 
   // Where the course stands: places done, time to the next one, and what is left (only numbers that can be true).
   const progress = courseProgress(session.model, st, snap.stamped);
-  const mins = (m: number) => (m < 60 ? t`${m}分` : t`${Math.floor(m / 60)}時間${m % 60 === 0}分`);
+  // The same words as the course stats (RouteStats), so a whole hour reads 「3時間」.
+  const mins = (m: number) => {
+    const { hours, minutes } = walkTime(m);
+    return hours > 0 && minutes > 0 ? t`${hours}時間${minutes}分` : hours > 0 ? t`${hours}時間` : t`${minutes}分`;
+  };
   // The clock time of the arrival, in Japan's time like every date here. `now` ticks, so it stays true while standing still.
   const arrival = progress.toNextMin === null ? null : new Intl.DateTimeFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { hour: "numeric", minute: "2-digit", timeZone: SITE.timeZone }).format(now + progress.toNextMin * 60_000);
   const left = progress.leftM !== null && progress.leftMin !== null ? t`残り ${meters(progress.leftM)}（${mins(progress.leftMin)}）` : null;

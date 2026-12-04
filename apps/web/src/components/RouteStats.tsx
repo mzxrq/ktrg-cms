@@ -5,6 +5,7 @@ import { InfoTip } from "@/components/InfoTip";
 import { Stars } from "@/components/Stars";
 import { WalkStyleWord } from "@/components/RouteJourney";
 import { physicalStars, technicalStars } from "@/lib/grading";
+import { walkTime } from "@/lib/rally-journey";
 import type { RouteSummary } from "@/lib/content";
 import type { WalkStyle } from "@/lib/walk-style";
 
@@ -35,8 +36,7 @@ export function RouteStats({ route, compact = false, icons = false, inline = fal
     items.push({ label: t`登り`, icon: <MountainIcon />, value: t`${meters}m` });
   }
   if (route.expectedTimeMin !== null) {
-    const hours = Math.floor(route.expectedTimeMin / 60);
-    const minutes = route.expectedTimeMin % 60;
+    const { hours, minutes } = walkTime(route.expectedTimeMin);
     items.push({
       label: t`時間`,
       icon: <ClockIcon />,
