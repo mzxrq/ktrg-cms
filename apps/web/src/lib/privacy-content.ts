@@ -128,7 +128,7 @@ const en: Policy = {
     {
       heading: "About this policy",
       paragraphs: [
-        "This page explains what information the Katsuragi Shugendō Stamp Rally app collects and how it is used. Any optional questions during sign-up can be skipped.",
+        "This page explains what information the Katsuragi Shugen stamp rally app collects and how it is used. Any optional questions during sign-up can be skipped.",
       ],
     },
     {
