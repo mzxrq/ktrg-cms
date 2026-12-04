@@ -196,14 +196,14 @@ export function MapSheet({
         onKeyDown={key}
         // No grey grip line (2026-12-04, user): the worded button already says the sheet can grow. Always above the content,
         // which now starts with the name, not a photo.
-        className={`min-h-14 shrink-0 cursor-grab touch-none flex-col justify-center ${topStart || topEnd ? "items-start pl-16" : "items-center"} rounded-t-3xl pt-2 pb-1 active:cursor-grabbing ${panel ? "hidden" : "flex"}`}
+        className={`min-h-14 shrink-0 cursor-grab touch-none flex-col justify-center items-center rounded-t-3xl pt-2 pb-1 active:cursor-grabbing ${panel ? "hidden" : "flex"}`}
       >
-        <span className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1 text-base font-bold text-ink">
+        <span className={`inline-flex items-center rounded-full bg-surface py-1 text-base font-bold text-ink ${topStart || topEnd ? "gap-1.5 px-3" : "gap-2 px-4"}`}>
           {snap === "full" ? <ChevronDownIcon size={20} /> : <ChevronUpIcon size={20} />}
           {tapLabel}
         </span>
       </div>
-      {topEnd ? <div className="absolute right-3 top-1/2 z-10 flex -translate-y-1/2 gap-2">{topEnd}</div> : null}
+      {topEnd ? <div className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 gap-1">{topEnd}</div> : null}
       </div>
       {header ? <div className={`shrink-0 px-4 pb-2 ${panel ? "pr-16 pt-5" : ""}`}>{header}</div> : null}
       <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ paddingBottom: tabPx + 24 }}>
