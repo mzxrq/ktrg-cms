@@ -40,7 +40,7 @@ msgstr "(Untitled)"
 
 #: src/components/AccessList.tsx:29
 #: src/components/landing/Landing.tsx:202
-#: src/components/landing/QuickLinks.tsx:61
+#: src/components/landing/QuickLinks.tsx:72
 #: src/components/navigation/NavFarCard.tsx:37
 msgid "（外部サイトを新しいタブで開きます）"
 msgstr "(opens external site in a new tab)"
@@ -1331,7 +1331,7 @@ msgstr "Remove card"
 #: src/app/(public)/rallies/page.tsx:44
 #: src/app/(public)/sitemap/page.tsx:119
 #: src/components/admin/PageTextEditor.tsx:62
-#: src/components/landing/QuickLinks.tsx:37
+#: src/components/landing/QuickLinks.tsx:45
 #: src/components/pages/PageViews.tsx:63
 #: src/components/SiteHeader.tsx:290
 msgid "ガイド"
@@ -1404,7 +1404,7 @@ msgstr "Cancel"
 msgid "キャンプ場"
 msgstr "Campsite"
 
-#: src/components/landing/QuickLinks.tsx:27
+#: src/components/landing/QuickLinks.tsx:33
 msgid "クイックアクセス"
 msgstr "Quick access"
 
@@ -2684,7 +2684,7 @@ msgstr "You've collected every stamp!"
 
 #: src/app/(public)/sitemap/page.tsx:16
 #: src/app/(public)/sitemap/page.tsx:71
-#: src/components/landing/QuickLinks.tsx:53
+#: src/components/landing/QuickLinks.tsx:64
 #: src/components/SiteFooter.tsx:26
 #: src/components/SiteHeader.tsx:472
 msgid "すべてのページ"
@@ -3336,8 +3336,8 @@ msgstr "Preview (the video visitors see)"
 #: src/app/(public)/sitemap/page.tsx:111
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/BlogCard.tsx:23
-#: src/components/landing/QuickLinks.tsx:43
-#: src/components/landing/QuickLinks.tsx:47
+#: src/components/landing/QuickLinks.tsx:52
+#: src/components/landing/QuickLinks.tsx:57
 #: src/components/SiteHeader.tsx:104
 #: src/components/SiteHeader.tsx:422
 msgid "ブログ"
@@ -6720,7 +6720,7 @@ msgid "日本語の字幕です。もう一度送ると、置き換わります�
 msgstr "Japanese subtitles. Sending again replaces them. They are stored beside the video, so when you replace the video, send the subtitles again."
 
 #: src/components/landing/Landing.tsx:200
-#: src/components/landing/QuickLinks.tsx:59
+#: src/components/landing/QuickLinks.tsx:70
 msgid "日本遺産"
 msgstr "Japan Heritage"
 
@@ -6964,7 +6964,7 @@ msgstr "Search results"
 msgid "概要"
 msgstr "Overview"
 
-#: src/components/landing/QuickLinks.tsx:32
+#: src/components/landing/QuickLinks.tsx:39
 msgctxt "quick-access"
 msgid "概要"
 msgstr "About"
