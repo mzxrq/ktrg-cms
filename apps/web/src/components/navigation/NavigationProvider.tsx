@@ -8,6 +8,7 @@ import { fetchStatuses } from "@/lib/navigation/status-client";
 import type { AccessPoint } from "@/lib/access-points";
 import type { NavModel } from "@/lib/navigation/session";
 import { clearResume, saveResume } from "@/lib/navigation/resume";
+import { simOptions, simulatedGeo } from "@/lib/navigation/replay";
 import { fetchMyStamps } from "@/lib/stamp-client";
 import { getOutbox } from "@/lib/stamp-outbox";
 
@@ -74,6 +75,14 @@ interface NavigationApi {
 
 const NavigationContext = createContext<NavigationApi>({ session: null, start: () => {}, stop: () => {}, markStamped: () => {}, setTarget: () => {}, skipPassed: () => {}, returnToPassed: () => {}, voiceByDefault: false, chooseWalk: () => {}, signedIn: false, awake: true, setAwake: () => {}, toastPx: 0, setToastPx: () => {}, bannerPx: 0, setBannerPx: () => {}, sheetUp: false, setSheetUp: () => {} });
 
+/**
+ * A GPS that walks the course by itself (N3-1): `?navsim=1` (with `speed`, `noise`, `from`, `accuracy`) on the first page
+ * opened. Read once when this module loads in the browser, before any page changes the address; local development and
+ * Vercel Preview only, never production.
+ */
+const SIM =
+  typeof window !== "undefined" && (process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") ? simOptions(window.location.search) : null;
+
 const AWAKE_KEY = "ktrg-nav-awake";
 /** The screen stays on unless this visitor turned it off on this device (localStorage: a per-viewer convenience). */
 const awakeSaved = () => {
@@ -119,7 +128,7 @@ export function NavigationProvider({ children, signedIn, voiceByDefault = false 
     statusFrom.current = Object.fromEntries(Object.entries(stops).map(([id, info]) => [id, info.statusSpotId ?? id]));
     const c = createNavigationController({
       model,
-      geo: typeof navigator !== "undefined" ? navigator.geolocation : undefined,
+      geo: SIM && model.line.length >= 2 ? simulatedGeo(model.line, SIM) : typeof navigator !== "undefined" ? navigator.geolocation : undefined,
       doc: document,
       now: () => Date.now(),
       loadStamps: fetchMyStamps,

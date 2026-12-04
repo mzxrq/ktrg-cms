@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { buttonStyle } from "@/components/button";
 
@@ -9,9 +9,27 @@ export function MapHelp() {
   const { t } = useLingui();
   const dialog = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState(0);
-  const steps: { name: string; how: string }[] = [
+  const steps: { name: string; how: ReactNode }[] = [
     { name: t`コースを見る`, how: t`コースを選ぶと、ルートとスタンプスポットが表示されます。` },
-    { name: t`スタンプの範囲`, how: t`円はスタンプを押せるエリアです。（地図を拡大すると表示されます）\n・赤：未獲得\n・緑：獲得可能（ナビの目的地）\n・灰色の点線：獲得済み` },
+    {
+      name: t`スタンプの範囲`,
+      how: (
+        <>
+          {t`円はスタンプを押せるエリアです。（地図を拡大すると表示されます）`}
+          {/* A swatch per state instead of the colour's name; the name stays as its label for screen readers. */}
+          {[
+            { colour: t`赤`, look: "border-brand bg-brand", means: t`未獲得` },
+            { colour: t`緑`, look: "border-moss bg-moss", means: t`獲得可能（ナビの目的地）` },
+            { colour: t`灰色の点線`, look: "border-dashed border-muted bg-surface", means: t`獲得済み` },
+          ].map(({ colour, look, means }) => (
+            <span key={look} className="mt-1 flex items-center gap-2">
+              <span role="img" aria-label={colour} className={`h-5 w-8 shrink-0 border-2 ${look}`} />
+              {means}
+            </span>
+          ))}
+        </>
+      ),
+    },
     { name: t`地図の動かす`, how: t`指1本でなぞって動かします。` },
     { name: t`拡大・縮小`, how: t`指2本で画面を広げたり狭めたり縮めたりします。` },
     { name: t`地図を傾ける`, how: t`指3本で上下になぞります。` },
@@ -41,7 +59,7 @@ export function MapHelp() {
           <h2 id="map-help-title" className="mt-1 text-2xl font-bold">
             {current.name}
           </h2>
-          <p className="mt-2 min-h-[3.5rem] whitespace-pre-line text-lg leading-snug">{current.how}</p>
+          <div className="mt-2 min-h-[3.5rem] text-lg leading-snug">{current.how}</div>
           <div className="mt-4 grid grid-cols-2 gap-2">
             {step > 0 ? (
               <button type="button" onClick={() => setStep(step - 1)} className={buttonStyle("secondary", "md", "flex w-full")}>
