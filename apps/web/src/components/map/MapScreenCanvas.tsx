@@ -722,7 +722,7 @@ export function MapScreenCanvas({
         }}
         // A row that scrolls sideways under the finger: no scrollbar, the page's edges fade where there is more, and a swipe on it
         // moves the row, not the map.
-        className="map-layer-pills absolute inset-x-0 top-[calc(0.5rem+var(--top-clear))] z-[4] flex touch-pan-x snap-x scroll-pl-[4.25rem] scroll-pr-3 md:right-[12rem] wide:right-0 wide:scroll-pl-3 gap-2 overflow-x-auto overscroll-x-contain pl-[4.25rem] pr-3 pb-1 wide:pl-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)]"
+        className="map-layer-pills absolute inset-x-0 top-[calc(0.875rem+var(--top-clear))] z-[4] flex touch-pan-x snap-x scroll-pl-[5rem] scroll-pr-3 md:right-[12rem] wide:right-0 wide:scroll-pl-3 gap-2 overflow-x-auto overscroll-x-contain pl-[5rem] pr-3 pb-1 wide:pl-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)]"
       >
         {offeredLayers(routes).map((layer) => {
           const on = layers.has(layer);
@@ -755,7 +755,7 @@ export function MapScreenCanvas({
         ) : null}
       </div>
 
-      <div style={controlsTopPx > 0 ? { top: controlsTopPx } : undefined} className="absolute right-[calc(0.75rem+env(safe-area-inset-right))] top-[calc(4.5rem+var(--top-clear))] z-[4] flex flex-col gap-2">
+      <div style={controlsTopPx > 0 ? { top: controlsTopPx } : undefined} className="absolute right-[calc(0.75rem+env(safe-area-inset-right))] top-[calc(4.375rem+var(--top-clear))] z-[4] flex flex-col gap-2">
         {/* A phone: one layers button opens a sheet with the map's kind and what is on it (2026-12-04, user); a desktop keeps its pills. */}
         <MapLayersSheet
           base={settings.base}

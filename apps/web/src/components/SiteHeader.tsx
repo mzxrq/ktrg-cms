@@ -270,7 +270,8 @@ export function SiteHeader({
           ) : null}
           {/* Open: the language drop-down takes the right end of the bar, so the bar and the menu read as one piece. */}
           {/* On a tablet this corner is the menu button's (TabBar), so it stays empty. */}
-          <span className="justify-self-end md:invisible">
+          {/* On the map: as big as the map's round buttons under it, so they stand in one column. */}
+          <span className={`justify-self-end md:invisible ${onMap ? "[&_button]:size-12" : ""}`}>
             {open ? <LocaleSelect /> : sample ? <SampleNoticeButton /> : null}
           </span>
         </div>

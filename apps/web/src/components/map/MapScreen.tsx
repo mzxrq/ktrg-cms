@@ -256,8 +256,14 @@ export function MapScreen({
   // スタンプ in a course's action row: the sheet rises (if it was down) and its list of stamp places comes into view.
   const toStamps = () => {
     if (snap !== "half" && snap !== "full") setSnap("half");
-    // After MapSheet's slide (240 ms), so the list is laid out where it will stay.
-    window.setTimeout(() => document.getElementById("sheet-stamps")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    // After MapSheet's slide (240 ms), so the list is laid out where it will stay. Only the sheet's own list scrolls:
+    // scrollIntoView also scrolled the page under the map, which pushed the whole screen up.
+    window.setTimeout(() => {
+      const heading = document.getElementById("sheet-stamps");
+      const list = heading?.closest<HTMLElement>(".overflow-y-auto");
+      if (!heading || !list) return;
+      list.scrollTo({ top: list.scrollTop + heading.getBoundingClientRect().top - list.getBoundingClientRect().top, behavior: "smooth" });
+    }, 300);
   };
 
   const homeHeader = (
@@ -421,7 +427,10 @@ function MiniBar({ title, lang, route, onOpen, onClose, onStamps }: { title: str
  */
 function CourseActions({ route, onStamps, className = "" }: { route: MapScreenRoute; onStamps: () => void; className?: string }) {
   const { t } = useLingui();
-  const chip = buttonStyle("secondary", "sm", "inline-flex min-w-0 px-2");
+  // One line each, small text (2026-12-04, user: never two lines). ナビ開始 is ink, not brand red: white on the red is only
+  // allowed as large bold text (contrast.test.ts), which does not fit a third of a phone's width.
+  const small = "inline-flex min-w-0 gap-1.5 whitespace-nowrap px-2 [&_svg]:size-6";
+  const chip = buttonStyle("secondary", "sm", small);
   return (
     // Equal widths; with no navigation to start (no checked stamp place yet) the other two share the row.
     <div className={`flex gap-2 [&>*]:flex-1 [&>*]:basis-0 ${className}`}>
@@ -429,7 +438,7 @@ function CourseActions({ route, onStamps, className = "" }: { route: MapScreenRo
         <ExternalIcon />
         {t`詳細`}
       </Link>
-      {route.status === "ready" ? <NavigationStart route={route} more={null} compact={buttonStyle("action", "sm", "inline-flex min-w-0 px-2")} /> : null}
+      {route.status === "ready" ? <NavigationStart route={route} more={null} compact={buttonStyle("primary", "sm", `${small} [&_path]:fill-current`)} /> : null}
       <button type="button" onClick={onStamps} className={chip}>
         <StampIcon />
         {t`スタンプ`}

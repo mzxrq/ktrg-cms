@@ -24,7 +24,7 @@ import { NavFarCard } from "./NavFarCard";
 import { NavTargetPicker } from "./NavTargetPicker";
 import { useNavigation, type NavStopInfo } from "./NavigationProvider";
 import { buttonStyle } from "@/components/button";
-import { ArrowUpIcon, CloseIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
+import { CloseIcon, PlayIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
 
 // The navigation toast: a small card floating at the bottom of the screen while a navigation runs, on every tab (on a
 // phone just above the tab bar and the phone's own bar, on a wider screen at the bottom right). Two lines: which way and
@@ -124,7 +124,7 @@ export function NavigationStart({ route, more, compact }: { route: MapScreenRout
   if (compact !== undefined) {
     return (
       <button type="button" className={compact} disabled={starting} onClick={go}>
-        <ArrowUpIcon size={20} />
+        <PlayIcon />
         {t`ナビ開始`}
       </button>
     );
