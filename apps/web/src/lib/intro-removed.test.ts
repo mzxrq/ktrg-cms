@@ -26,9 +26,10 @@ test("the install steps are drawn only after the visitor asks", () => {
 
 // Review finding: the bar must not sit over the stamp button, the outbox or the navigation toast, and the first photo must be
 // as tall in English as in Japanese (the line wraps to four lines in English and the language buttons would sit on it).
+// 2026-12-04 (user): the home banner is short, a third of a phone screen and 27rem on a desktop, still one height in every language.
 test("the hero is as tall in every language when it is the journey's first screen", () => {
   const hero = readFileSync(join(src, "components", "landing", "LandingHero.tsx"), "utf8");
-  expect(hero).toMatch(/bare\s*\?\s*"h-\[min\(78svh,44rem\)\]/);
+  expect(hero).toMatch(/bare\s*\?\s*"h-80 @\[42rem\]:h-\[27rem\]"/);
 });
 
 // 2026-11-12, real iPhone on its side (about 390 px tall): the sticky stage is one screen tall, so the story words were cut
@@ -52,7 +53,20 @@ test("the home page's logo bar is not shown just because the visitor scrolled", 
 // 2026-11-12, real iPhone: in Japanese the vertical line is tall, so the logo under it sank onto the "スクロール" cue. The first
 // photo keeps the cue's zone free, so the line and the logo are centred above it. 2026-11-17: the line sits 1.5rem lower on a phone
 // (more room above it, the cue's zone unchanged) so it keeps clear of the language drop-down.
-test("the first photo keeps room for the scroll cue under the logo", () => {
+// 2026-12-04 (user): the banner is short and the quick access links follow it, so there is no scroll cue any more; the words
+// still start below the language drop-down on a phone, and the line is set across (a vertical one does not fit the height).
+// 2026-12-04 (user): the phone bar's small logo is hidden over the banner's big white one, and the quick access links go where asked.
+test("the home banner hides the bar's logo and carries the quick access links", () => {
   const hero = readFileSync(join(src, "components", "landing", "LandingHero.tsx"), "utf8");
-  expect(hero).toMatch(/bare \? "pb-\[calc\(9\.5rem\+env\(safe-area-inset-bottom\)\)\] md:pb-24 pt-\[4\.5rem\] md:pt-6"/);
+  expect(hero).toMatch(/data-hero-logo=\{bare \? "" : undefined\}/);
+  expect(readFileSync(join(src, "app", "globals.css"), "utf8")).toMatch(/body:has\(\[data-hero-logo\]\) \.site-header-bar a\[href="\/"\] \{\s*visibility: hidden;/);
+  const quick = readFileSync(join(src, "components", "landing", "QuickLinks.tsx"), "utf8");
+  for (const href of ['href="#story-title"', 'hasBlog ? (\n            <a href="#blog"', '<Link href="/blog"', 'href="/guide"', 'href="/sitemap"', "href={JAPAN_HERITAGE_URL}"]) expect(quick).toContain(href);
+});
+
+test("the short banner has no scroll cue and keeps its words clear of the language drop-down", () => {
+  const hero = readFileSync(join(src, "components", "landing", "LandingHero.tsx"), "utf8");
+  expect(hero).not.toMatch(/ScrollCue/);
+  expect(hero).toMatch(/bare \? "pb-4 pt-16 @\[42rem\]:pt-6"/);
+  expect(hero).toMatch(/title \|\| bare \? "" : "tall:block/);
 });

@@ -21,7 +21,7 @@ export default async function PageTextList() {
   const names: Record<PageKey, { name: string; hint: string }> = {
     home: { name: i18n._(msg`ホーム`), hint: i18n._(msg`トップページの見出しと説明。`) },
     faq: { name: i18n._(msg`よくあるご質問`), hint: i18n._(msg`質問と回答の一覧。`) },
-    guide: { name: i18n._(msg`遊び方`), hint: i18n._(msg`導入文と利用手順`) },
+    guide: { name: i18n._(msg`ガイド`), hint: i18n._(msg`導入文と利用手順`) },
     terms: { name: i18n._(msg`利用規約`), hint: i18n._(msg`法的な文書。管理者のみ編集許可。`) },
     privacy: { name: i18n._(msg`プライバシーポリシー`), hint: i18n._(msg`法的な文書。管理者のみ編集許可。`) },
   };

@@ -33,7 +33,8 @@ export default async function StoryPage() {
     <StoryMotion className="@container">
       <ScrollProgress />
       <div className="@[42rem]:mx-[calc((100%-100vw+var(--rail))/2)]">
-        <header data-ground className="story-ground-surface @container relative isolate flex flex-col gap-8 overflow-hidden -mt-3 px-5 pb-16 pt-9 md:mt-0 md:pt-6 @[42rem]:px-10 @[42rem]:pb-24">
+        {/* data-landing-top: the layout drops its desktop top padding, so the coloured header starts at the top edge (2026-12-04). */}
+        <header data-ground data-landing-top="" className="story-ground-surface @container relative isolate flex flex-col gap-8 overflow-hidden -mt-3 px-5 pb-16 pt-9 md:mt-0 md:pt-6 @[42rem]:px-10 @[42rem]:pb-24">
           {/* -mt-3: on a phone the bar leaves a 12 px strip of page colour under it; the ground now starts right at the bar. */}
           <KuzuVine />
           <div className="mx-auto flex w-full max-w-5xl flex-col gap-10">

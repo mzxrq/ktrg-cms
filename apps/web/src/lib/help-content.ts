@@ -28,7 +28,7 @@ export interface Help {
 }
 
 const ja: Help = {
-  guideTitle: "遊び方",
+  guideTitle: "ガイド",
   guideIntro: "歩いた場所で、スタンプを集めていくアプリです。むずかしい操作はありません。",
   steps: [
     { title: "コースをえらぶ", text: "「コース」から、歩きたいコースをえらびます。地図で、道とスタンプの場所が見られます。" },
@@ -93,7 +93,7 @@ const ja: Help = {
 };
 
 const en: Help = {
-  guideTitle: "How to play",
+  guideTitle: "Guides",
   guideIntro: "Collect stamps as you walk. There is nothing complicated to learn.",
   steps: [
     { title: "Choose a course", text: "Pick the course you want to walk under Courses. The map shows the path and the stamp places." },

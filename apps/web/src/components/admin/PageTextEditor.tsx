@@ -59,7 +59,7 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
 
   useUnsavedGuard(dirty);
 
-  const names: Record<PageKey, string> = { home: t`ホーム`, faq: t`よくあるご質問`, guide: t`遊び方`, terms: t`利用規約`, privacy: t`プライバシーポリシー` };
+  const names: Record<PageKey, string> = { home: t`ホーム`, faq: t`よくあるご質問`, guide: t`ガイド`, terms: t`利用規約`, privacy: t`プライバシーポリシー` };
   const langs: { lang: Lang; name: string }[] = [
     { lang: "ja", name: t`日本語` },
     { lang: "en", name: "English" },
@@ -114,7 +114,7 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
       <div className="rounded-2xl bg-surface p-4 text-base leading-7">
         <p className="font-bold">{t`書き方`}</p>
         <ul className="list-disc pl-6">
-          <li>{t`見出しは、よくあるご質問では質問、遊び方では手順の名前になります。その下に、本文を書きます。`}</li>
+          <li>{t`見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。`}</li>
           {pageKey === "guide" ? <li>{t`線から下は、いちばん下の注意書きになります。`}</li> : null}
           {pageKey === "terms" || pageKey === "privacy" ? <li>{t`書きかえると、「案です」の表示や更新日の表示は出なくなります。日付などは、本文に書いてください。`}</li> : null}
           <li>{t`題と本文の両方を空にして保存すると、もとの文章に戻ります。`}</li>
