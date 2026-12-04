@@ -765,7 +765,7 @@ export function MapScreenCanvas({
             { key: "shade", on: shade, name: t`地形の陰影`, icon: <MountainIcon />, flip: () => setShade((on) => !on) },
             ...offeredLayers(routes)
               .filter((layer) => layer !== "courses" && layer !== "mounds")
-              .map((layer) => ({ key: layer, on: layers.has(layer), name: layer === "side" ? t`寄り道ルート` : groupNames[layer], icon: layer === "side" ? <RouteIcon /> : <PlaceGroupPicture group={layer} size={36} />, flip: () => toggleLayer(layer) })),
+              .map((layer) => ({ key: layer, on: layers.has(layer), name: layer === "side" ? t`寄り道ルート` : groupNames[layer], icon: layer === "side" ? <RouteIcon /> : <PlaceGroupPicture group={layer} size={28} />, flip: () => toggleLayer(layer) })),
           ]}
         />
         {(["in", "out"] as const).map((sign) => (

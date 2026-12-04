@@ -40,7 +40,8 @@ export function MapLayersSheet({ base, adminBase, onBase, rows }: { base: BaseLa
   const names: Record<(typeof VISITOR_BASES)[number], string> = { pale: t`淡色`, std: t`標準`, photo: t`写真`, large: t`大きい文字`, paleShade: t`淡色地図+陰影` };
   // The site's own choice first, marked, so a visitor can always go back to it.
   const bases = [...VISITOR_BASES].sort((a, b) => Number(b === adminBase) - Number(a === adminBase));
-  const tileClass = (on: boolean) => `relative block size-20 overflow-hidden rounded-xl ${on ? "ring-[3px] ring-ink ring-offset-2 ring-offset-paper" : "ring-1 ring-line"}`;
+  // On: a 2 px outline in the deeper brand red (brand-strong: 3:1 on the page, contrast.test.ts) and a bold name; off: a hairline.
+  const tileClass = (on: boolean, size: string) => `relative block ${size} overflow-hidden rounded-xl ${on ? "ring-2 ring-brand-strong" : "ring-1 ring-line"}`;
 
   return (
     <>
@@ -73,13 +74,13 @@ export function MapLayersSheet({ base, adminBase, onBase, rows }: { base: BaseLa
           <ul className="flex gap-4 overflow-x-auto px-5 pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {bases.map((b) => (
               <li key={b} className="shrink-0">
-                <button type="button" aria-pressed={b === base} onClick={() => onBase(b)} className="flex w-24 flex-col items-center gap-2 p-1 text-center">
-                  <span className={tileClass(b === base)}>
+                <button type="button" aria-pressed={b === base} onClick={() => onBase(b)} className="flex w-24 flex-col items-center gap-1.5 py-1 text-center">
+                  <span className={tileClass(b === base, "size-16")}>
                     {THUMB[b].map((src, i) => (
                       // eslint-disable-next-line @next/next/no-img-element -- a 256 px GSI tile, shown as it is; nothing to optimise
                       <img key={src} src={src} alt="" loading="lazy" className={`absolute inset-0 size-full object-cover ${i > 0 ? "mix-blend-multiply" : ""}`} />
                     ))}
-                    {b === "large" ? <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-serif text-4xl font-bold text-ink [text-shadow:0_0_6px_#fff]">字</span> : null}
+                    {b === "large" ? <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-serif text-3xl font-bold text-ink [text-shadow:0_0_6px_#fff]">字</span> : null}
                   </span>
                   <span className={`text-base leading-tight ${b === base ? "font-bold" : ""}`}>{names[b]}</span>
                   {b === adminBase ? <span className="text-base leading-none text-muted">{t`おすすめ`}</span> : null}
@@ -90,11 +91,11 @@ export function MapLayersSheet({ base, adminBase, onBase, rows }: { base: BaseLa
 
           <h2 className="border-t border-line/40 px-5 pb-2 pt-4 text-xl font-bold">{t`地図の詳細`}</h2>
           {/* What on it: a grid of tiles, each on or off. */}
-          <ul className="grid grid-cols-3 gap-x-2 gap-y-4 px-4">
+          <ul className="grid grid-cols-4 gap-x-1 gap-y-3 px-3">
             {rows.map((row) => (
               <li key={row.key}>
-                <button type="button" role="switch" aria-checked={row.on} onClick={row.flip} className="flex w-full flex-col items-center gap-2 p-1 text-center">
-                  <span className={`${tileClass(row.on)} flex items-center justify-center bg-surface [&_svg]:size-9`}>{row.icon}</span>
+                <button type="button" role="switch" aria-checked={row.on} onClick={row.flip} className="flex w-full flex-col items-center gap-1.5 py-1 text-center">
+                  <span className={`${tileClass(row.on, "size-14")} flex items-center justify-center bg-surface [&_svg]:size-7`}>{row.icon}</span>
                   <span className={`text-base leading-tight ${row.on ? "font-bold" : ""}`}>{row.name}</span>
                 </button>
               </li>
