@@ -40,6 +40,8 @@ const spotColumns = {
   ownRadiusM: sql<number | null>`case when ${usesStampFrom} and (not ${spots.detached} or ${spots.status} <> 'closed') then ${spots.radiusM} end`.mapWith(Number),
   // Its home course is admin-only: only an admin may stamp it (a test course on the live site, 2026-12-03, user).
   adminOnly: sql<boolean>`coalesce((select ${routes.adminOnly} from ${routes} where ${routes.id} = ${spots.routeId}), false)`.mapWith(Boolean),
+  // Its home course is published itself (2026-12-07): a place on a 下書き course cannot be stamped by anyone.
+  routePublished: sql<boolean>`coalesce((select ${routes.published} from ${routes} where ${routes.id} = ${spots.routeId}), false)`.mapWith(Boolean),
 };
 
 const nameJa = alias(spotTranslations, "name_ja");

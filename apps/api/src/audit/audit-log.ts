@@ -42,6 +42,9 @@ export const AUDIT_ACTIONS = {
   "route.update": "route",
   "route.delete": "route",
   "route.reorder": "route",
+  /** The course's own 公開する / 公開をやめる. */
+  "route.publish": "route",
+  "route.unpublish": "route",
   /** Admin content: stamp places. A reorder is recorded against the route it happened in. */
   "spot.create": "spot",
   "spot.update": "spot",

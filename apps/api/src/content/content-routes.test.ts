@@ -56,6 +56,8 @@ describe("admin routes need an admin", () => {
     ["POST", "/admin/routes", { nameJa: "x" }],
     ["PUT", "/admin/routes/order", { ids: [] }],
     ["PATCH", `/admin/routes/${someId}`, { updatedAt: new Date().toISOString() }],
+    ["POST", `/admin/routes/${someId}/publish`, { updatedAt: new Date().toISOString() }],
+    ["POST", `/admin/routes/${someId}/unpublish`, { updatedAt: new Date().toISOString() }],
     ["DELETE", `/admin/routes/${someId}`],
     ["POST", `/admin/routes/${someId}/spots`, { nameJa: "x" }],
     ["PUT", `/admin/routes/${someId}/spots/order`, { ids: [] }],
@@ -89,15 +91,91 @@ describe("admin routes need an admin", () => {
   });
 });
 
-describe("an admin edits a route and its places", () => {
-  async function created() {
-    const s = setup();
-    const cookie = await s.login(admin);
-    const res = await s.call("POST", "/admin/routes", { cookie, body: { nameJa: "甲山から孝子越え", prefecture: "wakayama" } });
-    expect(res.status).toBe(201);
-    const route = ((await res.json()) as Json).route as Json;
-    return { ...s, cookie, route };
+/**
+ * A new course made by an admin. `published` (the default) does its own 公開する straight in the store, as most tests are
+ * about what comes after; the 公開する endpoint itself, with its checks, is tested in "a course's own 公開する".
+ */
+async function createdCourse(published = true) {
+  const s = setup();
+  const cookie = await s.login(admin);
+  const res = await s.call("POST", "/admin/routes", { cookie, body: { nameJa: "甲山から孝子越え", prefecture: "wakayama" } });
+  expect(res.status).toBe(201);
+  let route = ((await res.json()) as Json).route as Json;
+  if (published) {
+    expect(await s.mem.store.setRoutePublished(admin.id, route.id, new Date(route.updatedAt), true)).toMatchObject({ published: true });
+    route = ((await (await s.call("GET", `/admin/routes/${route.id}`, { cookie })).json()) as Json).route as Json;
   }
+  return { ...s, cookie, route };
+}
+
+describe("a course's own 公開する", () => {
+  /** A 下書き course with one published, checked stamp place on it. */
+  async function draftWithPlace() {
+    const s = await createdCourse(false);
+    const made = await s.call("POST", `/admin/routes/${s.route.id}/spots`, { cookie: s.cookie, body: { nameJa: "虎島の経塚", lat: 34.3, lng: 135.1 } });
+    const spot = ((await made.json()) as Json).spot as Json;
+    expect((await s.call("POST", `/admin/spots/${spot.id}/publish`, { cookie: s.cookie })).status).toBe(200);
+    return { ...s, spot };
+  }
+  const ready = { descriptionJa: "海から山へ。", geometry: LINE, lineVerified: true, lineSource: "公式サイト" };
+
+  test("a new course starts as a draft, listed as 準備中, and none of its places reach visitors, published or not", async () => {
+    const { call, route, spot } = await draftWithPlace();
+    expect(route.published).toBe(false);
+    const detail = (await (await call("GET", `/routes/${route.id}`)).json()) as Json;
+    expect([detail.route.status, detail.spots, detail.points]).toEqual(["soon", [], []]);
+    expect(((await (await call("GET", "/routes")).json()) as Json).routes.map((r: Json) => [r.id, r.status])).toEqual([[route.id, "soon"]]);
+    expect((await call("GET", `/spots/${spot.id}`)).status).toBe(404);
+    expect(((await (await call("GET", "/spots/status")).json()) as Json).spots).toEqual([]);
+  });
+
+  test("公開する refuses a course that misses a required item, and changes nothing", async () => {
+    const { call, cookie, route, audit } = await draftWithPlace();
+    const res = await call("POST", `/admin/routes/${route.id}/publish`, { cookie, body: { updatedAt: route.updatedAt } });
+    expect([res.status, ((await res.json()) as Json).error]).toEqual([409, "route_not_ready"]);
+    expect(audit.rows.map((r) => r.action)).not.toContain("route.publish");
+    // A checked line, a description, but no published stamp place: still not ready.
+    const bare = await createdCourse(false);
+    const saved = ((await (await bare.call("PATCH", `/admin/routes/${bare.route.id}`, { cookie: bare.cookie, body: { updatedAt: bare.route.updatedAt, ...ready } })).json()) as Json).route as Json;
+    const none = await bare.call("POST", `/admin/routes/${bare.route.id}/publish`, { cookie: bare.cookie, body: { updatedAt: saved.updatedAt } });
+    expect([none.status, ((await none.json()) as Json).error]).toEqual([409, "route_not_ready"]);
+  });
+
+  test("公開する takes only the saved version the editor saw, then visitors get the course; 公開をやめる takes it back", async () => {
+    const { call, cookie, route, spot, audit } = await draftWithPlace();
+    const saved = ((await (await call("PATCH", `/admin/routes/${route.id}`, { cookie, body: { updatedAt: route.updatedAt, ...ready } })).json()) as Json).route as Json;
+    // The version before the save is stale: a conflict, not a publish.
+    const stale = await call("POST", `/admin/routes/${route.id}/publish`, { cookie, body: { updatedAt: route.updatedAt } });
+    expect([stale.status, ((await stale.json()) as Json).error]).toEqual([409, "conflict"]);
+
+    const done = await call("POST", `/admin/routes/${route.id}/publish`, { cookie, body: { updatedAt: saved.updatedAt } });
+    expect(done.status).toBe(200);
+    const published = ((await done.json()) as Json).route as Json;
+    expect(published.published).toBe(true);
+    const detail = (await (await call("GET", `/routes/${route.id}`)).json()) as Json;
+    expect([detail.route.status, detail.spots.map((s: Json) => s.id)]).toEqual(["ready", [spot.id]]);
+    expect((await call("GET", `/spots/${spot.id}`)).status).toBe(200);
+
+    const back = await call("POST", `/admin/routes/${route.id}/unpublish`, { cookie, body: { updatedAt: published.updatedAt } });
+    expect([back.status, (((await back.json()) as Json).route as Json).published]).toEqual([200, false]);
+    expect((await call("GET", `/spots/${spot.id}`)).status).toBe(404);
+    expect((((await (await call("GET", `/routes/${route.id}`)).json()) as Json).route as Json).status).toBe("soon");
+    expect(audit.rows.filter((r) => r.action.startsWith("route.") && r.action.endsWith("publish")).map((r) => [r.action, r.targetId])).toEqual([
+      ["route.publish", route.id],
+      ["route.unpublish", route.id],
+    ]);
+  });
+
+  test("an unknown course is 404 for both", async () => {
+    const { call, cookie } = await createdCourse(false);
+    const body = { updatedAt: new Date().toISOString() };
+    expect((await call("POST", `/admin/routes/${crypto.randomUUID()}/publish`, { cookie, body })).status).toBe(404);
+    expect((await call("POST", `/admin/routes/${crypto.randomUUID()}/unpublish`, { cookie, body })).status).toBe(404);
+  });
+});
+
+describe("an admin edits a route and its places", () => {
+  const created = () => createdCourse();
 
   test("other languages: saved per field, trimmed, cleared with null, English untouched, never shown to visitors", async () => {
     const { call, cookie, route } = await created();
@@ -382,7 +460,8 @@ describe("an admin edits a route and its places", () => {
   test("changes are audited with the admin's id", async () => {
     const { call, cookie, route, audit } = await created();
     await call("PATCH", `/admin/routes/${route.id}`, { cookie, body: { updatedAt: route.updatedAt, nameEn: "x" } });
-    expect(audit.rows.map((r) => [r.action, r.actorUserId])).toEqual([["route.create", admin.id], ["route.update", admin.id]]);
+    // route.publish: createdCourse publishes the test course, and that is audited like any change.
+    expect(audit.rows.map((r) => [r.action, r.actorUserId])).toEqual([["route.create", admin.id], ["route.publish", admin.id], ["route.update", admin.id]]);
   });
 });
 
@@ -428,6 +507,7 @@ describe("what visitors read", () => {
     const { call, login, mem } = setup();
     const cookie = await login(admin);
     const route = (((await (await call("POST", "/admin/routes", { cookie, body: { nameJa: "R" } })).json()) as Json).route) as Json;
+    await mem.store.setRoutePublished(admin.id, route.id, new Date(route.updatedAt), true); // the course's own 公開する
     const spot = (((await (await call("POST", `/admin/routes/${route.id}/spots`, { cookie, body: { nameJa: "S", lat: 34.3, lng: 135.1 } })).json()) as Json).spot) as Json;
     // Force a published, unchecked place straight into the store to prove the public view filters on its own.
     const published = await mem.store.setPublished(admin.id, spot.id, true);
@@ -495,6 +575,8 @@ describe("an admin-only course (a test course on the live site)", () => {
     const open = await make("ふつうのコース");
     const hidden = await s.call("PATCH", `/admin/routes/${route.id}`, { cookie, body: { updatedAt: route.updatedAt, adminOnly: true } });
     expect(hidden.status).toBe(200);
+    // Published itself, so only admin-only hides it (a 下書き course is hidden from admins too).
+    await s.mem.store.setRoutePublished(admin.id, route.id, new Date((((await hidden.json()) as Json).route as Json).updatedAt), true);
     let spot = ((await (await s.call("POST", `/admin/routes/${route.id}/spots`, { cookie, body: { nameJa: "試しの経塚", lat: 34.3, lng: 135.1 } })).json()) as Json).spot as Json;
     spot = ((await (await s.call("PATCH", `/admin/spots/${spot.id}`, { cookie, body: { updatedAt: spot.updatedAt, positionVerified: true, positionSource: "テスト", permissionConfirmed: true } })).json()) as Json).spot as Json;
     expect((await s.call("POST", `/admin/spots/${spot.id}/publish`, { cookie })).status).toBe(200);

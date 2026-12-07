@@ -222,7 +222,8 @@ function toPublicRoute(r: RouteRow, publishedSpotCount: number, withLine: boolea
     photoFocusY: r.photoFocusY,
     sortOrder: r.sortOrder,
     adminOnly: r.adminOnly,
-    status: publishedSpotCount > 0 ? "ready" : "soon",
+    // A course is open only once it is published itself and has a published stamp place (2026-12-07).
+    status: r.published && publishedSpotCount > 0 ? "ready" : "soon",
     publishedSpotCount,
     sketch: shown ? sketchOf(shown) : null,
     line: withLine && shown ? plainLine(shown) : null,
@@ -336,8 +337,16 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
   // `publicRoutesTtlMs`, so a change shows up there after at most that long; precompute sketch/bounds columns if it must be instant.
   let routesCache: { at: number; value: Promise<PublicRoute[]> } | null = null;
   // The status poll reads every published place, so it shares the same short per-process cache.
+  /**
+   * The courses whose places the public never sees: every unpublished one (下書き, for everyone: admins check a draft in the
+   * editor) and, unless an admin asks (`preview`), the admin-only ones. A place whose home course is one of them is hidden.
+   */
+  const hiddenRoutes = async (preview = false): Promise<Set<string>> => {
+    const [drafts, adminOnly] = await Promise.all([store.draftRouteIds(), preview ? new Set<string>() : store.adminOnlyRouteIds()]);
+    return new Set([...drafts, ...adminOnly]);
+  };
   const listStatuses = async (preview = false) => {
-    const hidden = preview ? new Set<string>() : await store.adminOnlyRouteIds();
+    const hidden = await hiddenRoutes(preview);
     return store.listPublishedSpots().then((rows) =>
       rows.filter((s) => !hidden.has(s.routeId)).map((s) => ({ id: s.id, status: s.status, statusNoteJa: s.statusNoteJa, statusNoteEn: s.statusNoteEn, statusUpdatedAt: s.statusUpdatedAt })),
     );
@@ -640,6 +649,33 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       return r ? ok(r) : bad("not_found");
     },
 
+    /**
+     * The course's own 公開する. The editor's four required checks are checked again here (コース名（日本語）, 説明文（日本語）,
+     * a checked line, a published stamp place on it), and only the version the editor saw (`expected`) goes live.
+     */
+    async publishRoute(actor: string, id: string, expected: string): Promise<Result<RouteRow>> {
+      const found = await store.getRoute(id);
+      if (!found) return bad("not_found");
+      const r = found.route;
+      // A place lent by another hidden course does not open this one; this course's own places count while it is a draft.
+      const hidden = await hiddenRoutes();
+      const stampPlace = withShared(found.spots, found.shared).some((s) => s.published && s.stampable && s.status !== "info" && (s.routeId === id || !hidden.has(s.routeId)));
+      const filled = (v: string | null) => (v ?? "").trim() !== "";
+      if (!filled(r.nameJa) || !filled(r.descriptionJa) || !r.geometry || !r.lineVerified || !stampPlace) return bad("route_not_ready");
+      const row = await store.setRoutePublished(actor, id, date(expected), true);
+      if (row === null) return bad("not_found");
+      if (row === "conflict") return bad("conflict");
+      return ok(row);
+    },
+
+    /** 公開をやめる: the course goes back to 準備中 and its places leave the site with it (they keep their own 公開). */
+    async unpublishRoute(actor: string, id: string, expected: string): Promise<Result<RouteRow>> {
+      const row = await store.setRoutePublished(actor, id, date(expected), false);
+      if (row === null) return bad("not_found");
+      if (row === "conflict") return bad("conflict");
+      return ok(row);
+    },
+
     /** The latest 50 things done to a route or its places: what, when, and by whom (an account id). */
     routeHistory: (routeId: string) => store.routeHistory(routeId, 50),
     videoHistory: (routeId: string) => store.videoHistory(routeId, 20),
@@ -672,6 +708,8 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
     // ---- public --------------------------------------------------------------------------
     /** The admin-only courses: everything public leaves them (and the places whose home course they are) out. */
     adminOnlyRouteIds: () => store.adminOnlyRouteIds(),
+    /** Every course whose places are hidden from the public (see hiddenRoutes); rallies leave them out too. */
+    hiddenRouteIds: (preview = false) => hiddenRoutes(preview),
 
     /**
      * All routes, ready or coming soon, in walking order. Admin-only courses only with `preview` (an admin asking); that
@@ -694,15 +732,16 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
     async publicRoute(id: string, preview = false): Promise<{ route: PublicRoute; spots: PublicSpot[]; points: PublicSpot[] } | null> {
       const found = await store.getRoute(id);
       if (!found || (found.route.adminOnly && !preview)) return null;
-      // A place lent by an admin-only course stays hidden on this one too (read only when the course borrows places).
-      const hidden = !preview && found.shared.length > 0 ? await store.adminOnlyRouteIds() : new Set<string>();
+      // A place lent by a hidden course (admin-only or 下書き) stays hidden on this one too (read only when the course borrows places).
+      const hidden = found.shared.length > 0 ? await hiddenRoutes(preview) : new Set<string>();
       const published = withShared(found.spots, found.shared).filter((s) => s.published && !hidden.has(s.routeId));
       const stamps = published.filter((s) => s.stampable);
       const points = published.filter((s) => !s.stampable);
       // A side trip is shown only once the place it leads to is published, like the place itself.
       const byId = new Map(found.spots.map((s) => [s.id, s]));
       const pub = (s: SpotRow) => toPublicSpot(s, s.stampSpotId ? byId.get(s.stampSpotId) : null, stampedAt(s.id, found.spots));
-      const ready = stamps.filter((s) => s.status !== "info").length;
+      // A 下書き course is 準備中 whatever its places are: none of them is public yet.
+      const ready = found.route.published ? stamps.filter((s) => s.status !== "info").length : 0;
       // A 準備中 course shows only its name, numbers, photo and line: none of its waypoints yet (CLAUDE.md).
       return { route: toPublicRoute(found.route, ready, true, new Set(published.map((s) => s.id))), spots: ready > 0 ? stamps.map(pub) : [], points: ready > 0 ? points.map(pub) : [] };
     },
@@ -724,7 +763,7 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
     async publicSpot(id: string, preview = false): Promise<PublicSpot | null> {
       const s = await store.getSpot(id);
       if (!s || !s.published) return null;
-      if (!preview && (await store.adminOnlyRouteIds()).has(s.routeId)) return null;
+      if ((await hiddenRoutes(preview)).has(s.routeId)) return null;
       const from = s.stampSpotId ? await store.getSpot(s.stampSpotId) : null;
       // Only a waypoint can have places stamped at it; one more read for those (same course, see stampFromOk).
       const course = s.stampSpotId ? null : await store.getRoute(s.routeId);

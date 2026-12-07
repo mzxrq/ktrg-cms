@@ -969,6 +969,54 @@ describe.skipIf(!url)("seed on real PostgreSQL", () => {
     });
   });
 
+  test("a course's own 公開する: drafts listed, only the version seen is published (audited), the stamp checks see it", async () => {
+    await inRollback(async (tx) => {
+      await seed(tx);
+      const content = createDrizzleContentStore(tx as unknown as typeof db);
+      const stampStore = createDrizzleStampStore(tx as unknown as typeof db);
+      const ADMIN = (await tx.insert(users).values({ role: "admin" }).returning({ id: users.id }))[0]!.id;
+      const all = await tx.select().from(routes).orderBy(asc(routes.sortOrder));
+      const route = all[0]!;
+      const [place] = await tx.select().from(spots).where(eq(spots.routeId, route.id)).limit(1);
+      // A seeded course starts as a draft, like a new one.
+      expect(await content.draftRouteIds()).toEqual(new Set(all.map((r) => r.id)));
+      expect(await stampStore.findSpot(place!.id)).toMatchObject({ routePublished: false });
+
+      expect(await content.setRoutePublished(ADMIN, route.id, new Date(route.updatedAt.getTime() - 1000), true)).toBe("conflict");
+      expect(await content.setRoutePublished(ADMIN, randomUUID(), route.updatedAt, true)).toBeNull();
+      const published = await content.setRoutePublished(ADMIN, route.id, route.updatedAt, true);
+      expect(published).toMatchObject({ id: route.id, published: true });
+      expect((await content.draftRouteIds()).has(route.id)).toBe(false);
+      expect(await stampStore.findSpot(place!.id)).toMatchObject({ routePublished: true });
+      const audited = await tx.select({ action: auditLog.action }).from(auditLog).where(eq(auditLog.targetId, route.id));
+      expect(audited.map((a) => a.action)).toContain("route.publish");
+      // The editor's next save needs the new time: the old one is now a conflict.
+      expect(await content.setRoutePublished(ADMIN, route.id, route.updatedAt, false)).toBe("conflict");
+    });
+  });
+
+  test("the migration's rule publishes exactly the courses that are ready today (as listRoutes counts them)", async () => {
+    await inRollback(async (tx) => {
+      await seed(tx);
+      const content = createDrizzleContentStore(tx as unknown as typeof db);
+      const [first, second] = await tx.select().from(routes).orderBy(asc(routes.sortOrder)).limit(2);
+      // One course with a published stamp place, one whose only published place is info-only: only the first is ready.
+      const [a] = await tx.select().from(spots).where(eq(spots.routeId, first!.id)).limit(1);
+      const [b] = await tx.select().from(spots).where(eq(spots.routeId, second!.id)).limit(1);
+      await tx.update(spots).set({ lat: 34.3, lng: 135.1, positionVerified: true, permissionConfirmed: true, published: true }).where(eq(spots.id, a!.id));
+      await tx.update(spots).set({ lat: 34.3, lng: 135.1, positionVerified: true, permissionConfirmed: true, published: true, status: "info" }).where(eq(spots.id, b!.id));
+      await tx.update(routes).set({ published: false });
+      // The UPDATE of drizzle/0087, written out here (no raw SQL in the code).
+      await tx.execute(sql`UPDATE "routes" SET "published" = true WHERE EXISTS (
+        SELECT 1 FROM "route_spots" rs JOIN "spots" s ON s."id" = rs."spot_id"
+        WHERE rs."route_id" = "routes"."id" AND s."published" AND s."stampable" AND s."status" <> 'info')`);
+      const ready = (await content.listRoutes()).filter((r) => r.publishedSpotCount > 0).map((r) => r.id);
+      const published = (await tx.select({ id: routes.id }).from(routes).where(eq(routes.published, true))).map((r) => r.id);
+      expect(published).toEqual([first!.id]);
+      expect(published.sort()).toEqual(ready.sort());
+    });
+  });
+
   test("stamp store: one stamp per visitor and place, finishes saved in the same step, revoke hides it and is audited", async () => {
     await inRollback(async (tx) => {
       await seed(tx);

@@ -129,6 +129,9 @@ export const routes = pgTable(
     // A course for testing on the live site: only admins see it, walk it and stamp on it; to everyone else it and the
     // places whose home course it is do not exist (2026-12-03, user).
     adminOnly: boolean("admin_only").notNull().default(false),
+    // The course's own 公開する (2026-12-07, user). Until it is set the course is listed as 準備中 by its name only and its
+    // waypoints are hidden everywhere, even when they are published themselves. A new course starts unpublished.
+    published: boolean("published").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

@@ -100,7 +100,9 @@ describe("which names give readings", () => {
     const audit = createMemoryAuditWriter();
     const { store: content } = createMemoryContentStore(audit.writer);
     const actor = "11111111-1111-4111-8111-111111111111";
-    const route = await content.createRoute(actor, { nameJa: "葛城の道", nameKana: "かつらぎのみち" });
+    const made = await content.createRoute(actor, { nameJa: "葛城の道", nameKana: "かつらぎのみち" });
+    const route = await content.setRoutePublished(actor, made.id, made.updatedAt, true); // the course's own 公開する
+    if (!route || route === "conflict") throw new Error("could not publish the test course");
     const draft = await content.createSpot(actor, route.id, { nameJa: "高天寺", nameKana: "たかまでら" });
     const open = await content.createSpot(actor, route.id, { nameJa: "転法輪寺", nameKana: "てんぽうりんじ" });
     await content.setPublished(actor, open!.id, true);
@@ -108,6 +110,10 @@ describe("which names give readings", () => {
     const words = (await nameReadings(content, places)).map((n) => n.word);
     expect(words.sort()).toEqual(["葛城の道", "茶屋", "転法輪寺"].sort());
     expect(words).not.toContain(draft!.nameJa);
+
+    // Back to 下書き: the course is still listed by its name, but its places' names leave with it, published or not.
+    await content.setRoutePublished(actor, route.id, route.updatedAt, false);
+    expect((await nameReadings(content, places)).map((n) => n.word).sort()).toEqual(["葛城の道", "茶屋"].sort());
   });
 });
 

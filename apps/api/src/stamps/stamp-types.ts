@@ -16,6 +16,8 @@ export interface StampSpot {
   status: SpotStatus;
   /** Its home course is admin-only: only a caller with `course.preview` may stamp it or be guided to it. */
   adminOnly?: boolean;
+  /** Its home course is published itself; `false` (a 下書き course) means nobody may stamp it. The database store always says. */
+  routePublished?: boolean;
   /** The waypoint its stamp is pressed at, only while in use (遥拝 always, any other place while closed); lat/lng, radius
    *  and status above are then already that waypoint's. */
   stampSpotId?: string | null;

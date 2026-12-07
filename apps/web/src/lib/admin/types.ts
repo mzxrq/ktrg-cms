@@ -48,6 +48,8 @@ export interface AdminRoute {
   videoSubtitlesEn: boolean;
   videoSubtitles: boolean;
   adminOnly?: boolean;
+  /** The course's own 公開する (2026-12-07): until then visitors see it as 準備中 by name only. The API always sends it. */
+  published?: boolean;
   historyJa: string | null;
   historyEn: string | null;
   accessJa: string | null;

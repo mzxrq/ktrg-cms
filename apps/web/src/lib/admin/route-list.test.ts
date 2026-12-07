@@ -7,6 +7,13 @@ describe("routeState", () => {
     expect(routeState({ spotCount: 3, publishedSpotCount: 0 })).toBe("draft");
     expect(routeState({ spotCount: 3, publishedSpotCount: 1 })).toBe("published");
   });
+
+  test("a course not published itself is 下書き even with published places; published with none open is 下書き too", () => {
+    expect(routeState({ spotCount: 3, publishedSpotCount: 2, published: false })).toBe("draft");
+    expect(routeState({ spotCount: 3, publishedSpotCount: 0, published: true })).toBe("draft");
+    expect(routeState({ spotCount: 3, publishedSpotCount: 1, published: true })).toBe("published");
+    expect(routeState({ spotCount: 0, publishedSpotCount: 0, published: false })).toBe("soon");
+  });
 });
 
 describe("filterRoutes", () => {

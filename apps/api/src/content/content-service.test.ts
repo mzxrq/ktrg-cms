@@ -18,7 +18,14 @@ beforeEach(() => {
   svc = createContentService({ store: mem.store });
 });
 
+/** A published course (its own 公開する done), as most tests want; a test about 下書き uses `draftRoute`. */
 async function route(fields: Record<string, unknown> = {}): Promise<RouteRow> {
+  const r = await draftRoute(fields);
+  const published = await mem.store.setRoutePublished(ADMIN, r.id, r.updatedAt, true);
+  if (!published || published === "conflict") throw new Error("could not publish the test course");
+  return published;
+}
+async function draftRoute(fields: Record<string, unknown> = {}): Promise<RouteRow> {
   const r = await svc.createRoute(ADMIN, { nameJa: "甲山から孝子越え", ...fields });
   if (!r.ok) throw new Error(r.reason);
   return r.value;
@@ -565,7 +572,8 @@ describe("audit", () => {
     await svc.updateRoute(ADMIN, r.id, r.updatedAt, { nameEn: "x" });
     await svc.updateSpot(ADMIN, s.id, s.updatedAt, { status: "closed" });
     const actions = audit.rows.map((x) => x.action);
-    expect(actions).toEqual(["route.create", "spot.create", "route.update", "spot.update", "spot.status.change"]);
+    // route.publish: the test course is published by the helper, and that is audited too.
+    expect(actions).toEqual(["route.create", "route.publish", "spot.create", "route.update", "spot.update", "spot.status.change"]);
     expect(audit.rows.every((x) => x.actorUserId === ADMIN)).toBe(true);
     expect(audit.rows[0]?.targetId).toBe(r.id);
   });

@@ -56,6 +56,9 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
     async adminOnlyRouteIds() {
       return new Set([...routes.values()].filter((r) => r.adminOnly).map((r) => r.id));
     },
+    async draftRouteIds() {
+      return new Set([...routes.values()].filter((r) => !r.published).map((r) => r.id));
+    },
     async listPublishedSpots() {
       return [...spots.values()].filter((s) => s.published);
     },
@@ -70,7 +73,7 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
       const row: RouteRow = {
         id: uuid(), nameEn: null, descriptionJa: null, descriptionEn: null, distanceKm: null,
         elevationGainM: null, difficulty: null, nameKana: null, accessPoints: [], physicalLevel: null, technicalLevel: null, expectedTimeMin: null, farDistanceM: null, area: null, prefecture: null, walkStyle: null, municipalities: [], geometry: null, lineVerified: false, lineSource: null,
-        videoUrl: null, videoUpdatedAt: null, videoSubtitles: false, adminOnly: false, videoUrlEn: null, videoSubtitlesEn: false, historyJa: null, historyEn: null, accessJa: null, accessEn: null, adviceJa: null, adviceEn: null, sourceJa: null, sourceEn: null, photoUrl: null, photoCredit: null, photoNameJa: null, photoNameEn: null, photoFocusX: null, photoFocusY: null, sortOrder: routes.size + 1, createdAt: at, updatedAt: at, ...fields,
+        videoUrl: null, videoUpdatedAt: null, videoSubtitles: false, adminOnly: false, published: false, videoUrlEn: null, videoSubtitlesEn: false, historyJa: null, historyEn: null, accessJa: null, accessEn: null, adviceJa: null, adviceEn: null, sourceJa: null, sourceEn: null, photoUrl: null, photoCredit: null, photoNameJa: null, photoNameEn: null, photoFocusX: null, photoFocusY: null, sortOrder: routes.size + 1, createdAt: at, updatedAt: at, ...fields,
         translations: mergeTranslations({}, fields.translations),
       };
       routes.set(row.id, row);
@@ -85,6 +88,15 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
       const next: RouteRow = { ...cur, ...changes, translations: mergeTranslations(cur.translations, changes.translations), updatedAt: stampTime() };
       routes.set(id, next);
       await audit.record({ actorUserId: actor, action: "route.update", targetId: id });
+      return next;
+    },
+    async setRoutePublished(actor, id, expected, published) {
+      const cur = routes.get(id);
+      if (!cur) return null;
+      if (cur.updatedAt.getTime() !== expected.getTime()) return "conflict";
+      const next: RouteRow = { ...cur, published, updatedAt: stampTime() };
+      routes.set(id, next);
+      await audit.record({ actorUserId: actor, action: published ? "route.publish" : "route.unpublish", targetId: id });
       return next;
     },
     async reorderRoutes(actor, ids) {
