@@ -431,7 +431,7 @@ msgstr ""
 msgid "{order}. {name}（準備中）"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:52
+#: src/app/(admin)/admin/page.tsx:53
 msgid "{r}日"
 msgstr ""
 
@@ -1001,7 +1001,7 @@ msgstr ""
 msgid "アカウント設定"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:67
+#: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:50
 #: src/components/RallyBook.tsx:158
 #: src/components/RouteView.tsx:136
@@ -1134,7 +1134,7 @@ msgstr ""
 msgid "いちばん下（新規登録の上）"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:70
+#: src/app/(admin)/admin/page.tsx:71
 msgid "いちばん多い地域"
 msgstr ""
 
@@ -1434,6 +1434,7 @@ msgstr ""
 #: src/app/(public)/routes/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:100
 #: src/components/admin/admin-menu.tsx:55
+#: src/components/admin/AdminCommandPalette.tsx:54
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:58
@@ -1753,7 +1754,7 @@ msgstr ""
 msgid "ここはページに表示されません"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:40
+#: src/app/(admin)/admin/page.tsx:41
 msgid "この{days}日間"
 msgstr ""
 
@@ -2060,7 +2061,7 @@ msgstr ""
 msgid "この文章は日本語のみです。"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:93
+#: src/app/(admin)/admin/page.tsx:94
 msgid "この期間のスタンプは、まだありません。"
 msgstr ""
 
@@ -2394,7 +2395,7 @@ msgstr ""
 msgid "スタッフの確認後、公開されます。"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:77
+#: src/app/(admin)/admin/page.tsx:78
 #: src/app/(public)/rallies/[id]/page.tsx:180
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:138
@@ -2434,7 +2435,7 @@ msgstr ""
 msgid "スタンプ・状態・許可の設定"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:89
+#: src/app/(admin)/admin/page.tsx:90
 msgid "スタンプが多いコース"
 msgstr ""
 
@@ -2547,7 +2548,7 @@ msgstr ""
 msgid "スタンプをもどす"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:79
+#: src/app/(admin)/admin/page.tsx:80
 msgid "スタンプを押した人"
 msgstr ""
 
@@ -2812,12 +2813,12 @@ msgstr ""
 msgid "たたむ質問"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:47
+#: src/app/(admin)/admin/page.tsx:48
 #: src/components/admin/admin-menu.tsx:52
 msgid "ダッシュボード"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:16
+#: src/app/(admin)/admin/page.tsx:17
 msgid "ダッシュボード（管理）"
 msgstr ""
 
@@ -3382,7 +3383,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:30
 #: src/components/admin/admin-menu.tsx:63
-#: src/components/admin/AdminCommandPalette.tsx:87
+#: src/components/admin/AdminCommandPalette.tsx:134
 msgid "ページ"
 msgstr ""
 
@@ -3409,17 +3410,17 @@ msgstr ""
 msgid "ページの先頭へ"
 msgstr ""
 
-#: src/components/admin/AdminCommandPalette.tsx:76
+#: src/components/admin/AdminCommandPalette.tsx:123
 msgid "ページの名前を入力"
 msgstr ""
 
-#: src/components/admin/AdminCommandPalette.tsx:60
-#: src/components/admin/AdminCommandPalette.tsx:66
-#: src/components/admin/AdminCommandPalette.tsx:75
+#: src/components/admin/AdminCommandPalette.tsx:107
+#: src/components/admin/AdminCommandPalette.tsx:113
+#: src/components/admin/AdminCommandPalette.tsx:122
 msgid "ページを探す"
 msgstr ""
 
-#: src/components/admin/AdminCommandPalette.tsx:60
+#: src/components/admin/AdminCommandPalette.tsx:107
 msgid "ページを探す（Ctrl+K）"
 msgstr ""
 
@@ -3596,6 +3597,10 @@ msgstr ""
 msgid "まだ言葉がありません。"
 msgstr ""
 
+#: src/components/admin/RecentActivity.tsx:36
+msgid "まだ記録がありません。"
+msgstr ""
+
 #: src/app/(public)/map/page.tsx:19
 #: src/app/(public)/sitemap/page.tsx:95
 #: src/components/site-tabs.tsx:14
@@ -3694,7 +3699,7 @@ msgstr ""
 msgid "メニューを下にスクロールして、「ホーム画面に追加」をタップします。"
 msgstr ""
 
-#: src/components/admin/AdminFrame.tsx:73
+#: src/components/admin/AdminFrame.tsx:74
 msgid "メニューを出す"
 msgstr ""
 
@@ -3706,7 +3711,7 @@ msgstr ""
 msgid "メニューを開く"
 msgstr ""
 
-#: src/components/admin/AdminFrame.tsx:73
+#: src/components/admin/AdminFrame.tsx:74
 msgid "メニューを隠す"
 msgstr ""
 
@@ -3915,7 +3920,7 @@ msgstr ""
 msgid "ラリーを達成した人・回数"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:122
+#: src/app/(admin)/admin/page.tsx:123
 msgid "ラリーを達成した人と回数です。同じ人が二つのラリーを達成すると、2と数えます。"
 msgstr ""
 
@@ -3924,7 +3929,7 @@ msgstr ""
 msgid "ラリー一覧にもどる"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:120
+#: src/app/(admin)/admin/page.tsx:121
 msgid "ラリー達成"
 msgstr ""
 
@@ -4977,6 +4982,10 @@ msgstr ""
 msgid "最終更新：{day}"
 msgstr ""
 
+#: src/components/admin/RecentActivity.tsx:24
+msgid "最近の変更"
+msgstr ""
+
 #: src/components/ElevationChart.tsx:157
 msgid "最高 {highest}m"
 msgstr ""
@@ -5740,7 +5749,7 @@ msgstr ""
 msgid "周辺施設を最初から表示"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:34
+#: src/app/(admin)/admin/page.tsx:35
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:49
@@ -6013,7 +6022,7 @@ msgstr ""
 msgid "地域（日本は都道府県）"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:74
+#: src/app/(admin)/admin/page.tsx:75
 msgid "地域ごとに見る"
 msgstr ""
 
@@ -6078,6 +6087,10 @@ msgstr ""
 msgid "変更の履歴"
 msgstr ""
 
+#: src/components/admin/RecentActivity.tsx:27
+msgid "変更の記録をすべて見る"
+msgstr ""
+
 #: src/components/admin/AdminSaveBar.tsx:62
 msgid "変更を取り消しますか？"
 msgstr ""
@@ -6134,7 +6147,7 @@ msgstr ""
 msgid "大阪・和歌山・奈良にまたがる、葛城修験の山の古道を歩くための道案内とスタンプラリーです。"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:33
+#: src/app/(admin)/admin/page.tsx:34
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:48
@@ -6150,7 +6163,7 @@ msgstr ""
 msgid "太字"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:35
+#: src/app/(admin)/admin/page.tsx:36
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:50
@@ -6714,7 +6727,7 @@ msgstr ""
 msgid "日本から来ました"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:36
+#: src/app/(admin)/admin/page.tsx:37
 msgid "日本のほかの地域"
 msgstr ""
 
@@ -6822,7 +6835,7 @@ msgstr ""
 msgid "有効なスタンプが残っている経由地は削除できません。先に「スタンプ」一覧で取り消すか、「非公開にする」を使用してください。"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:49
+#: src/app/(admin)/admin/page.tsx:50
 #: src/app/(admin)/admin/visits/page.tsx:55
 msgid "期間"
 msgstr ""
@@ -6857,7 +6870,7 @@ msgstr ""
 msgid "未入力の場合、遥拝場所が設定されていれば「〇〇から遥拝」、未設定なら「ルート外」と表示されます。"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:39
+#: src/app/(admin)/admin/page.tsx:40
 msgid "未回答"
 msgstr ""
 
@@ -6964,6 +6977,7 @@ msgstr ""
 msgid "検索"
 msgstr ""
 
+#: src/components/admin/AdminCommandPalette.tsx:151
 #: src/components/admin/map-editor/MapEditor.tsx:1033
 #: src/components/admin/map-editor/MapEditor.tsx:1103
 msgid "検索中…"
@@ -7182,7 +7196,7 @@ msgstr ""
 msgid "海から山へ。{0}コースの標高をつないだ高低図です（最高地点：約{1}m）。"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:37
+#: src/app/(admin)/admin/page.tsx:38
 #: src/components/auth/authUi.tsx:52
 msgid "海外"
 msgstr ""
@@ -7523,7 +7537,7 @@ msgstr ""
 msgid "登録ありがとうございます"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:113
+#: src/app/(admin)/admin/page.tsx:114
 #: src/components/admin/GoalsForm.tsx:21
 msgid "登録した人"
 msgstr ""
@@ -7583,7 +7597,7 @@ msgstr ""
 msgid "目標を保存"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:127
+#: src/app/(admin)/admin/page.tsx:128
 msgid "目標を決める・変える"
 msgstr ""
 
@@ -7640,7 +7654,7 @@ msgstr ""
 msgid "破棄する"
 msgstr ""
 
-#: src/app/(admin)/admin/page.tsx:83
+#: src/app/(admin)/admin/page.tsx:84
 msgid "確認が必要なスタンプ：{flagged}件"
 msgstr ""
 
@@ -7780,6 +7794,7 @@ msgstr ""
 #: src/components/admin/AdminNav.tsx:60
 #: src/components/admin/AdminNav.tsx:78
 #: src/components/admin/AdminRail.tsx:36
+#: src/components/admin/AdminRail.tsx:68
 msgid "管理メニュー"
 msgstr ""
 
@@ -8462,7 +8477,7 @@ msgstr ""
 msgid "見つからない写真（その写真だけ入りません）：{0}"
 msgstr ""
 
-#: src/components/admin/AdminCommandPalette.tsx:88
+#: src/components/admin/AdminCommandPalette.tsx:135
 msgid "見つかりません"
 msgstr ""
 
@@ -8714,12 +8729,13 @@ msgstr ""
 msgid "読み込み中…"
 msgstr ""
 
+#: src/components/admin/RecentActivity.tsx:32
 #: src/components/admin/VideoHistory.tsx:33
 msgid "読み込めませんでした。"
 msgstr ""
 
 #: src/app/(admin)/admin/attention/page.tsx:83
-#: src/app/(admin)/admin/page.tsx:58
+#: src/app/(admin)/admin/page.tsx:59
 #: src/app/(admin)/admin/visits/page.tsx:85
 msgid "読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr ""

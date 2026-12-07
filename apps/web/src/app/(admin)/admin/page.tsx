@@ -7,6 +7,7 @@ import { DashboardTile } from "@/components/admin/DashboardTile";
 import { GoalsForm } from "@/components/admin/GoalsForm";
 import { initLingui } from "@/i18n/server";
 import { adminGet } from "@/lib/admin/admin-fetch";
+import { RecentActivity } from "@/components/admin/RecentActivity";
 import { RANGES, type Overview } from "@/lib/admin/dashboard";
 import { barPercent, countryName, regionName } from "@/lib/admin/visits";
 import { getViewer } from "@/lib/viewer";
@@ -130,6 +131,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                 <GoalsForm initial={data.goals} />
               </div>
             </details>
+            <RecentActivity locale={i18n.locale} />
           </div>
         </>
       )}

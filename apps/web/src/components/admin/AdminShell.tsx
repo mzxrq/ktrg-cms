@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { ListMeta } from "@/lib/admin/lists/config";
 import { AdminProfileMenu } from "./AdminProfileMenu";
 import { AdminFrame, SidebarToggle } from "./AdminFrame";
 import { AdminRail, AdminSectionPanel } from "./AdminRail";
@@ -15,7 +16,7 @@ const adminLookScript =
 
 // The frame of every admin page (2026-12-07, user: Supabase style). A wide screen has the icon rail (the site link on top; the
 // panel's fold button and who is signed in at its foot) and the open section's panel; a phone has a bar with the menu button.
-export function AdminShell({ name, avatarUrl = null, role, lists, children }: { name: string | null; avatarUrl?: string | null; role: "editor" | "admin" | null; lists: { key: string; title: string }[]; children: ReactNode }) {
+export function AdminShell({ name, avatarUrl = null, role, lists, metas, children }: { name: string | null; avatarUrl?: string | null; role: "editor" | "admin" | null; lists: { key: string; title: string }[]; metas: ListMeta[]; children: ReactNode }) {
   const isAdmin = role === "admin";
   const profile = <AdminProfileMenu name={name} avatarUrl={avatarUrl} role={role} />;
   return (
@@ -30,7 +31,7 @@ export function AdminShell({ name, avatarUrl = null, role, lists, children }: { 
           top={
             <>
               <PublicSiteLink />
-              <AdminCommandPalette lists={lists} isAdmin={isAdmin} />
+              <AdminCommandPalette lists={lists} metas={metas} isAdmin={isAdmin} />
             </>
           }
           bottom={

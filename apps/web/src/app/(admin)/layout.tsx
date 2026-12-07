@@ -49,9 +49,10 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   if (check.body?.checked === false) return <StaffCheck />;
 
   // The generic lists (described by the API) join the menu by themselves.
-  const lists = ((await adminLists()) ?? []).map((l) => ({ key: l.key, title: pick(l.title, i18n.locale) }));
+  const metas = (await adminLists()) ?? [];
+  const lists = metas.map((l) => ({ key: l.key, title: pick(l.title, i18n.locale) }));
   return (
-    <AdminShell name={viewer.name} avatarUrl={viewer.avatarUrl ?? null} role={viewer.role === "admin" || viewer.role === "editor" ? viewer.role : null} lists={lists}>
+    <AdminShell name={viewer.name} avatarUrl={viewer.avatarUrl ?? null} role={viewer.role === "admin" || viewer.role === "editor" ? viewer.role : null} lists={lists} metas={metas}>
       {children}
     </AdminShell>
   );

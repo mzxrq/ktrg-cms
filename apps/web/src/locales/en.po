@@ -425,7 +425,7 @@ msgstr "{order}. {name} (Stamped)"
 msgid "{order}. {name}（準備中）"
 msgstr "{order}. {name} (coming soon)"
 
-#: src/app/(admin)/admin/page.tsx:52
+#: src/app/(admin)/admin/page.tsx:53
 msgid "{r}日"
 msgstr "{r} days"
 
@@ -995,7 +995,7 @@ msgstr "Create an account?"
 msgid "アカウント設定"
 msgstr "Account settings"
 
-#: src/app/(admin)/admin/page.tsx:67
+#: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:50
 #: src/components/RallyBook.tsx:158
 #: src/components/RouteView.tsx:136
@@ -1128,7 +1128,7 @@ msgstr "Top of the page"
 msgid "いちばん下（新規登録の上）"
 msgstr "Bottom (above sign up)"
 
-#: src/app/(admin)/admin/page.tsx:70
+#: src/app/(admin)/admin/page.tsx:71
 msgid "いちばん多い地域"
 msgstr "Top region"
 
@@ -1428,6 +1428,7 @@ msgstr "You've reached the stamp limit for guest mode. Sign up to keep collectin
 #: src/app/(public)/routes/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:100
 #: src/components/admin/admin-menu.tsx:55
+#: src/components/admin/AdminCommandPalette.tsx:54
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:58
@@ -1747,7 +1748,7 @@ msgstr "These are settings for the live site as a whole. When you save, every vi
 msgid "ここはページに表示されません"
 msgstr "This part is not shown on the page"
 
-#: src/app/(admin)/admin/page.tsx:40
+#: src/app/(admin)/admin/page.tsx:41
 msgid "この{days}日間"
 msgstr "in the last {days} days"
 
@@ -2054,7 +2055,7 @@ msgstr "This text goes live at once. Save it?"
 msgid "この文章は日本語のみです。"
 msgstr "This text is only available in Japanese."
 
-#: src/app/(admin)/admin/page.tsx:93
+#: src/app/(admin)/admin/page.tsx:94
 msgid "この期間のスタンプは、まだありません。"
 msgstr "There are no stamps in this period yet."
 
@@ -2388,7 +2389,7 @@ msgstr "Choose a style file"
 msgid "スタッフの確認後、公開されます。"
 msgstr "Your comment will be published after staff review."
 
-#: src/app/(admin)/admin/page.tsx:77
+#: src/app/(admin)/admin/page.tsx:78
 #: src/app/(public)/rallies/[id]/page.tsx:180
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:138
@@ -2428,7 +2429,7 @@ msgstr "{stamps} stamp · {others} other"
 msgid "スタンプ・状態・許可の設定"
 msgstr "Stamp, status and permission settings"
 
-#: src/app/(admin)/admin/page.tsx:89
+#: src/app/(admin)/admin/page.tsx:90
 msgid "スタンプが多いコース"
 msgstr "Courses with the most stamps"
 
@@ -2541,7 +2542,7 @@ msgstr "Restored {0} stamps ({1} now)."
 msgid "スタンプをもどす"
 msgstr "Restore stamps"
 
-#: src/app/(admin)/admin/page.tsx:79
+#: src/app/(admin)/admin/page.tsx:80
 msgid "スタンプを押した人"
 msgstr "People with a stamp"
 
@@ -2806,12 +2807,12 @@ msgstr "Collapse"
 msgid "たたむ質問"
 msgstr "Folding question"
 
-#: src/app/(admin)/admin/page.tsx:47
+#: src/app/(admin)/admin/page.tsx:48
 #: src/components/admin/admin-menu.tsx:52
 msgid "ダッシュボード"
 msgstr "Dashboard"
 
-#: src/app/(admin)/admin/page.tsx:16
+#: src/app/(admin)/admin/page.tsx:17
 msgid "ダッシュボード（管理）"
 msgstr "Dashboard (admin)"
 
@@ -3376,7 +3377,7 @@ msgstr "Profile photo"
 
 #: src/app/(admin)/admin/pages/page.tsx:30
 #: src/components/admin/admin-menu.tsx:63
-#: src/components/admin/AdminCommandPalette.tsx:87
+#: src/components/admin/AdminCommandPalette.tsx:134
 msgid "ページ"
 msgstr "Pages"
 
@@ -3403,17 +3404,17 @@ msgstr "Page views counted by the approximate region of the connection (country,
 msgid "ページの先頭へ"
 msgstr "Back to top"
 
-#: src/components/admin/AdminCommandPalette.tsx:76
+#: src/components/admin/AdminCommandPalette.tsx:123
 msgid "ページの名前を入力"
 msgstr "Type a page name"
 
-#: src/components/admin/AdminCommandPalette.tsx:60
-#: src/components/admin/AdminCommandPalette.tsx:66
-#: src/components/admin/AdminCommandPalette.tsx:75
+#: src/components/admin/AdminCommandPalette.tsx:107
+#: src/components/admin/AdminCommandPalette.tsx:113
+#: src/components/admin/AdminCommandPalette.tsx:122
 msgid "ページを探す"
 msgstr "Find a page"
 
-#: src/components/admin/AdminCommandPalette.tsx:60
+#: src/components/admin/AdminCommandPalette.tsx:107
 msgid "ページを探す（Ctrl+K）"
 msgstr "Find a page (Ctrl+K)"
 
@@ -3590,6 +3591,10 @@ msgstr "There are no photos yet."
 msgid "まだ言葉がありません。"
 msgstr "No words yet."
 
+#: src/components/admin/RecentActivity.tsx:36
+msgid "まだ記録がありません。"
+msgstr "Nothing recorded yet."
+
 #: src/app/(public)/map/page.tsx:19
 #: src/app/(public)/sitemap/page.tsx:95
 #: src/components/site-tabs.tsx:14
@@ -3688,7 +3693,7 @@ msgstr "Collapse menu"
 msgid "メニューを下にスクロールして、「ホーム画面に追加」をタップします。"
 msgstr "Scroll down the menu and tap \"Add to Home Screen\"."
 
-#: src/components/admin/AdminFrame.tsx:73
+#: src/components/admin/AdminFrame.tsx:74
 msgid "メニューを出す"
 msgstr "Show menu"
 
@@ -3700,7 +3705,7 @@ msgstr "Close menu"
 msgid "メニューを開く"
 msgstr "Expand menu"
 
-#: src/components/admin/AdminFrame.tsx:73
+#: src/components/admin/AdminFrame.tsx:74
 msgid "メニューを隠す"
 msgstr "Hide menu"
 
@@ -3909,7 +3914,7 @@ msgstr "The rallies could not be loaded. Please open the page again in a moment.
 msgid "ラリーを達成した人・回数"
 msgstr "Rally completions"
 
-#: src/app/(admin)/admin/page.tsx:122
+#: src/app/(admin)/admin/page.tsx:123
 msgid "ラリーを達成した人と回数です。同じ人が二つのラリーを達成すると、2と数えます。"
 msgstr "Rallies finished, counted per person and rally: someone who finishes two rallies counts as 2."
 
@@ -3918,7 +3923,7 @@ msgstr "Rallies finished, counted per person and rally: someone who finishes two
 msgid "ラリー一覧にもどる"
 msgstr "Back to the rallies"
 
-#: src/app/(admin)/admin/page.tsx:120
+#: src/app/(admin)/admin/page.tsx:121
 msgid "ラリー達成"
 msgstr "Rally completions"
 
@@ -4971,6 +4976,10 @@ msgstr "Last updated"
 msgid "最終更新：{day}"
 msgstr "Last updated: {day}"
 
+#: src/components/admin/RecentActivity.tsx:24
+msgid "最近の変更"
+msgstr "Recent changes"
+
 #: src/components/ElevationChart.tsx:157
 msgid "最高 {highest}m"
 msgstr "Highest {highest}m"
@@ -5734,7 +5743,7 @@ msgstr "Show places nearby on the map"
 msgid "周辺施設を最初から表示"
 msgstr "Show nearby facilities by default"
 
-#: src/app/(admin)/admin/page.tsx:34
+#: src/app/(admin)/admin/page.tsx:35
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:49
@@ -6007,7 +6016,7 @@ msgstr "Click a pin on the map"
 msgid "地域（日本は都道府県）"
 msgstr "Region (prefecture in Japan)"
 
-#: src/app/(admin)/admin/page.tsx:74
+#: src/app/(admin)/admin/page.tsx:75
 msgid "地域ごとに見る"
 msgstr "See by region"
 
@@ -6072,6 +6081,10 @@ msgstr "Change"
 msgid "変更の履歴"
 msgstr "Change history"
 
+#: src/components/admin/RecentActivity.tsx:27
+msgid "変更の記録をすべて見る"
+msgstr "See the whole change log"
+
 #: src/components/admin/AdminSaveBar.tsx:62
 msgid "変更を取り消しますか？"
 msgstr "Discard your changes?"
@@ -6128,7 +6141,7 @@ msgstr "This is an important action, so we confirm it is you once more."
 msgid "大阪・和歌山・奈良にまたがる、葛城修験の山の古道を歩くための道案内とスタンプラリーです。"
 msgstr "A trail guide and stamp rally for the ancient mountain paths of Katsuragi Shugen, across Osaka, Wakayama and Nara."
 
-#: src/app/(admin)/admin/page.tsx:33
+#: src/app/(admin)/admin/page.tsx:34
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:48
@@ -6144,7 +6157,7 @@ msgstr "Write one of 大阪府, 和歌山県 or 奈良県"
 msgid "太字"
 msgstr "Bold"
 
-#: src/app/(admin)/admin/page.tsx:35
+#: src/app/(admin)/admin/page.tsx:36
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:50
@@ -6708,7 +6721,7 @@ msgstr "From Japan"
 msgid "日本から来ました"
 msgstr "I came from within Japan"
 
-#: src/app/(admin)/admin/page.tsx:36
+#: src/app/(admin)/admin/page.tsx:37
 msgid "日本のほかの地域"
 msgstr "Elsewhere in Japan"
 
@@ -6816,7 +6829,7 @@ msgstr "Monday"
 msgid "有効なスタンプが残っている経由地は削除できません。先に「スタンプ」一覧で取り消すか、「非公開にする」を使用してください。"
 msgstr "Can't delete a spot with active stamps. Revoke them in the \"Stamps\" list first, or use \"Unpublish\"."
 
-#: src/app/(admin)/admin/page.tsx:49
+#: src/app/(admin)/admin/page.tsx:50
 #: src/app/(admin)/admin/visits/page.tsx:55
 msgid "期間"
 msgstr "Period"
@@ -6851,7 +6864,7 @@ msgstr "Not entered"
 msgid "未入力の場合、遥拝場所が設定されていれば「〇〇から遥拝」、未設定なら「ルート外」と表示されます。"
 msgstr "If left blank, visitors will see \"Worshipped from [waypoint]\" when a vantage point is set, or \"Off-route\" otherwise."
 
-#: src/app/(admin)/admin/page.tsx:39
+#: src/app/(admin)/admin/page.tsx:40
 msgid "未回答"
 msgstr "Not answered"
 
@@ -6958,6 +6971,7 @@ msgstr "Info only (no stamp)"
 msgid "検索"
 msgstr "Web search"
 
+#: src/components/admin/AdminCommandPalette.tsx:151
 #: src/components/admin/map-editor/MapEditor.tsx:1033
 #: src/components/admin/map-editor/MapEditor.tsx:1103
 msgid "検索中…"
@@ -7176,7 +7190,7 @@ msgstr "Sea"
 msgid "海から山へ。{0}コースの標高をつないだ高低図です（最高地点：約{1}m）。"
 msgstr "From sea to summit: elevation profile across {0} courses (highest point: approx. {1} m)."
 
-#: src/app/(admin)/admin/page.tsx:37
+#: src/app/(admin)/admin/page.tsx:38
 #: src/components/auth/authUi.tsx:52
 msgid "海外"
 msgstr "Overseas"
@@ -7517,7 +7531,7 @@ msgstr "Up {up}m・Down {down}m"
 msgid "登録ありがとうございます"
 msgstr "Thank you for registering"
 
-#: src/app/(admin)/admin/page.tsx:113
+#: src/app/(admin)/admin/page.tsx:114
 #: src/components/admin/GoalsForm.tsx:21
 msgid "登録した人"
 msgstr "Sign-ups"
@@ -7577,7 +7591,7 @@ msgstr "Progress toward the goal"
 msgid "目標を保存"
 msgstr "Save goals"
 
-#: src/app/(admin)/admin/page.tsx:127
+#: src/app/(admin)/admin/page.tsx:128
 msgid "目標を決める・変える"
 msgstr "Set or change the goals"
 
@@ -7634,7 +7648,7 @@ msgstr "Discard"
 msgid "破棄する"
 msgstr "Discard"
 
-#: src/app/(admin)/admin/page.tsx:83
+#: src/app/(admin)/admin/page.tsx:84
 msgid "確認が必要なスタンプ：{flagged}件"
 msgstr "Stamps that need a look: {flagged}"
 
@@ -7774,6 +7788,7 @@ msgstr "Bullet list"
 #: src/components/admin/AdminNav.tsx:60
 #: src/components/admin/AdminNav.tsx:78
 #: src/components/admin/AdminRail.tsx:36
+#: src/components/admin/AdminRail.tsx:68
 msgid "管理メニュー"
 msgstr "Admin menu"
 
@@ -8456,7 +8471,7 @@ msgstr "Photos found"
 msgid "見つからない写真（その写真だけ入りません）：{0}"
 msgstr "Photos not found (only those photos are left out): {0}"
 
-#: src/components/admin/AdminCommandPalette.tsx:88
+#: src/components/admin/AdminCommandPalette.tsx:135
 msgid "見つかりません"
 msgstr "Nothing found"
 
@@ -8708,12 +8723,13 @@ msgstr "Loading"
 msgid "読み込み中…"
 msgstr "Loading…"
 
+#: src/components/admin/RecentActivity.tsx:32
 #: src/components/admin/VideoHistory.tsx:33
 msgid "読み込めませんでした。"
 msgstr "Could not load."
 
 #: src/app/(admin)/admin/attention/page.tsx:83
-#: src/app/(admin)/admin/page.tsx:58
+#: src/app/(admin)/admin/page.tsx:59
 #: src/app/(admin)/admin/visits/page.tsx:85
 msgid "読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "Could not load. Please reload the page in a moment."
