@@ -5,7 +5,8 @@ import { useLingui } from "@lingui/react/macro";
 import { PanelIcon } from "@/components/admin/admin-icons";
 import { Toaster } from "./Toaster";
 
-const KEY = "admin-sidebar-hidden";
+// A new key (2026-12-07): the old one meant "fold the menu to icons", and must not hide the new section panel.
+const KEY = "admin-panel-hidden";
 const CHANGED = "admin-sidebar-changed";
 
 function subscribe(onChange: () => void) {

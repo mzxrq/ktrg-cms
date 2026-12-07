@@ -53,15 +53,20 @@ export function AdminRail({ lists, isAdmin, top, bottom }: MenuProps & { top: Re
   );
 }
 
-/** The panel beside the rail: the open section's screens. None open (the dashboard), or folded away: no panel. */
+/**
+ * The panel beside the rail: the open section's screens. On a screen of no section (the dashboard, 直すところ) it lists
+ * those screens, so the panel never comes and goes (2026-12-07, user). Folded away: no panel.
+ */
 export function AdminSectionPanel({ lists, isAdmin }: MenuProps) {
+  const { t } = useLingui();
   const pathname = usePathname() ?? "";
   const { hidden } = useSidebar();
-  const section = openSection(useAdminMenu(lists, isAdmin), pathname);
-  if (!section || hidden) return null;
+  const sections = useAdminMenu(lists, isAdmin);
+  const section = openSection(sections, pathname) ?? { title: undefined, items: sections.filter((s) => s.title === undefined).flatMap((s) => s.items) };
+  if (hidden || section.items.length === 0) return null;
   return (
-    <nav id="admin-sidebar" aria-label={section.title} className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-line bg-lift p-3 lg:flex">
-      <p className="px-2 pb-2 text-sm font-bold text-muted">{section.title}</p>
+    <nav id="admin-sidebar" aria-label={section.title ?? t`管理メニュー`} className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-line bg-lift p-3 lg:flex">
+      {section.title ? <p className="px-2 pb-2 text-sm font-bold text-muted">{section.title}</p> : null}
       {section.items.map((item) => {
         const active = isActiveItem(pathname, item);
         return (
