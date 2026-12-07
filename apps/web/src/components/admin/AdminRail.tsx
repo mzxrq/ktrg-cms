@@ -40,6 +40,7 @@ export function AdminRail({ lists, isAdmin, top, bottom }: MenuProps & { top: Re
             href={e.href}
             aria-label={e.label}
             data-tip={e.label}
+            data-tip-side="right"
             aria-current={e.active ? "page" : undefined}
             className={`${railButton} ${e.active ? "bg-lift text-ink shadow-md" : "text-muted hover:bg-lift hover:text-ink"}`}
           >

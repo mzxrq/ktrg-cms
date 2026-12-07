@@ -79,6 +79,7 @@ export function SidebarToggle() {
       aria-controls="admin-sidebar"
       aria-label={label}
       data-tip={label}
+      data-tip-side="right"
       className="flex size-10 items-center justify-center rounded-md text-muted hover:bg-lift hover:text-ink [&_svg]:size-5"
     >
       <PanelIcon />

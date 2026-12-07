@@ -9,6 +9,7 @@ import { useHomeWords } from "@/components/landing/useHomeWords";
 import type { HomeSlot } from "@/lib/home-text";
 import { useOtherI18n } from "./useOtherI18n";
 import { useUnsavedGuard } from "./useUnsavedGuard";
+import { AdminSaveBar } from "./AdminSaveBar";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import { errorKeyFromApi, isServerCode } from "@/lib/api-error";
 import { pageShown, pageToSave, type PageKey, type PageLang, type PageText } from "@/lib/page-text";
@@ -94,15 +95,9 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
     <div className="flex flex-col gap-5">
       <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-3 border-b border-line bg-paper px-4 py-3 lg:-mx-8 lg:px-8">
         <h1 className="order-last min-w-0 basis-full break-words text-2xl font-bold lg:order-none lg:basis-0 lg:flex-1">{names[pageKey]}</h1>
-        <p className="text-base text-muted" aria-live="polite">
-          {dirty ? t`保存していない変更があります` : t`保存済み`}
-        </p>
         <a href={pageKey === "home" ? "/" : `/${pageKey}`} target="_blank" rel="noreferrer" className="text-base font-bold text-accent underline underline-offset-4">
           {t`公開サイトで見る`}
         </a>
-        <button type="button" onClick={save} disabled={!dirty || busy} className="tap-target rounded-full bg-ink px-8 text-xl font-bold text-paper disabled:opacity-40">
-          {busy ? t`保存中…` : t`保存`}
-        </button>
       </div>
 
       <p role="note" className="rounded-2xl border-2 border-caution bg-paper p-4 text-lg font-bold leading-snug">
@@ -167,6 +162,7 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
       <p className="text-base text-muted" lang={locale}>
         {t`ほかの言語（ドイツ語など）の訪問者には、English の文章が表示されます。`}
       </p>
+      <AdminSaveBar dirty={dirty} canSave busy={busy} onSave={() => void save()} />
     </div>
   );
 }

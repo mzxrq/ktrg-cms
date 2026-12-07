@@ -1105,7 +1105,7 @@ export function MapEditor(props: MapEditorProps) {
                   <button type="button" disabled={working || guideCount === 0} onClick={() => changeGuides([])} className={`${iconBtn} text-danger`} title={t`ガイド点をすべて削除します（ルート線は維持されます）`}>
                     {t`すべて削除`}
                   </button>
-                  <button type="button" onClick={() => fitLeg(activeId)} className={iconBtn} title={t`この区間を表示`} aria-label={t`この区間を表示`}>
+                  <button type="button" onClick={() => fitLeg(activeId)} className={iconBtn} data-tip={t`この区間を表示`} aria-label={t`この区間を表示`}>
                     <FitIcon />
                   </button>
                 </>
@@ -1131,7 +1131,7 @@ export function MapEditor(props: MapEditorProps) {
                     {t`すべて曲線にする`}
                   </button>
                   <span className="px-1 text-sm tabular-nums">{t`点 ${pointCount}`}</span>
-                  <button type="button" onClick={() => fitLeg(activeId)} className={iconBtn} title={t`この区間を表示`} aria-label={t`この区間を表示`}>
+                  <button type="button" onClick={() => fitLeg(activeId)} className={iconBtn} data-tip={t`この区間を表示`} aria-label={t`この区間を表示`}>
                     <FitIcon />
                   </button>
                 </>
@@ -1144,13 +1144,13 @@ export function MapEditor(props: MapEditorProps) {
         </div>
         <div className="absolute bottom-8 left-3 flex flex-wrap gap-2">
           <div className={floatClass} role="group" aria-label={t`編集操作`}>
-            <button type="button" disabled={!props.canUndo} onClick={props.onUndo} className={iconBtn} title={t`元に戻す`} aria-label={t`元に戻す`}>
+            <button type="button" disabled={!props.canUndo} onClick={props.onUndo} className={iconBtn} data-tip={t`元に戻す`} aria-label={t`元に戻す`}>
               <UndoIcon />
             </button>
-            <button type="button" disabled={!props.canRedo} onClick={props.onRedo} className={iconBtn} title={t`やり直す`} aria-label={t`やり直す`}>
+            <button type="button" disabled={!props.canRedo} onClick={props.onRedo} className={iconBtn} data-tip={t`やり直す`} aria-label={t`やり直す`}>
               <RedoIcon />
             </button>
-            <button type="button" disabled={props.line.length === 0 && !activeLeg} onClick={clearLine} className={`${iconBtn} text-danger`} title={activePair ? t`選択中の区間の線を削除` : t`線をすべて削除`} aria-label={activePair ? t`選択中の区間の線を削除` : t`線をすべて削除`}>
+            <button type="button" disabled={props.line.length === 0 && !activeLeg} onClick={clearLine} className={`${iconBtn} text-danger`} data-tip={activePair ? t`選択中の区間の線を削除` : t`線をすべて削除`} aria-label={activePair ? t`選択中の区間の線を削除` : t`線をすべて削除`}>
               <TrashIcon />
             </button>
           </div>
@@ -1162,16 +1162,16 @@ export function MapEditor(props: MapEditorProps) {
             ))}
           </div>
           <div className={floatClass} role="group" aria-label={t`表示操作`}>
-            <button type="button" onClick={() => mapRef.current?.zoomIn()} className={`${iconBtn} text-xl`} title={t`拡大`} aria-label={t`拡大`}>
+            <button type="button" onClick={() => mapRef.current?.zoomIn()} className={`${iconBtn} text-xl`} data-tip={t`拡大`} aria-label={t`拡大`}>
               ＋
             </button>
-            <button type="button" onClick={() => mapRef.current?.zoomOut()} className={`${iconBtn} text-xl`} title={t`縮小`} aria-label={t`縮小`}>
+            <button type="button" onClick={() => mapRef.current?.zoomOut()} className={`${iconBtn} text-xl`} data-tip={t`縮小`} aria-label={t`縮小`}>
               －
             </button>
-            <button type="button" onClick={fit} className={iconBtn} title={t`全体を表示`} aria-label={t`全体を表示`}>
+            <button type="button" onClick={fit} className={iconBtn} data-tip={t`全体を表示`} aria-label={t`全体を表示`}>
               <FitIcon />
             </button>
-            <button type="button" aria-pressed={terrain} onClick={toggleTerrain} className={`${iconBtn} ${terrain ? "bg-ink text-paper hover:bg-ink" : ""}`} title={t`地形の陰影`} aria-label={t`地形の陰影`}>
+            <button type="button" aria-pressed={terrain} onClick={toggleTerrain} className={`${iconBtn} ${terrain ? "bg-ink text-paper hover:bg-ink" : ""}`} data-tip={t`地形の陰影`} aria-label={t`地形の陰影`}>
               <TerrainIcon />
             </button>
           </div>
@@ -1258,7 +1258,7 @@ export function MapEditor(props: MapEditorProps) {
                 </button>
               ) : null}
             </div>
-            <button type="button" onClick={() => setPanelOpen(false)} className={`${iconBtn} hidden lg:inline-flex`} title={t`パネルを閉じる`} aria-label={t`パネルを閉じる`}>
+            <button type="button" onClick={() => setPanelOpen(false)} className={`${iconBtn} hidden lg:inline-flex`} data-tip={t`パネルを閉じる`} aria-label={t`パネルを閉じる`}>
               <XIcon size={20} />
             </button>
           </div>

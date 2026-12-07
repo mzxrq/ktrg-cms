@@ -37,9 +37,9 @@ msgstr ""
 #: src/components/admin/map-editor/MapEditor.tsx:265
 #: src/components/admin/map-editor/MapEditor.tsx:1228
 #: src/components/admin/map-editor/PlaceList.tsx:179
-#: src/components/admin/PlacePanel.tsx:93
-#: src/components/admin/PlacePanel.tsx:96
-#: src/components/admin/RouteEditor.tsx:142
+#: src/components/admin/PlacePanel.tsx:94
+#: src/components/admin/PlacePanel.tsx:97
+#: src/components/admin/RouteEditor.tsx:143
 #: src/components/admin/WaypointTypeFields.tsx:33
 msgid "（名称未設定）"
 msgstr ""
@@ -398,7 +398,7 @@ msgstr ""
 msgid "{name}のログインを外しますか？"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:161
+#: src/components/admin/PageTextEditor.tsx:156
 msgid "{name}を空にして、もとの文章に戻す"
 msgstr ""
 
@@ -609,7 +609,7 @@ msgstr ""
 msgid "「{stopName}」から近い順"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:71
+#: src/components/admin/PlacePanel.tsx:72
 msgid "「「状況の補足」（日本語）を入力してください。「現在立ち入り禁止」など、訪問者に伝えたい内容を記載します。"
 msgstr ""
 
@@ -634,11 +634,11 @@ msgstr ""
 msgid "「地図」ページ、コースのページ、トップページの地図の見え方です。ここで変えたことは、すぐに訪問者の画面に反映されます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:149
+#: src/components/admin/SiteSettingsForm.tsx:150
 msgid "「地図」ページで、山を立体にする"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:107
+#: src/components/admin/SiteSettingsForm.tsx:108
 msgid "「地形」ボタンで重ねるもの"
 msgstr ""
 
@@ -646,11 +646,11 @@ msgstr ""
 msgid "「地形」ボタンを押した状態で見る"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:138
+#: src/components/admin/SiteSettingsForm.tsx:139
 msgid "「大きい文字」の大きさ"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:364
+#: src/components/admin/AdminItemForm.tsx:328
 msgid "「必須」の欄をすべて入れると保存できます。"
 msgstr ""
 
@@ -695,7 +695,7 @@ msgstr ""
 msgid "⌘＋スクロールで地図を拡大・縮小"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:142
+#: src/components/admin/SiteSettingsForm.tsx:143
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr ""
 
@@ -707,7 +707,7 @@ msgstr ""
 msgid "1つ目"
 msgstr ""
 
-#: src/components/admin/GoalsForm.tsx:23
+#: src/components/admin/GoalsForm.tsx:25
 msgid "1以上の整数を入れてください。"
 msgstr ""
 
@@ -748,11 +748,11 @@ msgstr ""
 msgid "30代"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:153
+#: src/components/admin/PlacePanel.tsx:190
 msgid "3Dマップでルートを再生した際、この地点で一時停止して紹介カードを表示するかどうかを設定します。「自動」ではスタンプスポットと寄り道で停止します。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:149
+#: src/components/admin/PlacePanel.tsx:186
 msgid "3D再生の設定"
 msgstr ""
 
@@ -1022,7 +1022,7 @@ msgstr ""
 msgid "アクセスを見る"
 msgstr ""
 
-#: src/components/admin/GoalsForm.tsx:19
+#: src/components/admin/GoalsForm.tsx:21
 msgid "アクセス数"
 msgstr ""
 
@@ -1167,7 +1167,7 @@ msgid "いまのラリー"
 msgstr ""
 
 #: src/components/admin/CommentInbox.tsx:102
-#: src/components/admin/PlacePanel.tsx:249
+#: src/components/admin/PlacePanel.tsx:286
 msgid "いまの状態"
 msgstr ""
 
@@ -1211,11 +1211,11 @@ msgstr ""
 msgid "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:74
+#: src/components/admin/RallyCreate.tsx:76
 msgid "えらんだコースを全部歩き終えると達成。コースはスタンプの経由地を全部押すと完了。"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:75
+#: src/components/admin/RallyCreate.tsx:77
 msgid "えらんだ経由地のスタンプを全部押すと達成（経塚のラリーなど）。"
 msgstr ""
 
@@ -1227,7 +1227,7 @@ msgstr ""
 msgid "おすすめのスタンプラリー"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:68
+#: src/components/admin/HomeSectionsForm.tsx:69
 msgid "オフ（ふつう）では、ページと一緒にスクロールします。"
 msgstr ""
 
@@ -1327,7 +1327,7 @@ msgstr ""
 #: src/app/(admin)/admin/pages/page.tsx:24
 #: src/app/(public)/rallies/page.tsx:44
 #: src/app/(public)/sitemap/page.tsx:119
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/landing/QuickLinks.tsx:41
 #: src/components/pages/PageViews.tsx:63
 #: src/components/SiteHeader.tsx:290
@@ -1493,7 +1493,7 @@ msgstr ""
 msgid "コースでつくったラリー：えらんだコースを全部終えると達成。"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:74
+#: src/components/admin/RallyCreate.tsx:76
 msgid "コースでつくる"
 msgstr ""
 
@@ -1741,11 +1741,11 @@ msgstr ""
 msgid "ここに経由地を追加"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:109
+#: src/components/admin/PageTextEditor.tsx:104
 msgid "ここは、本番のサイトの文章です。保存すると、すぐにすべての訪問者の画面が変わります。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:82
+#: src/components/admin/SiteSettingsForm.tsx:83
 msgid "ここは、本番のサイト全体の設定です。保存すると、すぐにすべての訪問者の画面が変わります。内容をよく確かめてから保存してください。"
 msgstr ""
 
@@ -1842,7 +1842,7 @@ msgstr ""
 msgid "このコースを削除"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:92
+#: src/components/admin/RouteEditor.tsx:93
 msgid "このコースを削除します。この操作は取り消せません。よろしいですか？"
 msgstr ""
 
@@ -2050,7 +2050,7 @@ msgstr ""
 msgid "この数の経由地のあとに置く（0 = 最初）"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:69
+#: src/components/admin/PageTextEditor.tsx:70
 msgid "この文章は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr ""
 
@@ -2142,11 +2142,11 @@ msgstr ""
 msgid "この範囲のコース"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:239
+#: src/components/admin/PlacePanel.tsx:276
 msgid "この経由地から指定した半径内にいる場合、スタンプを獲得できます。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:285
+#: src/components/admin/PlacePanel.tsx:125
 msgid "この経由地は公開されています。"
 msgstr ""
 
@@ -2158,7 +2158,7 @@ msgstr ""
 msgid "この経由地を保存しました。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:329
+#: src/components/admin/PlacePanel.tsx:334
 msgid "この経由地を削除"
 msgstr ""
 
@@ -2178,11 +2178,11 @@ msgstr ""
 msgid "この設定で始める"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:54
+#: src/components/admin/SiteSettingsForm.tsx:55
 msgid "この設定は、本番のサイトにすぐ反映されます。すべての訪問者の地図の見た目が変わります。保存しますか？"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:25
+#: src/components/admin/HomeSectionsForm.tsx:26
 msgid "この設定は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr ""
 
@@ -2250,7 +2250,7 @@ msgstr ""
 msgid "これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:132
+#: src/components/admin/SiteSettingsForm.tsx:133
 msgid "コントラスト"
 msgstr ""
 
@@ -2299,10 +2299,10 @@ msgstr ""
 msgid "サイトで見る"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:25
+#: src/components/admin/HomeSectionsForm.tsx:26
 #: src/components/admin/LargeStyleUpload.tsx:55
-#: src/components/admin/PageTextEditor.tsx:69
-#: src/components/admin/SiteSettingsForm.tsx:54
+#: src/components/admin/PageTextEditor.tsx:70
+#: src/components/admin/SiteSettingsForm.tsx:55
 msgid "サイトに反映しますか？"
 msgstr ""
 
@@ -2430,7 +2430,7 @@ msgstr ""
 msgid "スタンプ {stamps}・その他 {others}"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:234
+#: src/components/admin/PlacePanel.tsx:271
 msgid "スタンプ・状態・許可の設定"
 msgstr ""
 
@@ -2597,7 +2597,7 @@ msgstr ""
 msgid "スタンプ帳に記録されています。"
 msgstr ""
 
-#: src/components/admin/GoalsForm.tsx:19
+#: src/components/admin/GoalsForm.tsx:21
 msgid "スタンプ数"
 msgstr ""
 
@@ -2621,7 +2621,7 @@ msgstr ""
 msgid "スタンプ獲得済み"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:239
+#: src/components/admin/PlacePanel.tsx:276
 msgid "スタンプ獲得範囲（m）"
 msgstr ""
 
@@ -2757,7 +2757,7 @@ msgstr ""
 msgid "そのほかの見出し"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:132
+#: src/components/admin/SiteSettingsForm.tsx:133
 msgid "そのまま"
 msgstr ""
 
@@ -2839,12 +2839,12 @@ msgstr ""
 msgid "つぎへ"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:72
+#: src/components/admin/RallyCreate.tsx:74
 #: src/components/admin/RallyEditor.tsx:193
 msgid "つくり方"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:77
+#: src/components/admin/RallyCreate.tsx:79
 msgid "つくり方は、あとからラリーの画面で変えられます。"
 msgstr ""
 
@@ -3011,11 +3011,11 @@ msgstr ""
 msgid "ニックネームでもかまいません。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:163
+#: src/components/admin/AdminItemForm.tsx:146
 msgid "はい"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:67
+#: src/components/admin/HomeSectionsForm.tsx:68
 msgid "はじめての方のホームを、前の見せ方（画面が止まって切り替わる）にする"
 msgstr ""
 
@@ -3301,7 +3301,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:135
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:32
 #: src/components/SiteHeader.tsx:470
 msgid "プライバシーポリシー"
@@ -3311,7 +3311,7 @@ msgstr ""
 msgid "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:110
+#: src/components/admin/PlacePanel.tsx:147
 msgid "ふりがな（読み）"
 msgstr ""
 
@@ -3319,7 +3319,7 @@ msgstr ""
 msgid "ふりがな表示"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:135
+#: src/components/admin/PageTextEditor.tsx:130
 #: src/components/admin/PreviewFrame.tsx:32
 #: src/components/admin/RouteEditor.tsx:171
 msgid "プレビュー"
@@ -3382,6 +3382,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:30
 #: src/components/admin/admin-menu.tsx:63
+#: src/components/admin/AdminCommandPalette.tsx:87
 msgid "ページ"
 msgstr ""
 
@@ -3406,6 +3407,20 @@ msgstr ""
 #: src/components/ScrollTopButton.tsx:28
 #: src/components/ScrollTopButton.tsx:29
 msgid "ページの先頭へ"
+msgstr ""
+
+#: src/components/admin/AdminCommandPalette.tsx:76
+msgid "ページの名前を入力"
+msgstr ""
+
+#: src/components/admin/AdminCommandPalette.tsx:60
+#: src/components/admin/AdminCommandPalette.tsx:66
+#: src/components/admin/AdminCommandPalette.tsx:75
+msgid "ページを探す"
+msgstr ""
+
+#: src/components/admin/AdminCommandPalette.tsx:60
+msgid "ページを探す（Ctrl+K）"
 msgstr ""
 
 #: src/app/(public)/error.tsx:27
@@ -3433,7 +3448,7 @@ msgstr ""
 msgid "ページ移動"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:95
+#: src/components/admin/SiteSettingsForm.tsx:96
 msgid "ベースの地図"
 msgstr ""
 
@@ -3451,7 +3466,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:91
 #: src/app/(public)/status/page.tsx:19
 #: src/app/(public)/story/page.tsx:42
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:88
 #: src/components/pages/PageViews.tsx:151
 #: src/components/pages/PageViews.tsx:191
@@ -3466,7 +3481,7 @@ msgstr ""
 msgid "ホームに戻る"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:52
+#: src/components/admin/HomeSectionsForm.tsx:53
 msgid "ホームページの表示"
 msgstr ""
 
@@ -3531,7 +3546,7 @@ msgstr ""
 msgid "ほかの絞りこみ"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:168
+#: src/components/admin/PageTextEditor.tsx:163
 msgid "ほかの言語（ドイツ語など）の訪問者には、English の文章が表示されます。"
 msgstr ""
 
@@ -3539,7 +3554,7 @@ msgstr ""
 msgid "ほぼ平坦"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:217
+#: src/components/admin/AdminItemForm.tsx:200
 msgid "まだ、ありません。"
 msgstr ""
 
@@ -3571,11 +3586,6 @@ msgstr ""
 
 #: src/components/auth/authUi.tsx:26
 msgid "または"
-msgstr ""
-
-#: src/components/admin/HomeSectionsForm.tsx:76
-#: src/components/admin/SiteSettingsForm.tsx:167
-msgid "まだ保存していません。"
 msgstr ""
 
 #: src/components/admin/PhotoLibrary.tsx:175
@@ -3651,7 +3661,7 @@ msgstr ""
 msgid "メールを開いて番号を見たら、この画面にもどって入力してください。届かないときは、迷惑メールのフォルダも見てください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:188
+#: src/components/admin/PlacePanel.tsx:225
 msgid "メインの写真"
 msgstr ""
 
@@ -3777,7 +3787,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:132
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:20
 #: src/components/SiteHeader.tsx:467
 msgid "よくあるご質問"
@@ -3835,11 +3845,11 @@ msgstr ""
 msgid "ラリーに入る経由地"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:84
+#: src/components/admin/RallyCreate.tsx:86
 msgid "ラリーに入れるコース"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:84
+#: src/components/admin/RallyCreate.tsx:86
 msgid "ラリーに入れる経由地"
 msgstr ""
 
@@ -3859,7 +3869,7 @@ msgstr ""
 msgid "ラリーの中身を保存しました。"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:81
+#: src/components/admin/RallyCreate.tsx:83
 #: src/components/admin/RallyEditor.tsx:158
 msgid "ラリーの名前"
 msgstr ""
@@ -3901,7 +3911,7 @@ msgstr ""
 msgid "ラリーを読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr ""
 
-#: src/components/admin/GoalsForm.tsx:19
+#: src/components/admin/GoalsForm.tsx:21
 msgid "ラリーを達成した人・回数"
 msgstr ""
 
@@ -3954,7 +3964,7 @@ msgstr ""
 msgid "リンク先のアドレス"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:58
+#: src/components/admin/HomeSectionsForm.tsx:59
 msgid "リンク先のページが用意できてから、オンにしてください。オフの間は、ホームページに出ません。"
 msgstr ""
 
@@ -4135,7 +4145,7 @@ msgstr ""
 msgid "一度に取り込める数をこえています（{writes} 回の保存が必要で、上限は {IMPORT_WRITE_LIMIT} 回です）。ファイルを分けて、時間をおいて取り込んでください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:151
+#: src/components/admin/PlacePanel.tsx:188
 msgid "一時停止の設定"
 msgstr ""
 
@@ -4214,17 +4224,18 @@ msgstr ""
 #: src/components/admin/one-map/OneMap.tsx:300
 #: src/components/admin/one-map/OneMap.tsx:311
 #: src/components/admin/one-map/OneMap.tsx:346
-#: src/components/admin/PlaceOrderList.tsx:69
-#: src/components/admin/PlacePanel.tsx:99
+#: src/components/admin/PlaceOrderList.tsx:70
+#: src/components/admin/PlacePanel.tsx:100
 #: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
 #: src/components/admin/RallyMemberPicker.tsx:79
 #: src/components/admin/RouteTable.tsx:43
+#: src/components/admin/StatusStrip.tsx:19
 msgid "下書き"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:102
+#: src/components/admin/RallyCreate.tsx:98
 msgid "下書きとして作る"
 msgstr ""
 
@@ -4374,7 +4385,7 @@ msgstr ""
 msgid "休業日"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:212
+#: src/components/admin/PlacePanel.tsx:249
 msgid "位置"
 msgstr ""
 
@@ -4406,7 +4417,7 @@ msgstr ""
 msgid "位置を確認していない"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:68
+#: src/components/admin/PlacePanel.tsx:69
 msgid "位置を設定してください（地図上で指定するか、緯度・経度を入力します）。"
 msgstr ""
 
@@ -4426,7 +4437,7 @@ msgstr ""
 msgid "位置情報は保存されません。記録されるのはスタンプの獲得履歴のみです。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:221
+#: src/components/admin/PlacePanel.tsx:258
 msgid "位置情報は公式データをもとに設定し、地図上で確認してください（推測での入力は不可）。"
 msgstr ""
 
@@ -4438,7 +4449,7 @@ msgstr ""
 msgid "位置未設定"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:224
+#: src/components/admin/PlacePanel.tsx:261
 msgid "位置確認済み"
 msgstr ""
 
@@ -4472,11 +4483,7 @@ msgstr ""
 msgid "体験"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:102
-msgid "作っています…"
-msgstr ""
-
-#: src/components/admin/AdminItemForm.tsx:332
+#: src/components/admin/AdminItemForm.tsx:366
 msgid "作成"
 msgstr ""
 
@@ -4511,10 +4518,11 @@ msgstr ""
 msgid "例えば、所要時間4時間・距離8km・登り500m・下り500mの場合、1.8×4 ＋ 0.3×8 ＋ 10×0.5 ＋ 0.6×0.5 ＝ 14.9 となり、星1つとなります。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:332
+#: src/components/admin/AdminItemForm.tsx:366
+#: src/components/admin/AdminSaveBar.tsx:65
+#: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/FuriganaWords.tsx:151
-#: src/components/admin/PageTextEditor.tsx:104
 #: src/components/ProfileSettings.tsx:271
 msgid "保存"
 msgstr ""
@@ -4527,8 +4535,7 @@ msgstr ""
 msgid "保存した地図を開く"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:324
-#: src/components/admin/PageTextEditor.tsx:98
+#: src/components/admin/AdminSaveBar.tsx:68
 msgid "保存していない変更があります"
 msgstr ""
 
@@ -4540,23 +4547,19 @@ msgstr ""
 msgid "保存していない変更があります。先に保存してください。"
 msgstr ""
 
+#: src/components/admin/AdminSaveBar.tsx:62
 #: src/components/admin/useDiscardCheck.ts:20
 #: src/components/admin/useUnsavedGuard.ts:13
 msgid "保存していない変更は消えます。"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/SiteSettingsForm.tsx:162
-msgid "保存しています…"
-msgstr ""
-
-#: src/components/admin/AdminItemForm.tsx:328
+#: src/components/admin/AdminItemForm.tsx:370
 msgid "保存して次へ"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:131
-#: src/components/admin/GoalsForm.tsx:28
-#: src/components/admin/HomeSectionsForm.tsx:39
+#: src/components/admin/AdminItemForm.tsx:119
+#: src/components/admin/GoalsForm.tsx:30
+#: src/components/admin/HomeSectionsForm.tsx:40
 #: src/components/admin/PhotoLibrary.tsx:303
 #: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
@@ -4569,11 +4572,11 @@ msgstr ""
 msgid "保存しました。この経由地は下書きに戻っています。もう一度「公開する」を押してください。"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:85
+#: src/components/admin/PageTextEditor.tsx:86
 msgid "保存しました。サイトに反映されています。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:69
+#: src/components/admin/SiteSettingsForm.tsx:70
 msgid "保存しました。サイトの地図に反映されています。"
 msgstr ""
 
@@ -4585,21 +4588,19 @@ msgstr ""
 msgid "保存しました。ただし、未完成の経由地が{heldCount}件あり、まだ保存していません（赤く示した項目）。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:108
+#: src/components/admin/AdminItemForm.tsx:96
 msgid "保存しました。次に確認する場所はありません。"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:25
-#: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/PageTextEditor.tsx:69
-#: src/components/admin/SiteSettingsForm.tsx:54
-#: src/components/admin/SiteSettingsForm.tsx:162
+#: src/components/admin/HomeSectionsForm.tsx:26
+#: src/components/admin/PageTextEditor.tsx:70
+#: src/components/admin/SiteSettingsForm.tsx:55
 #: src/components/settings/PasskeyManager.tsx:150
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:281
+#: src/components/admin/PlacePanel.tsx:318
 msgid "保存するとこの経由地は下書きに戻ります。"
 msgstr ""
 
@@ -4613,8 +4614,8 @@ msgstr ""
 msgid "保存できません。赤く示した項目を直してください。"
 msgstr ""
 
-#: src/components/admin/GoalsForm.tsx:28
 #: src/components/admin/GoalsForm.tsx:30
+#: src/components/admin/GoalsForm.tsx:32
 msgid "保存できませんでした。"
 msgstr ""
 
@@ -4635,14 +4636,11 @@ msgstr ""
 msgid "保存をキャンセルしました。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:332
+#: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:192
-#: src/components/admin/PageTextEditor.tsx:104
 msgid "保存中…"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:324
-#: src/components/admin/PageTextEditor.tsx:98
 #: src/components/OfflinePack.tsx:112
 msgid "保存済み"
 msgstr ""
@@ -4660,7 +4658,7 @@ msgstr ""
 msgid "停止"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:162
+#: src/components/admin/PlacePanel.tsx:199
 msgid "停止する"
 msgstr ""
 
@@ -4668,7 +4666,7 @@ msgstr ""
 msgid "停止中"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:166
+#: src/components/admin/PlacePanel.tsx:203
 msgid "停止時間（秒）"
 msgstr ""
 
@@ -4686,11 +4684,11 @@ msgstr ""
 msgid "元のページ"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:67
+#: src/components/admin/PlacePanel.tsx:68
 msgid "先に「経由地を保存」を押してください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:281
+#: src/components/admin/PlacePanel.tsx:318
 msgid "先にコースを保存してください。"
 msgstr ""
 
@@ -4714,11 +4712,11 @@ msgstr ""
 msgid "先頭の写真が、この経由地のメイン写真です。ほかの写真は、この経由地のページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:256
+#: src/components/admin/AdminItemForm.tsx:239
 msgid "先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:125
+#: src/components/admin/SiteSettingsForm.tsx:126
 msgid "光の向き"
 msgstr ""
 
@@ -4778,11 +4776,11 @@ msgstr ""
 msgid "公式サイトで詳しく見る"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:69
+#: src/components/admin/PlacePanel.tsx:70
 msgid "公式情報で位置を確認し、「位置確認済み」にチェックを入れて情報源を入力してください。"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:101
+#: src/components/admin/PageTextEditor.tsx:99
 #: src/components/admin/PublicSiteLink.tsx:18
 msgid "公開サイトで見る"
 msgstr ""
@@ -4802,7 +4800,7 @@ msgstr ""
 
 #: src/components/admin/CommentInbox.tsx:135
 #: src/components/admin/CommentInbox.tsx:173
-#: src/components/admin/PlacePanel.tsx:293
+#: src/components/admin/PlacePanel.tsx:119
 #: src/components/admin/RallyEditor.tsx:144
 msgid "公開する"
 msgstr ""
@@ -4811,16 +4809,20 @@ msgstr ""
 msgid "公開できるようになったら、ここにスタンプのラリーが表示されます。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:369
+#: src/components/admin/AdminItemForm.tsx:333
 msgid "公開と記事の情報"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:104
+#: src/components/admin/RallyCreate.tsx:97
 msgid "公開は、作ったあとのラリーの画面からできます。"
 msgstr ""
 
+#: src/components/admin/StatusStrip.tsx:17
+msgid "公開まで"
+msgstr ""
+
 #. placeholder {0}: blockers.filter((b) => b !== "unsaved").length
-#: src/components/admin/PlacePanel.tsx:102
+#: src/components/admin/PlacePanel.tsx:103
 msgid "公開まであと{0}項目"
 msgstr ""
 
@@ -4842,12 +4844,13 @@ msgstr ""
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/CommentInbox.tsx:31
 #: src/components/admin/map-editor/PlaceList.tsx:138
-#: src/components/admin/PlaceOrderList.tsx:69
-#: src/components/admin/PlacePanel.tsx:99
+#: src/components/admin/PlaceOrderList.tsx:70
+#: src/components/admin/PlacePanel.tsx:100
 #: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
 #: src/components/admin/RouteTable.tsx:43
+#: src/components/admin/StatusStrip.tsx:23
 msgid "公開中"
 msgstr ""
 
@@ -4888,7 +4891,7 @@ msgstr ""
 msgid "公開中の経由地をすべて下書きに戻します。コースは「準備中」として一覧に残ります。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:332
+#: src/components/admin/PlacePanel.tsx:337
 msgid "公開中の経由地を削除するには、先に「非公開にする」を押してください。"
 msgstr ""
 
@@ -4912,7 +4915,7 @@ msgstr ""
 msgid "共有する"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:362
+#: src/components/admin/AdminItemForm.tsx:326
 msgid "内容"
 msgstr ""
 
@@ -4982,9 +4985,9 @@ msgstr ""
 #: src/components/admin/BlockEditor.tsx:358
 #: src/components/admin/BlockEditor.tsx:505
 #: src/components/admin/map-editor/MapEditor.tsx:1160
-#: src/components/admin/PlacePanel.tsx:137
+#: src/components/admin/PlacePanel.tsx:174
 #: src/components/admin/RouteEditor.tsx:239
-#: src/components/admin/SiteSettingsForm.tsx:46
+#: src/components/admin/SiteSettingsForm.tsx:47
 #: src/components/admin/useChecklistLabels.ts:19
 #: src/components/landing/HeroSlides.tsx:68
 #: src/components/map/MapLayersSheet.tsx:40
@@ -4995,7 +4998,7 @@ msgid "写真"
 msgstr ""
 
 #. placeholder {0}: i + 2
-#: src/components/admin/PlacePanel.tsx:193
+#: src/components/admin/PlacePanel.tsx:230
 msgid "写真 {0}"
 msgstr ""
 
@@ -5019,7 +5022,7 @@ msgstr ""
 msgid "写真「{0}」は入りませんでした（{1}）"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:145
+#: src/components/admin/PlacePanel.tsx:182
 #: src/components/admin/RouteEditor.tsx:263
 msgid "写真URLは https:// で始まる形式で入力してください。"
 msgstr ""
@@ -5151,7 +5154,7 @@ msgstr ""
 msgid "出どころの文字"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:115
+#: src/components/admin/PlacePanel.tsx:152
 #: src/components/admin/RouteEditor.tsx:310
 #: src/components/admin/RouteEditor.tsx:311
 #: src/components/RouteView.tsx:234
@@ -5213,7 +5216,7 @@ msgstr ""
 msgid "初めの設定に戻す"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:165
+#: src/components/admin/SiteSettingsForm.tsx:163
 msgid "初期値にする"
 msgstr ""
 
@@ -5227,7 +5230,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:25
 #: src/app/(public)/sitemap/page.tsx:134
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
 #: src/components/SiteHeader.tsx:469
 msgid "利用規約"
@@ -5266,7 +5269,7 @@ msgid "制限中"
 msgstr ""
 
 #: src/components/admin/AccessPointsEditor.tsx:53
-#: src/components/admin/AdminItemForm.tsx:374
+#: src/components/admin/AdminItemForm.tsx:338
 #: src/components/admin/AdminListTable.tsx:360
 #: src/components/admin/AdminListTable.tsx:394
 #: src/components/admin/AdminListTable.tsx:466
@@ -5279,7 +5282,7 @@ msgstr ""
 #: src/components/admin/FuriganaWords.tsx:160
 #: src/components/admin/HoursInput.tsx:36
 #: src/components/admin/map-editor/PlaceList.tsx:122
-#: src/components/admin/PlacePanel.tsx:130
+#: src/components/admin/PlacePanel.tsx:167
 #: src/components/admin/PlaceTable.tsx:141
 #: src/components/admin/PlaceTable.tsx:206
 #: src/components/admin/RallyEditor.tsx:227
@@ -5300,24 +5303,24 @@ msgstr ""
 msgid "削除しました。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:137
+#: src/components/admin/AdminItemForm.tsx:125
 #: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/RallyEditor.tsx:124
-#: src/components/admin/RouteEditor.tsx:92
+#: src/components/admin/RouteEditor.tsx:93
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除しますか？"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:137
-#: src/components/admin/AdminItemForm.tsx:376
+#: src/components/admin/AdminItemForm.tsx:125
+#: src/components/admin/AdminItemForm.tsx:340
 #: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/FuriganaWords.tsx:65
 #: src/components/admin/RallyEditor.tsx:124
-#: src/components/admin/RouteEditor.tsx:92
+#: src/components/admin/RouteEditor.tsx:93
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除する"
 msgstr ""
@@ -5549,6 +5552,11 @@ msgstr ""
 msgid "反映する"
 msgstr ""
 
+#: src/components/admin/AdminSaveBar.tsx:62
+#: src/components/admin/AdminSaveBar.tsx:73
+msgid "取り消す"
+msgstr ""
+
 #. placeholder {0}: report.filter((r) => r.status === "created").length
 #. placeholder {1}: report.filter((r) => r.status === "updated").length
 #. placeholder {2}: report.filter((r) => r.status === "skipped").length
@@ -5610,7 +5618,7 @@ msgstr ""
 
 #: src/components/admin/AdminListTable.tsx:77
 #: src/components/admin/PhotoLibrary.tsx:181
-#: src/components/admin/RallyCreate.tsx:80
+#: src/components/admin/RallyCreate.tsx:82
 #: src/components/admin/RallyEditor.tsx:155
 #: src/components/admin/RallyList.tsx:131
 #: src/components/admin/RouteTable.tsx:170
@@ -5785,7 +5793,7 @@ msgstr ""
 msgid "国土地理院のスタイルファイル"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:151
+#: src/components/admin/SiteSettingsForm.tsx:152
 msgid "国土地理院の標高タイルで、傾けた地図の山を高く見せます。読みこむタイルが増えるので、電波の弱い山の中では重くなります。下の見本は平らなままです。「地図」ページで確かめてください。"
 msgstr ""
 
@@ -5798,11 +5806,11 @@ msgstr ""
 msgid "地名・スポット名で検索"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:139
+#: src/components/admin/SiteSettingsForm.tsx:140
 msgid "地名の大きさ"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:47
+#: src/components/admin/SiteSettingsForm.tsx:48
 msgid "地名や記号が大きく、はっきり読める地図です。色の濃さとコントラストの調整は効きません。電波がないときは、名前が出ないことがあります。"
 msgstr ""
 
@@ -5893,7 +5901,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/settings/page.tsx:24
 #: src/components/admin/admin-menu.tsx:66
-#: src/components/admin/SiteSettingsForm.tsx:90
+#: src/components/admin/SiteSettingsForm.tsx:91
 msgid "地図の見た目"
 msgstr ""
 
@@ -5971,7 +5979,7 @@ msgstr ""
 msgid "地図を表示できませんでした。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:130
+#: src/components/admin/SiteSettingsForm.tsx:131
 msgid "地図を見やすくする"
 msgstr ""
 
@@ -6013,7 +6021,7 @@ msgstr ""
 msgid "地域で絞り込む"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:115
+#: src/components/admin/SiteSettingsForm.tsx:116
 msgid "地形の濃さ"
 msgstr ""
 
@@ -6027,7 +6035,7 @@ msgstr ""
 msgid "地形の陰影"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:108
+#: src/components/admin/PlacePanel.tsx:145
 #: src/components/admin/RouteEditor.tsx:185
 msgid "基本情報"
 msgstr ""
@@ -6070,6 +6078,10 @@ msgstr ""
 msgid "変更の履歴"
 msgstr ""
 
+#: src/components/admin/AdminSaveBar.tsx:62
+msgid "変更を取り消しますか？"
+msgstr ""
+
 #: src/components/admin/useDiscardCheck.ts:20
 msgid "変更を捨てますか？"
 msgstr ""
@@ -6089,7 +6101,7 @@ msgstr ""
 msgid "大きい"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:47
+#: src/components/admin/SiteSettingsForm.tsx:48
 #: src/components/map/MapLayersSheet.tsx:40
 msgid "大きい文字"
 msgstr ""
@@ -6214,7 +6226,7 @@ msgstr ""
 msgid "対象の場所から離れています。近づいてからもう一度お試しください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:124
+#: src/components/admin/PlacePanel.tsx:161
 msgid "専用スタンプ画像"
 msgstr ""
 
@@ -6301,7 +6313,7 @@ msgstr ""
 msgid "店舗・施設"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:122
+#: src/components/admin/SiteSettingsForm.tsx:123
 msgid "影の色"
 msgstr ""
 
@@ -6561,7 +6573,7 @@ msgstr ""
 msgid "数字は目安です。星の数は、この計算結果をもとに当サイトの運営者がコースごとに算出しています。"
 msgstr ""
 
-#: src/components/admin/GoalsForm.tsx:43
+#: src/components/admin/GoalsForm.tsx:45
 msgid "数字を空にすると、その目標はなしになります。保存すると、ページを開き直したときに反映されます。"
 msgstr ""
 
@@ -6622,7 +6634,7 @@ msgid "新しいパスワード"
 msgstr ""
 
 #: src/app/(admin)/admin/rallies/page.tsx:25
-#: src/components/admin/RallyCreate.tsx:65
+#: src/components/admin/RallyCreate.tsx:67
 msgid "新しいラリー"
 msgstr ""
 
@@ -6651,7 +6663,7 @@ msgstr ""
 msgid "新しく作るには、名前（日本語）が必要です"
 msgstr ""
 
-#: src/components/admin/RouteEditor.tsx:142
+#: src/components/admin/RouteEditor.tsx:143
 msgid "新規コース"
 msgstr ""
 
@@ -6706,7 +6718,7 @@ msgstr ""
 msgid "日本のほかの地域"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:64
+#: src/components/admin/PageTextEditor.tsx:65
 msgid "日本語"
 msgstr ""
 
@@ -6734,7 +6746,7 @@ msgstr ""
 msgid "日本遺産「葛城修験」PR動画（180秒）"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:123
+#: src/components/admin/SiteSettingsForm.tsx:124
 msgid "明るい面の色"
 msgstr ""
 
@@ -6790,7 +6802,7 @@ msgstr ""
 msgid "書いてありません"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:119
+#: src/components/admin/PageTextEditor.tsx:114
 msgid "書きかえると、「案です」の表示や更新日の表示は出なくなります。日付などは、本文に書いてください。"
 msgstr ""
 
@@ -6798,7 +6810,7 @@ msgstr ""
 msgid "書き手を管理する"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:115
+#: src/components/admin/PageTextEditor.tsx:110
 msgid "書き方"
 msgstr ""
 
@@ -6819,9 +6831,8 @@ msgstr ""
 msgid "木曜日"
 msgstr ""
 
-#: src/components/admin/PlaceOrderList.tsx:65
-#: src/components/admin/PlaceOrderList.tsx:66
-#: src/components/admin/PlacePanel.tsx:100
+#: src/components/admin/PlaceOrderList.tsx:67
+#: src/components/admin/PlacePanel.tsx:101
 msgid "未保存"
 msgstr ""
 
@@ -6898,10 +6909,10 @@ msgstr ""
 msgid "本人確認に失敗しました。もう一度お試しください。"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:352
+#: src/components/admin/AdminItemForm.tsx:316
 #: src/components/admin/BlockEditor.tsx:354
-#: src/components/admin/PageTextEditor.tsx:157
-#: src/components/admin/PageTextEditor.tsx:158
+#: src/components/admin/PageTextEditor.tsx:152
+#: src/components/admin/PageTextEditor.tsx:153
 msgid "本文"
 msgstr ""
 
@@ -6939,7 +6950,7 @@ msgid "東"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:135
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:74
 #: src/components/StatusWord.tsx:21
 msgid "案内のみ"
 msgstr ""
@@ -6977,7 +6988,7 @@ msgstr ""
 
 #: src/components/admin/AdminProfileMenu.tsx:173
 #: src/components/admin/map-editor/MapEditor.tsx:1160
-#: src/components/admin/SiteSettingsForm.tsx:43
+#: src/components/admin/SiteSettingsForm.tsx:44
 #: src/components/map/MapLayersSheet.tsx:40
 #: src/components/settings/PrefsForm.tsx:50
 msgid "標準"
@@ -7013,7 +7024,7 @@ msgstr ""
 msgid "横の長さ"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:112
+#: src/components/admin/PageTextEditor.tsx:107
 msgid "欄には、いまサイトに出ている文章が入っています。書きかえた欄だけが保存されます。写真はバナー、コースはコース、お知らせはお知らせの画面で変えられます。"
 msgstr ""
 
@@ -7111,7 +7122,7 @@ msgstr ""
 msgid "歴史"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:114
+#: src/components/admin/PlacePanel.tsx:151
 #: src/components/admin/RouteEditor.tsx:296
 #: src/components/admin/RouteEditor.tsx:297
 #: src/components/admin/useChecklistLabels.ts:17
@@ -7152,7 +7163,7 @@ msgstr ""
 msgid "注の文がありません"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:74
 #: src/components/StatusWord.tsx:31
 msgid "注意"
 msgstr ""
@@ -7180,7 +7191,7 @@ msgstr ""
 msgid "海外から来ました"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:45
+#: src/components/admin/SiteSettingsForm.tsx:46
 msgid "海岸線と境目だけの、いちばん静かな地図です。"
 msgstr ""
 
@@ -7196,12 +7207,12 @@ msgid "消すと、その端末では、顔や指紋でログインできなく�
 msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1160
-#: src/components/admin/SiteSettingsForm.tsx:44
+#: src/components/admin/SiteSettingsForm.tsx:45
 #: src/components/map/MapLayersSheet.tsx:40
 msgid "淡色"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:49
+#: src/components/admin/SiteSettingsForm.tsx:50
 #: src/components/map/MapLayersSheet.tsx:40
 msgid "淡色地図+陰影"
 msgstr ""
@@ -7281,7 +7292,7 @@ msgstr ""
 msgid "状態"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:234
+#: src/components/admin/PlacePanel.tsx:271
 msgid "状態・許可の設定"
 msgstr ""
 
@@ -7293,7 +7304,7 @@ msgstr ""
 msgid "状況"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:261
+#: src/components/admin/PlacePanel.tsx:298
 msgid "状況の補足"
 msgstr ""
 
@@ -7335,7 +7346,7 @@ msgstr ""
 msgid "現在のルート線を経由地の順に区間分割します（経由地が線と離れている場合は直線になります）"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:250
+#: src/components/admin/PlacePanel.tsx:287
 #: src/components/PlaceFacts.tsx:34
 msgid "現在の状況"
 msgstr ""
@@ -7409,7 +7420,7 @@ msgstr ""
 msgid "現地に到着した利用者がスタンプを獲得できます。公開には現地の許可確認が必要です。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:265
+#: src/components/admin/PlacePanel.tsx:302
 msgid "現地の許可"
 msgstr ""
 
@@ -7417,7 +7428,7 @@ msgstr ""
 msgid "現地の許可が確認されていません。許可を得たうえで「許可確認済み」にチェックを入れてください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:70
+#: src/components/admin/PlacePanel.tsx:71
 msgid "現地の許可を確認し、「許可確認済み」にチェックを入れてください。"
 msgstr ""
 
@@ -7513,7 +7524,7 @@ msgid "登録ありがとうございます"
 msgstr ""
 
 #: src/app/(admin)/admin/page.tsx:113
-#: src/components/admin/GoalsForm.tsx:19
+#: src/components/admin/GoalsForm.tsx:21
 msgid "登録した人"
 msgstr ""
 
@@ -7547,7 +7558,7 @@ msgstr ""
 msgid "登録済みの方は、ここからログインします。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:45
+#: src/components/admin/SiteSettingsForm.tsx:46
 msgid "白地図"
 msgstr ""
 
@@ -7661,7 +7672,7 @@ msgstr ""
 msgid "確認中…"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:226
+#: src/components/admin/PlacePanel.tsx:263
 msgid "確認元の情報源（サイト名・URLなど）"
 msgstr ""
 
@@ -7725,7 +7736,7 @@ msgstr ""
 msgid "種類"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:119
+#: src/components/admin/PlacePanel.tsx:156
 msgid "種類とスタンプ"
 msgstr ""
 
@@ -7733,7 +7744,7 @@ msgstr ""
 msgid "種類の絵"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:46
+#: src/components/admin/SiteSettingsForm.tsx:47
 msgid "空から撮った写真の地図です。"
 msgstr ""
 
@@ -7741,7 +7752,7 @@ msgstr ""
 msgid "空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:146
+#: src/components/admin/SiteSettingsForm.tsx:147
 msgid "立体の地図（3D）"
 msgstr ""
 
@@ -7859,7 +7870,7 @@ msgstr ""
 msgid "納経帳"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:201
+#: src/components/admin/PlacePanel.tsx:238
 msgid "紹介コメント"
 msgstr ""
 
@@ -7893,7 +7904,7 @@ msgstr ""
 
 #: src/components/admin/AccessPointsEditor.tsx:78
 #: src/components/admin/CourseAreaEditor.tsx:282
-#: src/components/admin/PlacePanel.tsx:217
+#: src/components/admin/PlacePanel.tsx:254
 #: src/components/admin/PlaceTable.tsx:140
 msgid "経度"
 msgstr ""
@@ -7941,7 +7952,7 @@ msgstr ""
 msgid "経由地でつくったラリー：えらんだ経由地のスタンプを全部押すと達成。"
 msgstr ""
 
-#: src/components/admin/RallyCreate.tsx:75
+#: src/components/admin/RallyCreate.tsx:77
 msgid "経由地でつくる"
 msgstr ""
 
@@ -7986,7 +7997,7 @@ msgstr ""
 msgid "経由地を作った"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:279
+#: src/components/admin/PlacePanel.tsx:316
 msgid "経由地を保存"
 msgstr ""
 
@@ -8027,7 +8038,7 @@ msgstr ""
 msgid "経由地一覧に戻る"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:109
+#: src/components/admin/PlacePanel.tsx:146
 msgid "経由地名"
 msgstr ""
 
@@ -8074,7 +8085,7 @@ msgstr ""
 msgid "線がない"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:118
+#: src/components/admin/PageTextEditor.tsx:113
 msgid "線から下は、いちばん下の注意書きになります。"
 msgstr ""
 
@@ -8082,7 +8093,7 @@ msgstr ""
 msgid "線と経由地から作りなおす"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:141
+#: src/components/admin/SiteSettingsForm.tsx:142
 msgid "線の太さ"
 msgstr ""
 
@@ -8108,7 +8119,7 @@ msgstr ""
 msgid "編集して下書きに戻す"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:338
+#: src/components/admin/AdminItemForm.tsx:302
 msgid "編集する内容"
 msgstr ""
 
@@ -8148,7 +8159,7 @@ msgstr ""
 
 #: src/components/admin/AccessPointsEditor.tsx:75
 #: src/components/admin/CourseAreaEditor.tsx:278
-#: src/components/admin/PlacePanel.tsx:214
+#: src/components/admin/PlacePanel.tsx:251
 #: src/components/admin/PlaceTable.tsx:139
 msgid "緯度"
 msgstr ""
@@ -8204,7 +8215,7 @@ msgstr ""
 msgid "自分の権限は変更できません。他の管理者に依頼してください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:161
+#: src/components/admin/PlacePanel.tsx:198
 #: src/components/ThemeSwitcher.tsx:30
 msgid "自動"
 msgstr ""
@@ -8235,19 +8246,19 @@ msgstr ""
 msgid "船で約{n}分"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:44
+#: src/components/admin/SiteSettingsForm.tsx:45
 msgid "色がおだやかで、道と名前が見やすい地図です。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:131
+#: src/components/admin/SiteSettingsForm.tsx:132
 msgid "色の濃さ"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:133
+#: src/components/admin/SiteSettingsForm.tsx:134
 msgid "色を薄くすると、道すじや印が目立ちます。濃さ100%、コントラスト「そのまま」が、国土地理院の地図のままです。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:51
+#: src/components/admin/SiteSettingsForm.tsx:52
 msgid "色別標高図（緑〜茶）"
 msgstr ""
 
@@ -8361,7 +8372,7 @@ msgstr ""
 msgid "表形式で一括入力"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:127
+#: src/components/admin/PageTextEditor.tsx:122
 #: src/components/admin/PhotoLibrary.tsx:155
 msgid "表示"
 msgstr ""
@@ -8379,7 +8390,7 @@ msgstr ""
 msgid "表示する"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:181
+#: src/components/admin/PlacePanel.tsx:218
 msgid "表示する写真"
 msgstr ""
 
@@ -8451,6 +8462,10 @@ msgstr ""
 msgid "見つからない写真（その写真だけ入りません）：{0}"
 msgstr ""
 
+#: src/components/admin/AdminCommandPalette.tsx:88
+msgid "見つかりません"
+msgstr ""
+
 #: src/components/admin/FuriganaWords.tsx:127
 #: src/components/admin/PhotoLibrary.tsx:176
 #: src/components/admin/RelationPicker.tsx:137
@@ -8481,7 +8496,7 @@ msgstr ""
 msgid "見出し"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:117
+#: src/components/admin/PageTextEditor.tsx:112
 msgid "見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。"
 msgstr ""
 
@@ -8498,7 +8513,7 @@ msgstr ""
 msgid "観光情報"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:57
+#: src/components/admin/HomeSectionsForm.tsx:58
 msgid "観光情報（観光・グルメ・お土産・体験・宿泊）を表示する"
 msgstr ""
 
@@ -8566,7 +8581,7 @@ msgstr ""
 msgid "記事内のコース・スポット"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:140
+#: src/components/admin/SiteSettingsForm.tsx:141
 msgid "記号の大きさ"
 msgstr ""
 
@@ -8574,7 +8589,7 @@ msgstr ""
 msgid "訪れる人の、全体の地図に出る四角です。ふだんは、確かめた線のまわりに自動で決まります。ここで手で決めると、まだ公開していないコースも、「準備中」として地図に出ます。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:92
+#: src/components/admin/SiteSettingsForm.tsx:93
 msgid "訪問者が見る地図（マップ画面、コースのページ）の見た目です。地図を作る管理画面の地図は、見やすさのため、いつも「標準」です。"
 msgstr ""
 
@@ -8582,7 +8597,7 @@ msgstr ""
 msgid "設定"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:125
+#: src/components/admin/PlacePanel.tsx:162
 msgid "設定すると、標準の赤いスタンプの代わりにこの画像が表示されます。正方形・背景透過の画像を推奨します。"
 msgstr ""
 
@@ -8590,15 +8605,15 @@ msgstr ""
 msgid "設定はあとから「メニュー」の「表示設定」で変更できます。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:269
+#: src/components/admin/PlacePanel.tsx:306
 msgid "許可元・担当者"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:235
+#: src/components/admin/PlacePanel.tsx:272
 msgid "許可未確認"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:267
+#: src/components/admin/PlacePanel.tsx:304
 msgid "許可確認済み"
 msgstr ""
 
@@ -8624,7 +8639,7 @@ msgstr ""
 msgid "詳しく読む"
 msgstr ""
 
-#: src/components/admin/AdminItemForm.tsx:352
+#: src/components/admin/AdminItemForm.tsx:316
 #: src/components/map/MapScreen.tsx:467
 msgid "詳細"
 msgstr ""
@@ -8639,7 +8654,7 @@ msgstr ""
 msgid "詳細情報"
 msgstr ""
 
-#: src/components/admin/HomeSectionsForm.tsx:63
+#: src/components/admin/HomeSectionsForm.tsx:64
 msgid "詳細設定"
 msgstr ""
 
@@ -8649,7 +8664,7 @@ msgstr ""
 
 #: src/components/admin/HomeTextFields.tsx:22
 #: src/components/admin/HomeTextFields.tsx:36
-#: src/components/admin/PlacePanel.tsx:113
+#: src/components/admin/PlacePanel.tsx:150
 #: src/components/SpotText.tsx:18
 msgid "説明"
 msgstr ""
@@ -8906,11 +8921,11 @@ msgstr ""
 msgid "通信できないため、あとで自動送信します。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:74
 msgid "通常"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:73
+#: src/components/admin/PlacePanel.tsx:74
 #: src/components/landing/TrailNotices.tsx:39
 msgid "通行止め"
 msgstr ""
@@ -8927,15 +8942,15 @@ msgstr ""
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返しください。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:258
+#: src/components/admin/PlacePanel.tsx:295
 msgid "通行止め中で、遥拝場所が未設定のため、この場所ではスタンプできません。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:258
+#: src/components/admin/PlacePanel.tsx:295
 msgid "通行止め中で、閉鎖時のスタンプ地点が未設定のため、この場所ではスタンプできません。"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:163
+#: src/components/admin/PlacePanel.tsx:200
 msgid "通過する"
 msgstr ""
 
@@ -8989,7 +9004,7 @@ msgstr ""
 msgid "道の険しさや迷いやすさを、星1（整備された歩きやすい道）～星5（岩場や手を使う箇所が多い道）で表した目安です。"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:43
+#: src/components/admin/SiteSettingsForm.tsx:44
 msgid "道や建物、記号が細かく描かれた、いちばん詳しい地図です。"
 msgstr ""
 
@@ -9193,7 +9208,7 @@ msgstr ""
 msgid "閉鎖中"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:244
+#: src/components/admin/PlacePanel.tsx:281
 msgid "閉鎖中は{stampedAt}の範囲でスタンプを獲得できます。"
 msgstr ""
 
@@ -9215,15 +9230,15 @@ msgstr ""
 msgid "関係するコース"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:51
+#: src/components/admin/SiteSettingsForm.tsx:52
 msgid "陰影（やわらかい影）"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:121
+#: src/components/admin/SiteSettingsForm.tsx:122
 msgid "陰影の色"
 msgstr ""
 
-#: src/components/admin/SiteSettingsForm.tsx:124
+#: src/components/admin/SiteSettingsForm.tsx:125
 msgid "陰影起伏図の急斜面の色"
 msgstr ""
 
@@ -9286,7 +9301,7 @@ msgstr ""
 msgid "電車で約{n}分"
 msgstr ""
 
-#: src/components/admin/PlacePanel.tsx:287
+#: src/components/admin/PlacePanel.tsx:115
 msgid "非公開にする"
 msgstr ""
 
@@ -9320,20 +9335,20 @@ msgid "順番"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:103
-#: src/components/admin/PlacePanel.tsx:321
+#: src/components/admin/PlacePanel.tsx:326
 msgid "順番を前へ"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:106
-#: src/components/admin/PlacePanel.tsx:324
+#: src/components/admin/PlacePanel.tsx:329
 msgid "順番を後ろへ"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:154
+#: src/components/admin/PageTextEditor.tsx:149
 msgid "題"
 msgstr ""
 
-#: src/components/admin/PageTextEditor.tsx:120
+#: src/components/admin/PageTextEditor.tsx:115
 msgid "題と本文の両方を空にして保存すると、もとの文章に戻ります。"
 msgstr ""
 

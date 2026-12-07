@@ -28,6 +28,7 @@ import {
   LogOut,
   Map,
   MapPin,
+  Search,
   Maximize,
   Menu,
   MessageSquare,
@@ -101,6 +102,7 @@ export const MountainIcon = lucide(MountainSnow, "MountainIcon");
 export const PanelIcon = lucide(PanelLeft, "PanelIcon");
 export const PencilIcon = lucide(Pencil, "PencilIcon");
 export const PinIcon = lucide(MapPin, "PinIcon");
+export const SearchIcon = lucide(Search, "SearchIcon");
 export const PlusIcon = lucide(Plus, "PlusIcon");
 export const RedoIcon = lucide(Redo2, "RedoIcon");
 export const RouteIcon = lucide(Route, "RouteIcon");

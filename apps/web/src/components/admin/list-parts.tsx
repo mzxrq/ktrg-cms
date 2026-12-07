@@ -64,10 +64,10 @@ export function MoveButtons({ name, canEarlier, canLater, onMove, busy, stacked 
   const later = t`${name} を1つ後ろへ`;
   return (
     <div className={`flex gap-2 ${stacked ? "flex-col" : ""}`}>
-      <button type="button" disabled={busy || !canEarlier} onClick={() => onMove(-1)} aria-label={earlier} title={earlier} className={button}>
+      <button type="button" disabled={busy || !canEarlier} onClick={() => onMove(-1)} aria-label={earlier} data-tip={earlier} className={button}>
         <ArrowUpIcon size={22} />
       </button>
-      <button type="button" disabled={busy || !canLater} onClick={() => onMove(1)} aria-label={later} title={later} className={button}>
+      <button type="button" disabled={busy || !canLater} onClick={() => onMove(1)} aria-label={later} data-tip={later} className={button}>
         <ArrowDownIcon size={22} />
       </button>
     </div>

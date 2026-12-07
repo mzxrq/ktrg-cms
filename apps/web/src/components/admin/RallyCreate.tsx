@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useUnsavedGuard } from "./useUnsavedGuard";
+import { AdminSaveBar } from "./AdminSaveBar";
 import { useLingui } from "@lingui/react/macro";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import { api } from "@/lib/api";
@@ -36,7 +37,8 @@ export function RallyCreate({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState(false);
-  useUnsavedGuard(!created && (nameJa !== "" || nameEn !== "" || Object.keys(translations).length > 0 || picked.places.length > 0 || picked.course.length > 0));
+  const dirty = !created && (nameJa !== "" || nameEn !== "" || Object.keys(translations).length > 0 || picked.places.length > 0 || picked.course.length > 0);
+  useUnsavedGuard(dirty);
 
   async function save() {
     if (nameJa.trim() === "") return;
@@ -92,17 +94,8 @@ export function RallyCreate({
         />
       </Section>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={save}
-          disabled={busy || nameJa.trim() === ""}
-          className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-50"
-        >
-          {busy ? t`作っています…` : t`下書きとして作る`}
-        </button>
-        <p className="text-base text-muted">{t`公開は、作ったあとのラリーの画面からできます。`}</p>
-      </div>
+      <p className="text-base text-muted">{t`公開は、作ったあとのラリーの画面からできます。`}</p>
+      <AdminSaveBar dirty={dirty} canSave={nameJa.trim() !== ""} busy={busy} onSave={() => void save()} saveLabel={t`下書きとして作る`} />
     </div>
   );
 }

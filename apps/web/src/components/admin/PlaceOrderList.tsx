@@ -52,21 +52,22 @@ export function PlaceOrderList({ places, selectedKey, isDirty, hasProblem, onSel
               type="button"
               aria-current={selected ? "true" : undefined}
               onClick={() => onSelect(p.key)}
-              className={`tap-target flex w-full cursor-grab items-center gap-2 rounded-xl border-2 px-2 py-1 text-left active:cursor-grabbing ${selected ? "border-ink bg-paper" : "border-transparent hover:bg-paper"}`}
+              className={`tap-target flex w-full cursor-grab items-center gap-2 rounded-md px-2 py-1 text-left active:cursor-grabbing ${selected ? "bg-surface shadow-[inset_2px_0_0_var(--color-brand)]" : "hover:bg-surface"}`}
             >
-              <span aria-hidden="true" className="shrink-0 text-muted [&_svg]:size-5">
+              <span aria-hidden="true" className="shrink-0 text-muted [&_svg]:size-4">
                 <MenuIcon />
               </span>
-              <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base font-bold text-on-brand-strong">
+              <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-bold text-muted">
                 {i + 1}
               </span>
               <span className={`min-w-0 flex-1 break-words text-base ${selected ? "font-bold" : ""} ${hasProblem(p.key) ? "text-danger" : ""}`}>{p.nameJa || t`（名前がありません）`}</span>
               {isDirty(p.key) ? (
-                <span title={t`未保存`} className="shrink-0 text-base font-bold text-accent">
-                  ●<span className="sr-only">{t`未保存`}</span>
+                <span className="flex shrink-0 items-center">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
+                  <span className="sr-only">{t`未保存`}</span>
                 </span>
               ) : null}
-              <span className={`shrink-0 rounded-full px-2 text-base ${p.published ? "bg-moss font-bold text-paper" : "bg-surface"}`}>{p.published ? t`公開中` : t`下書き`}</span>
+              <span className={`shrink-0 rounded px-1.5 text-sm font-bold ${p.published ? "bg-moss text-paper" : "bg-surface text-muted"}`}>{p.published ? t`公開中` : t`下書き`}</span>
             </button>
           </li>
         );

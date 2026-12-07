@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { useUnsavedGuard } from "./useUnsavedGuard";
+import { AdminSaveBar } from "./AdminSaveBar";
 import { useReauth } from "@/components/auth/ReauthDialog";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import { displayValue, MAX_RELATION_CHOICES, pick, type FieldUi, type ListItem, type ListMeta } from "@/lib/admin/lists/config";
@@ -85,19 +86,6 @@ export function AdminItemForm({
   // The page guard only asks when the page is left; a form folded away in place asks through its owner.
   useEffect(() => onDirtyChange?.(dirty), [dirty, onDirtyChange]);
 
-  // Ctrl+S / ⌘S saves, even from inside a box. The latest save is kept in a ref so the listener is added once.
-  const saveNow = useRef<() => void>(() => {});
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        saveNow.current();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   /** After saving a place, open the next one still waiting for its position to be checked. */
   async function openNext(currentId: string) {
     const res = await listRequest<ListPage>("GET", `${config.key}?filter=positionVerified:false`);
@@ -143,11 +131,6 @@ export function AdminItemForm({
     router.push(`/admin/${config.key}`);
   }
 
-  useEffect(() => {
-    saveNow.current = () => {
-      if (canSave) void save();
-    };
-  });
   const reviewable = config.fields.some((f) => f.name === "positionVerified");
 
   const sideFields = config.fields.filter((f) => f.side);
@@ -315,25 +298,6 @@ export function AdminItemForm({
 
   return (
     <div className="flex flex-col gap-5">
-      {/* The save button stays in reach, and its answer is a toast over the page (like the route editor's). */}
-      {editable ? (
-        // On its own page the bar runs to the page's edges; opened in place in a card (a list's add form, a banner edited in
-        // place), it stays inside the card: the page's margins would push it past the card's border.
-        <div className={`sticky top-0 z-20 flex flex-wrap items-center justify-end gap-3 border-b border-line bg-paper py-3 ${inPlace ? "" : "-mx-4 px-4 lg:-mx-8 lg:px-8"}`}>
-          <p className="mr-auto text-base text-muted" aria-live="polite">
-            {dirty ? t`保存していない変更があります` : saved ? t`保存済み` : ""}
-          </p>
-          {saved && reviewable ? (
-            <button type="button" onClick={() => void save(true)} disabled={!canSave} className="tap-target rounded-full border border-line px-6 text-lg font-bold disabled:opacity-40">
-              {t`保存して次へ`}
-            </button>
-          ) : null}
-          <button type="button" onClick={() => void save()} disabled={!canSave} className="tap-target rounded-full bg-ink px-8 text-xl font-bold text-paper disabled:opacity-40">
-            {busy ? t`保存中…` : saved ? t`保存` : t`作成`}
-          </button>
-        </div>
-      ) : null}
-
       {sideFields.length > 0 ? (
         <div role="tablist" aria-label={t`編集する内容`} className={adminTabRow}>
           {(["main", "side"] as const).map((id) => {
@@ -385,6 +349,28 @@ export function AdminItemForm({
             setSaved(item);
             setValues(formValues(config, item));
           }}
+        />
+      ) : null}
+      {/* Rises at the foot while there is unsaved work; its answer is a toast over the page (like the course editor's). */}
+      {editable ? (
+        <AdminSaveBar
+          dirty={dirty}
+          canSave={canSave}
+          busy={busy}
+          inPlace={inPlace}
+          onSave={() => void save()}
+          onDiscard={() => {
+            setValues(formValues(config, saved));
+            setWords((saved?.translations ?? {}) as Translations);
+          }}
+          saveLabel={saved ? t`保存` : t`作成`}
+          extra={
+            saved && reviewable ? (
+              <button type="button" onClick={() => void save(true)} disabled={!canSave} className="tap-target rounded-full border border-line px-4 text-base font-bold disabled:opacity-40">
+                {t`保存して次へ`}
+              </button>
+            ) : null
+          }
         />
       ) : null}
       {dialog}

@@ -4,6 +4,7 @@ import { AdminFrame, SidebarToggle } from "./AdminFrame";
 import { AdminRail, AdminSectionPanel } from "./AdminRail";
 import { PublicSiteLink } from "./PublicSiteLink";
 import { AdminNav } from "./AdminNav";
+import { AdminCommandPalette } from "./AdminCommandPalette";
 
 /**
  * Runs before the page paints, so nothing flashes: the admin screens are light unless dark was chosen (a dark device does not
@@ -26,7 +27,12 @@ export function AdminShell({ name, avatarUrl = null, role, lists, children }: { 
         <AdminRail
           lists={lists}
           isAdmin={isAdmin}
-          top={<PublicSiteLink />}
+          top={
+            <>
+              <PublicSiteLink />
+              <AdminCommandPalette lists={lists} isAdmin={isAdmin} />
+            </>
+          }
           bottom={
             <>
               <SidebarToggle />
