@@ -9,7 +9,7 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
-  return { title: i18n._(msg`直すところ（管理）`) };
+  return { title: i18n._(msg`要対応一覧（管理）`) };
 }
 
 interface Found {
@@ -55,11 +55,11 @@ function Tile({ n, urgent = false, children }: { n: number; urgent?: boolean; ch
 export default async function AttentionPage() {
   const i18n = await initLingui();
   const words: Record<string, string> = {
-    line_unchecked: i18n._(msg`線を確認していない`),
-    no_line: i18n._(msg`線がない`),
-    no_english_name: i18n._(msg`英語の名前がない`),
-    no_photo: i18n._(msg`写真がない`),
-    position_unchecked: i18n._(msg`位置を確認していない`),
+    line_unchecked: i18n._(msg`ルート線未確認`),
+    no_line: i18n._(msg`ルート線未登録`),
+    no_english_name: i18n._(msg`英語名未入力`),
+    no_photo: i18n._(msg`写真未登録`),
+    position_unchecked: i18n._(msg`位置未確認`),
   };
   const { status, body } = await adminGet<{ ok: true } & Found>("/attention");
   const found = status === 200 && body?.ok ? body : null;
@@ -77,26 +77,26 @@ export default async function AttentionPage() {
 
   return (
     <div className="flex max-w-4xl flex-col gap-5">
-      <AdminPageHeader title={<Trans>直すところ</Trans>} intro={i18n._(msg`赤いものは、直すまで訪問者に見えません。名前を押すと、そのコースの編集画面が開きます。`)} />
+      <AdminPageHeader title={<Trans>要対応一覧</Trans>} intro={i18n._(msg`警告マーク（赤枠）の項目は、対応するまで利用者に表示されません。名称を選択すると編集画面が開きます。`)} />
       {!found ? (
         <p role="alert" className="rounded-lg border-l-4 border-danger bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       ) : list.length === 0 ? (
         <p className="rounded-lg bg-surface p-6 text-lg font-bold">
-          <Trans>直すところは、ありません。</Trans>
+          <Trans>対応が必要な項目はありません。</Trans>
         </p>
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
             <Tile n={urgent} urgent>
-              <Trans>先に直すもの</Trans>
+              <Trans>優先対応</Trans>
             </Tile>
             <Tile n={all - urgent}>
-              <Trans>あとで足すもの</Trans>
+              <Trans>追加推奨</Trans>
             </Tile>
             <Tile n={list.length}>
-              <Trans>関係するコース</Trans>
+              <Trans>対応コース</Trans>
             </Tile>
           </div>
           {list.map((c) => (

@@ -1090,10 +1090,6 @@ msgstr "あとで答える"
 msgid "あとで設定する"
 msgstr "あとで設定する"
 
-#: src/app/(admin)/admin/attention/page.tsx:96
-msgid "あとで足すもの"
-msgstr "あとで足すもの"
-
 #: src/components/admin/RouteEditor.tsx:314
 #: src/components/admin/RouteEditor.tsx:315
 #: src/components/RouteView.tsx:268
@@ -4079,6 +4075,14 @@ msgstr "ルート線を引くと標高から自動で入力されます。"
 msgid "ルート線を引くと自動で入力されます。"
 msgstr "ルート線を引くと自動で入力されます。"
 
+#: src/app/(admin)/admin/attention/page.tsx:59
+msgid "ルート線未登録"
+msgstr "ルート線未登録"
+
+#: src/app/(admin)/admin/attention/page.tsx:58
+msgid "ルート線未確認"
+msgstr "ルート線未確認"
+
 #: src/components/map/MapLayersSheet.tsx:52
 #: src/components/map/MapLayersSheet.tsx:53
 msgid "レイヤー"
@@ -4450,10 +4454,6 @@ msgstr "位置を確認した（確認するまで、利用者には位置を出
 msgid "位置を確認した情報源（サイトの名やURL）を入力してください。"
 msgstr "位置を確認した情報源（サイトの名やURL）を入力してください。"
 
-#: src/app/(admin)/admin/attention/page.tsx:62
-msgid "位置を確認していない"
-msgstr "位置を確認していない"
-
 #: src/components/admin/PlacePanel.tsx:69
 msgid "位置を設定してください（地図上で指定するか、緯度・経度を入力します）。"
 msgstr "位置を設定してください（地図上で指定するか、緯度・経度を入力します）。"
@@ -4481,6 +4481,10 @@ msgstr "位置情報は公式データをもとに設定し、地図上で確認
 #: src/components/StopParts.tsx:24
 msgid "位置情報は未確認です（仮の位置を表示しています）。"
 msgstr "位置情報は未確認です（仮の位置を表示しています）。"
+
+#: src/app/(admin)/admin/attention/page.tsx:62
+msgid "位置未確認"
+msgstr "位置未確認"
 
 #: src/components/admin/map-editor/PlaceList.tsx:141
 msgid "位置未設定"
@@ -4703,6 +4707,10 @@ msgstr "停止中"
 msgid "停止時間（秒）"
 msgstr "停止時間（秒）"
 
+#: src/app/(admin)/admin/attention/page.tsx:93
+msgid "優先対応"
+msgstr "優先対応"
+
 #: src/components/admin/AdminHistory.tsx:59
 msgid "元に戻しました"
 msgstr "元に戻しました"
@@ -4734,10 +4742,6 @@ msgstr "先に「経由地を保存」を押してください。"
 #: src/components/admin/PlacePanel.tsx:301
 msgid "先にコースを保存してください。"
 msgstr "先にコースを保存してください。"
-
-#: src/app/(admin)/admin/attention/page.tsx:93
-msgid "先に直すもの"
-msgstr "先に直すもの"
 
 #: src/components/admin/FuriganaWords.tsx:100
 msgid "先に言葉を入れてください。"
@@ -5072,10 +5076,6 @@ msgstr "写真「{0}」は入りませんでした（{1}）"
 msgid "写真URLは https:// で始まる形式で入力してください。"
 msgstr "写真URLは https:// で始まる形式で入力してください。"
 
-#: src/app/(admin)/admin/attention/page.tsx:61
-msgid "写真がない"
-msgstr "写真がない"
-
 #: src/components/landing/Landing.tsx:400
 msgid "写真と文章の一部は、"
 msgstr "写真と文章の一部は、"
@@ -5171,6 +5171,10 @@ msgstr "写真を消す"
 #: src/components/admin/PhotoLibrary.tsx:257
 msgid "写真を選んでください。"
 msgstr "写真を選んでください。"
+
+#: src/app/(admin)/admin/attention/page.tsx:61
+msgid "写真未登録"
+msgstr "写真未登録"
 
 #: src/components/admin/RouteEditor.tsx:438
 msgid "処理中…"
@@ -6275,6 +6279,14 @@ msgstr "寺社"
 #: src/components/admin/FuriganaOverview.tsx:156
 msgid "寺社・経塚・行場などの名前は、辞書には任せず人が読みを入れます。それぞれの編集画面の「名前の読み」で入れてください。"
 msgstr "寺社・経塚・行場などの名前は、辞書には任せず人が読みを入れます。それぞれの編集画面の「名前の読み」で入れてください。"
+
+#: src/app/(admin)/admin/attention/page.tsx:87
+msgid "対応が必要な項目はありません。"
+msgstr "対応が必要な項目はありません。"
+
+#: src/app/(admin)/admin/attention/page.tsx:99
+msgid "対応コース"
+msgstr "対応コース"
 
 #: src/components/useErrorMessages.ts:55
 msgid "対象の場所から離れています。近づいてからもう一度お試しください。"
@@ -7650,18 +7662,9 @@ msgstr "直して承認"
 msgid "直す"
 msgstr "直す"
 
-#: src/app/(admin)/admin/attention/page.tsx:80
 #: src/components/admin/admin-menu.tsx:58
 msgid "直すところ"
 msgstr "直すところ"
-
-#: src/app/(admin)/admin/attention/page.tsx:12
-msgid "直すところ（管理）"
-msgstr "直すところ（管理）"
-
-#: src/app/(admin)/admin/attention/page.tsx:87
-msgid "直すところは、ありません。"
-msgstr "直すところは、ありません。"
 
 #: src/components/admin/useRouteDraft.ts:54
 msgid "直す場所を見る"
@@ -8133,10 +8136,6 @@ msgstr "緑"
 msgid "線（ここから下は注意書き）"
 msgstr "線（ここから下は注意書き）"
 
-#: src/app/(admin)/admin/attention/page.tsx:59
-msgid "線がない"
-msgstr "線がない"
-
 #: src/components/admin/PageTextEditor.tsx:113
 msgid "線から下は、いちばん下の注意書きになります。"
 msgstr "線から下は、いちばん下の注意書きになります。"
@@ -8162,7 +8161,6 @@ msgstr "線を描く"
 msgid "線を描くには、先に経由地を2か所以上配置してください（寄り道は除く）。"
 msgstr "線を描くには、先に経由地を2か所以上配置してください（寄り道は除く）。"
 
-#: src/app/(admin)/admin/attention/page.tsx:58
 #: src/components/admin/one-map/OneMap.tsx:363
 msgid "線を確認していない"
 msgstr "線を確認していない"
@@ -8323,10 +8321,6 @@ msgstr "英語（なくてもよい）"
 msgid "英語（任意）"
 msgstr "英語（任意）"
 
-#: src/app/(admin)/admin/attention/page.tsx:60
-msgid "英語の名前がない"
-msgstr "英語の名前がない"
-
 #: src/components/admin/useChecklistLabels.ts:16
 msgid "英語の名前と説明"
 msgstr "英語の名前と説明"
@@ -8338,6 +8332,10 @@ msgstr "英語の字幕です。もう一度送ると、置き換わります。
 #: src/components/admin/fields.tsx:184
 msgid "英語は未入力です（日本語を表示します）"
 msgstr "英語は未入力です（日本語を表示します）"
+
+#: src/app/(admin)/admin/attention/page.tsx:60
+msgid "英語名未入力"
+msgstr "英語名未入力"
 
 #: src/components/admin/RouteEditor.tsx:284
 msgid "英語版の動画"
@@ -8504,6 +8502,14 @@ msgstr "補足（日本語）"
 #: src/components/navigation/NavigationHud.tsx:239
 msgid "西"
 msgstr "西"
+
+#: src/app/(admin)/admin/attention/page.tsx:80
+msgid "要対応一覧"
+msgstr "要対応一覧"
+
+#: src/app/(admin)/admin/attention/page.tsx:12
+msgid "要対応一覧（管理）"
+msgstr "要対応一覧（管理）"
 
 #: src/components/admin/PhotoListEditor.tsx:134
 msgid "見つかった写真"
@@ -8760,7 +8766,6 @@ msgstr "読み込み中…"
 msgid "読み込めませんでした。"
 msgstr "読み込めませんでした。"
 
-#: src/app/(admin)/admin/attention/page.tsx:83
 #: src/app/(admin)/admin/page.tsx:59
 #: src/app/(admin)/admin/visits/page.tsx:85
 msgid "読み込めませんでした。しばらくしてから、ページを開き直してください。"
@@ -8770,12 +8775,20 @@ msgstr "読み込めませんでした。しばらくしてから、ページを
 msgid "読み込めませんでした。しばらくしてから、開き直してください。"
 msgstr "読み込めませんでした。しばらくしてから、開き直してください。"
 
+#: src/app/(admin)/admin/attention/page.tsx:83
+msgid "読み込めませんでした。時間をおいてページを再読み込みしてください。"
+msgstr "読み込めませんでした。時間をおいてページを再読み込みしてください。"
+
 #: src/components/admin/BannerOrder.tsx:119
 #: src/components/admin/BlockEditor.tsx:131
 #: src/components/admin/FuriganaOverview.tsx:147
 #: src/components/admin/PhotoLibrary.tsx:169
 msgid "読み込んでいます…"
 msgstr "読み込んでいます…"
+
+#: src/app/(admin)/admin/attention/page.tsx:80
+msgid "警告マーク（赤枠）の項目は、対応するまで利用者に表示されません。名称を選択すると編集画面が開きます。"
+msgstr "警告マーク（赤枠）の項目は、対応するまで利用者に表示されません。名称を選択すると編集画面が開きます。"
 
 #: src/app/(admin)/admin/pages/page.tsx:23
 msgid "質問と回答の一覧。"
@@ -8784,10 +8797,6 @@ msgstr "質問と回答の一覧。"
 #: src/components/map/MapHelp.tsx:21
 msgid "赤"
 msgstr "赤"
-
-#: src/app/(admin)/admin/attention/page.tsx:80
-msgid "赤いものは、直すまで訪問者に見えません。名前を押すと、そのコースの編集画面が開きます。"
-msgstr "赤いものは、直すまで訪問者に見えません。名前を押すと、そのコースの編集画面が開きます。"
 
 #: src/components/admin/RouteTable.tsx:175
 #: src/components/admin/RouteTable.tsx:177
@@ -8906,6 +8915,10 @@ msgstr "追加するもの"
 #: src/components/InstallNudge.tsx:96
 msgid "追加手順"
 msgstr "追加手順"
+
+#: src/app/(admin)/admin/attention/page.tsx:96
+msgid "追加推奨"
+msgstr "追加推奨"
 
 #: src/components/admin/PhotoUpload.tsx:110
 #: src/components/admin/SubtitleUpload.tsx:62
@@ -9276,10 +9289,6 @@ msgstr "開く"
 #: src/components/StatusWord.tsx:38
 msgid "開放中"
 msgstr "開放中"
-
-#: src/app/(admin)/admin/attention/page.tsx:99
-msgid "関係するコース"
-msgstr "関係するコース"
 
 #: src/components/admin/SiteSettingsForm.tsx:52
 msgid "陰影（やわらかい影）"
