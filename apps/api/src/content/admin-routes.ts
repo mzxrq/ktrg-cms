@@ -241,6 +241,23 @@ export function adminContentRoutes(getServices: () => ContentServices, opts: Rou
       },
       { auth: "route.manage", rateLimit: { adminWriteUser: "user.id" }, params: idParams, body: updateRouteBody },
     )
+    // The course's own 公開する / 公開をやめる (2026-12-07): the body is the updatedAt the editor saw, so only a saved version goes live.
+    .post(
+      "/routes/:id/publish",
+      async ({ user, params, body, set }) => {
+        const r = await svc().publishRoute(user.id, params.id, body.updatedAt);
+        return r.ok ? { ok: true as const, route: routeOut(r.value) } : fail(set, statusOf(r.reason), r.reason);
+      },
+      { auth: "spot.publish", rateLimit: { adminWriteUser: "user.id" }, params: idParams, body: t.Object(expected) },
+    )
+    .post(
+      "/routes/:id/unpublish",
+      async ({ user, params, body, set }) => {
+        const r = await svc().unpublishRoute(user.id, params.id, body.updatedAt);
+        return r.ok ? { ok: true as const, route: routeOut(r.value) } : fail(set, statusOf(r.reason), r.reason);
+      },
+      { auth: "spot.publish", rateLimit: { adminWriteUser: "user.id" }, params: idParams, body: t.Object(expected) },
+    )
     .delete(
       "/routes/:id",
       async ({ user, params, query, set }) => {

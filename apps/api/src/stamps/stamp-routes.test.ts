@@ -67,6 +67,18 @@ describe("a place on an admin-only course", () => {
   });
 });
 
+describe("a place on a 下書き course", () => {
+  test("nobody can stamp it, an admin included, though the place itself is published", async () => {
+    const { stamp, cookies, answer, mem } = await setup();
+    mem.spots.set(SPOT_ID, spot({ routePublished: false }));
+    expect(await answer(await stamp(cookies.alice))).toEqual([404, "not_found"]);
+    expect(await answer(await stamp(cookies.admin))).toEqual([404, "not_found"]);
+    // Once the course is published, the same press works.
+    mem.spots.set(SPOT_ID, spot({ routePublished: true }));
+    expect((await stamp(cookies.alice)).status).toBe(200);
+  });
+});
+
 describe("a stamp queued offline and uploaded later", () => {
   const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
   const H = 60 * 60 * 1000;

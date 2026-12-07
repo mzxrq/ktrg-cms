@@ -64,6 +64,7 @@ export function useErrorMessages(): Record<ErrorKey, string> {
     source_required: t`位置を確認した情報源（サイトの名やURL）を入力してください。`,
     permission_required: t`現地の許可が確認されていません。許可を得たうえで「許可確認済み」にチェックを入れてください。`,
     note_required: t`「案内のみ」の場所は、「状態のひとこと」（日本語）を入力してから公開してください。`,
+    route_not_ready: t`必須項目がそろっていないため、公開できません。「公開前チェック」で確かめてください。`,
     // Admin: rallies
     rally_empty: t`中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。`,
     invalid_rally_members: t`経由地ラリーにはスタンプ対象の経由地を、コースラリーにはコースを設定してください（重複不可）`,

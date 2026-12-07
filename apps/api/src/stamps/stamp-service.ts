@@ -48,9 +48,9 @@ export interface AlsoStamped {
 type StampPlace = StampSpot & { lat: number; lng: number };
 
 // A draft, a navigation point and a place without a checked position all look like a place that is not there; so does a
-// place on an admin-only course, unless an admin asks (`preview`).
+// place on an admin-only course, unless an admin asks (`preview`), and a place on a 下書き course for everyone.
 const isStampPlace = (spot: StampSpot | null, preview = false): spot is StampPlace =>
-  !!spot && spot.published && spot.stampable && spot.status !== "info" && spot.positionVerified && spot.lat !== null && spot.lng !== null && (preview || !spot.adminOnly);
+  !!spot && spot.published && spot.routePublished !== false && spot.stampable && spot.status !== "info" && spot.positionVerified && spot.lat !== null && spot.lng !== null && (preview || !spot.adminOnly);
 
 /** The place checks of a stamp (open, close enough, accurate enough), shared by an account's stamp and a guest's. */
 async function check(r: Reading, store: StampStore, now: Date, preview = false): Promise<Result<{ spot: StampPlace; flagged: boolean; scannedAt: Date | null; atPlace: boolean }>> {

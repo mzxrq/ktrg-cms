@@ -356,6 +356,31 @@ export function useRouteDraft(
     setBusyKey(null);
   }
 
+  /**
+   * The course's own 公開する / 公開をやめる (2026-12-07). Only a saved course: the server takes the version the editor saw
+   * (its updatedAt) and checks the required items again, so what goes live is exactly what was saved.
+   */
+  async function setRoutePublished(publish: boolean) {
+    const before = savedRef.current;
+    if (!before.id || !before.updatedAt || dirty || busyKey || saving) return;
+    const asked = publish
+      ? await confirmDialog({ title: t`サイトに反映しますか？`, body: t`このコースを公開します。訪問者に、コースと公開中の経由地が表示されます。よろしいですか？`, yes: t`公開する` })
+      : await confirmDialog({ title: t`公開をやめますか？`, body: t`このコースの公開をやめます。コースは「準備中」として一覧に残り、経由地は表示されなくなります。よろしいですか？`, yes: t`公開をやめる` });
+    if (!asked) return;
+    setBusyKey("route");
+    setMessage(null);
+    const call = api.admin.routes({ id: before.id });
+    const res = await outcome(publish ? call.publish.post({ updatedAt: before.updatedAt }) : call.unpublish.post({ updatedAt: before.updatedAt }));
+    if (res.ok) {
+      // Nothing else changed (there were no unsaved edits): take over the new time and state, so the next save has fresh times.
+      const next = { ...before, updatedAt: res.data.route.updatedAt, published: res.data.route.published };
+      dispatch({ type: "loaded", draft: next });
+      setSavedCopy(next);
+      setMessage({ kind: "ok", text: publish ? t`公開しました。` : t`公開をやめました。` });
+    } else setMessage({ kind: "error", text: messages[res.key] });
+    setBusyKey(null);
+  }
+
   async function setPublished(key: string, publish: boolean) {
     const place = draft.places.find((p) => p.key === key);
     if (!place?.id || busyKey) return;
@@ -393,5 +418,6 @@ export function useRouteDraft(
     savePlace,
     unpublishAll,
     setPublished,
+    setRoutePublished,
   };
 }

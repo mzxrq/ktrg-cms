@@ -15,6 +15,7 @@ import { draftProblems, placeChanged, type DraftProblem } from "@/lib/admin/save
 import { useRouteDraft } from "./useRouteDraft";
 import { CourseMapEditor, PublishedEditGuard, RestoreOffer, SaveState, useConfirmRemoval } from "./CourseMapEditor";
 import { AdminSaveBar } from "./AdminSaveBar";
+import { StatusStrip } from "./StatusStrip";
 import type { AdminSharedSpot } from "@/lib/admin/types";
 import { adminTab, adminTabRow, Check, Field, inputClass, MultilingualField, NumberInput, Section, TextInput } from "./fields";
 import { LivePreview } from "./LivePreview";
@@ -471,6 +472,36 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                     </ul>
                   </div>
                 ))}
+                {/* The course's own 公開する (2026-12-07): here at the end of the checks it depends on, never in the title bar,
+                    where it looked like the save button. Outlined, not red: 保存 stays the one red button. */}
+                {!isNew ? (
+                  <div className="flex flex-col gap-2">
+                    <h3 className="text-lg font-bold">{t`公開`}</h3>
+                    <StatusStrip
+                      published={saved.published}
+                      action={
+                        <button
+                          type="button"
+                          disabled={busyKey !== null || saving || d.dirty || (!saved.published && missingRequired > 0)}
+                          onClick={() => void d.setRoutePublished(!saved.published)}
+                          className="tap-target rounded-full border-2 border-ink px-5 text-base font-bold disabled:opacity-40"
+                        >
+                          {busyKey === "route" ? t`処理中…` : saved.published ? t`公開をやめる` : t`公開する`}
+                        </button>
+                      }
+                    >
+                      <p>
+                        {saved.published
+                          ? t`このコースは公開されています。`
+                          : d.dirty
+                            ? t`変更を保存してから公開できます。`
+                            : missingRequired > 0
+                              ? t`必須項目がそろうと公開できます。`
+                              : t`公開すると、訪問者にこのコースが表示されます。`}
+                      </p>
+                    </StatusStrip>
+                  </div>
+                ) : null}
               </Section>
             ) : null}
           </div>

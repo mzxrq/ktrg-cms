@@ -13,7 +13,7 @@ import { LoadingOverlay } from "@/components/LoadingOverlay";
 import { StampHere } from "@/components/StampHere";
 import { compassPoint, OFF_ROUTE_LOCKED_M, offRouteCardShown, type CompassPoint, type TurnKind } from "@/lib/navigation/geometry";
 import { modelFromMapRoute } from "@/lib/navigation/input";
-import type { MapScreenRoute } from "@/lib/map-screen";
+import { canNavigate, type MapScreenRoute } from "@/lib/map-screen";
 import { courseProgress } from "@/lib/navigation/progress";
 import { walkTime } from "@/lib/rally-journey";
 import { distanceParts } from "@/lib/stamp-flow";
@@ -108,11 +108,11 @@ export function NavigationResume({ routes, onResume }: { routes: readonly MapScr
 }
 
 /** `more` is the sheet's other button: it sits right under this one, above the note, and stands alone when there is nothing to start. */
-export function NavigationStart({ route, more, compact }: { route: MapScreenRoute; more: ReactNode; /** One small button (the map's minimized bar, 2026-12-04): its class, and no note under it. */ compact?: string }) {
+export function NavigationStart({ route, more, compact, onStarted }: { route: MapScreenRoute; more: ReactNode; /** One small button (the map's minimized bar, 2026-12-04): its class, and no note under it. */ compact?: string; /** Called once the navigation has begun (the course page then opens the map). */ onStarted?: () => void }) {
   const { t, i18n } = useLingui();
   const { session, start, voiceByDefault } = useNavigation();
   const [starting, setStarting] = useState(false);
-  if (!route.stops?.some((s) => !s.noStamp && s.stampAt)) return more;
+  if (!canNavigate(route)) return more;
   if (session?.routeId === route.id) return more; // the toast already shows it
   const go = () => {
     setStarting(true);
@@ -120,7 +120,7 @@ export function NavigationStart({ route, more, compact }: { route: MapScreenRout
     if (voiceIsOn(voiceByDefault)) say(t`ナビを開始します`, i18n.locale);
     // The compass, also inside the tap: an iPhone shows its permission question only then (Android needs none).
     void askCompass();
-    void beginNavigation(route, start).finally(() => setStarting(false));
+    void beginNavigation(route, start).then((began) => began && onStarted?.()).finally(() => setStarting(false));
   };
   if (compact !== undefined) {
     return (

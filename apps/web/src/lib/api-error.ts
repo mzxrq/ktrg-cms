@@ -50,6 +50,7 @@ const SERVER_CODES: Record<ErrorCode, true> = {
   source_required: true,
   permission_required: true,
   note_required: true,
+  route_not_ready: true,
   invalid_source_url: true,
   cannot_change_own_role: true,
   account_restricted: true,

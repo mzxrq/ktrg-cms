@@ -52,6 +52,7 @@ export const ERROR_CODES = {
   source_required: "400: name the source when the position is marked as checked",
   permission_required: "409: the site's permission is not confirmed",
   note_required: "409: an info-only place needs its note before it is published",
+  route_not_ready: "409: a course is published only with its Japanese name and description, a checked line and a published stamp place",
 
   // --- Stamping (GPS check-in) --------------------------------------------------------------
   spot_closed: "409: the place is closed, so no stamp can be collected there",

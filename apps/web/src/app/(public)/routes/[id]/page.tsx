@@ -5,12 +5,20 @@ import { Trans } from "@lingui/react/macro";
 import { BackLink } from "@/components/BackLink";
 import { TrailNotices } from "@/components/landing/TrailNotices";
 import { listNotices } from "@/lib/notices";
-import { OfflinePack } from "@/components/OfflinePack";
+import { CoverPhoto } from "@/components/CoverPhoto";
+import { NameRuby } from "@/components/Ruby";
+import { PlaceLine } from "@/components/PlaceLine";
+import { RouteActions } from "@/components/RouteActions";
+import { RouteStats } from "@/components/RouteStats";
+import { TrailMapLoader } from "@/components/map/TrailMapLoader";
+import { mapRoutes } from "@/lib/map-routes";
+import { municipalityName } from "@/lib/municipalities";
+import { getViewer } from "@/lib/viewer";
 import { ShareButtons } from "@/components/ShareButtons";
 import { RouteView } from "@/components/RouteView";
 import Link from "next/link";
 import { ChevronIcon } from "@/components/icons";
-import { getRoute, listPlacesForRoute, pickText, toMapPlace } from "@/lib/content";
+import { getRoute, listPlaces, listPlacesForRoute, listRoutes, pickText, toMapPlace } from "@/lib/content";
 import { initLingui } from "@/i18n/server";
 import { getMapSettings } from "@/lib/site-settings";
 import { getMyStamps } from "@/lib/my-stamps";
@@ -34,21 +42,55 @@ export default async function RouteDetailPage({ params }: Props) {
   const route = found;
   // An old link or a bookmark can still land here; the name says which course, and there is nothing to read yet.
   if (route.status === "soon") {
+    const name = pickText(i18n.locale, route.nameJa, route.nameEn);
+    const photoName = pickText(i18n.locale, route.photoNameJa ?? null, route.photoNameEn ?? null)?.text;
     return (
-      <div className="flex flex-col gap-4 px-4">
-        <BackLink href="/routes">
-          <Trans>コース一覧</Trans>
-        </BackLink>
-        <h1 className="font-serif text-3xl font-bold text-accent">{pickText(i18n.locale, route.nameJa, route.nameEn)?.text}</h1>
-        <p className="rounded-lg bg-surface p-4 text-lg font-bold">
-          <Trans>この区間は、準備中です。</Trans>
-        </p>
+      <div className="flex flex-col gap-4">
+        <div className="px-4">
+          <BackLink href="/routes">
+            <Trans>コース一覧</Trans>
+          </BackLink>
+        </div>
+        {route.photoUrl ? (
+          // Blurred as in the course list (RoutePill): a course that is not ready shows its photo soft.
+          <div className="overflow-hidden">
+            <div className="scale-110 blur-[6px] saturate-50">
+              <CoverPhoto photo={{ src: route.photoUrl, alt: "", caption: photoName, credit: route.photoCredit ?? null, focus: route.photoFocus ?? null }} flat />
+            </div>
+          </div>
+        ) : null}
+        <div className={`flex flex-col gap-4 px-4 ${route.photoUrl ? "-mt-20 relative" : ""}`}>
+          <h1 className="font-serif text-3xl font-bold text-accent">
+            <NameRuby title={name} reading={route.nameKana} />
+          </h1>
+          {route.prefecture || route.municipalities.length > 0 ? (
+            <p className="text-lg text-muted">
+              <PlaceLine prefecture={route.prefecture} place={municipalityName(i18n.locale, route.municipalities)} locale={i18n.locale} />
+            </p>
+          ) : null}
+          <p className="rounded-lg bg-surface p-4 text-lg font-bold">
+            <Trans>この区間は、準備中です。</Trans>
+          </p>
+          <RouteStats route={route} icons tips />
+        </div>
+        {/* The checked line only (route.line is empty until it is checked); no stops. */}
+        {route.line ? (
+          <div className="px-4">
+            <TrailMapLoader stops={[]} line={route.line} places={[]} draft={false} settings={settings} placesFirst={prefs.placesOnMap} />
+          </div>
+        ) : null}
       </div>
     );
   }
   // The places are looked up by the route's number, so they wait for the route.
   const placeRows = await listPlacesForRoute(route.order);
   const places = placeRows.map((p) => toMapPlace(i18n.locale, p));
+  // The one course as the map builds it, so ナビ開始 here is the map's own (NavigationStart).
+  const [summaries, directory, viewer] = await Promise.all([listRoutes(), listPlaces(), getViewer()]);
+  const summary = summaries.find((r) => r.id === route.id);
+  const mapRoute = summary
+    ? (await mapRoutes([summary], directory, viewer, i18n.locale, { stamped: i18n._(msg`スタンプ済み`), closed: i18n._(msg`閉鎖中`), start: i18n._(msg`スタート`), goal: i18n._(msg`ゴール`) }))[0]
+    : undefined;
   const notices = allNotices.filter((n) => n.routeId === null || n.routeId === route.id);
 
   return (
@@ -66,9 +108,8 @@ export default async function RouteDetailPage({ params }: Props) {
         placesFirst={prefs.placesOnMap}
         labels={{ stamped: i18n._(msg`スタンプ済み`), closed: i18n._(msg`閉鎖中`), start: i18n._(msg`スタート`), goal: i18n._(msg`ゴール`) }}
         spotHref={(id) => `/spots/${id}`}
-        offline={<OfflinePack routeId={route.id} area={route.area} settings={settings} />}
+        actions={mapRoute ? <RouteActions route={mapRoute} settings={settings} /> : null}
         showStampCount={mine.ids.size > 0}
-        bookmarkable
         notices={
           notices.length > 0 ? (
             <>

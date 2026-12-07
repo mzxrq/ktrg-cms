@@ -15,13 +15,13 @@ import type { RallyAdminService } from "./rally-admin-service";
  */
 export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminService; content: ContentService }, ttlMs = 0, mayPreview: PreviewCheck = async () => false) {
   /**
-   * Without `preview`, an admin-only course is not there: its own rally goes, and its places leave every other rally
-   * (a place whose home course it is). With `preview` (an admin) everything stays; that answer is never kept.
+   * A hidden course is not there: its own rally goes, and its places leave every other rally (a place whose home course it
+   * is). Hidden means 下書き (for everyone) or admin-only (unless `preview`, an admin; that answer is never kept).
    */
   const build = async (preview = false) => {
     const all = await getServices().rallyAdmin.publicRallies();
-    if (preview) return { ok: true as const, rallies: all };
-    const hidden = await getServices().content.adminOnlyRouteIds();
+    // 下書き courses are hidden from everyone; admin-only ones unless an admin asks (preview).
+    const hidden = await getServices().content.hiddenRouteIds(preview);
     const rallies = all.flatMap((r) => {
       const courses = r.courses.filter((c) => !hidden.has(c.routeId));
       if (r.courses.length > 0 && courses.length === 0) return [];
@@ -39,10 +39,10 @@ export function rallyPublicRoutes(getServices: () => { rallyAdmin: RallyAdminSer
     const { rallyAdmin, content } = getServices();
     const found = await rallyAdmin.getRally(id);
     if (!found || !found.rally.published) return null;
-    // Without preview, an admin-only course is left out (publicRoute answers null for it, so its places go too); a rally
-    // made only of such courses is not there.
-    if ("courses" in found && !preview) {
-      const hidden = await content.adminOnlyRouteIds();
+    // A hidden course is left out (a 下書き one always, an admin-only one without preview; publicRoute gives none of their
+    // places either); a rally made only of such courses is not there.
+    if ("courses" in found) {
+      const hidden = await content.hiddenRouteIds(preview);
       const shown = found.courses.filter((c) => !hidden.has(c.routeId));
       if (found.courses.length > 0 && shown.length === 0) return null;
       found.courses = shown;

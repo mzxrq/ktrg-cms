@@ -16,7 +16,7 @@ test("home capsules draw the course name with its typed reading", () => {
 
 test("the map list carries the reading from the page to its rows", () => {
   expect(read("lib", "map-screen.ts")).toMatch(/nameKana\?: string \| null;/);
-  expect(read("app", "(public)", "map", "page.tsx")).toMatch(/nameKana: r\.nameKana,/);
+  expect(read("lib", "map-routes.ts")).toMatch(/nameKana: r\.nameKana,/);
   const screen = read("components", "map", "MapScreen.tsx");
   expect(screen).toMatch(/import \{ NameRuby \} from "@\/components\/Ruby";/);
   expect(screen).toMatch(/<NameRuby title=\{\{ text: r\.name, lang: r\.nameLang, fallback: false \}\} reading=\{r\.nameKana\} \/>/);

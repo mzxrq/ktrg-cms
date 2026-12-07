@@ -165,14 +165,16 @@ export async function unreadNames(
 
 /** The readings people typed with course names and with published waypoint and place names (a draft's name never shows). */
 export async function nameReadings(
-  content: { listRoutes(): Promise<(Named & { id: string; adminOnly?: boolean })[]>; listPublishedSpots(): Promise<(Named & { routeId: string })[]> },
+  content: { listRoutes(): Promise<(Named & { id: string; adminOnly?: boolean; published?: boolean })[]>; listPublishedSpots(): Promise<(Named & { routeId: string })[]> },
   places: { listPublic(): Promise<Named[]> },
 ): Promise<{ word: string; reading: string }[]> {
   const all = await content.listRoutes();
   // An admin-only course and the places whose home course it is are not public: their names stay out too.
   const hidden = new Set(all.filter((r) => r.adminOnly).map((r) => r.id));
   const routes = all.filter((r) => !hidden.has(r.id));
-  const spots = (await content.listPublishedSpots()).filter((s) => !hidden.has(s.routeId));
+  // A 下書き course is listed by its name (準備中), but its places are not public yet.
+  const drafts = new Set(all.filter((r) => r.published === false).map((r) => r.id));
+  const spots = (await content.listPublishedSpots()).filter((s) => !hidden.has(s.routeId) && !drafts.has(s.routeId));
   const listed = await places.listPublic();
   return [...routes, ...spots, ...listed].flatMap((r) => (r.nameKana ? [{ word: r.nameJa, reading: r.nameKana }] : []));
 }

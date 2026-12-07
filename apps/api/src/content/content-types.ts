@@ -72,6 +72,8 @@ export interface RouteRow {
   sortOrder: number;
   /** Only admins see this course and its places (a test course on the live site). */
   adminOnly: boolean;
+  /** The course's own 公開する: until then it is 準備中 by name only and its places are hidden, published or not. */
+  published: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -267,6 +269,8 @@ export interface ContentStore {
   getSpot(id: string): Promise<SpotRow | null>;
   /** The admin-only courses (usually none). A place whose home course is one of them is hidden with it. */
   adminOnlyRouteIds(): Promise<Set<string>>;
+  /** The courses not published yet (下書き). A place whose home course is one of them is hidden from everyone. */
+  draftRouteIds(): Promise<Set<string>>;
   /** Every published place of every route (for the status poll). */
   listPublishedSpots(): Promise<SpotRow[]>;
   /** Waypoints (drafts too) with a position inside the box, at most `limit` (the admin's one map); `alsoOn`: the other courses holding each. */
@@ -275,6 +279,8 @@ export interface ContentStore {
   createRoute(actor: string, fields: Partial<StoredRouteFields> & { nameJa: string }): Promise<RouteRow>;
   /** `expected` is the updatedAt the editor loaded: a different value means someone saved first. */
   updateRoute(actor: string, id: string, expected: Date, changes: Partial<StoredRouteFields>): Promise<RouteRow | "conflict" | null>;
+  /** The course's own 公開する / 公開をやめる, only if it is still the version the editor saw (`expected`); audited. */
+  setRoutePublished(actor: string, id: string, expected: Date, published: boolean): Promise<RouteRow | "conflict" | null>;
   reorderRoutes(actor: string, ids: string[]): Promise<boolean>;
   /** `withPlaces`: a test course (admin only) goes with its waypoints; one also on another course moves home there. */
   deleteRoute(actor: string, id: string, withPlaces?: boolean): Promise<"ok" | "has_places" | "not_found">;

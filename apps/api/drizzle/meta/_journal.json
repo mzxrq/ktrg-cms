@@ -610,6 +610,13 @@
       "when": 1796614026096,
       "tag": "0086_marvelous_hobgoblin",
       "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1796627684971,
+      "tag": "0087_charming_brother_voodoo",
+      "breakpoints": true
     }
   ]
 }

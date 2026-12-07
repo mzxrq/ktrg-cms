@@ -195,6 +195,10 @@ export function createDrizzleContentStore(db: Db): ContentStore {
       return new Set((await db.select({ id: routes.id }).from(routes).where(eq(routes.adminOnly, true))).map((r) => r.id));
     },
 
+    async draftRouteIds() {
+      return new Set((await db.select({ id: routes.id }).from(routes).where(eq(routes.published, false))).map((r) => r.id));
+    },
+
     async listPublishedSpots() {
       return withSpotTexts(db, await db.select().from(spots).where(eq(spots.published, true)));
     },
@@ -255,6 +259,23 @@ export function createDrizzleContentStore(db: Db): ContentStore {
     async videoHistory(routeId, limit) {
       const rows = await db.select({ url: routeVideoHistory.videoUrl }).from(routeVideoHistory).where(eq(routeVideoHistory.routeId, routeId)).orderBy(desc(routeVideoHistory.replacedAt)).limit(limit * 3);
       return [...new Set(rows.map((r) => r.url))].slice(0, limit);
+    },
+
+    async setRoutePublished(actor, id, expected, published) {
+      return db.transaction(async (tx) => {
+        const [row] = await tx
+          .update(routes)
+          .set({ published, updatedAt: sql`clock_timestamp()` })
+          // Only the version the editor saw: a course saved by someone else since then is not published unseen.
+          .where(and(eq(routes.id, id), sameInstant(routes.updatedAt, expected)))
+          .returning();
+        if (!row) {
+          const [exists] = await tx.select({ id: routes.id }).from(routes).where(eq(routes.id, id)).limit(1);
+          return exists ? "conflict" : null;
+        }
+        await writeAudit(tx, { actorUserId: actor, action: published ? "route.publish" : "route.unpublish", targetId: id });
+        return routeFromDb(tx, row);
+      });
     },
 
     async reorderRoutes(actor, ids) {
