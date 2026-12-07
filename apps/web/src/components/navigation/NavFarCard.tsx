@@ -23,16 +23,20 @@ export function NavFarCard() {
   const { session, chooseWalk, signedIn } = useNavigation();
   const names = useAccessTypeNames();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [asked, setAsked] = useState(false); // shortcut: stays "asking" until the path arrives or the card goes away; add a retry if that is not enough
+  // Tapped here: a failed request is only spoken of after the visitor asked for the walking route on this card.
+  const [tapped, setTapped] = useState(false);
   // A guest's first tap on the walking route: signing up is offered here, and skipping it walks on (2026-11-16, user).
   const [offer, setOffer] = useState(false);
   const walk = () => {
-    setAsked(true);
+    setTapped(true);
     setOffer(false);
     chooseWalk();
   };
   if (!session) return null;
   const { model, snapshot, access } = session;
+  const asking = snapshot.pathAsk === "asking";
+  // A failed search hands the button back, so tapping it again asks again.
+  const failure = !tapped ? null : snapshot.pathAsk === "failed" ? t`徒歩ルートを取得できませんでした。もう一度お試しください。` : snapshot.pathAsk === "busy" ? t`現在、徒歩ルートを検索できません。しばらくしてからお試しください。` : null;
   const points = sortAccess(access, nearerEnd(courseEnds(model), snapshot.position ?? { lat: 0, lng: 0 }));
   const external = t`（外部サイトを新しいタブで開きます）`;
 
@@ -118,9 +122,16 @@ export function NavFarCard() {
               </button>
             </section>
           ) : (
-            <button type="button" disabled={asked} onClick={() => (signedIn ? walk() : setOffer(true))} className={buttonStyle("secondary", "md", "flex w-full")}>
-              {asked ? t`徒歩ルートを検索中…` : t`徒歩ルートを見る`}
-            </button>
+            <>
+              {failure ? (
+                <p role="alert" className="text-base font-bold leading-snug text-accent">
+                  {failure}
+                </p>
+              ) : null}
+              <button type="button" disabled={asking} onClick={() => (signedIn ? walk() : setOffer(true))} className={buttonStyle("secondary", "md", "flex w-full")}>
+                {asking ? t`徒歩ルートを検索中…` : t`徒歩ルートを見る`}
+              </button>
+            </>
           )}
           <button type="button" onClick={() => dialog.current?.close()} className={buttonStyle("secondary", "md", "flex w-full")}>
             {t`閉じる`}

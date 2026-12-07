@@ -46,7 +46,7 @@ msgstr ""
 
 #: src/components/AccessList.tsx:29
 #: src/components/landing/Landing.tsx:199
-#: src/components/navigation/NavFarCard.tsx:37
+#: src/components/navigation/NavFarCard.tsx:41
 msgid "（外部サイトを新しいタブで開きます）"
 msgstr ""
 
@@ -847,7 +847,7 @@ msgstr ""
 msgid "Google・LINE・Apple"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:65
+#: src/components/navigation/NavFarCard.tsx:69
 msgid "Googleマップ"
 msgstr ""
 
@@ -958,7 +958,7 @@ msgstr ""
 msgid "WikipediaやWikimedia Commonsから探す"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:66
+#: src/components/navigation/NavFarCard.tsx:70
 msgid "Yahoo!マップ"
 msgstr ""
 
@@ -1014,7 +1014,7 @@ msgstr ""
 msgid "アカウントを削除する"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:110
+#: src/components/navigation/NavFarCard.tsx:114
 msgid "アカウントを登録しませんか？"
 msgstr ""
 
@@ -1023,7 +1023,7 @@ msgid "アカウント設定"
 msgstr ""
 
 #: src/app/(admin)/admin/page.tsx:68
-#: src/components/navigation/NavFarCard.tsx:50
+#: src/components/navigation/NavFarCard.tsx:54
 #: src/components/RallyBook.tsx:158
 #: src/components/RouteView.tsx:134
 msgid "アクセス"
@@ -1039,7 +1039,7 @@ msgstr ""
 msgid "アクセス・交通の補足"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:44
+#: src/components/navigation/NavFarCard.tsx:48
 msgid "アクセスを見る"
 msgstr ""
 
@@ -1828,7 +1828,7 @@ msgstr ""
 msgid "このコースに追加"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:103
+#: src/components/navigation/NavFarCard.tsx:107
 msgid "このコースのアクセス情報はまだ登録されていません。"
 msgstr ""
 
@@ -1864,7 +1864,7 @@ msgstr ""
 msgid "このコースは準備中です。"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:42
+#: src/components/navigation/NavFarCard.tsx:46
 #: src/components/navigation/NavigationHud.tsx:310
 msgid "このコースは現在地から離れています。電車やバスなどで向かってください。"
 msgstr ""
@@ -6193,7 +6193,7 @@ msgstr ""
 msgid "外す"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:100
+#: src/components/navigation/NavFarCard.tsx:104
 msgid "外部サービスが開きます。共有されるのは目的地の位置のみで、現在地は送信されません。"
 msgstr ""
 
@@ -6454,11 +6454,15 @@ msgstr ""
 msgid "徒歩（自動ルート）"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:122
+#: src/components/navigation/NavFarCard.tsx:39
+msgid "徒歩ルートを取得できませんでした。もう一度お試しください。"
+msgstr ""
+
+#: src/components/navigation/NavFarCard.tsx:132
 msgid "徒歩ルートを検索中…"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:122
+#: src/components/navigation/NavFarCard.tsx:132
 msgid "徒歩ルートを見る"
 msgstr ""
 
@@ -6790,7 +6794,7 @@ msgstr ""
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:123
 #: src/components/landing/LandingHero.tsx:76
-#: src/components/navigation/NavFarCard.tsx:114
+#: src/components/navigation/NavFarCard.tsx:118
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
 #: src/components/SiteHeader.tsx:406
@@ -6874,7 +6878,7 @@ msgstr ""
 msgid "星{stars}つ（{n}）"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:67
+#: src/components/navigation/NavFarCard.tsx:71
 msgid "時刻表"
 msgstr ""
 
@@ -7455,6 +7459,10 @@ msgstr ""
 msgid "獲得済みバッジ数"
 msgstr ""
 
+#: src/components/navigation/NavFarCard.tsx:39
+msgid "現在、徒歩ルートを検索できません。しばらくしてからお試しください。"
+msgstr ""
+
 #: src/components/admin/map-editor/MapEditor.tsx:1102
 msgid "現在のガイド点を通るルートを検索します）"
 msgstr ""
@@ -7645,11 +7653,11 @@ msgstr ""
 msgid "登録する"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:112
+#: src/components/navigation/NavFarCard.tsx:116
 msgid "登録すると、スタンプや歩行記録をアカウントに保存でき、他の端末からも確認できます。登録せずにこのままルートを見ることもできます。"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:117
+#: src/components/navigation/NavFarCard.tsx:121
 msgid "登録せずに徒歩ルートを見る"
 msgstr ""
 
@@ -9290,8 +9298,8 @@ msgstr ""
 #: src/components/map/StopCard.tsx:44
 #: src/components/map/TrailMap.tsx:490
 #: src/components/map/TrailMap.tsx:587
-#: src/components/navigation/NavFarCard.tsx:52
-#: src/components/navigation/NavFarCard.tsx:126
+#: src/components/navigation/NavFarCard.tsx:56
+#: src/components/navigation/NavFarCard.tsx:137
 #: src/components/navigation/NavigationHud.tsx:288
 #: src/components/navigation/NavTargetPicker.tsx:90
 #: src/components/ProfileSettings.tsx:281
@@ -9400,7 +9408,7 @@ msgstr ""
 msgid "電車"
 msgstr ""
 
-#: src/components/navigation/NavFarCard.tsx:59
+#: src/components/navigation/NavFarCard.tsx:63
 msgid "電車・バスなどで向かう"
 msgstr ""
 
