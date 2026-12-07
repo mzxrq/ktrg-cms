@@ -84,12 +84,12 @@ export function PlaceTable({
       <span
         role="separator"
         aria-orientation="vertical"
-        aria-label={t`列の幅を変える`}
+        aria-label={t`列幅を変更`}
         aria-valuenow={widths[i]}
         aria-valuemin={MIN_WIDTH}
         aria-valuemax={MAX_WIDTH}
         tabIndex={0}
-        title={t`ドラッグで列の幅を変えます（ダブルクリックで元に戻します）`}
+        title={t`ドラッグで列幅を変更できます（ダブルクリックで初期値に戻します）`}
         className="absolute right-0 top-0 flex h-full w-3 cursor-col-resize touch-none select-none justify-center focus-visible:outline-2 focus-visible:outline-accent [&>span]:w-px [&>span]:bg-line hover:[&>span]:w-0.5 hover:[&>span]:bg-ink"
         onPointerDown={(e: PointerEvent<HTMLSpanElement>) => {
           e.preventDefault();
@@ -97,13 +97,21 @@ export function PlaceTable({
           grip.setPointerCapture(e.pointerId);
           const [x0, w0] = [e.clientX, widths[i]!];
           const move = (m: globalThis.PointerEvent) => setWidth(i, w0 + m.clientX - x0, false);
-          const up = (m: globalThis.PointerEvent) => {
-            setWidth(i, w0 + m.clientX - x0, true);
+          const cleanup = () => {
             grip.removeEventListener("pointermove", move);
             grip.removeEventListener("pointerup", up);
+            grip.removeEventListener("pointercancel", cancel);
+          }
+          const up = (m: globalThis.PointerEvent) => {
+            setWidth(i, w0 + m.clientX - x0, true);
+            cleanup();
           };
+          const cancel = () => {
+            cleanup();
+          }
           grip.addEventListener("pointermove", move);
           grip.addEventListener("pointerup", up);
+          grip.addEventListener("pointercancel", cancel);
         }}
         onDoubleClick={() => setWidth(i, DEFAULT_WIDTHS[i]!, true)}
         onKeyDown={(e: KeyboardEvent<HTMLSpanElement>) => {
@@ -133,7 +141,7 @@ export function PlaceTable({
             <thead className="bg-paper text-base">
               <tr>
                 {heading(0, "#")}
-                {heading(1, t`名前（日本語）`)}
+                {heading(1, t`名称（日本語）`)}
                 {heading(2, t`種類`)}
                 {heading(3, t`スタンプ`)}
                 {heading(4, t`緯度`)}
@@ -153,7 +161,7 @@ export function PlaceTable({
                         lang="ja"
                         value={p.nameJa}
                         maxLength={200}
-                        aria-label={t`${row}行目の名前`}
+                        aria-label={t`${row}行目の名称`}
                         aria-invalid={invalidName(p.key) || undefined}
                         disabled={busy}
                         onChange={(e) => onChange(p.key, { nameJa: e.target.value })}
@@ -184,7 +192,7 @@ export function PlaceTable({
                         type="checkbox"
                         checked={p.stampable}
                         disabled={busy}
-                        aria-label={t`${row}行目：スタンプを押せる`}
+                        aria-label={t`${row}行目：スタンプ対象`}
                         onChange={(e) => onChange(p.key, { stampable: e.target.checked })}
                         className="size-6 accent-[var(--color-brand)]"
                       />
@@ -213,7 +221,7 @@ export function PlaceTable({
           </table>
         </div>
       ) : (
-        <p className="rounded-xl bg-paper p-4 text-lg">{t`まだありません。「＋ 行を追加」で、経由地を表に入れてください。`}</p>
+        <p className="rounded-xl bg-paper p-4 text-lg">{t`経由地がまだ登録されていません。「行を追加」から追加してください。`}</p>
       )}
       <button type="button" disabled={busy} onClick={onAdd} className="tap-target w-fit rounded-full border border-line px-5 text-lg font-bold disabled:opacity-50">
         <span className="inline-flex items-center gap-1">
@@ -221,7 +229,7 @@ export function PlaceTable({
               {t`行を追加`}
             </span>
       </button>
-      <p className="text-base text-muted">{t`緯度・経度は、公式の情報で確かめてから、場所ごとに「位置を確認した」にチェックを入れてください。それまで訪れる人には表示されません。`}</p>
+      <p className="text-base text-muted">{t`緯度・経度は公式情報で確認のうえ、経由地ごとに「位置を確認済み」にチェックを入れてください。未確認の経由地は利用者に表示されません。`}</p>
     </div>
   );
 }

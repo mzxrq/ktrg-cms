@@ -162,6 +162,30 @@ describe("routes", () => {
     expect(await svc.deleteRoute(ADMIN, empty.id)).toEqual({ ok: false, reason: "not_found" });
   });
 
+  test("a test course (admin only) goes with its waypoints; one also on another course moves home there", async () => {
+    const pub = await route();
+    await spot(pub.id);
+    expect(await svc.deleteRoute(ADMIN, pub.id, true)).toEqual({ ok: false, reason: "route_has_places" }); // a public course never does
+
+    const test = await route({ nameJa: "テスト", adminOnly: true });
+    const next = await route({ nameJa: "となり" });
+    const a = await spot(next.id, { nameJa: "A" });
+    const b = await spot(next.id, { nameJa: "B" });
+    const alone = await spot(test.id, { nameJa: "ここだけ" });
+    const both = await spot(test.id, { nameJa: "両方", lat: 34.3, lng: 135.1 });
+    expect((await svc.publishSpot(ADMIN, both.id)).ok).toBe(true);
+    expect((await svc.shareSpot(ADMIN, both.id, next.id, 1)).ok).toBe(true); // between A and B
+    expect(await svc.deleteRoute(ADMIN, test.id)).toEqual({ ok: false, reason: "route_has_places" }); // not without asking
+    expect((await svc.deleteRoute(ADMIN, test.id, true)).ok).toBe(true);
+
+    expect(await svc.getRoute(test.id)).toBeNull();
+    expect(await mem.store.getSpot(alone.id)).toBeNull();
+    const after = await svc.getRoute(next.id);
+    expect(after!.spots.map((s) => [s.id, s.sortOrder])).toEqual([[a.id, 1], [both.id, 2], [b.id, 3]]);
+    expect(after!.shared).toEqual([]);
+    expect((await mem.store.getSpot(both.id))!.published).toBe(false); // back to 下書き: it was hidden with the test course
+  });
+
   test("reordering needs every route exactly once", async () => {
     const a = await route({ nameJa: "A" });
     const b = await route({ nameJa: "B" });

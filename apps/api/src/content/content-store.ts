@@ -1,4 +1,4 @@
-import { and, asc, between, count, desc, eq, getTableColumns, inArray, isNotNull, isNull, max, ne, or, sql } from "drizzle-orm";
+import { and, asc, between, count, desc, eq, getTableColumns, gt, inArray, isNotNull, isNull, max, ne, or, sql } from "drizzle-orm";
 import { writeAudit } from "../audit/audit-store";
 import type { Db } from "../db/client";
 import { auditLog, rallies, rallyCompletions, rallyRoutes, rallySpots, rallyTranslations, routeSpots, routes, routeTranslations, routeVideoHistory, spots, spotRoutes, spotTranslations, stamps } from "../db/schema";
@@ -267,12 +267,31 @@ export function createDrizzleContentStore(db: Db): ContentStore {
       });
     },
 
-    async deleteRoute(actor, id) {
+    async deleteRoute(actor, id, withPlaces = false) {
       return db.transaction(async (tx) => {
-        const [exists] = await tx.select({ id: routes.id }).from(routes).where(eq(routes.id, id)).limit(1);
+        const [exists] = await tx.select({ id: routes.id, adminOnly: routes.adminOnly }).from(routes).where(eq(routes.id, id)).limit(1);
         if (!exists) return "not_found";
-        const [n] = await tx.select({ n: count() }).from(spots).where(eq(spots.routeId, id));
-        if ((n?.n ?? 0) > 0) return "has_places";
+        const ownSpots = await tx.select({ id: spots.id }).from(spots).where(eq(spots.routeId, id));
+        // Only a test course (管理者だけに表示) may go with its waypoints (2026-12-07, user).
+        if (ownSpots.length > 0 && !(withPlaces && exists.adminOnly)) return "has_places";
+        for (const { id: spotId } of ownSpots) {
+          const [extra] = await tx.select().from(spotRoutes).where(and(eq(spotRoutes.spotId, spotId), ne(spotRoutes.routeId, id))).orderBy(asc(spotRoutes.createdAt)).limit(1);
+          if (extra) {
+            // Also on another course: that course becomes its home, at the place it already had there.
+            await lockOrder(tx, `spots.sort_order.${extra.routeId}`);
+            await tx.update(spots).set({ sortOrder: sql`${spots.sortOrder} + 1` }).where(and(eq(spots.routeId, extra.routeId), gt(spots.sortOrder, extra.position)));
+            await tx.update(spotRoutes).set({ position: sql`${spotRoutes.position} + 1` }).where(and(eq(spotRoutes.routeId, extra.routeId), gt(spotRoutes.position, extra.position)));
+            await tx.delete(spotRoutes).where(and(eq(spotRoutes.spotId, spotId), eq(spotRoutes.routeId, extra.routeId)));
+            // Back to 下書き, so a waypoint hidden with the test course is not suddenly public there (2026-12-07, user).
+            await tx.update(spots).set({ routeId: extra.routeId, sortOrder: extra.position + 1, published: false }).where(eq(spots.id, spotId));
+            await writeAudit(tx, { actorUserId: actor, action: "spot.update", targetId: spotId });
+          } else {
+            // On this course alone: it goes, with its (test) stamps.
+            await tx.delete(stamps).where(eq(stamps.spotId, spotId));
+            await tx.delete(spots).where(eq(spots.id, spotId));
+            await writeAudit(tx, { actorUserId: actor, action: "spot.delete", targetId: spotId });
+          }
+        }
         // Its place in rallies of courses (rally_routes) goes by cascade. The rally made for it alone goes too, unless
         // someone has finished it; a rally an admin grouped with other courses stays.
         const own = await tx.select({ id: rallyRoutes.rallyId }).from(rallyRoutes).where(eq(rallyRoutes.routeId, id));
