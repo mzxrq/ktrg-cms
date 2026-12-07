@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { courseDotState, COURSE_DOT_PX, areaCollection, areaContains, circleRing, estimateLabel, fenceData, fenceOf, framePoints, namesThatFit, nextSnap, rectangleRing, revealedRouteId, sheetHeightPx, snapAfterDrag, spreadLabels, stampAreas, type LabelBox, type MapScreenRoute } from "./map-screen";
+import { canNavigate, courseDotState, COURSE_DOT_PX, areaCollection, areaContains, circleRing, estimateLabel, fenceData, fenceOf, framePoints, namesThatFit, nextSnap, rectangleRing, revealedRouteId, sheetHeightPx, snapAfterDrag, spreadLabels, stampAreas, type LabelBox, type MapScreenRoute } from "./map-screen";
 import { distanceMeters } from "./places";
 import { distanceM } from "./navigation/geometry";
 
@@ -306,5 +306,16 @@ describe("stamp areas while browsing", () => {
   });
   test("the navigation target is left to its own circle", () => {
     expect(stampAreas([stop(at), stop(other)], { ...at, inside: false }).features).toHaveLength(1);
+  });
+});
+
+describe("canNavigate", () => {
+  const at = { lat: 34.2, lng: 135.1, radiusM: 40 };
+  test("only a course with a stamp place that has somewhere to stamp it", () => {
+    expect(canNavigate({ stops: null })).toBe(false);
+    expect(canNavigate({ stops: [] })).toBe(false);
+    expect(canNavigate({ stops: [{ noStamp: true, stampAt: at }] as never })).toBe(false);
+    expect(canNavigate({ stops: [{ stampAt: null }] as never })).toBe(false);
+    expect(canNavigate({ stops: [{ noStamp: true }, { stampAt: at }] as never })).toBe(true);
   });
 });

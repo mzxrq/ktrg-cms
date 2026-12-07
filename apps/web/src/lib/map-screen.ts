@@ -185,6 +185,11 @@ function halfSpan(area: RouteArea): { dLat: number; dLng: number } {
   };
 }
 
+/** A course navigation can head for: it has a stamp place with somewhere to stamp it. One rule for ナビ開始 everywhere. */
+export function canNavigate(route: Pick<MapScreenRoute, "stops">): boolean {
+  return route.stops?.some((s) => !s.noStamp && s.stampAt) ?? false;
+}
+
 /** The corners of an area, as a closed ring (the first point is repeated at the end). */
 export function rectangleRing(area: RouteArea): Position[] {
   const { dLat, dLng } = halfSpan(area);

@@ -13,7 +13,7 @@ import { LoadingOverlay } from "@/components/LoadingOverlay";
 import { StampHere } from "@/components/StampHere";
 import { compassPoint, OFF_ROUTE_LOCKED_M, offRouteCardShown, type CompassPoint, type TurnKind } from "@/lib/navigation/geometry";
 import { modelFromMapRoute } from "@/lib/navigation/input";
-import type { MapScreenRoute } from "@/lib/map-screen";
+import { canNavigate, type MapScreenRoute } from "@/lib/map-screen";
 import { courseProgress } from "@/lib/navigation/progress";
 import { walkTime } from "@/lib/rally-journey";
 import { distanceParts } from "@/lib/stamp-flow";
@@ -112,7 +112,7 @@ export function NavigationStart({ route, more, compact, onStarted }: { route: Ma
   const { t, i18n } = useLingui();
   const { session, start, voiceByDefault } = useNavigation();
   const [starting, setStarting] = useState(false);
-  if (!route.stops?.some((s) => !s.noStamp && s.stampAt)) return more;
+  if (!canNavigate(route)) return more;
   if (session?.routeId === route.id) return more; // the toast already shows it
   const go = () => {
     setStarting(true);
