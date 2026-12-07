@@ -31,9 +31,9 @@ msgstr "Enter name"
 #: src/components/admin/map-editor/MapEditor.tsx:265
 #: src/components/admin/map-editor/MapEditor.tsx:1228
 #: src/components/admin/map-editor/PlaceList.tsx:179
-#: src/components/admin/PlacePanel.tsx:91
-#: src/components/admin/PlacePanel.tsx:94
-#: src/components/admin/RouteEditor.tsx:149
+#: src/components/admin/PlacePanel.tsx:92
+#: src/components/admin/PlacePanel.tsx:95
+#: src/components/admin/RouteEditor.tsx:150
 #: src/components/admin/WaypointTypeFields.tsx:33
 msgid "（名称未設定）"
 msgstr "(Untitled)"
@@ -118,14 +118,19 @@ msgstr "Select the comment by {0}"
 msgid "{0}のブックマークをはずす"
 msgstr "Remove the bookmark for {0}"
 
+#. placeholder {0}: formatDayTime(locale, k.createdAt)
+#: src/components/admin/AdminHistory.tsx:42
+msgid "{0}の内容に戻します。いまの内容は履歴に残ります。"
+msgstr "Go back to the version of {0}? The current one stays in the history."
+
 #. placeholder {0}: LOCALE_NAMES[l]
 #: src/components/admin/fields.tsx:153
 msgid "{0}を削除"
 msgstr "Remove {0}"
 
 #. placeholder {0}: name(item)
-#: src/components/admin/AdminListTable.tsx:370
-#: src/components/admin/AdminListTable.tsx:435
+#: src/components/admin/AdminListTable.tsx:406
+#: src/components/admin/AdminListTable.tsx:471
 msgid "{0}を選ぶ"
 msgstr "Select {0}"
 
@@ -268,6 +273,10 @@ msgstr "Unpublished {count} waypoints. The course stays in the list as coming so
 msgid "{direction} {distText}"
 msgstr "{distText} {direction}"
 
+#: src/components/admin/AdminListTable.tsx:199
+msgid "{done}件を変えました。残りは変えられませんでした：{failure}"
+msgstr "{done} changed. The rest could not be changed: {failure}"
+
 #: src/components/ProfileSettings.tsx:186
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。"
 msgstr "Your account and all records will be deleted on {due} (JST). You can cancel deletion any time before then."
@@ -392,7 +401,7 @@ msgstr "Confirm with {name}"
 msgid "{name}のログインを外しますか？"
 msgstr "Stop logging in with {name}?"
 
-#: src/components/admin/PageTextEditor.tsx:161
+#: src/components/admin/PageTextEditor.tsx:156
 msgid "{name}を空にして、もとの文章に戻す"
 msgstr "Empty {name} and go back to the built-in text"
 
@@ -425,7 +434,7 @@ msgstr "{order}. {name} (Stamped)"
 msgid "{order}. {name}（準備中）"
 msgstr "{order}. {name} (coming soon)"
 
-#: src/app/(admin)/admin/page.tsx:52
+#: src/app/(admin)/admin/page.tsx:53
 msgid "{r}日"
 msgstr "{r} days"
 
@@ -489,7 +498,15 @@ msgstr "Move {text} down"
 msgid "{title}（管理）"
 msgstr "{title} (admin)"
 
-#: src/components/admin/AdminListTable.tsx:336
+#: src/app/(admin)/admin/[list]/trash/page.tsx:29
+msgid "{title}のゴミ箱"
+msgstr "{title}: trash"
+
+#: src/app/(admin)/admin/[list]/trash/page.tsx:15
+msgid "{title}のゴミ箱（管理）"
+msgstr "{title}: trash (admin)"
+
+#: src/components/admin/AdminListTable.tsx:372
 msgid "{title}はまだありません。"
 msgstr "No {title} yet."
 
@@ -511,7 +528,7 @@ msgstr "{TOTAL_MOUNDS} places"
 msgid "{total}か所"
 msgstr "{total} places"
 
-#: src/components/admin/AdminListTable.tsx:309
+#: src/components/admin/AdminListTable.tsx:330
 msgid "{total}件"
 msgstr "{total} items"
 
@@ -599,11 +616,15 @@ msgstr "“{name}” is where {0} is stamped. Deleting it leaves those places wi
 msgid "「{name}」は他のコース（{where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？"
 msgstr "\"{name}\" is also used in other courses ({where}). Deleting it will remove it from those courses as well. Continue?"
 
+#: src/components/admin/AdminHistory.tsx:42
+msgid "「{name}」を元に戻します。"
+msgstr "Restore “{name}”?"
+
 #: src/components/map/TrailMap.tsx:461
 msgid "「{stopName}」から近い順"
 msgstr "Nearest first, from \"{stopName}\""
 
-#: src/components/admin/PlacePanel.tsx:69
+#: src/components/admin/PlacePanel.tsx:70
 msgid "「「状況の補足」（日本語）を入力してください。「現在立ち入り禁止」など、訪問者に伝えたい内容を記載します。"
 msgstr "Enter a \"Status note\" (Japanese) to let visitors know what to expect (e.g., \"Currently closed to entry\")."
 
@@ -628,11 +649,11 @@ msgstr "Add waypoints in \"Map & Route\""
 msgid "「地図」ページ、コースのページ、トップページの地図の見え方です。ここで変えたことは、すぐに訪問者の画面に反映されます。"
 msgstr "How the maps look on the Map page, the course pages and the home page. What you change here shows on visitors' screens at once."
 
-#: src/components/admin/SiteSettingsForm.tsx:149
+#: src/components/admin/SiteSettingsForm.tsx:150
 msgid "「地図」ページで、山を立体にする"
 msgstr "Raise the mountains in 3D on the Map page"
 
-#: src/components/admin/SiteSettingsForm.tsx:107
+#: src/components/admin/SiteSettingsForm.tsx:108
 msgid "「地形」ボタンで重ねるもの"
 msgstr "What the \"Terrain\" button adds"
 
@@ -640,11 +661,11 @@ msgstr "What the \"Terrain\" button adds"
 msgid "「地形」ボタンを押した状態で見る"
 msgstr "Show it as when \"Terrain\" is pressed"
 
-#: src/components/admin/SiteSettingsForm.tsx:138
+#: src/components/admin/SiteSettingsForm.tsx:139
 msgid "「大きい文字」の大きさ"
 msgstr "Size of the Large text map"
 
-#: src/components/admin/AdminItemForm.tsx:364
+#: src/components/admin/AdminItemForm.tsx:329
 msgid "「必須」の欄をすべて入れると保存できます。"
 msgstr "Fill in every field marked “Required” to save."
 
@@ -689,7 +710,7 @@ msgstr "You passed <0>{name}</0>"
 msgid "⌘＋スクロールで地図を拡大・縮小"
 msgstr "Use ⌘ + scroll to zoom the map"
 
-#: src/components/admin/SiteSettingsForm.tsx:142
+#: src/components/admin/SiteSettingsForm.tsx:143
 msgid "100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。"
 msgstr "100% is GSI's map with our own adjustments. Too large and the names overlap and become unreadable. Check the preview below."
 
@@ -701,7 +722,7 @@ msgstr "Detailed view"
 msgid "1つ目"
 msgstr "First"
 
-#: src/components/admin/GoalsForm.tsx:23
+#: src/components/admin/GoalsForm.tsx:25
 msgid "1以上の整数を入れてください。"
 msgstr "Enter a whole number, 1 or more."
 
@@ -742,11 +763,11 @@ msgstr "Use two fingers to move the map"
 msgid "30代"
 msgstr "30s"
 
-#: src/components/admin/PlacePanel.tsx:151
+#: src/components/admin/PlacePanel.tsx:188
 msgid "3Dマップでルートを再生した際、この地点で一時停止して紹介カードを表示するかどうかを設定します。「自動」ではスタンプスポットと寄り道で停止します。"
 msgstr "Choose whether the 3D tour pauses here to show an intro card. \"Auto\" pauses at stamp spots and side trips."
 
-#: src/components/admin/PlacePanel.tsx:147
+#: src/components/admin/PlacePanel.tsx:184
 msgid "3D再生の設定"
 msgstr "3D Tour Settings"
 
@@ -949,7 +970,7 @@ msgid "アウトドア"
 msgstr "Outdoor"
 
 #: src/app/(public)/sitemap/page.tsx:122
-#: src/components/admin/AdminProfileMenu.tsx:118
+#: src/components/admin/AdminProfileMenu.tsx:144
 #: src/components/SiteHeader.tsx:357
 msgid "アカウント"
 msgstr "Account"
@@ -995,7 +1016,7 @@ msgstr "Create an account?"
 msgid "アカウント設定"
 msgstr "Account settings"
 
-#: src/app/(admin)/admin/page.tsx:67
+#: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:50
 #: src/components/RallyBook.tsx:158
 #: src/components/RouteView.tsx:136
@@ -1016,12 +1037,12 @@ msgstr "Additional access notes"
 msgid "アクセスを見る"
 msgstr "View access info"
 
-#: src/components/admin/GoalsForm.tsx:19
+#: src/components/admin/GoalsForm.tsx:21
 msgid "アクセス数"
 msgstr "Visits"
 
 #: src/app/(admin)/admin/visits/page.tsx:52
-#: src/components/admin/admin-menu.tsx:49
+#: src/components/admin/admin-menu.tsx:57
 msgid "アクセス解析"
 msgstr "Analytics"
 
@@ -1128,7 +1149,7 @@ msgstr "Top of the page"
 msgid "いちばん下（新規登録の上）"
 msgstr "Bottom (above sign up)"
 
-#: src/app/(admin)/admin/page.tsx:70
+#: src/app/(admin)/admin/page.tsx:71
 msgid "いちばん多い地域"
 msgstr "Top region"
 
@@ -1161,7 +1182,7 @@ msgid "いまのラリー"
 msgstr "Current rally"
 
 #: src/components/admin/CommentInbox.tsx:102
-#: src/components/admin/PlacePanel.tsx:242
+#: src/components/admin/PlacePanel.tsx:279
 msgid "いまの状態"
 msgstr "Current status"
 
@@ -1205,11 +1226,11 @@ msgstr "You're offline."
 msgid "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr "An error has occurred. Please wait a moment and try again."
 
-#: src/components/admin/RallyCreate.tsx:74
+#: src/components/admin/RallyCreate.tsx:76
 msgid "えらんだコースを全部歩き終えると達成。コースはスタンプの経由地を全部押すと完了。"
 msgstr "Complete when every chosen course is finished. A course is finished when all its stamp waypoints are stamped."
 
-#: src/components/admin/RallyCreate.tsx:75
+#: src/components/admin/RallyCreate.tsx:77
 msgid "えらんだ経由地のスタンプを全部押すと達成（経塚のラリーなど）。"
 msgstr "Complete when every chosen stamp waypoint is stamped (like the sutra mound rally)."
 
@@ -1221,7 +1242,7 @@ msgstr "Recommended"
 msgid "おすすめのスタンプラリー"
 msgstr "Featured rally"
 
-#: src/components/admin/HomeSectionsForm.tsx:68
+#: src/components/admin/HomeSectionsForm.tsx:69
 msgid "オフ（ふつう）では、ページと一緒にスクロールします。"
 msgstr "When off (the usual), the page scrolls along."
 
@@ -1321,7 +1342,7 @@ msgstr "Remove card"
 #: src/app/(admin)/admin/pages/page.tsx:24
 #: src/app/(public)/rallies/page.tsx:44
 #: src/app/(public)/sitemap/page.tsx:119
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/landing/QuickLinks.tsx:41
 #: src/components/pages/PageViews.tsx:63
 #: src/components/SiteHeader.tsx:290
@@ -1424,10 +1445,11 @@ msgid "ゲスト状態で保存できるスタンプの上限に達しました�
 msgstr "You've reached the stamp limit for guest mode. Sign up to keep collecting."
 
 #: src/app/(admin)/admin/routes/page.tsx:23
-#: src/app/(public)/blog/[id]/page.tsx:106
+#: src/app/(public)/blog/[id]/page.tsx:107
 #: src/app/(public)/routes/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:100
-#: src/components/admin/admin-menu.tsx:47
+#: src/components/admin/admin-menu.tsx:55
+#: src/components/admin/AdminCommandPalette.tsx:54
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:58
@@ -1487,11 +1509,11 @@ msgstr "Course badges will appear here once courses are published."
 msgid "コースでつくったラリー：えらんだコースを全部終えると達成。"
 msgstr "A rally of courses: complete when every chosen course is finished."
 
-#: src/components/admin/RallyCreate.tsx:74
+#: src/components/admin/RallyCreate.tsx:76
 msgid "コースでつくる"
 msgstr "Make it from courses"
 
-#: src/components/admin/admin-menu.tsx:64
+#: src/components/admin/admin-menu.tsx:72
 msgid "コースとラリー"
 msgstr "Courses and rallies"
 
@@ -1735,11 +1757,11 @@ msgstr "Goal end"
 msgid "ここに経由地を追加"
 msgstr "Add waypoint here"
 
-#: src/components/admin/PageTextEditor.tsx:109
+#: src/components/admin/PageTextEditor.tsx:104
 msgid "ここは、本番のサイトの文章です。保存すると、すぐにすべての訪問者の画面が変わります。"
 msgstr "This is the text of the live site. When you save, every visitor's screen changes at once."
 
-#: src/components/admin/SiteSettingsForm.tsx:82
+#: src/components/admin/SiteSettingsForm.tsx:83
 msgid "ここは、本番のサイト全体の設定です。保存すると、すぐにすべての訪問者の画面が変わります。内容をよく確かめてから保存してください。"
 msgstr "These are settings for the live site as a whole. When you save, every visitor's screen changes at once. Check them carefully before you save."
 
@@ -1747,7 +1769,7 @@ msgstr "These are settings for the live site as a whole. When you save, every vi
 msgid "ここはページに表示されません"
 msgstr "This part is not shown on the page"
 
-#: src/app/(admin)/admin/page.tsx:40
+#: src/app/(admin)/admin/page.tsx:41
 msgid "この{days}日間"
 msgstr "in the last {days} days"
 
@@ -1787,7 +1809,7 @@ msgstr "How did you find out about this?"
 msgid "このコースがまだありません"
 msgstr "This course does not exist yet"
 
-#: src/components/admin/RouteEditor.tsx:97
+#: src/components/admin/RouteEditor.tsx:98
 msgid "このコースと経由地{gone}件を削除します。ほかのコースにもある経由地{moving}件は、そのコースに移って下書きに戻ります。テスト中に押したスタンプも削除されます。この操作は取り消せません。よろしいですか？"
 msgstr "This deletes the course and {gone} of its waypoints. {moving} waypoints that are also on another course move to that course as drafts. Stamps pressed while testing are deleted too. This cannot be undone. Continue?"
 
@@ -1840,7 +1862,7 @@ msgstr "This course is far from your current location. Travel to the start by tr
 msgid "このコースを削除"
 msgstr "Delete this course"
 
-#: src/components/admin/RouteEditor.tsx:98
+#: src/components/admin/RouteEditor.tsx:99
 msgid "このコースを削除します。この操作は取り消せません。よろしいですか？"
 msgstr "This will permanently delete the course. This action cannot be undone. Continue?"
 
@@ -1905,8 +1927,8 @@ msgstr "Your stamps may not be saved in this browser."
 msgid "このページの項目"
 msgstr "On this page"
 
-#: src/components/admin/AdminListTable.tsx:346
-#: src/components/admin/AdminListTable.tsx:425
+#: src/components/admin/AdminListTable.tsx:382
+#: src/components/admin/AdminListTable.tsx:461
 msgid "このページをすべて選ぶ"
 msgstr "Select everything on this page"
 
@@ -2048,7 +2070,7 @@ msgstr "You don't have permission to perform this action."
 msgid "この数の経由地のあとに置く（0 = 最初）"
 msgstr "Place after this many waypoints (0 = first)"
 
-#: src/components/admin/PageTextEditor.tsx:69
+#: src/components/admin/PageTextEditor.tsx:70
 msgid "この文章は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr "This text goes live at once. Save it?"
 
@@ -2058,7 +2080,7 @@ msgstr "This text goes live at once. Save it?"
 msgid "この文章は日本語のみです。"
 msgstr "This text is only available in Japanese."
 
-#: src/app/(admin)/admin/page.tsx:93
+#: src/app/(admin)/admin/page.tsx:94
 msgid "この期間のスタンプは、まだありません。"
 msgstr "There are no stamps in this period yet."
 
@@ -2140,11 +2162,11 @@ msgstr "Too many to show everything in this area. Zoom in on the map."
 msgid "この範囲のコース"
 msgstr "Courses in this area"
 
-#: src/components/admin/PlacePanel.tsx:232
+#: src/components/admin/PlacePanel.tsx:269
 msgid "この経由地から指定した半径内にいる場合、スタンプを獲得できます。"
 msgstr "Visitors can collect the stamp when within this radius of the waypoint."
 
-#: src/components/admin/PlacePanel.tsx:268
+#: src/components/admin/PlacePanel.tsx:123
 msgid "この経由地は公開されています。"
 msgstr "This waypoint is published."
 
@@ -2156,7 +2178,7 @@ msgstr "This waypoint was taken off the site."
 msgid "この経由地を保存しました。"
 msgstr "This waypoint was saved."
 
-#: src/components/admin/PlacePanel.tsx:312
+#: src/components/admin/PlacePanel.tsx:317
 msgid "この経由地を削除"
 msgstr "Delete this waypoint"
 
@@ -2168,7 +2190,7 @@ msgstr "Edit this waypoint"
 msgid "この言葉はもう一覧にあります。"
 msgstr "This word is already in the list."
 
-#: src/app/(public)/blog/[id]/page.tsx:208
+#: src/app/(public)/blog/[id]/page.tsx:209
 msgid "この記事を共有する"
 msgstr "Share this post"
 
@@ -2176,11 +2198,11 @@ msgstr "Share this post"
 msgid "この設定で始める"
 msgstr "Start with these settings"
 
-#: src/components/admin/SiteSettingsForm.tsx:54
+#: src/components/admin/SiteSettingsForm.tsx:55
 msgid "この設定は、本番のサイトにすぐ反映されます。すべての訪問者の地図の見た目が変わります。保存しますか？"
 msgstr "This goes live at once and changes the map for every visitor. Save it?"
 
-#: src/components/admin/HomeSectionsForm.tsx:25
+#: src/components/admin/HomeSectionsForm.tsx:26
 msgid "この設定は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr "This setting takes effect on the live site at once. Save it?"
 
@@ -2198,11 +2220,19 @@ msgstr "Remove this face or fingerprint login?"
 msgid "コピーしました"
 msgstr "Copied"
 
-#: src/components/admin/admin-menu.tsx:66
+#: src/components/admin/admin-menu.tsx:74
 msgid "コミュニティ"
 msgstr "Community"
 
-#: src/app/(public)/blog/[id]/page.tsx:139
+#: src/components/admin/AdminListTable.tsx:349
+msgid "ゴミ箱"
+msgstr "Trash"
+
+#: src/components/admin/AdminHistory.tsx:66
+msgid "ゴミ箱は空です。"
+msgstr "The trash is empty."
+
+#: src/app/(public)/blog/[id]/page.tsx:140
 #: src/components/blog/CommentSection.tsx:59
 msgid "コメント"
 msgstr "Comments"
@@ -2248,7 +2278,7 @@ msgstr "The comments could not be loaded. Please try opening the page again in a
 msgid "これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。"
 msgstr "This is the only way to log in to this account. If you remove it, you won't be able to log in. Add an email address, or a face or fingerprint login on another device, first."
 
-#: src/components/admin/SiteSettingsForm.tsx:132
+#: src/components/admin/SiteSettingsForm.tsx:133
 msgid "コントラスト"
 msgstr "Contrast"
 
@@ -2297,20 +2327,24 @@ msgstr "Website & Server"
 msgid "サイトで見る"
 msgstr "View on site"
 
-#: src/components/admin/HomeSectionsForm.tsx:25
+#: src/components/admin/HomeSectionsForm.tsx:26
 #: src/components/admin/LargeStyleUpload.tsx:55
-#: src/components/admin/PageTextEditor.tsx:69
-#: src/components/admin/SiteSettingsForm.tsx:54
+#: src/components/admin/PageTextEditor.tsx:70
+#: src/components/admin/SiteSettingsForm.tsx:55
 msgid "サイトに反映しますか？"
 msgstr "Publish this to the site?"
 
-#: src/components/admin/AdminProfileMenu.tsx:116
+#: src/components/admin/AdminProfileMenu.tsx:142
 msgid "サイトのトップへ"
 msgstr "Go to the site's home"
 
-#: src/components/admin/admin-menu.tsx:65
+#: src/components/admin/admin-menu.tsx:73
 msgid "サイトの内容"
 msgstr "Site content"
+
+#: src/app/(admin)/admin/page.tsx:137
+msgid "サイトの内容を書き出す（JSON）"
+msgstr "Download the site content (JSON)"
 
 #: src/components/admin/FuriganaOverview.tsx:185
 msgid "サイトの文章を辞書が読んで、読みを考えたものです。人が確かめて承認するまで、訪れる人には表示されません。同じ字でも読み方が変わる言葉は、文に合う読みか確かめてください。1時間ごとにも読み直します。"
@@ -2320,7 +2354,7 @@ msgstr "Readings the dictionary worked out from the site's text. Visitors don't 
 msgid "さがしています…"
 msgstr "Searching…"
 
-#: src/components/admin/AdminListTable.tsx:251
+#: src/components/admin/AdminListTable.tsx:272
 #: src/components/admin/DuplicateFinder.tsx:53
 #: src/components/admin/FuriganaWords.tsx:122
 msgid "さがす"
@@ -2338,7 +2372,7 @@ msgstr "Draw sub-course"
 msgid "さらに広げる"
 msgstr "Expand more"
 
-#: src/components/admin/AdminListTable.tsx:319
+#: src/components/admin/AdminListTable.tsx:355
 #: src/components/admin/PlaceImport.tsx:70
 msgid "シート（CSV）から取り込む"
 msgstr "Import from a sheet (CSV)"
@@ -2392,7 +2426,7 @@ msgstr "Choose a style file"
 msgid "スタッフの確認後、公開されます。"
 msgstr "Your comment will be published after staff review."
 
-#: src/app/(admin)/admin/page.tsx:77
+#: src/app/(admin)/admin/page.tsx:78
 #: src/app/(public)/rallies/[id]/page.tsx:180
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:146
@@ -2428,11 +2462,11 @@ msgstr "Stamps {stampedCount} / {spotCount}"
 msgid "スタンプ {stamps}・その他 {others}"
 msgstr "{stamps} stamp · {others} other"
 
-#: src/components/admin/PlacePanel.tsx:228
+#: src/components/admin/PlacePanel.tsx:265
 msgid "スタンプ・状態の設定"
 msgstr "Stamp and status settings"
 
-#: src/app/(admin)/admin/page.tsx:89
+#: src/app/(admin)/admin/page.tsx:90
 msgid "スタンプが多いコース"
 msgstr "Courses with the most stamps"
 
@@ -2545,7 +2579,7 @@ msgstr "Restored {0} stamps ({1} now)."
 msgid "スタンプをもどす"
 msgstr "Restore stamps"
 
-#: src/app/(admin)/admin/page.tsx:79
+#: src/app/(admin)/admin/page.tsx:80
 msgid "スタンプを押した人"
 msgstr "People with a stamp"
 
@@ -2595,7 +2629,7 @@ msgstr "Not eligible for a stamp (the detail page is still shown). On-site permi
 msgid "スタンプ帳に記録されています。"
 msgstr "Recorded in your stamp book."
 
-#: src/components/admin/GoalsForm.tsx:19
+#: src/components/admin/GoalsForm.tsx:21
 msgid "スタンプ数"
 msgstr "Stamps"
 
@@ -2619,7 +2653,7 @@ msgstr "Play a sound when collecting a stamp (saved on this device only)."
 msgid "スタンプ獲得済み"
 msgstr "Stamp collected"
 
-#: src/components/admin/PlacePanel.tsx:232
+#: src/components/admin/PlacePanel.tsx:269
 msgid "スタンプ獲得範囲（m）"
 msgstr "Stamp radius (m)"
 
@@ -2641,7 +2675,7 @@ msgid "ストーリーを読む"
 msgstr "Read the story"
 
 #: src/app/(public)/blog/page.tsx:63
-#: src/components/admin/AdminListTable.tsx:197
+#: src/components/admin/AdminListTable.tsx:218
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/DirectoryPicker.tsx:159
 #: src/components/admin/list-parts.tsx:31
@@ -2755,7 +2789,7 @@ msgstr "Your session has expired. Please reload the page to verify your identity
 msgid "そのほかの見出し"
 msgstr "Other headings"
 
-#: src/components/admin/SiteSettingsForm.tsx:132
+#: src/components/admin/SiteSettingsForm.tsx:133
 msgid "そのまま"
 msgstr "As is"
 
@@ -2772,11 +2806,11 @@ msgstr "As is"
 msgid "その他"
 msgstr "Other"
 
-#: src/app/(public)/blog/[id]/page.tsx:250
+#: src/app/(public)/blog/[id]/page.tsx:251
 msgid "その他の記事"
 msgstr "More posts"
 
-#: src/components/admin/AdminProfileMenu.tsx:140
+#: src/components/admin/AdminProfileMenu.tsx:166
 #: src/components/ThemeSwitcher.tsx:30
 msgid "ダーク"
 msgstr "Dark"
@@ -2789,7 +2823,7 @@ msgstr "Tiles"
 msgid "ダウンロード回数の上限に達しました。15分ほど待ってからもう一度お試しください。"
 msgstr "Download limit reached. Please wait about 15 minutes and try again."
 
-#: src/app/(public)/blog/[id]/page.tsx:144
+#: src/app/(public)/blog/[id]/page.tsx:145
 #: src/app/(public)/blog/page.tsx:63
 msgid "タグ"
 msgstr "Tags"
@@ -2810,12 +2844,12 @@ msgstr "Collapse"
 msgid "たたむ質問"
 msgstr "Folding question"
 
-#: src/app/(admin)/admin/page.tsx:47
-#: src/components/admin/admin-menu.tsx:44
+#: src/app/(admin)/admin/page.tsx:48
+#: src/components/admin/admin-menu.tsx:52
 msgid "ダッシュボード"
 msgstr "Dashboard"
 
-#: src/app/(admin)/admin/page.tsx:16
+#: src/app/(admin)/admin/page.tsx:17
 msgid "ダッシュボード（管理）"
 msgstr "Dashboard (admin)"
 
@@ -2837,12 +2871,12 @@ msgstr "When checked, this point is excluded from automatic route generation. In
 msgid "つぎへ"
 msgstr "Next"
 
-#: src/components/admin/RallyCreate.tsx:72
+#: src/components/admin/RallyCreate.tsx:74
 #: src/components/admin/RallyEditor.tsx:193
 msgid "つくり方"
 msgstr "How it is made"
 
-#: src/components/admin/RallyCreate.tsx:77
+#: src/components/admin/RallyCreate.tsx:79
 msgid "つくり方は、あとからラリーの画面で変えられます。"
 msgstr "You can change this later on the rally's own page."
 
@@ -2886,7 +2920,7 @@ msgstr "Database (stamps, login, app data)"
 msgid "データを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr "Failed to load data. Please wait a moment and reload the page."
 
-#: src/components/admin/AdminProfileMenu.tsx:137
+#: src/components/admin/AdminProfileMenu.tsx:163
 #: src/components/SiteHeader.tsx:437
 msgid "テーマ"
 msgstr "Theme"
@@ -3009,11 +3043,11 @@ msgstr "Navigate"
 msgid "ニックネームでもかまいません。"
 msgstr "A nickname is fine."
 
-#: src/components/admin/AdminItemForm.tsx:163
+#: src/components/admin/AdminItemForm.tsx:147
 msgid "はい"
 msgstr "yes"
 
-#: src/components/admin/HomeSectionsForm.tsx:67
+#: src/components/admin/HomeSectionsForm.tsx:68
 msgid "はじめての方のホームを、前の見せ方（画面が止まって切り替わる）にする"
 msgstr "Show first-time visitors the earlier home (the screen holds still and changes)"
 
@@ -3299,7 +3333,7 @@ msgstr "Footer"
 
 #: src/app/(admin)/admin/pages/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:135
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:32
 #: src/components/SiteHeader.tsx:470
 msgid "プライバシーポリシー"
@@ -3309,7 +3343,7 @@ msgstr "Privacy policy"
 msgid "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
 msgstr "Open your browser menu (⋮ or ⋯) and select \"Add to Home Screen\" or \"Install app\"."
 
-#: src/components/admin/PlacePanel.tsx:108
+#: src/components/admin/PlacePanel.tsx:145
 msgid "ふりがな（読み）"
 msgstr "Reading (furigana)"
 
@@ -3317,7 +3351,7 @@ msgstr "Reading (furigana)"
 msgid "ふりがな表示"
 msgstr "Furigana"
 
-#: src/components/admin/PageTextEditor.tsx:135
+#: src/components/admin/PageTextEditor.tsx:130
 #: src/components/admin/PreviewFrame.tsx:32
 #: src/components/admin/RouteEditor.tsx:178
 msgid "プレビュー"
@@ -3327,7 +3361,7 @@ msgstr "Preview"
 msgid "プレビュー（利用者に見える動画）"
 msgstr "Preview (the video visitors see)"
 
-#: src/app/(public)/blog/[id]/page.tsx:100
+#: src/app/(public)/blog/[id]/page.tsx:101
 #: src/app/(public)/blog/page.tsx:16
 #: src/app/(public)/blog/page.tsx:53
 #: src/app/(public)/sitemap/page.tsx:111
@@ -3370,7 +3404,7 @@ msgstr "Profile"
 msgid "プロフィール・スタンプ履歴・ブックマーク・コメントをファイルで保存できます。"
 msgstr "Save a copy of your profile, stamp history, bookmarks, and comments."
 
-#: src/components/admin/AdminProfileMenu.tsx:121
+#: src/components/admin/AdminProfileMenu.tsx:147
 msgid "プロフィール（名前・写真）"
 msgstr "Profile (name and photo)"
 
@@ -3379,7 +3413,8 @@ msgid "プロフィール写真"
 msgstr "Profile photo"
 
 #: src/app/(admin)/admin/pages/page.tsx:30
-#: src/components/admin/admin-menu.tsx:55
+#: src/components/admin/admin-menu.tsx:63
+#: src/components/admin/AdminCommandPalette.tsx:134
 msgid "ページ"
 msgstr "Pages"
 
@@ -3406,6 +3441,20 @@ msgstr "Page views counted by the approximate region of the connection (country,
 msgid "ページの先頭へ"
 msgstr "Back to top"
 
+#: src/components/admin/AdminCommandPalette.tsx:123
+msgid "ページの名前を入力"
+msgstr "Type a page name"
+
+#: src/components/admin/AdminCommandPalette.tsx:107
+#: src/components/admin/AdminCommandPalette.tsx:113
+#: src/components/admin/AdminCommandPalette.tsx:122
+msgid "ページを探す"
+msgstr "Find a page"
+
+#: src/components/admin/AdminCommandPalette.tsx:107
+msgid "ページを探す（Ctrl+K）"
+msgstr "Find a page (Ctrl+K)"
+
 #: src/app/(public)/error.tsx:27
 msgid "ページを表示できませんでした"
 msgstr "The page cannot be displayed at this moment."
@@ -3431,7 +3480,7 @@ msgstr "Page number"
 msgid "ページ移動"
 msgstr "Pagination"
 
-#: src/components/admin/SiteSettingsForm.tsx:95
+#: src/components/admin/SiteSettingsForm.tsx:96
 msgid "ベースの地図"
 msgstr "Base map"
 
@@ -3449,7 +3498,7 @@ msgstr "Base map"
 #: src/app/(public)/sitemap/page.tsx:91
 #: src/app/(public)/status/page.tsx:19
 #: src/app/(public)/story/page.tsx:42
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:88
 #: src/components/pages/PageViews.tsx:151
 #: src/components/pages/PageViews.tsx:191
@@ -3464,7 +3513,7 @@ msgstr "Home"
 msgid "ホームに戻る"
 msgstr "Back to Home"
 
-#: src/components/admin/HomeSectionsForm.tsx:52
+#: src/components/admin/HomeSectionsForm.tsx:53
 msgid "ホームページの表示"
 msgstr "Home page sections"
 
@@ -3525,11 +3574,11 @@ msgstr "Someone else saved changes first. Please reload the page and try again."
 msgid "ほかの方法では、これまでどおりログインできます。"
 msgstr "You can still log in the other ways."
 
-#: src/components/admin/AdminListTable.tsx:300
+#: src/components/admin/AdminListTable.tsx:321
 msgid "ほかの絞りこみ"
 msgstr "More filters"
 
-#: src/components/admin/PageTextEditor.tsx:168
+#: src/components/admin/PageTextEditor.tsx:163
 msgid "ほかの言語（ドイツ語など）の訪問者には、English の文章が表示されます。"
 msgstr "Visitors in other languages (such as German) see the English text."
 
@@ -3537,7 +3586,7 @@ msgstr "Visitors in other languages (such as German) see the English text."
 msgid "ほぼ平坦"
 msgstr "Mostly flat"
 
-#: src/components/admin/AdminItemForm.tsx:217
+#: src/components/admin/AdminItemForm.tsx:201
 msgid "まだ、ありません。"
 msgstr "None yet."
 
@@ -3567,18 +3616,21 @@ msgstr "Not connected"
 msgid "または"
 msgstr "or"
 
-#: src/components/admin/HomeSectionsForm.tsx:76
-#: src/components/admin/SiteSettingsForm.tsx:167
-msgid "まだ保存していません。"
-msgstr "Not saved yet."
-
 #: src/components/admin/PhotoLibrary.tsx:175
 msgid "まだ写真がありません。"
 msgstr "There are no photos yet."
 
+#: src/components/admin/AdminHistory.tsx:66
+msgid "まだ変更の履歴はありません。"
+msgstr "No changes recorded yet."
+
 #: src/components/admin/FuriganaWords.tsx:127
 msgid "まだ言葉がありません。"
 msgstr "No words yet."
+
+#: src/components/admin/RecentActivity.tsx:36
+msgid "まだ記録がありません。"
+msgstr "Nothing recorded yet."
 
 #: src/app/(public)/map/page.tsx:19
 #: src/app/(public)/sitemap/page.tsx:95
@@ -3645,7 +3697,7 @@ msgstr "Add an email so you can still log in with an emailed code if you lose th
 msgid "メールを開いて番号を見たら、この画面にもどって入力してください。届かないときは、迷惑メールのフォルダも見てください。"
 msgstr "After you open the email and see the number, come back to this screen and enter it. If it does not arrive, please also check your spam folder."
 
-#: src/components/admin/PlacePanel.tsx:186
+#: src/components/admin/PlacePanel.tsx:223
 msgid "メインの写真"
 msgstr "Main photo"
 
@@ -3662,7 +3714,7 @@ msgstr "Main photo"
 msgid "めぐる場所"
 msgstr "Places to visit"
 
-#: src/components/admin/AdminNav.tsx:76
+#: src/components/admin/AdminNav.tsx:70
 #: src/components/SiteHeader.tsx:319
 #: src/components/TabBar.tsx:221
 #: src/components/TabBar.tsx:240
@@ -3678,11 +3730,11 @@ msgstr "Collapse menu"
 msgid "メニューを下にスクロールして、「ホーム画面に追加」をタップします。"
 msgstr "Scroll down the menu and tap \"Add to Home Screen\"."
 
-#: src/components/admin/AdminFrame.tsx:67
+#: src/components/admin/AdminFrame.tsx:74
 msgid "メニューを出す"
 msgstr "Show menu"
 
-#: src/components/admin/AdminNav.tsx:89
+#: src/components/admin/AdminNav.tsx:83
 msgid "メニューを閉じる"
 msgstr "Close menu"
 
@@ -3690,7 +3742,7 @@ msgstr "Close menu"
 msgid "メニューを開く"
 msgstr "Expand menu"
 
-#: src/components/admin/AdminFrame.tsx:67
+#: src/components/admin/AdminFrame.tsx:74
 msgid "メニューを隠す"
 msgstr "Hide menu"
 
@@ -3765,9 +3817,13 @@ msgstr "Slightly left"
 msgid "やり直す"
 msgstr "Redo"
 
+#: src/components/admin/AdminProfileMenu.tsx:173
+msgid "ゆったり"
+msgstr "Comfortable"
+
 #: src/app/(admin)/admin/pages/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:132
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:20
 #: src/components/SiteHeader.tsx:467
 msgid "よくあるご質問"
@@ -3795,7 +3851,7 @@ msgstr "."
 msgid "ライセンス情報"
 msgstr "Licenses"
 
-#: src/components/admin/AdminProfileMenu.tsx:140
+#: src/components/admin/AdminProfileMenu.tsx:166
 #: src/components/ThemeSwitcher.tsx:30
 msgid "ライト"
 msgstr "Light"
@@ -3804,7 +3860,7 @@ msgstr "Light"
 #: src/app/(public)/rallies/[id]/page.tsx:99
 #: src/app/(public)/rallies/page.tsx:21
 #: src/app/(public)/rallies/page.tsx:37
-#: src/components/admin/admin-menu.tsx:48
+#: src/components/admin/admin-menu.tsx:56
 #: src/components/BookmarkList.tsx:55
 msgid "ラリー"
 msgstr "Rallies"
@@ -3825,11 +3881,11 @@ msgstr "Courses in this rally"
 msgid "ラリーに入る経由地"
 msgstr "Stamp waypoints in this rally"
 
-#: src/components/admin/RallyCreate.tsx:84
+#: src/components/admin/RallyCreate.tsx:86
 msgid "ラリーに入れるコース"
 msgstr "Courses to put in the rally"
 
-#: src/components/admin/RallyCreate.tsx:84
+#: src/components/admin/RallyCreate.tsx:86
 msgid "ラリーに入れる経由地"
 msgstr "Stamp waypoints to put in the rally"
 
@@ -3849,7 +3905,7 @@ msgstr "Save what is in the rally"
 msgid "ラリーの中身を保存しました。"
 msgstr "What is in the rally was saved."
 
-#: src/components/admin/RallyCreate.tsx:81
+#: src/components/admin/RallyCreate.tsx:83
 #: src/components/admin/RallyEditor.tsx:158
 msgid "ラリーの名前"
 msgstr "Rally name"
@@ -3891,11 +3947,11 @@ msgstr "See the rallies"
 msgid "ラリーを読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "The rallies could not be loaded. Please open the page again in a moment."
 
-#: src/components/admin/GoalsForm.tsx:19
+#: src/components/admin/GoalsForm.tsx:21
 msgid "ラリーを達成した人・回数"
 msgstr "Rally completions"
 
-#: src/app/(admin)/admin/page.tsx:122
+#: src/app/(admin)/admin/page.tsx:123
 msgid "ラリーを達成した人と回数です。同じ人が二つのラリーを達成すると、2と数えます。"
 msgstr "Rallies finished, counted per person and rally: someone who finishes two rallies counts as 2."
 
@@ -3904,7 +3960,7 @@ msgstr "Rallies finished, counted per person and rally: someone who finishes two
 msgid "ラリー一覧にもどる"
 msgstr "Back to the rallies"
 
-#: src/app/(admin)/admin/page.tsx:120
+#: src/app/(admin)/admin/page.tsx:121
 msgid "ラリー達成"
 msgstr "Rally completions"
 
@@ -3944,7 +4000,7 @@ msgstr "Enter the link directly"
 msgid "リンク先のアドレス"
 msgstr "Link address"
 
-#: src/components/admin/HomeSectionsForm.tsx:58
+#: src/components/admin/HomeSectionsForm.tsx:59
 msgid "リンク先のページが用意できてから、オンにしてください。オフの間は、ホームページに出ません。"
 msgstr "Turn this on once the pages it links to are ready. While it is off, it does not appear on the home page."
 
@@ -4028,7 +4084,7 @@ msgstr "Filled automatically once a route line is drawn."
 msgid "レイヤー"
 msgstr "Layers"
 
-#: src/components/admin/AdminProfileMenu.tsx:146
+#: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
 #: src/components/settings/DeviceList.tsx:77
 #: src/components/SiteHeader.tsx:384
@@ -4125,7 +4181,7 @@ msgstr "Loop"
 msgid "一度に取り込める数をこえています（{writes} 回の保存が必要で、上限は {IMPORT_WRITE_LIMIT} 回です）。ファイルを分けて、時間をおいて取り込んでください。"
 msgstr "This is more than one import can do ({writes} saves are needed; the limit is {IMPORT_WRITE_LIMIT}). Split the file and import the parts a little apart."
 
-#: src/components/admin/PlacePanel.tsx:149
+#: src/components/admin/PlacePanel.tsx:186
 msgid "一時停止の設定"
 msgstr "Pause behavior"
 
@@ -4156,6 +4212,7 @@ msgstr "List only"
 
 #: src/app/(admin)/admin/[list]/[id]/page.tsx:31
 #: src/app/(admin)/admin/[list]/new/page.tsx:26
+#: src/app/(admin)/admin/[list]/trash/page.tsx:27
 msgid "一覧へ戻る"
 msgstr "Back to the list"
 
@@ -4204,17 +4261,18 @@ msgstr "Down {down} m"
 #: src/components/admin/one-map/OneMap.tsx:300
 #: src/components/admin/one-map/OneMap.tsx:311
 #: src/components/admin/one-map/OneMap.tsx:346
-#: src/components/admin/PlaceOrderList.tsx:69
-#: src/components/admin/PlacePanel.tsx:97
+#: src/components/admin/PlaceOrderList.tsx:70
+#: src/components/admin/PlacePanel.tsx:98
 #: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
 #: src/components/admin/RallyMemberPicker.tsx:79
 #: src/components/admin/RouteTable.tsx:43
+#: src/components/admin/StatusStrip.tsx:19
 msgid "下書き"
 msgstr "Draft"
 
-#: src/components/admin/RallyCreate.tsx:102
+#: src/components/admin/RallyCreate.tsx:98
 msgid "下書きとして作る"
 msgstr "Create as a draft"
 
@@ -4234,7 +4292,7 @@ msgstr "Unknown"
 msgid "両方を合わせる（おすすめ）"
 msgstr "Combine both (recommended)"
 
-#: src/components/admin/AdminListTable.tsx:406
+#: src/components/admin/AdminListTable.tsx:442
 msgid "並べかえ"
 msgstr "Sort"
 
@@ -4364,7 +4422,7 @@ msgstr "Closed now"
 msgid "休業日"
 msgstr "Closed days"
 
-#: src/components/admin/PlacePanel.tsx:210
+#: src/components/admin/PlacePanel.tsx:247
 msgid "位置"
 msgstr "Position"
 
@@ -4396,7 +4454,7 @@ msgstr "Please enter the source used to verify the location (site name or URL)."
 msgid "位置を確認していない"
 msgstr "Position not checked"
 
-#: src/components/admin/PlacePanel.tsx:68
+#: src/components/admin/PlacePanel.tsx:69
 msgid "位置を設定してください（地図上で指定するか、緯度・経度を入力します）。"
 msgstr "Set the location (place it on the map or enter latitude and longitude)."
 
@@ -4416,7 +4474,7 @@ msgstr "Location access isn't allowed. Please allow location access for this sit
 msgid "位置情報は保存されません。記録されるのはスタンプの獲得履歴のみです。"
 msgstr "Your location is never stored - only your stamp record is saved."
 
-#: src/components/admin/PlacePanel.tsx:219
+#: src/components/admin/PlacePanel.tsx:256
 msgid "位置情報は公式データをもとに設定し、地図上で確認してください（推測での入力は不可）。"
 msgstr "Set coordinates from official sources and verify them on the map (do not guess)."
 
@@ -4458,11 +4516,7 @@ msgstr "About the effort and trail difficulty ratings"
 msgid "体験"
 msgstr "Experiences"
 
-#: src/components/admin/RallyCreate.tsx:102
-msgid "作っています…"
-msgstr "Creating…"
-
-#: src/components/admin/AdminItemForm.tsx:332
+#: src/components/admin/AdminItemForm.tsx:381
 msgid "作成"
 msgstr "Create"
 
@@ -4497,10 +4551,11 @@ msgstr "e.g., Summit of Mt. Kongo"
 msgid "例えば、所要時間4時間・距離8km・登り500m・下り500mの場合、1.8×4 ＋ 0.3×8 ＋ 10×0.5 ＋ 0.6×0.5 ＝ 14.9 となり、星1つとなります。"
 msgstr "For example, for a 4-hour, 8 km course with 500 m of ascent and 500 m of descent, the score is 1.8 × 4 + 0.3 × 8 + 10 × 0.5 + 0.6 × 0.5 = 14.9, which equals 1 star."
 
-#: src/components/admin/AdminItemForm.tsx:332
+#: src/components/admin/AdminItemForm.tsx:381
+#: src/components/admin/AdminSaveBar.tsx:65
+#: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:192
 #: src/components/admin/FuriganaWords.tsx:151
-#: src/components/admin/PageTextEditor.tsx:104
 #: src/components/ProfileSettings.tsx:271
 msgid "保存"
 msgstr "Save"
@@ -4513,8 +4568,7 @@ msgstr "See the courses and places you saved."
 msgid "保存した地図を開く"
 msgstr "Open the saved map"
 
-#: src/components/admin/AdminItemForm.tsx:324
-#: src/components/admin/PageTextEditor.tsx:98
+#: src/components/admin/AdminSaveBar.tsx:68
 msgid "保存していない変更があります"
 msgstr "You have unsaved changes"
 
@@ -4526,23 +4580,19 @@ msgstr "There are unsaved changes. Save them before publishing or unpublishing."
 msgid "保存していない変更があります。先に保存してください。"
 msgstr "There are unsaved changes. Save them first."
 
+#: src/components/admin/AdminSaveBar.tsx:62
 #: src/components/admin/useDiscardCheck.ts:20
 #: src/components/admin/useUnsavedGuard.ts:13
 msgid "保存していない変更は消えます。"
 msgstr "Your unsaved changes will be lost."
 
-#: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/SiteSettingsForm.tsx:162
-msgid "保存しています…"
-msgstr "Saving…"
-
-#: src/components/admin/AdminItemForm.tsx:328
+#: src/components/admin/AdminItemForm.tsx:385
 msgid "保存して次へ"
 msgstr "Save and next"
 
-#: src/components/admin/AdminItemForm.tsx:131
-#: src/components/admin/GoalsForm.tsx:28
-#: src/components/admin/HomeSectionsForm.tsx:39
+#: src/components/admin/AdminItemForm.tsx:120
+#: src/components/admin/GoalsForm.tsx:30
+#: src/components/admin/HomeSectionsForm.tsx:40
 #: src/components/admin/PhotoLibrary.tsx:303
 #: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
@@ -4555,11 +4605,11 @@ msgstr "Saved."
 msgid "保存しました。この経由地は下書きに戻っています。もう一度「公開する」を押してください。"
 msgstr "Saved. This waypoint is back to a draft. Press \"Publish\" again."
 
-#: src/components/admin/PageTextEditor.tsx:85
+#: src/components/admin/PageTextEditor.tsx:86
 msgid "保存しました。サイトに反映されています。"
 msgstr "Saved. It is live on the site."
 
-#: src/components/admin/SiteSettingsForm.tsx:69
+#: src/components/admin/SiteSettingsForm.tsx:70
 msgid "保存しました。サイトの地図に反映されています。"
 msgstr "Saved. The site's map now uses it."
 
@@ -4571,21 +4621,19 @@ msgstr "Saved. The source was empty, so the line was saved as not checked. Enter
 msgid "保存しました。ただし、未完成の経由地が{heldCount}件あり、まだ保存していません（赤く示した項目）。"
 msgstr "Saved. {heldCount} unfinished waypoint(s) were not saved yet (the red items)."
 
-#: src/components/admin/AdminItemForm.tsx:108
+#: src/components/admin/AdminItemForm.tsx:97
 msgid "保存しました。次に確認する場所はありません。"
 msgstr "Saved. No more places waiting to be checked."
 
-#: src/components/admin/HomeSectionsForm.tsx:25
-#: src/components/admin/HomeSectionsForm.tsx:74
-#: src/components/admin/PageTextEditor.tsx:69
-#: src/components/admin/SiteSettingsForm.tsx:54
-#: src/components/admin/SiteSettingsForm.tsx:162
+#: src/components/admin/HomeSectionsForm.tsx:26
+#: src/components/admin/PageTextEditor.tsx:70
+#: src/components/admin/SiteSettingsForm.tsx:55
 #: src/components/settings/PasskeyManager.tsx:150
 #: src/components/settings/PrefsForm.tsx:181
 msgid "保存する"
 msgstr "Save"
 
-#: src/components/admin/PlacePanel.tsx:264
+#: src/components/admin/PlacePanel.tsx:301
 msgid "保存するとこの経由地は下書きに戻ります。"
 msgstr "Saving will revert this waypoint to draft."
 
@@ -4599,8 +4647,8 @@ msgstr "Cannot save. What needs fixing is on the course page."
 msgid "保存できません。赤く示した項目を直してください。"
 msgstr "Cannot save. Fix the items marked in red."
 
-#: src/components/admin/GoalsForm.tsx:28
 #: src/components/admin/GoalsForm.tsx:30
+#: src/components/admin/GoalsForm.tsx:32
 msgid "保存できませんでした。"
 msgstr "Could not save."
 
@@ -4621,14 +4669,11 @@ msgstr "Could not save. Please try again where the signal is good."
 msgid "保存をキャンセルしました。"
 msgstr "Download canceled."
 
-#: src/components/admin/AdminItemForm.tsx:332
+#: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:192
-#: src/components/admin/PageTextEditor.tsx:104
 msgid "保存中…"
 msgstr "Saving…"
 
-#: src/components/admin/AdminItemForm.tsx:324
-#: src/components/admin/PageTextEditor.tsx:98
 #: src/components/OfflinePack.tsx:112
 msgid "保存済み"
 msgstr "Saved"
@@ -4646,7 +4691,7 @@ msgstr "How we handle personal and location data."
 msgid "停止"
 msgstr "Stop"
 
-#: src/components/admin/PlacePanel.tsx:160
+#: src/components/admin/PlacePanel.tsx:197
 msgid "停止する"
 msgstr "Pause here"
 
@@ -4654,10 +4699,20 @@ msgstr "Pause here"
 msgid "停止中"
 msgstr "Unavailable"
 
-#: src/components/admin/PlacePanel.tsx:164
+#: src/components/admin/PlacePanel.tsx:201
 msgid "停止時間（秒）"
 msgstr "Pause duration (sec)"
 
+#: src/components/admin/AdminHistory.tsx:59
+msgid "元に戻しました"
+msgstr "Restored"
+
+#: src/components/admin/AdminHistory.tsx:42
+msgid "元に戻しますか？"
+msgstr "Restore it?"
+
+#: src/components/admin/AdminHistory.tsx:42
+#: src/components/admin/AdminHistory.tsx:79
 #: src/components/admin/BlockEditor.tsx:518
 #: src/components/admin/CommentInbox.tsx:70
 #: src/components/admin/LargeStyleUpload.tsx:55
@@ -4672,11 +4727,11 @@ msgstr "Undo"
 msgid "元のページ"
 msgstr "Original page"
 
-#: src/components/admin/PlacePanel.tsx:67
+#: src/components/admin/PlacePanel.tsx:68
 msgid "先に「経由地を保存」を押してください。"
 msgstr "Save the waypoint first."
 
-#: src/components/admin/PlacePanel.tsx:264
+#: src/components/admin/PlacePanel.tsx:301
 msgid "先にコースを保存してください。"
 msgstr "Save the course first."
 
@@ -4692,7 +4747,7 @@ msgstr "Type the word first."
 msgid "先頭だけ残して、ほかを削除"
 msgstr "Keep the first, delete the others"
 
-#: src/components/admin/AdminListTable.tsx:309
+#: src/components/admin/AdminListTable.tsx:330
 msgid "先頭の{total}件を表示しています。"
 msgstr "Showing the first {total} only."
 
@@ -4700,11 +4755,11 @@ msgstr "Showing the first {total} only."
 msgid "先頭の写真が、この経由地のメイン写真です。ほかの写真は、この経由地のページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr "The first photo is the main photo of this waypoint. The others are shown in order on its page. For a photo taken by someone else, write who took it and its license under \"Credit\"."
 
-#: src/components/admin/AdminItemForm.tsx:256
+#: src/components/admin/AdminItemForm.tsx:240
 msgid "先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr "The first photo is the main one (shown on the map and in lists). The others follow in order on the page. For a photo someone else took, write who took it and its terms of use in the credit."
 
-#: src/components/admin/SiteSettingsForm.tsx:125
+#: src/components/admin/SiteSettingsForm.tsx:126
 msgid "光の向き"
 msgstr "Light direction"
 
@@ -4764,7 +4819,7 @@ msgstr "Official site"
 msgid "公式サイトで詳しく見る"
 msgstr "Learn More on the Official Site"
 
-#: src/components/admin/PageTextEditor.tsx:101
+#: src/components/admin/PageTextEditor.tsx:99
 #: src/components/admin/PublicSiteLink.tsx:18
 msgid "公開サイトで見る"
 msgstr "View this page on the public site"
@@ -4782,9 +4837,10 @@ msgstr "A list of spots will be displayed here as soon as they are published."
 msgid "公開しました。"
 msgstr "Published."
 
+#: src/components/admin/AdminListTable.tsx:340
 #: src/components/admin/CommentInbox.tsx:135
 #: src/components/admin/CommentInbox.tsx:173
-#: src/components/admin/PlacePanel.tsx:276
+#: src/components/admin/PlacePanel.tsx:117
 #: src/components/admin/RallyEditor.tsx:144
 msgid "公開する"
 msgstr "Publish"
@@ -4793,16 +4849,20 @@ msgstr "Publish"
 msgid "公開できるようになったら、ここにスタンプのラリーが表示されます。"
 msgstr "The stamp rallies will appear here once they are ready."
 
-#: src/components/admin/AdminItemForm.tsx:369
+#: src/components/admin/AdminItemForm.tsx:334
 msgid "公開と記事の情報"
 msgstr "Publishing and details"
 
-#: src/components/admin/RallyCreate.tsx:104
+#: src/components/admin/RallyCreate.tsx:97
 msgid "公開は、作ったあとのラリーの画面からできます。"
 msgstr "You can publish it from the rally's page once it is created."
 
+#: src/components/admin/StatusStrip.tsx:17
+msgid "公開まで"
+msgstr "Steps to publish"
+
 #. placeholder {0}: blockers.filter((b) => b !== "unsaved").length
-#: src/components/admin/PlacePanel.tsx:100
+#: src/components/admin/PlacePanel.tsx:101
 msgid "公開まであと{0}項目"
 msgstr "{0} left to publish"
 
@@ -4815,6 +4875,7 @@ msgstr "Unpublished."
 msgid "公開をやめますか？"
 msgstr "Unpublish these?"
 
+#: src/components/admin/AdminListTable.tsx:343
 #: src/components/admin/RallyEditor.tsx:144
 #: src/components/admin/useRouteDraft.ts:336
 msgid "公開をやめる"
@@ -4824,12 +4885,13 @@ msgstr "Unpublish"
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/CommentInbox.tsx:31
 #: src/components/admin/map-editor/PlaceList.tsx:138
-#: src/components/admin/PlaceOrderList.tsx:69
-#: src/components/admin/PlacePanel.tsx:97
+#: src/components/admin/PlaceOrderList.tsx:70
+#: src/components/admin/PlacePanel.tsx:98
 #: src/components/admin/RallyEditor.tsx:137
 #: src/components/admin/RallyList.tsx:59
 #: src/components/admin/RallyList.tsx:75
 #: src/components/admin/RouteTable.tsx:43
+#: src/components/admin/StatusStrip.tsx:23
 msgid "公開中"
 msgstr "Published"
 
@@ -4870,7 +4932,7 @@ msgstr "A published waypoint cannot be deleted. Editing it turns it back into a 
 msgid "公開中の経由地をすべて下書きに戻します。コースは「準備中」として一覧に残ります。"
 msgstr "Reverts all published waypoints to draft. The course remains in the list as \"Coming soon\"."
 
-#: src/components/admin/PlacePanel.tsx:315
+#: src/components/admin/PlacePanel.tsx:320
 msgid "公開中の経由地を削除するには、先に「非公開にする」を押してください。"
 msgstr "Unpublish this waypoint before deleting it."
 
@@ -4894,7 +4956,7 @@ msgstr "Share"
 msgid "共有する"
 msgstr "Share"
 
-#: src/components/admin/AdminItemForm.tsx:362
+#: src/components/admin/AdminItemForm.tsx:327
 msgid "内容"
 msgstr "Content"
 
@@ -4956,6 +5018,10 @@ msgstr "Last updated"
 msgid "最終更新：{day}"
 msgstr "Last updated: {day}"
 
+#: src/components/admin/RecentActivity.tsx:24
+msgid "最近の変更"
+msgstr "Recent changes"
+
 #: src/components/ElevationChart.tsx:157
 msgid "最高 {highest}m"
 msgstr "Highest {highest}m"
@@ -4964,9 +5030,9 @@ msgstr "Highest {highest}m"
 #: src/components/admin/BlockEditor.tsx:358
 #: src/components/admin/BlockEditor.tsx:505
 #: src/components/admin/map-editor/MapEditor.tsx:1160
-#: src/components/admin/PlacePanel.tsx:135
+#: src/components/admin/PlacePanel.tsx:172
 #: src/components/admin/RouteEditor.tsx:246
-#: src/components/admin/SiteSettingsForm.tsx:46
+#: src/components/admin/SiteSettingsForm.tsx:47
 #: src/components/admin/useChecklistLabels.ts:19
 #: src/components/landing/HeroSlides.tsx:68
 #: src/components/map/MapLayersSheet.tsx:40
@@ -4977,7 +5043,7 @@ msgid "写真"
 msgstr "Photos"
 
 #. placeholder {0}: i + 2
-#: src/components/admin/PlacePanel.tsx:191
+#: src/components/admin/PlacePanel.tsx:228
 msgid "写真 {0}"
 msgstr "Photo {0}"
 
@@ -5001,7 +5067,7 @@ msgstr "Photo coming soon"
 msgid "写真「{0}」は入りませんでした（{1}）"
 msgstr "Photo “{0}” was not added ({1})"
 
-#: src/components/admin/PlacePanel.tsx:143
+#: src/components/admin/PlacePanel.tsx:180
 #: src/components/admin/RouteEditor.tsx:270
 msgid "写真URLは https:// で始まる形式で入力してください。"
 msgstr "Photo URLs must start with https://."
@@ -5133,7 +5199,7 @@ msgstr "Credit link (optional)"
 msgid "出どころの文字"
 msgstr "Credit text"
 
-#: src/components/admin/PlacePanel.tsx:113
+#: src/components/admin/PlacePanel.tsx:150
 #: src/components/admin/RouteEditor.tsx:317
 #: src/components/admin/RouteEditor.tsx:318
 #: src/components/RouteView.tsx:234
@@ -5195,7 +5261,7 @@ msgstr "Back to the settings that came with the app."
 msgid "初めの設定に戻す"
 msgstr "Go back to the first settings"
 
-#: src/components/admin/SiteSettingsForm.tsx:165
+#: src/components/admin/SiteSettingsForm.tsx:163
 msgid "初期値にする"
 msgstr "Use the default"
 
@@ -5209,7 +5275,7 @@ msgstr "Write another comment"
 
 #: src/app/(admin)/admin/pages/page.tsx:25
 #: src/app/(public)/sitemap/page.tsx:134
-#: src/components/admin/PageTextEditor.tsx:62
+#: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
 #: src/components/SiteHeader.tsx:469
 msgid "利用規約"
@@ -5248,10 +5314,10 @@ msgid "制限中"
 msgstr "Restricted"
 
 #: src/components/admin/AccessPointsEditor.tsx:53
-#: src/components/admin/AdminItemForm.tsx:374
-#: src/components/admin/AdminListTable.tsx:360
-#: src/components/admin/AdminListTable.tsx:394
-#: src/components/admin/AdminListTable.tsx:466
+#: src/components/admin/AdminItemForm.tsx:353
+#: src/components/admin/AdminListTable.tsx:396
+#: src/components/admin/AdminListTable.tsx:430
+#: src/components/admin/AdminListTable.tsx:502
 #: src/components/admin/CommentInbox.tsx:143
 #: src/components/admin/CommentInbox.tsx:184
 #: src/components/admin/CourseMapEditor.tsx:152
@@ -5261,7 +5327,7 @@ msgstr "Restricted"
 #: src/components/admin/FuriganaWords.tsx:160
 #: src/components/admin/HoursInput.tsx:36
 #: src/components/admin/map-editor/PlaceList.tsx:122
-#: src/components/admin/PlacePanel.tsx:128
+#: src/components/admin/PlacePanel.tsx:165
 #: src/components/admin/PlaceTable.tsx:149
 #: src/components/admin/PlaceTable.tsx:214
 #: src/components/admin/RallyEditor.tsx:227
@@ -5277,29 +5343,33 @@ msgstr "Deletion is scheduled. After 3 days the account and its stamps are remov
 msgid "削除したい点をクリックしてください。"
 msgstr "Click a point to delete it."
 
+#: src/app/(admin)/admin/[list]/trash/page.tsx:29
+msgid "削除したものは30日のあいだここに残り、元に戻せます。"
+msgstr "Deleted items stay here for 30 days and can be restored."
+
 #: src/components/admin/UserActions.tsx:127
 #: src/components/admin/WaypointEditor.tsx:100
 msgid "削除しました。"
 msgstr "Deleted."
 
-#: src/components/admin/AdminItemForm.tsx:137
+#: src/components/admin/AdminItemForm.tsx:126
 #: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/RallyEditor.tsx:124
-#: src/components/admin/RouteEditor.tsx:99
+#: src/components/admin/RouteEditor.tsx:100
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除しますか？"
 msgstr "Delete this?"
 
-#: src/components/admin/AdminItemForm.tsx:137
-#: src/components/admin/AdminItemForm.tsx:376
+#: src/components/admin/AdminItemForm.tsx:126
+#: src/components/admin/AdminItemForm.tsx:355
 #: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
 #: src/components/admin/FuriganaWords.tsx:65
 #: src/components/admin/RallyEditor.tsx:124
-#: src/components/admin/RouteEditor.tsx:99
+#: src/components/admin/RouteEditor.tsx:100
 #: src/components/admin/WaypointEditor.tsx:95
 msgid "削除する"
 msgstr "Delete"
@@ -5354,7 +5424,7 @@ msgstr "The course before it does not exist yet, so it cannot be created"
 msgid "前の番号の経由地がまだないので、作れません"
 msgstr "The waypoint before it does not exist yet, so it cannot be created"
 
-#: src/app/(public)/blog/[id]/page.tsx:219
+#: src/app/(public)/blog/[id]/page.tsx:220
 msgid "前の記事"
 msgstr "Previous post"
 
@@ -5366,11 +5436,11 @@ msgstr "Previous post"
 msgid "前へ"
 msgstr "Earlier"
 
-#: src/app/(public)/blog/[id]/page.tsx:214
+#: src/app/(public)/blog/[id]/page.tsx:215
 msgid "前後の記事"
 msgstr "Earlier and later posts"
 
-#: src/components/admin/AdminListTable.tsx:243
+#: src/components/admin/AdminListTable.tsx:264
 msgid "加えました。"
 msgstr "Added."
 
@@ -5531,6 +5601,11 @@ msgstr "Applied. Visitors' maps change within a few minutes."
 msgid "反映する"
 msgstr "Apply"
 
+#: src/components/admin/AdminSaveBar.tsx:62
+#: src/components/admin/AdminSaveBar.tsx:73
+msgid "取り消す"
+msgstr "Discard"
+
 #. placeholder {0}: report.filter((r) => r.status === "created").length
 #. placeholder {1}: report.filter((r) => r.status === "updated").length
 #. placeholder {2}: report.filter((r) => r.status === "skipped").length
@@ -5592,7 +5667,7 @@ msgstr "An earlier row has the same number"
 
 #: src/components/admin/AdminListTable.tsx:77
 #: src/components/admin/PhotoLibrary.tsx:181
-#: src/components/admin/RallyCreate.tsx:80
+#: src/components/admin/RallyCreate.tsx:82
 #: src/components/admin/RallyEditor.tsx:155
 #: src/components/admin/RallyList.tsx:131
 #: src/components/admin/RouteTable.tsx:170
@@ -5643,7 +5718,7 @@ msgstr "Type part of a name to search"
 msgid "名前の一部を入力"
 msgstr "Part of the name"
 
-#: src/components/admin/AdminListTable.tsx:260
+#: src/components/admin/AdminListTable.tsx:281
 msgid "名前やことばの一部を入力"
 msgstr "Type part of a name or word"
 
@@ -5697,7 +5772,7 @@ msgstr "Nearby places"
 msgid "周辺の場所（駐車場・自販機・トイレなど）"
 msgstr "Nearby places (parking, vending machines, toilets ...)"
 
-#: src/app/(public)/blog/[id]/page.tsx:200
+#: src/app/(public)/blog/[id]/page.tsx:201
 #: src/components/map/PlacesPanel.tsx:148
 #: src/components/map/PlacesPanel.tsx:149
 #: src/components/map/TrailMap.tsx:648
@@ -5714,7 +5789,7 @@ msgstr "Show places nearby on the map"
 msgid "周辺施設を最初から表示"
 msgstr "Show nearby facilities by default"
 
-#: src/app/(admin)/admin/page.tsx:34
+#: src/app/(admin)/admin/page.tsx:35
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:49
@@ -5767,7 +5842,7 @@ msgstr "Takes the sizes and colours of text, symbols and lines from a JSON file 
 msgid "国土地理院のスタイルファイル"
 msgstr "GSI style file"
 
-#: src/components/admin/SiteSettingsForm.tsx:151
+#: src/components/admin/SiteSettingsForm.tsx:152
 msgid "国土地理院の標高タイルで、傾けた地図の山を高く見せます。読みこむタイルが増えるので、電波の弱い山の中では重くなります。下の見本は平らなままです。「地図」ページで確かめてください。"
 msgstr "Uses GSI elevation tiles to raise the mountains on the tilted map. It downloads more tiles, so it is heavier on a weak signal in the mountains. The preview below stays flat; check it on the Map page."
 
@@ -5780,11 +5855,11 @@ msgstr "Saturday"
 msgid "地名・スポット名で検索"
 msgstr "Search by place or spot name"
 
-#: src/components/admin/SiteSettingsForm.tsx:139
+#: src/components/admin/SiteSettingsForm.tsx:140
 msgid "地名の大きさ"
 msgstr "Place names"
 
-#: src/components/admin/SiteSettingsForm.tsx:47
+#: src/components/admin/SiteSettingsForm.tsx:48
 msgid "地名や記号が大きく、はっきり読める地図です。色の濃さとコントラストの調整は効きません。電波がないときは、名前が出ないことがあります。"
 msgstr "A map with large, clear place names and symbols. The colour and contrast sliders do not apply to it. Names may be missing when there is no signal."
 
@@ -5793,7 +5868,7 @@ msgid "地名検索サービスに接続できませんでした。しばらく�
 msgstr "Could not reach the place search service. Please try again later."
 
 #: src/app/(admin)/admin/map/page.tsx:26
-#: src/components/admin/admin-menu.tsx:46
+#: src/components/admin/admin-menu.tsx:54
 #: src/components/map/TrailMap.tsx:478
 #: src/components/navigation/NavigationHud.tsx:498
 #: src/components/RouteView.tsx:138
@@ -5829,7 +5904,7 @@ msgstr "Set location on map"
 msgid "地図で表示"
 msgstr "Show on map"
 
-#: src/app/(public)/blog/[id]/page.tsx:189
+#: src/app/(public)/blog/[id]/page.tsx:190
 #: src/app/(public)/places/[id]/page.tsx:84
 #: src/components/PlaceDialog.tsx:30
 #: src/components/SpotSheet.tsx:83
@@ -5874,8 +5949,8 @@ msgid "地図の表示切替"
 msgstr "Map layers"
 
 #: src/app/(admin)/admin/settings/page.tsx:24
-#: src/components/admin/admin-menu.tsx:58
-#: src/components/admin/SiteSettingsForm.tsx:90
+#: src/components/admin/admin-menu.tsx:66
+#: src/components/admin/SiteSettingsForm.tsx:91
 msgid "地図の見た目"
 msgstr "Map appearance"
 
@@ -5953,7 +6028,7 @@ msgstr "Tilt the map"
 msgid "地図を表示できませんでした。"
 msgstr "The map could not be shown."
 
-#: src/components/admin/SiteSettingsForm.tsx:130
+#: src/components/admin/SiteSettingsForm.tsx:131
 msgid "地図を見やすくする"
 msgstr "Make the map easier on the eyes"
 
@@ -5987,7 +6062,7 @@ msgstr "Click a pin on the map"
 msgid "地域（日本は都道府県）"
 msgstr "Region (prefecture in Japan)"
 
-#: src/app/(admin)/admin/page.tsx:74
+#: src/app/(admin)/admin/page.tsx:75
 msgid "地域ごとに見る"
 msgstr "See by region"
 
@@ -5995,7 +6070,7 @@ msgstr "See by region"
 msgid "地域で絞り込む"
 msgstr "Filter by prefecture"
 
-#: src/components/admin/SiteSettingsForm.tsx:115
+#: src/components/admin/SiteSettingsForm.tsx:116
 msgid "地形の濃さ"
 msgstr "Terrain strength"
 
@@ -6009,7 +6084,7 @@ msgstr "Terrain strength"
 msgid "地形の陰影"
 msgstr "Terrain shading"
 
-#: src/components/admin/PlacePanel.tsx:106
+#: src/components/admin/PlacePanel.tsx:143
 #: src/components/admin/RouteEditor.tsx:192
 msgid "基本情報"
 msgstr "Basic Info"
@@ -6048,9 +6123,18 @@ msgstr "Links places of the directory to this course. They are listed on the cou
 msgid "変える"
 msgstr "Change"
 
+#: src/components/admin/AdminItemForm.tsx:339
 #: src/components/admin/RouteHistory.tsx:48
 msgid "変更の履歴"
 msgstr "Change history"
+
+#: src/components/admin/RecentActivity.tsx:27
+msgid "変更の記録をすべて見る"
+msgstr "See the whole change log"
+
+#: src/components/admin/AdminSaveBar.tsx:62
+msgid "変更を取り消しますか？"
+msgstr "Discard your changes?"
 
 #: src/components/admin/useDiscardCheck.ts:20
 msgid "変更を捨てますか？"
@@ -6071,7 +6155,7 @@ msgstr "Opens an external service. Only the destination's location is shared—y
 msgid "大きい"
 msgstr "Large"
 
-#: src/components/admin/SiteSettingsForm.tsx:47
+#: src/components/admin/SiteSettingsForm.tsx:48
 #: src/components/map/MapLayersSheet.tsx:40
 msgid "大きい文字"
 msgstr "Large text"
@@ -6104,7 +6188,7 @@ msgstr "This is an important action, so we confirm it is you once more."
 msgid "大阪・和歌山・奈良にまたがる、葛城修験の山の古道を歩くための道案内とスタンプラリーです。"
 msgstr "A trail guide and stamp rally for the ancient mountain paths of Katsuragi Shugen, across Osaka, Wakayama and Nara."
 
-#: src/app/(admin)/admin/page.tsx:33
+#: src/app/(admin)/admin/page.tsx:34
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:48
@@ -6120,7 +6204,7 @@ msgstr "Write one of 大阪府, 和歌山県 or 奈良県"
 msgid "太字"
 msgstr "Bold"
 
-#: src/app/(admin)/admin/page.tsx:35
+#: src/app/(admin)/admin/page.tsx:36
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
 #: src/components/auth/authUi.tsx:50
@@ -6196,7 +6280,7 @@ msgstr "Names of temples, shrines, sutra mounds and practice places are read by 
 msgid "対象の場所から離れています。近づいてからもう一度お試しください。"
 msgstr "You're a bit too far from this spot. Please move closer and try again."
 
-#: src/components/admin/PlacePanel.tsx:122
+#: src/components/admin/PlacePanel.tsx:159
 msgid "専用スタンプ画像"
 msgstr "Custom stamp image"
 
@@ -6283,7 +6367,7 @@ msgstr "Expand"
 msgid "店舗・施設"
 msgstr "Shops & Facilities"
 
-#: src/components/admin/SiteSettingsForm.tsx:122
+#: src/components/admin/SiteSettingsForm.tsx:123
 msgid "影の色"
 msgstr "Shadow colour"
 
@@ -6543,7 +6627,7 @@ msgstr "Write a number"
 msgid "数字は目安です。星の数は、この計算結果をもとに当サイトの運営者がコースごとに算出しています。"
 msgstr "These figures are rough estimates. Star ratings are calculated for each course by the site operator based on these results."
 
-#: src/components/admin/GoalsForm.tsx:43
+#: src/components/admin/GoalsForm.tsx:45
 msgid "数字を空にすると、その目標はなしになります。保存すると、ページを開き直したときに反映されます。"
 msgstr "Leave a number empty for no goal. Saved goals show when the page is opened again."
 
@@ -6604,7 +6688,7 @@ msgid "新しいパスワード"
 msgstr "New password"
 
 #: src/app/(admin)/admin/rallies/page.tsx:25
-#: src/components/admin/RallyCreate.tsx:65
+#: src/components/admin/RallyCreate.tsx:67
 msgid "新しいラリー"
 msgstr "New rally"
 
@@ -6620,7 +6704,7 @@ msgstr "New points will be inserted after point #{chosenNo}. Click it again to d
 msgid "新しい言葉はありませんでした。"
 msgstr "No new words."
 
-#: src/components/admin/AdminListTable.tsx:415
+#: src/components/admin/AdminListTable.tsx:451
 #: src/components/admin/PhotoLibrary.tsx:148
 msgid "新しい順"
 msgstr "Newest first"
@@ -6633,7 +6717,7 @@ msgstr "To create a new custom page, go to \"Posts & Pages\" and set the type to
 msgid "新しく作るには、名前（日本語）が必要です"
 msgstr "A Japanese name is needed to create a new one"
 
-#: src/components/admin/RouteEditor.tsx:149
+#: src/components/admin/RouteEditor.tsx:150
 msgid "新規コース"
 msgstr "New course"
 
@@ -6684,11 +6768,11 @@ msgstr "From Japan"
 msgid "日本から来ました"
 msgstr "I came from within Japan"
 
-#: src/app/(admin)/admin/page.tsx:36
+#: src/app/(admin)/admin/page.tsx:37
 msgid "日本のほかの地域"
 msgstr "Elsewhere in Japan"
 
-#: src/components/admin/PageTextEditor.tsx:64
+#: src/components/admin/PageTextEditor.tsx:65
 msgid "日本語"
 msgstr "Japanese"
 
@@ -6716,7 +6800,7 @@ msgstr "The Japan Heritage Katsuragi Shugen Story"
 msgid "日本遺産「葛城修験」PR動画（180秒）"
 msgstr "Japan Heritage \"Katsuragi Shugen\" promotional video (180 seconds)"
 
-#: src/components/admin/SiteSettingsForm.tsx:123
+#: src/components/admin/SiteSettingsForm.tsx:124
 msgid "明るい面の色"
 msgstr "Lit side colour"
 
@@ -6772,7 +6856,7 @@ msgstr "Your filled-in file (.xlsx)"
 msgid "書いてありません"
 msgstr "Nothing is written"
 
-#: src/components/admin/PageTextEditor.tsx:119
+#: src/components/admin/PageTextEditor.tsx:114
 msgid "書きかえると、「案です」の表示や更新日の表示は出なくなります。日付などは、本文に書いてください。"
 msgstr "Once rewritten, the \"this is a draft\" notice and the updated date are no longer shown. Put a date in the text yourself."
 
@@ -6780,7 +6864,7 @@ msgstr "Once rewritten, the \"this is a draft\" notice and the updated date are 
 msgid "書き手を管理する"
 msgstr "Manage writers"
 
-#: src/components/admin/PageTextEditor.tsx:115
+#: src/components/admin/PageTextEditor.tsx:110
 msgid "書き方"
 msgstr "How to write"
 
@@ -6792,7 +6876,7 @@ msgstr "Monday"
 msgid "有効なスタンプが残っている経由地は削除できません。先に「スタンプ」一覧で取り消すか、「非公開にする」を使用してください。"
 msgstr "Can't delete a spot with active stamps. Revoke them in the \"Stamps\" list first, or use \"Unpublish\"."
 
-#: src/app/(admin)/admin/page.tsx:49
+#: src/app/(admin)/admin/page.tsx:50
 #: src/app/(admin)/admin/visits/page.tsx:55
 msgid "期間"
 msgstr "Period"
@@ -6801,9 +6885,8 @@ msgstr "Period"
 msgid "木曜日"
 msgstr "Thursday"
 
-#: src/components/admin/PlaceOrderList.tsx:65
-#: src/components/admin/PlaceOrderList.tsx:66
-#: src/components/admin/PlacePanel.tsx:98
+#: src/components/admin/PlaceOrderList.tsx:67
+#: src/components/admin/PlacePanel.tsx:99
 msgid "未保存"
 msgstr "Unsaved"
 
@@ -6828,7 +6911,7 @@ msgstr "Not entered"
 msgid "未入力の場合、遥拝場所が設定されていれば「〇〇から遥拝」、未設定なら「ルート外」と表示されます。"
 msgstr "If left blank, visitors will see \"Worshipped from [waypoint]\" when a vantage point is set, or \"Off-route\" otherwise."
 
-#: src/app/(admin)/admin/page.tsx:39
+#: src/app/(admin)/admin/page.tsx:40
 msgid "未回答"
 msgstr "Not answered"
 
@@ -6880,10 +6963,10 @@ msgstr "Appeal from the owner"
 msgid "本人確認に失敗しました。もう一度お試しください。"
 msgstr "Verification failed. Please try again."
 
-#: src/components/admin/AdminItemForm.tsx:352
+#: src/components/admin/AdminItemForm.tsx:317
 #: src/components/admin/BlockEditor.tsx:354
-#: src/components/admin/PageTextEditor.tsx:157
-#: src/components/admin/PageTextEditor.tsx:158
+#: src/components/admin/PageTextEditor.tsx:152
+#: src/components/admin/PageTextEditor.tsx:153
 msgid "本文"
 msgstr "Text"
 
@@ -6899,7 +6982,7 @@ msgstr "List reference materials or official sites verified for this text. Displ
 msgid "本文へ移動"
 msgstr "Skip to main content"
 
-#: src/components/admin/AdminListTable.tsx:336
+#: src/components/admin/AdminListTable.tsx:372
 msgid "条件に合う{title}はありません。"
 msgstr "No {title} match the conditions."
 
@@ -6912,7 +6995,7 @@ msgstr "No courses match."
 msgid "条件に合うラリーがありません。"
 msgstr "No rallies match."
 
-#: src/components/admin/AdminListTable.tsx:274
+#: src/components/admin/AdminListTable.tsx:295
 msgid "条件をやめる"
 msgstr "Clear the conditions"
 
@@ -6921,7 +7004,7 @@ msgid "東"
 msgstr "east"
 
 #: src/components/admin/map-editor/PlaceList.tsx:135
-#: src/components/admin/PlacePanel.tsx:71
+#: src/components/admin/PlacePanel.tsx:72
 #: src/components/StatusWord.tsx:21
 msgid "案内のみ"
 msgstr "Information only"
@@ -6935,6 +7018,7 @@ msgstr "Info only (no stamp)"
 msgid "検索"
 msgstr "Web search"
 
+#: src/components/admin/AdminCommandPalette.tsx:151
 #: src/components/admin/map-editor/MapEditor.tsx:1033
 #: src/components/admin/map-editor/MapEditor.tsx:1103
 msgid "検索中…"
@@ -6957,8 +7041,9 @@ msgstr "About"
 msgid "構成文化財"
 msgstr "Constituent cultural properties"
 
+#: src/components/admin/AdminProfileMenu.tsx:173
 #: src/components/admin/map-editor/MapEditor.tsx:1160
-#: src/components/admin/SiteSettingsForm.tsx:43
+#: src/components/admin/SiteSettingsForm.tsx:44
 #: src/components/map/MapLayersSheet.tsx:40
 #: src/components/settings/PrefsForm.tsx:50
 msgid "標準"
@@ -6994,7 +7079,7 @@ msgstr "Fetching elevation…"
 msgid "横の長さ"
 msgstr "Width"
 
-#: src/components/admin/PageTextEditor.tsx:112
+#: src/components/admin/PageTextEditor.tsx:107
 msgid "欄には、いまサイトに出ている文章が入っています。書きかえた欄だけが保存されます。写真はバナー、コースはコース、お知らせはお知らせの画面で変えられます。"
 msgstr "Each box holds the words the site shows now. Only the boxes you change are saved. Photos are changed in Banners, courses in Courses, and notices in Notices."
 
@@ -7032,7 +7117,7 @@ msgstr "Next photo"
 msgid "次の行は、まちがいがあるので取り込みません："
 msgstr "These rows have a mistake and will not be imported:"
 
-#: src/app/(public)/blog/[id]/page.tsx:231
+#: src/app/(public)/blog/[id]/page.tsx:232
 msgid "次の記事"
 msgstr "Next post"
 
@@ -7092,7 +7177,7 @@ msgstr "Estimates the physical effort required based on walking time, distance, 
 msgid "歴史"
 msgstr "History"
 
-#: src/components/admin/PlacePanel.tsx:112
+#: src/components/admin/PlacePanel.tsx:149
 #: src/components/admin/RouteEditor.tsx:303
 #: src/components/admin/RouteEditor.tsx:304
 #: src/components/admin/useChecklistLabels.ts:17
@@ -7133,7 +7218,7 @@ msgstr "Legal document. Only admins can edit this."
 msgid "注の文がありません"
 msgstr "This note has no text"
 
-#: src/components/admin/PlacePanel.tsx:71
+#: src/components/admin/PlacePanel.tsx:72
 #: src/components/StatusWord.tsx:31
 msgid "注意"
 msgstr "Caution"
@@ -7152,7 +7237,7 @@ msgstr "Sea"
 msgid "海から山へ。{0}コースの標高をつないだ高低図です（最高地点：約{1}m）。"
 msgstr "From sea to summit: elevation profile across {0} courses (highest point: approx. {1} m)."
 
-#: src/app/(admin)/admin/page.tsx:37
+#: src/app/(admin)/admin/page.tsx:38
 #: src/components/auth/authUi.tsx:52
 msgid "海外"
 msgstr "Overseas"
@@ -7161,7 +7246,7 @@ msgstr "Overseas"
 msgid "海外から来ました"
 msgstr "I came from abroad"
 
-#: src/components/admin/SiteSettingsForm.tsx:45
+#: src/components/admin/SiteSettingsForm.tsx:46
 msgid "海岸線と境目だけの、いちばん静かな地図です。"
 msgstr "The quietest map: only coastlines and boundaries."
 
@@ -7177,12 +7262,12 @@ msgid "消すと、その端末では、顔や指紋でログインできなく�
 msgstr "After removing it, you can no longer log in with your face or fingerprint on that device. It can only be removed if you have another way to log in."
 
 #: src/components/admin/map-editor/MapEditor.tsx:1160
-#: src/components/admin/SiteSettingsForm.tsx:44
+#: src/components/admin/SiteSettingsForm.tsx:45
 #: src/components/map/MapLayersSheet.tsx:40
 msgid "淡色"
 msgstr "Pale"
 
-#: src/components/admin/SiteSettingsForm.tsx:49
+#: src/components/admin/SiteSettingsForm.tsx:50
 #: src/components/map/MapLayersSheet.tsx:40
 msgid "淡色地図+陰影"
 msgstr "Pale + shading"
@@ -7262,7 +7347,7 @@ msgstr "Extra large"
 msgid "状態"
 msgstr "Status"
 
-#: src/components/admin/PlacePanel.tsx:228
+#: src/components/admin/PlacePanel.tsx:265
 msgid "状態の設定"
 msgstr "Status settings"
 
@@ -7274,7 +7359,7 @@ msgstr "Status not checked"
 msgid "状況"
 msgstr "Status"
 
-#: src/components/admin/PlacePanel.tsx:254
+#: src/components/admin/PlacePanel.tsx:291
 msgid "状況の補足"
 msgstr "Status note"
 
@@ -7316,7 +7401,7 @@ msgstr "Search for a route through the current guide points (runs once)"
 msgid "現在のルート線を経由地の順に区間分割します（経由地が線と離れている場合は直線になります）"
 msgstr "Split the current line into legs in waypoint order (waypoints off the line will be joined by straight segments)."
 
-#: src/components/admin/PlacePanel.tsx:243
+#: src/components/admin/PlacePanel.tsx:280
 #: src/components/PlaceFacts.tsx:34
 msgid "現在の状況"
 msgstr "Status"
@@ -7485,8 +7570,8 @@ msgstr "Up {up}m・Down {down}m"
 msgid "登録ありがとうございます"
 msgstr "Thank you for registering"
 
-#: src/app/(admin)/admin/page.tsx:113
-#: src/components/admin/GoalsForm.tsx:19
+#: src/app/(admin)/admin/page.tsx:114
+#: src/components/admin/GoalsForm.tsx:21
 msgid "登録した人"
 msgstr "Sign-ups"
 
@@ -7520,7 +7605,7 @@ msgstr "Already registered?"
 msgid "登録済みの方は、ここからログインします。"
 msgstr "Sign in here if you already have an account."
 
-#: src/components/admin/SiteSettingsForm.tsx:45
+#: src/components/admin/SiteSettingsForm.tsx:46
 msgid "白地図"
 msgstr "Blank map"
 
@@ -7545,7 +7630,7 @@ msgstr "Progress toward the goal"
 msgid "目標を保存"
 msgstr "Save goals"
 
-#: src/app/(admin)/admin/page.tsx:127
+#: src/app/(admin)/admin/page.tsx:128
 msgid "目標を決める・変える"
 msgstr "Set or change the goals"
 
@@ -7566,7 +7651,7 @@ msgid "直す"
 msgstr "Correct"
 
 #: src/app/(admin)/admin/attention/page.tsx:80
-#: src/components/admin/admin-menu.tsx:50
+#: src/components/admin/admin-menu.tsx:58
 msgid "直すところ"
 msgstr "To fix"
 
@@ -7602,7 +7687,7 @@ msgstr "Discard"
 msgid "破棄する"
 msgstr "Discard"
 
-#: src/app/(admin)/admin/page.tsx:83
+#: src/app/(admin)/admin/page.tsx:84
 msgid "確認が必要なスタンプ：{flagged}件"
 msgstr "Stamps that need a look: {flagged}"
 
@@ -7634,7 +7719,7 @@ msgstr "Send a confirmation code"
 msgid "確認中…"
 msgstr "Checking…"
 
-#: src/components/admin/PlacePanel.tsx:221
+#: src/components/admin/PlacePanel.tsx:258
 msgid "確認元の情報源（サイト名・URLなど）"
 msgstr "Verification source (site name, URL, etc.)"
 
@@ -7698,7 +7783,7 @@ msgstr "Ridge"
 msgid "種類"
 msgstr "Type"
 
-#: src/components/admin/PlacePanel.tsx:117
+#: src/components/admin/PlacePanel.tsx:154
 msgid "種類とスタンプ"
 msgstr "Kind and stamp"
 
@@ -7706,7 +7791,7 @@ msgstr "Kind and stamp"
 msgid "種類の絵"
 msgstr "Picture of its category"
 
-#: src/components/admin/SiteSettingsForm.tsx:46
+#: src/components/admin/SiteSettingsForm.tsx:47
 msgid "空から撮った写真の地図です。"
 msgstr "A map of aerial photographs."
 
@@ -7714,7 +7799,7 @@ msgstr "A map of aerial photographs."
 msgid "空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。"
 msgstr "If left empty, a course's photo is used. A photo set in the Japanese box is also used on the English screen."
 
-#: src/components/admin/SiteSettingsForm.tsx:146
+#: src/components/admin/SiteSettingsForm.tsx:147
 msgid "立体の地図（3D）"
 msgstr "3D map"
 
@@ -7739,8 +7824,10 @@ msgstr "You can skip this."
 msgid "箇条書き"
 msgstr "Bullet list"
 
-#: src/components/admin/AdminNav.tsx:66
-#: src/components/admin/AdminNav.tsx:84
+#: src/components/admin/AdminNav.tsx:60
+#: src/components/admin/AdminNav.tsx:78
+#: src/components/admin/AdminRail.tsx:36
+#: src/components/admin/AdminRail.tsx:68
 msgid "管理メニュー"
 msgstr "Admin menu"
 
@@ -7756,8 +7843,8 @@ msgstr "Only administrators can use the admin area. If you need access, tell an 
 msgid "管理画面を開く"
 msgstr "Open the admin area"
 
-#: src/components/admin/AdminProfileMenu.tsx:95
-#: src/components/admin/AdminProfileMenu.tsx:106
+#: src/components/admin/AdminProfileMenu.tsx:121
+#: src/components/admin/AdminProfileMenu.tsx:132
 msgid "管理者"
 msgstr "Admin"
 
@@ -7831,7 +7918,7 @@ msgstr "About {TRAIL_KM} km"
 msgid "納経帳"
 msgstr "Stamp book"
 
-#: src/components/admin/PlacePanel.tsx:199
+#: src/components/admin/PlacePanel.tsx:236
 msgid "紹介コメント"
 msgstr "Short intro"
 
@@ -7865,7 +7952,7 @@ msgstr "Sutra mound rally"
 
 #: src/components/admin/AccessPointsEditor.tsx:78
 #: src/components/admin/CourseAreaEditor.tsx:282
-#: src/components/admin/PlacePanel.tsx:215
+#: src/components/admin/PlacePanel.tsx:252
 #: src/components/admin/PlaceTable.tsx:148
 msgid "経度"
 msgstr "Longitude"
@@ -7917,7 +8004,7 @@ msgstr "Can't delete a route that still has stops. Please remove the stops first
 msgid "経由地でつくったラリー：えらんだ経由地のスタンプを全部押すと達成。"
 msgstr "A rally of waypoints: complete when every chosen stamp waypoint is stamped."
 
-#: src/components/admin/RallyCreate.tsx:75
+#: src/components/admin/RallyCreate.tsx:77
 msgid "経由地でつくる"
 msgstr "Make it from waypoints"
 
@@ -7962,7 +8049,7 @@ msgstr "Add stampable spots to a spot rally, or routes to a route rally (no dupl
 msgid "経由地を作った"
 msgstr "Created a waypoint"
 
-#: src/components/admin/PlacePanel.tsx:262
+#: src/components/admin/PlacePanel.tsx:299
 msgid "経由地を保存"
 msgstr "Save waypoint"
 
@@ -8003,7 +8090,7 @@ msgstr "Waypoints"
 msgid "経由地一覧に戻る"
 msgstr "Back to Waypoints"
 
-#: src/components/admin/PlacePanel.tsx:107
+#: src/components/admin/PlacePanel.tsx:144
 msgid "経由地名"
 msgstr "Waypoint name"
 
@@ -8011,7 +8098,7 @@ msgstr "Waypoint name"
 msgid "経由地間のルートは自動で生成されます。"
 msgstr "Routes between waypoints are generated automatically."
 
-#: src/components/admin/AdminListTable.tsx:284
+#: src/components/admin/AdminListTable.tsx:305
 msgid "絞りこみ"
 msgstr "Filters"
 
@@ -8050,7 +8137,7 @@ msgstr "Line (the closing note starts below it)"
 msgid "線がない"
 msgstr "No line"
 
-#: src/components/admin/PageTextEditor.tsx:118
+#: src/components/admin/PageTextEditor.tsx:113
 msgid "線から下は、いちばん下の注意書きになります。"
 msgstr "Everything below the line becomes the closing note at the bottom of the page."
 
@@ -8058,7 +8145,7 @@ msgstr "Everything below the line becomes the closing note at the bottom of the 
 msgid "線と経由地から作りなおす"
 msgstr "Rebuild from the line and stops"
 
-#: src/components/admin/SiteSettingsForm.tsx:141
+#: src/components/admin/SiteSettingsForm.tsx:142
 msgid "線の太さ"
 msgstr "Line width"
 
@@ -8084,7 +8171,7 @@ msgstr "Line not checked"
 msgid "編集して下書きに戻す"
 msgstr "Edit and return to draft"
 
-#: src/components/admin/AdminItemForm.tsx:338
+#: src/components/admin/AdminItemForm.tsx:303
 msgid "編集する内容"
 msgstr "What to edit"
 
@@ -8113,8 +8200,8 @@ msgstr "Edit actions"
 msgid "編集済み"
 msgstr "Edited"
 
-#: src/components/admin/AdminProfileMenu.tsx:95
-#: src/components/admin/AdminProfileMenu.tsx:106
+#: src/components/admin/AdminProfileMenu.tsx:121
+#: src/components/admin/AdminProfileMenu.tsx:132
 msgid "編集者"
 msgstr "Editor"
 
@@ -8124,7 +8211,7 @@ msgstr "Editors and adminstrators must sign in with email or face/fingerprint au
 
 #: src/components/admin/AccessPointsEditor.tsx:75
 #: src/components/admin/CourseAreaEditor.tsx:278
-#: src/components/admin/PlacePanel.tsx:212
+#: src/components/admin/PlacePanel.tsx:249
 #: src/components/admin/PlaceTable.tsx:147
 msgid "緯度"
 msgstr "Latitude"
@@ -8180,7 +8267,7 @@ msgstr "Download your data"
 msgid "自分の権限は変更できません。他の管理者に依頼してください。"
 msgstr "You can't change your own role. Please ask another adminstrator."
 
-#: src/components/admin/PlacePanel.tsx:159
+#: src/components/admin/PlacePanel.tsx:196
 #: src/components/ThemeSwitcher.tsx:30
 msgid "自動"
 msgstr "Auto"
@@ -8211,19 +8298,19 @@ msgstr "Ferry"
 msgid "船で約{n}分"
 msgstr "About {n} min by boat"
 
-#: src/components/admin/SiteSettingsForm.tsx:44
+#: src/components/admin/SiteSettingsForm.tsx:45
 msgid "色がおだやかで、道と名前が見やすい地図です。"
 msgstr "Gentle colours, with roads and names easy to read."
 
-#: src/components/admin/SiteSettingsForm.tsx:131
+#: src/components/admin/SiteSettingsForm.tsx:132
 msgid "色の濃さ"
 msgstr "Colour strength"
 
-#: src/components/admin/SiteSettingsForm.tsx:133
+#: src/components/admin/SiteSettingsForm.tsx:134
 msgid "色を薄くすると、道すじや印が目立ちます。濃さ100%、コントラスト「そのまま」が、国土地理院の地図のままです。"
 msgstr "Fading the colours makes the route and the markers stand out. Strength 100% and contrast \"As is\" is the GSI map unchanged."
 
-#: src/components/admin/SiteSettingsForm.tsx:51
+#: src/components/admin/SiteSettingsForm.tsx:52
 msgid "色別標高図（緑〜茶）"
 msgstr "Elevation colours (green to brown)"
 
@@ -8337,12 +8424,12 @@ msgstr "Delete table"
 msgid "表形式で一括入力"
 msgstr "Bulk table view"
 
-#: src/components/admin/PageTextEditor.tsx:127
+#: src/components/admin/PageTextEditor.tsx:122
 #: src/components/admin/PhotoLibrary.tsx:155
 msgid "表示"
 msgstr "View"
 
-#: src/components/admin/AdminProfileMenu.tsx:131
+#: src/components/admin/AdminProfileMenu.tsx:157
 #: src/components/SiteHeader.tsx:432
 msgid "表示・設定"
 msgstr "Display & Settings"
@@ -8355,7 +8442,7 @@ msgstr "Readings shown to visitors"
 msgid "表示する"
 msgstr "Show"
 
-#: src/components/admin/PlacePanel.tsx:179
+#: src/components/admin/PlacePanel.tsx:216
 msgid "表示する写真"
 msgstr "Featured photo"
 
@@ -8366,6 +8453,10 @@ msgstr "Display & Controls"
 #: src/app/(public)/sitemap/page.tsx:73
 msgid "表示のしかた"
 msgstr "View"
+
+#: src/components/admin/AdminProfileMenu.tsx:171
+msgid "表示の密度"
+msgstr "Density"
 
 #: src/components/admin/WaypointTypeFields.tsx:107
 msgid "表示ラベル（日本語）"
@@ -8423,6 +8514,10 @@ msgstr "Photos found"
 msgid "見つからない写真（その写真だけ入りません）：{0}"
 msgstr "Photos not found (only those photos are left out): {0}"
 
+#: src/components/admin/AdminCommandPalette.tsx:135
+msgid "見つかりません"
+msgstr "Nothing found"
+
 #: src/components/admin/FuriganaWords.tsx:127
 #: src/components/admin/PhotoLibrary.tsx:176
 #: src/components/admin/RelationPicker.tsx:137
@@ -8434,7 +8529,7 @@ msgstr "Nothing found."
 msgid "見どころ"
 msgstr "Point of interest"
 
-#: src/components/admin/AdminProfileMenu.tsx:125
+#: src/components/admin/AdminProfileMenu.tsx:151
 msgid "見やすさの設定"
 msgstr "Display settings"
 
@@ -8453,7 +8548,7 @@ msgstr "Choose how it looks"
 msgid "見出し"
 msgstr "Heading"
 
-#: src/components/admin/PageTextEditor.tsx:117
+#: src/components/admin/PageTextEditor.tsx:112
 msgid "見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。"
 msgstr "A heading is the question in the FAQ and the name of a step in the guide. Write the text under it."
 
@@ -8470,7 +8565,7 @@ msgstr "Tourism website"
 msgid "観光情報"
 msgstr "Tourism information"
 
-#: src/components/admin/HomeSectionsForm.tsx:57
+#: src/components/admin/HomeSectionsForm.tsx:58
 msgid "観光情報（観光・グルメ・お土産・体験・宿泊）を表示する"
 msgstr "Show the tourism information (sightseeing, gourmet, souvenirs, experiences, stay)"
 
@@ -8491,7 +8586,7 @@ msgstr "Word added. Visitors will see it."
 msgid "言葉を加える"
 msgstr "Add a word"
 
-#: src/components/admin/AdminProfileMenu.tsx:133
+#: src/components/admin/AdminProfileMenu.tsx:159
 #: src/components/LocaleSwitcher.tsx:20
 #: src/components/LocaleSwitcher.tsx:55
 #: src/components/SiteHeader.tsx:444
@@ -8530,15 +8625,15 @@ msgstr "View the post"
 msgid "記事一覧"
 msgstr "Posts"
 
-#: src/app/(public)/blog/[id]/page.tsx:260
+#: src/app/(public)/blog/[id]/page.tsx:261
 msgid "記事一覧を見る"
 msgstr "View all posts"
 
-#: src/app/(public)/blog/[id]/page.tsx:167
+#: src/app/(public)/blog/[id]/page.tsx:168
 msgid "記事内のコース・スポット"
 msgstr "Feature in this post"
 
-#: src/components/admin/SiteSettingsForm.tsx:140
+#: src/components/admin/SiteSettingsForm.tsx:141
 msgid "記号の大きさ"
 msgstr "Symbols"
 
@@ -8546,7 +8641,7 @@ msgstr "Symbols"
 msgid "訪れる人の、全体の地図に出る四角です。ふだんは、確かめた線のまわりに自動で決まります。ここで手で決めると、まだ公開していないコースも、「準備中」として地図に出ます。"
 msgstr "The box shown for the course on the visitors' overview map. Normally it is set automatically around the checked line. Set it by hand and a course that is not open yet also appears on the map, marked as coming soon."
 
-#: src/components/admin/SiteSettingsForm.tsx:92
+#: src/components/admin/SiteSettingsForm.tsx:93
 msgid "訪問者が見る地図（マップ画面、コースのページ）の見た目です。地図を作る管理画面の地図は、見やすさのため、いつも「標準」です。"
 msgstr "How the map visitors see looks (the map screen and the course pages). The maps in the admin you build courses on always use Standard, so they stay easy to read."
 
@@ -8554,7 +8649,7 @@ msgstr "How the map visitors see looks (the map screen and the course pages). Th
 msgid "設定"
 msgstr "Settings"
 
-#: src/components/admin/PlacePanel.tsx:123
+#: src/components/admin/PlacePanel.tsx:160
 msgid "設定すると、標準の赤いスタンプの代わりにこの画像が表示されます。正方形・背景透過の画像を推奨します。"
 msgstr "Displayed in place of the default red seal. A square image with a transparent background works best."
 
@@ -8584,7 +8679,7 @@ msgstr "See details"
 msgid "詳しく読む"
 msgstr "Read more"
 
-#: src/components/admin/AdminItemForm.tsx:352
+#: src/components/admin/AdminItemForm.tsx:317
 #: src/components/map/MapScreen.tsx:467
 msgid "詳細"
 msgstr "Details"
@@ -8599,7 +8694,7 @@ msgstr "View details"
 msgid "詳細情報"
 msgstr "Details"
 
-#: src/components/admin/HomeSectionsForm.tsx:63
+#: src/components/admin/HomeSectionsForm.tsx:64
 msgid "詳細設定"
 msgstr "Advanced settings"
 
@@ -8609,7 +8704,7 @@ msgstr "The verification code is invalid or has expired."
 
 #: src/components/admin/HomeTextFields.tsx:22
 #: src/components/admin/HomeTextFields.tsx:36
-#: src/components/admin/PlacePanel.tsx:111
+#: src/components/admin/PlacePanel.tsx:148
 #: src/components/SpotText.tsx:18
 msgid "説明"
 msgstr "About this place"
@@ -8651,6 +8746,7 @@ msgstr "Reading again… {0} of {1} texts"
 msgid "読み込み中"
 msgstr "Loading"
 
+#: src/components/admin/AdminHistory.tsx:64
 #: src/components/admin/one-map/OneMap.tsx:282
 #: src/components/admin/one-map/OneMap.tsx:335
 #: src/components/admin/one-map/OneMapCourseEditor.tsx:42
@@ -8659,15 +8755,20 @@ msgstr "Loading"
 msgid "読み込み中…"
 msgstr "Loading…"
 
+#: src/components/admin/RecentActivity.tsx:32
 #: src/components/admin/VideoHistory.tsx:33
 msgid "読み込めませんでした。"
 msgstr "Could not load."
 
 #: src/app/(admin)/admin/attention/page.tsx:83
-#: src/app/(admin)/admin/page.tsx:58
+#: src/app/(admin)/admin/page.tsx:59
 #: src/app/(admin)/admin/visits/page.tsx:85
 msgid "読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "Could not load. Please reload the page in a moment."
+
+#: src/components/admin/AdminHistory.tsx:65
+msgid "読み込めませんでした。しばらくしてから、開き直してください。"
+msgstr "Could not load. Please open it again in a little while."
 
 #: src/components/admin/BannerOrder.tsx:119
 #: src/components/admin/BlockEditor.tsx:131
@@ -8866,11 +8967,11 @@ msgstr "Stamps will send automatically once you're back online. If your signal i
 msgid "通信できないため、あとで自動送信します。"
 msgstr "No connection - your stamp will be sent automatically later."
 
-#: src/components/admin/PlacePanel.tsx:71
+#: src/components/admin/PlacePanel.tsx:72
 msgid "通常"
 msgstr "Normal"
 
-#: src/components/admin/PlacePanel.tsx:71
+#: src/components/admin/PlacePanel.tsx:72
 #: src/components/landing/TrailNotices.tsx:39
 msgid "通行止め"
 msgstr "Closed"
@@ -8887,15 +8988,15 @@ msgstr "Closures and the like will be shown here."
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返しください。"
 msgstr "If a trail is closed or impassable, do not push forward-turn back safely."
 
-#: src/components/admin/PlacePanel.tsx:251
+#: src/components/admin/PlacePanel.tsx:288
 msgid "通行止め中で、遥拝場所が未設定のため、この場所ではスタンプできません。"
 msgstr "This place is closed and has no stamp vantage point set, so its stamp cannot be collected."
 
-#: src/components/admin/PlacePanel.tsx:251
+#: src/components/admin/PlacePanel.tsx:288
 msgid "通行止め中で、閉鎖時のスタンプ地点が未設定のため、この場所ではスタンプできません。"
 msgstr "This place is closed and has no fallback stamp spot set, so its stamp cannot be collected."
 
-#: src/components/admin/PlacePanel.tsx:161
+#: src/components/admin/PlacePanel.tsx:198
 msgid "通過する"
 msgstr "Pass through"
 
@@ -8907,7 +9008,7 @@ msgstr "Verified with an unlinked account. Please try again with your linked acc
 msgid "進み具合、次に向かう場所、お知らせをまとめて確認できます。"
 msgstr "See your progress, where to go next and the latest notices in one place."
 
-#: src/components/admin/admin-menu.tsx:67
+#: src/components/admin/admin-menu.tsx:75
 msgid "運営"
 msgstr "Running the site"
 
@@ -8949,7 +9050,7 @@ msgstr "About trail difficulty"
 msgid "道の険しさや迷いやすさを、星1（整備された歩きやすい道）～星5（岩場や手を使う箇所が多い道）で表した目安です。"
 msgstr "Rates trail ruggedness and navigation difficulty, from 1 star (well-maintained, easy paths) to 5 stars (steep rocky sections requiring hands)."
 
-#: src/components/admin/SiteSettingsForm.tsx:43
+#: src/components/admin/SiteSettingsForm.tsx:44
 msgid "道や建物、記号が細かく描かれた、いちばん詳しい地図です。"
 msgstr "The most detailed map, with roads, buildings and symbols drawn finely."
 
@@ -8998,8 +9099,13 @@ msgstr "Choose again"
 msgid "選ぶのをやめる"
 msgstr "Clear the selection"
 
+#. placeholder {0}: ids.length
+#: src/components/admin/AdminListTable.tsx:165
+msgid "選んだ{0}件をゴミ箱に移します。30日のあいだは元に戻せます。"
+msgstr "Move the {0} chosen items to the trash? They can be restored for 30 days."
+
 #. placeholder {0}: ticked.size
-#: src/components/admin/AdminListTable.tsx:313
+#: src/components/admin/AdminListTable.tsx:334
 msgid "選んだ{0}件を削除"
 msgstr "Delete the {0} selected"
 
@@ -9087,7 +9193,7 @@ msgstr "Choose your prefecture"
 msgid "重複しているように見える場所はありません。"
 msgstr "No places look duplicated."
 
-#: src/components/admin/AdminListTable.tsx:322
+#: src/components/admin/AdminListTable.tsx:358
 #: src/components/admin/DuplicateFinder.tsx:49
 msgid "重複している場所をさがす"
 msgstr "Find duplicate places"
@@ -9096,7 +9202,7 @@ msgstr "Find duplicate places"
 msgid "金曜日"
 msgstr "Friday"
 
-#: src/components/admin/AdminListTable.tsx:214
+#: src/components/admin/AdminListTable.tsx:235
 #: src/components/admin/BannerOrder.tsx:112
 #: src/components/admin/BlockEditor.tsx:561
 #: src/components/admin/BlockEditor.tsx:599
@@ -9153,7 +9259,7 @@ msgstr "Closed for good"
 msgid "閉鎖中"
 msgstr "Closed"
 
-#: src/components/admin/PlacePanel.tsx:237
+#: src/components/admin/PlacePanel.tsx:274
 msgid "閉鎖中は{stampedAt}の範囲でスタンプを獲得できます。"
 msgstr "While closed, the stamp is collected within {stampedAt}'s range."
 
@@ -9175,15 +9281,15 @@ msgstr "Open"
 msgid "関係するコース"
 msgstr "Courses affected"
 
-#: src/components/admin/SiteSettingsForm.tsx:51
+#: src/components/admin/SiteSettingsForm.tsx:52
 msgid "陰影（やわらかい影）"
 msgstr "Shading (soft shadow)"
 
-#: src/components/admin/SiteSettingsForm.tsx:121
+#: src/components/admin/SiteSettingsForm.tsx:122
 msgid "陰影の色"
 msgstr "Shading colours"
 
-#: src/components/admin/SiteSettingsForm.tsx:124
+#: src/components/admin/SiteSettingsForm.tsx:125
 msgid "陰影起伏図の急斜面の色"
 msgstr "Hillshade steep slope colour"
 
@@ -9246,7 +9352,7 @@ msgstr "About {minutes} min by train"
 msgid "電車で約{n}分"
 msgstr "About {n} min by train"
 
-#: src/components/admin/PlacePanel.tsx:270
+#: src/components/admin/PlacePanel.tsx:113
 msgid "非公開にする"
 msgstr "Unpublish"
 
@@ -9280,20 +9386,20 @@ msgid "順番"
 msgstr "Order"
 
 #: src/components/admin/map-editor/PlaceList.tsx:103
-#: src/components/admin/PlacePanel.tsx:304
+#: src/components/admin/PlacePanel.tsx:309
 msgid "順番を前へ"
 msgstr "Move earlier"
 
 #: src/components/admin/map-editor/PlaceList.tsx:106
-#: src/components/admin/PlacePanel.tsx:307
+#: src/components/admin/PlacePanel.tsx:312
 msgid "順番を後ろへ"
 msgstr "Move later"
 
-#: src/components/admin/PageTextEditor.tsx:154
+#: src/components/admin/PageTextEditor.tsx:149
 msgid "題"
 msgstr "Title"
 
-#: src/components/admin/PageTextEditor.tsx:120
+#: src/components/admin/PageTextEditor.tsx:115
 msgid "題と本文の両方を空にして保存すると、もとの文章に戻ります。"
 msgstr "Save with both the title and the text empty to go back to the built-in text."
 
@@ -9317,7 +9423,7 @@ msgstr "Sign up with face or fingerprint"
 msgid "顔・指紋で登録する"
 msgstr "Continue"
 
-#: src/components/admin/AdminProfileMenu.tsx:129
+#: src/components/admin/AdminProfileMenu.tsx:155
 msgid "顔・指紋のログイン"
 msgstr "Passkeys"
 
@@ -9370,112 +9476,3 @@ msgstr "Elevation Profile"
 #: src/app/(public)/grading/page.tsx:68
 msgid "鹿屋体育大学の山本正嘉教授らによる基準式を使用します。歩く時間、距離、登りと下りの高さから、「コース定数」という数字を出します。この数字が大きいほど体力を消耗します。"
 msgstr "We use the standard formula developed by Professor Masayoshi Yamamoto and his colleagues at the National Insitute of Fitness and Sports in Kanoya. Using walking time, distance, and total ascent and descent, we calculate a figure called the \"Course Constant\". The higher this number, the more physically demanding the course is"
-
-#. placeholder {0}: formatDayTime(locale, k.createdAt)
-#: src/components/admin/AdminHistory.tsx:42
-msgid "{0}の内容に戻します。いまの内容は履歴に残ります。"
-msgstr "Go back to the version of {0}? The current one stays in the history."
-
-#: src/components/admin/AdminListTable.tsx:199
-msgid "{done}件を変えました。残りは変えられませんでした：{failure}"
-msgstr "{done} changed. The rest could not be changed: {failure}"
-
-#: src/app/(admin)/admin/[list]/trash/page.tsx:29
-msgid "{title}のゴミ箱"
-msgstr "{title}: trash"
-
-#: src/app/(admin)/admin/[list]/trash/page.tsx:15
-msgid "{title}のゴミ箱（管理）"
-msgstr "{title}: trash (admin)"
-
-#: src/components/admin/AdminHistory.tsx:42
-msgid "「{name}」を元に戻します。"
-msgstr "Restore “{name}”?"
-
-#: src/components/admin/AdminListTable.tsx:349
-msgid "ゴミ箱"
-msgstr "Trash"
-
-#: src/components/admin/AdminHistory.tsx:66
-msgid "ゴミ箱は空です。"
-msgstr "The trash is empty."
-
-#: src/app/(admin)/admin/page.tsx:137
-msgid "サイトの内容を書き出す（JSON）"
-msgstr "Download the site content (JSON)"
-
-#: src/components/admin/AdminCommandPalette.tsx:123
-msgid "ページの名前を入力"
-msgstr "Type a page name"
-
-#: src/components/admin/AdminCommandPalette.tsx:107
-#: src/components/admin/AdminCommandPalette.tsx:113
-#: src/components/admin/AdminCommandPalette.tsx:122
-msgid "ページを探す"
-msgstr "Find a page"
-
-#: src/components/admin/AdminCommandPalette.tsx:107
-msgid "ページを探す（Ctrl+K）"
-msgstr "Find a page (Ctrl+K)"
-
-#: src/components/admin/AdminHistory.tsx:66
-msgid "まだ変更の履歴はありません。"
-msgstr "No changes recorded yet."
-
-#: src/components/admin/RecentActivity.tsx:36
-msgid "まだ記録がありません。"
-msgstr "Nothing recorded yet."
-
-#: src/components/admin/AdminProfileMenu.tsx:173
-msgid "ゆったり"
-msgstr "Comfortable"
-
-#: src/components/admin/AdminHistory.tsx:59
-msgid "元に戻しました"
-msgstr "Restored"
-
-#: src/components/admin/AdminHistory.tsx:42
-msgid "元に戻しますか？"
-msgstr "Restore it?"
-
-#: src/components/admin/StatusStrip.tsx:17
-msgid "公開まで"
-msgstr "Steps to publish"
-
-#: src/components/admin/RecentActivity.tsx:24
-msgid "最近の変更"
-msgstr "Recent changes"
-
-#: src/app/(admin)/admin/[list]/trash/page.tsx:29
-msgid "削除したものは30日のあいだここに残り、元に戻せます。"
-msgstr "Deleted items stay here for 30 days and can be restored."
-
-#: src/components/admin/AdminSaveBar.tsx:62
-#: src/components/admin/AdminSaveBar.tsx:73
-msgid "取り消す"
-msgstr "Discard"
-
-#: src/components/admin/RecentActivity.tsx:27
-msgid "変更の記録をすべて見る"
-msgstr "See the whole change log"
-
-#: src/components/admin/AdminSaveBar.tsx:62
-msgid "変更を取り消しますか？"
-msgstr "Discard your changes?"
-
-#: src/components/admin/AdminProfileMenu.tsx:171
-msgid "表示の密度"
-msgstr "Density"
-
-#: src/components/admin/AdminCommandPalette.tsx:135
-msgid "見つかりません"
-msgstr "Nothing found"
-
-#: src/components/admin/AdminHistory.tsx:65
-msgid "読み込めませんでした。しばらくしてから、開き直してください。"
-msgstr "Could not load. Please open it again in a little while."
-
-#. placeholder {0}: ids.length
-#: src/components/admin/AdminListTable.tsx:165
-msgid "選んだ{0}件をゴミ箱に移します。30日のあいだは元に戻せます。"
-msgstr "Move the {0} chosen items to the trash? They can be restored for 30 days."
