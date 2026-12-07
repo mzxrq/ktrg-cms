@@ -322,13 +322,12 @@ const text = (v: string | null | undefined): string | null | undefined =>
 
 /** `photoHosts` (PHOTO_HOSTS): when not empty, photos may only come from these host names. */
 /**
- * What still stops a place that has a checked position from being public. A place visitors can stamp or visit needs the site's
- * permission. An info-only place (status `info`: it is described, nobody is sent there, no stamp) needs its note instead
- * (the "no entry" wording), because the permission is about people standing on that land.
+ * What still stops a place with a position from being public: an info-only place (status `info`: described, nobody is sent
+ * there, no stamp) needs its note (the "no entry" wording). Publishing is itself the check of position and permission (2026-12-07, user:
+ * the content is pre-approved), so 公開する sets both flags.
  */
-export function publishGap(s: { status: string; permissionConfirmed: boolean; statusNoteJa: string | null }): "permission_required" | "note_required" | null {
-  if (s.status === "info") return (s.statusNoteJa ?? "").trim() ? null : "note_required";
-  return s.permissionConfirmed ? null : "permission_required";
+export function publishGap(s: { status: string; statusNoteJa: string | null }): "note_required" | null {
+  return s.status === "info" && !(s.statusNoteJa ?? "").trim() ? "note_required" : null;
 }
 
 export function createContentService(deps: { store: ContentStore; photoHosts?: readonly string[]; publicRoutesTtlMs?: number }) {
@@ -564,8 +563,8 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       return (await store.reorderRoutes(actor, ids)) ? ok(true) : bad("validation_failed");
     },
 
-    async deleteRoute(actor: string, id: string): Promise<Result<true>> {
-      const r = await store.deleteRoute(actor, id);
+    async deleteRoute(actor: string, id: string, withPlaces = false): Promise<Result<true>> {
+      const r = await store.deleteRoute(actor, id, withPlaces);
       return r === "ok" ? ok(true) : bad(r === "has_places" ? "route_has_places" : "not_found");
     },
 
@@ -608,9 +607,10 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       if (current.published) {
         // A published place must keep passing every publish rule.
         if (!verifiedNow) return bad("position_not_verified");
+        // The table's CHECK keeps a published place's permission; refuse here rather than fail in the write.
+        if (changes.permissionConfirmed === false) return bad("permission_required");
         const gap = publishGap({
           status: changes.status ?? current.status,
-          permissionConfirmed: changes.permissionConfirmed ?? current.permissionConfirmed,
           statusNoteJa: changes.statusNoteJa !== undefined ? changes.statusNoteJa : current.statusNoteJa,
         });
         if (gap) return bad(gap);
@@ -627,13 +627,12 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       const s = await store.getSpot(id);
       if (!s) return bad("not_found");
       if (s.lat === null || s.lng === null) return bad("no_coordinates");
-      if (!s.positionVerified) return bad("position_not_verified");
       const gap = publishGap(s);
       if (gap) return bad(gap);
       const r = await store.setPublished(actor, id, true);
       if (!r) return bad("not_found");
       // The store re-checks the same rules inside the write; a place changed in between stays unpublished.
-      return r.published ? ok(r) : bad("position_not_verified");
+      return r.published ? ok(r) : bad("conflict");
     },
 
     async unpublishSpot(actor: string, id: string): Promise<Result<SpotRow>> {

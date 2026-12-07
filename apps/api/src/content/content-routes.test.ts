@@ -311,22 +311,16 @@ describe("an admin edits a route and its places", () => {
     expect((await call("POST", "/admin/routes", { cookie, body: { nameJa: "" } })).status).toBe(422);
   });
 
-  test("a place: draft first, publishing is refused for each missing rule, then works, and visitors see it", async () => {
+  test("a place: draft first, a checked position names its source, publishing works, and visitors see it", async () => {
     const { call, cookie, route } = await created();
     const made = await call("POST", `/admin/routes/${route.id}/spots`, { cookie, body: { nameJa: "虎島の経塚", lat: 34.3, lng: 135.1 } });
     expect(made.status).toBe(201);
     let spot = ((await made.json()) as Json).spot as Json;
     const publish = () => call("POST", `/admin/spots/${spot.id}/publish`, { cookie });
-    const refusal = async () => {
-      const r = await publish();
-      return [r.status, ((await r.json()) as Json).error];
-    };
-    expect(await refusal()).toEqual([409, "position_not_verified"]);
     const checked = await call("PATCH", `/admin/spots/${spot.id}`, { cookie, body: { updatedAt: spot.updatedAt, positionVerified: true } });
     expect([checked.status, ((await checked.json()) as Json).error]).toEqual([400, "source_required"]);
     const withSource = await call("PATCH", `/admin/spots/${spot.id}`, { cookie, body: { updatedAt: spot.updatedAt, positionVerified: true, positionSource: "公式サイト" } });
     spot = ((await withSource.json()) as Json).spot as Json;
-    expect(await refusal()).toEqual([409, "permission_required"]);
     const allowed = await call("PATCH", `/admin/spots/${spot.id}`, { cookie, body: { updatedAt: spot.updatedAt, permissionConfirmed: true } });
     spot = ((await allowed.json()) as Json).spot as Json;
 
@@ -436,7 +430,8 @@ describe("what visitors read", () => {
     const route = (((await (await call("POST", "/admin/routes", { cookie, body: { nameJa: "R" } })).json()) as Json).route) as Json;
     const spot = (((await (await call("POST", `/admin/routes/${route.id}/spots`, { cookie, body: { nameJa: "S", lat: 34.3, lng: 135.1 } })).json()) as Json).spot) as Json;
     // Force a published, unchecked place straight into the store to prove the public view filters on its own.
-    await mem.store.setPublished(admin.id, spot.id, true);
+    const published = await mem.store.setPublished(admin.id, spot.id, true);
+    await mem.store.updateSpot(admin.id, spot.id, published!.updatedAt, { positionVerified: false });
     const detail = (await (await call("GET", `/routes/${route.id}`)).json()) as Json;
     expect(detail.spots[0].position).toBeNull();
   });

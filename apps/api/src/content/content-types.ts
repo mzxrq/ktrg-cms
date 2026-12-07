@@ -276,7 +276,8 @@ export interface ContentStore {
   /** `expected` is the updatedAt the editor loaded: a different value means someone saved first. */
   updateRoute(actor: string, id: string, expected: Date, changes: Partial<StoredRouteFields>): Promise<RouteRow | "conflict" | null>;
   reorderRoutes(actor: string, ids: string[]): Promise<boolean>;
-  deleteRoute(actor: string, id: string): Promise<"ok" | "has_places" | "not_found">;
+  /** `withPlaces`: a test course (admin only) goes with its waypoints; one also on another course moves home there. */
+  deleteRoute(actor: string, id: string, withPlaces?: boolean): Promise<"ok" | "has_places" | "not_found">;
   /** The video links the route had before, newest first, each once. */
   videoHistory(routeId: string, limit: number): Promise<string[]>;
 

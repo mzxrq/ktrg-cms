@@ -243,11 +243,11 @@ export function adminContentRoutes(getServices: () => ContentServices, opts: Rou
     )
     .delete(
       "/routes/:id",
-      async ({ user, params, set }) => {
-        const r = await svc().deleteRoute(user.id, params.id);
+      async ({ user, params, query, set }) => {
+        const r = await svc().deleteRoute(user.id, params.id, query.withPlaces === "true");
         return r.ok ? { ok: true as const } : fail(set, statusOf(r.reason), r.reason);
       },
-      { auth: "route.manage", rateLimit: { adminWriteUser: "user.id" }, params: idParams },
+      { auth: "route.manage", rateLimit: { adminWriteUser: "user.id" }, params: idParams, query: t.Object({ withPlaces: t.Optional(t.Union([t.Literal("true"), t.Literal("false")])) }) },
     )
     // ---- snapping a drawn line to trails -----------------------------------------------------
     .post(

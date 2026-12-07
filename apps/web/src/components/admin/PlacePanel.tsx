@@ -7,7 +7,7 @@ import { usePointKindNames } from "@/components/PointKindName";
 import { closedUnstampable, publishBlockers, radiusEditable, type PlaceDraft, type PublishBlocker } from "@/lib/admin/route-draft";
 import type { SpotStatus } from "@/lib/admin/types";
 import { RubyEditor } from "./RubyEditor";
-import { Check, Field, inputClass, MultilingualField, NumberInput, TextInput } from "./fields";
+import { Field, inputClass, MultilingualField, NumberInput, TextInput } from "./fields";
 import { PhotoListEditor } from "./PhotoListEditor";
 import { PhotoSlot } from "./PhotoSlot";
 import { WaypointTypeFields } from "./WaypointTypeFields";
@@ -67,17 +67,15 @@ export function PlacePanel(p: PlacePanelProps) {
   const blockerText: Record<PublishBlocker, string> = {
     unsaved: t`先に「経由地を保存」を押してください。`,
     no_coordinates: t`位置を設定してください（地図上で指定するか、緯度・経度を入力します）。`,
-    position_not_verified: t`公式情報で位置を確認し、「位置確認済み」にチェックを入れて情報源を入力してください。`,
-    permission_required: t`現地の許可を確認し、「許可確認済み」にチェックを入れてください。`,
     note_required: t`「「状況の補足」（日本語）を入力してください。「現在立ち入り禁止」など、訪問者に伝えたい内容を記載します。`,
   };
   const statusName: Record<SpotStatus, string> = { open: t`通常`, caution: t`注意`, closed: t`通行止め`, info: t`案内のみ` };
   const id = `place-${place.key}`;
   const settings = useRef<HTMLDetailsElement>(null);
   // What to tick for each reason the place cannot be published yet: the button under 公開する takes the admin there.
-  const blockerField: Partial<Record<PublishBlocker, string>> = { no_coordinates: `${id}-lat`, position_not_verified: `${id}-verified`, permission_required: `${id}-permission`, note_required: `${id}-note` };
+  const blockerField: Partial<Record<PublishBlocker, string>> = { no_coordinates: `${id}-lat`, note_required: `${id}-note` };
   const goTo = (fieldId: string) => {
-    if ((fieldId === `${id}-permission` || fieldId === `${id}-note`) && settings.current) settings.current.open = true;
+    if (fieldId === `${id}-note` && settings.current) settings.current.open = true;
     const el = document.getElementById(fieldId);
     el?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     el?.focus({ preventScroll: true });
@@ -257,19 +255,14 @@ export function PlacePanel(p: PlacePanelProps) {
             </div>
             <p className="text-base text-muted">{t`位置情報は公式データをもとに設定し、地図上で確認してください（推測での入力は不可）。`}</p>
             {p.positionMap}
-            <Check id={`${id}-verified`} checked={place.positionVerified} disabled={place.lat === null} onChange={(v) => p.onChange({ positionVerified: v })} required>
-              {t`位置確認済み`}
-            </Check>
-            <Field label={t`確認元の情報源（サイト名・URLなど）`} htmlFor={`${id}-source`} required>
+            <Field label={t`確認元の情報源（サイト名・URLなど）`} htmlFor={`${id}-source`}>
               <TextInput id={`${id}-source`} value={place.positionSource} onChange={(v) => p.onChange({ positionSource: v })} maxLength={500} />
             </Field>
           </Group>
 
-          {/* Open at first, so the permission tick is in view; it can be folded away. */}
           <details ref={settings} open className="rounded-xl bg-surface p-4">
             <summary className="tap-target flex cursor-pointer flex-wrap items-center gap-x-3 text-lg font-bold">
-              {isStamp ? t`スタンプ・状態・許可の設定` : t`状態・許可の設定`}
-              {place.permissionConfirmed ? null : <span className="rounded-full border-2 border-danger px-2 text-base text-danger">{t`許可未確認`}</span>}
+              {isStamp ? t`スタンプ・状態の設定` : t`状態の設定`}
             </summary>
             <div className="mt-3 flex flex-col gap-5">
               {radiusEditable(place) ? (
@@ -296,16 +289,6 @@ export function PlacePanel(p: PlacePanelProps) {
                   </p>
                 ) : null}
                 <MultilingualField id={`${id}-note`} label={t`状況の補足`} field="statusNote" ja={place.statusNoteJa} en={place.statusNoteEn} translations={place.translations} onJa={(v) => p.onChange({ statusNoteJa: v })} onEn={(v) => p.onChange({ statusNoteEn: v })} onTranslations={(v) => p.onChange({ translations: v })} required={isInfo} />
-              </fieldset>
-
-              <fieldset className="flex flex-col gap-3">
-                <legend className="text-base font-bold">{t`現地の許可`}</legend>
-                <Check id={`${id}-permission`} checked={place.permissionConfirmed} onChange={(v) => p.onChange({ permissionConfirmed: v })} required={!isInfo}>
-                  {t`許可確認済み`}
-                </Check>
-                <Field label={t`許可元・担当者`} htmlFor={`${id}-permnote`}>
-                  <TextInput id={`${id}-permnote`} value={place.permissionNote} onChange={(v) => p.onChange({ permissionNote: v })} maxLength={500} />
-                </Field>
               </fieldset>
             </div>
           </details>

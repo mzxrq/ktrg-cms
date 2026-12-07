@@ -162,6 +162,30 @@ describe("routes", () => {
     expect(await svc.deleteRoute(ADMIN, empty.id)).toEqual({ ok: false, reason: "not_found" });
   });
 
+  test("a test course (admin only) goes with its waypoints; one also on another course moves home there", async () => {
+    const pub = await route();
+    await spot(pub.id);
+    expect(await svc.deleteRoute(ADMIN, pub.id, true)).toEqual({ ok: false, reason: "route_has_places" }); // a public course never does
+
+    const test = await route({ nameJa: "テスト", adminOnly: true });
+    const next = await route({ nameJa: "となり" });
+    const a = await spot(next.id, { nameJa: "A" });
+    const b = await spot(next.id, { nameJa: "B" });
+    const alone = await spot(test.id, { nameJa: "ここだけ" });
+    const both = await spot(test.id, { nameJa: "両方", lat: 34.3, lng: 135.1 });
+    expect((await svc.publishSpot(ADMIN, both.id)).ok).toBe(true);
+    expect((await svc.shareSpot(ADMIN, both.id, next.id, 1)).ok).toBe(true); // between A and B
+    expect(await svc.deleteRoute(ADMIN, test.id)).toEqual({ ok: false, reason: "route_has_places" }); // not without asking
+    expect((await svc.deleteRoute(ADMIN, test.id, true)).ok).toBe(true);
+
+    expect(await svc.getRoute(test.id)).toBeNull();
+    expect(await mem.store.getSpot(alone.id)).toBeNull();
+    const after = await svc.getRoute(next.id);
+    expect(after!.spots.map((s) => [s.id, s.sortOrder])).toEqual([[a.id, 1], [both.id, 2], [b.id, 3]]);
+    expect(after!.shared).toEqual([]);
+    expect((await mem.store.getSpot(both.id))!.published).toBe(false); // back to 下書き: it was hidden with the test course
+  });
+
   test("reordering needs every route exactly once", async () => {
     const a = await route({ nameJa: "A" });
     const b = await route({ nameJa: "B" });
@@ -180,20 +204,14 @@ describe("places", () => {
     expect(mem.ralliesListing(s.id)).toEqual([]);
   });
 
-  test("publishing fails in order: no coordinates, position not checked, no permission", async () => {
+  test("publishing needs a position, and is itself the check of the position and the site's permission", async () => {
     const r = await route();
     const s = await spot(r.id);
     expect(await svc.publishSpot(ADMIN, s.id)).toEqual({ ok: false, reason: "no_coordinates" });
     const placed = await svc.updateSpot(ADMIN, s.id, s.updatedAt, { lat: 34.3, lng: 135.1 });
     if (!placed.ok) throw new Error(placed.reason);
-    expect(await svc.publishSpot(ADMIN, s.id)).toEqual({ ok: false, reason: "position_not_verified" });
-    const checked = await svc.updateSpot(ADMIN, s.id, placed.value.updatedAt, { positionVerified: true, positionSource: "葛城修験 公式サイト" });
-    if (!checked.ok) throw new Error(checked.reason);
-    expect(await svc.publishSpot(ADMIN, s.id)).toEqual({ ok: false, reason: "permission_required" });
-    const allowed = await svc.updateSpot(ADMIN, s.id, checked.value.updatedAt, { permissionConfirmed: true, permissionNote: "寺の住職" });
-    if (!allowed.ok) throw new Error(allowed.reason);
     const published = await svc.publishSpot(ADMIN, s.id);
-    expect(published.ok && published.value.published).toBe(true);
+    expect(published.ok && published.value).toMatchObject({ published: true, positionVerified: true, permissionConfirmed: true });
   });
 
   test("an info-only place (nobody stands there) needs a checked position and a note, not the site's permission", async () => {
@@ -203,11 +221,9 @@ describe("places", () => {
     const noted = await svc.updateSpot(ADMIN, s.id, s.updatedAt, { statusNoteJa: "現在、立ち入りできません。" });
     if (!noted.ok) throw new Error(noted.reason);
     const published = await svc.publishSpot(ADMIN, s.id);
-    expect(published.ok && published.value).toMatchObject({ published: true, permissionConfirmed: false });
-    // Once public it keeps its note, and an ordinary place is still refused without permission.
+    expect(published.ok && published.value.published).toBe(true);
+    // Once public it keeps its note.
     expect(await svc.updateSpot(ADMIN, s.id, published.ok ? published.value.updatedAt : s.updatedAt, { statusNoteJa: "  " })).toEqual({ ok: false, reason: "note_required" });
-    const plain = await spot(r.id, { lat: 34.3, lng: 135.1, positionVerified: true, positionSource: "公式サイト" });
-    expect(await svc.publishSpot(ADMIN, plain.id)).toEqual({ ok: false, reason: "permission_required" });
   });
 
   test("checking a position needs a source; moving a place cancels the check", async () => {
@@ -475,23 +491,13 @@ describe("the route's other points (turns, toilets, danger ...)", () => {
     expect(stampedToilet.stampable).toBe(true);
   });
 
-  test("every place needs the site's permission and a checked position to be published, with a stamp or without", async () => {
+  test("a published place, with a stamp or without, cannot lose the site's permission", async () => {
     const r = await route();
     const toilet = await spot(r.id, { nameJa: "トイレ", kind: "toilet", lat: 34.3, lng: 135.1 });
-    expect(await svc.publishSpot(ADMIN, toilet.id)).toEqual({ ok: false, reason: "position_not_verified" });
-    const checked = await svc.updateSpot(ADMIN, toilet.id, toilet.updatedAt, { positionVerified: true, positionSource: "現地確認" });
-    if (!checked.ok) throw new Error(checked.reason);
-    // checked, but no permission yet: a place without a stamp has a page too, so it is refused like a stamp place
-    expect(await svc.publishSpot(ADMIN, toilet.id)).toEqual({ ok: false, reason: "permission_required" });
-    const allowed = await svc.updateSpot(ADMIN, toilet.id, checked.value.updatedAt, { permissionConfirmed: true });
-    if (!allowed.ok) throw new Error(allowed.reason);
     const published = await svc.publishSpot(ADMIN, toilet.id);
     expect(published.ok && published.value.published).toBe(true);
-    // and a published one cannot lose the permission
     const lost = await svc.updateSpot(ADMIN, toilet.id, published.ok ? published.value.updatedAt : "", { permissionConfirmed: false });
     expect(lost).toEqual({ ok: false, reason: "permission_required" });
-    const stamp = await spot(r.id, { nameJa: "経塚", ...verified });
-    expect(await svc.publishSpot(ADMIN, stamp.id)).toEqual({ ok: false, reason: "permission_required" });
   });
 
   test("a waypoint whose stamp switch goes off leaves every rally of places; a stamped one cannot switch off", async () => {

@@ -93,9 +93,23 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
       await audit.record({ actorUserId: actor, action: "route.reorder", targetId: null });
       return true;
     },
-    async deleteRoute(actor, id) {
-      if (!routes.has(id)) return "not_found";
-      if (sortedSpots(id).length > 0) return "has_places";
+    async deleteRoute(actor, id, withPlaces = false) {
+      const route = routes.get(id);
+      if (!route) return "not_found";
+      const own = sortedSpots(id);
+      if (own.length > 0 && !(withPlaces && route.adminOnly)) return "has_places";
+      for (const s of own) {
+        const extra = [...shares].find(([k]) => k.startsWith(`${s.id}|`) && !k.endsWith(`|${id}`));
+        if (extra) {
+          const [key, position] = extra;
+          const home = key.split("|")[1]!;
+          for (const o of sortedSpots(home)) if (o.sortOrder > position) spots.set(o.id, { ...o, sortOrder: o.sortOrder + 1 });
+          for (const [k, p] of shares) if (k.endsWith(`|${home}`) && p > position) shares.set(k, p + 1);
+          shares.delete(key);
+          spots.set(s.id, { ...s, routeId: home, sortOrder: position + 1, published: false });
+        } else spots.delete(s.id);
+      }
+      for (const k of [...shares.keys()]) if (k.endsWith(`|${id}`)) shares.delete(k);
       routes.delete(id);
       await audit.record({ actorUserId: actor, action: "route.delete", targetId: id });
       return "ok";
@@ -133,7 +147,7 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
       const cur = spots.get(id);
       if (!cur) return null;
       if (cur.published === published) return cur;
-      const next: SpotRow = { ...cur, published, updatedAt: stampTime() };
+      const next: SpotRow = { ...cur, published, ...(published ? { positionVerified: true, permissionConfirmed: true } : {}), updatedAt: stampTime() };
       spots.set(id, next);
       await audit.record({ actorUserId: actor, action: published ? "spot.publish" : "spot.unpublish", targetId: id });
       return next;
