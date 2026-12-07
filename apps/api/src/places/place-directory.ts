@@ -324,6 +324,7 @@ export const placeDirectoryList: ListDef<"directory", typeof PLACE_FIELDS, Place
   service: (s) => s.places,
   ops: { create: true, edit: true, delete: true },
   ui: {
+    history: true,
     title: { ja: "場所の一覧", en: "Places directory" },
     intro: {
       ja: "コースの近くのお店・カフェ・トイレ・自動販売機などです（経由地とは別のものです）。公開するには、位置を確認し、掲載の了承（公共の施設は「不要」とメモ）を入れてください。営業時間は変わりやすいので、確認した日も入れておきましょう。",

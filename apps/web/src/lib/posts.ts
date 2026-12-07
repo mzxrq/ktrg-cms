@@ -1,3 +1,4 @@
+import type { SeoFields } from "./seo";
 import { fetchPostComments, fetchPublicPost, fetchPublicPosts } from "./api-content";
 
 /**
@@ -7,7 +8,7 @@ import { fetchPostComments, fetchPublicPost, fetchPublicPosts } from "./api-cont
  *
  * Server code only: this module is on the client-boundary list, like the content module.
  */
-export interface BlogPost {
+export interface BlogPost extends SeoFields {
   id: string;
   titleJa: string;
   titleEn: string | null;

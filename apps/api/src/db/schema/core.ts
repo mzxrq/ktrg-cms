@@ -131,6 +131,10 @@ export const blogPosts = pgTable(
     // The tags of the post (blog_tags ids). An array, not a join table: a post has a few, and a deleted tag is skipped on reading.
     tagIds: uuid("tag_ids").array().notNull().default(sql`'{}'::uuid[]`),
     published: boolean("published").notNull().default(false),
+    // The day from which visitors no longer see it (YYYY-MM-DD, Japan time); none = no end (2026-12-07, user).
+    unpublishOn: date("unpublish_on", { mode: "string" }),
+    // The picture a link to it shows when shared (SNS, chat); none = the photo at the top (2026-12-07, user).
+    shareImageUrl: text("share_image_url"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -155,6 +159,42 @@ export const auditLog = pgTable(
     index("audit_log_created_idx").on(t.createdAt),
     index("audit_log_actor_idx").on(t.actorUserId),
     index("audit_log_target_idx").on(t.targetType, t.targetId),
+  ],
+);
+
+/**
+ * A page's old address, kept when its address changes, so links to it still arrive (2026-12-07, user). An old address
+ * taken again by a page stops being a redirect.
+ */
+export const pageRedirects = pgTable("page_redirects", {
+  oldSlug: text("old_slug").primaryKey(),
+  postId: uuid("post_id")
+    .notNull()
+    .references(() => blogPosts.id, { onDelete: "cascade" }),
+  createdAt: createdAt(),
+});
+
+/**
+ * Copies of admin-list rows (2026-12-07, user: version restore and trash). Before a row is changed its old self is kept
+ * (`edit`, newest 30 per row), and a deleted row is kept for 30 days (`delete`, the trash); the store prunes as it writes.
+ * Only content lists opt in (ListUi.history): never accounts, stamps or comments, so no personal data is copied.
+ */
+export const itemSnapshots = pgTable(
+  "item_snapshots",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    listKey: text("list_key").notNull(),
+    itemId: uuid("item_id").notNull(),
+    reason: text("reason").notNull(),
+    snapshot: jsonb("snapshot").$type<Record<string, unknown>>().notNull(),
+    // Kept (as null) if the actor's account is deleted.
+    actorUserId: uuid("actor_user_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check("item_snapshots_reason", sql`${t.reason} in ('edit', 'delete')`),
+    index("item_snapshots_item_idx").on(t.listKey, t.itemId, t.createdAt),
+    index("item_snapshots_trash_idx").on(t.listKey, t.reason, t.createdAt),
   ],
 );
 
@@ -205,6 +245,9 @@ export const blogPostTranslations = pgTable(
     title: text("title"),
     body: text("body"),
     authorName: text("author_name"),
+    // What search engines and shared links show; none = the title and the start of the text (2026-12-07, user).
+    seoTitle: text("seo_title"),
+    seoDescription: text("seo_description"),
   },
   (t) => [
     primaryKey({ columns: [t.blogPostId, t.locale] }),

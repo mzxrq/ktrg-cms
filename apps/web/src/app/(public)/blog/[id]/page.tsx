@@ -1,5 +1,6 @@
 import { TagChips } from "@/components/blog/TagChips";
 import type { Metadata } from "next";
+import { seoMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { msg } from "@lingui/core/macro";
@@ -40,7 +41,7 @@ const MORE_POSTS = 3;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i18n = await initLingui();
   const post = await getPost((await params).id);
-  return { title: post ? pickText(i18n.locale, post.titleJa, post.titleEn)?.text : undefined };
+  return post ? seoMetadata(i18n.locale, post, pickText(i18n.locale, post.titleJa, post.titleEn)?.text, post.coverPhotoUrl) : {};
 }
 
 // One blog post, laid out like a magazine article: headline, who and when, a big photo, the text beside a column of

@@ -1,3 +1,4 @@
+import { createDrizzleSnapshotStore } from "./snapshots/snapshot-store";
 import { createDrizzlePhotoDetailsStore } from "./uploads/photo-details";
 import { sql } from "drizzle-orm";
 import { Elysia } from "elysia";
@@ -37,6 +38,7 @@ import { apiBase } from "./lib/api-errors";
 import { createMailer } from "./lib/mailer";
 import { ADMIN_LISTS } from "./admin-list-registry";
 import { listMetaRoutes, listReadRoutes, listWriteRoutes } from "./admin-lists/list-routes";
+import { backupRoutes } from "./admin-lists/backup-routes";
 import { purgeRoutes } from "./internal/purge-routes";
 import { auditLogList, createDrizzleAuditListStore } from "./audit/audit-list";
 import { createDrizzleAuthorStore } from "./posts/author-store";
@@ -123,6 +125,7 @@ function getServices(): Services {
         auditList: createDrizzleAuditListStore(db),
         placeList: createDrizzlePlaceListStore(db),
         userList: createDrizzleUserListStore(db),
+        snapshots: createDrizzleSnapshotStore(db),
       },
       audit: createDrizzleAuditWriter(db),
       mailer: createMailer(env),
@@ -212,6 +215,7 @@ export function createApp(
     .use(listReadRoutes(stampList, getServices, opts))
     // Admin lists (admin-lists/): each table described once, the same endpoints under /admin/lists/<key>.
     .use(listMetaRoutes(ADMIN_LISTS, getServices, opts))
+    .use(backupRoutes(ADMIN_LISTS as unknown as Parameters<typeof backupRoutes<Services>>[0], getServices, opts)) // shortcut: each list is typed with its own services; all are parts of Services
     .use(listReadRoutes(noticeList, getServices, opts))
     .use(listWriteRoutes(noticeList, getServices, opts))
     .use(publicNoticeRoutes(() => getServices().notices))

@@ -4,6 +4,8 @@ import { fail } from "../auth/http";
 import { can, type Permission } from "../auth/permissions";
 import { routeKit, type KitServices, type RouteOptions } from "../auth/route-kit";
 import type { ErrorCode } from "../lib/api-errors";
+import { Value } from "@sinclair/typebox/value";
+import type { SnapshotReason, SnapshotRow, SnapshotStore } from "../snapshots/snapshot-store";
 import { eqFromQuery } from "./list-filter";
 import { CURSOR_PATTERN, type ListReader, type ListService } from "./list-service";
 import type { ListMeta, ListRow, ListUi } from "./list-types";
@@ -97,7 +99,7 @@ export function listReadRoutes<K extends string, R extends ListRow, S extends Ki
  * Write a list: create (every field), change (the fields that change, plus the `updatedAt` the editor loaded; 409
  * `conflict` when someone saved first) and delete. Rate limited like every admin write; the store audits.
  */
-export function listWriteRoutes<K extends string, P extends TProperties, R extends ListRow, S extends KitServices>(
+export function listWriteRoutes<K extends string, P extends TProperties, R extends ListRow, S extends KitServices & { snapshots?: SnapshotStore }>(
   def: ListDef<K, P, R, S>,
   getServices: () => S,
   opts: RouteOptions,
@@ -108,7 +110,16 @@ export function listWriteRoutes<K extends string, P extends TProperties, R exten
   // Every field optional (only what changes is sent), plus the `updatedAt` the editor loaded.
   const optional = Object.fromEntries(Object.entries(def.fields).map(([k, v]) => [k, t.Optional(v)])) as { [Key in keyof P]: TOptional<P[Key]> };
   const changes = t.Object({ updatedAt: t.String({ format: "date-time" }), ...optional });
-  return new Elysia({ prefix: `/admin/lists/${def.key}` as `/admin/lists/${K}`, detail: { tags: ["Admin lists"] } })
+  // 履歴 and ゴミ箱 (ListUi.history): a copy of the row before each change, and of each deleted row.
+  const snapshots = () => (def.ui.history ? getServices().snapshots : undefined);
+  // A copy's fields an admin may write, each checked against this list's own schema (the service does not run TypeBox).
+  const writable = (snapshot: Record<string, unknown>) =>
+    Object.fromEntries(Object.entries(def.fields).flatMap(([k, schema]) => (k in snapshot && Value.Check(schema, snapshot[k]) ? [[k, snapshot[k]]] : []))) as Partial<Fields<P>>;
+  // shortcut: the copy is written after the change, outside its transaction: a failed copy loses one history step, never the change.
+  const keep = async (actor: string, id: string, reason: SnapshotReason, row: R | null) => {
+    if (row) await snapshots()?.record(def.key, id, reason, rowOut(row) as unknown as Record<string, unknown>, actor) // a row is plain JSON-able data;
+  };
+  const app = new Elysia({ prefix: `/admin/lists/${def.key}` as `/admin/lists/${K}`, detail: { tags: ["Admin lists"] } })
     .use(plugins)
     .post(
       "/",
@@ -124,7 +135,9 @@ export function listWriteRoutes<K extends string, P extends TProperties, R exten
       "/:id",
       async ({ user, params, body, set }) => {
         const { updatedAt, ...changes } = body as unknown as { updatedAt: string } & Record<string, unknown>;
+        const before = snapshots() ? await svc().get(params.id) : null;
         const r = await svc().update(user.id, params.id, updatedAt, changes as Partial<Fields<P>>);
+        if (r.ok) await keep(user.id, params.id, "edit", before);
         return r.ok ? { ok: true as const, item: rowOut(r.value) } : fail(set, statusOf(r.reason), r.reason);
       },
       {
@@ -137,10 +150,58 @@ export function listWriteRoutes<K extends string, P extends TProperties, R exten
     .delete(
       "/:id",
       async ({ user, params, set }) => {
+        const before = snapshots() ? await svc().get(params.id) : null;
         const r = await svc().remove(user.id, params.id);
+        if (r.ok) await keep(user.id, params.id, "delete", before);
         return r.ok ? { ok: true as const } : fail(set, statusOf(r.reason), r.reason);
       },
       { auth: def.permission, rateLimit: { adminWriteUser: "user.id" }, params: idParams },
+    );
+  if (!def.ui.history) return app;
+  const shown = (s: SnapshotRow) => ({ id: s.id, itemId: s.itemId, actorName: s.actorName, createdAt: s.createdAt.toISOString(), item: s.snapshot });
+  return app
+    .get(
+      "/trash",
+      async () => ({ ok: true as const, items: (await getServices().snapshots!.trash(def.key)).map(shown) }),
+      { auth: def.permission },
+    )
+    .post(
+      "/trash/:sid/restore",
+      async ({ user, params, set }) => {
+        const s = await getServices().snapshots!.get(params.sid);
+        if (!s || s.listKey !== def.key || s.reason !== "delete") return fail(set, 404, "not_found");
+        // Made again as a new row (a new id) through the list's own rules; the copy leaves the trash.
+        const r = await svc().create(user.id, writable(s.snapshot) as Fields<P>);
+        if (!r.ok) return fail(set, statusOf(r.reason), r.reason);
+        await getServices().snapshots!.remove(s.id);
+        set.status = 201;
+        return { ok: true as const, item: rowOut(r.value) };
+      },
+      { auth: def.permission, rateLimit: { adminWriteUser: "user.id" }, params: t.Object({ sid: t.String({ format: "uuid" }) }) },
+    )
+    .get(
+      "/:id/versions",
+      async ({ params }) => ({ ok: true as const, items: (await getServices().snapshots!.versions(def.key, params.id)).map(shown) }),
+      { auth: def.permission, params: idParams },
+    )
+    .post(
+      "/:id/versions/:sid/restore",
+      async ({ user, params, body, set }) => {
+        const s = await getServices().snapshots!.get(params.sid);
+        if (!s || s.listKey !== def.key || s.itemId !== params.id || s.reason !== "edit") return fail(set, 404, "not_found");
+        // An ordinary change through the list's own rules (409 when someone saved since the editor loaded); undoable in turn.
+        const before = await svc().get(params.id);
+        const r = await svc().update(user.id, params.id, body.updatedAt, writable(s.snapshot));
+        if (!r.ok) return fail(set, statusOf(r.reason), r.reason);
+        await keep(user.id, params.id, "edit", before);
+        return { ok: true as const, item: rowOut(r.value) };
+      },
+      {
+        auth: def.permission,
+        rateLimit: { adminWriteUser: "user.id" },
+        params: t.Object({ id: t.String({ format: "uuid" }), sid: t.String({ format: "uuid" }) }),
+        body: t.Object({ updatedAt: t.String({ format: "date-time" }) }),
+      },
     );
 }
 

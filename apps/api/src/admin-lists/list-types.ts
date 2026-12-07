@@ -121,6 +121,11 @@ export interface ListUi {
    * row's field (a place opens in its route's editor: "routes/{routeId}").
    */
   linkTo?: string;
+  /**
+   * Keep a copy before each change and of each deleted row: 履歴 (restore an earlier version) and ゴミ箱 (restore a deleted
+   * row) for this list (2026-12-07, user). Content lists only: never one holding personal data (accounts, stamps, comments).
+   */
+  history?: boolean;
 }
 
 /** One list as GET /admin/lists describes it to the web app. */

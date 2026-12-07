@@ -132,6 +132,10 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
               </div>
             </details>
             <RecentActivity locale={i18n.locale} />
+            {/* The whole site's content as one file (no accounts or stamps); the download is recorded in the change log. */}
+            <a href="/api/v1/admin/backup" download className="w-fit text-base font-bold underline">
+              <Trans>サイトの内容を書き出す（JSON）</Trans>
+            </a>
           </div>
         </>
       )}

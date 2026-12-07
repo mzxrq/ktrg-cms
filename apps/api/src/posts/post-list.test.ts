@@ -211,6 +211,40 @@ describe("pages (posts of the kind page)", () => {
     const made = await s.svc.create(actor, post());
     expect(made.ok && made.value.kind).toBe("post");
   });
+
+  test("a page's old address leads to its new one; an old address taken again stops leading there", async () => {
+    const s = setup();
+    const made = await s.svc.create(actor, page({ slug: "old-name" }));
+    if (!made.ok) throw new Error("not made");
+    const moved = await s.svc.update(actor, made.value.id, made.value.updatedAt.toISOString(), { slug: "new-name" });
+    if (!moved.ok) throw new Error("not moved");
+    expect(await s.svc.publicPage("old-name")).toBeNull();
+    expect(await s.svc.pageRedirect("old-name")).toBe("new-name");
+    expect(await s.svc.pageRedirect("never-was")).toBeNull();
+    // Another page takes the old address: it is that page's own now.
+    expect((await s.svc.create(actor, page({ slug: "old-name" }))).ok).toBe(true);
+    expect(await s.svc.pageRedirect("old-name")).toBeNull();
+  });
+});
+
+describe("the end day, and the words for search and sharing (2026-12-07)", () => {
+  test("from its end day visitors no longer see a post; an end before the start is refused", async () => {
+    const s = setup();
+    // Today in Japan is 2026-10-21 (see NOW).
+    const ends = await s.svc.create(actor, post({ published: true, unpublishOn: "2026-10-21" }));
+    const later = await s.svc.create(actor, post({ published: true, unpublishOn: "2026-10-22" }));
+    if (!ends.ok || !later.ok) throw new Error("not made");
+    expect(await s.svc.publicPost(ends.value.id)).toBeNull();
+    expect((await s.svc.publicPost(later.value.id))?.id).toBe(later.value.id);
+    expect(await s.svc.create(actor, post({ unpublishOn: "2026-10-20" }))).toEqual({ ok: false, reason: "validation_failed" });
+  });
+
+  test("search words are trimmed and blank ones cleared; the sharing image must be an https link", async () => {
+    const s = setup();
+    const made = await s.svc.create(actor, post({ seoTitleJa: "  金剛山の紅葉  ", seoDescriptionJa: "   ", shareImageUrl: "https://img.example.com/share.jpg" }));
+    expect(made.ok && made.value).toMatchObject({ seoTitleJa: "金剛山の紅葉", seoDescriptionJa: null, shareImageUrl: "https://img.example.com/share.jpg" });
+    expect(await s.svc.create(actor, post({ shareImageUrl: "http://img.example.com/share.jpg" }))).toEqual({ ok: false, reason: "invalid_photo_url" });
+  });
 });
 
 describe("tags", () => {

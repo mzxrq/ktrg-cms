@@ -20,6 +20,7 @@ export const noticeList: ListDef<"notices", typeof NOTICE_FIELDS, NoticeRow, Not
   service: (s) => s.notices,
   ops: { create: true, edit: true, delete: true },
   ui: {
+    history: true,
     title: { ja: "お知らせ", en: "Notices" },
     intro: {
       ja: "通行止めや危ない所などのお知らせです。公式の情報（県・市町村・寺社のサイトなど）を確かめてから書き、確かめた日と出典を入れてください。名前を押すと直せます。",

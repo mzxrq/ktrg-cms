@@ -22,6 +22,7 @@ import { IconPicker } from "./IconPicker";
 import { PositionMap } from "./PositionMap";
 import { RelationPicker } from "./RelationPicker";
 import { UserActions } from "./UserActions";
+import { AdminHistory } from "./AdminHistory";
 
 import { confirmDialog } from "@/components/ConfirmDialog";
 import { showToast } from "@/lib/admin/toast";
@@ -334,6 +335,20 @@ export function AdminItemForm({
         </div>
       ) : null}
 
+      {saved && config.history ? (
+        <Section title={t`変更の履歴`}>
+          <AdminHistory
+            meta={config}
+            locale={locale}
+            itemId={saved.id}
+            onRestored={(item) => {
+              setSaved(item);
+              setValues(formValues(config, item));
+              setWords((item.translations ?? {}) as Translations);
+            }}
+          />
+        </Section>
+      ) : null}
       {saved && config.ops.delete ? (
         <Section title={t`削除`}>
           <button type="button" onClick={remove} disabled={busy} className="tap-target w-fit rounded-full border-2 border-danger px-6 text-lg font-bold text-danger disabled:opacity-50">

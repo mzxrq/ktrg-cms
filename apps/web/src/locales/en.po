@@ -118,14 +118,19 @@ msgstr "Select the comment by {0}"
 msgid "{0}のブックマークをはずす"
 msgstr "Remove the bookmark for {0}"
 
+#. placeholder {0}: formatDayTime(locale, k.createdAt)
+#: src/components/admin/AdminHistory.tsx:42
+msgid "{0}の内容に戻します。いまの内容は履歴に残ります。"
+msgstr "Go back to the version of {0}? The current one stays in the history."
+
 #. placeholder {0}: LOCALE_NAMES[l]
 #: src/components/admin/fields.tsx:153
 msgid "{0}を削除"
 msgstr "Remove {0}"
 
 #. placeholder {0}: name(item)
-#: src/components/admin/AdminListTable.tsx:370
-#: src/components/admin/AdminListTable.tsx:435
+#: src/components/admin/AdminListTable.tsx:406
+#: src/components/admin/AdminListTable.tsx:471
 msgid "{0}を選ぶ"
 msgstr "Select {0}"
 
@@ -267,6 +272,10 @@ msgstr "Unpublished {count} waypoints. The course stays in the list as coming so
 #: src/components/navigation/NavigationHud.tsx:328
 msgid "{direction} {distText}"
 msgstr "{distText} {direction}"
+
+#: src/components/admin/AdminListTable.tsx:199
+msgid "{done}件を変えました。残りは変えられませんでした：{failure}"
+msgstr "{done} changed. The rest could not be changed: {failure}"
 
 #: src/components/ProfileSettings.tsx:186
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。それまでであれば取り消せます。"
@@ -489,7 +498,15 @@ msgstr "Move {text} down"
 msgid "{title}（管理）"
 msgstr "{title} (admin)"
 
-#: src/components/admin/AdminListTable.tsx:336
+#: src/app/(admin)/admin/[list]/trash/page.tsx:29
+msgid "{title}のゴミ箱"
+msgstr "{title}: trash"
+
+#: src/app/(admin)/admin/[list]/trash/page.tsx:15
+msgid "{title}のゴミ箱（管理）"
+msgstr "{title}: trash (admin)"
+
+#: src/components/admin/AdminListTable.tsx:372
 msgid "{title}はまだありません。"
 msgstr "No {title} yet."
 
@@ -511,7 +528,7 @@ msgstr "{TOTAL_MOUNDS} places"
 msgid "{total}か所"
 msgstr "{total} places"
 
-#: src/components/admin/AdminListTable.tsx:309
+#: src/components/admin/AdminListTable.tsx:330
 msgid "{total}件"
 msgstr "{total} items"
 
@@ -599,6 +616,10 @@ msgstr "“{name}” is where {0} is stamped. Deleting it leaves those places wi
 msgid "「{name}」は他のコース（{where}）にも含まれています。削除すると他のコースからも削除されます。よろしいですか？"
 msgstr "\"{name}\" is also used in other courses ({where}). Deleting it will remove it from those courses as well. Continue?"
 
+#: src/components/admin/AdminHistory.tsx:42
+msgid "「{name}」を元に戻します。"
+msgstr "Restore “{name}”?"
+
 #: src/components/map/TrailMap.tsx:461
 msgid "「{stopName}」から近い順"
 msgstr "Nearest first, from \"{stopName}\""
@@ -644,7 +665,7 @@ msgstr "Show it as when \"Terrain\" is pressed"
 msgid "「大きい文字」の大きさ"
 msgstr "Size of the Large text map"
 
-#: src/components/admin/AdminItemForm.tsx:328
+#: src/components/admin/AdminItemForm.tsx:329
 msgid "「必須」の欄をすべて入れると保存できます。"
 msgstr "Fill in every field marked “Required” to save."
 
@@ -1424,7 +1445,7 @@ msgid "ゲスト状態で保存できるスタンプの上限に達しました�
 msgstr "You've reached the stamp limit for guest mode. Sign up to keep collecting."
 
 #: src/app/(admin)/admin/routes/page.tsx:23
-#: src/app/(public)/blog/[id]/page.tsx:106
+#: src/app/(public)/blog/[id]/page.tsx:107
 #: src/app/(public)/routes/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:100
 #: src/components/admin/admin-menu.tsx:55
@@ -1902,8 +1923,8 @@ msgstr "Your stamps may not be saved in this browser."
 msgid "このページの項目"
 msgstr "On this page"
 
-#: src/components/admin/AdminListTable.tsx:346
-#: src/components/admin/AdminListTable.tsx:425
+#: src/components/admin/AdminListTable.tsx:382
+#: src/components/admin/AdminListTable.tsx:461
 msgid "このページをすべて選ぶ"
 msgstr "Select everything on this page"
 
@@ -2165,7 +2186,7 @@ msgstr "Edit this waypoint"
 msgid "この言葉はもう一覧にあります。"
 msgstr "This word is already in the list."
 
-#: src/app/(public)/blog/[id]/page.tsx:208
+#: src/app/(public)/blog/[id]/page.tsx:209
 msgid "この記事を共有する"
 msgstr "Share this post"
 
@@ -2199,7 +2220,15 @@ msgstr "Copied"
 msgid "コミュニティ"
 msgstr "Community"
 
-#: src/app/(public)/blog/[id]/page.tsx:139
+#: src/components/admin/AdminListTable.tsx:349
+msgid "ゴミ箱"
+msgstr "Trash"
+
+#: src/components/admin/AdminHistory.tsx:66
+msgid "ゴミ箱は空です。"
+msgstr "The trash is empty."
+
+#: src/app/(public)/blog/[id]/page.tsx:140
 #: src/components/blog/CommentSection.tsx:59
 msgid "コメント"
 msgstr "Comments"
@@ -2309,6 +2338,10 @@ msgstr "Go to the site's home"
 msgid "サイトの内容"
 msgstr "Site content"
 
+#: src/app/(admin)/admin/page.tsx:137
+msgid "サイトの内容を書き出す（JSON）"
+msgstr "Download the site content (JSON)"
+
 #: src/components/admin/FuriganaOverview.tsx:185
 msgid "サイトの文章を辞書が読んで、読みを考えたものです。人が確かめて承認するまで、訪れる人には表示されません。同じ字でも読み方が変わる言葉は、文に合う読みか確かめてください。1時間ごとにも読み直します。"
 msgstr "Readings the dictionary worked out from the site's text. Visitors don't see them until a person checks and approves them. For a word that can be read more than one way, check the reading fits the sentence. The dictionary also reads the site again every hour."
@@ -2317,7 +2350,7 @@ msgstr "Readings the dictionary worked out from the site's text. Visitors don't 
 msgid "さがしています…"
 msgstr "Searching…"
 
-#: src/components/admin/AdminListTable.tsx:251
+#: src/components/admin/AdminListTable.tsx:272
 #: src/components/admin/DuplicateFinder.tsx:53
 #: src/components/admin/FuriganaWords.tsx:122
 msgid "さがす"
@@ -2335,7 +2368,7 @@ msgstr "Draw sub-course"
 msgid "さらに広げる"
 msgstr "Expand more"
 
-#: src/components/admin/AdminListTable.tsx:319
+#: src/components/admin/AdminListTable.tsx:355
 #: src/components/admin/PlaceImport.tsx:70
 msgid "シート（CSV）から取り込む"
 msgstr "Import from a sheet (CSV)"
@@ -2638,7 +2671,7 @@ msgid "ストーリーを読む"
 msgstr "Read the story"
 
 #: src/app/(public)/blog/page.tsx:63
-#: src/components/admin/AdminListTable.tsx:197
+#: src/components/admin/AdminListTable.tsx:218
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/DirectoryPicker.tsx:159
 #: src/components/admin/list-parts.tsx:31
@@ -2769,7 +2802,7 @@ msgstr "As is"
 msgid "その他"
 msgstr "Other"
 
-#: src/app/(public)/blog/[id]/page.tsx:250
+#: src/app/(public)/blog/[id]/page.tsx:251
 msgid "その他の記事"
 msgstr "More posts"
 
@@ -2786,7 +2819,7 @@ msgstr "Tiles"
 msgid "ダウンロード回数の上限に達しました。15分ほど待ってからもう一度お試しください。"
 msgstr "Download limit reached. Please wait about 15 minutes and try again."
 
-#: src/app/(public)/blog/[id]/page.tsx:144
+#: src/app/(public)/blog/[id]/page.tsx:145
 #: src/app/(public)/blog/page.tsx:63
 msgid "タグ"
 msgstr "Tags"
@@ -3006,7 +3039,7 @@ msgstr "Navigate"
 msgid "ニックネームでもかまいません。"
 msgstr "A nickname is fine."
 
-#: src/components/admin/AdminItemForm.tsx:146
+#: src/components/admin/AdminItemForm.tsx:147
 msgid "はい"
 msgstr "yes"
 
@@ -3324,7 +3357,7 @@ msgstr "Preview"
 msgid "プレビュー（利用者に見える動画）"
 msgstr "Preview (the video visitors see)"
 
-#: src/app/(public)/blog/[id]/page.tsx:100
+#: src/app/(public)/blog/[id]/page.tsx:101
 #: src/app/(public)/blog/page.tsx:16
 #: src/app/(public)/blog/page.tsx:53
 #: src/app/(public)/sitemap/page.tsx:111
@@ -3537,7 +3570,7 @@ msgstr "Someone else saved changes first. Please reload the page and try again."
 msgid "ほかの方法では、これまでどおりログインできます。"
 msgstr "You can still log in the other ways."
 
-#: src/components/admin/AdminListTable.tsx:300
+#: src/components/admin/AdminListTable.tsx:321
 msgid "ほかの絞りこみ"
 msgstr "More filters"
 
@@ -3549,7 +3582,7 @@ msgstr "Visitors in other languages (such as German) see the English text."
 msgid "ほぼ平坦"
 msgstr "Mostly flat"
 
-#: src/components/admin/AdminItemForm.tsx:200
+#: src/components/admin/AdminItemForm.tsx:201
 msgid "まだ、ありません。"
 msgstr "None yet."
 
@@ -3586,6 +3619,10 @@ msgstr "or"
 #: src/components/admin/PhotoLibrary.tsx:175
 msgid "まだ写真がありません。"
 msgstr "There are no photos yet."
+
+#: src/components/admin/AdminHistory.tsx:66
+msgid "まだ変更の履歴はありません。"
+msgstr "No changes recorded yet."
 
 #: src/components/admin/FuriganaWords.tsx:127
 msgid "まだ言葉がありません。"
@@ -4175,6 +4212,7 @@ msgstr "List only"
 
 #: src/app/(admin)/admin/[list]/[id]/page.tsx:31
 #: src/app/(admin)/admin/[list]/new/page.tsx:26
+#: src/app/(admin)/admin/[list]/trash/page.tsx:27
 msgid "一覧へ戻る"
 msgstr "Back to the list"
 
@@ -4254,7 +4292,7 @@ msgstr "Unknown"
 msgid "両方を合わせる（おすすめ）"
 msgstr "Combine both (recommended)"
 
-#: src/components/admin/AdminListTable.tsx:406
+#: src/components/admin/AdminListTable.tsx:442
 msgid "並べかえ"
 msgstr "Sort"
 
@@ -4482,7 +4520,7 @@ msgstr "About the effort and trail difficulty ratings"
 msgid "体験"
 msgstr "Experiences"
 
-#: src/components/admin/AdminItemForm.tsx:366
+#: src/components/admin/AdminItemForm.tsx:381
 msgid "作成"
 msgstr "Create"
 
@@ -4517,7 +4555,7 @@ msgstr "e.g., Summit of Mt. Kongo"
 msgid "例えば、所要時間4時間・距離8km・登り500m・下り500mの場合、1.8×4 ＋ 0.3×8 ＋ 10×0.5 ＋ 0.6×0.5 ＝ 14.9 となり、星1つとなります。"
 msgstr "For example, for a 4-hour, 8 km course with 500 m of ascent and 500 m of descent, the score is 1.8 × 4 + 0.3 × 8 + 10 × 0.5 + 0.6 × 0.5 = 14.9, which equals 1 star."
 
-#: src/components/admin/AdminItemForm.tsx:366
+#: src/components/admin/AdminItemForm.tsx:381
 #: src/components/admin/AdminSaveBar.tsx:65
 #: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:192
@@ -4552,11 +4590,11 @@ msgstr "There are unsaved changes. Save them first."
 msgid "保存していない変更は消えます。"
 msgstr "Your unsaved changes will be lost."
 
-#: src/components/admin/AdminItemForm.tsx:370
+#: src/components/admin/AdminItemForm.tsx:385
 msgid "保存して次へ"
 msgstr "Save and next"
 
-#: src/components/admin/AdminItemForm.tsx:119
+#: src/components/admin/AdminItemForm.tsx:120
 #: src/components/admin/GoalsForm.tsx:30
 #: src/components/admin/HomeSectionsForm.tsx:40
 #: src/components/admin/PhotoLibrary.tsx:303
@@ -4587,7 +4625,7 @@ msgstr "Saved. The source was empty, so the line was saved as not checked. Enter
 msgid "保存しました。ただし、未完成の経由地が{heldCount}件あり、まだ保存していません（赤く示した項目）。"
 msgstr "Saved. {heldCount} unfinished waypoint(s) were not saved yet (the red items)."
 
-#: src/components/admin/AdminItemForm.tsx:96
+#: src/components/admin/AdminItemForm.tsx:97
 msgid "保存しました。次に確認する場所はありません。"
 msgstr "Saved. No more places waiting to be checked."
 
@@ -4669,6 +4707,16 @@ msgstr "Unavailable"
 msgid "停止時間（秒）"
 msgstr "Pause duration (sec)"
 
+#: src/components/admin/AdminHistory.tsx:59
+msgid "元に戻しました"
+msgstr "Restored"
+
+#: src/components/admin/AdminHistory.tsx:42
+msgid "元に戻しますか？"
+msgstr "Restore it?"
+
+#: src/components/admin/AdminHistory.tsx:42
+#: src/components/admin/AdminHistory.tsx:79
 #: src/components/admin/BlockEditor.tsx:518
 #: src/components/admin/CommentInbox.tsx:70
 #: src/components/admin/LargeStyleUpload.tsx:55
@@ -4703,7 +4751,7 @@ msgstr "Type the word first."
 msgid "先頭だけ残して、ほかを削除"
 msgstr "Keep the first, delete the others"
 
-#: src/components/admin/AdminListTable.tsx:309
+#: src/components/admin/AdminListTable.tsx:330
 msgid "先頭の{total}件を表示しています。"
 msgstr "Showing the first {total} only."
 
@@ -4711,7 +4759,7 @@ msgstr "Showing the first {total} only."
 msgid "先頭の写真が、この経由地のメイン写真です。ほかの写真は、この経由地のページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr "The first photo is the main photo of this waypoint. The others are shown in order on its page. For a photo taken by someone else, write who took it and its license under \"Credit\"."
 
-#: src/components/admin/AdminItemForm.tsx:239
+#: src/components/admin/AdminItemForm.tsx:240
 msgid "先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。"
 msgstr "The first photo is the main one (shown on the map and in lists). The others follow in order on the page. For a photo someone else took, write who took it and its terms of use in the credit."
 
@@ -4797,6 +4845,7 @@ msgstr "A list of spots will be displayed here as soon as they are published."
 msgid "公開しました。"
 msgstr "Published."
 
+#: src/components/admin/AdminListTable.tsx:340
 #: src/components/admin/CommentInbox.tsx:135
 #: src/components/admin/CommentInbox.tsx:173
 #: src/components/admin/PlacePanel.tsx:119
@@ -4808,7 +4857,7 @@ msgstr "Publish"
 msgid "公開できるようになったら、ここにスタンプのラリーが表示されます。"
 msgstr "The stamp rallies will appear here once they are ready."
 
-#: src/components/admin/AdminItemForm.tsx:333
+#: src/components/admin/AdminItemForm.tsx:334
 msgid "公開と記事の情報"
 msgstr "Publishing and details"
 
@@ -4834,6 +4883,7 @@ msgstr "Unpublished."
 msgid "公開をやめますか？"
 msgstr "Unpublish these?"
 
+#: src/components/admin/AdminListTable.tsx:343
 #: src/components/admin/RallyEditor.tsx:144
 #: src/components/admin/useRouteDraft.ts:336
 msgid "公開をやめる"
@@ -4914,7 +4964,7 @@ msgstr "Share"
 msgid "共有する"
 msgstr "Share"
 
-#: src/components/admin/AdminItemForm.tsx:326
+#: src/components/admin/AdminItemForm.tsx:327
 msgid "内容"
 msgstr "Content"
 
@@ -5272,10 +5322,10 @@ msgid "制限中"
 msgstr "Restricted"
 
 #: src/components/admin/AccessPointsEditor.tsx:53
-#: src/components/admin/AdminItemForm.tsx:338
-#: src/components/admin/AdminListTable.tsx:360
-#: src/components/admin/AdminListTable.tsx:394
-#: src/components/admin/AdminListTable.tsx:466
+#: src/components/admin/AdminItemForm.tsx:353
+#: src/components/admin/AdminListTable.tsx:396
+#: src/components/admin/AdminListTable.tsx:430
+#: src/components/admin/AdminListTable.tsx:502
 #: src/components/admin/CommentInbox.tsx:143
 #: src/components/admin/CommentInbox.tsx:184
 #: src/components/admin/CourseMapEditor.tsx:152
@@ -5301,12 +5351,16 @@ msgstr "Deletion is scheduled. After 3 days the account and its stamps are remov
 msgid "削除したい点をクリックしてください。"
 msgstr "Click a point to delete it."
 
+#: src/app/(admin)/admin/[list]/trash/page.tsx:29
+msgid "削除したものは30日のあいだここに残り、元に戻せます。"
+msgstr "Deleted items stay here for 30 days and can be restored."
+
 #: src/components/admin/UserActions.tsx:127
 #: src/components/admin/WaypointEditor.tsx:100
 msgid "削除しました。"
 msgstr "Deleted."
 
-#: src/components/admin/AdminItemForm.tsx:125
+#: src/components/admin/AdminItemForm.tsx:126
 #: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
@@ -5316,8 +5370,8 @@ msgstr "Deleted."
 msgid "削除しますか？"
 msgstr "Delete this?"
 
-#: src/components/admin/AdminItemForm.tsx:125
-#: src/components/admin/AdminItemForm.tsx:340
+#: src/components/admin/AdminItemForm.tsx:126
+#: src/components/admin/AdminItemForm.tsx:355
 #: src/components/admin/AdminListTable.tsx:166
 #: src/components/admin/CommentInbox.tsx:82
 #: src/components/admin/DuplicateFinder.tsx:32
@@ -5378,7 +5432,7 @@ msgstr "The course before it does not exist yet, so it cannot be created"
 msgid "前の番号の経由地がまだないので、作れません"
 msgstr "The waypoint before it does not exist yet, so it cannot be created"
 
-#: src/app/(public)/blog/[id]/page.tsx:219
+#: src/app/(public)/blog/[id]/page.tsx:220
 msgid "前の記事"
 msgstr "Previous post"
 
@@ -5390,11 +5444,11 @@ msgstr "Previous post"
 msgid "前へ"
 msgstr "Earlier"
 
-#: src/app/(public)/blog/[id]/page.tsx:214
+#: src/app/(public)/blog/[id]/page.tsx:215
 msgid "前後の記事"
 msgstr "Earlier and later posts"
 
-#: src/components/admin/AdminListTable.tsx:243
+#: src/components/admin/AdminListTable.tsx:264
 msgid "加えました。"
 msgstr "Added."
 
@@ -5676,7 +5730,7 @@ msgstr "Type part of a name to search"
 msgid "名前の一部を入力"
 msgstr "Part of the name"
 
-#: src/components/admin/AdminListTable.tsx:260
+#: src/components/admin/AdminListTable.tsx:281
 msgid "名前やことばの一部を入力"
 msgstr "Type part of a name or word"
 
@@ -5726,7 +5780,7 @@ msgstr "Nearby places"
 msgid "周辺の場所（駐車場・自販機・トイレなど）"
 msgstr "Nearby places (parking, vending machines, toilets ...)"
 
-#: src/app/(public)/blog/[id]/page.tsx:200
+#: src/app/(public)/blog/[id]/page.tsx:201
 #: src/components/map/PlacesPanel.tsx:148
 #: src/components/map/PlacesPanel.tsx:149
 #: src/components/map/TrailMap.tsx:648
@@ -5858,7 +5912,7 @@ msgstr "Set location on map"
 msgid "地図で表示"
 msgstr "Show on map"
 
-#: src/app/(public)/blog/[id]/page.tsx:189
+#: src/app/(public)/blog/[id]/page.tsx:190
 #: src/app/(public)/places/[id]/page.tsx:84
 #: src/components/PlaceDialog.tsx:30
 #: src/components/SpotSheet.tsx:83
@@ -6077,6 +6131,7 @@ msgstr "Links places of the directory to this course. They are listed on the cou
 msgid "変える"
 msgstr "Change"
 
+#: src/components/admin/AdminItemForm.tsx:339
 #: src/components/admin/RouteHistory.tsx:48
 msgid "変更の履歴"
 msgstr "Change history"
@@ -6657,7 +6712,7 @@ msgstr "New points will be inserted after point #{chosenNo}. Click it again to d
 msgid "新しい言葉はありませんでした。"
 msgstr "No new words."
 
-#: src/components/admin/AdminListTable.tsx:415
+#: src/components/admin/AdminListTable.tsx:451
 #: src/components/admin/PhotoLibrary.tsx:148
 msgid "新しい順"
 msgstr "Newest first"
@@ -6916,7 +6971,7 @@ msgstr "Appeal from the owner"
 msgid "本人確認に失敗しました。もう一度お試しください。"
 msgstr "Verification failed. Please try again."
 
-#: src/components/admin/AdminItemForm.tsx:316
+#: src/components/admin/AdminItemForm.tsx:317
 #: src/components/admin/BlockEditor.tsx:354
 #: src/components/admin/PageTextEditor.tsx:152
 #: src/components/admin/PageTextEditor.tsx:153
@@ -6935,7 +6990,7 @@ msgstr "List reference materials or official sites verified for this text. Displ
 msgid "本文へ移動"
 msgstr "Skip to main content"
 
-#: src/components/admin/AdminListTable.tsx:336
+#: src/components/admin/AdminListTable.tsx:372
 msgid "条件に合う{title}はありません。"
 msgstr "No {title} match the conditions."
 
@@ -6948,7 +7003,7 @@ msgstr "No courses match."
 msgid "条件に合うラリーがありません。"
 msgstr "No rallies match."
 
-#: src/components/admin/AdminListTable.tsx:274
+#: src/components/admin/AdminListTable.tsx:295
 msgid "条件をやめる"
 msgstr "Clear the conditions"
 
@@ -7070,7 +7125,7 @@ msgstr "Next photo"
 msgid "次の行は、まちがいがあるので取り込みません："
 msgstr "These rows have a mistake and will not be imported:"
 
-#: src/app/(public)/blog/[id]/page.tsx:231
+#: src/app/(public)/blog/[id]/page.tsx:232
 msgid "次の記事"
 msgstr "Next post"
 
@@ -8055,7 +8110,7 @@ msgstr "Waypoint name"
 msgid "経由地間のルートは自動で生成されます。"
 msgstr "Routes between waypoints are generated automatically."
 
-#: src/components/admin/AdminListTable.tsx:284
+#: src/components/admin/AdminListTable.tsx:305
 msgid "絞りこみ"
 msgstr "Filters"
 
@@ -8128,7 +8183,7 @@ msgstr "Line not checked"
 msgid "編集して下書きに戻す"
 msgstr "Edit and return to draft"
 
-#: src/components/admin/AdminItemForm.tsx:302
+#: src/components/admin/AdminItemForm.tsx:303
 msgid "編集する内容"
 msgstr "What to edit"
 
@@ -8582,11 +8637,11 @@ msgstr "View the post"
 msgid "記事一覧"
 msgstr "Posts"
 
-#: src/app/(public)/blog/[id]/page.tsx:260
+#: src/app/(public)/blog/[id]/page.tsx:261
 msgid "記事一覧を見る"
 msgstr "View all posts"
 
-#: src/app/(public)/blog/[id]/page.tsx:167
+#: src/app/(public)/blog/[id]/page.tsx:168
 msgid "記事内のコース・スポット"
 msgstr "Feature in this post"
 
@@ -8648,7 +8703,7 @@ msgstr "See details"
 msgid "詳しく読む"
 msgstr "Read more"
 
-#: src/components/admin/AdminItemForm.tsx:316
+#: src/components/admin/AdminItemForm.tsx:317
 #: src/components/map/MapScreen.tsx:467
 msgid "詳細"
 msgstr "Details"
@@ -8715,6 +8770,7 @@ msgstr "Reading again… {0} of {1} texts"
 msgid "読み込み中"
 msgstr "Loading"
 
+#: src/components/admin/AdminHistory.tsx:64
 #: src/components/admin/one-map/OneMap.tsx:282
 #: src/components/admin/one-map/OneMap.tsx:335
 #: src/components/admin/one-map/OneMapCourseEditor.tsx:42
@@ -8733,6 +8789,10 @@ msgstr "Could not load."
 #: src/app/(admin)/admin/visits/page.tsx:85
 msgid "読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "Could not load. Please reload the page in a moment."
+
+#: src/components/admin/AdminHistory.tsx:65
+msgid "読み込めませんでした。しばらくしてから、開き直してください。"
+msgstr "Could not load. Please open it again in a little while."
 
 #: src/components/admin/BannerOrder.tsx:119
 #: src/components/admin/BlockEditor.tsx:131
@@ -9063,8 +9123,13 @@ msgstr "Choose again"
 msgid "選ぶのをやめる"
 msgstr "Clear the selection"
 
+#. placeholder {0}: ids.length
+#: src/components/admin/AdminListTable.tsx:165
+msgid "選んだ{0}件をゴミ箱に移します。30日のあいだは元に戻せます。"
+msgstr "Move the {0} chosen items to the trash? They can be restored for 30 days."
+
 #. placeholder {0}: ticked.size
-#: src/components/admin/AdminListTable.tsx:313
+#: src/components/admin/AdminListTable.tsx:334
 msgid "選んだ{0}件を削除"
 msgstr "Delete the {0} selected"
 
@@ -9152,7 +9217,7 @@ msgstr "Choose your prefecture"
 msgid "重複しているように見える場所はありません。"
 msgstr "No places look duplicated."
 
-#: src/components/admin/AdminListTable.tsx:322
+#: src/components/admin/AdminListTable.tsx:358
 #: src/components/admin/DuplicateFinder.tsx:49
 msgid "重複している場所をさがす"
 msgstr "Find duplicate places"
@@ -9161,7 +9226,7 @@ msgstr "Find duplicate places"
 msgid "金曜日"
 msgstr "Friday"
 
-#: src/components/admin/AdminListTable.tsx:214
+#: src/components/admin/AdminListTable.tsx:235
 #: src/components/admin/BannerOrder.tsx:112
 #: src/components/admin/BlockEditor.tsx:561
 #: src/components/admin/BlockEditor.tsx:599
