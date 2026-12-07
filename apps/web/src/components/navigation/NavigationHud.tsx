@@ -108,7 +108,7 @@ export function NavigationResume({ routes, onResume }: { routes: readonly MapScr
 }
 
 /** `more` is the sheet's other button: it sits right under this one, above the note, and stands alone when there is nothing to start. */
-export function NavigationStart({ route, more, compact }: { route: MapScreenRoute; more: ReactNode; /** One small button (the map's minimized bar, 2026-12-04): its class, and no note under it. */ compact?: string }) {
+export function NavigationStart({ route, more, compact, onStarted }: { route: MapScreenRoute; more: ReactNode; /** One small button (the map's minimized bar, 2026-12-04): its class, and no note under it. */ compact?: string; /** Called once the navigation has begun (the course page then opens the map). */ onStarted?: () => void }) {
   const { t, i18n } = useLingui();
   const { session, start, voiceByDefault } = useNavigation();
   const [starting, setStarting] = useState(false);
@@ -120,7 +120,7 @@ export function NavigationStart({ route, more, compact }: { route: MapScreenRout
     if (voiceIsOn(voiceByDefault)) say(t`ナビを開始します`, i18n.locale);
     // The compass, also inside the tap: an iPhone shows its permission question only then (Android needs none).
     void askCompass();
-    void beginNavigation(route, start).finally(() => setStarting(false));
+    void beginNavigation(route, start).then((began) => began && onStarted?.()).finally(() => setStarting(false));
   };
   if (compact !== undefined) {
     return (
