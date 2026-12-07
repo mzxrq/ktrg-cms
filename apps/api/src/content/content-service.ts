@@ -563,8 +563,8 @@ export function createContentService(deps: { store: ContentStore; photoHosts?: r
       return (await store.reorderRoutes(actor, ids)) ? ok(true) : bad("validation_failed");
     },
 
-    async deleteRoute(actor: string, id: string): Promise<Result<true>> {
-      const r = await store.deleteRoute(actor, id);
+    async deleteRoute(actor: string, id: string, withPlaces = false): Promise<Result<true>> {
+      const r = await store.deleteRoute(actor, id, withPlaces);
       return r === "ok" ? ok(true) : bad(r === "has_places" ? "route_has_places" : "not_found");
     },
 

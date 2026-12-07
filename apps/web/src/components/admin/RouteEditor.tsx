@@ -89,8 +89,15 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
 
   async function deleteRoute() {
     if (!draft.id || saving) return;
-    if (!(await confirmDialog({ title: t`削除しますか？`, body: t`このコースを削除します。この操作は取り消せません。よろしいですか？`, yes: t`削除する` }))) return;
-    const res = await outcome(api.admin.routes({ id: draft.id }).delete());
+    // A test course (管理者だけに表示) goes with its waypoints; one also on another course moves there (2026-12-07, user).
+    const withPlaces = draft.places.length > 0;
+    const moving = lent.length;
+    const gone = draft.places.length - moving;
+    const body = withPlaces
+      ? t`このコースと経由地${gone}件を削除します。ほかのコースにもある経由地${moving}件は、そのコースに移って下書きに戻ります。テスト中に押したスタンプも削除されます。この操作は取り消せません。よろしいですか？`
+      : t`このコースを削除します。この操作は取り消せません。よろしいですか？`;
+    if (!(await confirmDialog({ title: t`削除しますか？`, body, yes: t`削除する` }))) return;
+    const res = await outcome(api.admin.routes({ id: draft.id }).delete(undefined, { query: { withPlaces: withPlaces ? "true" : "false" } }));
     if (res.ok) router.replace(`/admin/routes`);
     else setMessage({ kind: "error", text: messages[res.key] });
   }
@@ -470,10 +477,10 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
 
           {!isNew ? (
             <div className="flex flex-col gap-2 pb-10">
-              <button type="button" onClick={deleteRoute} disabled={draft.places.length > 0 || saving} className="tap-target w-fit rounded-full border-2 border-danger px-5 text-lg font-bold text-danger disabled:opacity-40">
+              <button type="button" onClick={deleteRoute} disabled={(draft.places.length > 0 && !(saved.adminOnly && draft.adminOnly)) || saving} className="tap-target w-fit rounded-full border-2 border-danger px-5 text-lg font-bold text-danger disabled:opacity-40">
                 {t`このコースを削除`}
               </button>
-              {draft.places.length > 0 ? <p className="text-base text-muted">{t`経由地が残っているコースは削除できません。`}</p> : null}
+              {draft.places.length > 0 && !(saved.adminOnly && draft.adminOnly) ? <p className="text-base text-muted">{t`経由地が残っているコースは削除できません。`}</p> : null}
             </div>
           ) : null}
         </div>
