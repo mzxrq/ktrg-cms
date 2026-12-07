@@ -596,21 +596,18 @@ export const isDirty = (draft: RouteDraft, saved: RouteDraft): boolean => JSON.s
 
 // ---- publish rules ------------------------------------------------------------------------------------------
 
-export type PublishBlocker = "no_coordinates" | "position_not_verified" | "permission_required" | "note_required" | "unsaved";
+export type PublishBlocker = "no_coordinates" | "note_required" | "unsaved";
 
 /**
  * What still stops a place from being published, in the order the API checks it (the API decides in the end).
- * Every place needs the site's permission, with a stamp or without (each has its own page).
+ * Publishing is itself the check of position and permission (2026-12-07, user), so there is no tick for either.
  */
 export function publishBlockers(p: PlaceDraft, dirty = false): PublishBlocker[] {
   const out: PublishBlocker[] = [];
   if (p.id === null || dirty) out.push("unsaved");
   if (p.lat === null || p.lng === null) out.push("no_coordinates");
-  else if (!p.positionVerified || !p.positionSource.trim()) out.push("position_not_verified");
-  // An info-only place (nobody is sent there) needs its note instead of the site's permission; the API checks the same.
-  if (p.status === "info") {
-    if (!p.statusNoteJa.trim()) out.push("note_required");
-  } else if (!p.permissionConfirmed) out.push("permission_required");
+  // An info-only place (nobody is sent there) needs its note; the API checks the same.
+  if (p.status === "info" && !p.statusNoteJa.trim()) out.push("note_required");
   return out;
 }
 
