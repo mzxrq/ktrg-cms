@@ -100,17 +100,17 @@ export function PlaceList({ places, selectedKey, onSelectPlace, onRemovePlace, o
                   className={`${fieldClass} min-w-0 flex-1 basis-40 text-lg font-bold`}
                 />
                 <div className="ml-auto flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                  <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={t`${label}を前へ`} title={t`順番を前へ`} className={iconButton(false)}>
+                  <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={t`${label}を前へ`} data-tip={t`順番を前へ`} className={iconButton(false)}>
                     <ArrowUpIcon size={22} />
                   </button>
-                  <button type="button" disabled={i === places.length - 1} onClick={() => move(i, 1)} aria-label={t`${label}を後ろへ`} title={t`順番を後ろへ`} className={iconButton(false)}>
+                  <button type="button" disabled={i === places.length - 1} onClick={() => move(i, 1)} aria-label={t`${label}を後ろへ`} data-tip={t`順番を後ろへ`} className={iconButton(false)}>
                     <ArrowDownIcon size={22} />
                   </button>
-                  <button type="button" aria-pressed={insertAfter === p.key} onClick={() => onInsertAfter(p.key)} aria-label={t`${label}の次に経由地を追加`} title={t`地図をクリックして、この経由地の次に新しい経由地を追加します`} className={iconButton(insertAfter === p.key)}>
+                  <button type="button" aria-pressed={insertAfter === p.key} onClick={() => onInsertAfter(p.key)} aria-label={t`${label}の次に経由地を追加`} data-tip={t`地図をクリックして、この経由地の次に新しい経由地を追加します`} className={iconButton(insertAfter === p.key)}>
                     <PlusIcon />
                   </button>
                   {p.lat === null ? (
-                    <button type="button" aria-pressed={locating === p.key} onClick={() => onLocate(p.key)} aria-label={t`${label}の位置を地図で設定`} title={locating === p.key ? t`地図をクリックして位置を設定してください（もう一度押すとキャンセル）` : t`地図で位置を設定`} className={iconButton(locating === p.key)}>
+                    <button type="button" aria-pressed={locating === p.key} onClick={() => onLocate(p.key)} aria-label={t`${label}の位置を地図で設定`} data-tip={locating === p.key ? t`地図をクリックして位置を設定してください（もう一度押すとキャンセル）` : t`地図で位置を設定`} className={iconButton(locating === p.key)}>
                       <PinIcon />
                     </button>
                   ) : null}
@@ -215,7 +215,7 @@ export function PlaceList({ places, selectedKey, onSelectPlace, onRemovePlace, o
                     {t`ルートを描画`}
                   </button>
                   {i === back.legs.length - 1 ? (
-                    <button type="button" onClick={back.onRemoveLast} aria-label={t`末尾の戻りルートを削除`} title={t`末尾の戻りルートを削除`} className={`${iconButton(false)} text-danger`}>
+                    <button type="button" onClick={back.onRemoveLast} aria-label={t`末尾の戻りルートを削除`} data-tip={t`末尾の戻りルートを削除`} className={`${iconButton(false)} text-danger`}>
                       <TrashIcon />
                     </button>
                   ) : null}

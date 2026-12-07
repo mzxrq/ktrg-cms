@@ -40,7 +40,8 @@ export interface ListReadStore<R extends ListRow> {
 
 /** Storage for a list an admin can also write. */
 export interface ListStore<R extends ListRow, F> extends ListReadStore<R> {
-  create(actor: string, fields: F): Promise<R>;
+  /** `id`: bring a row back under its own id (a restore from the trash); left out, a new one. */
+  create(actor: string, fields: F, id?: string): Promise<R>;
   update(actor: string, id: string, expected: Date, changes: Partial<F>): Promise<R | "conflict" | null>;
   remove(actor: string, id: string): Promise<boolean>;
 }
@@ -121,6 +122,11 @@ export interface ListUi {
    * row's field (a place opens in its route's editor: "routes/{routeId}").
    */
   linkTo?: string;
+  /**
+   * Keep a copy before each change and of each deleted row: 履歴 (restore an earlier version) and ゴミ箱 (restore a deleted
+   * row) for this list (2026-12-07, user). Content lists only: never one holding personal data (accounts, stamps, comments).
+   */
+  history?: boolean;
 }
 
 /** One list as GET /admin/lists describes it to the web app. */

@@ -6,6 +6,7 @@ import { goalFromText, type Goals } from "@/lib/admin/dashboard";
 import { Field, inputClass } from "./fields";
 import { showToast } from "@/lib/admin/toast";
 import { useUnsavedGuard } from "./useUnsavedGuard";
+import { AdminSaveBar } from "./AdminSaveBar";
 
 const KEYS = ["visits", "stamps", "signups", "completions"] as const;
 
@@ -15,7 +16,8 @@ export function GoalsForm({ initial }: { initial: Goals }) {
   const [text, setText] = useState<Record<(typeof KEYS)[number], string>>({ visits: String(initial.visits ?? ""), stamps: String(initial.stamps ?? ""), signups: String(initial.signups ?? ""), completions: String(initial.completions ?? "") });
   const [saving, setSaving] = useState(false);
   const [savedText, setSavedText] = useState(text);
-  useUnsavedGuard(JSON.stringify(text) !== JSON.stringify(savedText));
+  const dirty = JSON.stringify(text) !== JSON.stringify(savedText);
+  useUnsavedGuard(dirty);
   const labels = { visits: t`アクセス数`, stamps: t`スタンプ数`, signups: t`登録した人`, completions: t`ラリーを達成した人・回数` };
 
   async function save() {
@@ -48,11 +50,7 @@ export function GoalsForm({ initial }: { initial: Goals }) {
           </Field>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={saving} className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-50">
-          {t`目標を保存`}
-        </button>
-      </div>
+      <AdminSaveBar dirty={dirty} canSave busy={saving} onSave={() => void save()} onDiscard={() => setText(savedText)} saveLabel={t`目標を保存`} />
     </form>
   );
 }

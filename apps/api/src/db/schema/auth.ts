@@ -51,7 +51,7 @@ export const users = pgTable(
     // the sequence user_public_id_seq, which migration 0006 creates; keep the expression in step with publicIdFor.
     publicId: text("public_id")
       .notNull()
-      .default(sql`lpad(((nextval('user_public_id_seq') * 48271) % 99999989)::text, 8, '0')`),
+      .default(sql`(9999999 + nextval('user_public_id_seq'))::text`),
     // Null for an account made with a passkey alone. Stored lowercase by the app;
     // the unique index below also enforces it (Postgres allows many nulls).
     email: text("email"),

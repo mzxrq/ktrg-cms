@@ -1,3 +1,4 @@
+import { createMemorySnapshotStore, type SnapshotStore } from "./snapshots/snapshot-store";
 import type { AuditWriter } from "./audit/audit-log";
 import { createOtpService, type OtpStore } from "./auth/otp-service";
 import { createPasskeyService, type PasskeyConfig, type PasskeyStore } from "./auth/passkey-service";
@@ -54,7 +55,7 @@ import type { PhotoDetailsStore } from "./uploads/photo-details";
 import type { FileStorage } from "./uploads/upload-storage";
 
 /** Everything the routes use. */
-export type Services = AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & DashboardServices & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
+export type Services = { snapshots: SnapshotStore } & AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & DashboardServices & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
 
 /** What the services are built from: the storage (database or in-memory) and the outside world. */
 export interface ServiceDeps {
@@ -85,6 +86,8 @@ export interface ServiceDeps {
     auditList: ListReadStore<AuditListRow>;
     placeList: ListReadStore<PlaceListRow>;
     userList: UserListStore;
+    /** Version history and trash of the content lists; built in memory when left out (tests). */
+    snapshots?: SnapshotStore;
   };
   audit: AuditWriter;
   /** Sends login codes and the passkey / deletion alerts. */
@@ -177,6 +180,7 @@ export function createServices(deps: ServiceDeps): Services {
     auditList: createListReader({ store: stores.auditList }),
     placeList: createListReader({ store: stores.placeList }),
     userList: createUserListService({ store: stores.userList, mailer, now }),
+    snapshots: stores.snapshots ?? createMemorySnapshotStore(now),
     // Admin photo uploads.
     uploads: createUploadService({ ...deps.uploads }),
     photoDetails: stores.photoDetails,

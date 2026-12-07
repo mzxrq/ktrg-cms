@@ -4,6 +4,7 @@ import { versionFrom, withVersion } from "@/lib/admin/setting-version";
 import { useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { useUnsavedGuard } from "./useUnsavedGuard";
+import { AdminSaveBar } from "./AdminSaveBar";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import { errorKeyFromApi, isServerCode } from "@/lib/api-error";
 import { confirmDialog } from "@/components/ConfirmDialog";
@@ -69,12 +70,7 @@ export function HomeSectionsForm({ initial, version: readVersion }: { initial: {
           </span>
         </label>
       </details>
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="button" disabled={busy || !dirty} onClick={save} className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-50">
-          {busy ? t`保存しています…` : t`保存する`}
-        </button>
-        {dirty ? <span className="text-base text-muted">{t`まだ保存していません。`}</span> : null}
-      </div>
+      <AdminSaveBar dirty={dirty} canSave busy={busy} inPlace onSave={() => void save()} onDiscard={() => setS(saved)} />
     </section>
   );
 }

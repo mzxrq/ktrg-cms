@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusStrip } from "./StatusStrip";
 import { useRef, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { usePointKindNames } from "@/components/PointKindName";
@@ -103,6 +104,42 @@ export function PlacePanel(p: PlacePanelProps) {
 
       {p.selected ? (
         <div className="flex flex-col gap-6 border-t border-line p-4">
+          {/* Where it stands, what still stops it (each a jump to its field), and the one action: before the form. */}
+          <StatusStrip
+            published={place.published}
+            action={
+              place.published ? (
+                <button type="button" disabled={p.busy} onClick={p.onUnpublish} className="tap-target rounded-full border border-line px-4 text-base font-bold disabled:opacity-40">
+                  {t`非公開にする`}
+                </button>
+              ) : (
+                <button type="button" disabled={p.busy || blockers.length > 0} onClick={p.onPublish} className="tap-target rounded-full bg-create px-5 text-base font-bold text-on-create disabled:opacity-40">
+                  {t`公開する`}
+                </button>
+              )
+            }
+          >
+            {place.published ? (
+              <p>{t`この経由地は公開されています。`}</p>
+            ) : blockers.length > 0 ? (
+              <ul className="flex flex-col gap-1">
+                {blockers.map((b) => {
+                  const target = blockerField[b];
+                  return (
+                    <li key={b}>
+                      {target ? (
+                        <button type="button" onClick={() => goTo(target)} className="text-left font-bold text-accent underline underline-offset-4">
+                          {blockerText[b]}
+                        </button>
+                      ) : (
+                        <span className="text-muted">{blockerText[b]}</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+          </StatusStrip>
           <Group title={t`基本情報`} first>
           <MultilingualField id={`${id}-name`} label={t`経由地名`} field="name" ja={place.nameJa} en={place.nameEn} translations={place.translations} onJa={(v) => p.onChange({ nameJa: v })} onEn={(v) => p.onChange({ nameEn: v })} onTranslations={(v) => p.onChange({ translations: v })} required invalid={p.invalidName} />
           <Field label={t`ふりがな（読み）`} >
@@ -263,38 +300,6 @@ export function PlacePanel(p: PlacePanelProps) {
               </button>
               {!p.canSave ? <p className="text-base text-muted">{t`先にコースを保存してください。`}</p> : place.published && p.dirty ? <p className="text-base text-muted">{t`保存するとこの経由地は下書きに戻ります。`}</p> : null}
             </div>
-            {place.published ? (
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="text-lg font-bold">{t`この経由地は公開されています。`}</p>
-                <button type="button" disabled={p.busy} onClick={p.onUnpublish} className="tap-target rounded-full border border-line px-5 text-lg font-bold disabled:opacity-40">
-                  {t`非公開にする`}
-                </button>
-              </div>
-            ) : (
-              <>
-                <button type="button" disabled={p.busy || blockers.length > 0} onClick={p.onPublish} className="tap-target w-fit rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-40">
-                  {t`公開する`}
-                </button>
-                {blockers.length > 0 ? (
-                  <ul className="list-disc pl-6 text-base text-muted">
-                    {blockers.map((b) => {
-                      const target = blockerField[b];
-                      return (
-                        <li key={b}>
-                          {target ? (
-                            <button type="button" onClick={() => goTo(target)} className="tap-target text-left font-bold text-accent underline underline-offset-4">
-                              {blockerText[b]}
-                            </button>
-                          ) : (
-                            blockerText[b]
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : null}
-              </>
-            )}
           </div>
 
           <div className="flex flex-wrap gap-2">

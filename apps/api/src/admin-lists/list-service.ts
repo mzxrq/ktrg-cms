@@ -108,11 +108,11 @@ export function createListService<R extends ListRow, F>(deps: { store: ListStore
   return {
     ...createListReader(deps),
 
-    async create(actor: string, input: F): Promise<Result<R>> {
+    async create(actor: string, input: F, opts: { id?: string } = {}): Promise<Result<R>> {
       const checked = await rules(input, "create");
       if (!checked.ok) return checked;
       if (await danglingRelation(checked.value as Record<string, unknown>)) return bad("validation_failed");
-      const row = await store.create(actor, checked.value as F);
+      const row = await store.create(actor, checked.value as F, opts.id);
       await after({ type: "create", actor, id: row.id, row });
       return ok(row);
     },

@@ -56,6 +56,7 @@ export const tagList: ListDef<"tags", typeof TAG_FIELDS, TagRow, TagServices> = 
   service: (s) => s.tags,
   ops: { create: true, edit: true, delete: true },
   ui: {
+    history: true,
     title: { ja: "タグ", en: "Tags" },
     intro: {
       ja: "ブログの記事につけるタグです（イベント、季節、歴史など）。記事の「詳細」で選びます。訪れる人は、タグからその記事の一覧を見られます。",

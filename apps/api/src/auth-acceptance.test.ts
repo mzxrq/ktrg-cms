@@ -483,9 +483,9 @@ describe("user B cannot touch user A", () => {
 
     for (const key of routes) {
       const [method, path] = key.split(" ") as [string, string];
-      const url = path.replace("/api/v1", "").replace(":id", crypto.randomUUID()).replace(":spotId", crypto.randomUUID()).replace(":key", "faq").replace(":provider", "google");
+      const url = path.replace("/api/v1", "").replace(":id", crypto.randomUUID()).replace(":sid", crypto.randomUUID()).replace(":spotId", crypto.randomUUID()).replace(":key", "faq").replace(":provider", "google");
       for (const cookie of [undefined, "session=made-up-token"]) {
-        const res = await s.call(method, url, { cookie, body: BODIES[key]?.() });
+        const res = await s.call(method, url, { cookie, body: BODIES[key]?.() ?? (key.includes("/versions/") ? { updatedAt: new Date().toISOString() } : undefined) });
         expect({ key, status: res.status, body: await res.json() }).toEqual({ key, status: 401, body: UNAUTHENTICATED });
       }
     }

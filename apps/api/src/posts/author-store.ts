@@ -12,9 +12,9 @@ export function createDrizzleAuthorStore(db: Db): AuthorStore {
       const [row] = await db.select().from(blogAuthors).where(eq(blogAuthors.id, id)).limit(1);
       return row ?? null;
     },
-    async create(actor, fields) {
+    async create(actor, fields, id) {
       return db.transaction(async (tx) => {
-        const [made] = await tx.insert(blogAuthors).values(fields).returning();
+        const [made] = await tx.insert(blogAuthors).values({ ...fields, ...(id ? { id } : {}) }).returning();
         await writeAudit(tx, { actorUserId: actor, action: AUTHOR_AUDIT.create, targetId: made!.id });
         return made!;
       });

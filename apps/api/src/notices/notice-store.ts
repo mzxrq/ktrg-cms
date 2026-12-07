@@ -72,10 +72,10 @@ export function createDrizzleNoticeStore(db: Db): NoticeStore {
       return row ? (await withTexts(db, [row]))[0]! : null;
     },
 
-    async create(actor, fields) {
+    async create(actor, fields, id) {
       const { rest, texts } = splitTexts(NOTICE_TEXT, fields);
       return db.transaction(async (tx) => {
-        const [made] = await tx.insert(trailNotices).values(rest).returning();
+        const [made] = await tx.insert(trailNotices).values({ ...rest, ...(id ? { id } : {}) }).returning();
         await saveTexts(tx, made!.id, texts);
         await writeAudit(tx, { actorUserId: actor, action: NOTICE_AUDIT.create, targetId: made!.id });
         return (await withTexts(tx, [made!]))[0]!;

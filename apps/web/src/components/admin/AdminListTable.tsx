@@ -162,7 +162,7 @@ export function AdminListTable({
   async function removeRows(ids: string[]) {
     if (busy || ids.length === 0) return;
     const one = ids.length === 1 ? items.find((i) => i.id === ids[0]) : undefined;
-    const ask = one ? (config.deleteWarning ? pick(config.deleteWarning, locale) : t`「${name(one)}」を削除します。元に戻せません。よろしいですか？`) : t`選んだ${ids.length}件を削除します。元に戻せません。よろしいですか？`;
+    const ask = one ? (config.deleteWarning ? pick(config.deleteWarning, locale) : t`「${name(one)}」を削除します。元に戻せません。よろしいですか？`) : config.history ? t`選んだ${ids.length}件をゴミ箱に移します。30日のあいだは元に戻せます。` : t`選んだ${ids.length}件を削除します。元に戻せません。よろしいですか？`;
     if (!(await confirmDialog({ title: t`削除しますか？`, body: ask, yes: t`削除する` }))) return;
     setBusy(true);
     setError(null);
@@ -179,7 +179,28 @@ export function AdminListTable({
     if (failure) setError(gone.size > 0 ? t`${gone.size}件を削除しました。残りは削除できませんでした：${failure}` : failure);
   }
 
+  /** Publish or unpublish the ticked rows one by one, each against the save time on the page (2026-12-07). */
+  async function publishRows(ids: string[], published: boolean) {
+    if (busy || ids.length === 0) return;
+    setBusy(true);
+    setError(null);
+    let done = 0;
+    let failure: string | null = null;
+    for (const id of ids) {
+      const row = items.find((i) => i.id === id);
+      if (!row || row.published === published) continue;
+      const res = await listRequest("PATCH", `${config.key}/${id}`, { updatedAt: row.updatedAt, published });
+      if (res.ok) done++;
+      else failure = messages[res.key];
+    }
+    setBusy(false);
+    setTicked(new Set());
+    if (done > 0) await goTo(page);
+    if (failure) setError(done > 0 ? t`${done}件を変えました。残りは変えられませんでした：${failure}` : failure);
+  }
+
   const canDelete = config.ops.delete;
+  const canPublish = config.ops.edit && config.fields.some((f) => f.name === "published" && f.kind === "boolean");
   const allTicked = items.length > 0 && items.every((i) => ticked.has(i.id));
   const tickAll = () => setTicked(allTicked ? new Set() : new Set(items.map((i) => i.id)));
   const toggle = (id: string) =>
@@ -312,6 +333,21 @@ export function AdminListTable({
           <button type="button" disabled={busy} onClick={() => void removeRows([...ticked])} className="tap-target rounded-full border-2 border-danger px-4 text-base font-bold text-danger disabled:opacity-50">
             {t`選んだ${ticked.size}件を削除`}
           </button>
+        ) : null}
+        {canPublish && ticked.size > 0 ? (
+          <>
+            <button type="button" disabled={busy} onClick={() => void publishRows([...ticked], true)} className="tap-target rounded-full bg-create px-4 text-base font-bold text-on-create disabled:opacity-50">
+              {t`公開する`}
+            </button>
+            <button type="button" disabled={busy} onClick={() => void publishRows([...ticked], false)} className="tap-target rounded-full border border-line px-4 text-base font-bold disabled:opacity-50">
+              {t`公開をやめる`}
+            </button>
+          </>
+        ) : null}
+        {config.history ? (
+          <Link href={`/admin/${config.key}/trash`} className="ml-auto text-base font-bold underline">
+            {t`ゴミ箱`}
+          </Link>
         ) : null}
         {config.key === "directory" ? (
           <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-2">

@@ -67,12 +67,17 @@ export function builtInPages(): Record<PageKey, PageText> {
 
 /** A published page made in the admin (/p/<slug>), or null. */
 export async function customPage(slug: string): Promise<CustomPage | null> {
+  return (await customPageLookup(slug)).page;
+}
+
+/** A page by its address, or, for an address it had before, its address now (`movedTo`, 2026-12-07). */
+export async function customPageLookup(slug: string): Promise<{ page: CustomPage | null; movedTo: string | null }> {
   try {
     const res = await fetch(`${process.env.API_ORIGIN ?? "http://localhost:3001"}/api/v1/site-pages/${encodeURIComponent(slug)}`, { next: { revalidate: 15 }, signal: AbortSignal.timeout(3000) });
-    const json = await readJson<{ ok?: unknown; page?: CustomPage | null }>(res);
-    return res.ok && json?.ok === true ? (json.page ?? null) : null;
+    const json = await readJson<{ ok?: unknown; page?: CustomPage | null; movedTo?: string | null }>(res);
+    return res.ok && json?.ok === true ? { page: json.page ?? null, movedTo: json.movedTo ?? null } : { page: null, movedTo: null };
   } catch {
-    return null;
+    return { page: null, movedTo: null };
   }
 }
 

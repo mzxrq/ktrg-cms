@@ -12,9 +12,9 @@ export function createDrizzleTagStore(db: Db): TagStore {
       const [row] = await db.select().from(blogTags).where(eq(blogTags.id, id)).limit(1);
       return row ?? null;
     },
-    async create(actor, fields) {
+    async create(actor, fields, id) {
       return db.transaction(async (tx) => {
-        const [made] = await tx.insert(blogTags).values(fields).returning();
+        const [made] = await tx.insert(blogTags).values({ ...fields, ...(id ? { id } : {}) }).returning();
         await writeAudit(tx, { actorUserId: actor, action: TAG_AUDIT.create, targetId: made!.id });
         return made!;
       });

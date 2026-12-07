@@ -1,3 +1,4 @@
+import type { SeoFields } from "./seo";
 import { helpContent, type Help } from "./help-content";
 import { parsePageBody, type PageDoc, type PageText } from "./page-text";
 import { privacyPolicy, type Policy } from "./privacy-content";
@@ -47,7 +48,7 @@ export function termsWith(mine: OwnText): Terms {
   return { title: t.title, updated: t.updated, lead: t.lead, intro: [t.intro], sections: t.sections, builtIn: true };
 }
 
-export interface CustomPage {
+export interface CustomPage extends SeoFields {
   slug: string;
   titleJa: string;
   titleEn: string | null;

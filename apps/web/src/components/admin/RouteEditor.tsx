@@ -13,7 +13,8 @@ import { walkedStats, type TextField, type RouteDraft, stampFromChoices } from "
 import { RubyEditor } from "./RubyEditor";
 import { draftProblems, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
 import { useRouteDraft } from "./useRouteDraft";
-import { CourseMapEditor, PublishedEditGuard, RestoreOffer, SaveButton, SaveState, useConfirmRemoval } from "./CourseMapEditor";
+import { CourseMapEditor, PublishedEditGuard, RestoreOffer, SaveState, useConfirmRemoval } from "./CourseMapEditor";
+import { AdminSaveBar } from "./AdminSaveBar";
 import type { AdminSharedSpot } from "@/lib/admin/types";
 import { adminTab, adminTabRow, Check, Field, inputClass, MultilingualField, NumberInput, Section, TextInput } from "./fields";
 import { LivePreview } from "./LivePreview";
@@ -150,7 +151,6 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
         <p className="order-last min-w-0 basis-full text-base text-muted lg:order-none lg:basis-auto lg:flex-none" aria-live="polite">
           <SaveState d={d} locale={locale} isNew={isNew} />
         </p>
-        <SaveButton d={d} />
         {/* The tabs stay in the bar, so another part of the course is one click away however far down the page is. */}
         <div className="order-last flex min-w-0 basis-full items-center gap-3">
           <nav aria-label={t`編集タブ`} className={`${adminTabRow} min-w-0 flex-1`} role="tablist">
@@ -384,8 +384,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                   </p>
                 ) : (
                   // The list stays in view on the left (drag to reorder, click to choose); the chosen waypoint's form beside it.
-                  <div className="grid gap-4 xl:grid-cols-[17rem_minmax(0,1fr)]">
-                    <div className="min-w-0 xl:sticky xl:top-[calc(var(--head)+1rem)] xl:max-h-[calc(100dvh-var(--head)-2rem)] xl:self-start xl:overflow-y-auto [overflow-anchor:none]">
+                  <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
+                    <div className="min-w-0 rounded-lg border border-line bg-lift p-2 lg:sticky lg:top-[calc(var(--head)+1rem)] lg:max-h-[calc(100dvh-var(--head)-2rem)] lg:self-start lg:overflow-y-auto [overflow-anchor:none]">
                       <PlaceOrderList
                         places={draft.places}
                         selectedKey={current?.key ?? null}
@@ -492,6 +492,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
           </div>
         </div>
       </div>
+      {/* The course's one save: rises at the foot while there are unsaved changes (also Ctrl+S / ⌘S). */}
+      <AdminSaveBar dirty={d.dirty} canSave={d.busyKey === null} busy={d.saving} onSave={() => void d.save()} onDiscard={isNew ? undefined : () => dispatch({ type: "loaded", draft: saved })} />
     </div>
   );
 }

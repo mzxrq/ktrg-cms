@@ -65,6 +65,7 @@ export const authorList: ListDef<"authors", typeof AUTHOR_FIELDS, AuthorRow, Aut
   service: (s) => s.authors,
   ops: { create: true, edit: true, delete: true },
   ui: {
+    history: true,
     title: { ja: "書き手", en: "Writers" },
     intro: {
       ja: "ブログの「書いた人」に選べる人です（ゲストの書き手、取材班、キャラクターなど）。名前と写真を入れます。自分の名前で書くときは、ここに入れなくてかまいません（ログイン中のアカウントのプロフィールが使われます）。",

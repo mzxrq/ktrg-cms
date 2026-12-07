@@ -62,6 +62,7 @@ const WHOLE: Partial<Record<AuditAction, Label>> = {
   "rally.members.update": { ja: "ラリーの中身を変更", en: "Rally contents changed" },
   "rally.kind.change": { ja: "ラリーの種類を変更", en: "Rally kind changed" },
   "user.role.change": { ja: "権限を変更", en: "Permission changed" },
+  "site.backup": { ja: "サイトの内容を書き出した", en: "Site content downloaded" },
   "user.restrict": { ja: "アカウントを制限", en: "Account restricted" },
   "user.restriction_lift": { ja: "アカウントの制限を解除", en: "Account restriction lifted" },
   "user.deletion_request_by_admin": { ja: "アカウントの削除を決めた（管理者）", en: "Account deletion set (by an admin)" },

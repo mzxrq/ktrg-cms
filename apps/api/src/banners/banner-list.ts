@@ -108,6 +108,7 @@ export const bannerList: ListDef<"banners", typeof BANNER_FIELDS, BannerRow, Ban
   service: (s) => s.banners,
   ops: { create: true, edit: true, delete: true },
   ui: {
+    history: true,
     title: { ja: "バナー", en: "Banners" },
     intro: {
       ja: "ホームの上に流れる写真です。使ってよい写真だけを載せてください（横長、約1600×1000）。上から順に表示します。矢印で順番を変えられます。",

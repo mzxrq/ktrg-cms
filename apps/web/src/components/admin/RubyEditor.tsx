@@ -46,7 +46,7 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
               <span className="inline-flex items-center gap-1">
                 <input id={`ruby-${i}`} type="text" value={parts[i]!.reading ?? ""} onChange={(e) => patch(i, e.target.value)} maxLength={40} placeholder={t`よみ`} lang="ja" size={Math.max(4, [...parts[i]!.text].length * 3)} className={box} />
                 {[...parts[i]!.text].length > 1 ? (
-                  <button type="button" onClick={() => split(i)} className={link} aria-label={t`1文字ずつ、別の読みを入れます`} title={t`1文字ずつ、別の読みを入れます`}>
+                  <button type="button" onClick={() => split(i)} className={link} aria-label={t`1文字ずつ、別の読みを入れます`} data-tip={t`1文字ずつ、別の読みを入れます`}>
                     <ScissorsIcon />
                   </button>
                 ) : null}
@@ -56,7 +56,7 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
             ),
           (i) =>
             joinable(i) ? (
-              <button type="button" onClick={() => join(i)} className={link} aria-label={t`となりの漢字と、ひとつの読みにします`} title={t`となりの漢字と、ひとつの読みにします`}>
+              <button type="button" onClick={() => join(i)} className={link} aria-label={t`となりの漢字と、ひとつの読みにします`} data-tip={t`となりの漢字と、ひとつの読みにします`}>
                 <LinkIcon />
               </button>
             ) : null,

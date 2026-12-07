@@ -40,8 +40,17 @@ export const POST_FIELDS = {
   spotId: t.Union([t.String({ format: "uuid" }), t.Null()]),
   /** The writer picked for the post (see author-list.ts), or none: the byline is then the account that made it. */
   authorId: t.Union([t.String({ format: "uuid" }), t.Null()]),
+  /** What search engines and shared links show (2026-12-07, user); empty = the title and the start of the text. */
+  seoTitleJa: t.Optional(nullable(120)),
+  seoTitleEn: t.Optional(nullable(120)),
+  seoDescriptionJa: t.Optional(nullable(300)),
+  seoDescriptionEn: t.Optional(nullable(300)),
+  /** The picture a shared link shows; empty = the photo at the top. */
+  shareImageUrl: t.Optional(nullable(500)),
+  /** YYYY-MM-DD, Japan time: from this day visitors no longer see it; empty = no end. */
+  unpublishOn: t.Optional(t.Union([t.String({ format: "date" }), t.Null()])),
   /** The other content languages (admin entry; visitors see ja / en). */
-  translations: t.Optional(translationsSchema({ title: 200, body: 20000, authorName: 100 })),
+  translations: t.Optional(translationsSchema({ title: 200, body: 20000, authorName: 100, seoTitle: 120, seoDescription: 300 })),
   /** YYYY-MM-DD, Japan time: the day the post is dated and from which visitors see it. */
   publishedOn: t.String({ format: "date" }),
   /** A blog post, or a page at /p/<slug> (not in the blog, no comments). Left out = a post. */
@@ -64,6 +73,8 @@ export interface PostStore extends ListStore<PostRow, PostFields> {
   listPublic(today: string, tagId?: string, offset?: number, limit?: number): Promise<PostRow[]>;
   /** One post, only if a visitor may read it on `today`. */
   getPublic(id: string, today: string): Promise<PostRow | null>;
+  /** The page an old address now leads to (its address today), or null. */
+  redirectFor(oldSlug: string): Promise<string | null>;
   /** The page or post holding an address, whatever its state (an address is used once). */
   findBySlug(slug: string): Promise<PostRow | null>;
   /** Published pages dated `today` or earlier, oldest first; and one of them by its address. */
@@ -77,8 +88,8 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const POST_AUDIT = { create: "post.create", update: "post.update", delete: "post.delete" } as const;
 
 const REQUIRED = ["titleJa", "bodyJa"] as const;
-const OPTIONAL = ["titleEn", "bodyEn", "authorNameJa", "authorNameEn", "coverCredit"] as const;
-const PHOTOS = ["coverPhotoUrl", "authorPhotoUrl"] as const;
+const OPTIONAL = ["titleEn", "bodyEn", "authorNameJa", "authorNameEn", "coverCredit", "seoTitleJa", "seoTitleEn", "seoDescriptionJa", "seoDescriptionEn"] as const;
+const PHOTOS = ["coverPhotoUrl", "authorPhotoUrl", "shareImageUrl"] as const;
 
 /**
  * The Japanese title and body are required (not just spaces), blank English and blank optional text are cleared,
@@ -111,6 +122,8 @@ export const postRules = (photoHosts: readonly string[] = [], store?: Pick<PostS
   }
   if (out.translations !== undefined) out.translations = cleanTranslations(out.translations);
   if (out.tagIds !== undefined) out.tagIds = [...new Set(out.tagIds)];
+  // It must end after it starts (an edit sends only what changes, so the check runs when both are known).
+  if (out.unpublishOn && out.publishedOn && out.unpublishOn <= out.publishedOn) return bad("validation_failed");
   return ok(out);
 };
 
@@ -138,17 +151,38 @@ export function createPostService(deps: { store: PostStore; photoHosts?: readonl
     publicPost: (id: string) => deps.store.getPublic(id, siteToday(now())),
     publicPages: () => deps.store.listPublicPages(siteToday(now())),
     publicPage: (slug: string) => deps.store.getPublicPage(slug, siteToday(now())),
+    /** Where a page that moved now is (its address today), or null. */
+    pageRedirect: (slug: string) => deps.store.redirectFor(slug),
   };
 }
 
 /** In-memory posts for tests and the dev page; `tags` (a tag store's rows) names the tags on what visitors read. */
 export function createMemoryPostStore(audit: AuditWriter, opts: { now?: () => Date; tags?: ReadonlyMap<string, { id: string; nameJa: string; nameEn: string | null }> } = {}) {
   const list = createMemoryListStore<PostFields>(audit, POST_AUDIT, opts);
-  const readable = (p: PostRow, today: string) => p.published && p.publishedOn <= today;
+  const readable = (p: PostRow, today: string) => p.published && p.publishedOn <= today && (!p.unpublishOn || p.unpublishOn > today);
   const withTags = (p: PostRow): PostRow => ({ ...p, tags: (p.tagIds ?? []).flatMap((id) => { const t = opts.tags?.get(id); return t ? [{ id: t.id, nameJa: t.nameJa, nameEn: t.nameEn }] : []; }) });
   const isPage = (p: PostRow) => p.kind === "page";
+  const redirects = new Map<string, string>(); // old address -> post id
   const store: PostStore = {
     ...list.store,
+    async create(actor, fields, id) {
+      const made = await list.store.create(actor, fields, id);
+      if (made.slug) redirects.delete(made.slug);
+      return made;
+    },
+    async update(actor, id, expected, changes) {
+      const old = list.rows.get(id)?.slug ?? null;
+      const r = await list.store.update(actor, id, expected, changes);
+      if (r && r !== "conflict") {
+        if (r.slug) redirects.delete(r.slug);
+        if (old && old !== r.slug) redirects.set(old, id);
+      }
+      return r;
+    },
+    async redirectFor(oldSlug) {
+      const id = redirects.get(oldSlug);
+      return (id && list.rows.get(id)?.slug) || null;
+    },
     async listPublic(today, tagId, offset = 0, limit = PUBLIC_POSTS_LIMIT) {
       return [...list.rows.values()]
         .filter((p) => readable(p, today) && !isPage(p) && (!tagId || (p.tagIds ?? []).includes(tagId)))
@@ -185,6 +219,7 @@ export const postList: ListDef<"posts", typeof POST_FIELDS, PostRow, PostService
   service: (s) => s.posts,
   ops: { create: true, edit: true, delete: true },
   ui: {
+    history: true,
     title: { ja: "記事とページ", en: "Posts and pages" },
     intro: {
       ja: "ブログの記事と、自分でつくるページです。記事はブログに、ページは「/p/アドレス」に出ます。「公開する」にチェックを入れ、「日付」の日になると、訪れる人に表示されます。",
@@ -234,6 +269,34 @@ export const postList: ListDef<"posts", typeof POST_FIELDS, PostRow, PostService
         side: true,
         label: { ja: "公開する（訪れる人に見せる）", en: "Publish (show to visitors)" },
         inList: { yes: { ja: "公開中", en: "Published" }, no: { ja: "下書き", en: "Draft" } },
+      },
+      {
+        name: "unpublishOn",
+        kind: "date",
+        side: true,
+        label: { ja: "公開を終える日", en: "Stop showing on" },
+        hint: { ja: "この日から、訪れる人には表示されなくなります。空のままなら、ずっと表示されます。", en: "From this day visitors no longer see it. Left empty, it stays." },
+      },
+      {
+        name: "seoTitle",
+        kind: "bilingual",
+        side: true,
+        label: { ja: "検索・共有用のタイトル", en: "Title for search and sharing" },
+        hint: { ja: "検索結果やSNSで共有したときに出るタイトルです。空のままなら見出しが使われます。", en: "Shown in search results and when shared. Left empty, the title is used." },
+      },
+      {
+        name: "seoDescription",
+        kind: "bilingual",
+        side: true,
+        label: { ja: "検索・共有用の説明", en: "Description for search and sharing" },
+        hint: { ja: "検索結果やSNSで出る短い説明です（120文字くらいまで）。空のままなら本文の始めが使われます。", en: "A short line for search results and shares (about 120 characters). Left empty, the start of the text is used." },
+      },
+      {
+        name: "shareImageUrl",
+        kind: "image",
+        side: true,
+        label: { ja: "共有用の画像", en: "Image for sharing" },
+        hint: { ja: "SNSで共有したときに出る画像です。空のままなら上の写真が使われます。", en: "Shown when the link is shared. Left empty, the photo at the top is used." },
       },
       {
         name: "coverPhotoUrl",
@@ -316,7 +379,7 @@ const listOut = (post: PostRow) => {
 };
 
 /** A page as visitors get it at /p/<slug>. */
-const pageOut = (p: PostRow) => ({ slug: p.slug ?? "", titleJa: p.titleJa, titleEn: p.titleEn, bodyJa: p.bodyJa, bodyEn: p.bodyEn });
+const pageOut = (p: PostRow) => ({ slug: p.slug ?? "", titleJa: p.titleJa, titleEn: p.titleEn, bodyJa: p.bodyJa, bodyEn: p.bodyEn, seoTitleJa: p.seoTitleJa ?? null, seoTitleEn: p.seoTitleEn ?? null, seoDescriptionJa: p.seoDescriptionJa ?? null, seoDescriptionEn: p.seoDescriptionEn ?? null, shareImageUrl: p.shareImageUrl ?? p.coverPhotoUrl ?? null });
 
 /** What visitors read, no login: published posts whose day has come, newest first, one post by its id, and the pages. */
 export function publicPostRoutes(getPosts: () => PostService) {
@@ -348,7 +411,9 @@ export function publicPostRoutes(getPosts: () => PostService) {
       async ({ params, set }) => {
         publicCache(set);
         const p = await getPosts().publicPage(params.slug);
-        return { ok: true as const, page: p ? pageOut(p) : null };
+        // An address the page had before: where it is now, so the site can send the visitor there.
+        const movedTo = p ? null : await getPosts().pageRedirect(params.slug);
+        return { ok: true as const, page: p ? pageOut(p) : null, movedTo };
       },
       { params: t.Object({ slug: t.String({ maxLength: 60 }) }) },
     );

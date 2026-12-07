@@ -33,6 +33,11 @@ const palettes: Record<string, Record<string, string>> = {
   darkForced: tokens(block(':root[data-theme="dark"]')),
   lightForced: tokens(block(':root[data-theme="light"]')),
 };
+// The admin screens replace some tokens (html[data-admin], 2026-12-07); the rest are the visitor's.
+palettes.adminLight = { ...palettes.light!, ...tokens(block("html:root[data-admin] {")) };
+palettes.adminDark = { ...palettes.dark!, ...tokens(block('html:root[data-admin][data-theme="dark"]')) };
+// There, muted text may be 4.5:1 (user, 2026-12-07).
+const adminText = new Set(["muted"]);
 
 describe("theme switch", () => {
   test("a forced dark palette equals the automatic dark palette", () => {
@@ -138,8 +143,9 @@ for (const [scheme, colors] of Object.entries(palettes)) {
     };
 
     for (const [foreground, background] of text) {
-      test(`${foreground} on ${background} is at least 7:1`, () => {
-        expect(pair(foreground, background)).toBeGreaterThanOrEqual(7);
+      const least = scheme.startsWith("admin") && adminText.has(foreground) ? 4.5 : 7;
+      test(`${foreground} on ${background} is at least ${least}:1`, () => {
+        expect(pair(foreground, background)).toBeGreaterThanOrEqual(least);
       });
     }
 
@@ -150,8 +156,10 @@ for (const [scheme, colors] of Object.entries(palettes)) {
     }
 
     for (const [foreground, background] of onBrand) {
-      test(`${foreground} on ${background} (large bold label) is at least 3.5:1`, () => {
-        expect(pair(foreground, background)).toBeGreaterThanOrEqual(3.5);
+      // The admin's buttons carry small words on its primary red: 7:1 there.
+      const least = scheme.startsWith("admin") ? 7 : 3.5;
+      test(`${foreground} on ${background} (button label) is at least ${least}:1`, () => {
+        expect(pair(foreground, background)).toBeGreaterThanOrEqual(least);
       });
     }
 

@@ -4,18 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
-import type { ReactNode } from "react";
 import { ChevronDownIcon, ChevronUpIcon, CloseIcon, MenuIcon } from "@/components/admin/admin-icons";
-import { useAdminMenu, type AdminMenuItem } from "./admin-menu";
+import { isActiveItem, useAdminMenu } from "./admin-menu";
 
 // The side menu of the admin area: the frame only. Which screens it lists, in which groups, is the app's choice in
 // admin-menu.tsx (the generic lists come from the API, see lib/admin/lists). On a narrow
 // screen it is a panel that slides over the page from the left (2026-11-18, user: opening it used to push the page down),
 // closed by ✕, a tap beside it, Escape or following a link.
-export function AdminNav({ lists, isAdmin, footer }: { lists: { key: string; title: string }[]; isAdmin: boolean; footer: ReactNode }) {
+export function AdminNav({ lists, isAdmin }: { lists: { key: string; title: string }[]; isAdmin: boolean }) {
   const { t } = useLingui();
   const pathname = usePathname() ?? "";
-  const base = "/admin";
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -53,24 +51,20 @@ export function AdminNav({ lists, isAdmin, footer }: { lists: { key: string; tit
   }, [open]);
 
   const sections = useAdminMenu(lists, isAdmin);
-  // The admin home lights only on itself; the others for everything under them, and under their `alsoUnder`.
-  const isActive = (item: AdminMenuItem) =>
-    item.href === base ? pathname === base : pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.alsoUnder !== undefined && pathname.startsWith(item.alsoUnder));
 
-  // A titled group folds to its title (2026-11-16, user); every group starts open (2026-11-20, user). The rail folded to
-  // icons shows every icon.
+  // A titled group folds to its title (2026-11-16, user); every group starts open (2026-11-20, user).
   const [shut, setShut] = useState<Set<number>>(() => new Set());
   const flip = (i: number) => setShut((now) => (now.has(i) ? new Set([...now].filter((x) => x !== i)) : new Set([...now, i])));
 
   return (
-    <nav aria-label={t`管理メニュー`} className="flex flex-col gap-1">
+    <nav aria-label={t`管理メニュー`} className="flex flex-col gap-1 lg:hidden">
       <button
         ref={menuButton}
         type="button"
         aria-expanded={open}
         aria-controls="admin-menu"
         onClick={() => setOpen(true)}
-        className="tap-target flex w-fit items-center gap-2 rounded-full border border-line px-4 text-lg font-bold lg:hidden"
+        className="tap-target flex w-fit items-center gap-2 rounded-full border border-line px-4 text-lg font-bold"
       >
         <MenuIcon />
         {t`メニュー`}
@@ -82,10 +76,10 @@ export function AdminNav({ lists, isAdmin, footer }: { lists: { key: string; tit
         role={open ? "dialog" : undefined}
         aria-modal={open || undefined}
         aria-label={open ? t`管理メニュー` : undefined}
-        className={`${open ? "fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] overflow-y-auto overscroll-contain bg-paper p-4 shadow-xl" : "hidden"} flex-col gap-1 lg:static lg:z-auto lg:flex lg:w-auto lg:max-w-none lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none`}
+        className={`${open ? "fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] overflow-y-auto overscroll-contain bg-paper p-4 shadow-xl" : "hidden"} flex-col gap-1`}
       >
         {open ? (
-          <div className="mb-2 flex justify-end lg:hidden">
+          <div className="mb-2 flex justify-end">
             <button ref={closeButton} type="button" onClick={() => setOpen(false)} aria-label={t`メニューを閉じる`} className="tap-target inline-flex items-center justify-center rounded-full border border-line text-ink hover:bg-surface">
               <CloseIcon />
             </button>
@@ -99,33 +93,31 @@ export function AdminNav({ lists, isAdmin, footer }: { lists: { key: string; tit
                 aria-expanded={!shut.has(i)}
                 aria-controls={`admin-menu-${i}`}
                 onClick={() => flip(i)}
-                className="tap-target flex items-center justify-between gap-2 whitespace-nowrap rounded-full px-3 text-left text-sm font-bold text-muted hover:bg-surface lg:group-data-[folded=true]:hidden"
+                className="tap-target flex items-center justify-between gap-2 whitespace-nowrap rounded-full px-3 text-left text-sm font-bold text-muted hover:bg-surface"
               >
                 {group.title}
                 {shut.has(i) ? <ChevronDownIcon size={16} /> : <ChevronUpIcon size={16} />}
               </button>
             ) : null}
-            <div id={`admin-menu-${i}`} className={`${shut.has(i) ? "hidden lg:group-data-[folded=true]:flex" : "flex"} flex-col gap-1`}>
+            <div id={`admin-menu-${i}`} className={`${shut.has(i) ? "hidden" : "flex"} flex-col gap-1`}>
             {group.items.map((item) => {
               // 書き手 is part of the blog, so the blog stays lit there; the banners are part of the home page.
-              const active = isActive(item);
+              const active = isActiveItem(pathname, item);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  title={item.label}
-                  className={`tap-target flex items-center gap-3 rounded-full px-4 text-lg font-bold lg:group-data-[folded=true]:justify-center lg:group-data-[folded=true]:rounded-[1.125rem] lg:group-data-[folded=true]:px-0 ${active ? "bg-selected text-on-selected" : "text-ink hover:bg-surface"}`}
+                  className={`tap-target flex items-center gap-3 rounded-full px-4 text-lg font-bold ${active ? "bg-selected text-on-selected" : "text-ink hover:bg-surface"}`}
                 >
                   <span className="shrink-0">{item.icon}</span>
-                  <span className="lg:group-data-[folded=true]:sr-only">{item.label}</span>
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
             </div>
           </div>
         ))}
-        {footer}
       </div>
     </nav>
   );

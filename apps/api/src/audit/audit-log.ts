@@ -104,6 +104,8 @@ export const AUDIT_ACTIONS = {
   "site_page.delete": "site_page",
   /** A site-wide setting was changed (the target is the setting's key, never its value). */
   "site_setting.update": "site_setting",
+  /** An admin downloaded the site's content (2026-12-07). */
+  "site.backup": "site_setting",
   /** An admin revoked a stamp (kept as a record, hidden from progress) or took the revoke back. */
   "stamp.revoke": "stamp",
   "stamp.restore": "stamp",

@@ -330,7 +330,7 @@ export function Check({ id, checked, onChange, children, disabled, required = fa
 export function Section({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
   return (
     <section id={id} className="flex flex-col gap-4 rounded-2xl bg-surface p-4 sm:p-5">
-      <h2 className="text-xl font-bold text-accent">{title}</h2>
+      <h2 className="text-xl font-bold text-ink">{title}</h2>
       {children}
     </section>
   );
