@@ -152,7 +152,8 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
   // A container (and so two columns from @4xl) on a desktop only: a tablet page is full width now and reads like a phone
   // (2026-11-19: at 896 px the split opened early and the map column pushed the page sideways).
   return (
-    <div className={`wide:@container flex flex-col gap-6 ${actions ? "pb-20 @4xl:pb-0" : ""}`}>
+    // Room at the end only while the action bar is stuck to the bottom (RouteActions marks it data-fixed-bar).
+    <div className="wide:@container flex flex-col gap-6 has-[[data-fixed-bar]]:pb-20 @4xl:has-[[data-fixed-bar]]:pb-0">
       <div className="flex flex-col gap-6 @4xl:grid @4xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @4xl:items-start @4xl:gap-x-6">
         <div className={SIDE}>
           {back ? <div className="order-0 px-4 @4xl:order-none">{back}</div> : null}
