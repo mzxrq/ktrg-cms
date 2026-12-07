@@ -23,14 +23,29 @@ const subscribe = (onChange: () => void) => {
 };
 /** The admin screens are light unless dark was chosen; they never follow the device (2026-11-18, admin only). */
 const readDark = () => document.documentElement.dataset.theme === "dark";
+/** 14 px (compact) unless 16 px was chosen (2026-12-07, user); kept in this browser only. */
+const readComfortable = () => document.documentElement.dataset.admin === "comfortable";
+const ADMIN_DENSITY_KEY = "admin-density"; // the same key as AdminShell's script
+function storedDensity(): "compact" | "comfortable" {
+  try {
+    return window.localStorage.getItem(ADMIN_DENSITY_KEY) === "comfortable" ? "comfortable" : "compact";
+  } catch {
+    return "compact";
+  }
+}
 
-/** Light by default on the admin screens; leaving them hands "auto" back to the visitor pages. */
-export function useAdminLightDefault() {
+/**
+ * The admin look on <html> while an admin screen is open: light by default, and data-admin (the admin palette and density
+ * in globals.css). Leaving hands "auto" and the visitor's look back to the visitor pages. AdminShell sets both before paint.
+ */
+export function useAdminLook() {
   useLayoutEffect(() => {
     const html = document.documentElement;
     if (!html.dataset.theme) html.dataset.theme = "light";
+    if (!html.dataset.admin) html.dataset.admin = storedDensity();
     return () => {
       if (parseTheme(document.cookie) === "auto") delete html.dataset.theme;
+      delete html.dataset.admin;
     };
   }, []);
 }
@@ -80,11 +95,22 @@ export function AdminProfileMenu({ name, avatarUrl = null, role }: { name: strin
   const router = useRouter();
   const id = useId();
   const dark = useSyncExternalStore(subscribe, readDark, () => false);
-  useAdminLightDefault();
+  const comfortable = useSyncExternalStore(subscribe, readComfortable, () => false);
+  useAdminLook();
 
   const setDark = (on: boolean) => {
     document.cookie = themeCookieString(on ? "dark" : "light", window.location.protocol === "https:");
     document.documentElement.dataset.theme = on ? "dark" : "light";
+    window.dispatchEvent(new Event("admin-theme-changed"));
+  };
+  const setComfortable = (on: boolean) => {
+    const value = on ? "comfortable" : "compact";
+    document.documentElement.dataset.admin = value;
+    try {
+      window.localStorage.setItem(ADMIN_DENSITY_KEY, value);
+    } catch {
+      // Not stored: the choice lasts until the page is closed.
+    }
     window.dispatchEvent(new Event("admin-theme-changed"));
   };
   const signOut = async () => {
@@ -99,7 +125,7 @@ export function AdminProfileMenu({ name, avatarUrl = null, role }: { name: strin
 
   return (
     <div className="lg:w-full">
-      <button ref={button} type="button" aria-expanded={open} aria-controls={id} onClick={toggle} className="tap-target flex items-center gap-2 rounded-full border border-line bg-surface px-2 pr-3 text-left hover:bg-line/40 lg:w-full">
+      <button ref={button} type="button" aria-expanded={open} aria-controls={id} onClick={toggle} className="tap-target flex items-center gap-2 rounded-full border border-line bg-surface px-2 pr-3 text-left hover:bg-line/40 lg:w-full lg:group-data-[folded=true]:w-auto lg:group-data-[folded=true]:justify-center lg:group-data-[folded=true]:border-0 lg:group-data-[folded=true]:bg-transparent lg:group-data-[folded=true]:p-0">
         <Avatar src={avatarUrl} name={shown} size={36} />
         <span className="flex min-w-0 flex-1 flex-col leading-tight lg:group-data-[folded=true]:sr-only">
           <span className="truncate text-base font-bold">{shown}</span>
@@ -138,6 +164,13 @@ export function AdminProfileMenu({ name, avatarUrl = null, role }: { name: strin
             <button type="button" aria-pressed={dark} onClick={() => setDark(!dark)} className="inline-flex min-h-12 items-center gap-1.5 rounded-lg border border-line px-3.5 text-base font-bold hover:bg-surface [&>svg]:size-5">
               {dark ? <MoonIcon /> : <SunIcon />}
               {dark ? t`ダーク` : t`ライト`}
+            </button>
+          </div>
+          {/* New words (2026-12-07): waiting for the user's wording. */}
+          <div className="flex items-center justify-between gap-3 px-3 py-1">
+            <span className="text-base">{t`表示の密度`}</span>
+            <button type="button" aria-pressed={comfortable} onClick={() => setComfortable(!comfortable)} className="inline-flex min-h-12 items-center gap-1.5 rounded-lg border border-line px-3.5 text-base font-bold hover:bg-surface">
+              {comfortable ? t`ゆったり` : t`標準`}
             </button>
           </div>
           <div className="mt-2 border-t border-line pt-2">

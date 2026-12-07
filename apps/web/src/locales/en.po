@@ -949,7 +949,7 @@ msgid "アウトドア"
 msgstr "Outdoor"
 
 #: src/app/(public)/sitemap/page.tsx:122
-#: src/components/admin/AdminProfileMenu.tsx:118
+#: src/components/admin/AdminProfileMenu.tsx:144
 #: src/components/SiteHeader.tsx:357
 msgid "アカウント"
 msgstr "Account"
@@ -1021,7 +1021,7 @@ msgid "アクセス数"
 msgstr "Visits"
 
 #: src/app/(admin)/admin/visits/page.tsx:52
-#: src/components/admin/admin-menu.tsx:49
+#: src/components/admin/admin-menu.tsx:57
 msgid "アクセス解析"
 msgstr "Analytics"
 
@@ -1427,7 +1427,7 @@ msgstr "You've reached the stamp limit for guest mode. Sign up to keep collectin
 #: src/app/(public)/blog/[id]/page.tsx:106
 #: src/app/(public)/routes/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:100
-#: src/components/admin/admin-menu.tsx:47
+#: src/components/admin/admin-menu.tsx:55
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:58
@@ -1491,7 +1491,7 @@ msgstr "A rally of courses: complete when every chosen course is finished."
 msgid "コースでつくる"
 msgstr "Make it from courses"
 
-#: src/components/admin/admin-menu.tsx:64
+#: src/components/admin/admin-menu.tsx:72
 msgid "コースとラリー"
 msgstr "Courses and rallies"
 
@@ -2194,7 +2194,7 @@ msgstr "Remove this face or fingerprint login?"
 msgid "コピーしました"
 msgstr "Copied"
 
-#: src/components/admin/admin-menu.tsx:66
+#: src/components/admin/admin-menu.tsx:74
 msgid "コミュニティ"
 msgstr "Community"
 
@@ -2300,11 +2300,11 @@ msgstr "View on site"
 msgid "サイトに反映しますか？"
 msgstr "Publish this to the site?"
 
-#: src/components/admin/AdminProfileMenu.tsx:116
+#: src/components/admin/AdminProfileMenu.tsx:142
 msgid "サイトのトップへ"
 msgstr "Go to the site's home"
 
-#: src/components/admin/admin-menu.tsx:65
+#: src/components/admin/admin-menu.tsx:73
 msgid "サイトの内容"
 msgstr "Site content"
 
@@ -2772,7 +2772,7 @@ msgstr "Other"
 msgid "その他の記事"
 msgstr "More posts"
 
-#: src/components/admin/AdminProfileMenu.tsx:140
+#: src/components/admin/AdminProfileMenu.tsx:166
 #: src/components/ThemeSwitcher.tsx:30
 msgid "ダーク"
 msgstr "Dark"
@@ -2807,7 +2807,7 @@ msgid "たたむ質問"
 msgstr "Folding question"
 
 #: src/app/(admin)/admin/page.tsx:47
-#: src/components/admin/admin-menu.tsx:44
+#: src/components/admin/admin-menu.tsx:52
 msgid "ダッシュボード"
 msgstr "Dashboard"
 
@@ -2882,7 +2882,7 @@ msgstr "Database (stamps, login, app data)"
 msgid "データを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr "Failed to load data. Please wait a moment and reload the page."
 
-#: src/components/admin/AdminProfileMenu.tsx:137
+#: src/components/admin/AdminProfileMenu.tsx:163
 #: src/components/SiteHeader.tsx:437
 msgid "テーマ"
 msgstr "Theme"
@@ -3366,7 +3366,7 @@ msgstr "Profile"
 msgid "プロフィール・スタンプ履歴・ブックマーク・コメントをファイルで保存できます。"
 msgstr "Save a copy of your profile, stamp history, bookmarks, and comments."
 
-#: src/components/admin/AdminProfileMenu.tsx:121
+#: src/components/admin/AdminProfileMenu.tsx:147
 msgid "プロフィール（名前・写真）"
 msgstr "Profile (name and photo)"
 
@@ -3375,7 +3375,7 @@ msgid "プロフィール写真"
 msgstr "Profile photo"
 
 #: src/app/(admin)/admin/pages/page.tsx:30
-#: src/components/admin/admin-menu.tsx:55
+#: src/components/admin/admin-menu.tsx:63
 msgid "ページ"
 msgstr "Pages"
 
@@ -3662,7 +3662,7 @@ msgstr "Main photo"
 msgid "めぐる場所"
 msgstr "Places to visit"
 
-#: src/components/admin/AdminNav.tsx:76
+#: src/components/admin/AdminNav.tsx:70
 #: src/components/SiteHeader.tsx:319
 #: src/components/TabBar.tsx:221
 #: src/components/TabBar.tsx:240
@@ -3678,11 +3678,11 @@ msgstr "Collapse menu"
 msgid "メニューを下にスクロールして、「ホーム画面に追加」をタップします。"
 msgstr "Scroll down the menu and tap \"Add to Home Screen\"."
 
-#: src/components/admin/AdminFrame.tsx:67
+#: src/components/admin/AdminFrame.tsx:73
 msgid "メニューを出す"
 msgstr "Show menu"
 
-#: src/components/admin/AdminNav.tsx:89
+#: src/components/admin/AdminNav.tsx:83
 msgid "メニューを閉じる"
 msgstr "Close menu"
 
@@ -3690,7 +3690,7 @@ msgstr "Close menu"
 msgid "メニューを開く"
 msgstr "Expand menu"
 
-#: src/components/admin/AdminFrame.tsx:67
+#: src/components/admin/AdminFrame.tsx:73
 msgid "メニューを隠す"
 msgstr "Hide menu"
 
@@ -3765,6 +3765,10 @@ msgstr "Slightly left"
 msgid "やり直す"
 msgstr "Redo"
 
+#: src/components/admin/AdminProfileMenu.tsx:173
+msgid "ゆったり"
+msgstr "Comfortable"
+
 #: src/app/(admin)/admin/pages/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:132
 #: src/components/admin/PageTextEditor.tsx:62
@@ -3795,7 +3799,7 @@ msgstr "."
 msgid "ライセンス情報"
 msgstr "Licenses"
 
-#: src/components/admin/AdminProfileMenu.tsx:140
+#: src/components/admin/AdminProfileMenu.tsx:166
 #: src/components/ThemeSwitcher.tsx:30
 msgid "ライト"
 msgstr "Light"
@@ -3804,7 +3808,7 @@ msgstr "Light"
 #: src/app/(public)/rallies/[id]/page.tsx:99
 #: src/app/(public)/rallies/page.tsx:21
 #: src/app/(public)/rallies/page.tsx:37
-#: src/components/admin/admin-menu.tsx:48
+#: src/components/admin/admin-menu.tsx:56
 #: src/components/BookmarkList.tsx:55
 msgid "ラリー"
 msgstr "Rallies"
@@ -4028,7 +4032,7 @@ msgstr "Filled automatically once a route line is drawn."
 msgid "レイヤー"
 msgstr "Layers"
 
-#: src/components/admin/AdminProfileMenu.tsx:146
+#: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
 #: src/components/settings/DeviceList.tsx:77
 #: src/components/SiteHeader.tsx:384
@@ -5801,7 +5805,7 @@ msgid "地名検索サービスに接続できませんでした。しばらく�
 msgstr "Could not reach the place search service. Please try again later."
 
 #: src/app/(admin)/admin/map/page.tsx:26
-#: src/components/admin/admin-menu.tsx:46
+#: src/components/admin/admin-menu.tsx:54
 #: src/components/map/TrailMap.tsx:478
 #: src/components/navigation/NavigationHud.tsx:498
 #: src/components/RouteView.tsx:138
@@ -5882,7 +5886,7 @@ msgid "地図の表示切替"
 msgstr "Map layers"
 
 #: src/app/(admin)/admin/settings/page.tsx:24
-#: src/components/admin/admin-menu.tsx:58
+#: src/components/admin/admin-menu.tsx:66
 #: src/components/admin/SiteSettingsForm.tsx:90
 msgid "地図の見た目"
 msgstr "Map appearance"
@@ -6965,6 +6969,7 @@ msgstr "About"
 msgid "構成文化財"
 msgstr "Constituent cultural properties"
 
+#: src/components/admin/AdminProfileMenu.tsx:173
 #: src/components/admin/map-editor/MapEditor.tsx:1160
 #: src/components/admin/SiteSettingsForm.tsx:43
 #: src/components/map/MapLayersSheet.tsx:40
@@ -7582,7 +7587,7 @@ msgid "直す"
 msgstr "Correct"
 
 #: src/app/(admin)/admin/attention/page.tsx:80
-#: src/components/admin/admin-menu.tsx:50
+#: src/components/admin/admin-menu.tsx:58
 msgid "直すところ"
 msgstr "To fix"
 
@@ -7755,8 +7760,9 @@ msgstr "You can skip this."
 msgid "箇条書き"
 msgstr "Bullet list"
 
-#: src/components/admin/AdminNav.tsx:66
-#: src/components/admin/AdminNav.tsx:84
+#: src/components/admin/AdminNav.tsx:60
+#: src/components/admin/AdminNav.tsx:78
+#: src/components/admin/AdminRail.tsx:36
 msgid "管理メニュー"
 msgstr "Admin menu"
 
@@ -7772,8 +7778,8 @@ msgstr "Only administrators can use the admin area. If you need access, tell an 
 msgid "管理画面を開く"
 msgstr "Open the admin area"
 
-#: src/components/admin/AdminProfileMenu.tsx:95
-#: src/components/admin/AdminProfileMenu.tsx:106
+#: src/components/admin/AdminProfileMenu.tsx:121
+#: src/components/admin/AdminProfileMenu.tsx:132
 msgid "管理者"
 msgstr "Admin"
 
@@ -8125,8 +8131,8 @@ msgstr "Edit actions"
 msgid "編集済み"
 msgstr "Edited"
 
-#: src/components/admin/AdminProfileMenu.tsx:95
-#: src/components/admin/AdminProfileMenu.tsx:106
+#: src/components/admin/AdminProfileMenu.tsx:121
+#: src/components/admin/AdminProfileMenu.tsx:132
 msgid "編集者"
 msgstr "Editor"
 
@@ -8354,7 +8360,7 @@ msgstr "Bulk table view"
 msgid "表示"
 msgstr "View"
 
-#: src/components/admin/AdminProfileMenu.tsx:131
+#: src/components/admin/AdminProfileMenu.tsx:157
 #: src/components/SiteHeader.tsx:432
 msgid "表示・設定"
 msgstr "Display & Settings"
@@ -8378,6 +8384,10 @@ msgstr "Display & Controls"
 #: src/app/(public)/sitemap/page.tsx:73
 msgid "表示のしかた"
 msgstr "View"
+
+#: src/components/admin/AdminProfileMenu.tsx:171
+msgid "表示の密度"
+msgstr "Density"
 
 #: src/components/admin/WaypointTypeFields.tsx:107
 msgid "表示ラベル（日本語）"
@@ -8446,7 +8456,7 @@ msgstr "Nothing found."
 msgid "見どころ"
 msgstr "Point of interest"
 
-#: src/components/admin/AdminProfileMenu.tsx:125
+#: src/components/admin/AdminProfileMenu.tsx:151
 msgid "見やすさの設定"
 msgstr "Display settings"
 
@@ -8503,7 +8513,7 @@ msgstr "Word added. Visitors will see it."
 msgid "言葉を加える"
 msgstr "Add a word"
 
-#: src/components/admin/AdminProfileMenu.tsx:133
+#: src/components/admin/AdminProfileMenu.tsx:159
 #: src/components/LocaleSwitcher.tsx:20
 #: src/components/LocaleSwitcher.tsx:55
 #: src/components/SiteHeader.tsx:444
@@ -8931,7 +8941,7 @@ msgstr "Verified with an unlinked account. Please try again with your linked acc
 msgid "進み具合、次に向かう場所、お知らせをまとめて確認できます。"
 msgstr "See your progress, where to go next and the latest notices in one place."
 
-#: src/components/admin/admin-menu.tsx:67
+#: src/components/admin/admin-menu.tsx:75
 msgid "運営"
 msgstr "Running the site"
 
@@ -9341,7 +9351,7 @@ msgstr "Sign up with face or fingerprint"
 msgid "顔・指紋で登録する"
 msgstr "Continue"
 
-#: src/components/admin/AdminProfileMenu.tsx:129
+#: src/components/admin/AdminProfileMenu.tsx:155
 msgid "顔・指紋のログイン"
 msgstr "Passkeys"
 

@@ -1993,3 +1993,95 @@ body.map-nav-mode .map-layer-pills {
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
+
+/*
+ * The admin screens' own look (2026-12-07, user: Supabase-like, separate from the visitor's paper). AdminShell sets
+ * data-admin on <html> ("compact" 14 px or "comfortable" 16 px), so popups drawn at the end of the page (menus, dialogs,
+ * toasts) take it too. These blocks only replace tokens; every admin screen keeps its classes. Stronger selectors than
+ * :root[data-theme] on purpose. Muted text may be 4.5:1 here (user); contrast.test.ts checks both blocks.
+ */
+html:root[data-admin] {
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+  --color-paper: #fafafa;
+  --color-surface: #f1f1f3;
+  --color-lift: #ffffff;
+  --color-line: #84848c;
+  --color-selected: #18181b;
+  --color-on-selected: #ffffff;
+  --color-brand: #983a30; /* one primary for every button that does something (no green create, 2026-12-07) */
+  --color-on-brand: #ffffff;
+  --color-create: #983a30;
+  --color-on-create: #ffffff;
+}
+
+html:root[data-admin][data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #ededed;
+  --color-muted: #a1a1aa;
+  --color-paper: #161616;
+  --color-surface: #1f1f1f;
+  --color-lift: #242424;
+  --color-line: #6e6e77;
+  --color-selected: #ededed;
+  --color-on-selected: #161616;
+  --color-brand: #e0837a;
+  --color-on-brand: #0b0908;
+  --color-create: #e0837a;
+  --color-on-create: #0b0908;
+}
+
+/* Density: everything is in rem, so the root size scales text, gaps and controls together; it beats the visitor's size. */
+html:root[data-admin="compact"] {
+  font-size: 87.5%;
+}
+html:root[data-admin="comfortable"] {
+  font-size: 100%;
+}
+html:root[data-admin] body {
+  line-height: 1.5;
+}
+/* Compact targets are about 35 px: a mouse screen (WCAG 2.2 asks 24 px). */
+html:root[data-admin="compact"] .tap-target {
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+}
+/* Flatter: controls drawn as pills become 6 px boxes; round badges and number discs (not controls) stay round. */
+html:root[data-admin] :is(a, button, input, select, textarea, summary, label).rounded-full {
+  border-radius: 0.375rem;
+}
+
+/* Headings are ink here, not the visitor's red; in the base layer, so a heading's own colour class still wins. */
+@layer base {
+  html:root[data-admin] :is(h1, h2, h3) {
+    color: var(--color-ink);
+  }
+}
+
+/* A tooltip for an icon-only control: its words come from data-tip (the control keeps its aria-label for screen readers). */
+html:root[data-admin] [data-tip] {
+  position: relative;
+}
+html:root[data-admin] [data-tip]:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 60;
+  top: 50%;
+  left: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html:root[data-admin] [data-tip][data-tip-side="bottom"]:is(:hover, :focus-visible)::after {
+  top: calc(100% + 0.375rem);
+  left: auto;
+  right: 0;
+  transform: none;
+}

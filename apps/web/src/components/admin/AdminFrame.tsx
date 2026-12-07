@@ -30,11 +30,15 @@ function readHidden(): boolean {
 
 const Sidebar = createContext<{ hidden: boolean; toggle: () => void }>({ hidden: false, toggle: () => {} });
 
+/** Whether the section panel beside the rail is folded away. */
+export const useSidebar = () => useContext(Sidebar);
+
 /**
- * The grid of every admin page: the menu on the left and the page. The menu can fold to its icons (on a wide screen) to
- * give the page more width; the choice is remembered in this browser (a convenience, so a blocked store just means "shown").
+ * Every admin page: on a wide screen the icon rail, the open section's panel and the page; on a phone a bar on top (the menu
+ * button opens a drawer). The panel can fold away to give the page more width; the choice is remembered in this browser (a
+ * convenience, so a blocked store just means "shown").
  */
-export function AdminFrame({ aside, children }: { aside: ReactNode; children: ReactNode }) {
+export function AdminFrame({ rail, panel, bar, children }: { rail: ReactNode; panel: ReactNode; bar: ReactNode; children: ReactNode }) {
   // Read from the browser's storage as an external value: shown on the server and while hydrating, then what was chosen.
   const hidden = useSyncExternalStore(subscribe, readHidden, () => false);
   const toggle = () => {
@@ -49,18 +53,20 @@ export function AdminFrame({ aside, children }: { aside: ReactNode; children: Re
 
   return (
     <Sidebar.Provider value={{ hidden, toggle }}>
-      <div className={`min-h-screen bg-paper text-ink lg:grid ${hidden ? "lg:grid-cols-[5rem_1fr]" : "lg:grid-cols-[16rem_1fr]"}`}>
-        <aside id="admin-sidebar" data-folded={hidden} className={`group flex flex-wrap items-center gap-2 border-b border-line p-4 lg:flex lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r lg:pb-0 ${hidden ? "lg:p-2 lg:pb-0" : ""}`}>
-          {aside}
-        </aside>
-        <div className="min-w-0">{children}</div>
+      <div className="min-h-screen bg-paper text-ink lg:flex">
+        {rail}
+        {panel}
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-lift p-3 lg:hidden">{bar}</div>
+          {children}
+        </div>
         <Toaster />
       </div>
     </Sidebar.Provider>
   );
 }
 
-/** The button at the top of the menu that folds it to its icons, or opens it again (wide screens only: a narrow screen has its own menu button). */
+/** The rail's button that folds the section panel away, or opens it again (wide screens only: a phone has its own menu button). */
 export function SidebarToggle() {
   const { t } = useLingui();
   const { hidden, toggle } = useContext(Sidebar);
@@ -72,8 +78,8 @@ export function SidebarToggle() {
       aria-expanded={!hidden}
       aria-controls="admin-sidebar"
       aria-label={label}
-      title={label}
-      className="tap-target hidden items-center justify-center rounded-full border border-line text-ink hover:bg-surface lg:flex"
+      data-tip={label}
+      className="flex size-10 items-center justify-center rounded-md text-muted hover:bg-lift hover:text-ink [&_svg]:size-5"
     >
       <PanelIcon />
     </button>

@@ -14,7 +14,15 @@ export interface AdminMenuItem {
 }
 export interface AdminMenuSection {
   title?: string;
+  /** A titled section's picture in the rail (the rail shows an untitled section's items themselves). */
+  icon?: ReactNode;
   items: AdminMenuItem[];
+}
+
+/** Whether this menu item is the open page: the admin home only on itself, the others for everything under them and their `alsoUnder`. */
+export function isActiveItem(pathname: string, item: AdminMenuItem): boolean {
+  if (item.href === "/admin") return pathname === "/admin";
+  return pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.alsoUnder !== undefined && pathname.startsWith(item.alsoUnder));
 }
 
 /** The picture beside each list in the menu; a list the app does not know yet gets a plain document. */
@@ -58,17 +66,18 @@ export function useAdminMenu(lists: { key: string; title: string }[], isAdmin: b
     ...(isAdmin ? [{ key: "settings", href: `${base}/settings`, label: t`地図の見た目`, icon: <GearIcon /> }] : []),
   ];
   // Menu sections, split by a line. A list the app does not know yet joins the site's content (`rest`).
-  const SECTIONS: { title?: string; keys: string[]; rest?: boolean }[] = [
+  const SECTIONS: { title?: string; icon?: ReactNode; keys: string[]; rest?: boolean }[] = [
     { keys: ["attention"] },
     { keys: ["dashboard"] },
-    { title: t`コースとラリー`, keys: ["map", "routes", "rallies", "stamps", "places", "directory", "settings"] },
-    { title: t`サイトの内容`, keys: ["notices", "furigana", "pages", "posts"], rest: true },
-    { title: t`コミュニティ`, keys: ["comments", "users"] },
-    { title: t`運営`, keys: ["visits", "audit"] },
+    { title: t`コースとラリー`, icon: <RouteIcon />, keys: ["map", "routes", "rallies", "stamps", "places", "directory", "settings"] },
+    { title: t`サイトの内容`, icon: <ArticleIcon />, keys: ["notices", "furigana", "pages", "posts"], rest: true },
+    { title: t`コミュニティ`, icon: <UserIcon />, keys: ["comments", "users"] },
+    { title: t`運営`, icon: <GlobeIcon />, keys: ["visits", "audit"] },
   ];
   const known = new Set(SECTIONS.flatMap((s) => s.keys));
   return SECTIONS.map((s) => ({
     title: s.title,
+    icon: s.icon,
     items: [...s.keys.flatMap((k) => ready.filter((r) => r.key === k)), ...(s.rest ? ready.filter((r) => !known.has(r.key)) : [])],
   })).filter((s) => s.items.length > 0);
 }

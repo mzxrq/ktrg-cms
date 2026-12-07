@@ -60,7 +60,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const theme = themeFromValue(jar.get(themeCookie)?.value);
 
   return (
-    <html lang={i18n.locale} data-theme={theme === "auto" ? undefined : theme} data-size={size} data-contrast={contrast ? "" : undefined} data-calm={calm ? "" : undefined} data-fade={fade && !calm ? "" : undefined} data-furigana={furigana ? "" : undefined}>
+    <html suppressHydrationWarning lang={i18n.locale} data-theme={theme === "auto" ? undefined : theme} data-size={size} data-contrast={contrast ? "" : undefined} data-calm={calm ? "" : undefined} data-fade={fade && !calm ? "" : undefined} data-furigana={furigana ? "" : undefined}>
       <body>
         <DialogMotion />
         <SelectScrollClose />

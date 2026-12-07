@@ -1,31 +1,47 @@
 import type { ReactNode } from "react";
 import { AdminProfileMenu } from "./AdminProfileMenu";
 import { AdminFrame, SidebarToggle } from "./AdminFrame";
+import { AdminRail, AdminSectionPanel } from "./AdminRail";
 import { PublicSiteLink } from "./PublicSiteLink";
 import { AdminNav } from "./AdminNav";
 
-/** Runs before the page paints: the admin screens are light unless dark was chosen, so a dark device does not flash dark first. */
-const adminLightScript = "if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme='light'";
+/**
+ * Runs before the page paints, so nothing flashes: the admin screens are light unless dark was chosen (a dark device does not
+ * count), and data-admin carries the admin look and the chosen density (see useAdminLook, globals.css).
+ */
+const adminLookScript =
+  "var h=document.documentElement;if(!h.dataset.theme)h.dataset.theme='light';var d='compact';try{d=localStorage.getItem('admin-density')==='comfortable'?'comfortable':'compact'}catch(e){}h.dataset.admin=d";
 
-// The frame of every admin page: a menu on the left (folded behind a button on a narrow screen) that ends with who is signed
-// in, the language and the theme, and the page itself. Its top holds the way to the same page on the site visitors see.
+// The frame of every admin page (2026-12-07, user: Supabase style). A wide screen has the icon rail (the site link on top; the
+// panel's fold button and who is signed in at its foot) and the open section's panel; a phone has a bar with the menu button.
 export function AdminShell({ name, avatarUrl = null, role, lists, children }: { name: string | null; avatarUrl?: string | null; role: "editor" | "admin" | null; lists: { key: string; title: string }[]; children: ReactNode }) {
+  const isAdmin = role === "admin";
+  const profile = <AdminProfileMenu name={name} avatarUrl={avatarUrl} role={role} />;
   return (
     <AdminFrame
-      aside={
+      rail={
         <>
-          {/* The site link left of the fold button; folded, they stack. */}
-          <div className="flex items-center gap-2 lg:mb-3 lg:group-data-[folded=true]:flex-col">
-            <PublicSiteLink />
-            <SidebarToggle />
-          </div>
-          <AdminNav lists={lists} isAdmin={role === "admin"} footer={null} />
-          {/* Always in sight: in the top bar on a phone, at the foot of the menu on a wide screen. */}
-          <div className="ml-auto lg:sticky lg:bottom-0 lg:z-10 lg:ml-0 lg:mt-auto lg:border-t lg:border-line lg:bg-paper lg:py-3 lg:group-data-[folded=true]:py-2">
-            <AdminProfileMenu name={name} avatarUrl={avatarUrl} role={role} />
-          </div>
-          {/* Light before the first paint (admin screens do not follow the device); see AdminProfileMenu. */}
-          <script dangerouslySetInnerHTML={{ __html: adminLightScript }} />
+        {/* First in the page, so it runs before anything of the admin is painted. */}
+        <script dangerouslySetInnerHTML={{ __html: adminLookScript }} />
+        <AdminRail
+          lists={lists}
+          isAdmin={isAdmin}
+          top={<PublicSiteLink />}
+          bottom={
+            <>
+              <SidebarToggle />
+              {profile}
+            </>
+          }
+        />
+        </>
+      }
+      panel={<AdminSectionPanel lists={lists} isAdmin={isAdmin} />}
+      bar={
+        <>
+          <AdminNav lists={lists} isAdmin={isAdmin} />
+          <PublicSiteLink />
+          <div className="ml-auto">{profile}</div>
         </>
       }
     >
