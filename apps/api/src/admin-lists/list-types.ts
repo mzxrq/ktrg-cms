@@ -40,7 +40,8 @@ export interface ListReadStore<R extends ListRow> {
 
 /** Storage for a list an admin can also write. */
 export interface ListStore<R extends ListRow, F> extends ListReadStore<R> {
-  create(actor: string, fields: F): Promise<R>;
+  /** `id`: bring a row back under its own id (a restore from the trash); left out, a new one. */
+  create(actor: string, fields: F, id?: string): Promise<R>;
   update(actor: string, id: string, expected: Date, changes: Partial<F>): Promise<R | "conflict" | null>;
   remove(actor: string, id: string): Promise<boolean>;
 }

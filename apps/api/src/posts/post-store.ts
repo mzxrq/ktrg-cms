@@ -104,10 +104,10 @@ export function createDrizzlePostStore(db: Db): PostStore {
       return row ? (await withTexts(db, [row]))[0]! : null;
     },
 
-    async create(actor, fields) {
+    async create(actor, fields, id) {
       const { rest, texts } = splitTexts(POST_TEXT, fields);
       return db.transaction(async (tx) => {
-        const [made] = await tx.insert(blogPosts).values({ ...rest, authorUserId: actor }).returning();
+        const [made] = await tx.insert(blogPosts).values({ ...rest, ...(id ? { id } : {}), authorUserId: actor }).returning();
         await saveTexts(tx, made!.id, texts);
         // An old address taken by a new page is that page's own now, no longer a redirect.
         if (made!.slug) await tx.delete(pageRedirects).where(eq(pageRedirects.oldSlug, made!.slug));

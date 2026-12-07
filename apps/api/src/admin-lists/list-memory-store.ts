@@ -33,11 +33,11 @@ export function createMemoryListStore<F extends object>(audit: AuditWriter, acti
 
   const store: ListStore<R, F> = {
     ...memoryReader(rows),
-    async create(actor, fields) {
+    async create(actor, fields, id) {
       const at = stamp();
       const words = (fields as { translations?: Record<string, never> }).translations;
       // Other languages are saved as the database would: blank fields dropped.
-      const row = { ...fields, ...(words ? { translations: mergeTranslations({}, words) } : {}), id: crypto.randomUUID(), createdAt: at, updatedAt: at } as R;
+      const row = { ...fields, ...(words ? { translations: mergeTranslations({}, words) } : {}), id: id ?? crypto.randomUUID(), createdAt: at, updatedAt: at } as R;
       rows.set(row.id, row);
       await audit.record({ actorUserId: actor, action: actions.create, targetId: row.id });
       return row;

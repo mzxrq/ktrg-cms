@@ -170,8 +170,9 @@ export function listWriteRoutes<K extends string, P extends TProperties, R exten
       async ({ user, params, set }) => {
         const s = await getServices().snapshots!.get(params.sid);
         if (!s || s.listKey !== def.key || s.reason !== "delete") return fail(set, 404, "not_found");
-        // Made again as a new row (a new id) through the list's own rules; the copy leaves the trash.
-        const r = await svc().create(user.id, writable(s.snapshot) as Fields<P>);
+        // Made again under its own id (so links to it work again) through the list's own rules; the copy leaves the trash.
+        if (await svc().get(s.itemId)) return fail(set, 409, "conflict");
+        const r = await svc().create(user.id, writable(s.snapshot) as Fields<P>, { id: s.itemId });
         if (!r.ok) return fail(set, statusOf(r.reason), r.reason);
         await getServices().snapshots!.remove(s.id);
         set.status = 201;

@@ -165,8 +165,8 @@ export function createMemoryPostStore(audit: AuditWriter, opts: { now?: () => Da
   const redirects = new Map<string, string>(); // old address -> post id
   const store: PostStore = {
     ...list.store,
-    async create(actor, fields) {
-      const made = await list.store.create(actor, fields);
+    async create(actor, fields, id) {
+      const made = await list.store.create(actor, fields, id);
       if (made.slug) redirects.delete(made.slug);
       return made;
     },

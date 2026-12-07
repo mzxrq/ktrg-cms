@@ -87,7 +87,7 @@ describe("history and trash of an admin list", () => {
     expect(after.map((v: Json) => v.item.titleJa)).toEqual(["通行止め（解除）", "通行止め"]);
   });
 
-  test("a deleted row waits in the trash and comes back as a new row; /trash is not read as a row id", async () => {
+  test("a deleted row waits in the trash and comes back under its own id; /trash is not read as a row id", async () => {
     const s = setup();
     const cookie = await s.login(admin);
     const made = (await s.call("POST", "", { cookie, body: notice("落石") })).body.item;
@@ -95,7 +95,9 @@ describe("history and trash of an admin list", () => {
     const trash = await s.call("GET", "/trash", { cookie });
     expect([trash.status, trash.body.items.map((t: Json) => t.item.titleJa)]).toEqual([200, ["落石"]]);
     const back = await s.call("POST", `/trash/${trash.body.items[0].id}/restore`, { cookie });
-    expect([back.status, back.body.item.titleJa, back.body.item.id === made.id]).toEqual([201, "落石", false]);
+    expect([back.status, back.body.item.titleJa, back.body.item.id]).toEqual([201, "落石", made.id]);
+    // Links to it work again: it is found by its old id.
+    expect((await s.call("GET", `/${made.id}`, { cookie })).body.item.titleJa).toBe("落石");
     expect((await s.call("GET", "/trash", { cookie })).body.items).toEqual([]);
     expect(s.mem.rows.size).toBe(1);
     // Restoring the same copy twice finds nothing.

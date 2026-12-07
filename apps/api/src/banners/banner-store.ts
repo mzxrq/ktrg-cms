@@ -39,11 +39,11 @@ export function createDrizzleBannerStore(db: Db): BannerStore {
       const [row] = await db.select().from(banners).where(eq(banners.id, id)).limit(1);
       return row ? (await withTexts(db, [row]))[0]! : null;
     },
-    async create(actor, fields) {
+    async create(actor, fields, id) {
       const { rest, texts } = splitTexts(BANNER_TEXT, fields);
       return db.transaction(async (tx) => {
         // After every other banner, worked out in the insert itself.
-        const [made] = await tx.insert(banners).values({ ...rest, sortOrder: sql`(select coalesce(max(${banners.sortOrder}), 0) + 1 from ${banners})` }).returning();
+        const [made] = await tx.insert(banners).values({ ...rest, ...(id ? { id } : {}), sortOrder: sql`(select coalesce(max(${banners.sortOrder}), 0) + 1 from ${banners})` }).returning();
         await saveTexts(tx, made!.id, texts);
         await writeAudit(tx, { actorUserId: actor, action: BANNER_AUDIT.create, targetId: made!.id });
         return (await withTexts(tx, [made!]))[0]!;
