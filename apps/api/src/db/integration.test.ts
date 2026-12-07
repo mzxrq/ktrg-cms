@@ -1402,30 +1402,30 @@ describe.skipIf(!url)("seed on real PostgreSQL", () => {
       });
     });
 
-    test("the lists count waypoints with and without a stamp apart; every place needs the permission to be published, with a stamp or without", async () => {
+    test("the lists count waypoints with and without a stamp apart; publishing is the check and ticks both flags, the database still refuses a raw write without them", async () => {
       await inRollback(async (tx) => {
         await withAdmin(tx, async (store, actor) => {
           const list = await store.listRoutes();
           const route = list[2]!;
-          const verified = { lat: 34.3, lng: 135.1, positionVerified: true, positionSource: "公式" };
-          const turn = await store.createSpot(actor, route.id, { nameJa: "分かれ道", kind: "turn", permissionConfirmed: true, ...verified });
-          expect(await store.setPublished(actor, turn!.id, true)).toMatchObject({ published: true });
-          // A place without a stamp has a page too: without the permission it stays a draft as well.
-          const toilet = await store.createSpot(actor, route.id, { nameJa: "トイレ", kind: "toilet", ...verified });
-          expect(await store.setPublished(actor, toilet!.id, true)).toMatchObject({ published: false });
-          const stamp = await store.createSpot(actor, route.id, { nameJa: "経塚", kind: "mound", stampable: true, ...verified });
-          // The write itself refuses a stamp place without permission: it stays a draft (no error, nothing recorded).
-          expect(await store.setPublished(actor, stamp!.id, true)).toMatchObject({ published: false });
-          // The database constraint is the backstop if that condition were ever dropped.
+          const located = { lat: 34.3, lng: 135.1, positionSource: "公式" };
+          const turn = await store.createSpot(actor, route.id, { nameJa: "分かれ道", kind: "turn", ...located });
+          expect(await store.setPublished(actor, turn!.id, true)).toMatchObject({ published: true, positionVerified: true, permissionConfirmed: true });
+          // A place without a stamp, and a stamp place: publishing them is the check too (2026-12-07, user).
+          const toilet = await store.createSpot(actor, route.id, { nameJa: "トイレ", kind: "toilet", ...located });
+          expect(await store.setPublished(actor, toilet!.id, true)).toMatchObject({ published: true, permissionConfirmed: true });
+          const stamp = await store.createSpot(actor, route.id, { nameJa: "経塚", kind: "mound", stampable: true, ...located });
+          expect(await store.setPublished(actor, stamp!.id, true)).toMatchObject({ published: true, positionVerified: true, permissionConfirmed: true });
+          // The database constraint is the backstop for a write that skips the store: published without the flags is refused.
+          const raw = await store.createSpot(actor, route.id, { nameJa: "経塚2", kind: "mound", stampable: true, ...located });
           await expect(
             (async () => {
               await tx.transaction(async (t) => {
-                await t.update(spots).set({ published: true }).where(eq(spots.id, stamp!.id));
+                await t.update(spots).set({ published: true }).where(eq(spots.id, raw!.id));
               });
             })(),
           ).rejects.toThrow();
           const row = (await store.listRoutes()).find((r) => r.id === route.id)!;
-          expect([row.spotCount, row.publishedSpotCount, row.pointCount]).toEqual([1, 0, 2]);
+          expect([row.spotCount, row.publishedSpotCount, row.pointCount]).toEqual([2, 1, 2]);
         });
       });
     });
