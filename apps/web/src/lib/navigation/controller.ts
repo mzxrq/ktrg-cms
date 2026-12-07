@@ -30,6 +30,8 @@ export interface NavSnapshot {
   forcedId: string | null;
   /** A stop just walked past without stamping: the screen asks whether to go on or go back. */
   passedId: string | null;
+  /** The last walking-path request: still asking, failed, or refused for now (service down or the day's share used). */
+  pathAsk: "asking" | "failed" | "busy" | null;
 }
 
 export interface ControllerDeps {
@@ -71,7 +73,7 @@ export function createNavigationController(deps: ControllerDeps) {
     const done = new Set([...stamped, ...skipped]);
     return model.stops.some((s) => !done.has(s.id) && !offersNoStamp(s.status)) ? done : stamped;
   };
-  let snap: NavSnapshot = { state: initialState(), stamped, stampsKnown, paused: false, problem: null, lastFixAtMs: null, position: null, pathLine: null, forcedId: null, passedId: null };
+  let snap: NavSnapshot = { state: initialState(), stamped, stampsKnown, paused: false, problem: null, lastFixAtMs: null, position: null, pathLine: null, forcedId: null, passedId: null, pathAsk: null };
 
   const emit = (patch: Partial<NavSnapshot>) => {
     if (!alive) return;
@@ -86,16 +88,18 @@ export function createNavigationController(deps: ControllerDeps) {
     const gen = generation;
     const atMs = deps.now();
     lastAsk = { stopId, atMs, from: { lat: from.lat, lng: from.lng } };
+    emit({ pathAsk: "asking" });
     void fetchPath(stopId, { lat: from.lat, lng: from.lng }).then((answer) => {
       if (gen !== generation) return;
       asking = false;
       if (!alive) return;
       if (answer.ok) {
         path = { stopId, ...trackOf(answer.line) };
-        emit({ pathLine: path.line, ...(last ? { state: applyFix(model, snap.state, last, finished(), path, forced) } : {}) });
-      } else if (answer.backOff && lastAsk) {
-        lastAsk = { ...lastAsk, backOffUntilMs: atMs + PATH_BACKOFF_MS };
+        emit({ pathAsk: null, pathLine: path.line, ...(last ? { state: applyFix(model, snap.state, last, finished(), path, forced) } : {}) });
+        return;
       }
+      if (answer.backOff && lastAsk) lastAsk = { ...lastAsk, backOffUntilMs: atMs + PATH_BACKOFF_MS };
+      emit({ pathAsk: answer.backOff ? "busy" : "failed" });
     });
   };
 
@@ -164,6 +168,7 @@ export function createNavigationController(deps: ControllerDeps) {
       path = null;
       lastAsk = null;
       asking = false;
+      snap = { ...snap, pathAsk: null };
       generation++;
       forced = null;
       walkChosen = false;
