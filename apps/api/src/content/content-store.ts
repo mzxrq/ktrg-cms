@@ -335,7 +335,8 @@ export function createDrizzleContentStore(db: Db): ContentStore {
       return db.transaction(async (tx) => {
         const [row] = await tx
           .update(spots)
-          .set({ published, updatedAt: sql`clock_timestamp()` })
+          // Publishing is the check of position and permission (2026-12-07), so it sets both; the table's CHECKs still hold.
+          .set({ published, ...(published ? { positionVerified: true, permissionConfirmed: true } : {}), updatedAt: sql`clock_timestamp()` })
           .where(
             and(
               eq(spots.id, id),
@@ -345,14 +346,10 @@ export function createDrizzleContentStore(db: Db): ContentStore {
                 ? and(
                     isNotNull(spots.lat),
                     isNotNull(spots.lng),
-                    eq(spots.positionVerified, true),
-                    // The same rule as publishGap(): the site's permission, or for an info-only place its note.
+                    // The same rule as publishGap(): an info-only place needs its note.
                     or(
-                      eq(spots.permissionConfirmed, true),
-                      and(
-                        eq(spots.status, "info"),
-                        sql`exists (select 1 from ${spotTranslations} where ${spotTranslations.spotId} = ${spots.id} and ${spotTranslations.locale} = 'ja' and btrim(coalesce(${spotTranslations.statusNote}, '')) <> '')`,
-                      ),
+                      ne(spots.status, "info"),
+                      sql`exists (select 1 from ${spotTranslations} where ${spotTranslations.spotId} = ${spots.id} and ${spotTranslations.locale} = 'ja' and btrim(coalesce(${spotTranslations.statusNote}, '')) <> '')`,
                     ),
                   )
                 : undefined,

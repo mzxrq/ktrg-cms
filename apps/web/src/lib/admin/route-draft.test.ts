@@ -418,12 +418,11 @@ describe("places", () => {
 
 describe("publish blockers", () => {
   const p = (over = {}) => ({ ...placeFromServer(serverSpot("s1")), ...over });
-  test("an info-only place needs a checked position and its note, not the site's permission", () => {
+  test("an info-only place needs its note", () => {
     const base = { lat: 34, lng: 135, positionVerified: true, positionSource: "公式", status: "info" as const };
     expect(publishBlockers(p(base))).toEqual(["note_required"]);
     expect(publishBlockers(p({ ...base, statusNoteJa: "  " }))).toEqual(["note_required"]);
     expect(publishBlockers(p({ ...base, statusNoteJa: "現在、立ち入りできません。" }))).toEqual([]);
-    expect(publishBlockers(p({ lat: 34, lng: 135, status: "info", statusNoteJa: "x" }))).toEqual(["position_not_verified"]);
   });
   test("turning 案内のみ on sets the status and fills the note once; turning it off keeps what was written", () => {
     const on = infoPatch(true, p());
@@ -434,10 +433,9 @@ describe("publish blockers", () => {
     expect(infoPatch(false, p({ status: "info", statusNoteJa: "私の文" }))).toEqual({ status: "open" });
   });
   test("in the order the API checks them", () => {
-    expect(publishBlockers(p())).toEqual(["no_coordinates", "permission_required"]);
-    expect(publishBlockers(p({ lat: 34, lng: 135 }))).toEqual(["position_not_verified", "permission_required"]);
-    expect(publishBlockers(p({ lat: 34, lng: 135, positionVerified: true }))).toEqual(["position_not_verified", "permission_required"]); // no source named
-    expect(publishBlockers(p({ lat: 34, lng: 135, positionVerified: true, positionSource: "公式", permissionConfirmed: true }))).toEqual([]);
+    expect(publishBlockers(p())).toEqual(["no_coordinates"]);
+    // Publishing is the check of position and permission: no tick, no source needed (2026-12-07).
+    expect(publishBlockers(p({ lat: 34, lng: 135 }))).toEqual([]);
   });
   test("an unsaved place, or one with unsaved changes, must be saved first", () => {
     expect(publishBlockers(p({ id: null }))).toContain("unsaved");

@@ -133,7 +133,7 @@ export function createMemoryContentStore(audit: AuditWriter, opts: { now?: () =>
       const cur = spots.get(id);
       if (!cur) return null;
       if (cur.published === published) return cur;
-      const next: SpotRow = { ...cur, published, updatedAt: stampTime() };
+      const next: SpotRow = { ...cur, published, ...(published ? { positionVerified: true, permissionConfirmed: true } : {}), updatedAt: stampTime() };
       spots.set(id, next);
       await audit.record({ actorUserId: actor, action: published ? "spot.publish" : "spot.unpublish", targetId: id });
       return next;

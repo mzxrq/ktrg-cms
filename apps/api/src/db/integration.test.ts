@@ -1318,7 +1318,7 @@ describe.skipIf(!url)("seed on real PostgreSQL", () => {
       });
     });
 
-    test("an info-only place is published with its Japanese note and no permission; without the note the database refuses", async () => {
+    test("an info-only place is published with its Japanese note; without the note the database refuses", async () => {
       await inRollback(async (tx) => {
         await withAdmin(tx, async (store, actor) => {
           const list = await store.listRoutes();
@@ -1331,7 +1331,7 @@ describe.skipIf(!url)("seed on real PostgreSQL", () => {
           expect(await store.setPublished(actor, s!.id, true)).toMatchObject({ published: false }); // no note yet
           const noted = await store.updateSpot(actor, s!.id, ready.updatedAt, { statusNoteJa: "現在、立ち入りできません。" });
           expect(noted).toMatchObject({ status: "info" });
-          expect(await store.setPublished(actor, s!.id, true)).toMatchObject({ published: true, permissionConfirmed: false });
+          expect(await store.setPublished(actor, s!.id, true)).toMatchObject({ published: true, permissionConfirmed: true });
         });
       });
     });
