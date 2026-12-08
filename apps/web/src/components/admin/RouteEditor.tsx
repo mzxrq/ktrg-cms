@@ -13,7 +13,7 @@ import { api } from "@/lib/api";
 import { outcome } from "@/lib/admin/admin-client";
 import { checklist, factsFromDraft, progress, type EditorTab } from "@/lib/admin/checklist";
 import { walkedStats, type TextField, type RouteDraft, type PlaceDraft, stampFromChoices } from "@/lib/admin/route-draft";
-import { RubyEditor } from "./RubyEditor";
+import { CourseBasicFields } from "./CourseBasicFields";
 import { draftProblems, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
 import { useRouteDraft } from "./useRouteDraft";
 import { CourseLineCheck, CourseMapEditor, PublishedEditGuard, RestoreOffer, SaveState, useConfirmRemoval } from "./CourseMapEditor";
@@ -220,26 +220,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     if (id === "overview") return (
         <>
           <Section title={t`基本情報`}>
-            <MultilingualField id="route-name" field="name" translations={draft.translations} onTranslations={(v) => dispatch({ type: "translations", value: v })} label={t`コース名`} ja={draft.nameJa} en={draft.nameEn} onJa={text("nameJa")} onEn={text("nameEn")} required invalid={problemOf("route_name")} />
-            <Field label={t`コース名のふりがな（読み）`} htmlFor="ruby-0" hint={t`入力した漢字の上にふりがなが小さく表示されます（ひらがな）。`}>
-              <RubyEditor name={draft.nameJa} value={draft.nameKana} onChange={text("nameKana")} />
-            </Field>
-            {problemOf("route_name") ? <p role="alert" className="text-base font-bold text-danger">{t`日本語のコース名を入力してください。`}</p> : null}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <MunicipalitiesField id="route-muni" invalid={problemOf("route_municipalities")} value={draft.municipalities} onChange={(value) => dispatch({ type: "municipalities", value })} />
-              <Field label={t`コース形式`} htmlFor="route-walk-style" hint={t`スタート・ゴールの表示が変わります。`}>
-                <select id="route-walk-style" value={draft.walkStyle ?? ""} onChange={(e) => dispatch({ type: "walkStyle", value: walkStyleOf(e.target.value) })} className={inputClass}>
-                  <option value="">{t`未選択`}</option>
-                  <option value="one_way">{t`片道（別地点がゴール）`}</option>
-                  <option value="loop">{t`周回（出発地点に戻る）`}</option>
-                  <option value="out_and_back">{t`往復（同じルートを戻る）`}</option>
-                </select>
-              </Field>
-            </div>
-            {/* A test course on the live site: visitors never see it or its places; admins see, walk and stamp it. */}
-            <Check id="route-admin-only" checked={draft.adminOnly} onChange={(value) => dispatch({ type: "adminOnly", value })}>
-              {t`管理者だけに表示`}
-            </Check>
+            <CourseBasicFields draft={draft} dispatch={dispatch} invalidName={problemOf("route_name")} invalidMunicipalities={problemOf("route_municipalities")} />
           </Section>
 
           <Section title={t`距離・時間・難易度`}>
