@@ -1092,7 +1092,7 @@ export function MapEditor(props: MapEditorProps) {
           (2026-11-20, user). On a narrow screen the panel follows under the map. */}
       <div className="relative">
       <div
-        className="relative h-[var(--map-h,calc(100dvh-14rem))] min-h-[34rem] overflow-hidden rounded-2xl bg-surface"
+        className="relative h-[var(--map-h,calc(100dvh-14rem))] min-h-[var(--map-min,34rem)] overflow-hidden rounded-2xl bg-surface"
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes("Files")) {
             e.preventDefault();

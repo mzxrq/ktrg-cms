@@ -79,6 +79,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   const labels = useChecklistLabels();
   // The workspace's 経由地 panel shows the list, or one opened waypoint in its place (the list's scroll is kept for the way back).
   const [open, setOpen] = useState(false);
+  const [sheetFull, setSheetFull] = useState(false); // the phone layout's sheet: half or full height
   const listScroll = useRef(0);
   const openPlace = () => {
     if (!open) listScroll.current = document.getElementById("editor-panel")?.scrollTop ?? 0;
@@ -532,34 +533,99 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   ) : null;
   const saveBar = <AdminSaveBar dirty={d.dirty} canSave={d.busyKey === null} busy={d.saving} onSave={() => void d.save()} onDiscard={isNew ? undefined : () => dispatch({ type: "loaded", draft: saved })} />;
 
-  // The workspace (existing courses, wide screens): header, section menu, the section's fields, and the map that stays in view.
+  // The editor of an existing course (a new course keeps the tabbed form below): header, the section's fields and the map that stays in view.
   // One map for every section, so a section change never reloads it; the preview takes its place while it is on.
-  if (wideScreen && !isNew) {
+  if (!isNew) {
     const progressNow = progress(checks);
     const count: Partial<Record<EditorTab, string>> = { places: String(draft.places.length), check: `${progressNow.requiredDone}/${progressNow.requiredTotal}` };
+    const header = (
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-2 xl:pb-3">
+        {wideScreen ? (
+          <>
+            <Link href="/admin/routes" className="text-base text-muted underline underline-offset-4 hover:text-ink">
+              {t`コース一覧`}
+            </Link>
+            <ChevronIcon size={16} />
+          </>
+        ) : (
+          <Link href="/admin/routes" aria-label={t`コース一覧`} className="tap-target inline-flex items-center justify-center text-muted hover:text-ink">
+            <ChevronLeftIcon />
+          </Link>
+        )}
+        <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base font-bold text-on-brand-strong">{order}</span>
+        <h1 className="min-w-0 flex-1 truncate text-lg font-bold xl:flex-none xl:text-2xl">{draft.nameJa || t`（名称未設定）`}</h1>
+        <StatusStrip published={saved.published} />
+        <p className="text-base text-muted xl:ml-auto" aria-live="polite">
+          <SaveState d={d} locale={locale} />
+        </p>
+        {/* Off until pressed (the 2xl default is for the old layout, where the preview has room beside the form). */}
+        <button type="button" aria-pressed={previewChoice === true} onClick={() => setPreview(previewChoice !== true)} className="tap-target inline-flex items-center gap-2 rounded-full border border-line px-3 text-base font-bold aria-pressed:bg-surface">
+          <EyeIcon />
+          {t`プレビュー`}
+        </button>
+        <button type="button" onClick={() => setSection("check")} className="tap-target rounded-full border border-line px-3 text-base font-bold hover:bg-surface">
+          {labels.tab.check} {count.check}
+        </button>
+      </header>
+    );
+    // role=tabpanel only where the sections are tabs (the phone layout).
+    const panel = (
+      <div id="editor-panel" role={wideScreen ? undefined : "tabpanel"} aria-labelledby={wideScreen ? undefined : `tab-${section}`} className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
+        <RestoreOffer d={d} initial={initial} locale={locale} />
+        {sectionBody(section, true)}
+        {deleteBlock}
+      </div>
+    );
+    const mapPane = (
+      <div className={`relative min-h-0 min-w-0 overflow-y-auto ${wideScreen ? "[--map-h:calc(100dvh-17rem)]" : "flex-1 [--map-h:16rem] [--map-min:14rem]"}`}>
+        <div className={`flex flex-col gap-3 ${previewChoice === true ? "hidden" : ""}`}>
+          <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} onPinClick={() => {
+            setSection("places");
+            openPlace();
+          }} />
+        </div>
+        {previewChoice === true ? <LivePreview draft={draft} order={order} locale={locale} /> : null}
+      </div>
+    );
+    if (!wideScreen) {
+      // Phone and tablet: the map above, the sections in a sheet under it (half or full height).
+      return (
+        <div className="flex h-[calc(100dvh-5rem)] min-h-[32rem] flex-col gap-2" inert={saving || busyKey !== null} aria-busy={saving}>
+          <PublishedEditGuard d={d} />
+          {header}
+          {mapPane}
+          <div className={`flex min-h-0 shrink flex-col rounded-t-2xl border border-line bg-paper ${sheetFull ? "h-[85%]" : "h-[50%]"}`}>
+            <button type="button" aria-expanded={sheetFull} aria-controls="editor-panel" aria-label={sheetFull ? t`小さくする` : t`大きくする`} onClick={() => setSheetFull(!sheetFull)} className="tap-target flex w-full shrink-0 items-center justify-center">
+              <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-line" />
+            </button>
+            <div role="tablist" aria-label={t`編集タブ`} className={`${adminTabRow} shrink-0 gap-2 px-2 pb-2`}>
+              {MENU.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  id={`tab-${id}`}
+                  aria-selected={section === id}
+                  aria-controls="editor-panel"
+                  onClick={() => setSection(id)}
+                  className={`tap-target inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-base [&_svg]:size-[1.125rem] ${section === id ? "border-brand bg-surface font-bold text-ink" : "border-line text-muted"}`}
+                >
+                  {TAB_ICONS[id]}
+                  {labels.tab[id]}
+                  {count[id] ? <span className={`text-sm ${id === "check" && missingRequired > 0 ? "font-bold text-danger" : "text-muted"}`}>{count[id]}</span> : null}
+                </button>
+              ))}
+            </div>
+            <div className="flex min-h-0 flex-1 flex-col px-2">{panel}</div>
+          </div>
+          {saveBar}
+        </div>
+      );
+    }
     return (
       <div className="flex h-[calc(100dvh-3rem)] min-h-[40rem] flex-col gap-3" inert={saving || busyKey !== null} aria-busy={saving}>
         <PublishedEditGuard d={d} />
-        <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-3">
-          <Link href="/admin/routes" className="text-base text-muted underline underline-offset-4 hover:text-ink">
-            {t`コース一覧`}
-          </Link>
-          <ChevronIcon size={16} />
-          <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base font-bold text-on-brand-strong">{order}</span>
-          <h1 className="min-w-0 truncate text-2xl font-bold">{draft.nameJa || t`（名称未設定）`}</h1>
-          <StatusStrip published={saved.published} />
-          <p className="ml-auto text-base text-muted" aria-live="polite">
-            <SaveState d={d} locale={locale} />
-          </p>
-          {/* Off until pressed (the 2xl default is for the old layout, where the preview has room beside the form). */}
-          <button type="button" aria-pressed={previewChoice === true} onClick={() => setPreview(previewChoice !== true)} className="tap-target inline-flex items-center gap-2 rounded-full border border-line px-3 text-base font-bold aria-pressed:bg-surface">
-            <EyeIcon />
-            {t`プレビュー`}
-          </button>
-          <button type="button" onClick={() => setSection("check")} className="tap-target rounded-full border border-line px-3 text-base font-bold hover:bg-surface">
-            {labels.tab.check} {count.check}
-          </button>
-        </header>
+        {header}
         <div className={`grid min-h-0 flex-1 gap-4 ${panelSlot ? "grid-cols-[clamp(30rem,34vw,36rem)_minmax(0,1fr)]" : "grid-cols-[9.25rem_clamp(30rem,34vw,36rem)_minmax(0,1fr)]"}`}>
           {((menu: ReactNode) => (panelSlot ? createPortal(menu, panelSlot) : menu))(
           <nav aria-label={t`編集タブ`} className="flex flex-col gap-0.5">
@@ -579,22 +645,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             ))}
           </nav>,
           )}
-          {/* relative: the photo fields' hidden file inputs (sr-only, absolute) are placed against this box and stay inside its
-              scroll; against the page they stretched it past the workspace (an empty area to scroll into, user 2026-12-08). */}
-          <div id="editor-panel" className="relative flex min-h-0 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
-            <RestoreOffer d={d} initial={initial} locale={locale} />
-            {sectionBody(section, true)}
-            {deleteBlock}
-          </div>
-          <div className="relative min-h-0 min-w-0 overflow-y-auto [--map-h:calc(100dvh-17rem)]">
-            <div className={`flex flex-col gap-3 ${previewChoice === true ? "hidden" : ""}`}>
-              <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} onPinClick={() => {
-                setSection("places");
-                openPlace();
-              }} />
-            </div>
-            {previewChoice === true ? <LivePreview draft={draft} order={order} locale={locale} /> : null}
-          </div>
+          {panel}
+          {mapPane}
         </div>
         {saveBar}
       </div>
