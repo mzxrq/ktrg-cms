@@ -10,16 +10,14 @@ import { LandingHero } from "@/components/landing/LandingHero";
 import { JAPAN_HERITAGE_URL } from "@/components/landing/QuickLinks";
 import { ScrollProgress } from "@/components/landing/ScrollProgress";
 import { LandingMap } from "@/components/landing/LandingMap";
+import { CourseLine } from "@/components/landing/CourseLine";
+import { CourseMapSection } from "@/components/landing/CourseMapSection";
 import type { MapSettings } from "@/lib/map-settings";
 import { Journey } from "@/components/landing/Journey";
 import { Chapter, type Ground } from "@/components/landing/Chapter";
 import { StoryMotion } from "@/components/landing/StoryMotion";
-import { PlaceLine } from "@/components/PlaceLine";
-import { RoutePill } from "@/components/RoutePill";
 import { EnNoGyoja, KuzuVine, SeamFade, StaffAndWaves, SutraScroll } from "@/components/landing/Decor";
 import { BackToTop } from "@/components/BackToTop";
-import { municipalityName } from "@/lib/municipalities";
-import { pickText } from "@/lib/pick-text";
 import { BlogCard } from "@/components/landing/BlogCard";
 import { TrailNotices } from "@/components/landing/TrailNotices";
 import { useHomeWords } from "@/components/landing/useHomeWords";
@@ -29,17 +27,10 @@ import type { HomeText } from "@/lib/home-text";
 import { HOME_NOTICES } from "@/lib/notice-link";
 import type { TrailNotice } from "@/lib/notices";
 import type { BlogPost } from "@/lib/posts";
-import { previewRoutes } from "@/lib/landing-story";
 import { TOTAL_MOUNDS, TOTAL_ROUTES, TRAIL_KM } from "@/lib/rally";
 import type { EmbedVideo } from "@/lib/video";
 import { buttonStyle } from "@/components/button";
-import { NameRuby } from "@/components/Ruby";
 
-const secondary =
-  buttonStyle("secondary", "lg", "flex");
-// The signed-in home keeps six courses beside its map; the first-time story shows five (docs/landing-story-design.md).
-const PREVIEW_ROUTES = 6;
-const STORY_ROUTES = 5;
 // The Japan Heritage council's site: its photos and a few links are used here with their permission (decisions log 2026-11-02).
 const OFFICIAL = "https://katsuragisyugen-nihonisan.com";
 
@@ -139,25 +130,45 @@ export function Landing({
             </div>
     );
   };
-  // Published courses first (only a few at first, far apart: 1 and 16), then the ones being prepared; each keeps its number.
-  const firstRoutes = previewRoutes(routes, PREVIEW_ROUTES);
-  const storyRoutes = previewRoutes(routes, STORY_ROUTES);
 
-  // `underMountains`: right after the Start chapter, where the team's mountains end. The mountains fade into the Start chapter's
+  // The notices, right after the story (a first-time visitor's page): safety first, in a panel of its own ground.
+  const noticesChapter = () =>
+    notices.length > 0 ? (
+      <div data-ground className={`${ground()} flex flex-col py-12`}>
+        <div className="mx-auto w-full max-w-5xl @[42rem]:px-6">
+          <TrailNotices notices={notices} locale={locale} limit={HOME_NOTICES} />
+        </div>
+      </div>
+    ) : null;
+  // The blog right after the Start chapter, where the team's mountains end. The mountains fade into the Start chapter's
   // ground, so this block keeps that same ground (no panel of its own) and, at its end, fades into the ground of the next chapter.
-  const noticesAndBlog = (underMountains: boolean) => {
-    const base: Ground = underMountains ? (drawn[drawn.length - 1] ?? "story-ground-paper") : "story-ground-paper";
+  const blogUnderMountains = () => {
+    const base: Ground = drawn[drawn.length - 1] ?? "story-ground-paper";
     const next = base === "story-ground-surface" ? "paper" : "surface"; // the chapter after alternates
     return (
-      <div data-ground className={`${base} ${underMountains ? "relative isolate pb-28" : "pb-20"} flex flex-col gap-10`}>
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 @[42rem]:px-6">
-          <TrailNotices notices={notices} locale={locale} limit={HOME_NOTICES} />
-          <BlogCard posts={posts} locale={locale} />
-        </div>
-        {underMountains ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28" style={{ background: `linear-gradient(to bottom, transparent, var(--color-${next}))` }} />
-        ) : null}
+      <div data-ground className={`${base} relative isolate flex flex-col gap-10 pb-28`}>
+        <BlogCard posts={posts} locale={locale} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28" style={{ background: `linear-gradient(to bottom, transparent, var(--color-${next}))` }} />
       </div>
+    );
+  };
+  // The courses as a line diagram, with a switch to the map of every course (the GSI map for now; it may become a drawing later).
+  const coursesAndMap = (seam: boolean) => {
+    const g = ground();
+    return (
+      <CourseMapSection
+        ground={g}
+        labels={{ courses: w.routesHeading, map: w.mapHeading }}
+        line={<CourseLine routes={routes} locale={locale} />}
+        map={<LandingMap routes={routes} look={mapLook} />}
+        horizontal={flow}
+        decoration={
+          <>
+            {seam ? <SeamFade from={drawn[drawn.length - 2] ?? null} to={g} /> : null}
+            <KuzuVine />
+          </>
+        }
+      />
     );
   };
   // The intro film, when one is set. The ground comes from the caller (it alternates on the signed-in page).
@@ -283,44 +294,8 @@ export function Landing({
               ) : null}
             </section>
 
-            {/* 2: the courses. */}
-            {firstRoutes.length > 0 ? (
-              <Chapter
-                ground={ground()}
-                heading={w.routesHeading}
-                id="routes-title"
-                decoration={
-                  <>
-                    <SeamFade from={drawn[drawn.length - 2] ?? null} to={drawn[drawn.length - 1]!} />
-                    <KuzuVine />
-                  </>
-                }
-                wide={
-                  // The capsules need the full width (the photo fades in from the right); beside a vertical heading they were squeezed.
-                  <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-5 @[42rem]:px-10">
-                    <CourseCapsules list={firstRoutes} locale={locale} reveal />
-                    <div data-reveal>
-                      <Link href="/routes" className={`${secondary} w-full @[34rem]:w-fit`}>
-                        <Trans>全{TOTAL_ROUTES}区間を見る</Trans>
-                      </Link>
-                    </div>
-                  </div>
-                }
-              >
-                {null}
-              </Chapter>
-            ) : null}
-
-            {/* 3: the map of every course, a chapter of its own. */}
-            <Chapter
-              ground={ground()}
-              heading={w.mapHeading}
-              id="map-title"
-              decoration={<SeamFade from={drawn[drawn.length - 2] ?? null} to={drawn[drawn.length - 1]!} />}
-              wide={<LandingMap routes={routes} look={mapLook} />}
-            >
-              {null}
-            </Chapter>
+            {/* 2: the courses as a line diagram, with a switch to the map of every course. */}
+            {coursesAndMap(true)}
 
             {/* 4: what it is, in a few words, on the dark ground as in the story. */}
             <Chapter
@@ -355,40 +330,17 @@ export function Landing({
           </>
         ) : (
           <>
-            {/* 4: the map of every course (the GSI map for now; it may become a drawing later). */}
-            <Chapter horizontal={flow} ground={ground()} heading={w.mapHeading} id="map-title" wide={<LandingMap routes={routes} look={mapLook} />}>
-              {null}
-            </Chapter>
+            {/* After the journey (its story is the first thing a visitor reads): the notices, then the courses with their map, the film, the start. */}
+            {noticesChapter()}
 
-            {/* 5: the film. */}
+            {coursesAndMap(false)}
+
             {videoChapter(ground())}
-
-            {/* 6: five courses, published ones first, each rising in turn. */}
-            {storyRoutes.length > 0 ? (
-              <Chapter
-                ground={ground()}
-                heading={w.routesHeading}
-                id="routes-title"
-                decoration={<KuzuVine />}
-                wide={
-                  <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-5 @[42rem]:px-10">
-                    <CourseCapsules list={storyRoutes} locale={locale} reveal />
-                    <div data-reveal>
-                      <Link href="/routes" className={`${secondary} w-full @[34rem]:w-fit`}>
-                        <Trans>全{TOTAL_ROUTES}区間を見る</Trans>
-                      </Link>
-                    </div>
-                  </div>
-                }
-              >
-                {null}
-              </Chapter>
-            ) : null}
 
             {/* 7: the start. The progress line ends here (data-story-end); the team's mountains stand along its bottom. */}
             {startChapter()}
 
-            {noticesAndBlog(true)}
+            {blogUnderMountains()}
           </>
         )}
 
@@ -418,35 +370,5 @@ function Fact({ term, value }: { term: ReactNode; value: ReactNode }) {
       <dt className="text-lg opacity-90">{term}</dt>
       <dd className="text-2xl font-bold tabular-nums">{value}</dd>
     </div>
-  );
-}
-
-/** The courses as wide capsules (the photo fades in from the right). `reveal` lets StoryMotion raise them one by one. */
-function CourseCapsules({ list, locale, reveal = false }: { list: RouteSummary[]; locale: string; reveal?: boolean }) {
-  return (
-    <ul data-reveal={reveal ? "" : undefined} className="flex flex-col gap-3 desk:grid desk:grid-cols-2 min-[90rem]:grid-cols-3">
-      {list.map((route) => {
-        const pill = (
-          <RoutePill
-            route={route}
-            name={<NameRuby title={pickText(locale, route.nameJa, route.nameEn)} reading={route.nameKana} />}
-            place={route.prefecture || route.municipalities.length > 0 ? <PlaceLine prefecture={route.prefecture} place={municipalityName(locale, route.municipalities)} locale={locale} /> : null}
-            photo={route.photoUrl}
-            focus={route.photoFocus}
-          />
-        );
-        return (
-          <li key={route.id} className="grid">
-            {route.status === "soon" ? (
-              pill
-            ) : (
-              <Link href={`/routes/${route.id}`} className="block h-full rounded-lg hover:opacity-95 focus-visible:outline-offset-4">
-                {pill}
-              </Link>
-            )}
-          </li>
-        );
-      })}
-    </ul>
   );
 }

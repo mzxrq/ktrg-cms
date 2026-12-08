@@ -17,10 +17,11 @@ test("the signed-in branch: your walk as the first chapter on a ground with the 
 });
 
 test("the signed-in branch: courses with the kuzu vine, the map as its own chapter, the story with the staff, all seamed", () => {
-  expect(topBranch).toMatch(/<KuzuVine \/>/);
-  expect(topBranch).toMatch(/id="map-title"/);
+  // The courses and the map are one chapter with a switch (CourseMapSection), drawn with the vine and, here, the seam.
+  expect(topBranch).toMatch(/coursesAndMap\(true\)/);
+  expect(landing).toMatch(/<KuzuVine \/>/);
   expect(topBranch).toMatch(/<StaffAndWaves \/>/);
-  expect(topBranch.match(/<SeamFade /g)?.length).toBeGreaterThanOrEqual(3);
+  expect(topBranch.match(/<SeamFade /g)?.length).toBeGreaterThanOrEqual(1);
 });
 
 test("the signed-in home has no scroll scene: it keeps the hero and skips the journey", () => {
