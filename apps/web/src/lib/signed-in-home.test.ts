@@ -6,7 +6,8 @@ import { join } from "node:path";
 // same chapter system as the logged-out one, without the scroll scene: your walk first, then the courses, the map, the notices and
 // blog, the story and the film, each on its own ground with a drawing and a soft seam.
 const landing = readFileSync(join(import.meta.dir, "..", "components", "landing", "Landing.tsx"), "utf8").replace(/\r\n/g, "\n");
-const topBranch = landing.slice(landing.indexOf("{top ? (\n          <>\n            {/* 1: your walk"), landing.indexOf(") : (\n          <>\n            {/* 4:"));
+// Since 2026-12-08 the sections are functions called in the saved order: the signed-in ones are the walk, the story and the member's own call of the courses.
+const topBranch = landing.slice(landing.indexOf("const walkSection"), landing.indexOf("const groups:"));
 
 test("the branch was found", () => {
   expect(topBranch.length).toBeGreaterThan(1000);
@@ -18,7 +19,7 @@ test("the signed-in branch: your walk as the first chapter on a ground with the 
 
 test("the signed-in branch: courses with the kuzu vine, the map as its own chapter, the story with the staff, all seamed", () => {
   // The courses and the map are one chapter with a switch (CourseMapSection), drawn with the vine and, here, the seam.
-  expect(topBranch).toMatch(/coursesAndMap\(true\)/);
+  expect(topBranch).toMatch(/coursesAndMap\(audience === "member"\)/);
   expect(landing).toMatch(/<KuzuVine \/>/);
   expect(topBranch).toMatch(/<StaffAndWaves \/>/);
   expect(topBranch.match(/<SeamFade /g)?.length).toBeGreaterThanOrEqual(1);
