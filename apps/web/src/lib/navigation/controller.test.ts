@@ -283,6 +283,29 @@ describe("far from the course", () => {
     walkAt(135.005, LAT + 0.0002);
     expect(c.snapshot.state.far).toBe(false);
   });
+
+  test("the walking-path request says asking, then failed or busy, and choosing to walk again asks again", async () => {
+    const answers = [{ ok: false as const, backOff: false }, { ok: true as const, line: [[135.005, FAR_LAT], [135.005, LAT]] as LinePoint[] }, { ok: false as const, backOff: true }];
+    let release: (() => void) | null = null;
+    const { c, walkAt } = setup(new Set(), () => new Promise((done) => (release = () => done(answers.shift()!))));
+    await c.start();
+    walkAt(135.005, FAR_LAT);
+    expect(c.snapshot.pathAsk).toBe(null);
+    const ask = async () => {
+      c.chooseWalk();
+      expect(c.snapshot.pathAsk).toBe("asking");
+      release!();
+      await Promise.resolve();
+      await Promise.resolve();
+      return c.snapshot.pathAsk;
+    };
+    expect(await ask()).toBe("failed");
+    expect(await ask()).toBe(null); // the path arrived
+    expect(c.snapshot.pathLine).not.toBe(null);
+    expect(await ask()).toBe("busy");
+    c.stop();
+    expect(c.snapshot.pathAsk).toBe(null);
+  });
 });
 
 describe("a stop walked past", () => {

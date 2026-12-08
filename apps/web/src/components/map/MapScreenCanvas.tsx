@@ -233,8 +233,8 @@ export function MapScreenCanvas({
           style: mapStyleSource(settings, i18n.locale),
           center: camera?.center ?? START_CENTER,
           zoom: camera?.zoom ?? 8.6,
-          // Tilted a little from the start, so the mountains read as a landscape. Three fingers change it (MapHelp).
-          pitch: camera?.pitch ?? 45,
+          // Flat from the start: tilted, the stamp range circles read as ellipses (boss, 2026-12-08). The compass or three fingers tilt it (MapHelp).
+          pitch: camera?.pitch ?? 0,
           bearing: camera?.bearing ?? 0,
           minZoom: zoomLimits.min,
           maxZoom: zoomLimits.max,
@@ -472,7 +472,7 @@ export function MapScreenCanvas({
   }, [follow]);
 
   // The compass: its needle shows where north is, and a tap lays the map flat or tilts it again.
-  const [camera, setCamera] = useState({ bearing: 0, pitch: 45 });
+  const [camera, setCamera] = useState({ bearing: 0, pitch: 0 });
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;

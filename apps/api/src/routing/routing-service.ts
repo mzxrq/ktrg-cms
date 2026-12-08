@@ -24,7 +24,8 @@ export interface RoutingService {
   snap(points: readonly LatLng[]): Promise<SnapResult>;
 }
 
-const ENDPOINT = "https://api.openrouteservice.org/v2/directions/foot-hiking/geojson";
+// api.openrouteservice.org answers 410 Gone since 2026-11-24 (moved to api.heigit.org).
+const ENDPOINT = "https://api.heigit.org/openrouteservice/v2/directions/foot-hiking/geojson";
 /** A rough point is moved to the nearest path within this many metres. */
 const SEARCH_RADIUS_M = 1000;
 /** The longest line taken from the service (the route line allows 50,000 points). */
