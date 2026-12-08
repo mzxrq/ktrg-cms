@@ -49,6 +49,8 @@ export function termsWith(mine: OwnText): Terms {
 }
 
 export interface CustomPage extends SeoFields {
+  /** Missing in an answer from before pages carried it. */
+  id?: string;
   slug: string;
   titleJa: string;
   titleEn: string | null;

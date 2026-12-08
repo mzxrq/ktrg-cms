@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { RouteEditor } from "@/components/admin/RouteEditor";
-import { AdminBack } from "@/components/admin/AdminBack";
 import { initLingui } from "@/i18n/server";
 import { adminGet } from "@/lib/admin/admin-fetch";
 import { draftFromServer } from "@/lib/admin/route-draft";
@@ -34,7 +33,7 @@ export default async function EditRoutePage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="flex flex-col gap-4">
-      <RouteEditor back={<AdminBack href="/admin/routes"><Trans>戻る</Trans></AdminBack>} initial={draftFromServer(one.body.route, one.body.spots)} order={order || 1}
+      <RouteEditor initial={draftFromServer(one.body.route, one.body.spots)} order={order || 1}
         locale={i18n.locale}
         shared={one.body.shared ?? []}
         sharedWith={one.body.sharedWith ?? {}}

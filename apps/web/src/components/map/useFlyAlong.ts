@@ -10,7 +10,7 @@ import { motionLevel } from "@/lib/motion";
 type LatLng = { lat: number; lng: number };
 
 /** Where the flight is: the distance from the start and the height there (null where the line has none). */
-export type FlightAt = { km: string; m: number | null };
+export type FlightAt = { km: string; m: number | null; /** How far along the course, 0 to 1. */ at: number };
 
 /** The elevation source the course page and the big map both use (registerGsiDem must have run on that map). */
 export const DEM_SOURCE = "gsi-dem";
@@ -48,6 +48,8 @@ export function useFlyAlong({
   mapGen?: number;
 }) {
   const [flightAt, setFlightAt] = useState<FlightAt | null>(null);
+  // True while the camera waits at a stop.
+  const [paused, setPaused] = useState(false);
   // 次へ while paused: go on before its seconds are up.
   const skipPause = useRef(false);
   const calls = useRef({ onPause, onEnd, onMove });
@@ -89,6 +91,7 @@ export function useFlyAlong({
         }
         holdUntil = 0;
         skipPause.current = false;
+        setPaused(false);
         calls.current.onPause(null);
       } else {
         d = Math.min(path.total, d + (dt / 1000 / seconds) * path.total);
@@ -98,6 +101,7 @@ export function useFlyAlong({
         d = pause.d;
         nextPause++;
         holdUntil = now + (pauseSeconds.get(pause.id) ?? 5) * 1000;
+        setPaused(true);
         calls.current.onPause(pause.id);
       }
       const at = pointAt(path, d);
@@ -105,9 +109,9 @@ export function useFlyAlong({
       map.jumpTo({ center: [at.lng, at.lat], bearing, pitch: 60, zoom: 14.5 });
       calls.current.onMove?.(at);
       const height = heightAt(path, heights, d);
-      const next = { km: (d / 1000).toFixed(1), m: height === null ? null : Math.round(height) };
-      if (`${next.km}|${next.m}` !== shown) {
-        shown = `${next.km}|${next.m}`;
+      const next = { km: (d / 1000).toFixed(1), m: height === null ? null : Math.round(height), at: Math.round((d / path.total) * 1000) / 1000 };
+      if (`${next.km}|${next.m}|${next.at}` !== shown) {
+        shown = `${next.km}|${next.m}|${next.at}`;
         setFlightAt(next);
       }
       if (d >= path.total && !holdUntil) calls.current.onEnd();
@@ -127,6 +131,7 @@ export function useFlyAlong({
       document.removeEventListener("visibilitychange", onHide);
       calls.current.onMove?.(null);
       setFlightAt(null);
+      setPaused(false);
       // The map may already be gone (the page was left mid-flight).
       if (!map.getCanvasContainer().isConnected) return;
       if (raised) map.setTerrain(null);
@@ -134,5 +139,5 @@ export function useFlyAlong({
     };
   }, [on, mapRef, mapGen, line, stops, heights]);
 
-  return { flightAt, skip: () => (skipPause.current = true) };
+  return { flightAt, paused, skip: () => (skipPause.current = true) };
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { ChevronIcon, ChevronLeftIcon, CloseIcon, ExpandIcon, ListIcon, MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
@@ -29,6 +29,8 @@ import { mapStyleSource } from "@/lib/large-map-style";
 import { GSI_DEM_SOURCE, registerGsiDem } from "@/lib/gsi-dem";
 import { motionLevel } from "@/lib/motion";
 import { setElevationCursor } from "@/lib/elevation-cursor";
+import { buildProfile } from "@/lib/elevation-profile";
+import { stripPaths } from "@/lib/elevation-strip";
 import { DEM_SOURCE, useFlyAlong } from "./useFlyAlong";
 import type { FlyStop } from "@/lib/fly-along";
 import type { MapSettings } from "@/lib/map-settings";
@@ -367,14 +369,21 @@ export function TrailMap({
 
   // The fly-along (lib: useFlyAlong, the same player as the big map's): only on the enlarged map in 3D. At each pause the
   // stop is chosen, so the stepper names it and opens its card, as the arrows do.
-  const { flightAt, skip } = useFlyAlong({
+  // The last stop the flight reached (for "n / N" in its bar); the strip is the course's own profile, as the elevation chart.
+  const [reached, setReached] = useState(-1);
+  const profile = useMemo(() => (line && lineElevations ? buildProfile(line, lineElevations) : null), [line, lineElevations]);
+  const strip = useMemo(() => (profile ? stripPaths(profile, 300, 40) : null), [profile]);
+  const { flightAt, paused, skip } = useFlyAlong({
     mapRef,
     on: flying && expanded && terrain,
     line,
     stops,
     heights: lineElevations,
     mapGen,
-    onPause: (id) => setSelected(id ? { kind: "stop", id } : null),
+    onPause: (id) => {
+      setSelected(id ? { kind: "stop", id } : null);
+      if (id) setReached(stops.findIndex((s) => s.id === id));
+    },
     onEnd: () => setFlying(false),
     onMove: setElevationCursor,
   });
@@ -442,10 +451,11 @@ export function TrailMap({
   );
   const stopName = selectedStop?.name ?? "";
   // The chosen stop's card: over the map, and `bare` inside the stepper under it.
-  const stopCard = (bare: boolean) =>
+  const stopCard = (bare: boolean, action?: ReactNode) =>
     selectedStop ? (
       <StopCard
         bare={bare}
+        action={action}
         order={selectedStop.order}
         name={selectedStop.name}
         nameLang={selectedStop.nameLang}
@@ -471,6 +481,22 @@ export function TrailMap({
   }
 
   const stepper = stops.length > 1;
+  // ルート再生 (enlarged only): it turns 3D on by itself; only at the full motion level, a moving camera is a lot of motion.
+  const play =
+    expanded && stepper && motionLevel() === "full" ? (
+      <button
+        type="button"
+        onClick={() => {
+          setReached(-1);
+          setTerrain(true);
+          setFlying(true);
+        }}
+        className={buttonStyle("primary", "md", "inline-flex flex-1 whitespace-nowrap [&_svg]:shrink-0")}
+      >
+        <PlayIcon />
+        {t`ルート再生`}
+      </button>
+    ) : null;
 
   return (
     <section
@@ -523,16 +549,6 @@ export function TrailMap({
               <WarningIcon />
             </span>
             {t`仮のコース・位置（未確認）`}
-          </p>
-        ) : null}
-
-        {/* Where the fly-along is: the distance from the start and the height there (from the line, as the elevation chart). */}
-        {flightAt ? (
-          <p
-            aria-live="off"
-            className={`absolute left-3 z-10 rounded-lg bg-paper/95 px-3 py-1 text-lg font-bold tabular-nums text-ink shadow-sm ${draft ? "top-[calc(7.5rem+var(--top-clear))]" : "top-[calc(4.5rem+var(--top-clear))]"}`}
-          >
-            {flightAt.m === null ? `${flightAt.km} km` : t`標高 ${flightAt.m} m・${flightAt.km} km`}
           </p>
         ) : null}
 
@@ -594,23 +610,77 @@ export function TrailMap({
       {/* Enlarged: one layer over the whole map that lets touches through to it; the pills rise to the top row (order-first,
           mb-auto), the rest sits at the bottom, above the required map credit. */}
       <div className={`flex flex-col gap-2 px-3 print:hidden ${expanded ? "pointer-events-none absolute inset-0 z-10 justify-end pb-[calc(2.25rem+env(safe-area-inset-bottom,0px))] pt-[calc(0.75rem+var(--top-clear))] [&>*]:pointer-events-auto" : "pb-2 @4xl:pointer-events-none @4xl:absolute @4xl:inset-x-2 @4xl:bottom-8 @4xl:z-10 @4xl:max-h-[calc(100%-4rem)] @4xl:p-0 @4xl:[&>*]:pointer-events-auto"}`}>
-        {/* The fly-along, labelled, just above the stepper it plays through (the stepper's card is its card at each stop). It
-            turns 3D on by itself. Only at the full motion level: a moving camera is a lot of motion. */}
-        {expanded && motionLevel() === "full" && stepper ? (
-          <button
-            type="button"
-            onClick={() => {
-              if (!flying) setTerrain(true);
-              setFlying((on) => !on);
-            }}
-            aria-pressed={flying}
-            className={buttonStyle("primary", "md", "order-1 inline-flex self-start shadow-md @4xl:order-none")}
-          >
-            {flying ? <StopIcon /> : <PlayIcon />}
-            {flying ? t`停止` : t`ルート再生`}
-          </button>
+        {/* Enlarged: the one card at the bottom (stepper, the stop, the actions). On a wide screen it sits at the left, above the pills.
+            ルート再生 turns 3D on by itself; only at the full motion level: a moving camera is a lot of motion. */}
+        {/* While it plays: a card at each stop, and the dark bar with where the flight is, the strip and the buttons. */}
+        {expanded && flying ? (
+          <div className="order-2 flex w-full flex-col gap-2 @4xl:order-none @4xl:max-w-md">
+            {paused && selectedStop ? (
+              <StopCard
+                variant="paused"
+                order={selectedStop.order}
+                name={selectedStop.name}
+                nameLang={selectedStop.nameLang}
+                status={selectedStop.status}
+                href={selectedStop.href}
+                fly={selectedStop.fly}
+                draft={draft}
+              />
+            ) : null}
+            <div className="rounded-xl bg-ink p-3 text-paper shadow-md">
+              <div className="flex items-baseline justify-between gap-3 text-lg font-bold tabular-nums">
+                <p aria-live="off">
+                  {flightAt ? (flightAt.m === null ? `${flightAt.km} km` : t`標高 ${flightAt.m} m・${flightAt.km} km`) : ""}
+                </p>
+                <p>
+                  {reached === -1 ? "－" : reached + 1} / {stops.length}
+                </p>
+              </div>
+              {strip ? (
+                <div className="relative mt-2 h-10" aria-hidden="true">
+                  <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="size-full text-paper">
+                    <path d={strip.area} fill="currentColor" opacity="0.3" />
+                    <path d={strip.line} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                  {flightAt ? <span className="absolute inset-y-0 w-0.5 bg-paper" style={{ left: `${flightAt.at * 100}%` }} /> : null}
+                </div>
+              ) : null}
+              <div className="mt-2 flex items-center gap-2">
+                <button type="button" onClick={() => setFlying(false)} className={buttonStyle("action", "md", "inline-flex flex-1")}>
+                  <StopIcon />
+                  {t`停止`}
+                </button>
+                <button type="button" onClick={() => skip()} aria-label={t`次のスポット`} className={hit}>
+                  <span className={disc}>
+                    <ChevronIcon />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
         ) : null}
-        {selectedStop || selectedPlace ? (
+        {expanded && stepper && !flying ? (
+          <div className="order-2 w-full rounded-xl bg-paper p-3 shadow-md @4xl:order-none @4xl:max-w-md">
+            <div role="group" aria-label={t`スポットを順に見る`} className="flex items-center">
+              <button type="button" onClick={() => goToStop(-1)} disabled={stopIndex === 0} aria-label={t`前のスポット`} className={hit}>
+                <span className={disc}>
+                  <ChevronLeftIcon />
+                </span>
+              </button>
+              <p className="min-w-0 flex-1 truncate text-center text-lg font-bold" lang={selectedStop?.nameLang}>
+                {selectedStop ? `${selectedStop.order ? `${selectedStop.order}. ` : ""}${selectedStop.name}` : t`スポットを順に見る`}
+              </p>
+              <button type="button" onClick={() => goToStop(1)} disabled={stopIndex === stops.length - 1} aria-label={t`次のスポット`} className={hit}>
+                <span className={disc}>
+                  <ChevronIcon />
+                </span>
+              </button>
+            </div>
+            {/* The chosen stop is the stop card itself (status, photo, note, 詳細を見る), with ルート再生 beside 詳細を見る: one card. */}
+            {selectedStop ? <div className="mt-2 border-t border-line pt-2">{stopCard(true, play)}</div> : play ? <div className="mt-2 flex">{play}</div> : null}
+          </div>
+        ) : null}
+        {(selectedStop && !(expanded && stepper)) || selectedPlace ? (
           // Under the map a stop's card joins the stepper, which already names it (below); this one is for over the map.
           <div className={`order-2 min-h-0 overflow-y-auto rounded-xl shadow-md @4xl:order-none ${selectedStop && stepper ? "hidden @4xl:block" : ""}`}>
             {selectedStop ? (
@@ -649,7 +719,7 @@ export function TrailMap({
               </button>
             ) : null}
           </div>
-          {stepper ? (
+          {stepper && !expanded ? (
             // With a stop chosen, under the map, the pill grows into one block with that stop's card (no second name).
             <div className={`order-1 w-full shrink-0 border border-ink bg-paper/95 shadow-sm @4xl:order-none @4xl:w-auto @4xl:rounded-full ${selectedStop ? "rounded-xl" : "rounded-full"}`}>
             <div role="group" aria-label={t`スポットを順に見る`} className="flex items-center">

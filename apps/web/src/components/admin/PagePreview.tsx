@@ -3,7 +3,10 @@
 import { useDeferredValue, useEffect, useState, type ComponentProps } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { Landing } from "@/components/landing/Landing";
+import { TrailNotices } from "@/components/landing/TrailNotices";
 import { homeTextIn } from "@/lib/home-text";
+import { sectionsFor, type Audience, type HomeLayout } from "@/lib/home-layout";
+import { HOME_NOTICES } from "@/lib/notice-link";
 import type { PageText } from "@/lib/page-text";
 import { PreviewFrame } from "./PreviewFrame";
 
@@ -11,11 +14,16 @@ import { PreviewFrame } from "./PreviewFrame";
 // inside must not take the editor away from unsaved text. Typing stays quick: the preview catches up a moment later.
 
 /** What the home page shows besides its words, as a visitor sees it now. */
-export type HomeData = Omit<ComponentProps<typeof Landing>, "locale" | "top" | "text">;
+export type HomeData = Omit<ComponentProps<typeof Landing>, "locale" | "top" | "text" | "sections">;
 
-export function PagePreview({ text, locale, home }: { text: PageText; locale: string; home?: HomeData }) {
+/**
+ * `layout`: draw the page in the order being edited for one audience (管理 > ページ > ホーム > 並べ替え), in the language shown in the
+ * frame. The signed-in page has only its notices in place of the walker's progress (that is the visitor's own data).
+ */
+export function PagePreview({ text, locale, home, layout }: { text: PageText; locale: string; home?: HomeData; layout?: { layout: HomeLayout | null; audience: Audience } }) {
   const { t } = useLingui();
   const shown = useDeferredValue(text);
+  const order = useDeferredValue(layout);
   const [calm, setCalm] = useState(false);
   // Phone: the page in a phone-shaped frame (a narrow box makes the page choose its phone layout); else the full width of the screen.
   const [phone, setPhone] = useState(false);
@@ -47,7 +55,16 @@ export function PagePreview({ text, locale, home }: { text: PageText; locale: st
     <PreviewFrame locale={locale} canWiden={false} plain={!phone} extra={buttons}>
       {(lang) => (
         <div inert key={`${lang}-${calm}-${phone}`}>
-          {home ? <Landing {...home} locale={lang} text={homeTextIn(shown, lang)} still /> : null}
+          {home ? (
+            <Landing
+              {...home}
+              locale={lang}
+              text={homeTextIn(shown, lang)}
+              sections={order ? sectionsFor(order.layout, order.audience, lang) : undefined}
+              top={order?.audience === "member" ? <div className="mx-auto w-full max-w-5xl px-5"><TrailNotices notices={home.notices} locale={lang} limit={HOME_NOTICES} className="" /></div> : undefined}
+              still
+            />
+          ) : null}
         </div>
       )}
     </PreviewFrame>

@@ -4,7 +4,7 @@ Approved mock-ups (2026-12-07, user): the design canvas "Home strip mock-up", pa
 Each stage is its own pull request, merged before the next one starts (never stacked). New Japanese and English
 wording is drafted in the PR and reviewed with the user before merge (see the text review sheet).
 
-## Stage 1: a course has its own 公開する (this PR)
+## Stage 1: a course has its own 公開する (done, #669)
 
 - `routes.published` (boolean). The migration publishes every course that is "ready" today (a published stamp place),
   so the live site does not change on the day it ships; a course made after it starts as 下書き.
@@ -19,7 +19,7 @@ wording is drafted in the PR and reviewed with the user before merge (see the te
   only when the required items are done and nothing is unsaved; it is never in the header (it looked like save).
   The course list shows 下書き for an unpublished course.
 
-## Stage 2: the visitor course page (/routes/[id])
+## Stage 2: the visitor course page (/routes/[id]) (done, #669)
 
 - Order on a phone: cover, name, facts, notices, description, 地図 + 標高グラフ, 道のり, then folds (歴史・由来,
   コースの動画, アクセス・交通, アドバイス, 出典), footer.
@@ -27,13 +27,13 @@ wording is drafted in the PR and reviewed with the user before merge (see the te
   オフライン, ブックマーク.
 - 準備中: photo, name, numbers and the checked line (today: name and one line).
 
-## Stage 3: the enlarged map and ルート再生
+## Stage 3: the enlarged map and ルート再生 (built, feat/enlarged-map)
 
 - One bottom card: stepper, the stop's photo and text, 詳細を見る beside ルート再生.
 - Playing: a bar with 標高 m・km, n / N, an elevation strip with the position, 停止, 次のスポット.
 - A pause at a stop shows the waypoint's 表示する写真 and 紹介コメント (its 3D再生の設定). Full motion level only, as today.
 
-## Stage 4: the admin course editor, map-first (several PRs)
+## Stage 4: the admin course editor, map-first (built, feat/enlarged-map; the old tabbed RouteEditor is gone)
 
 1. The workspace shell: the map fills the screen, side menu 概要 / 経由地 / 文章 / 地図と線 / チェック, the panel shows
    today's fields (moved, not rewritten), click a pin to open its waypoint. Reuses `useRouteDraft`, `CourseMapEditor`,
@@ -42,7 +42,7 @@ wording is drafted in the PR and reviewed with the user before merge (see the te
 3. The new-course setup: 名前 → 線 → 最初の経由地, steps 2 and 3 skippable, ends in the workspace.
 4. Retire the old tabbed `RouteEditor` once the workspace covers everything.
 
-## Stage 5: the home page
+## Stage 5: the home page (built, feat/enlarged-map; decisions 2026-12-08 in the decisions log)
 
 1. The first-visit order: story first, お知らせ right after it; the four quick buttons leave home.
 2. One section with a switch: コース案内 (a line of the real `RoutePill`s, published courses only; unpublished runs fold

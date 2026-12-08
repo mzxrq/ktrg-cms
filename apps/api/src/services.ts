@@ -120,7 +120,7 @@ export function createServices(deps: ServiceDeps): Services {
   const rateLimit = createRateLimiter({ store: stores.rateLimit, secret, now });
   const stamps = createStampService({ store: stores.stamps });
   const posts = createPostService({ store: stores.posts, photoHosts: deps.photoHosts, now, placeExists: async (id) => (await stores.places.get(id)) !== null, routeExists: async (id) => (await stores.content.getRoute(id)) !== null, spotExists: async (id) => (await stores.content.getSpot(id)) !== null, authorExists: async (id) => (await stores.authors.get(id)) !== null, tagExists: async (id) => (await stores.tags.get(id)) !== null });
-  const settings = createSiteSettingsService({ store: stores.siteSettings });
+  const settings = createSiteSettingsService({ store: stores.siteSettings, photoHosts: deps.photoHosts });
   const visits = createVisitService({ store: stores.visits, now });
   const routing = withDailyCap(deps.routing ?? createRoutingService({}), rateLimit);
   return {

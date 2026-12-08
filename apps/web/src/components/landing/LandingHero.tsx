@@ -6,7 +6,6 @@ import type { BannerSlide } from "@/lib/banners";
 import { buttonStyle } from "@/components/button";
 import { KatsuragiLogo } from "@/components/KatsuragiLogo";
 import { LocaleSelect } from "@/components/LocaleSwitcher";
-import { QuickLinks } from "@/components/landing/QuickLinks";
 
 // The first screen of the landing page: the admin's banner photos run from edge to edge of the page, with the line over them,
 // and under them the buttons. With no banner yet, one photo of the trail (public/home, from the Japan Heritage council, reused
@@ -21,15 +20,14 @@ const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unopti
 /**
  * No greeting over the photos any more, signed in or not (2026-12-04, user): the line only. `children` take the
  * buttons' place on the patterned band below (their progress, instead of signing up). `bare` leaves the band out: the
- * home page's banner (signed in, and the first beat of the journey, Journey.tsx), with the quick access links instead.
- * Since 2026-12-04 (user) that banner is short: a third of a phone screen; the four quick access buttons sit under it on
- * every screen, the language on the photo. `hasBlog` decides where the blog link goes (QuickLinks); `night`: the phone's links stand on the dark
- * ground of the chapter right under them (the journey's story), so the banner runs straight into it.
+ * home page's banner (signed in, and the first beat of the journey, Journey.tsx) (no links under it any more).
+ * Since 2026-12-04 (user) that banner is short: a third of a phone screen, the language on the photo. The four quick access
+ * buttons (QuickLinks) left the home page with the stage 5 order (2026-12-08); the component stays, unused for now.
  */
 /** The logo in white: its colours are theme tokens, so they are set to white for this one. Not where the sidebar already shows it (2026-12-04, user). */
 const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-0 wide:hidden [--color-brand:#fff] [--color-ink:#fff] [filter:drop-shadow(0_1px_4px_rgb(0_0_0/0.6))]`} />;
 
-export function LandingHero({ slides, locale, line, children, bare = false, hasBlog = false, night = false }: { slides: BannerSlide[]; locale: string; line: string; children?: ReactNode; bare?: boolean; hasBlog?: boolean; night?: boolean }) {
+export function LandingHero({ slides, locale, line, children, bare = false }: { slides: BannerSlide[]; locale: string; line: string; children?: ReactNode; bare?: boolean }) {
   const photos: HeroSlide[] = slides.flatMap((s) => (s.src ? [{ src: s.src, alt: locale === "ja" ? s.altJa : s.altEn, credit: s.credit, unoptimized: true }] : []));
   return (
     // data-cover: like a course page's photo, the picture runs behind the status bar of the installed app (globals.css).
@@ -67,7 +65,6 @@ export function LandingHero({ slides, locale, line, children, bare = false, hasB
           </div>
         ) : null}
       </div>
-      {bare ? <QuickLinks hasBlog={hasBlog} night={night} className={night ? "bg-night" : "bg-paper"} /> : null}
       {bare ? null : <div className="pattern-shippo">
       {children ? <div className="mx-auto max-w-6xl py-6 @[34rem]:px-6">{children}</div> : (
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 py-6 text-center @[34rem]:px-10 @[42rem]:flex-row @[42rem]:justify-between @[42rem]:text-left">
