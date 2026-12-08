@@ -94,7 +94,8 @@ export function PlacePanel(p: PlacePanelProps) {
 
   return (
     <li className={`rounded-2xl border-2 ${p.selected ? "border-ink" : "border-line"} bg-paper`}>
-      <div className="flex flex-wrap items-center gap-3 p-3">
+      {/* The workspace's sticky row already names it (number, name, state): this header would say it twice. */}
+      <div className={`flex flex-wrap items-center gap-3 p-3 ${p.fold ? "hidden" : ""}`}>
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-strong text-lg font-bold text-on-brand-strong">
           {p.number}
         </span>
@@ -114,7 +115,7 @@ export function PlacePanel(p: PlacePanelProps) {
       </div>
 
       {p.selected ? (
-        <div className="flex flex-col gap-6 border-t border-line p-4">
+        <div className={`flex flex-col gap-6 p-4 ${p.fold ? "" : "border-t border-line"}`}>
           {/* Where it stands, what still stops it (each a jump to its field), and the one action: before the form. */}
           <StatusStrip
             published={place.published}
