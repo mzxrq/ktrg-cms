@@ -82,6 +82,7 @@ export function CourseMapEditor({ d, confirmRemoval, lineCheck = true, onPinClic
         onSelectPlace={setSelectedKey}
         onPinClick={onPinClick}
         panelClosed={onPinClick !== undefined}
+        flyToSelected={onPinClick !== undefined}
         area={{ value: draft.area, onChange: (value) => dispatch({ type: "area", value }) }}
         onPatchPlace={(key, patch) => guarded(key, { type: "place", key, patch })}
         placeSettings={(key, pickOnMap) => {

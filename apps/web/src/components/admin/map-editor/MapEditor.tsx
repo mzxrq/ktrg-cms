@@ -1,5 +1,6 @@
 "use client";
 
+import { motionLevel } from "@/lib/motion";
 import { onGlobe } from "@/lib/admin/save-plan";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
@@ -104,6 +105,8 @@ export interface MapEditorProps {
   onPinClick?: (key: string) => void;
   /** The floating list starts closed (the course workspace lists the waypoints in its own panel); its button still opens it. */
   panelClosed?: boolean;
+  /** The course workspace: a waypoint chosen outside the map (the panel's list, previous / next) brings the map to it. */
+  flyToSelected?: boolean;
   /** Changes a waypoint's name, kind, stamp switch or side-trip switch. */
   onPatchPlace: (key: string, patch: PlacePatch) => void;
   /** The open waypoint's 種類 and switches (WaypointTypeFields, the same as the 経由地 tab), with the map's 遥拝 pick button. */
@@ -224,6 +227,8 @@ export function MapEditor(props: MapEditorProps) {
   }, [gpxMenu]);
   const fileInput = useRef<HTMLInputElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
+  // The waypoint last chosen by a click on its pin: in view already, so the workspace's fly-to leaves the camera alone.
+  const pinPicked = useRef<string | null>(null);
   const mlRef = useRef<typeof import("maplibre-gl") | null>(null);
   const markers = useRef(new Map<string, { marker: Marker; el: HTMLButtonElement; shape: string }>());
   const anchorMarkers = useRef<Marker[]>([]);
@@ -619,6 +624,7 @@ export function MapEditor(props: MapEditorProps) {
             setPicking(null);
             return;
           }
+          pinPicked.current = p.key; // chosen on the map: it is in view, the camera stays
           latest.current.onSelectPlace(p.key);
           latest.current.onPinClick?.(p.key);
         });
@@ -636,6 +642,22 @@ export function MapEditor(props: MapEditorProps) {
       entry.el.setAttribute("aria-pressed", String(p.key === props.selectedKey));
     }
   }, [props.places, props.selectedKey, ready, t]);
+
+  // ---- The course workspace: a waypoint chosen in the panel (its list, previous / next) brings the map to it.
+  useEffect(() => {
+    const map = mapRef.current;
+    const key = props.selectedKey;
+    if (!props.flyToSelected || !ready || !map || !key) return;
+    if (pinPicked.current === key) {
+      pinPicked.current = null;
+      return;
+    }
+    const p = latest.current.places.find((x) => x.key === key);
+    if (!p || p.lat === null || p.lng === null) return;
+    const zoom = Math.max(map.getZoom(), 15);
+    if (motionLevel() === "full") map.flyTo({ center: [p.lng, p.lat], zoom, duration: 700 });
+    else map.jumpTo({ center: [p.lng, p.lat], zoom });
+  }, [props.selectedKey, props.flyToSelected, ready]);
 
   // ---- 遥拝: a dashed link from a place to the waypoint it is worshipped from (where its stamp is pressed).
   useEffect(() => {
