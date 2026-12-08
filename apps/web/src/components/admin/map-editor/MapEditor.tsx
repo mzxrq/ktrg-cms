@@ -107,6 +107,8 @@ export interface MapEditorProps {
   panelClosed?: boolean;
   /** The course workspace: a waypoint chosen outside the map (the panel's list, previous / next) brings the map to it. */
   flyToSelected?: boolean;
+  /** A phone: the place search and the hint lines step aside so the map has the room (the hint is still read out). */
+  compact?: boolean;
   /** Changes a waypoint's name, kind, stamp switch or side-trip switch. */
   onPatchPlace: (key: string, patch: PlacePatch) => void;
   /** The open waypoint's 種類 and switches (WaypointTypeFields, the same as the 経由地 tab), with the map's 遥拝 pick button. */
@@ -1013,7 +1015,7 @@ export function MapEditor(props: MapEditorProps) {
           ) : null}
         </div>
         <input ref={fileInput} type="file" accept=".gpx,application/gpx+xml,text/xml,application/xml" onChange={onFile} className="sr-only" tabIndex={-1} aria-hidden="true" />
-        <span className="text-sm text-muted">{working ? t`ルートを検索しています…` : t`経由地間のルートは自動で生成されます。`}</span>
+        <span className={props.compact ? "sr-only" : "text-sm text-muted"}>{working ? t`ルートを検索しています…` : t`経由地間のルートは自動で生成されます。`}</span>
         <div className="flex basis-full flex-wrap gap-2 empty:hidden">
         <input
           ref={heightsInput}
@@ -1036,7 +1038,7 @@ export function MapEditor(props: MapEditorProps) {
       </div>
 
 
-      <div className="relative">
+      <div className={props.compact ? "hidden" : "relative"}>
       <form
         role="search"
         onSubmit={(e) => {
@@ -1082,7 +1084,8 @@ export function MapEditor(props: MapEditorProps) {
       ) : null}
       </div>
 
-      <p className="line-clamp-2 min-h-[2.5rem] text-sm text-muted" aria-live="polite" title={note ?? hint}>
+      {/* compact (the phone): the hint is still read out, but takes no room from the map. */}
+      <p className={props.compact ? "sr-only" : "line-clamp-2 min-h-[2.5rem] text-sm text-muted"} aria-live="polite" title={note ?? hint}>
         {note ?? hint}
       </p>
 

@@ -20,7 +20,7 @@ import type { useRouteDraft } from "./useRouteDraft";
  * One course's map editor and its line check, on a `useRouteDraft` draft. Shared by the course page and the one map.
  * `lineCheck={false}` leaves the line check out (the workspace shows `CourseLineCheck` in its panel); `onPinClick` hears a click on a pin.
  */
-export function CourseMapEditor({ d, confirmRemoval, lineCheck = true, onPinClick }: { d: ReturnType<typeof useRouteDraft>; confirmRemoval: (key: string) => Promise<boolean>; lineCheck?: boolean; onPinClick?: (key: string) => void }) {
+export function CourseMapEditor({ d, confirmRemoval, lineCheck = true, onPinClick, compact = false }: { d: ReturnType<typeof useRouteDraft>; confirmRemoval: (key: string) => Promise<boolean>; lineCheck?: boolean; onPinClick?: (key: string) => void; /** A phone: the map without the search and hint lines. */ compact?: boolean }) {
   const { t } = useLingui();
   const messages = useErrorMessages();
   const { state, dispatch, draft, selectedKey, setSelectedKey, guarded, heightsState } = d;
@@ -83,6 +83,7 @@ export function CourseMapEditor({ d, confirmRemoval, lineCheck = true, onPinClic
         onPinClick={onPinClick}
         panelClosed={onPinClick !== undefined}
         flyToSelected={onPinClick !== undefined}
+        compact={compact}
         area={{ value: draft.area, onChange: (value) => dispatch({ type: "area", value }) }}
         onPatchPlace={(key, patch) => guarded(key, { type: "place", key, patch })}
         placeSettings={(key, pickOnMap) => {
