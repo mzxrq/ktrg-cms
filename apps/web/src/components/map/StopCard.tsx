@@ -21,6 +21,7 @@ export function StopCard({
   onClose,
   bare = false,
   fly,
+  variant = "card",
 }: {
   /** null for a side trip (寄り道): no number. */
   order: number | null;
@@ -38,6 +39,8 @@ export function StopCard({
   /** What the fly-along shows here (lib/fly-along.ts): its photo, its short line, and 寄り道におすすめ for a side trip. The
    *  stepper's card is the fly-along's card too (user, 2026-11-26: no second card). */
   fly?: FlyStop;
+  /** "paused": the card the fly-along shows while it waits at a stop: a large photo, the name and its note, nothing to press. */
+  variant?: "card" | "paused";
 }) {
   const { t } = useLingui();
   const close = onClose ? (
@@ -45,6 +48,24 @@ export function StopCard({
       <XIcon />
     </button>
   ) : null;
+  if (variant === "paused") {
+    return (
+      <div className="flex flex-col gap-2 overflow-hidden rounded-xl bg-paper pb-3 shadow-md" role="status">
+        {fly?.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={fly.photo} alt="" className="h-30 w-full object-cover" />
+        ) : null}
+        <p className="px-3 text-xl font-bold leading-snug">
+          {order === null ? "" : `${order}. `}<span lang={nameLang}>{name}</span>
+        </p>
+        {fly?.note ? (
+          <p lang={fly.noteLang} className="px-3 text-base">
+            {fly.note}
+          </p>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div className={bare ? "flex flex-col gap-2" : "flex flex-col gap-2 rounded-xl border-2 border-line bg-paper p-3"} role="status">
       {bare ? null : (
