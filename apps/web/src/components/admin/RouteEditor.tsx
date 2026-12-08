@@ -531,12 +531,14 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             ))}
           </nav>,
           )}
-          <div id="editor-panel" className="flex min-h-0 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
+          {/* relative: the photo fields' hidden file inputs (sr-only, absolute) are placed against this box and stay inside its
+              scroll; against the page they stretched it past the workspace (an empty area to scroll into, user 2026-12-08). */}
+          <div id="editor-panel" className="relative flex min-h-0 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
             <RestoreOffer d={d} initial={initial} locale={locale} />
             {sectionBody(section, true)}
             {deleteBlock}
           </div>
-          <div className="min-h-0 min-w-0 overflow-y-auto [--map-h:calc(100dvh-17rem)]">
+          <div className="relative min-h-0 min-w-0 overflow-y-auto [--map-h:calc(100dvh-17rem)]">
             <div className={`flex flex-col gap-3 ${previewChoice === true ? "hidden" : ""}`}>
               <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} onPinClick={() => setSection("places")} />
             </div>
