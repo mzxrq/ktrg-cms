@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLingui } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { usePanelSlot, useSidebar } from "./AdminFrame";
 import { isActiveItem, useAdminMenu, type AdminMenuSection } from "./admin-menu";
 
@@ -30,25 +30,41 @@ export function AdminRail({ lists, isAdmin, top, bottom }: MenuProps & { top: Re
       ? [{ key: s.title, href: s.items[0]!.href, label: s.title, icon: s.icon, active: s === open }]
       : s.items.map((i) => ({ key: i.key, href: i.href, label: i.label, icon: i.icon, active: isActiveItem(pathname, i) })),
   );
+  const { rail } = useSidebar();
+  // Expand on hover: the rail keeps its icon width in the page and opens over it while the pointer or the keyboard is in it.
+  const [peek, setPeek] = useState(false);
+  const wide = rail === "expanded" || (rail === "hover" && peek);
   return (
-    <div data-folded="true" className="group sticky top-0 z-20 hidden h-screen w-14 shrink-0 flex-col items-center gap-1 border-r border-line bg-surface py-3 lg:flex">
-      {top}
-      <nav aria-label={t`管理メニュー`} className="mt-2 flex flex-col items-center gap-1">
-        {entries.map((e) => (
-          <Link
-            key={e.key}
-            href={e.href}
-            aria-label={e.label}
-            data-tip={e.label}
-            data-tip-side="right"
-            aria-current={e.active ? "page" : undefined}
-            className={`${railButton} ${e.active ? "bg-lift text-ink shadow-md" : "text-muted hover:bg-lift hover:text-ink"}`}
-          >
-            {e.icon}
-          </Link>
-        ))}
-      </nav>
-      <div className="mt-auto flex flex-col items-center gap-2 pt-3">{bottom}</div>
+    <div className={`sticky top-0 z-20 hidden h-screen shrink-0 lg:block ${rail === "expanded" ? "w-56" : "w-14"}`}>
+      <div
+        data-folded={wide ? "false" : "true"}
+        onPointerEnter={() => setPeek(true)}
+        onPointerLeave={() => setPeek(false)}
+        onFocus={() => setPeek(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPeek(false);
+        }}
+        className={`group absolute inset-y-0 left-0 flex flex-col gap-1 border-r border-line bg-surface px-2 py-3 motion-safe:transition-[width] ${wide ? "w-56 items-stretch" : "w-14 items-center"} ${rail === "hover" && peek ? "shadow-xl" : ""}`}
+      >
+        <div className={`flex flex-col gap-1 ${wide ? "items-start" : "items-center"}`}>{top}</div>
+        <nav aria-label={t`管理メニュー`} className={`mt-2 flex flex-col gap-1 ${wide ? "items-stretch" : "items-center"}`}>
+          {entries.map((e) => (
+            <Link
+              key={e.key}
+              href={e.href}
+              aria-label={wide ? undefined : e.label}
+              data-tip={wide ? undefined : e.label}
+              data-tip-side="right"
+              aria-current={e.active ? "page" : undefined}
+              className={`${wide ? "flex h-10 items-center gap-3 rounded-md px-2.5 text-base [&_svg]:size-5 [&_svg]:shrink-0" : railButton} ${e.active ? "bg-lift text-ink shadow-md" : "text-muted hover:bg-lift hover:text-ink"}`}
+            >
+              {e.icon}
+              {wide ? <span className="truncate">{e.label}</span> : null}
+            </Link>
+          ))}
+        </nav>
+        <div className={`mt-auto flex flex-col gap-2 pt-3 ${wide ? "items-start" : "items-center"}`}>{bottom}</div>
+      </div>
     </div>
   );
 }
