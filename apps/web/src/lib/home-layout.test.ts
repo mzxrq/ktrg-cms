@@ -10,12 +10,15 @@ test("with no saved layout a visitor gets today's order, for either audience and
   expect(ids(sectionsFor({}, "first", "en"))).toEqual([...BUILTIN_ORDER.first]); // saved, but nothing for this audience
 });
 
-test("a saved list is shown in its order without the hidden ones; a language with none falls back to Japanese's", () => {
+test("a saved list is shown in its order without the hidden ones; a language with none borrows Japanese's order but not its added sections", () => {
   const layout: HomeLayout = { first: { ja: [...defaultSections("first").slice(0, 2), text("a"), text("b", true), ...defaultSections("first").slice(2)], en: [text("e")] } };
   expect(ids(sectionsFor(layout, "first", "ja")).slice(0, 4)).toEqual(["journey", "notices", "a", "courses"]);
   expect(ids(sectionsFor(layout, "first", "ja"))).not.toContain("b");
   expect(ids(sectionsFor(layout, "first", "en"))).toEqual(["e"]);
-  expect(ids(sectionsFor(layout, "first", "th"))).toEqual(ids(sectionsFor(layout, "first", "ja")));
+  expect(ids(sectionsFor(layout, "first", "th"))).toEqual([...BUILTIN_ORDER.first]);
+  const moved: HomeLayout = { first: { ja: [text("a"), ...defaultSections("first").reverse()] } };
+  expect(ids(sectionsFor(moved, "first", "en"))).toEqual([...BUILTIN_ORDER.first].reverse());
+  expect(ids(editableList(moved, "first", "en"))).not.toContain("a");
   expect(ids(sectionsFor(layout, "member", "ja"))).toEqual([...BUILTIN_ORDER.member]);
 });
 

@@ -24,10 +24,13 @@ const builtin = (id: string, hidden = false) => ({ kind: "builtin", id, hidden }
 /** Today's page, as a list. */
 export const defaultSections = (audience: Audience): HomeSection[] => BUILTIN_ORDER[audience].map((id) => builtin(id));
 
-/** The saved list for this audience and language, else Japanese's, else null (a language with no list of its own shows Japanese's). */
+/**
+ * The saved list for this audience and language, else Japanese's order of the page's own sections, else null. Sections an admin
+ * added hold text in one language, so a language with no list of its own never borrows them (nobody has to remember to save English).
+ */
 function savedList(layout: HomeLayout | null, audience: Audience, locale: string): HomeSection[] | null {
   const lists = layout?.[audience] as Record<string, HomeSection[] | undefined> | undefined;
-  return lists?.[locale] ?? lists?.ja ?? null;
+  return lists?.[locale] ?? lists?.ja?.filter((s) => s.kind === "builtin") ?? null;
 }
 
 /** What a visitor's page shows, in order: the saved list (hidden ones left out), or today's page when nothing is saved. */
