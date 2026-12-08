@@ -353,7 +353,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
           ) : (
             // The list stays in view on the left (drag to reorder, click to choose); the chosen waypoint's form beside it.
             <div className={`grid gap-4 ${ws ? "" : "lg:grid-cols-[17rem_minmax(0,1fr)]"}`}>
-              <div className={`min-w-0 rounded-lg border border-line bg-lift p-2 ${ws ? "max-h-64 overflow-y-auto" : "lg:sticky lg:top-[calc(var(--head)+1rem)] lg:max-h-[calc(100dvh-var(--head)-2rem)] lg:self-start lg:overflow-y-auto"} [overflow-anchor:none]`}>
+              <div className={`min-w-0 rounded-lg border border-line bg-lift p-2 ${ws ? "" : "lg:sticky lg:top-[calc(var(--head)+1rem)] lg:max-h-[calc(100dvh-var(--head)-2rem)] lg:self-start lg:overflow-y-auto"} [overflow-anchor:none]`}>
                 <PlaceOrderList
                   places={draft.places}
                   selectedKey={current?.key ?? null}
