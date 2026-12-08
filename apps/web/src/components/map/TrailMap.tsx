@@ -40,6 +40,7 @@ import { useCursorMarker } from "./useCursorMarker";
 import { PlaceCard, PlaceChips, PlaceList, TickBadge, filterPill } from "./PlacesPanel";
 import { StopCard } from "./StopCard";
 import { buttonStyle } from "@/components/button";
+import Link from "next/link";
 
 export interface MapStop {
   id: string;
@@ -594,23 +595,62 @@ export function TrailMap({
       {/* Enlarged: one layer over the whole map that lets touches through to it; the pills rise to the top row (order-first,
           mb-auto), the rest sits at the bottom, above the required map credit. */}
       <div className={`flex flex-col gap-2 px-3 print:hidden ${expanded ? "pointer-events-none absolute inset-0 z-10 justify-end pb-[calc(2.25rem+env(safe-area-inset-bottom,0px))] pt-[calc(0.75rem+var(--top-clear))] [&>*]:pointer-events-auto" : "pb-2 @4xl:pointer-events-none @4xl:absolute @4xl:inset-x-2 @4xl:bottom-8 @4xl:z-10 @4xl:max-h-[calc(100%-4rem)] @4xl:p-0 @4xl:[&>*]:pointer-events-auto"}`}>
-        {/* The fly-along, labelled, just above the stepper it plays through (the stepper's card is its card at each stop). It
-            turns 3D on by itself. Only at the full motion level: a moving camera is a lot of motion. */}
-        {expanded && motionLevel() === "full" && stepper ? (
-          <button
-            type="button"
-            onClick={() => {
-              if (!flying) setTerrain(true);
-              setFlying((on) => !on);
-            }}
-            aria-pressed={flying}
-            className={buttonStyle("primary", "md", "order-1 inline-flex self-start shadow-md @4xl:order-none")}
-          >
-            {flying ? <StopIcon /> : <PlayIcon />}
-            {flying ? t`停止` : t`ルート再生`}
-          </button>
+        {/* Enlarged: the one card at the bottom (stepper, the stop, the actions). On a wide screen it sits at the left, above the pills.
+            ルート再生 turns 3D on by itself; only at the full motion level: a moving camera is a lot of motion. */}
+        {expanded && stepper ? (
+          <div className="order-2 w-full rounded-xl bg-paper p-3 shadow-md @4xl:order-none @4xl:max-w-md">
+            <div role="group" aria-label={t`スポットを順に見る`} className="flex items-center">
+              <button type="button" onClick={() => goToStop(-1)} disabled={stopIndex === 0} aria-label={t`前のスポット`} className={hit}>
+                <span className={disc}>
+                  <ChevronLeftIcon />
+                </span>
+              </button>
+              <p className="min-w-0 flex-1 truncate text-center text-lg font-bold" lang={selectedStop?.nameLang}>
+                {selectedStop ? `${selectedStop.order ? `${selectedStop.order}. ` : ""}${selectedStop.name}` : t`スポットを順に見る`}
+              </p>
+              <button type="button" onClick={() => goToStop(1)} disabled={stopIndex === stops.length - 1} aria-label={t`次のスポット`} className={hit}>
+                <span className={disc}>
+                  <ChevronIcon />
+                </span>
+              </button>
+            </div>
+            {selectedStop?.fly?.photo || selectedStop?.fly?.note ? (
+              <div className="mt-2 flex gap-3">
+                {selectedStop.fly.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={selectedStop.fly.photo} alt="" className="size-20 shrink-0 rounded-lg object-cover" />
+                ) : null}
+                {selectedStop.fly.note ? (
+                  <p lang={selectedStop.fly.noteLang} className="line-clamp-2 min-w-0 flex-1 text-base">
+                    {selectedStop.fly.note}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+            <div className="mt-2 flex items-center gap-2">
+              {selectedStop?.href ? (
+                <Link href={selectedStop.href} className={buttonStyle("secondary", "md", "inline-flex flex-1")}>
+                  {t`詳細を見る`}
+                </Link>
+              ) : null}
+              {motionLevel() === "full" ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!flying) setTerrain(true);
+                    setFlying((on) => !on);
+                  }}
+                  aria-pressed={flying}
+                  className={buttonStyle("primary", "md", "inline-flex flex-1")}
+                >
+                  {flying ? <StopIcon /> : <PlayIcon />}
+                  {flying ? t`停止` : t`ルート再生`}
+                </button>
+              ) : null}
+            </div>
+          </div>
         ) : null}
-        {selectedStop || selectedPlace ? (
+        {(selectedStop && !(expanded && stepper)) || selectedPlace ? (
           // Under the map a stop's card joins the stepper, which already names it (below); this one is for over the map.
           <div className={`order-2 min-h-0 overflow-y-auto rounded-xl shadow-md @4xl:order-none ${selectedStop && stepper ? "hidden @4xl:block" : ""}`}>
             {selectedStop ? (
@@ -649,7 +689,7 @@ export function TrailMap({
               </button>
             ) : null}
           </div>
-          {stepper ? (
+          {stepper && !expanded ? (
             // With a stop chosen, under the map, the pill grows into one block with that stop's card (no second name).
             <div className={`order-1 w-full shrink-0 border border-ink bg-paper/95 shadow-sm @4xl:order-none @4xl:w-auto @4xl:rounded-full ${selectedStop ? "rounded-xl" : "rounded-full"}`}>
             <div role="group" aria-label={t`スポットを順に見る`} className="flex items-center">
