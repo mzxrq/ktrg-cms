@@ -29,6 +29,8 @@ import { mapStyleSource } from "@/lib/large-map-style";
 import { GSI_DEM_SOURCE, registerGsiDem } from "@/lib/gsi-dem";
 import { motionLevel } from "@/lib/motion";
 import { setElevationCursor } from "@/lib/elevation-cursor";
+import { buildProfile } from "@/lib/elevation-profile";
+import { stripPaths } from "@/lib/elevation-strip";
 import { DEM_SOURCE, useFlyAlong } from "./useFlyAlong";
 import type { FlyStop } from "@/lib/fly-along";
 import type { MapSettings } from "@/lib/map-settings";
@@ -368,14 +370,21 @@ export function TrailMap({
 
   // The fly-along (lib: useFlyAlong, the same player as the big map's): only on the enlarged map in 3D. At each pause the
   // stop is chosen, so the stepper names it and opens its card, as the arrows do.
-  const { flightAt, skip } = useFlyAlong({
+  // The last stop the flight reached (for "n / N" in its bar); the strip is the course's own profile, as the elevation chart.
+  const [reached, setReached] = useState(-1);
+  const profile = useMemo(() => (line && lineElevations ? buildProfile(line, lineElevations) : null), [line, lineElevations]);
+  const strip = useMemo(() => (profile ? stripPaths(profile, 300, 40) : null), [profile]);
+  const { flightAt, paused, skip } = useFlyAlong({
     mapRef,
     on: flying && expanded && terrain,
     line,
     stops,
     heights: lineElevations,
     mapGen,
-    onPause: (id) => setSelected(id ? { kind: "stop", id } : null),
+    onPause: (id) => {
+      setSelected(id ? { kind: "stop", id } : null);
+      if (id) setReached(stops.findIndex((s) => s.id === id));
+    },
     onEnd: () => setFlying(false),
     onMove: setElevationCursor,
   });
@@ -527,16 +536,6 @@ export function TrailMap({
           </p>
         ) : null}
 
-        {/* Where the fly-along is: the distance from the start and the height there (from the line, as the elevation chart). */}
-        {flightAt ? (
-          <p
-            aria-live="off"
-            className={`absolute left-3 z-10 rounded-lg bg-paper/95 px-3 py-1 text-lg font-bold tabular-nums text-ink shadow-sm ${draft ? "top-[calc(7.5rem+var(--top-clear))]" : "top-[calc(4.5rem+var(--top-clear))]"}`}
-          >
-            {flightAt.m === null ? `${flightAt.km} km` : t`標高 ${flightAt.m} m・${flightAt.km} km`}
-          </p>
-        ) : null}
-
         <div className={`absolute z-10 flex flex-col print:hidden ${expanded ? "right-2 top-[calc(0.5rem+var(--top-clear))]" : "right-1 top-1"}`}>
           <button type="button" onClick={() => zoom(1)} aria-label={t`拡大`} className={hit}>
             <span className={disc}>
@@ -597,7 +596,54 @@ export function TrailMap({
       <div className={`flex flex-col gap-2 px-3 print:hidden ${expanded ? "pointer-events-none absolute inset-0 z-10 justify-end pb-[calc(2.25rem+env(safe-area-inset-bottom,0px))] pt-[calc(0.75rem+var(--top-clear))] [&>*]:pointer-events-auto" : "pb-2 @4xl:pointer-events-none @4xl:absolute @4xl:inset-x-2 @4xl:bottom-8 @4xl:z-10 @4xl:max-h-[calc(100%-4rem)] @4xl:p-0 @4xl:[&>*]:pointer-events-auto"}`}>
         {/* Enlarged: the one card at the bottom (stepper, the stop, the actions). On a wide screen it sits at the left, above the pills.
             ルート再生 turns 3D on by itself; only at the full motion level: a moving camera is a lot of motion. */}
-        {expanded && stepper ? (
+        {/* While it plays: a card at each stop, and the dark bar with where the flight is, the strip and the buttons. */}
+        {expanded && flying ? (
+          <div className="order-2 flex w-full flex-col gap-2 @4xl:order-none @4xl:max-w-md">
+            {paused && selectedStop ? (
+              <StopCard
+                variant="paused"
+                order={selectedStop.order}
+                name={selectedStop.name}
+                nameLang={selectedStop.nameLang}
+                status={selectedStop.status}
+                href={selectedStop.href}
+                fly={selectedStop.fly}
+                draft={draft}
+              />
+            ) : null}
+            <div className="rounded-xl bg-ink p-3 text-paper shadow-md">
+              <div className="flex items-baseline justify-between gap-3 text-lg font-bold tabular-nums">
+                <p aria-live="off">
+                  {flightAt ? (flightAt.m === null ? `${flightAt.km} km` : t`標高 ${flightAt.m} m・${flightAt.km} km`) : ""}
+                </p>
+                <p>
+                  {reached === -1 ? "－" : reached + 1} / {stops.length}
+                </p>
+              </div>
+              {strip ? (
+                <div className="relative mt-2 h-10" aria-hidden="true">
+                  <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="size-full text-paper">
+                    <path d={strip.area} fill="currentColor" opacity="0.3" />
+                    <path d={strip.line} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                  {flightAt ? <span className="absolute inset-y-0 w-0.5 bg-paper" style={{ left: `${flightAt.at * 100}%` }} /> : null}
+                </div>
+              ) : null}
+              <div className="mt-2 flex items-center gap-2">
+                <button type="button" onClick={() => setFlying(false)} className={buttonStyle("action", "md", "inline-flex flex-1")}>
+                  <StopIcon />
+                  {t`停止`}
+                </button>
+                <button type="button" onClick={() => skip()} aria-label={t`次のスポット`} className={hit}>
+                  <span className={disc}>
+                    <ChevronIcon />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
+        {expanded && stepper && !flying ? (
           <div className="order-2 w-full rounded-xl bg-paper p-3 shadow-md @4xl:order-none @4xl:max-w-md">
             <div role="group" aria-label={t`スポットを順に見る`} className="flex items-center">
               <button type="button" onClick={() => goToStop(-1)} disabled={stopIndex === 0} aria-label={t`前のスポット`} className={hit}>
@@ -637,14 +683,14 @@ export function TrailMap({
                 <button
                   type="button"
                   onClick={() => {
-                    if (!flying) setTerrain(true);
-                    setFlying((on) => !on);
+                    setReached(-1);
+                    setTerrain(true);
+                    setFlying(true);
                   }}
-                  aria-pressed={flying}
                   className={buttonStyle("primary", "md", "inline-flex flex-1")}
                 >
-                  {flying ? <StopIcon /> : <PlayIcon />}
-                  {flying ? t`停止` : t`ルート再生`}
+                  <PlayIcon />
+                  {t`ルート再生`}
                 </button>
               ) : null}
             </div>
