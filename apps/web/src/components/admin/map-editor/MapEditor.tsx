@@ -102,6 +102,8 @@ export interface MapEditorProps {
   onSelectPlace: (key: string | null) => void;
   /** A click on a pin on the map (not the list), after it is chosen: the workspace opens its form. */
   onPinClick?: (key: string) => void;
+  /** The floating list starts closed (the course workspace lists the waypoints in its own panel); its button still opens it. */
+  panelClosed?: boolean;
   /** Changes a waypoint's name, kind, stamp switch or side-trip switch. */
   onPatchPlace: (key: string, patch: PlacePatch) => void;
   /** The open waypoint's 種類 and switches (WaypointTypeFields, the same as the 経由地 tab), with the map's 遥拝 pick button. */
@@ -176,7 +178,7 @@ export function MapEditor(props: MapEditorProps) {
   // The map for the コースの範囲 side of the panel (it draws its box on this map), and what the panel shows.
   const [onMap, setOnMap] = useState<{ map: MapLibreMap; ml: typeof import("maplibre-gl") } | null>(null);
   const [panel, setPanel] = useState<"places" | "area">("places");
-  const [panelOpen, setPanelOpen] = useState(true);
+  const [panelOpen, setPanelOpen] = useState(!props.panelClosed);
   const [note, setNote] = useState<string | null>(null);
   const [terrain, setTerrain] = useState(false);
   const [base, setBase] = useState<EditorBase>("std");

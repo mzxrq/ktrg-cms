@@ -81,6 +81,7 @@ export function CourseMapEditor({ d, confirmRemoval, lineCheck = true, onPinClic
         onRemovePlace={(key) => void confirmRemoval(key).then((yes) => yes && dispatch({ type: "removePlace", key }))}
         onSelectPlace={setSelectedKey}
         onPinClick={onPinClick}
+        panelClosed={onPinClick !== undefined}
         area={{ value: draft.area, onChange: (value) => dispatch({ type: "area", value }) }}
         onPatchPlace={(key, patch) => guarded(key, { type: "place", key, patch })}
         placeSettings={(key, pickOnMap) => {
