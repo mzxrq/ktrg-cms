@@ -2,7 +2,7 @@
 
 import { CreditInput } from "./CreditInput";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useAdminPanel } from "./AdminFrame";
 import { useLingui } from "@lingui/react/macro";
@@ -21,12 +21,10 @@ import { CourseLineCheck, CourseMapEditor, PublishedEditGuard, RestoreOffer, Sav
 import { AdminSaveBar } from "./AdminSaveBar";
 import { StatusStrip } from "./StatusStrip";
 import type { AdminSharedSpot } from "@/lib/admin/types";
-import { adminTab, adminTabRow, Check, Field, inputClass, MultilingualField, NumberInput, Section, TextInput } from "./fields";
+import { adminTabRow, Check, Field, MultilingualField, NumberInput, Section, TextInput } from "./fields";
 import { LivePreview } from "./LivePreview";
-import { walkStyleOf } from "@/lib/walk-style";
 import { AccessPointsEditor } from "./AccessPointsEditor";
 import { GradingFields } from "./GradingFields";
-import { MunicipalitiesField } from "./MunicipalitiesField";
 import { PhotoField } from "./PhotoField";
 import { PhotoFocusPicker } from "./PhotoFocusPicker";
 import { RouteHistory } from "./RouteHistory";
@@ -47,7 +45,6 @@ import { fillEmpty } from "@/lib/admin/photo-library";
 const TABS: EditorTab[] = ["overview", "text", "map", "places", "check"];
 const TAB_ICONS: Record<EditorTab, ReactNode> = { overview: <ListIcon />, text: <DocumentIcon />, map: <MapIcon />, places: <PinIcon />, check: <CheckIcon /> };
 const isTab = (v: string | null): v is EditorTab => v !== null && (TABS as string[]).includes(v);
-const WIDE = "(min-width: 96rem)"; // Tailwind's 2xl
 // The workspace (menu, panel and map side by side) from 1280 px: the admin's own rail and menu take about 360 px of that, which
 // leaves the map some 350 px at 1280 (folding the admin menu gives it back) and the 148 + 420 px columns need no less.
 const WORKSPACE = "(min-width: 80rem)"; // Tailwind's xl
@@ -56,22 +53,19 @@ const subscribeQuery = (query: string) => (onChange: () => void) => {
   m.addEventListener("change", onChange);
   return () => m.removeEventListener("change", onChange);
 };
-const subscribeWide = subscribeQuery(WIDE);
 const subscribeWorkspace = subscribeQuery(WORKSPACE);
 // The workspace's menu, in the order of the mock-up.
 const MENU: EditorTab[] = ["overview", "places", "text", "map", "check"];
 
-export function RouteEditor({ initial, order, locale, shared = [], sharedWith = {}, routeNames = {}, back }: { back?: ReactNode; initial: RouteDraft; order: number; locale: string; shared?: AdminSharedSpot[]; sharedWith?: Record<string, string[]>; routeNames?: Record<string, string> }) {
+export function RouteEditor({ initial, order, locale, shared = [], sharedWith = {}, routeNames = {} }: { initial: RouteDraft; order: number; locale: string; shared?: AdminSharedSpot[]; sharedWith?: Record<string, string[]>; routeNames?: Record<string, string> }) {
   const { t } = useLingui();
   const router = useRouter();
   const messages = useErrorMessages();
-  // The live preview: beside the form from 2xl, in its place below that. Hidden on the map tab, which needs the whole width.
-  // On by itself where it fits beside the form, until the toggle is pressed.
-  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
+  // The live preview: off until the toggle is pressed; it takes the map's place.
   const [previewChoice, setPreview] = useState<boolean | null>(null);
-  const wideScreen = useSyncExternalStore(subscribeWorkspace, () => window.matchMedia(WORKSPACE).matches, () => false);  const preview = previewChoice ?? wide;
-  // The places tab: a table to type many at once (where a new route starts), or the detailed panel per place.
-  const [placesView, setPlacesView] = useState<"table" | "detail">(() => (initial.id === null ? "table" : "detail"));
+  const wideScreen = useSyncExternalStore(subscribeWorkspace, () => window.matchMedia(WORKSPACE).matches, () => false);
+  // The places tab: a table to type many at once, or the detailed panel per place.
+  const [placesView, setPlacesView] = useState<"table" | "detail">("detail");
   const params = useSearchParams();
   const [section, setSectionState] = useState<EditorTab>(() => {
     const q = params.get("tab");
@@ -104,7 +98,6 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   }, [open]);
   const setSection = (next: EditorTab) => {
     setSectionState(next);
-    if (!wide) setPreview(false); // narrow: the preview covers the form, so a tab shows the form again
     const url = new URL(window.location.href);
     url.searchParams.set("tab", next);
     window.history.replaceState(null, "", url.href); // a string: the service worker library forwards this value, and a URL object cannot be sent
@@ -163,34 +156,18 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   const timeAuto = !draft.timeManual && draft.expectedTimeMin !== null;
   const checks = checklist(factsFromDraft(draft)); // no useMemo: the compiler can not keep a manual one now that the section bodies are closures
   const missingRequired = progress(checks).requiredTotal - progress(checks).requiredDone;
-  const showPreview = preview && section !== "map";
-  // The title bar's height, for the columns that stay in view under it while the page scrolls.
-  const head = useRef<HTMLDivElement>(null);
-  const [headHeight, setHeadHeight] = useState(0);
-  useEffect(() => {
-    const el = head.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setHeadHeight(el.offsetHeight));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
   // The places tab shows the chosen waypoint's form (the first one until another is chosen).
   const current = draft.places.find((p) => p.key === selectedKey) ?? draft.places[0] ?? null;
   const currentIndex = current ? draft.places.indexOf(current) : -1;
-  const choosePlace = (key: string) => {
-    setSelectedKey(key);
-    const form = document.getElementById("place-form");
-    if (form && form.getBoundingClientRect().top < headHeight) form.scrollIntoView({ block: "start" });
-  };
 
-  // One waypoint's form (`fold`: the workspace folds its groups away).
-  const placePanel = (c: PlaceDraft, fold: boolean) => (
+  // One waypoint's form (the workspace folds its groups away).
+  const placePanel = (c: PlaceDraft) => (
     <PlacePanel
       key={c.key}
       place={c}
       number={currentIndex + 1}
       selected
-      fold={fold}
+      fold
       dirty={placeChanged(c, savedByKey.get(c.key))}
       busy={busyKey !== null || saving}
       canMoveUp={currentIndex > 0}
@@ -218,8 +195,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     />
   );
 
-  // The body of one section. `ws` is the workspace: the panel is narrow and the map stands beside it.
-  const sectionBody = (id: EditorTab, ws: boolean): ReactNode => {
+  // The body of one section (the workspace panel is narrow and the map stands beside it).
+  const sectionBody = (id: EditorTab): ReactNode => {
     if (id === "overview") return (
         <>
           <Section title={t`基本情報`}>
@@ -347,13 +324,13 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
               })()}
             />
           ) : null}
-          {ws ? <CourseLineCheck d={d} /> : <CourseMapEditor d={d} confirmRemoval={confirmRemoval} />}
+          <CourseLineCheck d={d} />
         </Section>
         </>
     );
 
     // The workspace's opened waypoint: a header that stays in view (back to the list, number, name, state, previous / next), then its form.
-    if (id === "places" && ws && placesView === "detail" && open && current) {
+    if (id === "places" && placesView === "detail" && open && current) {
       const go = (step: -1 | 1) => setSelectedKey(draft.places[currentIndex + step]!.key);
       const arrow = "tap-target flex items-center justify-center rounded-md px-2 text-muted hover:bg-surface hover:text-ink disabled:opacity-40 [&_svg]:size-5";
       return (
@@ -374,7 +351,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             </button>
           </div>
           <ol id="place-form" className="min-w-0">
-            {placePanel(current, true)}
+            {placePanel(current)}
           </ol>
           {problems.some((p) => p.kind === "place_position") ? <p role="alert" className="text-base font-bold text-danger">{t`緯度と経度は両方入力するか、両方空にしてください。`}</p> : null}
         </>
@@ -427,20 +404,17 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             </p>
           ) : (
             // The list stays in view on the left (drag to reorder, click to choose); the chosen waypoint's form beside it.
-            <div className={`grid gap-4 ${ws ? "" : "lg:grid-cols-[17rem_minmax(0,1fr)]"}`}>
-              <div className={`min-w-0 rounded-lg border border-line bg-lift p-2 ${ws ? "" : "lg:sticky lg:top-[calc(var(--head)+1rem)] lg:max-h-[calc(100dvh-var(--head)-2rem)] lg:self-start lg:overflow-y-auto"} [overflow-anchor:none]`}>
+            <div className="grid gap-4">
+              <div className="min-w-0 rounded-lg border border-line bg-lift p-2 [overflow-anchor:none]">
                 <PlaceOrderList
                   places={draft.places}
                   selectedKey={current?.key ?? null}
                   isDirty={(key) => placeChanged(draft.places.find((p) => p.key === key)!, savedByKey.get(key))}
                   hasProblem={(key) => problems.some((p) => "key" in p && p.key === key)}
-                  onSelect={ws ? (key) => { setSelectedKey(key); openPlace(); } : choosePlace}
+                  onSelect={(key) => { setSelectedKey(key); openPlace(); }}
                   onReorder={(keys) => dispatch({ type: "reorderPlaces", keys })}
                 />
               </div>
-              <ol id="place-form" className="min-w-0 scroll-mt-[calc(var(--head)+1rem)]">
-                {current && !ws ? placePanel(current, false) : null}
-              </ol>
             </div>
           )}
           {problems.some((p) => p.kind === "place_position") ? <p role="alert" className="text-base font-bold text-danger">{t`緯度と経度は両方入力するか、両方空にしてください。`}</p> : null}
@@ -529,7 +503,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   ) : null;
   const saveBar = <AdminSaveBar dirty={d.dirty} canSave={d.busyKey === null} busy={d.saving} onSave={() => void d.save()} onDiscard={isNew ? undefined : () => dispatch({ type: "loaded", draft: saved })} />;
 
-  // The editor of an existing course (a new course is the setup below): header, the section's fields and the map that stays in view.
+  // The editor of a course (a new course is the setup below): header, the section's fields and the map that stays in view.
   // One map for every section, so a section change never reloads it; the preview takes its place while it is on.
   if (!isNew) {
     const progressNow = progress(checks);
@@ -573,7 +547,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     const panel = (
       <div id="editor-panel" role={wideScreen ? undefined : "tabpanel"} aria-labelledby={wideScreen ? undefined : `tab-${section}`} className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
         <RestoreOffer d={d} initial={initial} locale={locale} />
-        {sectionBody(section, true)}
+        {sectionBody(section)}
         {deleteBlock}
       </div>
     );

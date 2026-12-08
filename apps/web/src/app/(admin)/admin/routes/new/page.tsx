@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { msg } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { RouteEditor } from "@/components/admin/RouteEditor";
-import { AdminBack } from "@/components/admin/AdminBack";
 import { initLingui } from "@/i18n/server";
 import { adminGet } from "@/lib/admin/admin-fetch";
 import { emptyDraft } from "@/lib/admin/route-draft";
@@ -20,7 +18,7 @@ export default async function NewRoutePage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <RouteEditor back={<AdminBack href="/admin/routes"><Trans>もどる</Trans></AdminBack>} initial={emptyDraft()} order={order} locale={i18n.locale} />
+      <RouteEditor initial={emptyDraft()} order={order} locale={i18n.locale} />
     </div>
   );
 }
