@@ -1,7 +1,7 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { ChevronIcon, ChevronLeftIcon, CloseIcon, ExpandIcon, ListIcon, MinusIcon, MountainIcon, PlayIcon, PlusIcon, StopIcon, WarningIcon } from "@/components/icons";
@@ -42,7 +42,6 @@ import { useCursorMarker } from "./useCursorMarker";
 import { PlaceCard, PlaceChips, PlaceList, TickBadge, filterPill } from "./PlacesPanel";
 import { StopCard } from "./StopCard";
 import { buttonStyle } from "@/components/button";
-import Link from "next/link";
 
 export interface MapStop {
   id: string;
@@ -452,10 +451,11 @@ export function TrailMap({
   );
   const stopName = selectedStop?.name ?? "";
   // The chosen stop's card: over the map, and `bare` inside the stepper under it.
-  const stopCard = (bare: boolean) =>
+  const stopCard = (bare: boolean, action?: ReactNode) =>
     selectedStop ? (
       <StopCard
         bare={bare}
+        action={action}
         order={selectedStop.order}
         name={selectedStop.name}
         nameLang={selectedStop.nameLang}
@@ -481,6 +481,22 @@ export function TrailMap({
   }
 
   const stepper = stops.length > 1;
+  // ルート再生 (enlarged only): it turns 3D on by itself; only at the full motion level, a moving camera is a lot of motion.
+  const play =
+    expanded && stepper && motionLevel() === "full" ? (
+      <button
+        type="button"
+        onClick={() => {
+          setReached(-1);
+          setTerrain(true);
+          setFlying(true);
+        }}
+        className={buttonStyle("primary", "md", "inline-flex flex-1")}
+      >
+        <PlayIcon />
+        {t`ルート再生`}
+      </button>
+    ) : null;
 
   return (
     <section
@@ -660,40 +676,8 @@ export function TrailMap({
                 </span>
               </button>
             </div>
-            {selectedStop?.fly?.photo || selectedStop?.fly?.note ? (
-              <div className="mt-2 flex gap-3">
-                {selectedStop.fly.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={selectedStop.fly.photo} alt="" className="size-20 shrink-0 rounded-lg object-cover" />
-                ) : null}
-                {selectedStop.fly.note ? (
-                  <p lang={selectedStop.fly.noteLang} className="line-clamp-2 min-w-0 flex-1 text-base">
-                    {selectedStop.fly.note}
-                  </p>
-                ) : null}
-              </div>
-            ) : null}
-            <div className="mt-2 flex items-center gap-2">
-              {selectedStop?.href ? (
-                <Link href={selectedStop.href} className={buttonStyle("secondary", "md", "inline-flex flex-1")}>
-                  {t`詳細を見る`}
-                </Link>
-              ) : null}
-              {motionLevel() === "full" ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setReached(-1);
-                    setTerrain(true);
-                    setFlying(true);
-                  }}
-                  className={buttonStyle("primary", "md", "inline-flex flex-1")}
-                >
-                  <PlayIcon />
-                  {t`ルート再生`}
-                </button>
-              ) : null}
-            </div>
+            {/* The chosen stop is the stop card itself (status, photo, note, 詳細を見る), with ルート再生 beside 詳細を見る: one card. */}
+            {selectedStop ? <div className="mt-2 border-t border-line pt-2">{stopCard(true, play)}</div> : play ? <div className="mt-2 flex">{play}</div> : null}
           </div>
         ) : null}
         {(selectedStop && !(expanded && stepper)) || selectedPlace ? (
