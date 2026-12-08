@@ -1088,7 +1088,7 @@ msgstr "Later"
 msgid "あとで答える"
 msgstr "Answer later"
 
-#: src/components/admin/NewCourseSetup.tsx:87
+#: src/components/admin/NewCourseSetup.tsx:90
 #: src/components/settings/PrefsForm.tsx:175
 msgid "あとで設定する"
 msgstr "Set up later"
@@ -4555,7 +4555,7 @@ msgstr "Experiences"
 msgid "作成"
 msgstr "Create"
 
-#: src/components/admin/NewCourseSetup.tsx:96
+#: src/components/admin/NewCourseSetup.tsx:99
 msgid "作成して編集を続ける"
 msgstr "Create and continue editing"
 
@@ -6560,7 +6560,7 @@ msgstr "Add return leg"
 msgid "戻り用の経由地を別に作成する必要はありません。利用者にはスタートとゴールの両方にこのスポットが表示されます。"
 msgstr "No need to add a separate return waypoint. Visitors will see this spot as both the start and the goal."
 
-#: src/components/admin/NewCourseSetup.tsx:81
+#: src/components/admin/NewCourseSetup.tsx:84
 #: src/components/auth/RegisterFlow.tsx:131
 #: src/components/auth/RegisterFlow.tsx:152
 #: src/components/ConfirmDialog.tsx:112
@@ -7227,7 +7227,7 @@ msgstr "Next post"
 
 #: src/app/(public)/blog/page.tsx:102
 #: src/components/admin/CommentInbox.tsx:213
-#: src/components/admin/NewCourseSetup.tsx:92
+#: src/components/admin/NewCourseSetup.tsx:95
 #: src/components/map/MapHelp.tsx:74
 #: src/components/Pager.tsx:44
 msgid "次へ"
@@ -8186,7 +8186,7 @@ msgstr "Waypoints"
 msgid "経由地一覧に戻る"
 msgstr "Back to Waypoints"
 
-#: src/components/admin/NewCourseSetup.tsx:67
+#: src/components/admin/NewCourseSetup.tsx:68
 #: src/components/admin/PlacePanel.tsx:156
 msgid "経由地名"
 msgstr "Waypoint name"

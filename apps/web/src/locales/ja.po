@@ -1088,7 +1088,7 @@ msgstr "あとで"
 msgid "あとで答える"
 msgstr "あとで答える"
 
-#: src/components/admin/NewCourseSetup.tsx:87
+#: src/components/admin/NewCourseSetup.tsx:90
 #: src/components/settings/PrefsForm.tsx:175
 msgid "あとで設定する"
 msgstr "あとで設定する"
@@ -4555,7 +4555,7 @@ msgstr "体験"
 msgid "作成"
 msgstr "作成"
 
-#: src/components/admin/NewCourseSetup.tsx:96
+#: src/components/admin/NewCourseSetup.tsx:99
 msgid "作成して編集を続ける"
 msgstr "作成して編集を続ける"
 
@@ -6560,7 +6560,7 @@ msgstr "戻りルートを追加"
 msgid "戻り用の経由地を別に作成する必要はありません。利用者にはスタートとゴールの両方にこのスポットが表示されます。"
 msgstr "戻り用の経由地を別に作成する必要はありません。利用者にはスタートとゴールの両方にこのスポットが表示されます。"
 
-#: src/components/admin/NewCourseSetup.tsx:81
+#: src/components/admin/NewCourseSetup.tsx:84
 #: src/components/auth/RegisterFlow.tsx:131
 #: src/components/auth/RegisterFlow.tsx:152
 #: src/components/ConfirmDialog.tsx:112
@@ -7227,7 +7227,7 @@ msgstr "次の記事"
 
 #: src/app/(public)/blog/page.tsx:102
 #: src/components/admin/CommentInbox.tsx:213
-#: src/components/admin/NewCourseSetup.tsx:92
+#: src/components/admin/NewCourseSetup.tsx:95
 #: src/components/map/MapHelp.tsx:74
 #: src/components/Pager.tsx:44
 msgid "次へ"
@@ -8186,7 +8186,7 @@ msgstr "経由地一覧"
 msgid "経由地一覧に戻る"
 msgstr "経由地一覧に戻る"
 
-#: src/components/admin/NewCourseSetup.tsx:67
+#: src/components/admin/NewCourseSetup.tsx:68
 #: src/components/admin/PlacePanel.tsx:156
 msgid "経由地名"
 msgstr "経由地名"
