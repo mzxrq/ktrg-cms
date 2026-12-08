@@ -99,6 +99,10 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
 
       <Group title={<Trans>コース</Trans>}>
         {row("/routes", <Trans>コース一覧</Trans>, <Trans>すべてのコースを、距離や時間、難しさで比べられます。</Trans>)}
+        {/* The page's own title, so no new wording; the row explains the stars every course shows. */}
+        <LinkRow href="/grading" plain={plain}>
+          <Trans>体力の目安と道のけわしさについて</Trans>
+        </LinkRow>
         {routes
           .filter((route) => route.status === "ready")
           .map((route) => (
