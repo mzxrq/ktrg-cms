@@ -712,7 +712,7 @@ msgstr ""
 msgid "<0>{name}</0>を通り過ぎました"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:200
+#: src/components/map/TrailMap.tsx:199
 msgid "⌘＋スクロールで地図を拡大・縮小"
 msgstr ""
 
@@ -761,7 +761,7 @@ msgstr ""
 msgid "2つ目"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:198
+#: src/components/map/TrailMap.tsx:197
 msgid "2本指で地図を操作します"
 msgstr ""
 
@@ -777,8 +777,8 @@ msgstr ""
 msgid "3D再生の設定"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:565
-#: src/components/map/TrailMap.tsx:566
+#: src/components/map/TrailMap.tsx:581
+#: src/components/map/TrailMap.tsx:582
 msgid "3D表示"
 msgstr ""
 
@@ -835,7 +835,7 @@ msgstr ""
 msgid "90歳以上"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:199
+#: src/components/map/TrailMap.tsx:198
 msgid "Ctrl＋スクロールで地図を拡大・縮小"
 msgstr ""
 
@@ -2782,10 +2782,10 @@ msgstr ""
 msgid "すべて非公開にする"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:648
-#: src/components/map/TrailMap.tsx:655
-#: src/components/map/TrailMap.tsx:741
-#: src/components/map/TrailMap.tsx:744
+#: src/components/map/TrailMap.tsx:664
+#: src/components/map/TrailMap.tsx:671
+#: src/components/map/TrailMap.tsx:725
+#: src/components/map/TrailMap.tsx:728
 msgid "スポットを順に見る"
 msgstr ""
 
@@ -4057,7 +4057,7 @@ msgstr ""
 msgid "ルートを検索しています…"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:693
+#: src/components/map/TrailMap.tsx:497
 msgid "ルート再生"
 msgstr ""
 
@@ -4424,7 +4424,7 @@ msgstr ""
 msgid "他の経由地のスタンプ地点に設定されているため、指定できません。"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:535
+#: src/components/map/TrailMap.tsx:551
 msgid "仮のコース・位置（未確認）"
 msgstr ""
 
@@ -4715,7 +4715,7 @@ msgstr ""
 msgid "個人情報と位置情報の扱いについて説明しています。"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:635
+#: src/components/map/TrailMap.tsx:651
 msgid "停止"
 msgstr ""
 
@@ -4835,7 +4835,7 @@ msgstr ""
 msgid "全体を表示"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:575
+#: src/components/map/TrailMap.tsx:591
 msgid "全画面表示"
 msgstr ""
 
@@ -5438,8 +5438,8 @@ msgstr ""
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr ""
 
-#: src/components/map/TrailMap.tsx:649
-#: src/components/map/TrailMap.tsx:746
+#: src/components/map/TrailMap.tsx:665
+#: src/components/map/TrailMap.tsx:730
 #: src/components/RallyBook.tsx:181
 msgid "前のスポット"
 msgstr ""
@@ -5820,7 +5820,7 @@ msgstr ""
 #: src/app/(public)/blog/[id]/page.tsx:201
 #: src/components/map/PlacesPanel.tsx:148
 #: src/components/map/PlacesPanel.tsx:149
-#: src/components/map/TrailMap.tsx:734
+#: src/components/map/TrailMap.tsx:718
 #: src/components/NearbyPlaces.tsx:25
 #: src/components/SpotSheet.tsx:119
 msgid "周辺の施設"
@@ -5914,7 +5914,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/map/page.tsx:26
 #: src/components/admin/admin-menu.tsx:54
-#: src/components/map/TrailMap.tsx:488
+#: src/components/map/TrailMap.tsx:504
 #: src/components/navigation/NavigationHud.tsx:498
 #: src/components/RouteView.tsx:129
 #: src/components/RouteView.tsx:311
@@ -6086,7 +6086,7 @@ msgstr ""
 #: src/components/admin/one-map/OneMapLoader.tsx:11
 #: src/components/map/MapScreenCanvas.tsx:694
 #: src/components/map/MapScreenCanvasLoader.tsx:12
-#: src/components/map/TrailMap.tsx:525
+#: src/components/map/TrailMap.tsx:541
 #: src/components/map/TrailMapLoader.tsx:12
 msgid "地図を読み込み中…"
 msgstr ""
@@ -6124,8 +6124,8 @@ msgstr ""
 #: src/components/map/MapScreenCanvas.tsx:764
 #: src/components/map/MapScreenCanvas.tsx:785
 #: src/components/map/MapScreenCanvas.tsx:786
-#: src/components/map/TrailMap.tsx:551
-#: src/components/map/TrailMap.tsx:551
+#: src/components/map/TrailMap.tsx:567
+#: src/components/map/TrailMap.tsx:567
 msgid "地形の陰影"
 msgstr ""
 
@@ -6295,7 +6295,7 @@ msgid "宿泊"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:133
-#: src/components/map/TrailMap.tsx:728
+#: src/components/map/TrailMap.tsx:712
 #: src/components/SideWord.tsx:17
 msgid "寄り道"
 msgstr ""
@@ -6304,7 +6304,7 @@ msgstr ""
 msgid "寄り道（ルートから少し外れた任意の立ち寄り先）"
 msgstr ""
 
-#: src/components/map/StopCard.tsx:95
+#: src/components/map/StopCard.tsx:99
 msgid "寄り道におすすめ"
 msgstr ""
 
@@ -6615,7 +6615,7 @@ msgstr ""
 #: src/components/admin/map-editor/MapEditor.tsx:1165
 #: src/components/admin/map-editor/MapEditor.tsx:1165
 #: src/components/map/MapScreenCanvas.tsx:774
-#: src/components/map/TrailMap.tsx:540
+#: src/components/map/TrailMap.tsx:556
 msgid "拡大"
 msgstr ""
 
@@ -7116,7 +7116,7 @@ msgstr ""
 
 #. placeholder {0}: flightAt.m
 #. placeholder {1}: flightAt.km
-#: src/components/map/TrailMap.tsx:617
+#: src/components/map/TrailMap.tsx:633
 msgid "標高 {0} m・{1} km"
 msgstr ""
 
@@ -7158,9 +7158,9 @@ msgid "次"
 msgstr ""
 
 #: src/components/landing/HomeProgress.tsx:67
-#: src/components/map/TrailMap.tsx:637
-#: src/components/map/TrailMap.tsx:657
-#: src/components/map/TrailMap.tsx:752
+#: src/components/map/TrailMap.tsx:653
+#: src/components/map/TrailMap.tsx:673
+#: src/components/map/TrailMap.tsx:736
 #: src/components/navigation/NavigationHud.tsx:338
 #: src/components/RallyBook.tsx:131
 #: src/components/RallyBook.tsx:189
@@ -8288,7 +8288,7 @@ msgstr ""
 #: src/components/admin/map-editor/MapEditor.tsx:1168
 #: src/components/admin/map-editor/MapEditor.tsx:1168
 #: src/components/map/MapScreenCanvas.tsx:774
-#: src/components/map/TrailMap.tsx:545
+#: src/components/map/TrailMap.tsx:561
 msgid "縮小"
 msgstr ""
 
@@ -8745,8 +8745,7 @@ msgstr ""
 msgid "詳細"
 msgstr ""
 
-#: src/components/map/StopCard.tsx:108
-#: src/components/map/TrailMap.tsx:679
+#: src/components/map/StopCard.tsx:111
 #: src/components/RallyBook.tsx:176
 msgid "詳細を見る"
 msgstr ""
@@ -9293,9 +9292,9 @@ msgstr ""
 #: src/components/map/MapScreen.tsx:437
 #: src/components/map/MapScreen.tsx:437
 #: src/components/map/PlacesPanel.tsx:219
-#: src/components/map/StopCard.tsx:47
-#: src/components/map/TrailMap.tsx:500
-#: src/components/map/TrailMap.tsx:587
+#: src/components/map/StopCard.tsx:51
+#: src/components/map/TrailMap.tsx:516
+#: src/components/map/TrailMap.tsx:603
 #: src/components/navigation/NavFarCard.tsx:52
 #: src/components/navigation/NavFarCard.tsx:126
 #: src/components/navigation/NavigationHud.tsx:288
