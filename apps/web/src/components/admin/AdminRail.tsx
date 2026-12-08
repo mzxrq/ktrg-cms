@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
-import { useSidebar } from "./AdminFrame";
+import { usePanelSlot, useSidebar } from "./AdminFrame";
 import { isActiveItem, useAdminMenu, type AdminMenuSection } from "./admin-menu";
 
 // The wide-screen menu (2026-12-07, user: Supabase style): a rail of icons, one per screen without a section and one per section,
@@ -63,11 +63,14 @@ export function AdminSectionPanel({ lists, isAdmin }: MenuProps) {
   const { hidden } = useSidebar();
   const sections = useAdminMenu(lists, isAdmin);
   const section = openSection(sections, pathname) ?? { title: undefined, items: sections.filter((s) => s.title === undefined).flatMap((s) => s.items) };
-  if (hidden || section.items.length === 0) return null;
+  const { setEl, claimed } = usePanelSlot();
+  if (hidden || (section.items.length === 0 && !claimed)) return null;
   return (
     <nav id="admin-sidebar" aria-label={section.title ?? t`管理メニュー`} className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-line bg-lift p-3 lg:flex">
-      {section.title ? <p className="px-2 pb-2 text-sm font-bold text-muted">{section.title}</p> : null}
-      {section.items.map((item) => {
+      {/* A page's own menu (useAdminPanel) goes here, in place of the section's list. */}
+      <div ref={setEl} className="contents" />
+      {!claimed && section.title ? <p className="px-2 pb-2 text-sm font-bold text-muted">{section.title}</p> : null}
+      {claimed ? null : section.items.map((item) => {
         const active = isActiveItem(pathname, item);
         return (
           <Link

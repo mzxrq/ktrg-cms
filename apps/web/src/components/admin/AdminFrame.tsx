@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { PanelIcon } from "@/components/admin/admin-icons";
 import { Toaster } from "./Toaster";
@@ -34,6 +34,32 @@ const Sidebar = createContext<{ hidden: boolean; toggle: () => void }>({ hidden:
 /** Whether the section panel beside the rail is folded away. */
 export const useSidebar = () => useContext(Sidebar);
 
+// A page can put its own menu in the section panel (the course workspace's sections, as Supabase's Settings): the panel gives
+// a slot element, the page claims it while it is open, and the default list steps aside.
+const Slot = createContext<{ el: HTMLElement | null; setEl: (el: HTMLElement | null) => void; claimed: boolean; setClaimed: (on: boolean) => void }>({
+  el: null,
+  setEl: () => {},
+  claimed: false,
+  setClaimed: () => {},
+});
+
+/** For the section panel: where a page's menu goes, and whether one is there. */
+export const usePanelSlot = () => useContext(Slot);
+
+/**
+ * For a page: claims the section panel while `on`, and returns the element to portal its menu into (null when there is no
+ * panel, as when it is folded away or on a phone: the page then shows its menu itself).
+ */
+export function useAdminPanel(on: boolean): HTMLElement | null {
+  const { el, setClaimed } = useContext(Slot);
+  useEffect(() => {
+    if (!on) return;
+    setClaimed(true);
+    return () => setClaimed(false);
+  }, [on, setClaimed]);
+  return on ? el : null;
+}
+
 /**
  * Every admin page: on a wide screen the icon rail, the open section's panel and the page; on a phone a bar on top (the menu
  * button opens a drawer). The panel can fold away to give the page more width; the choice is remembered in this browser (a
@@ -52,7 +78,11 @@ export function AdminFrame({ rail, panel, bar, children }: { rail: ReactNode; pa
     window.dispatchEvent(new Event(CHANGED));
   };
 
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  const [claimed, setClaimed] = useState(false);
+
   return (
+    <Slot.Provider value={{ el, setEl, claimed, setClaimed }}>
     <Sidebar.Provider value={{ hidden, toggle }}>
       <div className="min-h-screen bg-paper text-ink lg:flex">
         {rail}
@@ -64,6 +94,7 @@ export function AdminFrame({ rail, panel, bar, children }: { rail: ReactNode; pa
         <Toaster />
       </div>
     </Sidebar.Provider>
+    </Slot.Provider>
   );
 }
 
