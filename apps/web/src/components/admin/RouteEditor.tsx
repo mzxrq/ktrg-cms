@@ -493,7 +493,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             {t`コース一覧`}
           </Link>
           <ChevronIcon size={16} />
-          <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-base font-bold text-paper">{order}</span>
+          <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base font-bold text-on-brand-strong">{order}</span>
           <h1 className="min-w-0 truncate text-2xl font-bold">{draft.nameJa || t`（名称未設定）`}</h1>
           <StatusStrip published={saved.published} />
           <p className="ml-auto text-base text-muted" aria-live="polite">
