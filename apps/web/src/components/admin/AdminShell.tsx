@@ -20,11 +20,13 @@ export function AdminShell({ name, avatarUrl = null, role, lists, metas, childre
   const isAdmin = role === "admin";
   const profile = <AdminProfileMenu name={name} avatarUrl={avatarUrl} role={role} />;
   return (
+    <>
+    {/* First in the page, so it runs before anything of the admin is painted. Outside AdminFrame (a client component): there
+        React rendered it again on the client and warned that a script made there never runs. */}
+    <script dangerouslySetInnerHTML={{ __html: adminLookScript }} />
     <AdminFrame
       rail={
         <>
-        {/* First in the page, so it runs before anything of the admin is painted. */}
-        <script dangerouslySetInnerHTML={{ __html: adminLookScript }} />
         <AdminRail
           lists={lists}
           isAdmin={isAdmin}
@@ -56,5 +58,6 @@ export function AdminShell({ name, avatarUrl = null, role, lists, metas, childre
         {children}
       </main>
     </AdminFrame>
+    </>
   );
 }
