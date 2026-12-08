@@ -4,6 +4,8 @@ import { fail } from "../auth/http";
 import { can } from "../auth/permissions";
 import { oneOf } from "../lib/schemas";
 import { routeKit, type KitServices, type RouteOptions } from "../auth/route-kit";
+import { Value } from "@sinclair/typebox/value";
+import { checkHomeLayout, HOME_LAYOUT, publicHomeLayout, type HomeLayout } from "./home-layout";
 
 // Settings for the whole site, kept as one named value each. Changing one changes the live site at once, so only
 // an admin may (`site.manage`), every change is audited (the key only, never the value), and the screen says so.
@@ -85,7 +87,7 @@ export const HOME_SECTIONS = t.Object({ tourism: t.Boolean(), pinnedJourney: t.O
 export type HomeSections = Required<Static<typeof HOME_SECTIONS>>;
 export const defaultHomeSections: HomeSections = { tourism: false, pinnedJourney: false };
 
-export const SETTING_KEYS = { mapStyle: "map_style", dashboardGoals: "dashboard_goals", homeSections: "home_sections", largeStyle: "large_style" } as const;
+export const SETTING_KEYS = { mapStyle: "map_style", dashboardGoals: "dashboard_goals", homeSections: "home_sections", largeStyle: "large_style", homeLayout: "home_layout" } as const;
 
 /**
  * The fixed pages whose text an editor can replace (管理 > ページ): the home page's words, the FAQ and how to play, and
@@ -119,8 +121,9 @@ export type DashboardGoals = { visits: number | null; stamps: number | null; sig
 
 export type SiteSettingsService = ReturnType<typeof createSiteSettingsService>;
 
-export function createSiteSettingsService(deps: { store: SiteSettingsStore }) {
+export function createSiteSettingsService(deps: { store: SiteSettingsStore; /** The hosts a photo link may use (PHOTO_HOSTS). */ photoHosts?: readonly string[] }) {
   return {
+    photoHosts: deps.photoHosts ?? [],
     /** The saved map style, or null (the site then uses its built-in default). */
     mapStyle: async () => (await deps.store.get(SETTING_KEYS.mapStyle)) as MapStyleSetting | null,
     setMapStyle: (actor: string, value: MapStyleSetting, expected?: string | null) => deps.store.set(actor, SETTING_KEYS.mapStyle, value, expected),
@@ -132,6 +135,10 @@ export function createSiteSettingsService(deps: { store: SiteSettingsStore }) {
     homeSections: async (): Promise<HomeSections> => ({ ...defaultHomeSections, ...(((await deps.store.get(SETTING_KEYS.homeSections)) as Partial<HomeSections> | null) ?? {}) }),
     setHomeSections: (actor: string, value: Static<typeof HOME_SECTIONS>, expected?: string | null) => deps.store.set(actor, SETTING_KEYS.homeSections, value, expected),
     homeSectionsVersion: () => deps.store.version(SETTING_KEYS.homeSections),
+    /** The order of the home page's sections, or null (today's order). */
+    homeLayout: async () => (await deps.store.get(SETTING_KEYS.homeLayout)) as HomeLayout | null,
+    setHomeLayout: (actor: string, value: HomeLayout, expected?: string | null) => deps.store.set(actor, SETTING_KEYS.homeLayout, value, expected),
+    homeLayoutVersion: () => deps.store.version(SETTING_KEYS.homeLayout),
     /** The uploaded adjustments of the 「大きい文字」 map, or null (use the built-in ones). */
     largeStyle: async () => ((await deps.store.get(SETTING_KEYS.largeStyle)) as LargeStyleSetting | null)?.entries ?? null,
     setLargeStyle: (actor: string, value: LargeStyleSetting) => deps.store.set(actor, SETTING_KEYS.largeStyle, value),
@@ -151,6 +158,7 @@ export const SETTING_TARGET: Record<string, string> = {
   [SETTING_KEYS.dashboardGoals]: "00000000-0000-4000-8000-000000000006",
   [SETTING_KEYS.homeSections]: "00000000-0000-4000-8000-000000000007",
   [SETTING_KEYS.largeStyle]: "00000000-0000-4000-8000-000000000008",
+  [SETTING_KEYS.homeLayout]: "00000000-0000-4000-8000-000000000009",
 };
 
 export const SETTING_AUDIT = "site_setting.update" as const;
@@ -197,7 +205,7 @@ export function siteSettingsRoutes(getServices: () => SiteSettingsServices, opts
       "/",
       async () => {
         const svc = getServices().siteSettings;
-        return { ok: true as const, mapStyle: await svc.mapStyle(), homeSections: await svc.homeSections(), versions: { mapStyle: await svc.mapStyleVersion(), homeSections: await svc.homeSectionsVersion() } };
+        return { ok: true as const, mapStyle: await svc.mapStyle(), homeSections: await svc.homeSections(), homeLayout: await svc.homeLayout(), versions: { mapStyle: await svc.mapStyleVersion(), homeSections: await svc.homeSectionsVersion(), homeLayout: await svc.homeLayoutVersion() } };
       },
       { auth: "site.manage" },
     )
@@ -210,6 +218,20 @@ export function siteSettingsRoutes(getServices: () => SiteSettingsServices, opts
         return { ok: true as const, homeSections: body, updatedAt: saved };
       },
       { auth: "site.manage", rateLimit: { adminWriteUser: "user.id" }, body: HOME_SECTIONS, query: VERSION_QUERY },
+    )
+    .put(
+      "/home-layout",
+      async ({ user, body, query, set }) => {
+        const svc = getServices().siteSettings;
+        // Checked here, not by Elysia: its own check quietly drops a key it does not know, and an unknown key must be refused.
+        if (!Value.Check(HOME_LAYOUT, body)) return fail(set, 422, "validation_failed");
+        const problem = checkHomeLayout(body, svc.photoHosts);
+        if (problem) return fail(set, problem === "validation_failed" ? 422 : 400, problem);
+        const saved = await svc.setHomeLayout(user.id, body, expectedOf(query));
+        if (!saved) return fail(set, 409, "conflict");
+        return { ok: true as const, homeLayout: body, updatedAt: saved };
+      },
+      { auth: "site.manage", rateLimit: { adminWriteUser: "user.id" }, body: t.Unsafe<HomeLayout>(t.Any()), query: VERSION_QUERY },
     )
     .put(
       "/map-style",
@@ -263,7 +285,7 @@ export function siteSettingsRoutes(getServices: () => SiteSettingsServices, opts
 /** What visitors' pages read (no login): the map style, or null for the default. */
 export function publicSettingsRoutes(getSettings: () => SiteSettingsService) {
   return new Elysia({ detail: { tags: ["Content"] } })
-    .get("/settings", async () => ({ ok: true as const, mapStyle: await getSettings().mapStyle(), homeSections: await getSettings().homeSections() }))
+    .get("/settings", async () => ({ ok: true as const, mapStyle: await getSettings().mapStyle(), homeSections: await getSettings().homeSections(), homeLayout: publicHomeLayout(await getSettings().homeLayout()) }))
     // Apart from /settings because it is large and only the map style address reads it.
     .get("/settings/large-style", async () => ({ ok: true as const, entries: await getSettings().largeStyle() }))
     .get("/pages/:key", async ({ params }) => ({ ok: true as const, page: await getSettings().pageText(params.key) }), { params: t.Object({ key: oneOf(PAGE_KEYS) }) });

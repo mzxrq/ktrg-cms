@@ -404,7 +404,7 @@ export function publicPostRoutes(getPosts: () => PostService) {
     )
     .get("/site-pages", async ({ set }) => {
       publicCache(set);
-      return { ok: true as const, pages: (await getPosts().publicPages()).map((p) => ({ slug: p.slug ?? "", titleJa: p.titleJa, titleEn: p.titleEn })) };
+      return { ok: true as const, pages: (await getPosts().publicPages()).map((p) => ({ id: p.id, slug: p.slug ?? "", titleJa: p.titleJa, titleEn: p.titleEn })) };
     })
     .get(
       "/site-pages/:slug",
