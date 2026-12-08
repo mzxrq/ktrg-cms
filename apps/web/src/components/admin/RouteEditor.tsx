@@ -14,6 +14,7 @@ import { outcome } from "@/lib/admin/admin-client";
 import { checklist, factsFromDraft, progress, type EditorTab } from "@/lib/admin/checklist";
 import { walkedStats, type TextField, type RouteDraft, type PlaceDraft, stampFromChoices } from "@/lib/admin/route-draft";
 import { CourseBasicFields } from "./CourseBasicFields";
+import { NewCourseSetup, type SetupStep } from "./NewCourseSetup";
 import { draftProblems, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
 import { useRouteDraft } from "./useRouteDraft";
 import { CourseLineCheck, CourseMapEditor, PublishedEditGuard, RestoreOffer, SaveState, useConfirmRemoval } from "./CourseMapEditor";
@@ -108,8 +109,10 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     url.searchParams.set("tab", next);
     window.history.replaceState(null, "", url.href); // a string: the service worker library forwards this value, and a URL object cannot be sent
   };
+  const [step, setStep] = useState<SetupStep>(0); // a new course's setup
   const d = useRouteDraft(initial, {
     onShowProblem: (kind) => {
+      if (initial.id === null) return setStep(kind.startsWith("place_") ? 2 : 0);
       setSection(kind.startsWith("place_") ? "places" : "overview");
       // The places tab shows one waypoint's form at a time: open the one with the problem.
       const place = draftProblems(draft).find((x) => x.kind === kind && "key" in x);
@@ -526,7 +529,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   ) : null;
   const saveBar = <AdminSaveBar dirty={d.dirty} canSave={d.busyKey === null} busy={d.saving} onSave={() => void d.save()} onDiscard={isNew ? undefined : () => dispatch({ type: "loaded", draft: saved })} />;
 
-  // The editor of an existing course (a new course keeps the tabbed form below): header, the section's fields and the map that stays in view.
+  // The editor of an existing course (a new course is the setup below): header, the section's fields and the map that stays in view.
   // One map for every section, so a section change never reloads it; the preview takes its place while it is on.
   if (!isNew) {
     const progressNow = progress(checks);
@@ -652,68 +655,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   }
 
   return (
-    // inert while saving: an edit made then (the map, Ctrl+Z) would be overwritten by the saved copy without a word.
-    <div className="flex flex-col gap-5" inert={saving || busyKey !== null} aria-busy={saving} style={{ "--head": `${headHeight}px` } as CSSProperties}>
-      <PublishedEditGuard d={d} />
-      {/* Title bar: always in reach, with the one button that matters and the tabs. On a narrow window the name goes on its own line under the
-          buttons (squeezed beside them it would be one letter wide), and the saved line wraps instead of being pushed out. */}
-      <div ref={head} className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-paper px-4 pt-3 lg:-mx-8 lg:px-8">
-        {back}
-        <h1 className="order-last min-w-0 basis-full break-words text-2xl font-bold lg:order-none lg:basis-0 lg:flex-1">{isNew ? t`新規コース` : draft.nameJa || t`（名称未設定）`}</h1>
-        <p className="order-last min-w-0 basis-full text-base text-muted lg:order-none lg:basis-auto lg:flex-none" aria-live="polite">
-          <SaveState d={d} locale={locale} isNew={isNew} />
-        </p>
-        {/* The tabs stay in the bar, so another part of the course is one click away however far down the page is. */}
-        <div className="order-last flex min-w-0 basis-full items-center gap-3">
-          <nav aria-label={t`編集タブ`} className={`${adminTabRow} min-w-0 flex-1`} role="tablist">
-            {TABS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                id={`tab-${id}`}
-                aria-selected={section === id}
-                aria-controls="editor-panel"
-                onClick={() => setSection(id)}
-                className={adminTab(section === id)}
-              >
-                {TAB_ICONS[id]}
-                {labels.tab[id]}
-                {id === "check" && missingRequired > 0 ? <span className="ml-2 rounded-full bg-danger px-2 text-base text-paper">{missingRequired}</span> : null}
-              </button>
-            ))}
-          </nav>
-          {section !== "map" ? (
-            // Looks like the tabs beside it (same size, underlined when on), though it is a switch, not a tab.
-            <button type="button" aria-pressed={preview} onClick={() => setPreview(!preview)} className={adminTab(preview)}>
-              <EyeIcon />
-              {t`プレビュー`}
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      <RestoreOffer d={d} initial={initial} locale={locale} />
-
-      {/* With the preview on: beside the form from 2xl; narrower, one thing at a time (beside a 27rem preview the form is under 500 px at 1280). */}
-      <div className={`grid gap-6 ${showPreview ? "2xl:grid-cols-[minmax(0,1fr)_27rem]" : ""}`}>
-        <div className={`flex min-w-0 flex-col gap-5 ${showPreview ? "hidden 2xl:flex" : ""}`}>
-          <div id="editor-panel" role="tabpanel" aria-labelledby={`tab-${section}`} className="flex flex-col gap-5">
-            {sectionBody(section, false)}
-          </div>
-
-          {deleteBlock}
-        </div>
-
-        <div className={`min-w-0 ${showPreview ? "" : "hidden"}`}>
-          {/* Never taller than the screen (so its bottom is always reachable), and the browser is told not to re-anchor the page to it while it scrolls inside. */}
-          <div className="2xl:sticky 2xl:top-[calc(var(--head)+1rem)] 2xl:max-h-[calc(100dvh-var(--head)-2rem)] 2xl:overflow-y-auto [contain:paint] [overflow-anchor:none]">
-            <LivePreview draft={draft} order={order} locale={locale} />
-          </div>
-        </div>
-      </div>
-      {/* The course's one save: rises at the foot while there are unsaved changes (also Ctrl+S / ⌘S). */}
-      {saveBar}
+    <div inert={saving || busyKey !== null}>
+      <NewCourseSetup d={d} step={step} setStep={setStep} wide={wideScreen} initial={initial} locale={locale} confirmRemoval={confirmRemoval} problemOf={problemOf} />
     </div>
   );
 }
