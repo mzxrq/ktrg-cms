@@ -2,17 +2,17 @@
 
 import { CreditInput } from "./CreditInput";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useAdminPanel } from "./AdminFrame";
 import { useLingui } from "@lingui/react/macro";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import Link from "next/link";
-import { CheckIcon, ChevronIcon, DocumentIcon, EyeIcon, ListIcon, MapIcon, PinIcon } from "@/components/admin/admin-icons";
+import { CheckIcon, ChevronIcon, ChevronLeftIcon, DocumentIcon, EyeIcon, ListIcon, MapIcon, PinIcon } from "@/components/admin/admin-icons";
 import { api } from "@/lib/api";
 import { outcome } from "@/lib/admin/admin-client";
 import { checklist, factsFromDraft, progress, type EditorTab } from "@/lib/admin/checklist";
-import { walkedStats, type TextField, type RouteDraft, stampFromChoices } from "@/lib/admin/route-draft";
+import { walkedStats, type TextField, type RouteDraft, type PlaceDraft, stampFromChoices } from "@/lib/admin/route-draft";
 import { RubyEditor } from "./RubyEditor";
 import { draftProblems, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
 import { useRouteDraft } from "./useRouteDraft";
@@ -77,6 +77,17 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     return isTab(q) ? q : "overview";
   });
   const labels = useChecklistLabels();
+  // The workspace's 経由地 panel shows the list, or one opened waypoint in its place (the list's scroll is kept for the way back).
+  const [open, setOpen] = useState(false);
+  const listScroll = useRef(0);
+  const openPlace = () => {
+    if (!open) listScroll.current = document.getElementById("editor-panel")?.scrollTop ?? 0;
+    setOpen(true);
+  };
+  useLayoutEffect(() => {
+    const panel = document.getElementById("editor-panel");
+    if (panel) panel.scrollTop = open ? 0 : listScroll.current;
+  }, [open]);
   const setSection = (next: EditorTab) => {
     setSectionState(next);
     if (!wide) setPreview(false); // narrow: the preview covers the form, so a tab shows the form again
@@ -89,7 +100,10 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
       setSection(kind.startsWith("place_") ? "places" : "overview");
       // The places tab shows one waypoint's form at a time: open the one with the problem.
       const place = draftProblems(draft).find((x) => x.kind === kind && "key" in x);
-      if (place && "key" in place) setSelectedKey(place.key);
+      if (place && "key" in place) {
+        setSelectedKey(place.key);
+        openPlace();
+      }
     },
     onCreated: (id) => router.replace(`/admin/routes/${id}`),
   });
@@ -152,6 +166,41 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     const form = document.getElementById("place-form");
     if (form && form.getBoundingClientRect().top < headHeight) form.scrollIntoView({ block: "start" });
   };
+
+  // One waypoint's form (`fold`: the workspace folds its groups away).
+  const placePanel = (c: PlaceDraft, fold: boolean) => (
+    <PlacePanel
+      key={c.key}
+      place={c}
+      number={currentIndex + 1}
+      selected
+      fold={fold}
+      dirty={placeChanged(c, savedByKey.get(c.key))}
+      busy={busyKey !== null || saving}
+      canMoveUp={currentIndex > 0}
+      canMoveDown={currentIndex < draft.places.length - 1}
+      invalidName={problemOf("place_name", c.key)}
+      invalidPhoto={problemOf("place_photo_link", c.key)}
+      stampFrom={stampFromChoices(draft.places, c.key)}
+      onChange={(patch) => guarded(c.key, { type: "place", key: c.key, patch })}
+      onRemove={async () => {
+        if (!(await confirmRemoval(c.key))) return;
+        dispatch({ type: "removePlace", key: c.key });
+        setSelectedKey(null);
+        setOpen(false);
+      }}
+      onMove={(step) => {
+        const keys = draft.places.map((x) => x.key);
+        const j = currentIndex + step;
+        [keys[currentIndex], keys[j]] = [keys[j]!, keys[currentIndex]!];
+        dispatch({ type: "reorderPlaces", keys });
+      }}
+      canSave={draft.id !== null}
+      onSave={() => void savePlace(c.key)}
+      onPublish={() => setPublished(c.key, true)}
+      onUnpublish={() => setPublished(c.key, false)}
+    />
+  );
 
   // The body of one section. `ws` is the workspace: the panel is narrow and the map stands beside it.
   const sectionBody = (id: EditorTab, ws: boolean): ReactNode => {
@@ -225,8 +274,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
               >
                 <Field label={t`写真のタイトル（被写体）`} htmlFor="route-photo-name" hint={t`大きな写真の下にクレジットと一緒に表示されます。`}>
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <TextInput id="route-photo-name" value={draft.photoNameJa} onChange={text("photoNameJa")} maxLength={200} placeholder={t`例：金剛山の山頂`} />
-                    <TextInput id="route-photo-name-en" lang="en" value={draft.photoNameEn} onChange={text("photoNameEn")} maxLength={200} placeholder={t`英語（任意）`} ariaLabel={t`写真のタイトル（英語）`} />
+    <TextInput id="route-photo-name" value={draft.photoNameJa} onChange={text("photoNameJa")} maxLength={200} placeholder={t`例：金剛山の山頂`} />
+    <TextInput id="route-photo-name-en" lang="en" value={draft.photoNameEn} onChange={text("photoNameEn")} maxLength={200} placeholder={t`英語（任意）`} ariaLabel={t`写真のタイトル（英語）`} />
                   </div>
                 </Field>
                 <Field label={t`クレジット・出典`} htmlFor="route-photo-credit" hint={t`写真の上下に ℹ︎ アイコン付きで表示されます。左に撮影者やライセンス、右に掲載元ページのURL（任意）を入力してください。`}>
@@ -306,6 +355,35 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
         </>
     );
 
+    // The workspace's opened waypoint: a header that stays in view (back to the list, number, name, state, previous / next), then its form.
+    if (id === "places" && ws && placesView === "detail" && open && current) {
+      const go = (step: -1 | 1) => setSelectedKey(draft.places[currentIndex + step]!.key);
+      const arrow = "tap-target flex items-center justify-center rounded-md px-2 text-muted hover:bg-surface hover:text-ink disabled:opacity-40 [&_svg]:size-5";
+      return (
+        <>
+          <div className="sticky top-0 z-10 -mt-px flex items-center gap-2 border-b border-line bg-paper py-1">
+            <button type="button" onClick={() => setOpen(false)} className="tap-target flex shrink-0 items-center gap-1 rounded-md pr-3 text-base font-bold hover:bg-surface [&_svg]:size-5">
+              <ChevronLeftIcon />
+              {labels.tab.places}
+            </button>
+            <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-bold text-muted">{currentIndex + 1}</span>
+            <span className="min-w-0 flex-1 truncate text-base font-bold">{current.nameJa || t`（名前がありません）`}</span>
+            <span className={`shrink-0 rounded px-1.5 text-sm font-bold ${current.published ? "bg-moss text-paper" : "bg-surface text-muted"}`}>{current.published ? t`公開中` : t`下書き`}</span>
+            <button type="button" disabled={currentIndex <= 0} onClick={() => go(-1)} aria-label={t`前の経由地`} data-tip={t`前の経由地`} className={arrow}>
+              <ChevronLeftIcon />
+            </button>
+            <button type="button" disabled={currentIndex >= draft.places.length - 1} onClick={() => go(1)} aria-label={t`次の経由地`} data-tip={t`次の経由地`} className={arrow}>
+              <ChevronIcon />
+            </button>
+          </div>
+          <ol id="place-form" className="min-w-0">
+            {placePanel(current, true)}
+          </ol>
+          {problems.some((p) => p.kind === "place_position") ? <p role="alert" className="text-base font-bold text-danger">{t`緯度と経度は両方入力するか、両方空にしてください。`}</p> : null}
+        </>
+      );
+    }
+
     if (id === "places") return (
         <Section title={t`経由地（${draft.places.length}か所）`}>
           <div role="group" aria-label={t`表示形式`} className="flex flex-wrap gap-2">
@@ -359,42 +437,12 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                   selectedKey={current?.key ?? null}
                   isDirty={(key) => placeChanged(draft.places.find((p) => p.key === key)!, savedByKey.get(key))}
                   hasProblem={(key) => problems.some((p) => "key" in p && p.key === key)}
-                  onSelect={choosePlace}
+                  onSelect={ws ? (key) => { setSelectedKey(key); openPlace(); } : choosePlace}
                   onReorder={(keys) => dispatch({ type: "reorderPlaces", keys })}
                 />
               </div>
               <ol id="place-form" className="min-w-0 scroll-mt-[calc(var(--head)+1rem)]">
-                {current ? (
-                  <PlacePanel
-                    key={current.key}
-                    place={current}
-                    number={currentIndex + 1}
-                    selected
-                    dirty={placeChanged(current, savedByKey.get(current.key))}
-                    busy={busyKey !== null || saving}
-                    canMoveUp={currentIndex > 0}
-                    canMoveDown={currentIndex < draft.places.length - 1}
-                    invalidName={problemOf("place_name", current.key)}
-                    invalidPhoto={problemOf("place_photo_link", current.key)}
-                    stampFrom={stampFromChoices(draft.places, current.key)}
-                    onChange={(patch) => guarded(current.key, { type: "place", key: current.key, patch })}
-                    onRemove={async () => {
-                      if (!(await confirmRemoval(current.key))) return;
-                      dispatch({ type: "removePlace", key: current.key });
-                      setSelectedKey(null);
-                    }}
-                    onMove={(step) => {
-                      const keys = draft.places.map((x) => x.key);
-                      const j = currentIndex + step;
-                      [keys[currentIndex], keys[j]] = [keys[j]!, keys[currentIndex]!];
-                      dispatch({ type: "reorderPlaces", keys });
-                    }}
-                    canSave={draft.id !== null}
-                    onSave={() => void savePlace(current.key)}
-                    onPublish={() => setPublished(current.key, true)}
-                    onUnpublish={() => setPublished(current.key, false)}
-                  />
-                ) : null}
+                {current && !ws ? placePanel(current, false) : null}
               </ol>
             </div>
           )}
@@ -426,15 +474,15 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                 {checks
                   .filter((i) => i.required === required)
                   .map((i) => (
-                    <li key={i.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-paper p-3">
-                      <span className={`w-20 shrink-0 rounded-full px-3 py-1 text-center text-base font-bold ${i.done ? "bg-moss text-paper" : required ? "bg-danger text-paper" : "bg-surface"}`}>{i.done ? t`完了` : t`未完了`}</span>
-                      <span className="min-w-0 flex-1 text-lg">{labels.item[i.id]}</span>
-                      {!i.done ? (
-                        <button type="button" onClick={() => setSection(i.tab)} className="tap-target rounded-full border border-line px-4 text-base font-bold">
-                          {t`${labels.tab[i.tab]}を開く`}
-                        </button>
-                      ) : null}
-                    </li>
+    <li key={i.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-paper p-3">
+      <span className={`w-20 shrink-0 rounded-full px-3 py-1 text-center text-base font-bold ${i.done ? "bg-moss text-paper" : required ? "bg-danger text-paper" : "bg-surface"}`}>{i.done ? t`完了` : t`未完了`}</span>
+      <span className="min-w-0 flex-1 text-lg">{labels.item[i.id]}</span>
+      {!i.done ? (
+        <button type="button" onClick={() => setSection(i.tab)} className="tap-target rounded-full border border-line px-4 text-base font-bold">
+          {t`${labels.tab[i.tab]}を開く`}
+        </button>
+      ) : null}
+    </li>
                   ))}
               </ul>
             </div>
@@ -448,23 +496,23 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                 published={saved.published}
                 action={
                   <button
-                    type="button"
-                    disabled={busyKey !== null || saving || d.dirty || (!saved.published && missingRequired > 0)}
-                    onClick={() => void d.setRoutePublished(!saved.published)}
-                    className="tap-target rounded-full border-2 border-ink px-5 text-base font-bold disabled:opacity-40"
+    type="button"
+    disabled={busyKey !== null || saving || d.dirty || (!saved.published && missingRequired > 0)}
+    onClick={() => void d.setRoutePublished(!saved.published)}
+    className="tap-target rounded-full border-2 border-ink px-5 text-base font-bold disabled:opacity-40"
                   >
-                    {busyKey === "route" ? t`処理中…` : saved.published ? t`公開をやめる` : t`公開する`}
+    {busyKey === "route" ? t`処理中…` : saved.published ? t`公開をやめる` : t`公開する`}
                   </button>
                 }
               >
                 <p>
                   {saved.published
-                    ? t`このコースは公開されています。`
-                    : d.dirty
-                      ? t`変更を保存してから公開できます。`
-                      : missingRequired > 0
-                        ? t`必須項目がそろうと公開できます。`
-                        : t`公開すると、訪問者にこのコースが表示されます。`}
+    ? t`このコースは公開されています。`
+    : d.dirty
+      ? t`変更を保存してから公開できます。`
+      : missingRequired > 0
+        ? t`必須項目がそろうと公開できます。`
+        : t`公開すると、訪問者にこのコースが表示されます。`}
                 </p>
               </StatusStrip>
             </div>
@@ -540,7 +588,10 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
           </div>
           <div className="relative min-h-0 min-w-0 overflow-y-auto [--map-h:calc(100dvh-17rem)]">
             <div className={`flex flex-col gap-3 ${previewChoice === true ? "hidden" : ""}`}>
-              <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} onPinClick={() => setSection("places")} />
+              <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} onPinClick={() => {
+                setSection("places");
+                openPlace();
+              }} />
             </div>
             {previewChoice === true ? <LivePreview draft={draft} order={order} locale={locale} /> : null}
           </div>
