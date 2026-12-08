@@ -80,6 +80,18 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   // The workspace's 経由地 panel shows the list, or one opened waypoint in its place (the list's scroll is kept for the way back).
   const [open, setOpen] = useState(false);
   const [sheetFull, setSheetFull] = useState(false); // the phone layout's sheet: half or full height
+  // The phone layout fills the screen under the admin's own bar, whatever its height (measured, not guessed: a guess left
+  // the page scrolling, 2026-12-08).
+  const phoneBox = useRef<HTMLDivElement>(null);
+  const [phoneTop, setPhoneTop] = useState(0);
+  useEffect(() => {
+    const el = phoneBox.current;
+    if (!el) return;
+    const measure = () => setPhoneTop(el.getBoundingClientRect().top + window.scrollY);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [wideScreen]);
   const listScroll = useRef(0);
   const openPlace = () => {
     if (!open) listScroll.current = document.getElementById("editor-panel")?.scrollTop ?? 0;
@@ -539,7 +551,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     const progressNow = progress(checks);
     const count: Partial<Record<EditorTab, string>> = { places: String(draft.places.length), check: `${progressNow.requiredDone}/${progressNow.requiredTotal}` };
     const header = (
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-2 xl:pb-3">
+      <header className="flex items-center gap-x-2 gap-y-2 border-b border-line pb-2 xl:flex-wrap xl:gap-x-3 xl:pb-3">
         {wideScreen ? (
           <>
             <Link href="/admin/routes" className="text-base text-muted underline underline-offset-4 hover:text-ink">
@@ -554,12 +566,17 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
         )}
         <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-strong text-base font-bold text-on-brand-strong">{order}</span>
         <h1 className="min-w-0 flex-1 truncate text-lg font-bold xl:flex-none xl:text-2xl">{draft.nameJa || t`（名称未設定）`}</h1>
-        <StatusStrip published={saved.published} />
-        <p className="text-base text-muted xl:ml-auto" aria-live="polite">
+        {/* A phone keeps one row (the mock-up): the state as a small chip; the save state is in the save bar, and the preview is
+            a desktop tool. */}
+        <span className={`shrink-0 rounded-md px-2 text-sm font-bold xl:hidden ${saved.published ? "bg-moss text-paper" : "bg-ink text-paper"}`}>{saved.published ? t`公開中` : t`下書き`}</span>
+        <span className="hidden xl:contents">
+          <StatusStrip published={saved.published} />
+        </span>
+        <p className="hidden text-base text-muted xl:ml-auto xl:block" aria-live="polite">
           <SaveState d={d} locale={locale} />
         </p>
         {/* Off until pressed (the 2xl default is for the old layout, where the preview has room beside the form). */}
-        <button type="button" aria-pressed={previewChoice === true} onClick={() => setPreview(previewChoice !== true)} className="tap-target inline-flex items-center gap-2 rounded-full border border-line px-3 text-base font-bold aria-pressed:bg-surface">
+        <button type="button" aria-pressed={previewChoice === true} onClick={() => setPreview(previewChoice !== true)} className="tap-target hidden items-center gap-2 rounded-full border border-line px-3 text-base font-bold aria-pressed:bg-surface xl:inline-flex">
           <EyeIcon />
           {t`プレビュー`}
         </button>
@@ -577,9 +594,9 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
       </div>
     );
     const mapPane = (
-      <div className={`relative min-h-0 min-w-0 overflow-y-auto ${wideScreen ? "[--map-h:calc(100dvh-17rem)]" : "flex-1 [--map-h:16rem] [--map-min:14rem]"}`}>
+      <div className={`relative min-h-0 min-w-0 overflow-y-auto ${wideScreen ? "[--map-h:calc(100dvh-17rem)]" : "flex-1 [--map-h:calc(50dvh-10rem)] [--map-min:9rem]"}`}>
         <div className={`flex flex-col gap-3 ${previewChoice === true ? "hidden" : ""}`}>
-          <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} onPinClick={() => {
+          <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} compact={!wideScreen} onPinClick={() => {
             setSection("places");
             openPlace();
           }} />
@@ -590,7 +607,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     if (!wideScreen) {
       // Phone and tablet: the map above, the sections in a sheet under it (half or full height).
       return (
-        <div className="flex h-[calc(100dvh-5rem)] min-h-[32rem] flex-col gap-2" inert={saving || busyKey !== null} aria-busy={saving}>
+        <div ref={phoneBox} style={{ height: `calc(100dvh - ${phoneTop}px - 1.5rem)` }} className="flex min-h-[32rem] flex-col gap-2" inert={saving || busyKey !== null} aria-busy={saving}>
           <PublishedEditGuard d={d} />
           {header}
           {mapPane}
