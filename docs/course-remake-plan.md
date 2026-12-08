@@ -42,7 +42,7 @@ wording is drafted in the PR and reviewed with the user before merge (see the te
 3. The new-course setup: 名前 → 線 → 最初の経由地, steps 2 and 3 skippable, ends in the workspace.
 4. Retire the old tabbed `RouteEditor` once the workspace covers everything.
 
-## Stage 5: the home page
+## Stage 5: the home page (built, feat/enlarged-map; decisions 2026-12-08 in the decisions log)
 
 1. The first-visit order: story first, お知らせ right after it; the four quick buttons leave home.
 2. One section with a switch: コース案内 (a line of the real `RoutePill`s, published courses only; unpublished runs fold
