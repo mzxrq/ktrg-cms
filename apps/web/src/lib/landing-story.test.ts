@@ -1,5 +1,17 @@
 import { describe, expect, test } from "bun:test";
-import { cueVisible, installNudgeShows, previewRoutes, progressOf } from "./landing-story";
+import { cueVisible, installNudgeShows, lineRows, previewRoutes, progressOf } from "./landing-story";
+
+describe("lineRows", () => {
+  const c = (order: number, status: "ready" | "soon") => ({ order, status });
+  test("folds each run of courses not ready to its first and last, in course order", () => {
+    const rows = lineRows([c(5, "soon"), c(1, "ready"), c(3, "soon"), c(2, "soon"), c(4, "soon"), c(6, "ready")]);
+    expect(rows.map((r) => (r.kind === "ready" ? r.route.order : `${r.first.order}-${r.last.order}`))).toEqual([1, "2-5", 6]);
+  });
+  test("a single course not ready is one row; none gives none", () => {
+    expect(lineRows([c(1, "soon")])).toEqual([{ kind: "soon", first: c(1, "soon"), last: c(1, "soon") }]);
+    expect(lineRows([])).toEqual([]);
+  });
+});
 
 describe("progressOf", () => {
   test("0 before the top, 1 past the bottom, linear between", () => {
