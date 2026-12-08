@@ -265,12 +265,12 @@ export function Landing({
       {/* The same photos and line for everyone; a signed-in visitor's walk is the first chapter below. */}
       {top ? (
         <div className="@[42rem]:col-span-2 @[42rem]:mx-[calc((100%-100vw+var(--rail))/2)]">
-          <LandingHero slides={slides} locale={locale} line={w.heroLine} bare hasBlog={posts.length > 0} />
+          <LandingHero slides={slides} locale={locale} line={w.heroLine} bare />
         </div>
       ) : (
         // A first-time visitor: the journey (the photos, what it is, the rally, where to start), edge to edge like the hero.
         <div className="@[42rem]:col-span-2 @[42rem]:mx-[calc((100%-100vw+var(--rail))/2)]">
-          <Journey slides={slides} routes={routes} locale={locale} w={w} chapterPhotos={chapterPhotos} flow={flow} still={still} hasBlog={posts.length > 0} />
+          <Journey slides={slides} routes={routes} locale={locale} w={w} chapterPhotos={chapterPhotos} flow={flow} still={still} />
         </div>
       )}
 
