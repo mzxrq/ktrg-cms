@@ -491,7 +491,7 @@ export function TrailMap({
           setTerrain(true);
           setFlying(true);
         }}
-        className={buttonStyle("primary", "md", "inline-flex flex-1")}
+        className={buttonStyle("primary", "md", "inline-flex flex-1 whitespace-nowrap [&_svg]:shrink-0")}
       >
         <PlayIcon />
         {t`ルート再生`}

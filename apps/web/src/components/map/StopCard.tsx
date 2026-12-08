@@ -107,7 +107,7 @@ export function StopCard({
           {draft ? <DraftPositionNote /> : null}
           {/* With an action beside it (the enlarged map's ルート再生) the link steps back to outlined and they share the row. */}
           <div className="flex flex-wrap gap-2">
-            <Link href={href} className={action ? buttonStyle("secondary", "md", "inline-flex flex-1") : buttonStyle("primary", "md", "inline-flex self-start")}>
+            <Link href={href} className={action ? buttonStyle("secondary", "md", "inline-flex flex-1 whitespace-nowrap") : buttonStyle("primary", "md", "inline-flex self-start")}>
               <Trans>詳細を見る</Trans>
             </Link>
             {action}
