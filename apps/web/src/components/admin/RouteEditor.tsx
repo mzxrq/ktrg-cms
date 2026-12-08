@@ -508,7 +508,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             {labels.tab.check} {count.check}
           </button>
         </header>
-        <div className="grid min-h-0 flex-1 grid-cols-[9.25rem_clamp(22rem,28vw,26.25rem)_minmax(0,1fr)] gap-4">
+        <div className="grid min-h-0 flex-1 grid-cols-[9.25rem_clamp(30rem,34vw,36rem)_minmax(0,1fr)] gap-4">
           <nav aria-label={t`編集タブ`} className="flex flex-col gap-0.5">
             {MENU.map((id) => (
               <button
