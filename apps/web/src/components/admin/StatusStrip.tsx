@@ -23,7 +23,7 @@ export function StatusStrip({ published, children, action }: { published: boolea
           {t`公開中`}
         </li>
       </ol>
-      <div className="min-w-0 flex-[1_1_16rem] text-base">{children}</div>
+      {children ? <div className="min-w-0 flex-[1_1_16rem] text-base">{children}</div> : null}
       {action}
     </div>
   );

@@ -9,7 +9,7 @@ const src = join(import.meta.dir, "..");
 const read = (...p: string[]) => readFileSync(join(src, ...p), "utf8").replace(/\r\n/g, "\n");
 
 test("home capsules draw the course name with its typed reading", () => {
-  const landing = read("components", "landing", "Landing.tsx");
+  const landing = read("components", "landing", "CourseLine.tsx");
   expect(landing).toMatch(/import \{ NameRuby \} from "@\/components\/Ruby";/);
   expect(landing).toMatch(/name=\{<NameRuby title=\{pickText\(locale, route\.nameJa, route\.nameEn\)\} reading=\{route\.nameKana\} \/>\}/);
 });

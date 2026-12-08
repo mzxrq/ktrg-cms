@@ -6,6 +6,9 @@ import { AdminBack } from "@/components/admin/AdminBack";
 import { PageTextEditor } from "@/components/admin/PageTextEditor";
 import { HomeBanners } from "@/components/admin/HomeBanners";
 import { HomeSectionsForm } from "@/components/admin/HomeSectionsForm";
+import { HomeLayoutEditor } from "@/components/admin/HomeLayoutEditor";
+import type { HomeLayout } from "@/lib/home-layout";
+import { postLinks } from "@/lib/post-link";
 import type { BannerItem } from "@/components/admin/BannerOrder";
 import { listMetaOr404 } from "@/lib/admin/lists/server";
 import { initLingui } from "@/i18n/server";
@@ -17,7 +20,7 @@ import { listPosts } from "@/lib/posts";
 import { getHomeSections } from "@/lib/site-settings";
 import { homeIntroVideo } from "@/lib/video";
 import { PAGE_KEYS, type PageKey, type PageText } from "@/lib/page-text";
-import { builtInPages } from "@/lib/page-text-server";
+import { builtInPages, customPages } from "@/lib/page-text-server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
@@ -36,11 +39,12 @@ export default async function EditPageText({ params }: { params: Promise<{ key: 
   // The home page's preview shows the real courses, notices and photos around the words being typed.
   const home =
     key === "home"
-      ? await Promise.all([listRoutes(), listNotices(), listBanners(), listPosts(), getHomeSections()]).then(([routes, notices, banners, posts, sections]) => ({
+      ? await Promise.all([listRoutes(), listNotices(), listBanners(), listPosts(), getHomeSections(), customPages()]).then(([routes, notices, banners, posts, sections, pages]) => ({
           routes,
           notices,
           slides: slidesToShow(banners, sampleContentEnabled()),
           posts,
+          links: postLinks(posts, pages),
           showTourism: sections.tourism,
           flow: !sections.pinnedJourney,
           introVideo: homeIntroVideo(),
@@ -54,15 +58,19 @@ export default async function EditPageText({ params }: { params: Promise<{ key: 
           banners: order.status === 200 && order.body?.ok ? order.body.items : null,
         }))
       : undefined;
-  // Only an admin can read (and save) the sections; for anyone else the version stays unknown.
-  const homeSectionsVersion =
-    key === "home" ? await adminGet<{ ok: true; versions?: { homeSections?: string | null } }>("/settings").then((r) => (r.status === 200 && r.body?.ok ? r.body.versions?.homeSections : undefined)) : undefined;
+  // Only an admin can read (and save) the sections and their order; for anyone else the versions stay unknown.
+  const homeSettings =
+    key === "home"
+      ? await adminGet<{ ok: true; homeLayout?: HomeLayout | null; versions?: { homeSections?: string | null; homeLayout?: string | null } }>("/settings").then((r) => (r.status === 200 && r.body?.ok ? r.body : undefined))
+      : undefined;
+  const homeSectionsVersion = homeSettings?.versions?.homeSections;
   return (
     <div className="flex max-w-6xl flex-col gap-4">
       <AdminBack href="/admin/pages">
         <Trans>ページ一覧に戻る</Trans>
       </AdminBack>
       <PageTextEditor pageKey={key as PageKey} saved={saved} version={body.versions?.[key as PageKey]} builtIn={builtIn} locale={i18n.locale} home={home} />
+      {home && homeSettings ? <HomeLayoutEditor initial={homeSettings.homeLayout ?? null} version={homeSettings.versions?.homeLayout} locale={i18n.locale} text={saved ?? builtIn} home={home} /> : null}
       {homeParts ? (
         homeParts.banners ? (
           <HomeBanners meta={homeParts.meta} items={homeParts.banners} locale={i18n.locale} />

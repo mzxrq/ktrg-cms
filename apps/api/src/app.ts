@@ -271,5 +271,6 @@ export default app;
 export type App = typeof app;
 /** The `{ ok: false, error }` body of every failure, for the web app's error handling. */
 export type { ApiError, ErrorCode, ValidationIssue } from "./lib/api-errors";
+export type { HomeLayout, HomeSection } from "./site-settings/home-layout";
 /** How the admin screens draw each list (GET /admin/lists). */
 export type { FieldUi, Label, ListMeta, Tone } from "./admin-lists/list-types";

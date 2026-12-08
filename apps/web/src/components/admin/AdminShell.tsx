@@ -18,43 +18,35 @@ const adminLookScript =
 // panel's fold button and who is signed in at its foot) and the open section's panel; a phone has a bar with the menu button.
 export function AdminShell({ name, avatarUrl = null, role, lists, metas, children }: { name: string | null; avatarUrl?: string | null; role: "editor" | "admin" | null; lists: { key: string; title: string }[]; metas: ListMeta[]; children: ReactNode }) {
   const isAdmin = role === "admin";
-  const profile = <AdminProfileMenu name={name} avatarUrl={avatarUrl} role={role} />;
+  const profile = <AdminProfileMenu key="profile" name={name} avatarUrl={avatarUrl} role={role} />;
   return (
+    <>
+    {/* First in the page, so it runs before anything of the admin is painted. Outside AdminFrame (a client component): there
+        React rendered it again on the client and warned that a script made there never runs. */}
+    <script dangerouslySetInnerHTML={{ __html: adminLookScript }} />
     <AdminFrame
+      // Several pieces handed to a client component arrive as a list, so each has a key.
       rail={
-        <>
-        {/* First in the page, so it runs before anything of the admin is painted. */}
-        <script dangerouslySetInnerHTML={{ __html: adminLookScript }} />
         <AdminRail
           lists={lists}
           isAdmin={isAdmin}
-          top={
-            <>
-              <PublicSiteLink />
-              <AdminCommandPalette lists={lists} metas={metas} isAdmin={isAdmin} />
-            </>
-          }
-          bottom={
-            <>
-              <SidebarToggle />
-              {profile}
-            </>
-          }
+          top={[<PublicSiteLink key="site" />, <AdminCommandPalette key="find" lists={lists} metas={metas} isAdmin={isAdmin} />]}
+          bottom={[<SidebarToggle key="sidebar" />, profile]}
         />
-        </>
       }
       panel={<AdminSectionPanel lists={lists} isAdmin={isAdmin} />}
-      bar={
-        <>
-          <AdminNav lists={lists} isAdmin={isAdmin} />
-          <PublicSiteLink />
-          <div className="ml-auto">{profile}</div>
-        </>
-      }
+      bar={[
+        <AdminNav key="nav" lists={lists} isAdmin={isAdmin} />,
+        <PublicSiteLink key="site" />,
+        <div key="profile" className="ml-auto">
+          {profile}
+        </div>,
+      ]}
     >
       <main id="main" className="px-4 py-6 lg:px-8">
         {children}
       </main>
     </AdminFrame>
+    </>
   );
 }

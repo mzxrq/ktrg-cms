@@ -1,5 +1,6 @@
 "use client";
 
+import { motionLevel } from "@/lib/motion";
 import { onGlobe } from "@/lib/admin/save-plan";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
@@ -100,6 +101,14 @@ export interface MapEditorProps {
   onMovePlace: (key: string, lat: number, lng: number) => void;
   onRemovePlace: (key: string) => void;
   onSelectPlace: (key: string | null) => void;
+  /** A click on a pin on the map (not the list), after it is chosen: the workspace opens its form. */
+  onPinClick?: (key: string) => void;
+  /** The floating list starts closed (the course workspace lists the waypoints in its own panel); its button still opens it. */
+  panelClosed?: boolean;
+  /** The course workspace: a waypoint chosen outside the map (the panel's list, previous / next) brings the map to it. */
+  flyToSelected?: boolean;
+  /** A phone: the place search and the hint lines step aside so the map has the room (the hint is still read out). */
+  compact?: boolean;
   /** Changes a waypoint's name, kind, stamp switch or side-trip switch. */
   onPatchPlace: (key: string, patch: PlacePatch) => void;
   /** The open waypoint's 種類 and switches (WaypointTypeFields, the same as the 経由地 tab), with the map's 遥拝 pick button. */
@@ -174,7 +183,7 @@ export function MapEditor(props: MapEditorProps) {
   // The map for the コースの範囲 side of the panel (it draws its box on this map), and what the panel shows.
   const [onMap, setOnMap] = useState<{ map: MapLibreMap; ml: typeof import("maplibre-gl") } | null>(null);
   const [panel, setPanel] = useState<"places" | "area">("places");
-  const [panelOpen, setPanelOpen] = useState(true);
+  const [panelOpen, setPanelOpen] = useState(!props.panelClosed);
   const [note, setNote] = useState<string | null>(null);
   const [terrain, setTerrain] = useState(false);
   const [base, setBase] = useState<EditorBase>("std");
@@ -220,6 +229,8 @@ export function MapEditor(props: MapEditorProps) {
   }, [gpxMenu]);
   const fileInput = useRef<HTMLInputElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
+  // The waypoint last chosen by a click on its pin: in view already, so the workspace's fly-to leaves the camera alone.
+  const pinPicked = useRef<string | null>(null);
   const mlRef = useRef<typeof import("maplibre-gl") | null>(null);
   const markers = useRef(new Map<string, { marker: Marker; el: HTMLButtonElement; shape: string }>());
   const anchorMarkers = useRef<Marker[]>([]);
@@ -615,7 +626,9 @@ export function MapEditor(props: MapEditorProps) {
             setPicking(null);
             return;
           }
+          pinPicked.current = p.key; // chosen on the map: it is in view, the camera stays
           latest.current.onSelectPlace(p.key);
+          latest.current.onPinClick?.(p.key);
         });
         const marker = new ml.Marker({ element: el, anchor: p.stopBy ? "center" : "bottom", draggable: modeRef.current === "pan" || modeRef.current === "place" }).setLngLat([p.lng!, p.lat!]).addTo(map);
         marker.on("dragend", () => {
@@ -631,6 +644,22 @@ export function MapEditor(props: MapEditorProps) {
       entry.el.setAttribute("aria-pressed", String(p.key === props.selectedKey));
     }
   }, [props.places, props.selectedKey, ready, t]);
+
+  // ---- The course workspace: a waypoint chosen in the panel (its list, previous / next) brings the map to it.
+  useEffect(() => {
+    const map = mapRef.current;
+    const key = props.selectedKey;
+    if (!props.flyToSelected || !ready || !map || !key) return;
+    if (pinPicked.current === key) {
+      pinPicked.current = null;
+      return;
+    }
+    const p = latest.current.places.find((x) => x.key === key);
+    if (!p || p.lat === null || p.lng === null) return;
+    const zoom = Math.max(map.getZoom(), 15);
+    if (motionLevel() === "full") map.flyTo({ center: [p.lng, p.lat], zoom, duration: 700 });
+    else map.jumpTo({ center: [p.lng, p.lat], zoom });
+  }, [props.selectedKey, props.flyToSelected, ready]);
 
   // ---- 遥拝: a dashed link from a place to the waypoint it is worshipped from (where its stamp is pressed).
   useEffect(() => {
@@ -986,7 +1015,7 @@ export function MapEditor(props: MapEditorProps) {
           ) : null}
         </div>
         <input ref={fileInput} type="file" accept=".gpx,application/gpx+xml,text/xml,application/xml" onChange={onFile} className="sr-only" tabIndex={-1} aria-hidden="true" />
-        <span className="text-sm text-muted">{working ? t`ルートを検索しています…` : t`経由地間のルートは自動で生成されます。`}</span>
+        <span className={props.compact ? "sr-only" : "text-sm text-muted"}>{working ? t`ルートを検索しています…` : t`経由地間のルートは自動で生成されます。`}</span>
         <div className="flex basis-full flex-wrap gap-2 empty:hidden">
         <input
           ref={heightsInput}
@@ -1009,7 +1038,7 @@ export function MapEditor(props: MapEditorProps) {
       </div>
 
 
-      <div className="relative">
+      <div className={props.compact ? "hidden" : "relative"}>
       <form
         role="search"
         onSubmit={(e) => {
@@ -1055,7 +1084,8 @@ export function MapEditor(props: MapEditorProps) {
       ) : null}
       </div>
 
-      <p className="line-clamp-2 min-h-[2.5rem] text-sm text-muted" aria-live="polite" title={note ?? hint}>
+      {/* compact (the phone): the hint is still read out, but takes no room from the map. */}
+      <p className={props.compact ? "sr-only" : "line-clamp-2 min-h-[2.5rem] text-sm text-muted"} aria-live="polite" title={note ?? hint}>
         {note ?? hint}
       </p>
 
@@ -1065,7 +1095,7 @@ export function MapEditor(props: MapEditorProps) {
           (2026-11-20, user). On a narrow screen the panel follows under the map. */}
       <div className="relative">
       <div
-        className="relative h-[calc(100dvh-14rem)] min-h-[34rem] overflow-hidden rounded-2xl bg-surface"
+        className="relative h-[var(--map-h,calc(100dvh-14rem))] min-h-[var(--map-min,34rem)] overflow-hidden rounded-2xl bg-surface"
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes("Files")) {
             e.preventDefault();

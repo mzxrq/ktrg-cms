@@ -24,6 +24,8 @@ export interface PlacePanelProps {
   canMoveDown: boolean;
   invalidName: boolean;
   invalidPhoto: boolean;
+  /** The workspace: every group but the first is folded away (the blockers' jumps open the one they point into). */
+  fold?: boolean;
   /** Opens and closes the form; without it the form is always open and the name is a plain heading. */
   onSelect?: () => void;
   onChange: (patch: Partial<PlaceDraft>) => void;
@@ -45,7 +47,15 @@ export interface PlacePanelProps {
  * settings (range, status, permission) are folded away. What still stops it being published is always visible.
  */
 /** A block of the place form, set off by a rule above it (and a heading, when it has none of its own). */
-function Group({ title, first = false, children }: { title?: string; first?: boolean; children: ReactNode }) {
+function Group({ title, first = false, fold = false, children }: { title?: string; first?: boolean; fold?: boolean; children: ReactNode }) {
+  if (fold && title) {
+    return (
+      <details open={first} className="min-w-0 border-t-2 border-line pt-1 first:border-t-0 first:pt-0">
+        <summary className="tap-target flex cursor-pointer items-center text-xl font-bold">{title}</summary>
+        <div className="flex min-w-0 flex-col gap-5 pt-2">{children}</div>
+      </details>
+    );
+  }
   return (
     // A fieldset, so the title sits on its line (the same as every other group).
     <fieldset className={`flex min-w-0 flex-col gap-5 ${first ? "" : "border-t-2 border-line pt-3"}`}>
@@ -77,13 +87,15 @@ export function PlacePanel(p: PlacePanelProps) {
   const goTo = (fieldId: string) => {
     if (fieldId === `${id}-note` && settings.current) settings.current.open = true;
     const el = document.getElementById(fieldId);
+    for (let d = el?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true; // a folded group opens for the jump
     el?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     el?.focus({ preventScroll: true });
   };
 
   return (
     <li className={`rounded-2xl border-2 ${p.selected ? "border-ink" : "border-line"} bg-paper`}>
-      <div className="flex flex-wrap items-center gap-3 p-3">
+      {/* The workspace's sticky row already names it (number, name, state): this header would say it twice. */}
+      <div className={`flex flex-wrap items-center gap-3 p-3 ${p.fold ? "hidden" : ""}`}>
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-strong text-lg font-bold text-on-brand-strong">
           {p.number}
         </span>
@@ -103,7 +115,7 @@ export function PlacePanel(p: PlacePanelProps) {
       </div>
 
       {p.selected ? (
-        <div className="flex flex-col gap-6 border-t border-line p-4">
+        <div className={`flex flex-col gap-6 p-4 ${p.fold ? "" : "border-t border-line"}`}>
           {/* Where it stands, what still stops it (each a jump to its field), and the one action: before the form. */}
           <StatusStrip
             published={place.published}
@@ -140,7 +152,7 @@ export function PlacePanel(p: PlacePanelProps) {
               </ul>
             ) : null}
           </StatusStrip>
-          <Group title={t`基本情報`} first>
+          <Group title={t`基本情報`} first fold={p.fold}>
           <MultilingualField id={`${id}-name`} label={t`経由地名`} field="name" ja={place.nameJa} en={place.nameEn} translations={place.translations} onJa={(v) => p.onChange({ nameJa: v })} onEn={(v) => p.onChange({ nameEn: v })} onTranslations={(v) => p.onChange({ translations: v })} required invalid={p.invalidName} />
           <Field label={t`ふりがな（読み）`} >
             <RubyEditor name={place.nameJa} value={place.nameKana} onChange={(v) => p.onChange({ nameKana: v })} />
@@ -151,7 +163,7 @@ export function PlacePanel(p: PlacePanelProps) {
 
           </Group>
 
-          <Group title={t`種類とスタンプ`}>
+          <Group title={t`種類とスタンプ`} fold={p.fold}>
           <WaypointTypeFields place={place} onChange={p.onChange} stampFrom={p.stampFrom} />
 
           {isInfo ? null : isStamp || place.stampImageUrl ? (
@@ -169,7 +181,7 @@ export function PlacePanel(p: PlacePanelProps) {
           ) : null}
           </Group>
 
-          <Group title={t`写真`}>
+          <Group title={t`写真`} fold={p.fold}>
             <PhotoListEditor
               stored={{ photoUrl: place.photoUrl, photoCredit: place.photoCredit, photoSourceUrl: place.photoSourceUrl, photoNameJa: place.photoNameJa, photoNameEn: place.photoNameEn, photos: place.photos }}
               onChange={(next) => p.onChange(next)}
@@ -181,7 +193,7 @@ export function PlacePanel(p: PlacePanelProps) {
           </Group>
 
           {/* 2026-11-26, user: the visitor's fly-along over the 3D course map stops at waypoints and shows a card; how, per waypoint. */}
-          <Group title={t`3D再生の設定`}>
+          <Group title={t`3D再生の設定`} fold={p.fold}>
             <Field
               label={t`一時停止の設定`}
               htmlFor={`${id}-fly-show`}
@@ -244,7 +256,7 @@ export function PlacePanel(p: PlacePanelProps) {
             />
           </Group>
 
-          <Group title={t`位置`}>
+          <Group title={t`位置`} fold={p.fold}>
             <div className="flex flex-wrap gap-4">
               <Field label={t`緯度`} htmlFor={`${id}-lat`} required>
                 <NumberInput id={`${id}-lat`} value={place.lat} min={-90} max={90} onChange={(v) => p.onChange({ lat: v })} />
@@ -260,7 +272,7 @@ export function PlacePanel(p: PlacePanelProps) {
             </Field>
           </Group>
 
-          <details ref={settings} open className="rounded-xl bg-surface p-4">
+          <details ref={settings} open={!p.fold} className="rounded-xl bg-surface p-4">
             <summary className="tap-target flex cursor-pointer flex-wrap items-center gap-x-3 text-lg font-bold">
               {isStamp ? t`スタンプ・状態の設定` : t`状態の設定`}
             </summary>

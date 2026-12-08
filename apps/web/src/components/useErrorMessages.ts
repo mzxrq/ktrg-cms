@@ -49,6 +49,7 @@ export function useErrorMessages(): Record<ErrorKey, string> {
     invalid_video_url: t`動画URLは https:// で始まるYouTube、またはアップロード済み動画（.mp4・.webm）のみ指定できます。`,
     invalid_line: t`コースの線が不正です。日本国内に2点以上で描画してください`,
     invalid_photo_url: t`画像URLは https:// で始まるもののみ指定できます。`,
+    home_section_locked: t`お知らせと「出かける前に」は、隠したり、はずしたりできません。`,
     route_has_places: t`経由地が残っているコースは削除できません。先に経由地を削除してください。`,
     // Stamping
     spot_closed: t`この場所は現在通行止めなどで閉鎖中のため、スタンプを押せません。`,
