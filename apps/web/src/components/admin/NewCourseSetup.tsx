@@ -60,8 +60,9 @@ export function NewCourseSetup({ d, step, setStep, wide, initial, locale, confir
           <CourseBasicFields draft={draft} dispatch={dispatch} invalidName={problemOf("route_name")} invalidMunicipalities={problemOf("route_municipalities")} />
         </div>
       ) : (
-        <div className={`flex min-h-0 flex-1 flex-col gap-3 xl:grid xl:grid-cols-[27rem_minmax(0,1fr)] xl:gap-4`}>
-          <div className={`order-2 flex min-h-0 min-w-0 flex-col gap-5 overflow-y-auto pr-1 xl:order-none`}>
+        // 線: the map alone (its own toolbar and GPX button are the line tools); 最初の経由地: its fields beside the map.
+        <div className={`flex min-h-0 flex-1 flex-col gap-3 ${step === 2 ? "xl:grid xl:grid-cols-[27rem_minmax(0,1fr)] xl:gap-4" : ""}`}>
+          <div className={`order-2 min-h-0 min-w-0 flex-col gap-5 overflow-y-auto pr-1 xl:order-none ${step === 2 ? "flex" : "hidden"}`}>
             {step === 2 && place ? (
               <>
                 <MultilingualField id="setup-place-name" label={t`経由地名`} field="name" ja={place.nameJa} en={place.nameEn} translations={place.translations} onJa={(v) => guarded(place.key, { type: "place", key: place.key, patch: { nameJa: v } })} onEn={(v) => guarded(place.key, { type: "place", key: place.key, patch: { nameEn: v } })} onTranslations={(v) => guarded(place.key, { type: "place", key: place.key, patch: { translations: v } })} required invalid={problemOf("place_name", place.key)} />
@@ -69,8 +70,10 @@ export function NewCourseSetup({ d, step, setStep, wide, initial, locale, confir
               </>
             ) : null}
           </div>
-          <div className={`relative order-1 min-h-0 min-w-0 overflow-y-auto xl:order-none ${wide ? "[--map-h:calc(100dvh-17rem)]" : "[--map-h:calc(50dvh-10rem)] [--map-min:9rem]"}`}>
-            <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} compact={!wide} />
+          <div className={`relative order-1 min-h-0 min-w-0 overflow-y-auto xl:order-none ${wide ? "[--map-h:calc(100dvh-18.5rem)]" :"[--map-h:calc(50dvh-10rem)] [--map-min:9rem]"}`}>
+            {/* onPinClick, as the workspace: the map's own floating list stays closed (the step's column shows the waypoint) and
+                a waypoint chosen elsewhere brings the map to it. */}
+            <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} compact={!wide} onPinClick={() => {}} />
           </div>
         </div>
       )}
