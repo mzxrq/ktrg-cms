@@ -56,7 +56,7 @@ export function NewCourseSetup({ d, step, setStep, wide, initial, locale, confir
       <RestoreOffer d={d} initial={initial} locale={locale} />
 
       {step === 0 ? (
-        <div className="mx-auto flex min-h-0 w-full max-w-[35rem] flex-1 flex-col gap-5 overflow-y-auto pr-1">
+        <div className="@container mx-auto flex min-h-0 w-full max-w-[35rem] flex-1 flex-col gap-5 overflow-y-auto pr-1">
           <CourseBasicFields draft={draft} dispatch={dispatch} invalidName={problemOf("route_name")} invalidMunicipalities={problemOf("route_municipalities")} />
         </div>
       ) : (

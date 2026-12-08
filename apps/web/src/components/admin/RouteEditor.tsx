@@ -204,7 +204,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
           </Section>
 
           <Section title={t`距離・時間・難易度`}>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 @2xl:grid-cols-3">
               <Field label={t`距離`} htmlFor="route-distance" hint={distanceAuto ? t`ルート線から自動計算されます（ここでは編集できません）。` : draft.distanceManual ? t`手動入力（空にするとルート線から自動計算）` : t`ルート線を引くと自動で入力されます。`}>
                 <NumberInput id="route-distance" value={draft.distanceKm} min={0} max={2000} suffix="km" readOnly={distanceAuto} onChange={(v) => dispatch({ type: "distance", value: v })} />
               </Field>
@@ -247,7 +247,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                 invalid={problemOf("photo_link")}
               >
                 <Field label={t`写真のタイトル（被写体）`} htmlFor="route-photo-name" hint={t`大きな写真の下にクレジットと一緒に表示されます。`}>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid gap-2 @2xl:grid-cols-2">
     <TextInput id="route-photo-name" value={draft.photoNameJa} onChange={text("photoNameJa")} maxLength={200} placeholder={t`例：金剛山の山頂`} />
     <TextInput id="route-photo-name-en" lang="en" value={draft.photoNameEn} onChange={text("photoNameEn")} maxLength={200} placeholder={t`英語（任意）`} ariaLabel={t`写真のタイトル（英語）`} />
                   </div>
@@ -545,7 +545,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     );
     // role=tabpanel only where the sections are tabs (the phone layout).
     const panel = (
-      <div id="editor-panel" role={wideScreen ? undefined : "tabpanel"} aria-labelledby={wideScreen ? undefined : `tab-${section}`} className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
+      <div id="editor-panel" role={wideScreen ? undefined : "tabpanel"} aria-labelledby={wideScreen ? undefined : `tab-${section}`} className="@container relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
         <RestoreOffer d={d} initial={initial} locale={locale} />
         {sectionBody(section)}
         {deleteBlock}

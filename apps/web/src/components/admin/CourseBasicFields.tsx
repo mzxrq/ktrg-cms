@@ -19,7 +19,7 @@ export function CourseBasicFields({ draft, dispatch, invalidName, invalidMunicip
         <RubyEditor name={draft.nameJa} value={draft.nameKana} onChange={text("nameKana")} />
       </Field>
       {invalidName ? <p role="alert" className="text-base font-bold text-danger">{t`日本語のコース名を入力してください。`}</p> : null}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 @2xl:grid-cols-2">
         <MunicipalitiesField id="route-muni" invalid={invalidMunicipalities} value={draft.municipalities} onChange={(value) => dispatch({ type: "municipalities", value })} />
         <Field label={t`コース形式`} htmlFor="route-walk-style" hint={t`スタート・ゴールの表示が変わります。`}>
           <select id="route-walk-style" value={draft.walkStyle ?? ""} onChange={(e) => dispatch({ type: "walkStyle", value: walkStyleOf(e.target.value) })} className={inputClass}>
