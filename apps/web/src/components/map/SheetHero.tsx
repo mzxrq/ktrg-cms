@@ -14,7 +14,7 @@ import type { MapPhoto } from "@/lib/map-screen";
  * A phone (2026-12-04, user): the name at the top left with a round ✕ at the right (back to where the visitor came from), then
  * a low photo. Its credit shows only when the photo is tapped, so nobody takes the photographer for whoever keeps the course.
  * A desktop panel (`wide:`) keeps the earlier look: the photo to the edges, darkening to its foot where the name sits in white,
- * and the back button on it. With no photo the banner is the night ground with the 七宝 pattern, in both themes.
+ * and the back button on it; its credit also waits for a tap, then shows under the photo (2026-12-08, user: read as the author). With no photo the banner is the night ground with the 七宝 pattern, in both themes.
  */
 export function SheetHero({
   short = false,
@@ -67,14 +67,14 @@ export function SheetHero({
       >
         {photo ? <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 26rem, 100vw" className="object-cover" style={focusStyle(photo.focus)} unoptimized={photo.src.startsWith("https://")} /> : null}
         {photo ? <span className="sr-only">{photo.alt}</span> : null}
-        {/* A phone: tapping the photo shows (and hides) its credit on it. The credit may hold a link, so it is not inside the button. */}
+        {/* Tapping the photo shows (and hides) its credit: on it on a phone, under it on a desktop. The credit may hold a link, so it is not inside the button. */}
         {credit ? (
           <button
             type="button"
             onClick={() => setCreditShown((on) => !on)}
             aria-pressed={creditShown}
             aria-label={t`写真の出典を表示`}
-            className="absolute inset-0 cursor-pointer wide:hidden"
+            className="absolute inset-0 cursor-pointer"
           />
         ) : null}
         {credit && creditShown ? (
@@ -101,7 +101,7 @@ export function SheetHero({
         </div>
       </div>
       <div className="hidden wide:block">
-        <CreditCaption credit={photo?.credit} className="mx-4 mt-2" />
+        {creditShown ? <CreditCaption credit={credit} className="mx-4 mt-2" /> : null}
       </div>
     </div>
   );
