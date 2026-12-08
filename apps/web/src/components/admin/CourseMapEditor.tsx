@@ -16,13 +16,15 @@ import { PublishedEditDialog } from "./PublishedEditDialog";
 import { WaypointTypeFields } from "./WaypointTypeFields";
 import type { useRouteDraft } from "./useRouteDraft";
 
-/** One course's map editor and its line check, on a `useRouteDraft` draft. Shared by the course page and the one map. */
-export function CourseMapEditor({ d, confirmRemoval }: { d: ReturnType<typeof useRouteDraft>; confirmRemoval: (key: string) => Promise<boolean> }) {
+/**
+ * One course's map editor and its line check, on a `useRouteDraft` draft. Shared by the course page and the one map.
+ * `lineCheck={false}` leaves the line check out (the workspace shows `CourseLineCheck` in its panel); `onPinClick` hears a click on a pin.
+ */
+export function CourseMapEditor({ d, confirmRemoval, lineCheck = true, onPinClick }: { d: ReturnType<typeof useRouteDraft>; confirmRemoval: (key: string) => Promise<boolean>; lineCheck?: boolean; onPinClick?: (key: string) => void }) {
   const { t } = useLingui();
   const messages = useErrorMessages();
   const { state, dispatch, draft, selectedKey, setSelectedKey, guarded, heightsState } = d;
   const editorPlaces = editorPlacesOf(draft);
-  const text = (field: "lineSource") => (value: string) => dispatch({ type: "text", field, value });
   return (
     <>
       <MapEditorLoader
@@ -78,6 +80,7 @@ export function CourseMapEditor({ d, confirmRemoval }: { d: ReturnType<typeof us
         onMovePlace={(key, lat, lng) => guarded(key, { type: "movePlace", key, lat, lng })}
         onRemovePlace={(key) => void confirmRemoval(key).then((yes) => yes && dispatch({ type: "removePlace", key }))}
         onSelectPlace={setSelectedKey}
+        onPinClick={onPinClick}
         area={{ value: draft.area, onChange: (value) => dispatch({ type: "area", value }) }}
         onPatchPlace={(key, patch) => guarded(key, { type: "place", key, patch })}
         placeSettings={(key, pickOnMap) => {
@@ -90,18 +93,28 @@ export function CourseMapEditor({ d, confirmRemoval }: { d: ReturnType<typeof us
         }}
       />
 
-      <fieldset className="flex flex-col gap-3 rounded-xl bg-paper p-4">
-        <legend className="px-1 text-base font-bold">{t`コースの線の確認`}</legend>
-        <p className="text-base text-muted">{t`未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。`}</p>
-        <Check id="route-line-verified" checked={draft.lineVerified} disabled={draft.line.length < 2} onChange={(v) => dispatch({ type: "lineVerified", value: v })} required>
-          {t`コースの線を確認済み`}
-        </Check>
-        <Field label={t`確認した情報源（サイト名やURL）`} htmlFor="route-line-source" required>
-          <TextInput id="route-line-source" value={draft.lineSource} onChange={text("lineSource")} maxLength={500} invalid={draft.lineVerified && draft.lineSource.trim() === ""} />
-        </Field>
-        {draft.lineVerified && draft.lineSource.trim() === "" ? <p role="alert" className="text-base font-bold text-danger">{t`情報源を入力しないと、確認済みとして保存できません。`}</p> : null}
-      </fieldset>
+      {lineCheck ? <CourseLineCheck d={d} /> : null}
     </>
+  );
+}
+
+/** Has the course's line been checked against an official source: the fields under the map. */
+export function CourseLineCheck({ d }: { d: ReturnType<typeof useRouteDraft> }) {
+  const { t } = useLingui();
+  const { dispatch, draft } = d;
+  const text = (field: "lineSource") => (value: string) => dispatch({ type: "text", field, value });
+  return (
+    <fieldset className="flex flex-col gap-3 rounded-xl bg-paper p-4">
+      <legend className="px-1 text-base font-bold">{t`コースの線の確認`}</legend>
+      <p className="text-base text-muted">{t`未確認のコースの線は利用者に表示されません。公式地図などと照合してからチェックを入れてください。`}</p>
+      <Check id="route-line-verified" checked={draft.lineVerified} disabled={draft.line.length < 2} onChange={(v) => dispatch({ type: "lineVerified", value: v })} required>
+        {t`コースの線を確認済み`}
+      </Check>
+      <Field label={t`確認した情報源（サイト名やURL）`} htmlFor="route-line-source" required>
+        <TextInput id="route-line-source" value={draft.lineSource} onChange={text("lineSource")} maxLength={500} invalid={draft.lineVerified && draft.lineSource.trim() === ""} />
+      </Field>
+      {draft.lineVerified && draft.lineSource.trim() === "" ? <p role="alert" className="text-base font-bold text-danger">{t`情報源を入力しないと、確認済みとして保存できません。`}</p> : null}
+    </fieldset>
   );
 }
 

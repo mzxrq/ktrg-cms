@@ -100,6 +100,8 @@ export interface MapEditorProps {
   onMovePlace: (key: string, lat: number, lng: number) => void;
   onRemovePlace: (key: string) => void;
   onSelectPlace: (key: string | null) => void;
+  /** A click on a pin on the map (not the list), after it is chosen: the workspace opens its form. */
+  onPinClick?: (key: string) => void;
   /** Changes a waypoint's name, kind, stamp switch or side-trip switch. */
   onPatchPlace: (key: string, patch: PlacePatch) => void;
   /** The open waypoint's 種類 and switches (WaypointTypeFields, the same as the 経由地 tab), with the map's 遥拝 pick button. */
@@ -616,6 +618,7 @@ export function MapEditor(props: MapEditorProps) {
             return;
           }
           latest.current.onSelectPlace(p.key);
+          latest.current.onPinClick?.(p.key);
         });
         const marker = new ml.Marker({ element: el, anchor: p.stopBy ? "center" : "bottom", draggable: modeRef.current === "pan" || modeRef.current === "place" }).setLngLat([p.lng!, p.lat!]).addTo(map);
         marker.on("dragend", () => {
@@ -1065,7 +1068,7 @@ export function MapEditor(props: MapEditorProps) {
           (2026-11-20, user). On a narrow screen the panel follows under the map. */}
       <div className="relative">
       <div
-        className="relative h-[calc(100dvh-14rem)] min-h-[34rem] overflow-hidden rounded-2xl bg-surface"
+        className="relative h-[var(--map-h,calc(100dvh-14rem))] min-h-[34rem] overflow-hidden rounded-2xl bg-surface"
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes("Files")) {
             e.preventDefault();
