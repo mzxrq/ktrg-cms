@@ -94,7 +94,9 @@ export default async function RouteDetailPage({ params }: Props) {
   const notices = allNotices.filter((n) => n.routeId === null || n.routeId === route.id);
 
   return (
-    <div className="flex flex-col gap-6">
+    // Room at the end while the action bar is stuck to the bottom (RouteActions marks it data-fixed-bar): here, not in
+    // RouteView, so the back link and the share row after it stay clear of the bar too.
+    <div className="flex flex-col gap-6 has-[[data-fixed-bar]]:pb-20 @4xl:has-[[data-fixed-bar]]:pb-0">
       <RouteView
         back={
           <BackLink href="/routes">
