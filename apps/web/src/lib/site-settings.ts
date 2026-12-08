@@ -1,11 +1,12 @@
 import type { Entry } from "./gsi-large-style";
 import { defaultMapSettings, sanitizeMapSettings, type MapSettings } from "./map-settings";
+import { parseHomeLayout, type HomeLayout } from "./home-layout";
 import { readJson } from "@/lib/read-json";
 
 // Server side: the settings an admin chose for the whole site (管理 > 地図の見た目), read from the API for every page
 // view. Until one is saved, or when the API cannot be reached, the built-in default applies, so a map never fails to appear.
 
-type PublicSettings = { ok?: unknown; mapStyle?: unknown; homeSections?: { tourism?: unknown; pinnedJourney?: unknown } | null };
+type PublicSettings = { ok?: unknown; mapStyle?: unknown; homeSections?: { tourism?: unknown; pinnedJourney?: unknown } | null; homeLayout?: unknown };
 
 async function readSettings(): Promise<PublicSettings | null> {
   try {
@@ -37,4 +38,9 @@ export async function getMapSettings(): Promise<MapSettings> {
 export async function getHomeSections(): Promise<{ tourism: boolean; pinnedJourney: boolean }> {
   const body = await readSettings();
   return { tourism: body?.homeSections?.tourism === true, pinnedJourney: body?.homeSections?.pinnedJourney === true };
+}
+
+/** The order of the home page's sections an admin saved (hidden ones already left out), or null: the page's own order. */
+export async function getHomeLayout(): Promise<HomeLayout | null> {
+  return parseHomeLayout((await readSettings())?.homeLayout);
 }

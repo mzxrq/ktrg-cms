@@ -9,7 +9,10 @@ import { HOME_NOTICES } from "@/lib/notice-link";
 import { TrailNotices } from "@/components/landing/TrailNotices";
 import { homePhotosFor, homeTextFor } from "@/lib/page-text-server";
 import { listPosts } from "@/lib/posts";
-import { getHomeSections, getMapSettings } from "@/lib/site-settings";
+import { getHomeLayout, getHomeSections, getMapSettings } from "@/lib/site-settings";
+import { sectionsFor } from "@/lib/home-layout";
+import { postLinks } from "@/lib/post-link";
+import { customPages } from "@/lib/page-text-server";
 import { homeIntroVideo } from "@/lib/video";
 import { getPrefs } from "@/lib/server-prefs";
 import { getViewer } from "@/lib/viewer";
@@ -29,17 +32,17 @@ function courseToContinue(routes: RouteSummary[]): RouteSummary | undefined {
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ as?: string }> }) {
   // The visitor and the page's data do not depend on each other: one round of requests.
   const i18n = await initLingui();
-  const [viewer, all, notices, banners, posts, sections, text, chapterPhotos, mapLook] = await Promise.all([getViewer(searchParams), listRoutes(), listNotices(), listBanners(), listPosts(), getHomeSections(), homeTextFor(i18n.locale), homePhotosFor(i18n.locale), getMapSettings()]);
+  const [viewer, all, notices, banners, posts, sections, text, chapterPhotos, mapLook, layout, pages] = await Promise.all([getViewer(searchParams), listRoutes(), listNotices(), listBanners(), listPosts(), getHomeSections(), homeTextFor(i18n.locale), homePhotosFor(i18n.locale), getMapSettings(), getHomeLayout(), customPages()]);
   const routes = all;
   const introVideo = homeIntroVideo();
   const slides = slidesToShow(banners, sampleContentEnabled());
-  const page = { locale: i18n.locale, routes, notices, introVideo, slides, posts, showTourism: sections.tourism, text, chapterPhotos, mapLook };
+  const page = { locale: i18n.locale, routes, notices, introVideo, slides, posts, showTourism: sections.tourism, text, chapterPhotos, mapLook, links: postLinks(posts, pages) };
 
   const stamped = routes.reduce((n, r) => n + (r.stampedCount ?? 0), 0);
   // Someone with no account and no stamp yet gets the landing page for a first-time visitor; anyone with progress (a guest's
   // stamps are kept in the browser) gets it shown.
   // The journey scrolls with the page unless an admin chose the older pinned scene (管理 > ページ > ホーム > 詳細設定).
-  if (!viewer.signedIn && stamped === 0) return <Landing {...page} flow={!sections.pinnedJourney} />;
+  if (!viewer.signedIn && stamped === 0) return <Landing {...page} sections={sectionsFor(layout, "first", i18n.locale)} flow={!sections.pinnedJourney} />;
 
   const total = routes.reduce((n, r) => n + r.spotCount, 0) || TOTAL_STAMPS;
   const target = courseToContinue(routes);
@@ -79,5 +82,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   );
 
   // flow here only sets the chapter headings across on a desktop (there is no journey for a returning visitor).
-  return <Landing {...page} top={top} flow={!sections.pinnedJourney} />;
+  return <Landing {...page} top={top} sections={sectionsFor(layout, "member", i18n.locale)} flow={!sections.pinnedJourney} />;
 }
