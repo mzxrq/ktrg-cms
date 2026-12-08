@@ -3,6 +3,8 @@
 import { CreditInput } from "./CreditInput";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useAdminPanel } from "./AdminFrame";
 import { useLingui } from "@lingui/react/macro";
 import { useErrorMessages } from "@/components/useErrorMessages";
 import Link from "next/link";
@@ -66,8 +68,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   // On by itself where it fits beside the form, until the toggle is pressed.
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
   const [previewChoice, setPreview] = useState<boolean | null>(null);
-  const wideScreen = useSyncExternalStore(subscribeWorkspace, () => window.matchMedia(WORKSPACE).matches, () => false);
-  const preview = previewChoice ?? wide;
+  const wideScreen = useSyncExternalStore(subscribeWorkspace, () => window.matchMedia(WORKSPACE).matches, () => false);  const preview = previewChoice ?? wide;
   // The places tab: a table to type many at once (where a new route starts), or the detailed panel per place.
   const [placesView, setPlacesView] = useState<"table" | "detail">(() => (initial.id === null ? "table" : "detail"));
   const params = useSearchParams();
@@ -97,6 +98,9 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     guarded, savePlace, unpublishAll, setPublished,
   } = d;
   const isNew = draft.id === null;
+  // The workspace's section menu goes into the admin's section panel (user, 2026-12-08: one menu, as Supabase's Settings);
+  // null while the panel is folded away, and the menu then stands in the page.
+  const panelSlot = useAdminPanel(wideScreen && !isNew);
 
   async function deleteRoute() {
     if (!draft.id || saving) return;
@@ -508,8 +512,10 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             {labels.tab.check} {count.check}
           </button>
         </header>
-        <div className="grid min-h-0 flex-1 grid-cols-[9.25rem_clamp(30rem,34vw,36rem)_minmax(0,1fr)] gap-4">
+        <div className={`grid min-h-0 flex-1 gap-4 ${panelSlot ? "grid-cols-[clamp(30rem,34vw,36rem)_minmax(0,1fr)]" : "grid-cols-[9.25rem_clamp(30rem,34vw,36rem)_minmax(0,1fr)]"}`}>
+          {((menu: ReactNode) => (panelSlot ? createPortal(menu, panelSlot) : menu))(
           <nav aria-label={t`編集タブ`} className="flex flex-col gap-0.5">
+            {panelSlot ? <p className="truncate px-2 pb-2 text-sm font-bold text-muted">{draft.nameJa || t`（名称未設定）`}</p> : null}
             {MENU.map((id) => (
               <button
                 key={id}
@@ -523,7 +529,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
                 {count[id] ? <span className={`text-sm ${id === "check" && missingRequired > 0 ? "font-bold text-danger" : "text-muted"}`}>{count[id]}</span> : null}
               </button>
             ))}
-          </nav>
+          </nav>,
+          )}
           <div id="editor-panel" className="flex min-h-0 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
             <RestoreOffer d={d} initial={initial} locale={locale} />
             {sectionBody(section, true)}
