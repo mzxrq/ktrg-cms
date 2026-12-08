@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { PanelIcon } from "@/components/admin/admin-icons";
 import { Toaster } from "./Toaster";
@@ -29,7 +29,26 @@ function readHidden(): boolean {
   }
 }
 
-const Sidebar = createContext<{ hidden: boolean; toggle: () => void }>({ hidden: false, toggle: () => {} });
+// The icon rail (user, 2026-12-08, as Supabase's sidebar control): icons only, icons with their names, or names on hover.
+export type RailMode = "collapsed" | "expanded" | "hover";
+const RAIL_KEY = "admin-rail";
+let railInMemory: RailMode = "collapsed";
+
+function readRail(): RailMode {
+  try {
+    const v = window.localStorage.getItem(RAIL_KEY);
+    return v === "expanded" || v === "hover" ? v : "collapsed";
+  } catch {
+    return railInMemory;
+  }
+}
+
+const Sidebar = createContext<{ hidden: boolean; toggle: () => void; rail: RailMode; setRail: (mode: RailMode) => void }>({
+  hidden: false,
+  toggle: () => {},
+  rail: "collapsed",
+  setRail: () => {},
+});
 
 /** Whether the section panel beside the rail is folded away. */
 export const useSidebar = () => useContext(Sidebar);
@@ -78,12 +97,22 @@ export function AdminFrame({ rail, panel, bar, children }: { rail: ReactNode; pa
     window.dispatchEvent(new Event(CHANGED));
   };
 
+  const railMode = useSyncExternalStore(subscribe, readRail, () => "collapsed" as const);
+  const setRail = (mode: RailMode) => {
+    railInMemory = mode;
+    try {
+      window.localStorage.setItem(RAIL_KEY, mode);
+    } catch {
+      // Not stored: the choice lasts until the page is closed.
+    }
+    window.dispatchEvent(new Event(CHANGED));
+  };
   const [el, setEl] = useState<HTMLElement | null>(null);
   const [claimed, setClaimed] = useState(false);
 
   return (
     <Slot.Provider value={{ el, setEl, claimed, setClaimed }}>
-    <Sidebar.Provider value={{ hidden, toggle }}>
+    <Sidebar.Provider value={{ hidden, toggle, rail: railMode, setRail }}>
       <div className="min-h-screen bg-paper text-ink lg:flex">
         {rail}
         {panel}
@@ -98,23 +127,76 @@ export function AdminFrame({ rail, panel, bar, children }: { rail: ReactNode; pa
   );
 }
 
-/** The rail's button that folds the section panel away, or opens it again (wide screens only: a phone has its own menu button). */
+/**
+ * The rail's sidebar control (wide screens only: a phone has its own menu button): how the rail shows (icons, icons with
+ * names, names on hover), and below a line the fold of the section panel.
+ */
 export function SidebarToggle() {
   const { t } = useLingui();
-  const { hidden, toggle } = useContext(Sidebar);
-  const label = hidden ? t`メニューを出す` : t`メニューを隠す`;
+  const { hidden, toggle, rail, setRail } = useContext(Sidebar);
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  // While open: a tap outside or Escape closes it (Escape puts focus back on the button), as the profile menu.
+  useEffect(() => {
+    if (!open) return;
+    box.current?.querySelector<HTMLElement>("[role=menuitemradio]")?.focus();
+    const onDown = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const title = t`サイドバーの表示`;
+  const modes: { mode: RailMode; label: string }[] = [
+    { mode: "expanded", label: t`開いたまま` },
+    { mode: "collapsed", label: t`たたむ` },
+    { mode: "hover", label: t`マウスを乗せると開く` },
+  ];
+  const row = "flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-left text-base hover:bg-surface";
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-expanded={!hidden}
-      aria-controls="admin-sidebar"
-      aria-label={label}
-      data-tip={label}
-      data-tip-side="right"
-      className="flex size-10 items-center justify-center rounded-md text-muted hover:bg-lift hover:text-ink [&_svg]:size-5"
-    >
-      <PanelIcon />
-    </button>
+    <div ref={box} className="relative">
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpen((on) => !on)}
+        aria-expanded={open}
+        aria-controls={id}
+        aria-haspopup="menu"
+        aria-label={title}
+        data-tip={open ? undefined : title}
+        data-tip-side="right"
+        className="flex size-10 items-center justify-center rounded-md text-muted hover:bg-lift hover:text-ink [&_svg]:size-5"
+      >
+        <PanelIcon />
+      </button>
+      {open ? (
+        <div id={id} role="menu" aria-label={title} className="absolute bottom-0 left-full z-50 ml-2 w-60 rounded-lg border border-line bg-paper p-1 shadow-xl">
+          <p className="border-b border-line px-2 pb-1.5 pt-1 text-sm font-bold text-muted">{title}</p>
+          {modes.map((m) => (
+            <button key={m.mode} type="button" role="menuitemradio" aria-checked={rail === m.mode} onClick={() => setRail(m.mode)} className={row}>
+              {/* The chosen one is marked by a dot, as Supabase; the state itself is aria-checked. */}
+              <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${rail === m.mode ? "bg-ink" : ""}`} />
+              {m.label}
+            </button>
+          ))}
+          <div className="my-1 border-t border-line" />
+          <button type="button" role="menuitem" onClick={toggle} aria-controls="admin-sidebar" className={row}>
+            <span aria-hidden="true" className="size-1.5 shrink-0" />
+            {hidden ? t`メニューを出す` : t`メニューを隠す`}
+          </button>
+        </div>
+      ) : null}
+    </div>
   );
 }
