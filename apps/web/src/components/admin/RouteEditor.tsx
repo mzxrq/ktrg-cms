@@ -5,7 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { useErrorMessages } from "@/components/useErrorMessages";
-import { CheckIcon, DocumentIcon, EyeIcon, ListIcon, MapIcon, PinIcon } from "@/components/admin/admin-icons";
+import Link from "next/link";
+import { CheckIcon, ChevronIcon, DocumentIcon, EyeIcon, ListIcon, MapIcon, PinIcon } from "@/components/admin/admin-icons";
 import { api } from "@/lib/api";
 import { outcome } from "@/lib/admin/admin-client";
 import { checklist, factsFromDraft, progress, type EditorTab } from "@/lib/admin/checklist";
@@ -13,7 +14,7 @@ import { walkedStats, type TextField, type RouteDraft, stampFromChoices } from "
 import { RubyEditor } from "./RubyEditor";
 import { draftProblems, placeChanged, type DraftProblem } from "@/lib/admin/save-plan";
 import { useRouteDraft } from "./useRouteDraft";
-import { CourseMapEditor, PublishedEditGuard, RestoreOffer, SaveState, useConfirmRemoval } from "./CourseMapEditor";
+import { CourseLineCheck, CourseMapEditor, PublishedEditGuard, RestoreOffer, SaveState, useConfirmRemoval } from "./CourseMapEditor";
 import { AdminSaveBar } from "./AdminSaveBar";
 import { StatusStrip } from "./StatusStrip";
 import type { AdminSharedSpot } from "@/lib/admin/types";
@@ -44,11 +45,18 @@ const TABS: EditorTab[] = ["overview", "text", "map", "places", "check"];
 const TAB_ICONS: Record<EditorTab, ReactNode> = { overview: <ListIcon />, text: <DocumentIcon />, map: <MapIcon />, places: <PinIcon />, check: <CheckIcon /> };
 const isTab = (v: string | null): v is EditorTab => v !== null && (TABS as string[]).includes(v);
 const WIDE = "(min-width: 96rem)"; // Tailwind's 2xl
-const subscribeWide = (onChange: () => void) => {
-  const m = window.matchMedia(WIDE);
+// The workspace (menu, panel and map side by side) from 1280 px: the admin's own rail and menu take about 360 px of that, which
+// leaves the map some 350 px at 1280 (folding the admin menu gives it back) and the 148 + 420 px columns need no less.
+const WORKSPACE = "(min-width: 80rem)"; // Tailwind's xl
+const subscribeQuery = (query: string) => (onChange: () => void) => {
+  const m = window.matchMedia(query);
   m.addEventListener("change", onChange);
   return () => m.removeEventListener("change", onChange);
 };
+const subscribeWide = subscribeQuery(WIDE);
+const subscribeWorkspace = subscribeQuery(WORKSPACE);
+// The workspace's menu, in the order of the mock-up.
+const MENU: EditorTab[] = ["overview", "places", "text", "map", "check"];
 
 export function RouteEditor({ initial, order, locale, shared = [], sharedWith = {}, routeNames = {}, back }: { back?: ReactNode; initial: RouteDraft; order: number; locale: string; shared?: AdminSharedSpot[]; sharedWith?: Record<string, string[]>; routeNames?: Record<string, string> }) {
   const { t } = useLingui();
@@ -58,6 +66,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   // On by itself where it fits beside the form, until the toggle is pressed.
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
   const [previewChoice, setPreview] = useState<boolean | null>(null);
+  const wideScreen = useSyncExternalStore(subscribeWorkspace, () => window.matchMedia(WORKSPACE).matches, () => false);
   const preview = previewChoice ?? wide;
   // The places tab: a table to type many at once (where a new route starts), or the detailed panel per place.
   const [placesView, setPlacesView] = useState<"table" | "detail">(() => (initial.id === null ? "table" : "detail"));
@@ -118,7 +127,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
   const distanceAuto = !draft.distanceManual && draft.line.length >= 2;
   const climbAuto = !draft.climbManual && draft.elevationGainM !== null;
   const timeAuto = !draft.timeManual && draft.expectedTimeMin !== null;
-  const checks = useMemo(() => checklist(factsFromDraft(draft)), [draft]);
+  const checks = checklist(factsFromDraft(draft)); // no useMemo: the compiler can not keep a manual one now that the section bodies are closures
   const missingRequired = progress(checks).requiredTotal - progress(checks).requiredDone;
   const showPreview = preview && section !== "map";
   // The title bar's height, for the columns that stay in view under it while the page scrolls.
@@ -288,7 +297,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
               })()}
             />
           ) : null}
-          <CourseMapEditor d={d} confirmRemoval={confirmRemoval} />
+          {ws ? <CourseLineCheck d={d} /> : <CourseMapEditor d={d} confirmRemoval={confirmRemoval} />}
         </Section>
         </>
     );
@@ -339,8 +348,8 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             </p>
           ) : (
             // The list stays in view on the left (drag to reorder, click to choose); the chosen waypoint's form beside it.
-            <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
-              <div className="min-w-0 rounded-lg border border-line bg-lift p-2 lg:sticky lg:top-[calc(var(--head)+1rem)] lg:max-h-[calc(100dvh-var(--head)-2rem)] lg:self-start lg:overflow-y-auto [overflow-anchor:none]">
+            <div className={`grid gap-4 ${ws ? "" : "lg:grid-cols-[17rem_minmax(0,1fr)]"}`}>
+              <div className={`min-w-0 rounded-lg border border-line bg-lift p-2 ${ws ? "max-h-64 overflow-y-auto" : "lg:sticky lg:top-[calc(var(--head)+1rem)] lg:max-h-[calc(100dvh-var(--head)-2rem)] lg:self-start lg:overflow-y-auto"} [overflow-anchor:none]`}>
                 <PlaceOrderList
                   places={draft.places}
                   selectedKey={current?.key ?? null}
@@ -461,6 +470,77 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     return null;
   };
 
+  const deleteBlock = !isNew ? (
+    <div className="flex flex-col gap-2 pb-10">
+      <button type="button" onClick={deleteRoute} disabled={(draft.places.length > 0 && !(saved.adminOnly && draft.adminOnly)) || saving} className="tap-target w-fit rounded-full border-2 border-danger px-5 text-lg font-bold text-danger disabled:opacity-40">
+        {t`このコースを削除`}
+      </button>
+      {draft.places.length > 0 && !(saved.adminOnly && draft.adminOnly) ? <p className="text-base text-muted">{t`経由地が残っているコースは削除できません。`}</p> : null}
+    </div>
+  ) : null;
+  const saveBar = <AdminSaveBar dirty={d.dirty} canSave={d.busyKey === null} busy={d.saving} onSave={() => void d.save()} onDiscard={isNew ? undefined : () => dispatch({ type: "loaded", draft: saved })} />;
+
+  // The workspace (existing courses, wide screens): header, section menu, the section's fields, and the map that stays in view.
+  // One map for every section, so a section change never reloads it; the preview takes its place while it is on.
+  if (wideScreen && !isNew) {
+    const progressNow = progress(checks);
+    const count: Partial<Record<EditorTab, string>> = { places: String(draft.places.length), check: `${progressNow.requiredDone}/${progressNow.requiredTotal}` };
+    return (
+      <div className="flex h-[calc(100dvh-3rem)] min-h-[40rem] flex-col gap-3" inert={saving || busyKey !== null} aria-busy={saving}>
+        <PublishedEditGuard d={d} />
+        <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-3">
+          <Link href="/admin/routes" className="text-base text-muted underline underline-offset-4 hover:text-ink">
+            {t`コース一覧`}
+          </Link>
+          <ChevronIcon size={16} />
+          <span aria-hidden="true" className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-base font-bold text-paper">{order}</span>
+          <h1 className="min-w-0 truncate text-2xl font-bold">{draft.nameJa || t`（名称未設定）`}</h1>
+          <StatusStrip published={saved.published} />
+          <p className="ml-auto text-base text-muted" aria-live="polite">
+            <SaveState d={d} locale={locale} />
+          </p>
+          {/* Off until pressed (the 2xl default is for the old layout, where the preview has room beside the form). */}
+          <button type="button" aria-pressed={previewChoice === true} onClick={() => setPreview(previewChoice !== true)} className="tap-target inline-flex items-center gap-2 rounded-full border border-line px-3 text-base font-bold aria-pressed:bg-surface">
+            <EyeIcon />
+            {t`プレビュー`}
+          </button>
+          <button type="button" onClick={() => setSection("check")} className="tap-target rounded-full border border-line px-3 text-base font-bold hover:bg-surface">
+            {labels.tab.check} {count.check}
+          </button>
+        </header>
+        <div className="grid min-h-0 flex-1 grid-cols-[9.25rem_clamp(22rem,28vw,26.25rem)_minmax(0,1fr)] gap-4">
+          <nav aria-label={t`編集タブ`} className="flex flex-col gap-0.5">
+            {MENU.map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={section === id ? "page" : undefined}
+                onClick={() => setSection(id)}
+                className={`tap-target flex items-center gap-2 rounded-md px-2 text-left text-base [&_svg]:size-[1.125rem] [&_svg]:shrink-0 ${section === id ? "bg-surface font-bold text-ink shadow-[inset_2px_0_0_var(--color-brand)]" : "text-muted hover:bg-surface hover:text-ink"}`}
+              >
+                {TAB_ICONS[id]}
+                <span className="min-w-0 flex-1">{labels.tab[id]}</span>
+                {count[id] ? <span className={`text-sm ${id === "check" && missingRequired > 0 ? "font-bold text-danger" : "text-muted"}`}>{count[id]}</span> : null}
+              </button>
+            ))}
+          </nav>
+          <div id="editor-panel" className="flex min-h-0 flex-col gap-5 overflow-y-auto pr-1 [overflow-anchor:none]">
+            <RestoreOffer d={d} initial={initial} locale={locale} />
+            {sectionBody(section, true)}
+            {deleteBlock}
+          </div>
+          <div className="min-h-0 min-w-0 overflow-y-auto [--map-h:calc(100dvh-17rem)]">
+            <div className={`flex flex-col gap-3 ${previewChoice === true ? "hidden" : ""}`}>
+              <CourseMapEditor d={d} confirmRemoval={confirmRemoval} lineCheck={false} onPinClick={() => setSection("places")} />
+            </div>
+            {previewChoice === true ? <LivePreview draft={draft} order={order} locale={locale} /> : null}
+          </div>
+        </div>
+        {saveBar}
+      </div>
+    );
+  }
+
   return (
     // inert while saving: an edit made then (the map, Ctrl+Z) would be overwritten by the saved copy without a word.
     <div className="flex flex-col gap-5" inert={saving || busyKey !== null} aria-busy={saving} style={{ "--head": `${headHeight}px` } as CSSProperties}>
@@ -512,14 +592,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
             {sectionBody(section, false)}
           </div>
 
-          {!isNew ? (
-            <div className="flex flex-col gap-2 pb-10">
-              <button type="button" onClick={deleteRoute} disabled={(draft.places.length > 0 && !(saved.adminOnly && draft.adminOnly)) || saving} className="tap-target w-fit rounded-full border-2 border-danger px-5 text-lg font-bold text-danger disabled:opacity-40">
-                {t`このコースを削除`}
-              </button>
-              {draft.places.length > 0 && !(saved.adminOnly && draft.adminOnly) ? <p className="text-base text-muted">{t`経由地が残っているコースは削除できません。`}</p> : null}
-            </div>
-          ) : null}
+          {deleteBlock}
         </div>
 
         <div className={`min-w-0 ${showPreview ? "" : "hidden"}`}>
@@ -530,7 +603,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
         </div>
       </div>
       {/* The course's one save: rises at the foot while there are unsaved changes (also Ctrl+S / ⌘S). */}
-      <AdminSaveBar dirty={d.dirty} canSave={d.busyKey === null} busy={d.saving} onSave={() => void d.save()} onDiscard={isNew ? undefined : () => dispatch({ type: "loaded", draft: saved })} />
+      {saveBar}
     </div>
   );
 }
