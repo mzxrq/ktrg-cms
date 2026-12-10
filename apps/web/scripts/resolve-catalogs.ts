@@ -41,7 +41,7 @@ if (import.meta.main) {
     writeFileSync(`${web}/${f}`, incoming.out); // the other side's catalog, to be extended
   }
 
-  const extract = Bun.spawnSync(["bunx", "lingui", "extract", "--clean"], { cwd: web, stdout: "ignore", stderr: "inherit" });
+  const extract = Bun.spawnSync([process.execPath, "x", "lingui", "extract", "--clean"], { cwd: web, stdout: "ignore", stderr: "inherit" });
   if (extract.exitCode !== 0) process.exit(extract.exitCode ?? 1);
 
   for (const f of conflicted) {
