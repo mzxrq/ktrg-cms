@@ -102,7 +102,7 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
         </figure>
 
         <div data-beat="2">
-          <Chapter horizontal={flow} ground="story-ground-surface" heading={w.rallyHeading} id="rally-title" decoration={<SutraScroll />} aside={aside(1)}>
+          <Chapter horizontal={flow} ground="story-ground-surface" heading={w.rallyHeading} id="rally-title" decoration={<SutraScroll />} aside={aside(1)} asideSide="left">
             <p className="font-serif text-2xl font-bold leading-snug">{w.rallyLead}</p>
             <p className="text-lg leading-9">{w.rallyText}</p>
             <Link href="/rallies" className={buttonStyle("secondary", "lg", "flex w-full @[34rem]:w-fit")}>
@@ -118,11 +118,11 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
   );
 }
 
-/** A beat's photo beside its words on a desk (Chapter's aside): nearly square corners, the credit on the photo. */
+/** A beat's photo filling one side of its chapter on a desk (Chapter's aside), the credit on the photo. */
 function BesidePhoto({ photo }: { photo: PanelPhoto }) {
   return (
-    <figure className="relative aspect-[4/5] max-h-[70svh] w-full overflow-hidden rounded-sm">
-      <Image src={photo.src} alt="" fill sizes="35vw" className="object-cover" style={focusStyle(photo.focus)} unoptimized={photo.src.startsWith("http")} />
+    <figure className="relative size-full">
+      <Image src={photo.src} alt="" fill sizes="45vw" className="object-cover" style={focusStyle(photo.focus)} unoptimized={photo.src.startsWith("http")} />
       <CreditBadge credit={photo.credit} />
     </figure>
   );
