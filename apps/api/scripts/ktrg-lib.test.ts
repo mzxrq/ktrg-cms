@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { CONTENT_TABLES, LINK_PARENT, hasLocalAddress, newFiles, parseJournal, pendingMigrations, upsertSql } from "./ktrg-lib";
+import { CONTENT_TABLES, LINK_PARENT, hasLocalAddress, makeSealKeys, newFiles, parseJournal, pendingMigrations, seal, unseal, upsertSql } from "./ktrg-lib";
 
 test("content sync never copies a table of personal data", () => {
   for (const t of ["users", "sessions", "passkeys", "user_passwords", "user_identities", "stamps", "blog_comments", "audit_log", "otp_codes", "course_completions", "rally_completions", "visit_counts"])
@@ -10,6 +10,17 @@ test("content sync never copies a table of personal data", () => {
 test("upsertSql updates only differing rows, and does nothing more for a pure link table", () => {
   expect(upsertSql("routes", ["id", "slug"], ["id"])).toContain('on conflict ("id") do update set "slug" = excluded."slug" where (public."routes"."slug") is distinct from (excluded."slug")');
   expect(upsertSql("rally_spots", ["rally_id", "spot_id"], ["rally_id", "spot_id"])).toEndWith('on conflict ("rally_id", "spot_id") do nothing');
+});
+
+test("sealed content opens only with its own private key, and a bad public key is refused", async () => {
+  const mine = await makeSealKeys();
+  const other = await makeSealKeys();
+  const text = JSON.stringify({ migration: 1, tables: { routes: [{ id: "a", name: "葛城" }] } });
+  const sealed = await seal(mine.publicKey, text);
+  expect(sealed).not.toContain("葛城");
+  expect(await unseal(mine.privateKey, sealed)).toBe(text);
+  await expect(unseal(other.privateKey, sealed)).rejects.toThrow();
+  await expect(seal("$(rm -rf /)", text)).rejects.toThrow();
 });
 
 test("hasLocalAddress catches links only this computer can open", () => {

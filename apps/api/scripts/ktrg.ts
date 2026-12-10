@@ -1,10 +1,11 @@
-import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { SQL } from "bun";
 import { databaseUrlFrom } from "../src/parse-env";
 import { dbErrorText, isMissingJournal } from "./db-url-check";
-import { openProduction, pullContent, pushContent } from "./content-sync";
-import { HELP, newFiles, parseJournal, pendingMigrations } from "./ktrg-lib";
+import { importContent, openProduction, pullContent, pushContent, type Snapshot } from "./content-sync";
+import { HELP, makeSealKeys, newFiles, parseJournal, pendingMigrations, unseal } from "./ktrg-lib";
 
 // The project's command line: `bun run ktrg <command>` from the repo root (see HELP in ktrg-lib.ts).
 
@@ -85,6 +86,51 @@ async function sync(direction: "pull" | "push"): Promise<number> {
   }
 }
 
+/**
+ * `local pull --github`: for a network that blocks database ports (5432/6543) but not HTTPS. GitHub's servers read
+ * production (.github/workflows/content-export.yml) and seal it with a key made here; gh fetches it over HTTPS, it is
+ * opened and loaded here, and the artifact and the file are deleted.
+ */
+async function pullViaGithub(): Promise<number> {
+  const gh = (args: string[]) => {
+    const r = Bun.spawnSync(["gh", ...args], { stdout: "pipe", stderr: "pipe" });
+    return { ok: r.exitCode === 0, out: r.stdout.toString().trim(), err: r.stderr.toString().trim() };
+  };
+  if (!gh(["auth", "status"]).ok) return console.error("gh is not signed in: run gh auth login, then try again."), 1;
+  const env = await localDb();
+  if (typeof env === "number") return env;
+  const keys = await makeSealKeys();
+  const since = Date.now() - 5_000; // allows for a little clock difference with GitHub
+  const started = gh(["workflow", "run", "content-export.yml", "--ref", "main", "-f", `public_key=${keys.publicKey}`]);
+  if (!started.ok) return console.error(`Could not start the workflow: ${started.err}`), 1;
+  console.log("Started \"Export content for a local copy\" on GitHub; waiting for it (about a minute)...");
+  let runId = "";
+  for (let i = 0; i < 30 && !runId; i++) {
+    await Bun.sleep(2000);
+    const runs = JSON.parse(gh(["run", "list", "--workflow", "content-export.yml", "--event", "workflow_dispatch", "--limit", "5", "--json", "databaseId,createdAt"]).out || "[]") as { databaseId: number; createdAt: string }[];
+    runId = String(runs.find((r) => Date.parse(r.createdAt) >= since)?.databaseId ?? "");
+  }
+  if (!runId) return console.error("The workflow did not show up on GitHub within a minute. Look under Actions."), 1;
+  if ((await run(["gh", "run", "watch", runId, "--exit-status", "--interval", "5"])) !== 0) return console.error(`The workflow failed; its log: gh run view ${runId} --log-failed`), 1;
+  const dir = mkdtempSync(resolve(tmpdir(), "ktrg-content-"));
+  try {
+    const got = gh(["run", "download", runId, "--name", "content", "--dir", dir]);
+    if (!got.ok) return console.error(`Could not download the content: ${got.err}`), 1;
+    const snap = JSON.parse(await unseal(keys.privateKey, readFileSync(resolve(dir, "content.sealed"), "utf8"))) as Snapshot;
+    const local = new SQL(env.DATABASE_URL!);
+    try {
+      return await importContent(local, snap);
+    } finally {
+      await local.close();
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    // Sealed, but gone as soon as it is not needed.
+    const ids = gh(["api", `repos/{owner}/{repo}/actions/runs/${runId}/artifacts`, "--jq", ".artifacts[].id"]).out.split("\n").filter(Boolean);
+    for (const id of ids) gh(["api", "-X", "DELETE", `repos/{owner}/{repo}/actions/artifacts/${id}`]);
+  }
+}
+
 const journalPath = resolve(drizzleDir, "meta/_journal.json");
 const files = () => new Set([...readdirSync(drizzleDir), ...readdirSync(resolve(drizzleDir, "meta")).map((f) => `meta/${f}`)]);
 
@@ -137,7 +183,7 @@ const commands: Record<string, () => Promise<number>> = {
     return (await Promise.race(both)) ?? 0;
   },
   local: () => local(sub),
-  "local pull": () => sync("pull"),
+  "local pull": () => (rest[1] === "--github" ? pullViaGithub() : sync("pull")),
   "local push": () => sync("push"),
   "local reset": async () => run(["docker", "rm", "-f", LOCAL.container]).then((c) => (c === 0 ? run(["docker", "volume", "rm", LOCAL.volume]) : c)),
   check: () => run(["bun", "run", "check"]),

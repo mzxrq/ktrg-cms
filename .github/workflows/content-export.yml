@@ -1,0 +1,49 @@
+name: Export content for a local copy
+
+# Started by `bun run ktrg local pull --github` (on a network that blocks database ports), not by hand: reads the content
+# of the production database (courses, places, rallies, posts ...; never accounts, stamps or comments) with the secret
+# PRODUCTION_DATABASE_URL, seals it with the public key the computer sent, and keeps it as an artifact for one day.
+# The repository is public, so the artifact and the inputs are readable by anyone: the content is sealed, and only the
+# computer that holds the private half (never sent) can open it. It deletes the artifact once it has it.
+on:
+  workflow_dispatch:
+    inputs:
+      public_key:
+        description: "Public key from ktrg local pull --github (not a secret)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # The key goes in through the environment, never into the shell line.
+      - name: Read and seal the content
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          PUBLIC_KEY: ${{ inputs.public_key }}
+        run: bun apps/api/scripts/content-export.ts "$RUNNER_TEMP/content.sealed"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content
+          path: ${{ runner.temp }}/content.sealed
+          retention-days: 1
+          if-no-files-found: error
