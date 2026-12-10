@@ -1,4 +1,5 @@
 import { SQL } from "bun";
+import { connectionFor } from "../src/db/client";
 import { CONTENT_TABLES, LINK_PARENT, PUSH_SKIP, hasLocalAddress, quoteIdent as q, upsertSql } from "./ktrg-lib";
 
 // `ktrg local pull` / `push`: copy the content tables between production and the local database (see CONTENT_TABLES).
@@ -36,9 +37,12 @@ export function openProduction(raw: string): Db | string {
   }
   if (url.protocol !== "postgres:" && url.protocol !== "postgresql:") return "That is not a postgres:// address. Nothing was read or sent.";
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-  url.search = "";
-  // No prepared statements: a pooler in front of production may not keep them between queries.
-  return new SQL(url.toString(), { prepare: false, tls: !local, max: 1 });
+  // The app's own clean-up (drops supa= / pgbouncer=); sslmode goes too, since tls below says it.
+  const clean = new URL(connectionFor(url.toString()).url);
+  clean.searchParams.delete("sslmode");
+  // Encrypted but the certificate not checked, as sslmode=require and the live site (Supabase signs its pooler's certificate
+  // with its own authority). No prepared statements: a pooler may not keep them between queries.
+  return new SQL(clean.toString(), { prepare: false, tls: local ? false : { rejectUnauthorized: false }, max: 1 });
 }
 
 const latestMigration = async (db: Db) => Number((await db`select coalesce(max(created_at), 0)::bigint as n from drizzle.__drizzle_migrations`)[0].n);

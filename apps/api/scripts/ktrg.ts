@@ -76,7 +76,8 @@ async function sync(direction: "pull" | "push"): Promise<number> {
   try {
     return direction === "pull" ? await pullContent(prod, local) : await pushContent(local, prod, (question) => prompt(question)?.trim() === "yes");
   } catch (e) {
-    console.error(`Stopped, nothing was changed: ${dbErrorText(e)}`);
+    // The driver's own words too (a host, a certificate, a refused login; never the password), as scripts/migrate.ts does.
+    console.error(`Stopped, nothing was changed: ${dbErrorText(e)}\n${e instanceof Error ? e.message : String(e)}`);
     return 1;
   } finally {
     await prod.close();
