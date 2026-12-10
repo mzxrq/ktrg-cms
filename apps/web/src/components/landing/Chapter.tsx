@@ -21,7 +21,7 @@ export function Chapter({ ground, heading, id, children, wide, decoration, horiz
   );
   const left = asideSide === "left";
   return (
-    <section data-ground aria-labelledby={id} className={`${ground} @container ${decoration || aside ? "relative isolate overflow-hidden" : ""} ${aside ? (left ? "desk:xl:pl-[42%]" : "desk:xl:pr-[42%]") : ""} flex flex-col gap-10 py-20 @[42rem]:py-28 ${className}`}>
+    <section data-ground aria-labelledby={id} className={`${ground} @container ${decoration || aside ? "relative isolate overflow-hidden" : ""} ${aside ? (left ? "desk:xl:pl-[42%] desk:xl:pr-20" : "desk:xl:pr-[42%] desk:xl:pl-20") : ""} flex flex-col gap-10 py-20 @[42rem]:py-28 ${className}`}>
       {decoration}
       {aside ? (
         // Faded with a mask, not a colour laid over it, so the ground's own pattern shows through (the course pill's fade, RoutePill).
