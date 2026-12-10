@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { SQL } from "bun";
 import { databaseUrlFrom } from "../src/parse-env";
 import { dbErrorText, isMissingJournal } from "./db-url-check";
-import { askSecret, openProduction, pullContent, pushContent } from "./content-sync";
+import { openProduction, pullContent, pushContent } from "./content-sync";
 import { HELP, newFiles, parseJournal, pendingMigrations } from "./ktrg-lib";
 
 // The project's command line: `bun run ktrg <command>` from the repo root (see HELP in ktrg-lib.ts).
@@ -70,7 +70,7 @@ async function sync(direction: "pull" | "push"): Promise<number> {
       ? "\nCopies production's content (courses, places, rallies, posts, pages, settings) over the local content. Production is only read."
       : "\nSends the local content to production. You will see what changes and be asked before anything is written.",
   );
-  const prod = openProduction(await askSecret("Production database address (Supabase > Connect > Session pooler; hidden as you type): "));
+  const prod = openProduction((prompt("Production database address (Supabase > Connect > Session pooler, port 5432):") ?? "").trim());
   if (typeof prod === "string") return console.error(prod), 1;
   const local = new SQL(env.DATABASE_URL!);
   try {
