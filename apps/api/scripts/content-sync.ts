@@ -3,29 +3,10 @@ import { connectionFor } from "../src/db/client";
 import { CONTENT_TABLES, LINK_PARENT, PUSH_SKIP, hasLocalAddress, quoteIdent as q, upsertSql } from "./ktrg-lib";
 
 // `ktrg local pull` / `push`: copy the content tables between production and the local database (see CONTENT_TABLES).
-// The production address is typed at a hidden prompt and only lives in this process.
+// The production address is typed at a plain prompt (shown as typed, user 2026-12-10) and only lives in this process.
 
 type Db = InstanceType<typeof SQL>;
 type Row = Record<string, unknown>;
-
-/** Read a line without showing it (the production address has the password in it). */
-export async function askSecret(question: string): Promise<string> {
-  process.stdout.write(question);
-  const stdin = process.stdin;
-  if (stdin.isTTY) stdin.setRawMode(true);
-  let text = "";
-  read: for await (const chunk of stdin) {
-    for (const ch of String(chunk)) {
-      if (ch === "\r" || ch === "\n") break read;
-      if (ch === "\u0003") process.exit(130); // Ctrl+C
-      text = ch === "\u007f" || ch === "\b" ? text.slice(0, -1) : text + ch;
-    }
-  }
-  if (stdin.isTTY) stdin.setRawMode(false);
-  stdin.pause();
-  process.stdout.write("\n");
-  return text.trim();
-}
 
 /** Connect to production: query options Vercel or Supabase add (pgbouncer=true) dropped, TLS unless it is this computer. */
 export function openProduction(raw: string): Db | string {
