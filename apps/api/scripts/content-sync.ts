@@ -78,7 +78,7 @@ export async function pullContent(prod: Db, local: Db): Promise<number> {
       const { cols } = await shared(prod, tx as unknown as Db, table);
       const json = await rowsOf(prod, table);
       const list = cols.map(q).join(", ");
-      await tx.unsafe(`insert into public.${q(table)} (${list}) select ${list} from json_populate_recordset(null::public.${q(table)}, $1::json)`, [json]);
+      await tx.unsafe(`insert into public.${q(table)} (${list}) select ${list} from json_populate_recordset(null::public.${q(table)}, $1::text::json)`, [json]);
       copied.push(`${table} ${(JSON.parse(json) as unknown[]).length}`);
     }
   });
@@ -95,7 +95,7 @@ async function planPush(local: Db, prod: Db): Promise<Plan[]> {
     const { cols, pk } = await shared(local, prod, table);
     const json = await rowsOf(local, table);
     const t = `public.${q(table)}`;
-    const l = `(select ${cols.map(q).join(", ")} from json_populate_recordset(null::${t}, $1::json))`;
+    const l = `(select ${cols.map(q).join(", ")} from json_populate_recordset(null::${t}, $1::text::json))`;
     const on = pk.map((c) => `p.${q(c)} = l.${q(c)}`).join(" and ");
     const rest = cols.filter((c) => !pk.includes(c));
     const differs = rest.length ? `(${rest.map((c) => `l.${q(c)}`).join(", ")}) is distinct from (${rest.map((c) => `p.${q(c)}`).join(", ")})` : "false";
@@ -129,7 +129,7 @@ export async function pushContent(local: Db, prod: Db, confirm: (question: strin
     for (const x of busy) {
       const parent = LINK_PARENT[x.table];
       if (parent) {
-        const l = `(select ${x.cols.map(q).join(", ")} from json_populate_recordset(null::public.${q(x.table)}, $1::json))`;
+        const l = `(select ${x.cols.map(q).join(", ")} from json_populate_recordset(null::public.${q(x.table)}, $1::text::json))`;
         const on = x.pk.map((c) => `p.${q(c)} = l.${q(c)}`).join(" and ");
         await tx.unsafe(`delete from public.${q(x.table)} p where p.${q(parent)} in (select ${q(parent)} from ${l} x) and not exists (select 1 from ${l} l where ${on})`, [x.json]);
       }

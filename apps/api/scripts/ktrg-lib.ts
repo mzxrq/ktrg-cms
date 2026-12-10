@@ -52,7 +52,7 @@ export const quoteIdent = (name: string) => `"${name.replaceAll('"', '""')}"`;
 export function upsertSql(table: string, cols: readonly string[], pk: readonly string[]): string {
   const t = `public.${quoteIdent(table)}`;
   const list = cols.map(quoteIdent).join(", ");
-  const insert = `insert into ${t} (${list}) select ${list} from json_populate_recordset(null::${t}, $1::json)`;
+  const insert = `insert into ${t} (${list}) select ${list} from json_populate_recordset(null::${t}, $1::text::json)`;
   const rest = cols.filter((c) => !pk.includes(c));
   if (rest.length === 0) return `${insert} on conflict (${pk.map(quoteIdent).join(", ")}) do nothing`;
   const set = rest.map((c) => `${quoteIdent(c)} = excluded.${quoteIdent(c)}`).join(", ");
