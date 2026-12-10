@@ -50,26 +50,44 @@ async function shared(from: Db, to: Db, table: string) {
 const rowsOf = async (db: Db, table: string): Promise<string> =>
   String((await db.unsafe(`select coalesce(json_agg(t), '[]'::json)::text as j from public.${q(table)} t`))[0].j);
 
-/** Production's content replaces the local content (local stamps and the like that pointed at it go too). */
-export async function pullContent(prod: Db, local: Db): Promise<number> {
-  const [p, l] = [await latestMigration(prod), await latestMigration(local)];
-  if (p > l) return console.error("Production has a migration this branch does not: update the branch from main, then pull again."), 1;
+/** The content of a database as one value: its migration level and, per table, its columns and rows. */
+export type Snapshot = { migration: number; tables: Record<string, { cols: string[]; rows: Row[] }> };
+
+/** Read the content tables. Columns that point at a user account are left out here, so they never leave the database. */
+export async function exportContent(db: Db): Promise<Snapshot> {
+  const tables: Snapshot["tables"] = {};
+  for (const table of CONTENT_TABLES) {
+    const { cols, userCols } = await columns(db, table);
+    const keep = cols.filter((c) => !userCols.has(c));
+    const rows = (JSON.parse(await rowsOf(db, table)) as Row[]).map((r) => Object.fromEntries(keep.map((c) => [c, r[c]])));
+    tables[table] = { cols: keep, rows };
+  }
+  return { migration: await latestMigration(db), tables };
+}
+
+/** A snapshot replaces the local content (local stamps and the like that pointed at it go too). */
+export async function importContent(local: Db, snap: Snapshot): Promise<number> {
+  if (snap.migration > (await latestMigration(local))) return console.error("Production has a migration this branch does not: update the branch from main, then pull again."), 1;
   const copied: string[] = [];
   await local.begin(async (tx) => {
     // Rows go in parent first anyway; replica skips the reference checks for the one table that points at itself (spots).
     await tx`set local session_replication_role = replica`;
     await tx.unsafe(`truncate ${CONTENT_TABLES.map((t) => `public.${q(t)}`).join(", ")} cascade`);
     for (const table of CONTENT_TABLES) {
-      const { cols } = await shared(prod, tx as unknown as Db, table);
-      const json = await rowsOf(prod, table);
+      const part = snap.tables[table];
+      if (!part) continue;
+      const here = await columns(tx as unknown as Db, table);
+      const cols = part.cols.filter((c) => here.cols.includes(c) && !here.userCols.has(c));
       const list = cols.map(q).join(", ");
-      await tx.unsafe(`insert into public.${q(table)} (${list}) select ${list} from json_populate_recordset(null::public.${q(table)}, $1::text::json)`, [json]);
-      copied.push(`${table} ${(JSON.parse(json) as unknown[]).length}`);
+      await tx.unsafe(`insert into public.${q(table)} (${list}) select ${list} from json_populate_recordset(null::public.${q(table)}, $1::text::json)`, [JSON.stringify(part.rows)]);
+      copied.push(`${table} ${part.rows.length}`);
     }
   });
   console.log(`Copied from production: ${copied.join(", ")}.`);
   return 0;
 }
+
+export const pullContent = async (prod: Db, local: Db) => importContent(local, await exportContent(prod));
 
 type Plan = { table: string; json: string; cols: string[]; pk: string[]; added: number; changed: number; removed: number };
 
