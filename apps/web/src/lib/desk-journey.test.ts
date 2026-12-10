@@ -38,7 +38,11 @@ test("the picture panel and the step marker are drawings behind and beside the w
   // Outside the desk and outside the live scene they are not drawn at all.
   expect(css).toMatch(/\[data-picture\],\s*\[data-picture-credit\],\s*\[data-steps\] \{\s*display: none;/);
   const journey = read("components", "landing", "Journey.tsx");
-  expect(journey).toMatch(/<DeskPanel photos=\{panelPhotos\(/);
+  // The pinned scene keeps its panel; the scrolling page sets the same photos beside the words instead (2026-12-10).
+  expect(journey).toMatch(/const photos = panelPhotos\(/);
+  expect(journey).toMatch(/\{flow \? null : <DeskPanel photos=\{photos\} \/>\}/);
+  expect(journey).toMatch(/aside=\{aside\(0\)\}/);
+  expect(journey).toMatch(/aside=\{aside\(1\)\}/);
   expect(read("components", "landing", "Decor.tsx")).toMatch(/export function Waves\(\{ id\b/);
 });
 
