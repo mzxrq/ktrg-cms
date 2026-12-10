@@ -57,7 +57,8 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
       ],
     },
   ];
-  const photoLabel: Record<HomePhotoSlot, string> = { photoRidge: t`稜線`, photoRally: t`経塚` };
+  // Named after the chapters they show in (the old pinned scene's 稜線 / 経塚 steps meant nothing to an editor; 2026-12-10, user).
+  const photoLabel: Record<HomePhotoSlot, string> = { photoRidge: t`葛城修験とは`, photoRally: t`スタンプラリー` };
   // The boxes start filled with the words the site shows now (the app's own where nothing was written), so an editor sees what each
   // box is and its original. What is typed is kept here as typed; the body stores only words that differ from the app's own, so
   // a box left as it was keeps following the app, and a cleared box shows the original again after a save.

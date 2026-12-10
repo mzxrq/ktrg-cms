@@ -2593,6 +2593,7 @@ msgstr ""
 #: src/app/(public)/badges/page.tsx:38
 #: src/app/(public)/sitemap/page.tsx:120
 #: src/components/admin/HomeTextFields.tsx:18
+#: src/components/admin/HomeTextFields.tsx:61
 #: src/components/landing/useHomeWords.ts:9
 #: src/components/pages/PageViews.tsx:33
 #: src/components/RallyViews.tsx:173
@@ -3243,7 +3244,7 @@ msgstr ""
 msgid "バス停"
 msgstr ""
 
-#: src/components/admin/HomeTextFields.tsx:99
+#: src/components/admin/HomeTextFields.tsx:100
 msgid "パソコンの画面の写真"
 msgstr ""
 
@@ -7942,7 +7943,6 @@ msgstr ""
 msgid "移動時間"
 msgstr ""
 
-#: src/components/admin/HomeTextFields.tsx:60
 #: src/components/landing/DeskPanel.tsx:39
 msgid "稜線"
 msgstr ""
@@ -7971,7 +7971,7 @@ msgstr ""
 msgid "空から撮った写真の地図です。"
 msgstr ""
 
-#: src/components/admin/HomeTextFields.tsx:100
+#: src/components/admin/HomeTextFields.tsx:101
 msgid "空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。"
 msgstr ""
 
@@ -8110,7 +8110,6 @@ msgstr ""
 msgid "終了"
 msgstr ""
 
-#: src/components/admin/HomeTextFields.tsx:60
 #: src/components/landing/DeskPanel.tsx:42
 #: src/components/landing/Journey.tsx:67
 #: src/components/landing/Landing.tsx:300
@@ -8541,6 +8540,7 @@ msgstr ""
 
 #: src/components/admin/HomeLayoutEditor.tsx:57
 #: src/components/admin/HomeTextFields.tsx:33
+#: src/components/admin/HomeTextFields.tsx:61
 #: src/components/landing/useHomeWords.ts:14
 msgid "葛城修験とは"
 msgstr ""
