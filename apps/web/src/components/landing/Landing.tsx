@@ -14,6 +14,7 @@ import { CourseLine } from "@/components/landing/CourseLine";
 import { CourseMapSection } from "@/components/landing/CourseMapSection";
 import type { MapSettings } from "@/lib/map-settings";
 import { Journey } from "@/components/landing/Journey";
+import { ScrollCue } from "@/components/landing/ScrollCue";
 import { Chapter, type Ground } from "@/components/landing/Chapter";
 import { StoryMotion } from "@/components/landing/StoryMotion";
 import { EnNoGyoja, KuzuVine, SeamFade, StaffAndWaves, SutraScroll } from "@/components/landing/Decor";
@@ -345,6 +346,7 @@ export function Landing({
     {/* The photo runs behind the status bar; the strip comes back once it has left (CoverWatch). The line shows how far the story goes. */}
     <CoverWatch />
     {top || still ? null : <ScrollProgress />}
+    {still ? null : <ScrollCue />}
     <div data-landing-top="" className="grid grid-cols-1 gap-10 @[42rem]:grid-cols-2 @[42rem]:gap-x-8">
       {/* The same photos and line for everyone; a signed-in visitor's walk is the first chapter below. The first-time visitor's
           journey (the photos, what it is, the rally, where to start) is the first section of its list. */}

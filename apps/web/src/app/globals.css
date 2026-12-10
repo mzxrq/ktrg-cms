@@ -1967,6 +1967,23 @@ body.map-nav-mode .map-layer-pills {
   }
 }
 
+/* The "scroll" cue's arrow (components/landing/ScrollCue.tsx) bobs only when motion is allowed and calm is off. */
+@keyframes scroll-cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-calm]) .scroll-cue-arrow {
+    display: inline-block;
+    animation: scroll-cue-bob 1.6s ease-in-out infinite;
+  }
+}
+
 /* Decorations that follow the scroll scene (components/landing/Decor.tsx): JourneyScene hands its progress over as --journey
    (0 to 1); with no scene it is not set and they stand where they are drawn. Transform only, and gentle (--drift is how far
    the whole scene moves them). The wave band fades upward so it has no hard top edge. */
