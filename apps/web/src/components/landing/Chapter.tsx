@@ -10,17 +10,25 @@ export type Ground = "story-ground-paper" | "story-ground-surface" | "story-grou
  * what needs the full width (a map, a list of courses), under the words. `decoration` is drawn behind the words
  * (a stacking context of the chapter's own, so it never covers text). On a desk (docs/landing-desktop-design.md) `horizontal`
  * sets the headline across the page above the words, and `roomy` lets the words column (a film) use the width. `aside` (a photo)
- * stands to the right of the words on a desk only, so the wide screen is not half empty; phones and tablets never see it.
+ * fills one side of the chapter edge to edge on a wide desk (from 1280 px), fading into the ground toward the words, so the
+ * screen is not half empty; the words keep the rest and never stand on it. Phones and tablets never see it.
  */
-export function Chapter({ ground, heading, id, children, wide, decoration, horizontal, roomy, aside, className = "" }: { ground: Ground; heading: ReactNode; id: string; children: ReactNode; wide?: ReactNode; decoration?: ReactNode; aside?: ReactNode; horizontal?: boolean; roomy?: boolean; /** Extra classes for the section (the story gives room above a longer seam fade). */ className?: string }) {
+export function Chapter({ ground, heading, id, children, wide, decoration, horizontal, roomy, aside, asideSide = "right", className = "" }: { ground: Ground; heading: ReactNode; id: string; children: ReactNode; wide?: ReactNode; decoration?: ReactNode; aside?: ReactNode; /** Which side the photo fills; the chapters alternate. */ asideSide?: "left" | "right"; horizontal?: boolean; roomy?: boolean; /** Extra classes for the section (the story gives room above a longer seam fade). */ className?: string }) {
   const words = (
     <div data-reveal className={`min-w-0 ${roomy ? "desk:max-w-5xl" : "max-w-[40em]"} space-y-6 tall:@[42rem]:flex tall:@[42rem]:flex-1 tall:@[42rem]:flex-col tall:@[42rem]:gap-6 tall:@[42rem]:space-y-0`}>
       {children}
     </div>
   );
+  const left = asideSide === "left";
   return (
-    <section data-ground aria-labelledby={id} className={`${ground} @container ${decoration ? "relative isolate overflow-hidden" : ""} flex flex-col gap-10 py-20 @[42rem]:py-28 ${className}`}>
+    <section data-ground aria-labelledby={id} className={`${ground} @container ${decoration || aside ? "relative isolate overflow-hidden" : ""} ${aside ? (left ? "desk:xl:pl-[42%]" : "desk:xl:pr-[42%]") : ""} flex flex-col gap-10 py-20 @[42rem]:py-28 ${className}`}>
       {decoration}
+      {aside ? (
+        // Faded with a mask, not a colour laid over it, so the ground's own pattern shows through (the course pill's fade, RoutePill).
+        <div data-reveal className={`absolute inset-y-0 hidden w-[42%] desk:xl:block ${left ? "left-0 [mask-image:linear-gradient(to_left,transparent,#000_45%)]" : "right-0 [mask-image:linear-gradient(to_right,transparent,#000_45%)]"}`}>
+          {aside}
+        </div>
+      ) : null}
       <div className={`mx-auto flow-root w-full max-w-5xl px-5 @[42rem]:px-10 tall:@[42rem]:flex tall:@[42rem]:flex-row-reverse tall:@[42rem]:items-start tall:@[42rem]:gap-16 ${horizontal ? "desk:@[42rem]:flex-col! desk:@[42rem]:items-stretch! desk:@[42rem]:gap-8!" : ""}`}>
         <h2
           id={id}
@@ -29,16 +37,7 @@ export function Chapter({ ground, heading, id, children, wide, decoration, horiz
           {heading}
         </h2>
         {/* Plain block flow on a phone (a flex box would not wrap round the floating headline, only shrink beside it). */}
-        {aside ? (
-          <div className="min-w-0 tall:@[42rem]:flex-1 desk:flex desk:items-center desk:gap-12">
-            {words}
-            <div data-reveal className="hidden w-[36%] shrink-0 desk:block">
-              {aside}
-            </div>
-          </div>
-        ) : (
-          words
-        )}
+        {words}
       </div>
       {wide}
     </section>
