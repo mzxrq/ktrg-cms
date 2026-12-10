@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { SQL } from "bun";
 import { databaseUrlFrom } from "../src/parse-env";
 import { dbErrorText, isMissingJournal } from "./db-url-check";
+import { askSecret, openProduction, pullContent, pushContent } from "./content-sync";
 import { HELP, newFiles, parseJournal, pendingMigrations } from "./ktrg-lib";
 
 // The project's command line: `bun run ktrg <command>` from the repo root (see HELP in ktrg-lib.ts).
@@ -20,8 +21,10 @@ async function run(cmd: string[], cwd = root, env: Record<string, string | undef
 // `ktrg local`: a whole site on this computer for testing (no Vercel build), on its own throwaway database in Docker.
 const LOCAL = { container: "ktrg-local-db", volume: "ktrg-local-data", dbPort: 5544, api: 3471, web: 3472 };
 
-async function local(adminEmail: string | undefined): Promise<number> {
-  const quiet = (cmd: string[]) => Bun.spawnSync(cmd, { stdout: "ignore", stderr: "ignore" }).exitCode;
+const quiet = (cmd: string[]) => Bun.spawnSync(cmd, { stdout: "ignore", stderr: "ignore" }).exitCode;
+
+/** Start (or create) the local database and bring it up to the newest migration; the env to run anything against it, or an exit code. */
+async function localDb(adminEmail?: string): Promise<Record<string, string | undefined> | number> {
   if (quiet(["docker", "info"]) !== 0) return console.error("Docker is not running: start Docker Desktop, then run this again."), 1;
   const started =
     quiet(["docker", "container", "inspect", LOCAL.container]) === 0
@@ -44,12 +47,41 @@ async function local(adminEmail: string | undefined): Promise<number> {
   };
   // Not db:migrate / db:seed / dev: those read ../../.env themselves.
   const migrated = await run(["bun", "run", "db:migrate:ci"], api, env);
-  if (migrated !== 0) return migrated;
+  return migrated !== 0 ? migrated : env;
+}
+
+async function local(adminEmail: string | undefined): Promise<number> {
+  const env = await localDb(adminEmail);
+  if (typeof env === "number") return env;
+  // Fills only empty tables, so after `local pull` it leaves the copied content alone.
   const seeded = await run(["bun", "src/db/seed.ts"], api, env);
   if (seeded !== 0) return seeded;
   console.log(`\nLocal site: http://localhost:${LOCAL.web}  (API ${LOCAL.api}, database ${LOCAL.dbPort}). Ctrl+C stops it; the data stays for next time.\n`);
   const both = [run(["bun", "--watch", "src/server.ts"], api, env), run(["bunx", "next", "dev", "-p", String(LOCAL.web)], resolve(root, "apps/web"), env)];
   return (await Promise.race(both)) ?? 0;
+}
+
+/** `local pull` / `local push`: the local database is started and migrated first; production's address is asked for. */
+async function sync(direction: "pull" | "push"): Promise<number> {
+  const env = await localDb();
+  if (typeof env === "number") return env;
+  console.log(
+    direction === "pull"
+      ? "\nCopies production's content (courses, places, rallies, posts, pages, settings) over the local content. Production is only read."
+      : "\nSends the local content to production. You will see what changes and be asked before anything is written.",
+  );
+  const prod = openProduction(await askSecret("Production database address (Supabase > Connect > Session pooler; hidden as you type): "));
+  if (typeof prod === "string") return console.error(prod), 1;
+  const local = new SQL(env.DATABASE_URL!);
+  try {
+    return direction === "pull" ? await pullContent(prod, local) : await pushContent(local, prod, (question) => prompt(question)?.trim() === "yes");
+  } catch (e) {
+    console.error(`Stopped, nothing was changed: ${dbErrorText(e)}`);
+    return 1;
+  } finally {
+    await prod.close();
+    await local.close();
+  }
 }
 
 const journalPath = resolve(drizzleDir, "meta/_journal.json");
@@ -104,6 +136,8 @@ const commands: Record<string, () => Promise<number>> = {
     return (await Promise.race(both)) ?? 0;
   },
   local: () => local(sub),
+  "local pull": () => sync("pull"),
+  "local push": () => sync("push"),
   "local reset": async () => run(["docker", "rm", "-f", LOCAL.container]).then((c) => (c === 0 ? run(["docker", "volume", "rm", LOCAL.volume]) : c)),
   check: () => run(["bun", "run", "check"]),
   "db status": status,
@@ -117,7 +151,7 @@ const commands: Record<string, () => Promise<number>> = {
   "db seed": () => run(["bun", "run", "db:seed"], api),
 };
 
-const key = group === "db" || (group === "local" && sub === "reset") ? `${group} ${sub ?? ""}` : (group ?? "");
+const key = group === "db" || (group === "local" && ["reset", "pull", "push"].includes(sub ?? "")) ? `${group} ${sub ?? ""}` : (group ?? "");
 const command = commands[key];
 if (!command) {
   console.log(HELP);
