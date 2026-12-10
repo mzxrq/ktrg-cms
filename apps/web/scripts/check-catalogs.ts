@@ -41,7 +41,7 @@ if (import.meta.main) {
   const files = catalogLocales.map((locale) => `${import.meta.dir}/../src/locales/${locale}.po`);
   const ref = process.argv.includes("--against") ? process.argv[process.argv.indexOf("--against") + 1] : "HEAD";
   const committed = files.map((f) => catalogText(readFileSync(f, "utf8")));
-  const run = Bun.spawnSync(["bunx", "lingui", "extract", "--clean"], { cwd: import.meta.dir + "/..", stdout: "ignore", stderr: "inherit" });
+  const run = Bun.spawnSync([process.execPath, "x", "lingui", "extract", "--clean"], { cwd: import.meta.dir + "/..", stdout: "ignore", stderr: "inherit" });
   if (run.exitCode !== 0) process.exit(run.exitCode ?? 1);
   for (const locale of catalogLocales.filter((l) => l !== "ja")) {
     const old = Bun.spawnSync(["git", "show", `${ref}:./src/locales/${locale}.po`], { cwd: import.meta.dir + "/..", stdout: "pipe", stderr: "ignore" });

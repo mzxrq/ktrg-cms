@@ -47,7 +47,7 @@ async function localDb(adminEmail?: string): Promise<Record<string, string | und
     ADMIN_EMAILS: adminEmail ?? process.env.ADMIN_EMAILS,
   };
   // Not db:migrate / db:seed / dev: those read ../../.env themselves.
-  const migrated = await run(["bun", "run", "db:migrate:ci"], api, env);
+  const migrated = await run([process.execPath, "run", "db:migrate:ci"], api, env);
   return migrated !== 0 ? migrated : env;
 }
 
@@ -55,10 +55,11 @@ async function local(adminEmail: string | undefined): Promise<number> {
   const env = await localDb(adminEmail);
   if (typeof env === "number") return env;
   // Fills only empty tables, so after `local pull` it leaves the copied content alone.
-  const seeded = await run(["bun", "src/db/seed.ts"], api, env);
+  const seeded = await run([process.execPath, "src/db/seed.ts"], api, env);
   if (seeded !== 0) return seeded;
   console.log(`\nLocal site: http://localhost:${LOCAL.web}  (API ${LOCAL.api}, database ${LOCAL.dbPort}). Ctrl+C stops it; the data stays for next time.\n`);
-  const both = [run(["bun", "--watch", "src/server.ts"], api, env), run(["bunx", "next", "dev", "-p", String(LOCAL.web)], resolve(root, "apps/web"), env)];
+  // process.execPath (here and above): the Bun running this script, never another bun on PATH (WSL also finds the Windows one).
+  const both = [run([process.execPath, "--watch", "src/server.ts"], api, env), run([process.execPath, "x", "next", "dev", "-p", String(LOCAL.web)], resolve(root, "apps/web"), env)];
   return (await Promise.race(both)) ?? 0;
 }
 
@@ -162,7 +163,7 @@ async function status(): Promise<number> {
 async function drift(): Promise<number> {
   const journalBefore = readFileSync(journalPath, "utf8");
   const before = files();
-  const code = await run(["bun", "run", "db:generate", "--", "--name", "drift_check"], api);
+  const code = await run([process.execPath, "run", "db:generate", "--", "--name", "drift_check"], api);
   const made = newFiles(before, files());
   if (made.length > 0) {
     for (const f of made) rmSync(resolve(drizzleDir, f));
@@ -179,23 +180,23 @@ const sub = rest[0];
 
 const commands: Record<string, () => Promise<number>> = {
   dev: async () => {
-    const both = [run(["bun", "run", "dev:api"]), run(["bun", "run", "dev:web"])];
+    const both = [run([process.execPath, "run", "dev:api"]), run([process.execPath, "run", "dev:web"])];
     return (await Promise.race(both)) ?? 0;
   },
   local: () => local(sub),
   "local pull": () => (rest[1] === "--github" ? pullViaGithub() : sync("pull")),
   "local push": () => sync("push"),
   "local reset": async () => run(["docker", "rm", "-f", LOCAL.container]).then((c) => (c === 0 ? run(["docker", "volume", "rm", LOCAL.volume]) : c)),
-  check: () => run(["bun", "run", "check"]),
+  check: () => run([process.execPath, "run", "check"]),
   "db status": status,
-  "db migrate": () => run(["bun", "run", "db:migrate"], api),
+  "db migrate": () => run([process.execPath, "run", "db:migrate"], api),
   "db generate": async () => {
     const name = rest[1];
     if (!name || !/^\w+$/.test(name)) return console.error("Give the migration a name, for example: bun run ktrg db generate route_tags"), 1;
-    return run(["bun", "run", "db:generate", "--", "--name", name], api);
+    return run([process.execPath, "run", "db:generate", "--", "--name", name], api);
   },
   "db drift": drift,
-  "db seed": () => run(["bun", "run", "db:seed"], api),
+  "db seed": () => run([process.execPath, "run", "db:seed"], api),
 };
 
 const key = group === "db" || (group === "local" && ["reset", "pull", "push"].includes(sub ?? "")) ? `${group} ${sub ?? ""}` : (group ?? "");
