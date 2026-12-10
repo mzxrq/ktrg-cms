@@ -69,7 +69,8 @@ export default async function PublicLayout({ children }: { children: ReactNode }
           {sample ? <SampleNoticeHost /> : null}
           <PrefsSync signedIn={viewer.signedIn} account={prefsState.account} device={prefsState.device} />
           {viewer.signedIn ? <SessionRotate /> : null}
-          <main id="main" className="pb-[calc(7rem+var(--nav-toast,0px))] md:pb-[calc(2.5rem+var(--nav-toast,0px))] md:flex md:flex-1 md:flex-col wide:pb-[calc(2rem+var(--nav-toast,0px))] wide:pt-8 wide:has-[[data-landing-top]]:pt-0">
+          {/* A phone's 10 rem: the tab bar (5.5 rem) and the round to-the-top button over it (ScrollTopButton, 1 rem up and 3 rem tall), so the page's last row is never under the button. */}
+          <main id="main" className="pb-[calc(10rem+var(--nav-toast,0px))] md:pb-[calc(2.5rem+var(--nav-toast,0px))] md:flex md:flex-1 md:flex-col wide:pb-[calc(2rem+var(--nav-toast,0px))] wide:pt-8 wide:has-[[data-landing-top]]:pt-0">
             {/* On a desktop the page fills at least the screen, so the footer sits at the bottom of a short or empty page. */}
             <div className="md:flex md:flex-1 md:flex-col wide:mx-auto wide:w-full wide:max-w-6xl wide:px-10">
               <div className="md:flex-1">
