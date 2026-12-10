@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Trans } from "@lingui/react/macro";
@@ -8,11 +9,13 @@ import { DeskPanel } from "@/components/landing/DeskPanel";
 import { JourneyFlow } from "@/components/landing/JourneyFlow";
 import { JourneyScene } from "@/components/landing/JourneyScene";
 import { LandingHero } from "@/components/landing/LandingHero";
+import { CreditBadge } from "@/components/PhotoCredit";
 import type { BannerSlide } from "@/lib/banners";
 import type { RouteSummary } from "@/lib/content";
 import type { HomeSlot } from "@/lib/home-text";
 import { moundSealPoints, stageLine } from "@/lib/journey";
-import { panelPhotos } from "@/lib/landing-desktop";
+import { panelPhotos, type PanelPhoto } from "@/lib/landing-desktop";
+import { focusStyle } from "@/lib/photo-focus";
 import { MOUND_PLACES, TOTAL_MOUNDS, TOTAL_ROUTES, TOTAL_STAMPS, TRAIL_KM } from "@/lib/rally";
 import { RIDGE_HEIGHT, RIDGE_WIDTH, ridgePath } from "@/lib/ridge";
 
@@ -32,6 +35,10 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
   // One seal for every stamp place, grouped by mound: a mound with two places (3, 14, 28) gets a pair.
   const seals = moundSealPoints(line.points, MOUND_PLACES);
   const Scene = still ? StillScene : flow ? JourneyFlow : JourneyScene;
+  // The course photos, then the first banner photo, then the trail photo of the Japan Heritage council (an editor's own first).
+  // The pinned scene shows them in its picture panel; the scrolling page beside the words of each beat.
+  const photos = panelPhotos(routes, slides.find((s) => s.src)?.src ?? null, "/home/top_slider_img01.jpg", 2, chapterPhotos);
+  const aside = (i: number) => (flow ? <BesidePhoto photo={photos[i]!} /> : undefined);
 
   return (
     <Scene seals={TOTAL_STAMPS}>
@@ -45,7 +52,7 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
         </div>
 
         <div data-beat="1">
-          <Chapter horizontal={flow} ground="story-ground-inverse" heading={w.storyHeading} id="story-title" decoration={<StaffAndWaves />}>
+          <Chapter horizontal={flow} ground="story-ground-inverse" heading={w.storyHeading} id="story-title" decoration={<StaffAndWaves />} aside={aside(0)}>
             <p className="text-lg leading-9">{w.storyText}</p>
             <Link href="/story" className="tap-target inline-flex items-center text-lg font-bold underline underline-offset-4">
               <Trans>ストーリーを読む</Trans>
@@ -95,7 +102,7 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
         </figure>
 
         <div data-beat="2">
-          <Chapter horizontal={flow} ground="story-ground-surface" heading={w.rallyHeading} id="rally-title" decoration={<SutraScroll />}>
+          <Chapter horizontal={flow} ground="story-ground-surface" heading={w.rallyHeading} id="rally-title" decoration={<SutraScroll />} aside={aside(1)}>
             <p className="font-serif text-2xl font-bold leading-snug">{w.rallyLead}</p>
             <p className="text-lg leading-9">{w.rallyText}</p>
             <Link href="/rallies" className={buttonStyle("secondary", "lg", "flex w-full @[34rem]:w-fit")}>
@@ -104,11 +111,20 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
           </Chapter>
         </div>
 
-        {/* A desktop's picture panel and step marker (drawn only there, only while the scene is live; see DeskPanel). The photos are
-            course photos, then the first banner photo, then the trail photo of the Japan Heritage council. */}
-        <DeskPanel photos={panelPhotos(routes, slides.find((s) => s.src)?.src ?? null, "/home/top_slider_img01.jpg", 2, chapterPhotos)} />
+        {/* A desktop's picture panel and step marker (drawn only there, only while the pinned scene is live; see DeskPanel). */}
+        {flow ? null : <DeskPanel photos={photos} />}
       </div>
     </Scene>
+  );
+}
+
+/** A beat's photo beside its words on a desk (Chapter's aside): nearly square corners, the credit on the photo. */
+function BesidePhoto({ photo }: { photo: PanelPhoto }) {
+  return (
+    <figure className="relative aspect-[4/5] max-h-[70svh] w-full overflow-hidden rounded-sm">
+      <Image src={photo.src} alt="" fill sizes="35vw" className="object-cover" style={focusStyle(photo.focus)} unoptimized={photo.src.startsWith("http")} />
+      <CreditBadge credit={photo.credit} />
+    </figure>
   );
 }
 
