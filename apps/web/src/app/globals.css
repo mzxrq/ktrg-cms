@@ -2075,30 +2075,4 @@ html:root[data-admin] :is(a, button, input, select, textarea, summary, label).ro
   }
 }
 
-/* A tooltip for an icon-only control: its words come from data-tip (the control keeps its aria-label for screen readers). */
-html:root[data-admin] [data-tip] {
-  position: relative;
-}
-html:root[data-admin] [data-tip]:is(:hover, :focus-visible)::after {
-  content: attr(data-tip);
-  position: absolute;
-  z-index: 60;
-  top: calc(100% + 0.375rem);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.375rem 0.5rem;
-  border-radius: 0.25rem;
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
-}
-/* Below by default; the rail's open to the right. */
-html:root[data-admin] [data-tip][data-tip-side="right"]:is(:hover, :focus-visible)::after {
-  top: 50%;
-  left: calc(100% + 0.5rem);
-  transform: translateY(-50%);
-}
+/* The [data-tip] tooltip of the admin is one popover, AdminTooltip (a CSS ::after was clipped by scroll boxes and drawn under modals). */

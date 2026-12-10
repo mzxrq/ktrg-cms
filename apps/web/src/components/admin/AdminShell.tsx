@@ -6,6 +6,7 @@ import { AdminRail, AdminSectionPanel } from "./AdminRail";
 import { PublicSiteLink } from "./PublicSiteLink";
 import { AdminNav } from "./AdminNav";
 import { AdminCommandPalette } from "./AdminCommandPalette";
+import { AdminTooltip } from "./AdminTooltip";
 
 /**
  * Runs before the page paints, so nothing flashes: the admin screens are light unless dark was chosen (a dark device does not
@@ -46,6 +47,7 @@ export function AdminShell({ name, avatarUrl = null, role, lists, metas, childre
       <main id="main" className="px-4 py-6 lg:px-8">
         {children}
       </main>
+      <AdminTooltip />
     </AdminFrame>
     </>
   );
