@@ -1,0 +1,25 @@
+# Local development only: the database. The server's own file is deploy/lightsail/docker-compose.yml.
+#   docker compose up -d db      (values from .env; see .env.example)
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ktrg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ktrg_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-ktrg}
+      TZ: Asia/Tokyo
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 images keep the data in a versioned folder under /var/lib/postgresql,
+      # so mount the parent (not .../data as with 16 and older).
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
