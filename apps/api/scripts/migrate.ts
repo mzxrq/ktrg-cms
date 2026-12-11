@@ -1,7 +1,6 @@
-// Applies apps/api/drizzle migrations with drizzle-orm's migrator, so it runs inside the production image, which has no
-// drizzle-kit. Same journal table as `drizzle-kit migrate` (drizzle.__drizzle_migrations), so the two can be mixed.
-// Used by deploy/lightsail/docker-compose.yml before the API starts, and by the "Migrate production database" workflow
-// (drizzle-kit hid the reason a migration failed behind its spinner; this says it): bun scripts/migrate.ts
+// Applies apps/api/drizzle migrations with drizzle-orm's migrator, without drizzle-kit. Same journal table as
+// `drizzle-kit migrate` (drizzle.__drizzle_migrations), so the two can be mixed. Used by the "Migrate production database"
+// workflow (drizzle-kit hid the reason a migration failed behind its spinner; this says it): bun scripts/migrate.ts
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { fileURLToPath } from "node:url";
 import { createDb } from "../src/db/client";

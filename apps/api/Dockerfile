@@ -13,9 +13,6 @@ RUN bun install --production --frozen-lockfile --filter ./apps/api
 # คัดลอก source code ของ api เข้ามา
 COPY apps/api apps/api
 
-# The uploads folder (a volume on the AWS server) must be the app user's, or it cannot write there.
-RUN mkdir -p /data/uploads && chown bun:bun /data/uploads
-
 USER bun
 EXPOSE 3001
 

@@ -211,10 +211,6 @@ export function createUploadService(deps: {
       const key = subtitleKeyFor(videoUrl, deps.publicBaseUrl);
       if (!key) return null;
       try {
-        if (deps.storage?.readText) {
-          const text = await deps.storage.readText(key);
-          return text && text.length <= MAX_SUBTITLE_BYTES && text.trimStart().startsWith("WEBVTT") ? text : null;
-        }
         const res = await fetcher(publicUrl(deps.publicBaseUrl, key), { signal: AbortSignal.timeout(5000) });
         if (!res.ok) return null;
         const text = await res.text();

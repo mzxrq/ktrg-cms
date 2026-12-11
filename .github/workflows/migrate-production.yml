@@ -2,7 +2,7 @@ name: Migrate production database
 
 # Applies apps/api/drizzle migrations to the hosted database, from GitHub's servers.
 # Runs by itself when a merge to main changes apps/api/drizzle (see `on:` below), or by hand. Needs the repository
-# secret PRODUCTION_DATABASE_URL: the URL of the database the LIVE site uses (it moved with the AWS change, 2026-11-17),
+# secret PRODUCTION_DATABASE_URL: the URL of the database the LIVE site uses (Supabase, the Session pooler address),
 # pasted alone (no quotes, no DATABASE_URL= in front), password characters like # / ? @ encoded, with ?sslmode=require.
 # Use this instead of migrating from a laptop: some networks block the Postgres port.
 # ORDER: Vercel deploys main on every merge too. A build takes a minute or two and this job under one, so the database is
@@ -48,7 +48,7 @@ jobs:
 
       # Before anything connects: says in plain words what is wrong with the secret (quotes, a name in front, a password
       # character that needs encoding ...) and which kind of database it points at, never the URL itself. The database can
-      # move (it did with the AWS change): check that the kind shown is the one the live site uses.
+      # move: check that the kind shown is the one the live site uses.
       - name: Check the secret
         env:
           DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
@@ -64,7 +64,7 @@ jobs:
           DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
         run: bun run ktrg db status
 
-      # The same migrator and journal table as drizzle-kit (and as the Lightsail stack's ktrg-migrate), but it says why a
+      # The same migrator and journal table as drizzle-kit, but it says why a
       # migration failed; drizzle-kit only exited with code 1 behind its spinner.
       - name: Apply migrations
         env:
