@@ -52,14 +52,6 @@ export function fillRouteCoordinates(points: [number, number][], intervalKm: num
 }
 const lngScale = (lat: number) => Math.max(0.05, Math.cos((lat * Math.PI) / 180));
 
-// The curve of every anchor in wp.customRoute. A stored array that no longer fits the anchors is ignored; an old
-// "spline" leg without one reads as every anchor smooth.
-export function curvesOf(wp: { customRoute?: [number, number][]; customRouteCurve?: AnchorCurve[]; drawStyle?: "linear" | "spline" }): AnchorCurve[] {
-  const n = wp.customRoute?.length ?? 0;
-  if (wp.customRouteCurve && wp.customRouteCurve.length === n) return wp.customRouteCurve;
-  return Array.from({ length: n }, () => (wp.drawStyle === "spline" ? "auto" : null));
-}
-
 export const isCurved = (curves: AnchorCurve[]) => curves.some((c) => c !== null);
 export const isAllSmooth = (curves: AnchorCurve[]) => curves.length > 0 && curves.every((c) => c !== null);
 
