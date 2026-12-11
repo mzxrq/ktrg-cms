@@ -1,7 +1,7 @@
 # Landing journey: design
 
-Status: **draft for review, nothing built.** Written 2026-11-11 from the user's choices that day (see "Decided"). Anything
-under "Proposed" is my default and can be changed before the plan is written.
+Status: **built (#436, 2026-11-11), then changed**: see `docs/landing-story-design.md` (three beats, the story order) and, since 2026-11-18,
+`JourneyFlow` (the journey scrolls with the page; this pinned scene is the backup switch). Written 2026-11-11 from the user's choices that day.
 
 ## What and why
 

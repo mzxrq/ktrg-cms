@@ -1,6 +1,6 @@
 # Plan: a real navigation mode for /map
 
-Status: **proposed, nothing built.** Written 2026-11-04 after the user's answers (below). Plan only.
+Status: **built** (N1 to N6, #283 to #294, 2026-11-04). Later changes: `docs/navigation-v2-plan.md`. Written 2026-11-04 after the user's answers (below).
 
 ## What the user said (2026-11-04)
 

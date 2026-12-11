@@ -1,6 +1,6 @@
 # Plan: getting to the course by train or bus (navigation, far from the trail)
 
-Status: **proposed, nothing built.** Written 2026-11-04 after the user's answers. Plan only.
+Status: **built** (T1 to T3, #289 to #291, 2026-11-04). Written 2026-11-04 after the user's answers.
 
 ## The problem
 
