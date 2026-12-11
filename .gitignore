@@ -88,8 +88,6 @@ Desktop.ini
 !COMMANDS.md
 !docs/
 !docs/*.md
-!deploy/lightsail/README.md
 
 # Database dumps
 sql/
-lightsail-deploy*

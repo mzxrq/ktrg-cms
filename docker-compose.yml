@@ -1,4 +1,4 @@
-# Local development only: the database. The server's own file is deploy/lightsail/docker-compose.yml.
+# Local development only: the database.
 #   docker compose up -d db      (values from .env; see .env.example)
 services:
   db:
