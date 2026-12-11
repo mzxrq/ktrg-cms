@@ -41,7 +41,7 @@ jobs:
           PUBLIC_KEY: ${{ inputs.public_key }}
         run: bun apps/api/scripts/content-export.ts "$RUNNER_TEMP/content.sealed"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: content
           path: ${{ runner.temp }}/content.sealed
