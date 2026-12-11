@@ -10,7 +10,7 @@ How to do the routine jobs. Nothing here needs a developer unless it says so. Co
 | Database                   | Supabase (Postgres). Free plan: no automatic backups, see "Backups"                        |
 | Photos and uploaded videos | Cloudflare R2 (needs the five `R2_*` settings)                                             |
 | Sign-in emails             | SMTP (`SMTP_*` and `MAIL_FROM`)                                                            |
-| Scheduled jobs             | GitHub Actions: purge deleted accounts (hourly), keep the site warm, migrate, dump content |
+| Scheduled jobs             | GitHub Actions: purge deleted accounts (hourly, off until launch), migrate, export content for a local copy |
 | Admin screens              | `/admin` on the site (editors and admins)                                                  |
 
 Settings the API reads are listed in `.env.example`. Real values live in Vercel (Settings, Environment Variables) and, for the jobs, in GitHub (Settings, Secrets and variables). Never commit or paste a real value.
@@ -21,7 +21,8 @@ All of this is in `/admin`. See `docs/ADMIN-GUIDE.md` for the screens.
 
 - **Replace a route's video:** Routes, open the route, the photos and video section. Paste a YouTube link, or upload an MP4/WebM. An empty link hides the video. The links it had before are listed under the field ("Earlier video links"); "Put this link back" fills the field again, and you save as usual.
 - **Add a route:** Routes, new route. It shows as 準備中 until it has published waypoints.
-- **Publish a waypoint or a place:** its position must be ticked as checked against a named source, and (for places) the listing permission ticked. The database refuses to publish otherwise.
+- **Publish a waypoint:** pressing publish is the check: it says that the position is right and the place may be shown. Its course must be published too (the last tab of the course).
+- **Publish a shop or facility (places directory):** its position must be ticked as checked against a named source, and the listing permission ticked. The database refuses to publish otherwise.
 - **A closure or hazard:** Notices. Enter the source link, the date you checked it, and an end date. Old notices disappear on their end date.
 
 ## Deploying a change
@@ -44,16 +45,13 @@ Never run migrations from a laptop against Supabase: use the "Migrate production
 
 ### Backups
 
-The Supabase free plan has no backups. To keep a copy of the content: Actions, "Dump content from production", Run workflow, type `dump`, then download `content-dump`. It holds the content but not accounts, stamps or other personal data, and it is deleted after one day.
+**There is no automatic backup today.** The Supabase free plan has none, so accounts and stamps exist only in the live database.
 
-To load it into a local database:
+- **Content only, by hand:** the dashboard in `/admin` (admins) downloads the courses, waypoints, places, posts and notices as one JSON file. It holds no accounts, stamps or comments, and there is no screen that loads it back.
+- **Content into a local database:** `bun run ktrg local pull`, or `bun run ktrg local pull --github` on a network that blocks the database port (the export is encrypted for your computer only).
+- **Everything (do this before launch):** the Supabase Pro plan keeps 7 days of backups. Or take a full `pg_dump` from a network that allows port 5432, and keep the file private: it holds emails. Never make one in a GitHub Actions job: this repository is public, and so are its artifacts.
 
-```bash
-docker compose up -d db
-cmd /c "docker compose exec -T db pg_restore --clean --if-exists --no-owner -U ktrg -d ktrg < content.dump"
-```
-
-This overwrites the local content. To keep accounts and stamps too, upgrade to the Supabase Pro plan (7 days of backups) or take a full `pg_dump` from a network that allows port 5432. A backup that has never been restored is not a backup: restore it once into a local database and look at the row counts.
+A backup that has never been restored is not a backup: restore it once into a local database and look at the row counts.
 
 ## Region counts
 
@@ -78,7 +76,7 @@ Vercel keeps deploying from the old GitHub path and silently stops (it happened 
 
 ## Scheduled jobs that need setup
 
-Two repository settings are not set yet, so these jobs do nothing: the **variable** `APP_URL` (the site's address, no trailing slash) is used by "Keep the site warm" and by the purge job, and the **secret** `CRON_SECRET` (the same value as the API's) only by the purge job. "Purge deleted accounts" is disabled on purpose until launch: set both, then enable it in the Actions tab.
+"Purge deleted accounts" is disabled on purpose until launch, so **nobody's account is deleted until it runs**. To start it: set the repository **variable** `APP_URL` (the site's address, no trailing slash) and the repository **secret** `CRON_SECRET` (the same value as the API's), then enable the job in the Actions tab and run it once by hand.
 
 ## Monitoring (UptimeRobot)
 
@@ -90,19 +88,19 @@ Set up once, in the UptimeRobot account (the free plan checks every 5 minutes an
 | API      | HTTP(s) | The API is up                 | URL `https://SITE/api/v1/health`                                                                 |
 | Database | Keyword | The API can read the database | URL `https://SITE/api/v1/routes`, keyword `"ok":true`, alert when the keyword does **not** exist |
 
-Add the people who should be told as alert contacts (email). When the Database monitor fails but API is fine, the database is unreachable or paused: look at the Supabase project first. The keep-warm workflow also visits the site, so a failing monitor and a slow first visit are different things. There is no error tracking tool yet; the Vercel function logs are the record of errors.
+Add the people who should be told as alert contacts (email). When the Database monitor fails but API is fine, the database is unreachable or paused: look at the Supabase project first. The first visit after a quiet time is slow (about 3 seconds) because Vercel puts an idle function to sleep; the monitor's visits keep it awake. There is no error tracking tool yet; the Vercel function logs are the record of errors.
 
 ## When something is wrong
 
 - **Sign-in codes do not arrive:** check `SMTP_*`, run the `mail:test` command above, and look at the Vercel function logs. Logs show the error name only, never the address.
 - **Site shows no routes:** the API cannot reach the database. Check `/api/v1/health` and the Supabase project (a free project pauses after a week of no use).
 - **Photos will not upload:** the log says `photo uploads are OFF` and which `R2_*` is missing.
-- **A visitor wants their data deleted:** it happens by itself three days after they ask in their profile (the hourly job). Do not delete rows by hand.
+- **A visitor wants their data deleted:** it happens by itself three days after they ask in their profile, once the hourly job is on (see "Scheduled jobs that need setup"). Do not delete rows by hand.
 - **A suspicious stamp:** Stamps screen in the admin, then revoke. It also takes back any course or rally finish that stamp earned.
 
 ## Who to ask
 
 GitHub, Vercel, Supabase and Cloudflare R2 accounts, and the OpenRouteService key: @mzxrq (the repository owner).
 Domain: the free Vercel address, nothing else to manage until launch.
-Sign-in email (the SMTP mailbox behind `SMTP_USER` and `MAIL_FROM`): still Anupap (mailto:anupap@ndr.co.jp) @AnpTeam. Move it to a mailbox the owner controls before launch.
+Sign-in email (the SMTP mailbox behind `SMTP_USER` and `MAIL_FROM`): still a team member's own mailbox; ask the repository owner who. Move it to a mailbox the owner controls before launch.
 After any repository transfer or rename, re-point the Vercel Git connection (Project, Settings, Git) at the new repository and check that the newest commit on `main` has a `Vercel` status; a transfer once stopped deploys without any error.

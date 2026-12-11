@@ -1,6 +1,6 @@
 # Handover
 
-Last reviewed: 2026-11-12
+Last reviewed: 2026-12-11
 
 Read this first if you are picking the project up. It is the map: it says where everything is, what is fragile, and what to do before you change something. It is kept short on purpose; the details live in the files it points to. **If you change how the project is run, hosted, owned or decided, change this file in the same pull request** (the checklist is at the bottom, and a test fails when the date above is more than 60 days old).
 
@@ -35,7 +35,7 @@ Names only, never values. Real settings live in Vercel (Environment Variables) a
 
 ## Get running in half an hour
 
-1. `bun install` (Bun is pinned to 1.4.3 in `package.json`, CI and both Dockerfiles; it is newer than most documentation).
+1. `bun install` (Bun is pinned to 1.4.5 in `package.json` and the workflows; it is newer than most documentation).
 2. `docker compose up -d db`, copy `.env.example` to `.env` and fill the local values.
 3. `bun run dev:api` and `bun run dev:web`. With no data the site shows sample content in development only.
 4. `bun run check` is what CI runs (type check, tests); `bun run lint` and `bun run --cwd apps/web build` complete it.
@@ -51,7 +51,7 @@ Names only, never values. Real settings live in Vercel (Environment Variables) a
 
 CI (`.github/workflows/ci.yml`) must be green to merge: translation catalogs, migration drift, a real database migration, all tests, type check, lint and a production build. Dependabot opens weekly updates. UptimeRobot watches `/api/v1/health` and the database (setup in `MAINTAINING.md`). Logs never hold emails, coordinates or codes.
 
-## Known risks and limits (reviewed 2026-11-12)
+## Known risks and limits (reviewed 2026-12-11)
 
 Fix the top ones before launch. Known limits are also marked `shortcut:` in the code (`git grep "shortcut:"` lists every one, with when to upgrade it).
 
@@ -59,15 +59,15 @@ Fix the top ones before launch. Known limits are also marked `shortcut:` in the 
 |---|---|---|---|
 | 1 | `CLAUDE.md`, `decisions-log.md` and 設計書v2 are outside git | one lost folder loses the rules and the reasons | move them into the repository (or a second private repository) |
 | 2 | The account purge job is disabled and `APP_URL` / `CRON_SECRET` are not set | the privacy text promises deletion after 3 days; nothing deletes yet | set the variable and the secret, enable "Purge deleted accounts" before launch |
-| 3 | The keep-warm job does nothing without `APP_URL` | slow first visit after idle | set `APP_URL` |
+| 3 | `main` has no branch protection on GitHub | a push to `main` deploys the site and runs migrations on the live database, even with red CI, and a force-push can drop merged work | add a ruleset: pull request and green CI required, force-push blocked |
 | 4 | Passkeys are tied to the site address (`RP_ID`) | changing the address later makes every passkey useless | decide the final domain before launch and keep it |
 | 5 | The sign-in email is a personal mailbox | codes stop if it closes | move to a shared sender or a transactional provider |
-| 6 | Supabase free plan: no backups, and the project pauses after a week unused | data loss or downtime | the dump workflow exists; upgrade the plan at launch and test a restore |
+| 6 | Supabase free plan: no backups, and the project pauses after a week unused | data loss or downtime | upgrade the plan at launch and test a restore (the old dump workflow was removed: its file was public); see "Backups" in `MAINTAINING.md` |
 | 7 | No error tracking; only Vercel logs and the uptime monitor | a failure can go unseen | add one tool after a yes (see `MAINTAINING.md`) |
 | 8 | No browser tests; layout bugs (a ridge covering text, a hidden button) were found by eye on a phone | regressions on the screens that matter most | a few Playwright smoke tests (a new dependency: ask first) |
-| 9 | Two moderate advisories remain, in minimatch and glob, reached only through lint and build tools (the high zod one was fixed 2026-11-12 with an override in `package.json`) | a denial of service on crafted input while building, not in the running site | no fixed version exists within the tools' ranges; re-run `bun audit` when Dependabot updates them |
-| 10 | The toolchain is new: Bun 1.4.3, TypeScript 7 native with a TypeScript 6 alias, Next 16 | documentation and answers online lag; two copies of a package break the types | keep the pins together (see `CLAUDE.md`, Commands) and read the error before upgrading |
-| 11 | Content permission from temples and landowners is not yet obtained | publishing without it | places stay drafts until "permission confirmed" is ticked |
+| 9 | Packages get new security advisories | a known hole in the running site | `bun audit` was clean on 2026-12-11; `maintenance.yml` checks every week and on each pull request |
+| 10 | The toolchain is new: Bun 1.4.5, TypeScript 7 native with a TypeScript 6 alias, Next 16 | documentation and answers online lag; two copies of a package break the types | keep the pins together (see `CLAUDE.md`, Commands) and read the error before upgrading |
+| 11 | Content permission from temples and landowners is not yet obtained | publishing without it | places in the directory stay drafts until the permission is ticked; for a waypoint, publishing it is the check, so ask first |
 | 12 | Map tiles come from the Geospatial Information Authority of Japan (GSI) and videos from YouTube | their terms or availability can change | credit is shown; reconfirm the tile terms before launch |
 
 ## Using this for another site
