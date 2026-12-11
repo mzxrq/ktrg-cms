@@ -60,6 +60,9 @@ bun-debug.log*
 *.crt
 certificates/
 
+# Compiled Lingui catalogs (the .po files are compiled on import)
+apps/web/src/locales/*.js
+
 # Testing
 playwright-report/
 test-results/

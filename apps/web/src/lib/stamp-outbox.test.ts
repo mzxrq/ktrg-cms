@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { canQueue, createOutbox } from "./stamp-outbox";
 import { createMemoryQueueStore } from "./stamp-queue";
 import type { StampResult } from "./stamp-flow";
@@ -133,4 +135,10 @@ describe("what may wait on the phone", () => {
     expect(canQueue({ lat: 34.5, lng: 135, accuracyM: 100 })).toBe(true);
     expect(canQueue({ lat: 34.5, lng: 135, accuracyM: 101 })).toBe(false);
   });
+});
+
+test("the question about a guest's waiting stamps is drawn in one place, so it stays open when the counts change", () => {
+  const src = readFileSync(join(import.meta.dir, "..", "components", "StampOutbox.tsx"), "utf8");
+  expect(src.match(/\{askDialog\}/g)).toHaveLength(1);
+  expect(src).not.toContain("return askDialog");
 });

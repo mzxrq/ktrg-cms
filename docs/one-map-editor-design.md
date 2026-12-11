@@ -1,6 +1,6 @@
 # One-map editor: every course and place on one admin map
 
-Status: **steps 1 to 3 built** (#577, #587, #590); step 4 (edit a course in place) is #599, open; steps 5 and 6 are design (updated 2026-11-17 with the user's answers and the map editor redesign).
+Status: **steps 1 to 4 built** (#577, #587, #590, #599); steps 5 and 6 are design (updated 2026-11-17 with the user's answers and the map editor redesign).
 
 ## What the user asked (2026-11-17)
 

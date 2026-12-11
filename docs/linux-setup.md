@@ -16,11 +16,11 @@ Log out and back in (or restart), then check: `docker ps` must work without `sud
 Bun, the version the project pins (`packageManager` in `package.json`):
 
 ```bash
-curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.3"
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.5"
 echo 'export PATH="$HOME/.bun/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 which bun          # /home/<you>/.bun/bin/bun
-bun --version      # 1.4.3
+bun --version      # 1.4.5
 ```
 
 Only for `bun run ktrg local pull --github`: `sudo apt install -y gh`, then `gh auth login`.

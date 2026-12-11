@@ -311,15 +311,6 @@ export const DetailListIcon = () => (
   </Icon>
 );
 
-/** A window with a side panel: the button that hides and shows the admin menu. */
-export const PrintIcon = () => (
-  <Icon>
-    <path d="M7 9V4h10v5" />
-    <rect x="4" y="9" width="16" height="8" rx="1" />
-    <path d="M7 14h10v6H7z" />
-  </Icon>
-);
-
 /** An arrow down into a tray: a file to save (the route's GPX). */
 export const DownloadIcon = () => (
   <Icon>
@@ -448,22 +439,6 @@ export const SortIcon = ({ size }: Sized = {}) => (
 );
 
 /** A plain tick (CheckIcon has a ring round it). */
-/** A circle, half filled: stronger contrast. */
-export const ContrastIcon = ({ size }: Sized = {}) => (
-  <Icon size={size}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
-  </Icon>
-);
-
-/** Two calm waves: motion off. */
-export const CalmIcon = ({ size }: Sized = {}) => (
-  <Icon size={size}>
-    <path d="M3 9.5c3-2 6 2 9 0s6-2 9 0" />
-    <path d="M3 15.5c3-2 6 2 9 0s6-2 9 0" />
-  </Icon>
-);
-
 export const TickIcon = ({ size }: Sized = {}) => (
   <Icon size={size}>
     <path d="m5 12.5 4.5 4.5L19 7" />

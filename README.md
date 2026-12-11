@@ -30,7 +30,7 @@ Walkers follow a map of 19 trail routes, tap **Stamp here** at each of the 31 su
 | Database | PostgreSQL, Drizzle ORM |
 | Auth | Email OTP, passkeys (SimpleWebAuthn), cookie sessions |
 | Client data | Eden Treaty (typed API client), small `useSyncExternalStore` stores |
-| i18n | Lingui (`.po` catalogs, `/ja` and `/en` routes) |
+| i18n | Lingui (`.po` catalogs, the language in a cookie) |
 | Email | nodemailer (Gmail for dev, transactional provider for launch) |
 | Video | YouTube embeds and uploaded MP4 files |
 | Photos and uploads | Cloudflare R2 (S3-compatible) |
@@ -48,7 +48,7 @@ docs/     Design language and longer project notes
 
 ## Getting started
 
-Requirements: Bun 1.4.3, Node, Git and PostgreSQL (Docker recommended). On Linux or WSL, follow `docs/linux-setup.md`.
+Requirements: Bun 1.4.5, Node, Git and PostgreSQL (Docker recommended). On Linux or WSL, follow `docs/linux-setup.md`.
 
 ```
 bun install
@@ -66,7 +66,7 @@ Geolocation and passkeys need HTTPS, so phone testing uses an HTTPS tunnel. Ever
 | `COMMANDS.md` | Commands for daily work |
 | `MAINTAINING.md` | Running the live site: deploys, backups, secrets, monitoring, troubleshooting |
 | `docs/linux-setup.md` | Running the project on a Linux PC or in WSL, step by step |
-| `CLAUDE.md` | Project rules, security rules and settled decisions |
+| `docs/HANDOVER.md` | Where everything is, who owns what, and the known risks (`CLAUDE.md`, the project rules, is kept outside this repository) |
 | `docs/design-language.md` | How visitor-side screens should look and move |
 
 ---

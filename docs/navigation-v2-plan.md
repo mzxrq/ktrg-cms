@@ -1,7 +1,7 @@
 # Plan: navigation v2 (a big refinement of map navigation)
 
-Status: **plan only** (2026-11-16). Builds on `docs/navigation-plan.md` (v1, 2026-11-04) and
-`docs/navigation-transit-plan.md`. No app code until the user says go.
+Status: **built 2026-11-16 except N2-3** (the fixes from a real Android phone's checklist); see "Slices". Builds on `docs/navigation-plan.md` (v1, 2026-11-04) and
+`docs/navigation-transit-plan.md`.
 
 ## What the user said (2026-11-16)
 

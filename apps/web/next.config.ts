@@ -4,7 +4,7 @@ import { withSerwist } from "@serwist/turbopack";
 import { buildCsp } from "./src/lib/csp";
 
 // The Elysia API is proxied under /api/v1 so session cookies stay same-origin.
-// Baked in at build time (standalone output): set API_ORIGIN when building.
+// Baked in at build time: set API_ORIGIN when building.
 const apiOrigin = process.env.API_ORIGIN ?? "http://localhost:3001";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -21,7 +21,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  output: "standalone", // apps/web/Dockerfile copies .next/standalone
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: {

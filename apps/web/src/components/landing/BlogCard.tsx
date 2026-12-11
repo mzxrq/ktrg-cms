@@ -38,7 +38,6 @@ export function PostLinkRow({ href, titleJa, titleEn, publishedOn, locale }: { h
 export function BlogCard({ posts, locale }: { posts: BlogPost[]; locale: string }) {
   if (posts.length === 0) return null;
   return (
-    // id="blog": the home page's quick access link comes down here (QuickLinks).
     <section id="blog" className="mx-auto w-full max-w-5xl scroll-mt-6 px-5 @[42rem]:px-10">
       <h2 className="text-2xl font-bold text-accent">
         <Trans>ブログ</Trans>

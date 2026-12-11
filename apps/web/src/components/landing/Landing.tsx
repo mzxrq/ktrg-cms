@@ -7,7 +7,6 @@ import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Notice } from "@/components/Notice";
 import { CoverWatch } from "@/components/CoverWatch";
 import { LandingHero } from "@/components/landing/LandingHero";
-import { JAPAN_HERITAGE_URL } from "@/components/landing/QuickLinks";
 import { ScrollProgress } from "@/components/landing/ScrollProgress";
 import { LandingMap } from "@/components/landing/LandingMap";
 import { CourseLine } from "@/components/landing/CourseLine";
@@ -34,6 +33,9 @@ import { buttonStyle } from "@/components/button";
 import { HomeBlock } from "@/components/landing/HomeBlocks";
 import { defaultSections, type HomeSection } from "@/lib/home-layout";
 import type { PostLink } from "@/lib/post-link";
+
+/** The Katsuragi Shugen story on the Agency for Cultural Affairs' Japan Heritage portal (checked 2026-12-04; only the Japanese page could be checked). */
+const JAPAN_HERITAGE_URL = "https://japan-heritage.bunka.go.jp/ja/stories/story099/";
 
 // The Japan Heritage council's site: its photos and a few links are used here with their permission (decisions log 2026-11-02).
 const OFFICIAL = "https://katsuragisyugen-nihonisan.com";
@@ -211,7 +213,7 @@ export function Landing({
               </a>
             </li>
           ))}
-          {/* The national Japan Heritage portal (QuickLinks keeps its address). */}
+          {/* The national Japan Heritage portal. */}
           <li>
             <a href={JAPAN_HERITAGE_URL} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex items-center text-xl font-bold underline underline-offset-4">
               <Trans>日本遺産</Trans>
