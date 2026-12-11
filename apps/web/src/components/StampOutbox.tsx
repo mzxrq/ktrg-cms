@@ -144,41 +144,46 @@ export function StampOutbox({ userKey }: { userKey: string }) {
     </dialog>
   );
 
-  if (pending === 0 && refused.length === 0 && accepted === 0) return askDialog;
+  const quiet = pending === 0 && refused.length === 0 && accepted === 0;
 
+  // The dialog keeps one place in the tree: moved, React would draw a new, closed one and the question would be lost.
   return (
-    <div data-stamp-outbox="" className="fixed inset-x-3 bottom-[calc(5.5rem+var(--nav-toast,0px)+env(safe-area-inset-bottom))] z-20 flex flex-col gap-2 md:inset-x-auto md:bottom-[calc(1.5rem+var(--nav-toast,0px))] md:right-6 md:w-[24rem]">
-      {refused.length > 0 ? (
-        <div role="alert" className="flex flex-col gap-2 rounded-lg border-2 border-caution bg-paper p-4 shadow-2xl">
-          <p className="text-lg font-bold leading-snug">{t`送信待ちにスタンプ${count}件は受け付けられませんでした。`}</p>
-          <ul className="flex list-disc flex-col gap-1 pl-5 text-base leading-snug">
-            {reasons.map((r) => (
-              <li key={r}>{messages[r]}</li>
-            ))}
-          </ul>
-          <button type="button" onClick={() => setRefused([])} className={buttonStyle("secondary", "md", "flex w-full")}>
-            {t`閉じる`}
-          </button>
+    <>
+      {quiet ? null : (
+        <div data-stamp-outbox="" className="fixed inset-x-3 bottom-[calc(5.5rem+var(--nav-toast,0px)+env(safe-area-inset-bottom))] z-20 flex flex-col gap-2 md:inset-x-auto md:bottom-[calc(1.5rem+var(--nav-toast,0px))] md:right-6 md:w-[24rem]">
+          {refused.length > 0 ? (
+            <div role="alert" className="flex flex-col gap-2 rounded-lg border-2 border-caution bg-paper p-4 shadow-2xl">
+              <p className="text-lg font-bold leading-snug">{t`送信待ちにスタンプ${count}件は受け付けられませんでした。`}</p>
+              <ul className="flex list-disc flex-col gap-1 pl-5 text-base leading-snug">
+                {reasons.map((r) => (
+                  <li key={r}>{messages[r]}</li>
+                ))}
+              </ul>
+              <button type="button" onClick={() => setRefused([])} className={buttonStyle("secondary", "md", "flex w-full")}>
+                {t`閉じる`}
+              </button>
+            </div>
+          ) : null}
+          {accepted > 0 ? (
+            <div role="status" className="flex items-center gap-3 rounded-lg border-2 border-moss bg-paper p-4 shadow-2xl">
+              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-moss text-paper">
+                <TickIcon size={20} />
+              </span>
+              <p className="text-lg font-bold leading-snug">{t`送信待ちのスタンプ${accepted}件が受け付けられました！`}</p>
+            </div>
+          ) : null}
+          {pending > 0 ? (
+            <div role="status" className="flex flex-col gap-2 rounded-lg bg-paper p-4 shadow-2xl ring-1 ring-line/30">
+              <p className="text-lg font-bold leading-snug tabular-nums">{t`送信待ちのスタンプが${pending}件あります。`}</p>
+              <p className="text-base leading-snug text-muted">{t`通信が回復すると自動で送信されます。接続が不安定な場合は30秒ごとに再試行します。`}</p>
+              <button type="button" disabled={busy} onClick={() => void run()} className={buttonStyle("action", "md", "flex w-full")}>
+                {busy ? t`スタンプ送信中…` : t`今すぐ送信`}
+              </button>
+            </div>
+          ) : null}
         </div>
-      ) : null}
-      {accepted > 0 ? (
-        <div role="status" className="flex items-center gap-3 rounded-lg border-2 border-moss bg-paper p-4 shadow-2xl">
-          <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-moss text-paper">
-            <TickIcon size={20} />
-          </span>
-          <p className="text-lg font-bold leading-snug">{t`送信待ちのスタンプ${accepted}件が受け付けられました！`}</p>
-        </div>
-      ) : null}
-      {pending > 0 ? (
-        <div role="status" className="flex flex-col gap-2 rounded-lg bg-paper p-4 shadow-2xl ring-1 ring-line/30">
-          <p className="text-lg font-bold leading-snug tabular-nums">{t`送信待ちのスタンプが${pending}件あります。`}</p>
-          <p className="text-base leading-snug text-muted">{t`通信が回復すると自動で送信されます。接続が不安定な場合は30秒ごとに再試行します。`}</p>
-          <button type="button" disabled={busy} onClick={() => void run()} className={buttonStyle("action", "md", "flex w-full")}>
-            {busy ? t`スタンプ送信中…` : t`今すぐ送信`}
-          </button>
-        </div>
-      ) : null}
+      )}
       {askDialog}
-    </div>
+    </>
   );
 }
