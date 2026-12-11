@@ -59,7 +59,7 @@ Fix the top ones before launch. Known limits are also marked `shortcut:` in the 
 |---|---|---|---|
 | 1 | `CLAUDE.md`, `decisions-log.md` and 設計書v2 are outside git | one lost folder loses the rules and the reasons | move them into the repository (or a second private repository) |
 | 2 | The account purge job is disabled and `APP_URL` / `CRON_SECRET` are not set | the privacy text promises deletion after 3 days; nothing deletes yet | set the variable and the secret, enable "Purge deleted accounts" before launch |
-| 3 | `main` has no branch protection on GitHub | a push to `main` deploys the site and runs migrations on the live database, even with red CI, and a force-push can drop merged work | add a ruleset: pull request and green CI required, force-push blocked |
+| 3 | A merge to `main` deploys the site and runs migrations on the live database | a bad merge is live in minutes | the GitHub rule "Requires PR and Green CI" (2026-12-11) asks for a pull request and the five CI jobs, and blocks force-pushes; a renamed CI job must be renamed in the rule too, or nothing can merge |
 | 4 | Passkeys are tied to the site address (`RP_ID`) | changing the address later makes every passkey useless | decide the final domain before launch and keep it |
 | 5 | The sign-in email is a personal mailbox | codes stop if it closes | move to a shared sender or a transactional provider |
 | 6 | Supabase free plan: no backups, and the project pauses after a week unused | data loss or downtime | upgrade the plan at launch and test a restore (the old dump workflow was removed: its file was public); see "Backups" in `MAINTAINING.md` |
