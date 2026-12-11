@@ -26,7 +26,7 @@ const quiet = (cmd: string[]) => Bun.spawnSync(cmd, { stdout: "ignore", stderr: 
 
 /** Start (or create) the local database and bring it up to the newest migration; the env to run anything against it, or an exit code. */
 async function localDb(adminEmail?: string): Promise<Record<string, string | undefined> | number> {
-  if (quiet(["docker", "info"]) !== 0) return console.error("Docker is not running: start Docker Desktop, then run this again."), 1;
+  if (quiet(["docker", "info"]) !== 0) return console.error("Docker is not running, or your user may not use it: run `docker info` to see which, then run this again."), 1;
   const started =
     quiet(["docker", "container", "inspect", LOCAL.container]) === 0
       ? await run(["docker", "start", LOCAL.container])
@@ -38,7 +38,7 @@ async function localDb(adminEmail?: string): Promise<Record<string, string | und
   // Every address set here, so nothing from .env (a hosted database, a tunnel's passkey domain) is used.
   const env = {
     ...process.env,
-    DATABASE_URL: `postgres://ktrg:ktrg_local@localhost:${LOCAL.dbPort}/ktrg`,
+    DATABASE_URL: `postgres://ktrg:ktrg_local@127.0.0.1:${LOCAL.dbPort}/ktrg`,
     PORT: String(LOCAL.api),
     APP_ORIGIN: `http://localhost:${LOCAL.web}`,
     API_ORIGIN: `http://localhost:${LOCAL.api}`,
@@ -101,15 +101,15 @@ async function pullViaGithub(): Promise<number> {
   const env = await localDb();
   if (typeof env === "number") return env;
   const keys = await makeSealKeys();
-  const since = Date.now() - 5_000; // allows for a little clock difference with GitHub
+  const runIds = () => (JSON.parse(gh(["run", "list", "--workflow", "content-export.yml", "--event", "workflow_dispatch", "--limit", "5", "--json", "databaseId"]).out || "[]") as { databaseId: number }[]).map((r) => r.databaseId);
+  const before = new Set(runIds()); // the new run is the one not seen before: comparing times breaks when this clock is off
   const started = gh(["workflow", "run", "content-export.yml", "--ref", "main", "-f", `public_key=${keys.publicKey}`]);
   if (!started.ok) return console.error(`Could not start the workflow: ${started.err}`), 1;
   console.log("Started \"Export content for a local copy\" on GitHub; waiting for it (about a minute)...");
   let runId = "";
   for (let i = 0; i < 30 && !runId; i++) {
     await Bun.sleep(2000);
-    const runs = JSON.parse(gh(["run", "list", "--workflow", "content-export.yml", "--event", "workflow_dispatch", "--limit", "5", "--json", "databaseId,createdAt"]).out || "[]") as { databaseId: number; createdAt: string }[];
-    runId = String(runs.find((r) => Date.parse(r.createdAt) >= since)?.databaseId ?? "");
+    runId = String(runIds().find((id) => !before.has(id)) ?? "");
   }
   if (!runId) return console.error("The workflow did not show up on GitHub within a minute. Look under Actions."), 1;
   if ((await run(["gh", "run", "watch", runId, "--exit-status", "--interval", "5"])) !== 0) return console.error(`The workflow failed; its log: gh run view ${runId} --log-failed`), 1;
