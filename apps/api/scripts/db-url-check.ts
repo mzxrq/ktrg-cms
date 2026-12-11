@@ -15,7 +15,7 @@ export type DbUrlProblem =
   | "unreadable";
 
 /** Which kind of database the URL points at; enough to tell a moved database apart, without printing the address. */
-export type DbHostKind = "supabase-pooler" | "supabase-direct" | "supabase" | "aws-rds" | "aws-other" | "local" | "other";
+export type DbHostKind = "supabase-pooler" | "supabase-direct" | "supabase" | "local" | "other";
 
 export type DbUrlCheck = { ok: true; kind: DbHostKind; port: string; ssl: boolean } | { ok: false; problem: DbUrlProblem };
 
@@ -40,8 +40,6 @@ function hostKind(host: string): DbHostKind {
   if (h.endsWith(".pooler.supabase.com")) return "supabase-pooler";
   if (h.startsWith("db.") && h.endsWith(".supabase.co")) return "supabase-direct";
   if (h.endsWith(".supabase.co") || h.endsWith(".supabase.com")) return "supabase";
-  if (h.endsWith(".rds.amazonaws.com")) return "aws-rds";
-  if (h.endsWith(".amazonaws.com")) return "aws-other";
   if (h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]") return "local";
   return "other";
 }

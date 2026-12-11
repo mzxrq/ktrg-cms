@@ -26,7 +26,7 @@ describe("checkDbUrl", () => {
   test("a good pooler URL reads, with its kind of host, port and SSL", () => {
     expect(checkDbUrl(good)).toEqual({ ok: true, kind: "supabase-pooler", port: "5432", ssl: true });
     expect(checkDbUrl(`${good}\n`)).toMatchObject({ ok: true }); // a trailing line break from pasting is fine
-    expect(checkDbUrl("postgres://u:p@db1.abcdefg.ap-northeast-1.rds.amazonaws.com/app")).toEqual({ ok: true, kind: "aws-rds", port: "5432", ssl: false });
+    expect(checkDbUrl("postgres://u:p@db1.example.com/app")).toEqual({ ok: true, kind: "other", port: "5432", ssl: false });
     expect(checkDbUrl("postgresql://u:p%23w@localhost:5544/x")).toMatchObject({ ok: true, kind: "local" });
   });
 
