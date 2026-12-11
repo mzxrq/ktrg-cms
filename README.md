@@ -48,7 +48,7 @@ docs/     Design language and longer project notes
 
 ## Getting started
 
-Requirements: Bun 1.4.3, Node, Git and PostgreSQL (Docker recommended). On Linux or WSL, follow `docs/linux-setup.md`.
+Requirements: Bun 1.4.5, Node, Git and PostgreSQL (Docker recommended). On Linux or WSL, follow `docs/linux-setup.md`.
 
 ```
 bun install
