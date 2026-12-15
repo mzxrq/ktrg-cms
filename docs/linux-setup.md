@@ -1,17 +1,33 @@
 # Running the project on Linux
 
-For an Ubuntu PC (24.04 or newer; other distributions need their own package names). WSL on Windows works the same way,
-with the extra step at the end. Every command runs in a normal terminal as your own user, not as root.
+For a Linux PC with Linux Mint 22+, Ubuntu 24.04+ or Debian 12+ (all use `apt`). Every command runs in a normal
+terminal as your own user, not as root. For Linux inside Windows (WSL), read `docs/wsl-setup.md` as well.
 
 ## 1. Tools
 
 ```bash
 sudo apt update
-sudo apt install -y git curl unzip docker.io docker-compose-v2
-sudo usermod -aG docker $USER      # use docker without sudo (ktrg runs plain "docker")
+sudo apt install -y git curl unzip docker.io
+sudo systemctl enable --now docker
 ```
 
-Log out and back in (or restart), then check: `docker ps` must work without `sudo`.
+Docker Compose (for `docker compose up -d db`):
+
+```bash
+docker compose version || sudo apt install -y docker-compose-v2    # Linux Mint, Ubuntu
+```
+
+On Debian, if `docker-compose-v2` does not exist and `docker compose version` still fails, install Docker from Docker's
+own package source instead: https://docs.docker.com/engine/install/debian/
+
+Use Docker without `sudo` (`ktrg` runs plain `docker`). `$USER` is your own user name; type it as it is:
+
+```bash
+sudo usermod -aG docker $USER
+newgrp docker      # this terminal only; log out of the desktop and back in (or restart) for every terminal
+groups             # must list "docker"
+docker ps          # must work without sudo
+```
 
 Bun, the version the project pins (`packageManager` in `package.json`):
 
@@ -27,8 +43,8 @@ Only for `bun run ktrg local pull --github`: `sudo apt install -y gh`, then `gh 
 
 ## 2. The code
 
-Clone it onto the Linux disk (under your home folder). Do not copy a folder over from Windows: its `node_modules` and
-`.next` do not work on Linux.
+Clone it under your home folder. Do not copy a folder over from Windows: its `node_modules` and `.next` do not work on
+Linux.
 
 ```bash
 cd ~
@@ -81,32 +97,18 @@ bun run dev:api                # terminal 1
 bun run dev:web                # terminal 2; open http://localhost:3000
 ```
 
-Two terminals in one window: `sudo apt install tmux`, `tmux`, then Ctrl+B `%` splits it and Ctrl+B with an arrow moves
-between the halves.
+Two terminals in one window: `sudo apt install -y tmux`, `tmux`, then Ctrl+B `%` splits it and Ctrl+B with an arrow
+moves between the halves.
 
 ## 5. When something goes wrong
 
 | What you see | Why | What to do |
 |---|---|---|
-| `failed to symlink dependencies`, paths with `\` | a Windows `bun` ran (WSL) | `which -a bun bunx`; see "WSL" below |
-| `Docker is not running` (ktrg) | your user cannot use Docker | `sudo usermod -aG docker $USER`, log out and in; `sudo systemctl start docker` |
+| `permission denied` from `docker`, or `Docker is not running` (ktrg) | this login does not have the `docker` group yet | `newgrp docker`, or log out and back in; `groups` must list `docker` |
+| `Cannot connect to the Docker daemon` | Docker is not running | `sudo systemctl enable --now docker` |
+| `docker: 'compose' is not a docker command` | Compose is not installed | step 1, Docker Compose |
 | `Invalid environment: … Expected string length` | an empty line in `.env` | comment it out (step 3) |
 | `.env` changes do nothing | values exported earlier in this terminal | open a new terminal |
 | `ports are not available` / `address already in use` | another database or server on that port | stop it, or change `POSTGRES_PORT` and `DATABASE_URL` |
 | `Expected integer` for a number that looks right | Windows line endings in `.env` | `sed -i 's/\r$//' .env` |
-
-## WSL (Linux inside Windows)
-
-WSL also puts the Windows programs on the Linux `PATH`, so a `bun` or `bunx` installed on Windows can run instead of the
-Linux one and fail on Linux files. Turn that off once:
-
-```bash
-sudo tee -a /etc/wsl.conf >/dev/null <<'EOF'
-[interop]
-appendWindowsPath = false
-EOF
-```
-
-Then `wsl --shutdown` in Windows PowerShell and open Ubuntu again. `which -a bun` must show only `~/.bun/bin/bun`.
-Keep the code under `~` (not `/mnt/c/...`, which is much slower). The browser on Windows opens `http://localhost:…` as
-usual.
+| `bun: command not found` in a new terminal | `~/.bun/bin` is not on `PATH` | step 1, the `echo 'export PATH=…'` line, then `source ~/.bashrc` |
