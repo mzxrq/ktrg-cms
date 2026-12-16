@@ -9,7 +9,7 @@ import { monthsBetween } from "@/lib/admin/report";
 import { todayInJapan } from "@/lib/notices";
 import { getViewer } from "@/lib/viewer";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { MonthlyReportIn, PrintButton } from "@/components/admin/MonthlyReport";
+import { MonthlyReportIn, MonthSelect, PrintButton } from "@/components/admin/MonthlyReport";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
@@ -38,17 +38,19 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
     <form method="get" className="flex flex-wrap items-end gap-3">
       <label className="flex flex-col gap-1 text-base font-bold">
         <Trans>月</Trans>
-        <select name="month" defaultValue={shown} className="tap-target rounded-full border border-line bg-paper px-3 text-lg font-normal">
+        <MonthSelect name="month" defaultValue={shown} className="tap-target rounded-full border border-line bg-paper px-3 text-lg font-normal">
           {monthsBetween(firstMonth, thisMonth).map((m) => (
             <option key={m} value={m}>
               {`${monthLabel.format(new Date(`${m}-01T00:00:00Z`))}${m === thisMonth ? i18n._(msg`（集計中）`) : ""}`}
             </option>
           ))}
-        </select>
+        </MonthSelect>
       </label>
-      <button type="submit" className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper">
-        <Trans>表示する</Trans>
-      </button>
+      <noscript>
+        <button type="submit" className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper">
+          <Trans>表示する</Trans>
+        </button>
+      </noscript>
     </form>
   );
 

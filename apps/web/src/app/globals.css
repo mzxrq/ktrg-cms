@@ -1269,6 +1269,20 @@ body.map-expanded :is([data-tabbar], [data-menu-fab], [data-scroll-top], [data-i
     position: absolute;
     inset: 0 auto auto 0;
     width: 100%;
+    /* Plain white paper and light-mode colours whatever the screen shows (dark mode included): no ink spent on a page
+       tint or filled header rows. */
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-ink: #1f1b1a;
+    --color-muted: #4f4845;
+    --color-line: #8a7f7a;
+    --color-brand: #cc6256;
+    --color-accent: #8e2a21;
+    --color-moss: #14532d;
+    --color-ruri: #1e50a2;
+    --color-goal: #c2410c;
+    background: #ffffff;
+    color: var(--color-ink);
   }
 }
 
