@@ -56,6 +56,9 @@ import { mapOverviewRoutes } from "./map-overview/map-overview";
 import { publicSettingsRoutes, siteSettingsRoutes } from "./site-settings/site-settings";
 import { createDrizzleDashboardStore } from "./dashboard/dashboard-store";
 import { dashboardRoutes } from "./dashboard/dashboard";
+import { createGa4Client, ga4SettingsFrom } from "./reports/ga4";
+import { reportRoutes } from "./reports/report";
+import { createDrizzleReportStore } from "./reports/report-store";
 import { createDrizzleVisitStore } from "./visits/visit-store";
 import { visitRoutes } from "./visits/visits";
 import { createDrizzleSiteSettingsStore } from "./site-settings/site-settings-store";
@@ -110,6 +113,7 @@ function getServices(): Services {
         siteSettings: createDrizzleSiteSettingsStore(db),
         visits: createDrizzleVisitStore(db),
         dashboard: createDrizzleDashboardStore(db),
+        report: createDrizzleReportStore(db),
         auditList: createDrizzleAuditListStore(db),
         placeList: createDrizzlePlaceListStore(db),
         userList: createDrizzleUserListStore(db),
@@ -118,6 +122,7 @@ function getServices(): Services {
       audit: createDrizzleAuditWriter(db),
       mailer: createMailer(env),
       routing: createRoutingService({ apiKey: env.ORS_API_KEY }),
+      ga4: ((g) => (g ? createGa4Client(g) : undefined))(ga4SettingsFrom(env)),
       photoHosts: withWikimedia(photoHostsFor({ photoHosts: env.PHOTO_HOSTS, r2PublicUrl: env.R2_PUBLIC_URL, production: env.NODE_ENV === "production" })),
       publicRoutesTtlMs: env.NODE_ENV === "production" ? 10_000 : undefined,
       // Production requires the secret (parse-env); this dev fallback never ships.
@@ -229,6 +234,7 @@ export function createApp(
     .use(publicPlaceRoutes(() => getServices().places))
     .use(visitRoutes(getServices, opts))
     .use(dashboardRoutes(getServices, opts))
+    .use(reportRoutes(getServices, opts))
     .use(siteSettingsRoutes(getServices, opts))
     .use(publicSettingsRoutes(() => getServices().siteSettings))
     .use(listReadRoutes(auditLogList, getServices, opts))
@@ -256,5 +262,6 @@ export type App = typeof app;
 /** The `{ ok: false, error }` body of every failure, for the web app's error handling. */
 export type { ApiError, ErrorCode, ValidationIssue } from "./lib/api-errors";
 export type { HomeLayout, HomeSection } from "./site-settings/home-layout";
+export type { MonthlyReport } from "./reports/report";
 /** How the admin screens draw each list (GET /admin/lists). */
 export type { FieldUi, Label, ListMeta, Tone } from "./admin-lists/list-types";
