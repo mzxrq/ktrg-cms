@@ -11,8 +11,9 @@ import { axisTicks, countryName, niceMax, regionName } from "@/lib/admin/visits"
 import { ChartScrubber } from "./ChartScrubber";
 import { calendarWeeks, firstYearOf, monthDays, percent, periodIndex, periods, pivot, stackByDay, type Period } from "@/lib/admin/report";
 
-// The monthly report, laid out like the sample PDF the organisation gave us (2026-12-16): a cover, then one section per
-// printed page. Charts are plain SVG in the site's colour tokens; the browser's Print / Save as PDF makes the PDF.
+// The monthly report in its own formal layout (the user, 2026-12-16: the organisation's sample PDF set the contents, not the
+// look): a cover, a page of key figures, then numbered sections, one per printed page, with ruled tables and ※ notes.
+// Charts are plain SVG in the site's colour tokens; the browser's Print / Save as PDF makes the PDF.
 
 /** Who the report is for, on the cover, in its own official names (the user, 2026-12-16). */
 const ORGANISATION = { ja: "一般財団法人 奈良遺跡文化財保存活性化財団", en: "Nara Kofun & Heritage Foundation" };
@@ -21,22 +22,42 @@ const ORGANISATION = { ja: "一般財団法人 奈良遺跡文化財保存活性
 const reportFont = BIZ_UDPGothic({ weight: ["400", "700"], subsets: ["latin"], display: "swap", fallback: ["BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Meiryo", "sans-serif"] });
 
 const COLORS = ["var(--color-ruri)", "var(--color-goal)", "var(--color-moss)", "var(--color-brand)", "var(--color-accent)", "var(--color-muted)"];
-const cell = "border border-line px-2 py-1";
-const head = `${cell} bg-surface font-bold`;
+// Ruled tables as in printed reports: a heavy rule above and below the heading row and under the totals, light lines
+// between rows, no lines down.
+const cell = "border-b border-line/50 px-2 py-1.5";
+const head = "border-b-2 border-ink/70 px-2 py-1.5 text-left font-bold";
+const footCell = "border-y-2 border-ink/70 px-2 py-1.5 font-bold";
+// The calendar keeps its grid: a day is a box.
+const box = "border border-line/60 px-1.5 py-1";
 
-function Section({ title, notes, children }: { title: string; notes?: string[]; children: ReactNode }) {
+/** A numbered section: its own page on paper, ※ notes at its foot. `no` null: an unnumbered one (the key figures). */
+function Section({ no, title, notes, children }: { no: number | null; title: string; notes?: string[]; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 print:break-before-page">
-      <h2 className="border-l-4 border-brand pl-3 text-2xl font-bold">{title}</h2>
+    <section className="flex flex-col gap-5 print:break-before-page">
+      <header className="flex items-baseline gap-4 border-b border-ink/40 pb-2">
+        {no === null ? null : <span className="text-2xl font-bold tabular-nums text-accent">{String(no).padStart(2, "0")}</span>}
+        <h2 className="text-2xl font-bold tracking-wide">{title}</h2>
+      </header>
       {children}
       {notes?.length ? (
-        <div className="rounded-lg border border-line/50 bg-surface px-4 py-3 text-center text-base text-muted">
+        <div className="flex flex-col gap-0.5 border-t border-line/60 pt-2 text-sm text-muted print:break-inside-avoid">
           {notes.map((n) => (
-            <p key={n}>* {n}</p>
+            <p key={n}>※ {n}</p>
           ))}
         </div>
       ) : null}
     </section>
+  );
+}
+
+/** One headline number of the key-figures page. */
+function Figure({ label, value, note }: { label: string; value: string; note?: string }) {
+  return (
+    <div className="flex flex-col gap-1 border-l-4 border-brand/70 py-1 pl-4">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="text-3xl font-bold tabular-nums leading-none">{value}</p>
+      {note ? <p className="text-sm text-muted">{note}</p> : null}
+    </div>
   );
 }
 
@@ -198,7 +219,7 @@ function DayCalendar({ month, values, until, label }: { month: string; values: M
       <thead>
         <tr>
           {names.map((n) => (
-            <th key={n} scope="col" className={head}>
+            <th key={n} scope="col" className={`${box} bg-surface text-center font-bold`}>
               {n}
             </th>
           ))}
@@ -208,7 +229,7 @@ function DayCalendar({ month, values, until, label }: { month: string; values: M
         {calendarWeeks(month).map((week, i) => (
           <tr key={i}>
             {week.map((d, j) => (
-              <td key={j} className={`${cell} h-12 align-top`}>
+              <td key={j} className={`${box} h-12 align-top`}>
                 {d ? (
                   <div className="flex flex-col">
                     <span className="text-xs text-muted">{Number(d.slice(8, 10))}</span>
@@ -228,11 +249,11 @@ function DayCalendar({ month, values, until, label }: { month: string; values: M
 function Table({ headers, rows, foot, numeric = [], small = false }: { headers: string[]; rows: ReactNode[][]; foot?: ReactNode[]; numeric?: number[]; small?: boolean }) {
   return (
     <div className="overflow-x-auto">
-      <table className={`w-full border-collapse ${small ? "text-sm" : "text-base"}`}>
+      <table className={`w-full border-collapse border-t-2 border-ink/70 ${small ? "text-sm" : "text-base"}`}>
         <thead>
           <tr>
-            {headers.map((h) => (
-              <th key={h} scope="col" className={`${head} whitespace-nowrap`}>
+            {headers.map((h, i) => (
+              <th key={h} scope="col" className={`${head} whitespace-nowrap ${numeric.includes(i) ? "text-right" : ""}`}>
                 {h}
               </th>
             ))}
@@ -253,7 +274,7 @@ function Table({ headers, rows, foot, numeric = [], small = false }: { headers: 
           <tfoot>
             <tr>
               {foot.map((c, j) => (
-                <td key={j} className={`${head} ${numeric.includes(j) ? "whitespace-nowrap text-right tabular-nums" : ""}`}>
+                <td key={j} className={`${footCell} ${numeric.includes(j) ? "whitespace-nowrap text-right tabular-nums" : ""}`}>
                   {c}
                 </td>
               ))}
@@ -311,7 +332,7 @@ function MonthlyReport({ report }: { report: Report }) {
   // This month so far: the charts stop at the day the report was made, not at the empty end of the month.
   const inProgress = report.madeOn.startsWith(report.month);
   const days = monthDays(report.month).filter((d) => d <= report.madeOn);
-  const madeOnText = new Intl.DateTimeFormat(i18n.locale, { month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${report.madeOn}T00:00:00Z`));
+  const longDate = new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const monthName = (m: number) => new Intl.DateTimeFormat(i18n.locale, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(year, m - 1, 1)));
   const periodName = (p: Period) => (p.kind === "before" ? t`${p.year}年まで` : p.kind === "quarter" ? `${p.year} Q${p.q}` : monthName(p.m));
   const noAnswer = t`未回答`;
@@ -336,12 +357,12 @@ function MonthlyReport({ report }: { report: Report }) {
   // knows. One source per number, every month.
   const own = report.own;
   const ownNote = t`ページビューは、サイト独自の集計です。同意の有無にかかわらず、すべての閲覧を数えています（人数ではなく、ページが開かれた回数です）。`;
-  const sub = "text-lg font-bold";
+  const viewTotal = own.daily.reduce((a, v) => a + v.views, 0);
 
   const ga4Missing =
     g.status === "ok" ? null : (
       <p role="status" className="rounded-lg border border-line bg-surface px-4 py-3 text-lg">
-        {g.status === "off" ? t`GA4が接続されていないため、アクセスの集計はありません。` : t`GA4から読み込めませんでした。時間をおいてもう一度開いてください。`}
+        {g.status === "off" ? t`GA4が接続されていないため、この欄はありません。` : t`GA4から読み込めませんでした。時間をおいてもう一度開いてください。`}
       </p>
     );
 
@@ -359,24 +380,51 @@ function MonthlyReport({ report }: { report: Report }) {
   const signupCells = columns.map((_, i) => report.signups.filter((s) => periodIndex(s.month, columns) === i).reduce((a, s) => a + s.users, 0));
 
   return (
-    <article data-report className={`flex flex-col gap-12 print:gap-0 ${reportFont.className}`}>
+    // On screen a sheet of paper, so the preview looks like the print.
+    <article data-report className={`flex flex-col gap-16 rounded-sm bg-paper p-6 shadow-sm ring-1 ring-line sm:p-12 print:gap-0 print:rounded-none print:p-0 print:shadow-none print:ring-0 ${reportFont.className}`}>
       {/* The cover: its own page on paper. */}
-      <header className="flex flex-col items-center gap-10 py-16 text-center print:h-[90vh] print:justify-center">
-        <div className="flex flex-col gap-5 border-2 border-goal px-16 py-10 text-2xl">
-          <p>{t`葛城修験`}</p>
-          <p>{t`ユーザー利用統計レポート`}</p>
-          <p>{new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, monthNumber - 1, 1)))}</p>
-          {inProgress ? <p className="text-lg">{t`${madeOnText}まで（集計中）`}</p> : null}
+      <header className="flex min-h-[36rem] flex-col justify-between gap-12 border-t-8 border-brand pt-12 print:h-[92vh]">
+        <div className="flex flex-col gap-5">
+          <p className="text-lg tracking-[0.3em] text-muted">{t`葛城修験`}</p>
+          <h1 className="text-4xl font-bold leading-tight">{t`ユーザー利用統計レポート`}</h1>
+          <p className="text-2xl">
+            {new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, monthNumber - 1, 1)))}
+            {inProgress ? <span className="ml-3 text-lg text-muted">{t`（集計中）`}</span> : null}
+          </p>
         </div>
-        <p className="text-base">{report.madeOn.replaceAll("-", "/")}</p>
-        <p className="text-base">{i18n.locale === "en" ? ORGANISATION.en : ORGANISATION.ja}</p>
+        <div className="flex flex-col gap-10">
+          <dl className="grid w-fit grid-cols-[auto_1fr] gap-x-10 gap-y-2 border-t border-ink/40 pt-6 text-lg">
+            <dt className="text-muted">{t`対象期間`}</dt>
+            <dd>{longDate.formatRange(new Date(`${days[0]}T00:00:00Z`), new Date(`${days.at(-1) ?? days[0]}T00:00:00Z`))}</dd>
+            <dt className="text-muted">{t`作成日`}</dt>
+            <dd>{longDate.format(new Date(`${report.madeOn}T00:00:00Z`))}</dd>
+          </dl>
+          <p className="border-t border-ink/40 pt-4 text-right text-lg font-bold">{i18n.locale === "en" ? ORGANISATION.en : ORGANISATION.ja}</p>
+        </div>
       </header>
 
-      <Section title={t`ユーザーアクセス解析`} notes={[ownNote, consent]}>
-        <h3 className={sub}>{t`日別のページビュー`}</h3>
+      <Section no={null} title={t`概要`} notes={[ownNote, consent]}>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3">
+          <Figure label={t`ページビュー`} value={viewTotal.toLocaleString()} note={t`サイト独自の集計`} />
+          <Figure label={t`1日あたりのページビュー`} value={Math.round(viewTotal / Math.max(1, days.length)).toLocaleString()} note={t`${days.length}日間`} />
+          <Figure label={t`新規登録ユーザー`} value={(report.signups.find((x) => x.month === report.month)?.users ?? 0).toLocaleString()} note={t`アカウントを作成した参加者`} />
+          <Figure label={t`スタンプ獲得数`} value={report.stamps.filter((x) => x.month === report.month).reduce((a, x) => a + x.stamps, 0).toLocaleString()} />
+          {g.status === "ok" ? (
+            <>
+              <Figure label={t`新規ユーザー`} value={g.visitors.reduce((a, v) => a + v.new, 0).toLocaleString()} note="GA4" />
+              <Figure label={t`再訪問ユーザー`} value={g.visitors.reduce((a, v) => a + v.returning, 0).toLocaleString()} note="GA4" />
+            </>
+          ) : null}
+        </div>
+      </Section>
+
+      {/* One source per page: a chart, the calendar and two notes would run onto a second sheet. */}
+      <Section no={1} title={t`日別のページビュー`} notes={[ownNote]}>
         <LineChart days={days} label={t`日別のページビュー`} series={[{ label: t`ページビュー`, color: COLORS[0]!, values: days.map((d) => own.daily.find((v) => v.day === d)?.views ?? 0) }]} />
         <DayCalendar month={report.month} values={new Map(own.daily.map((v) => [v.day, v.views]))} until={report.madeOn} label={t`日別のページビュー`} />
-        <h3 className={sub}>{t`日別の新規ユーザーと再訪問ユーザー（GA4）`}</h3>
+      </Section>
+
+      <Section no={2} title={t`日別の新規ユーザーと再訪問ユーザー（GA4）`} notes={g.status === "ok" ? [consent] : undefined}>
         {g.status === "ok" ? (
           <LineChart
             days={days}
@@ -392,17 +440,18 @@ function MonthlyReport({ report }: { report: Report }) {
       {(["devices", "browsers"] as const).map((part) => {
         const title = part === "devices" ? t`デバイス別アクセス数` : t`ブラウザ別アクセス数`;
         const note = part === "devices" ? t`本グラフは各ページのアクセスをデバイス別にグラフ化して表示しているものです。` : t`本グラフは各ページのアクセスをブラウザ別にグラフ化して表示しているものです。`;
-        if (g.status !== "ok") return <Section key={part} title={title}>{ga4Missing}</Section>;
+        const no = part === "devices" ? 3 : 4;
+        if (g.status !== "ok") return <Section key={part} no={no} title={title}>{ga4Missing}</Section>;
         const s = stacks(g[part], (k) => (part === "devices" ? k.toUpperCase() : k));
         return (
-          <Section key={part} title={title} notes={[note, consent]}>
+          <Section key={part} no={no} title={title} notes={[note, consent]}>
             <StackedBars days={days} keys={s.keys} byDay={s.byDay} label={title} />
             <Pie slices={s.keys} label={title} />
           </Section>
         );
       })}
 
-      <Section title={t`地域・OS別アクセス解析レポート`} notes={[t`地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（GA4）です。`, consent]}>
+      <Section no={5} title={t`地域・OS別アクセス解析レポート`} notes={[t`地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（GA4）です。`, consent]}>
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-2">
             <Table
@@ -435,7 +484,7 @@ function MonthlyReport({ report }: { report: Report }) {
         </div>
       </Section>
 
-      <Section title={t`場所のページビュー`} notes={[t`場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。`, ownNote]}>
+      <Section no={6} title={t`場所のページビュー`} notes={[t`場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。`, ownNote]}>
         {(() => {
           const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: nameOf(p), month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
           return (
@@ -450,7 +499,7 @@ function MonthlyReport({ report }: { report: Report }) {
         })()}
       </Section>
 
-      <Section title={t`登録ユーザー数`} notes={[t`登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。`]}>
+      <Section no={7} title={t`登録ユーザー数`} notes={[t`登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。`]}>
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
             <Table headers={[t`年齢層`, t`人数`, t`割合 (%)`]} numeric={[1, 2]} rows={ages.map((a) => [a.key ? (ageNames[a.key as keyof typeof ageNames] ?? a.key) : noAnswer, a.users.toLocaleString(), percent(a.users, userTotal)])} />
@@ -464,7 +513,7 @@ function MonthlyReport({ report }: { report: Report }) {
         </div>
       </Section>
 
-      <Section title={t`場所別スタンプ獲得数`} notes={[t`スタンプ獲得数は、登録ユーザーが場所でスタンプを押した数です（取り消したものは除きます）。`]}>
+      <Section no={8} title={t`場所別スタンプ獲得数`} notes={[t`スタンプ獲得数は、登録ユーザーが場所でスタンプを押した数です（取り消したものは除きます）。`]}>
         <Table
           headers={[t`場所`, ...columns.map(periodName), t`計`]}
           numeric={Array.from({ length: columns.length + 1 }, (_, i) => i + 1)}
