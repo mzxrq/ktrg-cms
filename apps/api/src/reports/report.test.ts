@@ -9,7 +9,7 @@ import type { AuthUser } from "../auth/user";
 import { apiBase } from "../lib/api-errors";
 import { createGa4Client, Ga4Error, ga4SettingsFrom, type Ga4Client } from "./ga4";
 import { createMemoryVisitStore } from "../visits/visits";
-import { createMemoryReportStore, createReportService, fromGa4, ga4Requests, placeViews, reportRoutes } from "./report";
+import { createMemoryReportStore, createReportService, fromGa4, fromGa4Range, ga4Requests, placeViews, reportRoutes } from "./report";
 
 const now = () => new Date("2026-12-16T03:00:00Z");
 const SPOT = "0e5f8a3c-1111-4111-8111-111111111111";
@@ -184,6 +184,34 @@ describe("our own counts: views, regions and places, every month", () => {
   });
 });
 
+describe("アクセス解析's range detail", () => {
+  test("GA4 totals for the range: who came back and on what, most first", () => {
+    const r = fromGa4Range([[["new", "8"], ["returning", "3"], ["(not set)", "1"]], [["mobile", "4"], ["desktop", "20"]], [["Firefox", "18"]], [["Linux", "4"]]]);
+    expect(r).toEqual({ newUsers: 8, returningUsers: 3, devices: [{ key: "desktop", n: 20 }, { key: "mobile", n: 4 }], browsers: [{ key: "Firefox", n: 18 }], os: [{ key: "Linux", n: 4 }] });
+  });
+
+  test("our place views over the range, summed across months, most first; GA4 asked for exactly those days", async () => {
+    const OTHER = "0e5f8a3c-2222-4222-8222-222222222222";
+    const asked: string[] = [];
+    const ga4: Ga4Client = { run: async (requests) => (asked.push(`${requests[0]!.startDate}..${requests[0]!.endDate}`), [[], [], [], []]) };
+    const store = createMemoryReportStore({
+      spotNames: [{ id: SPOT, name: "葛城一言主神社", nameEn: null }, { id: OTHER, name: "犬鳴山", nameEn: "Inunakisan" }],
+      placePageViews: [
+        { month: "2026-11", path: `/spots/${SPOT}`, views: 5 },
+        { month: "2026-12", path: `/spots/${SPOT}`, views: 4 },
+        { month: "2026-12", path: `/spots/${OTHER}`, views: 20 },
+      ],
+    });
+    const r = await createReportService({ store, ga4, now }).range("2026-11-20", "2026-12-16");
+    expect(asked).toEqual(["2026-11-20..2026-12-16"]);
+    expect(r.ga4.status).toBe("ok");
+    expect(r.places).toEqual([
+      { spotId: OTHER, name: "犬鳴山", nameEn: "Inunakisan", views: 20 },
+      { spotId: SPOT, name: "葛城一言主神社", nameEn: null, views: 9 },
+    ]);
+  });
+});
+
 describe("the route", () => {
   const user = (role: AuthUser["role"], n: number): AuthUser => ({ id: `${n}${n}${n}${n}${n}${n}${n}${n}-1111-4111-8111-111111111111`, email: `${role}@example.com`, role, locale: "ja" });
   const people = { admin: user("admin", 1), editor: user("editor", 2), participant: user("participant", 3) };
@@ -206,6 +234,19 @@ describe("the route", () => {
     expect((await call("admin", "/admin/report?month=2026-12")).body).toMatchObject({ ok: true, month: "2026-12", ga4: { status: "off" } });
     for (const who of ["editor", "participant"] as const) expect((await call(who, "/admin/report?month=2026-12")).status).toBe(403);
     expect((await call(null, "/admin/report?month=2026-12")).status).toBe(401);
+  });
+
+  test("the range detail: editors and admins read it (as they read visits), participants get 403, no session 401", async () => {
+    const call = await setup();
+    const path = "/admin/report/range?from=2026-12-01&to=2026-12-16";
+    for (const who of ["admin", "editor"] as const) expect((await call(who, path)).body).toMatchObject({ ok: true, from: "2026-12-01", to: "2026-12-16", ga4: { status: "off" } });
+    expect((await call("participant", path)).status).toBe(403);
+    expect((await call(null, path)).status).toBe(401);
+  });
+
+  test("the range must be two days in order, at most a year apart", async () => {
+    const call = await setup();
+    for (const q of ["from=2026-12-16&to=2026-12-01", "from=2024-01-01&to=2026-12-01", "from=x&to=2026-12-01", "to=2026-12-01"]) expect((await call("admin", `/admin/report/range?${q}`)).status).toBe(422);
   });
 
   test("the month must be YYYY-MM", async () => {
