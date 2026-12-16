@@ -86,7 +86,8 @@ const ja: Policy = {
     {
       heading: "Cookieなどの保存",
       paragraphs: [
-        "ログイン状態の維持や、言語・表示設定、オフライン時の一時データを保持するため、Cookieやブラウザの保存領域を使用します。広告配信や行動追跡を目的としたCookieは使用しません。",
+        "ログイン状態の維持や、言語・表示設定、オフライン時の一時データを保持するため、Cookieやブラウザの保存領域を使用します。広告配信を目的としたCookieは使用しません。",
+        "同意いただいた場合のみ、Googleアナリティクスによるアクセス解析用のCookieを使用します（下記「外部サービス」）。同意はこのページ下部または表示設定でいつでも取り消せます。",
       ],
     },
     {
@@ -96,6 +97,7 @@ const ja: Policy = {
         { term: "動画", text: "動画は再生ボタンを押したときにのみYouTubeから読み込みます。" },
         { term: "ナビ機能", text: "コースから外れている間の迂回ルート表示のため、現在地をOpenRouteServiceへ送信します。位置情報は保存しません。" },
         { term: "利用状況の集計", text: "ホスティング事業者（Vercel）の集計機能と、上記の「アクセス地域の集計」により、ページ閲覧数などを個人を特定できない形で集計します。いずれもCookieは使用しません。" },
+        { term: "Googleアナリティクス", text: "同意いただいた場合のみ、Google LLC（米国）のGoogleアナリティクスとGoogleタグマネージャーを使用し、閲覧したページ、参照元、端末・ブラウザの種類、おおよその地域などをCookieを通じて同社へ送信します。位置情報、メールアドレス、スタンプ履歴は送信しません。ログイン、アカウント、設定などのページでは使用しません。ブラウザでGlobal Privacy Controlを有効にしている場合は使用しません。" },
         { term: "メール送信", text: "ログイン用の認証コードはメール配信事業者を通じて送信します。事業者名は公開までに記載します。" },
       ],
     },
@@ -191,7 +193,8 @@ const en: Policy = {
     {
       heading: "Cookies and local storage",
       paragraphs: [
-        "We use cookies and local browser storage to keep you logged in, remember your language and display settings, and hold offline data temporarily. We do not use advertising or cross-site tracking cookies.",
+        "We use cookies and local browser storage to keep you logged in, remember your language and display settings, and hold offline data temporarily. We do not use advertising cookies.",
+        "Only if you agree, we use cookies for Google Analytics (see Third-party services). You can withdraw at any time at the bottom of this page or in Display settings.",
       ],
     },
     {
@@ -204,6 +207,7 @@ const en: Policy = {
         { term: "Videos", text: "Videos are loaded from YouTube only when you press play." },
         { term: "Navigation", text: "While you are off-course during navigation, your location is sent to OpenRouteService to calculate a detour route. Your location is not stored." },
         { term: "Usage analytics", text: "Our hosting provider's analytics (Vercel) and the regional access counts described above tally page views anonymously. Neither uses cookies." },
+        { term: "Google Analytics", text: "Only if you agree, we use Google Analytics and Google Tag Manager by Google LLC (USA), which send the pages you view, the referring page, your device and browser type and your approximate region to Google through cookies. Your location, email address and stamps are never sent. They are not used on sign-in, account or settings pages, nor when your browser has Global Privacy Control on." },
         {
           term: "Email delivery",
           text: "Login verification codes are sent through an email delivery provider. The provider's name will be added here before launch.",

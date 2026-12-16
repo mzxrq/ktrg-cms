@@ -8,6 +8,7 @@ import { isInAppBrowser } from "@/lib/browser-check";
 import { listenForInstallOffer } from "@/lib/install-offer";
 import { installNudgeShows } from "@/lib/landing-story";
 import { usePresence } from "@/lib/motion";
+import { consentPending } from "@/lib/analytics-consent";
 
 // Cookies, not storage: a visit counter (a year), a marker for "this visit was counted" (the session) and the day the bar
 // was dismissed. Nothing here identifies anyone.
@@ -67,8 +68,9 @@ export function InstallNudge() {
           dismissedDaysAgo: dismissedAt > 0 ? (Date.now() - dismissedAt) / DAY_MS : null,
           dialogOpen: document.querySelector("dialog[open]") !== null,
           inputFocused: typing,
-          // A stop page has the "Stamp here" button, the outbox says how many stamps wait, the navigation toast guides a walk.
-          blocked: /^\/spots\//.test(pathname) || document.querySelector("[data-stamp-outbox]") !== null || parseFloat(document.documentElement.style.getPropertyValue("--nav-toast")) > 0,
+          // A stop page has the "Stamp here" button, the outbox says how many stamps wait, the navigation toast guides a walk;
+          // the analytics question sits in the same place until it is answered.
+          blocked: consentPending() || /^\/spots\//.test(pathname) || document.querySelector("[data-stamp-outbox]") !== null || parseFloat(document.documentElement.style.getPropertyValue("--nav-toast")) > 0,
         }),
       );
     };

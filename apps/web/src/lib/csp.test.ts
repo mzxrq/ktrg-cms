@@ -39,4 +39,11 @@ describe("buildCsp", () => {
     expect(prod).not.toContain("localhost");
     expect(prod).toContain("frame-ancestors 'none'");
   });
+
+  test("Google Tag Manager's hosts only when NEXT_PUBLIC_GTM_ID is set", () => {
+    expect(buildCsp({ isProd: true })).not.toContain("google");
+    const c = buildCsp({ isProd: true, googleTag: true });
+    expect(c.split("; ").find((d) => d.startsWith("script-src "))).toContain("https://www.googletagmanager.com");
+    expect(connect(c)).toContain("https://*.google-analytics.com");
+  });
 });
