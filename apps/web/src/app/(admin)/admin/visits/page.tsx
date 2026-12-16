@@ -37,7 +37,9 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
   const data = status === 200 && body?.ok ? body : null;
   const unknown = i18n._(msg`不明`);
   const country = (c: string) => countryName(c, i18n.locale) || unknown;
-  const region = (c: string, r: string) => regionName(c, r) || unknown;
+  const region = (c: string, r: string) => regionName(c, r, i18n.locale) || unknown;
+  const named = (name: string, where: string) => i18n._(msg`${name}（${where}）`);
+  const date = (day: string) => new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
 
   const unit = (n: number) => i18n._(msg`${n.toLocaleString()}回`);
   // Quick ranges end on the day the page shows (today unless a range was asked for).
@@ -91,17 +93,17 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
       ) : (
         <>
           <p className="text-lg text-muted">
-            {data.from} – {data.to}
+            {date(data.from)} – {date(data.to)}
           </p>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Kpi label={i18n._(msg`合計`)} value={data.total.toLocaleString()} note={i18n._(msg`回`)} />
             <Kpi label={i18n._(msg`1日あたり`)} value={Math.round(data.total / Math.max(1, days.length)).toLocaleString()} note={i18n._(msg`回`)} />
-            <Kpi label={i18n._(msg`いちばん多い日`)} value={peak.views.toLocaleString()} note={peak.day} />
+            <Kpi label={i18n._(msg`いちばん多い日`)} value={peak.views.toLocaleString()} note={peak.day ? date(peak.day) : ""} />
             <Kpi label={i18n._(msg`日本から`)} value={`${sharePercent(japan, data.total)}%`} note={unit(japan)} />
           </div>
 
           <Block title={i18n._(msg`日ごとのアクセス`)}>
-            <DailyChart days={days} label={i18n._(msg`日ごとのアクセス`)} />
+            <DailyChart days={days} label={i18n._(msg`日ごとのアクセス`)} locale={i18n.locale} unit={unit} dayBefore={i18n._(msg`前日比`)} />
           </Block>
 
           <div className="grid gap-6 lg:grid-cols-2">
@@ -112,10 +114,10 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
               <RankedRows rows={data.topPages.map((r) => ({ key: r.path, label: shortPath(r.path), views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
             </Block>
             <Block title={i18n._(msg`地域（日本は都道府県）`)}>
-              <RankedRows rows={data.byRegion.slice(0, 30).map((r) => ({ key: `${r.country}/${r.region}`, label: `${country(r.country)} ${region(r.country, r.region)}`, views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
+              <RankedRows rows={data.byRegion.slice(0, 30).map((r) => ({ key: `${r.country}/${r.region}`, label: named(region(r.country, r.region), country(r.country)), views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
             </Block>
             <Block title={i18n._(msg`市・町`)} note={i18n._(msg`${data.minCityViews}回に満たない市・町は、名前を出さず合計だけにしています（${data.hiddenCityViews}回）。`)}>
-              <RankedRows rows={data.byCity.slice(0, 50).map((r) => ({ key: `${r.country}/${r.region}/${r.city}`, label: `${r.city}（${region(r.country, r.region)}）`, views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
+              <RankedRows rows={data.byCity.slice(0, 50).map((r) => ({ key: `${r.country}/${r.region}/${r.city}`, label: named(r.city, region(r.country, r.region)), views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
             </Block>
           </div>
         </>

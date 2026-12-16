@@ -61,14 +61,14 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       ) : (
         <>
           <p className="text-base text-muted">
-            {data.range.from} 〜 {data.range.to}
+            {data.range.from} – {data.range.to}
           </p>
           {/* A bento grid: one gap, one radius, solid tiles. The source order is the reading order. */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <DashboardTile title={i18n._(msg`アクセス`)} className="lg:col-span-2" total={data.visits.total} goal={data.goals.visits} added={data.visits.inRange} addedLabel={added} daily={data.visits.daily}>
               {data.visits.topRegion ? (
                 <p className="text-base">
-                  <Trans>いちばん多い地域</Trans>: <span className="font-bold">{regionName(data.visits.topRegion.country, data.visits.topRegion.region)}（{countryName(data.visits.topRegion.country, i18n.locale)}）</span>
+                  <Trans>いちばん多い地域</Trans>: <span className="font-bold">{i18n._(msg`${regionName(data.visits.topRegion.country, data.visits.topRegion.region, i18n.locale)}（${countryName(data.visits.topRegion.country, i18n.locale)}）`)}</span>
                 </p>
               ) : null}
               <Link href="/admin/visits" className="tap-target inline-flex w-fit items-center text-base font-bold text-accent underline underline-offset-4">
