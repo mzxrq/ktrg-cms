@@ -13,8 +13,8 @@ import { firstYearOf, monthDays, percent, periodIndex, periods, pivot, stackByDa
 // The monthly report, laid out like the sample PDF the organisation gave us (2026-12-16): a cover, then one section per
 // printed page. Charts are plain SVG in the site's colour tokens; the browser's Print / Save as PDF makes the PDF.
 
-/** Who the report is for, on the cover (the user, 2026-12-16). */
-const ORGANISATION = "一般財団法人 奈良遺跡文化財保存活性化財団";
+/** Who the report is for, on the cover, in its own official names (the user, 2026-12-16). */
+const ORGANISATION = { ja: "一般財団法人 奈良遺跡文化財保存活性化財団", en: "Nara Kofun & Heritage Foundation" };
 const COLORS = ["var(--color-ruri)", "var(--color-goal)", "var(--color-moss)", "var(--color-brand)", "var(--color-accent)", "var(--color-muted)"];
 const cell = "border border-line px-2 py-1";
 const head = `${cell} bg-surface font-bold`;
@@ -322,7 +322,7 @@ function MonthlyReport({ report }: { report: Report }) {
           <p>{new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, monthNumber - 1, 1)))}</p>
         </div>
         <p className="text-base">{report.madeOn.replaceAll("-", "/")}</p>
-        <p className="text-base">{ORGANISATION}</p>
+        <p className="text-base">{i18n.locale === "en" ? ORGANISATION.en : ORGANISATION.ja}</p>
       </header>
 
       <Section title={t`ユーザーアクセス解析`} notes={[own ? ownNote : consent]}>
