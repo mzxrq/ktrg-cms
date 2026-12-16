@@ -1,6 +1,6 @@
-import { and, count, eq, isNull, sql } from "drizzle-orm";
+import { and, between, count, eq, isNull, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
-import { spotTranslations, spots, stamps, users } from "../db/schema";
+import { spotTranslations, spots, stamps, users, visitCounts } from "../db/schema";
 import { SITE } from "../lib/site";
 import type { ReportStore } from "./report";
 
@@ -22,5 +22,12 @@ export function createDrizzleReportStore(db: Db): ReportStore {
         .where(isNull(stamps.revokedAt))
         .groupBy(sql`1, 2, 3`),
     spotNames: () => db.select({ id: spots.id, name: spotTranslations.name }).from(spots).leftJoin(spotTranslations, jaName),
+    // visit_counts.day is already the Japan date. starts_with() takes the prefix as a value, never as a pattern.
+    placePageViews: (from, to) =>
+      db
+        .select({ month: sql<string>`to_char(${visitCounts.day}, 'YYYY-MM')`, path: visitCounts.path, views: sql<number>`sum(${visitCounts.views})::int` })
+        .from(visitCounts)
+        .where(and(between(visitCounts.day, from, to), sql`starts_with(${visitCounts.path}, '/spots/')`))
+        .groupBy(sql`1, 2`),
   };
 }

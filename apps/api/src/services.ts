@@ -183,7 +183,7 @@ export function createServices(deps: ServiceDeps): Services {
     siteSettings: settings,
     visits,
     dashboard: createDashboardService({ store: stores.dashboard, visits, settings, now }),
-    report: createReportService({ store: stores.report ?? createMemoryReportStore(), ga4: deps.ga4, now }),
+    report: createReportService({ store: stores.report ?? createMemoryReportStore(), ga4: deps.ga4, visits: stores.visits, now }),
     auditList: createListReader({ store: stores.auditList }),
     placeList: createListReader({ store: stores.placeList }),
     userList: createUserListService({ store: stores.userList, mailer, now }),

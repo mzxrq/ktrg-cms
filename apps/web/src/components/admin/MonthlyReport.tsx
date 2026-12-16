@@ -278,6 +278,15 @@ export function MonthlyReport({ report }: { report: Report }) {
   const rest = t`その他`;
   const consent = t`アクセス数は、アクセス解析に同意した方のみの集計です。`;
   const g = report.ga4;
+  // A month GA4 has nothing for (off, or before it was set up): our own counts stand in where they can.
+  const own = report.own?.months.includes(report.month) ? report.own : null;
+  const monthList = (months: string[]) => months.map((m) => monthName(Number(m.slice(5, 7)))).join("、");
+  const ownNote = t`GA4のデータがない月は、サイト独自の集計です。同意の有無にかかわらず、すべての閲覧を数えています（人数ではなく、ページが開かれた回数です）。`;
+  const noDetail = (
+    <p role="status" className="rounded-lg border border-line bg-surface px-4 py-3 text-lg">
+      {t`この月はGA4のデータがありません。デバイス・ブラウザ・OS・新規ユーザーとリピーターは、サイト独自の集計にはありません。`}
+    </p>
+  );
 
   const ga4Missing =
     g.status === "ok" ? null : (
@@ -312,8 +321,10 @@ export function MonthlyReport({ report }: { report: Report }) {
         <p className="text-base">{ORGANISATION}</p>
       </header>
 
-      <Section title={t`ユーザーアクセス解析`} notes={[consent]}>
-        {g.status === "ok" ? (
+      <Section title={t`ユーザーアクセス解析`} notes={[own ? ownNote : consent]}>
+        {own ? (
+          <LineChart days={days} label={t`日別のページビュー`} series={[{ label: t`ページビュー`, color: COLORS[0]!, values: days.map((d) => own.daily.find((v) => v.day === d)?.views ?? 0) }]} />
+        ) : g.status === "ok" ? (
           <LineChart
             days={days}
             label={t`日別の新規ユーザーとリピーター`}
@@ -328,6 +339,7 @@ export function MonthlyReport({ report }: { report: Report }) {
       {(["devices", "browsers"] as const).map((part) => {
         const title = part === "devices" ? t`デバイス別アクセス数` : t`ブラウザ別アクセス数`;
         const note = part === "devices" ? t`本グラフは各ページのアクセスをデバイス別にグラフ化して表示しているものです。` : t`本グラフは各ページのアクセスをブラウザ別にグラフ化して表示しているものです。`;
+        if (own) return <Section key={part} title={title}>{noDetail}</Section>;
         if (g.status !== "ok") return <Section key={part} title={title}>{ga4Missing}</Section>;
         const s = stacks(g[part], (k) => (part === "devices" ? k.toUpperCase() : k));
         return (
@@ -339,7 +351,20 @@ export function MonthlyReport({ report }: { report: Report }) {
       })}
 
       <Section title={t`地域・OS別アクセス解析レポート`} notes={[t`本集計は地域・都道府県・市区町村およびOS別のアクセスユーザー数（新規ユーザー・既存ユーザー）を集計したものです。`, consent]}>
-        {g.status === "ok" ? (
+        {own ? (
+          <div className="flex flex-col gap-4">
+            <Table
+              headers={[t`国・都道府県・市区町村`, t`ページビュー`, t`割合 (%)`]}
+              numeric={[1, 2]}
+              rows={own.regions.map((r) => {
+                const total = own.regions.reduce((a, x) => a + x.views, 0) + own.hiddenCityViews;
+                return [[countryName(r.country, i18n.locale) || "(not set)", r.region || "(not set)", r.city || "(not set)"].join(" / "), r.views.toLocaleString(), percent(r.views, total)];
+              })}
+            />
+            <p className="text-base text-muted">{t`${own.minCityViews}回に満たない市・町は、名前を出さず合計だけにしています（${own.hiddenCityViews}回）。`}</p>
+            {noDetail}
+          </div>
+        ) : g.status === "ok" ? (
           <div className="grid gap-6 lg:grid-cols-2">
             <Table
               headers={[t`国・都道府県・市区町村`, t`人数`, t`割合 (%)`]}
@@ -366,10 +391,17 @@ export function MonthlyReport({ report }: { report: Report }) {
         ) : ga4Missing}
       </Section>
 
-      <Section title={t`場所のページビュー`} notes={[t`場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。`, consent]}>
-        {g.status === "ok"
+      <Section
+        title={t`場所のページビュー`}
+        notes={[
+          t`場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。`,
+          ...(g.status === "ok" ? [consent] : []),
+          ...(report.own ? [t`${monthList(report.own.months)}は、サイト独自の集計です（同意の有無にかかわらず、すべての閲覧）。`] : []),
+        ]}
+      >
+        {g.status === "ok" || report.own
           ? (() => {
-              const v = pivot(g.placeViews.map((p) => ({ id: p.spotId, name: p.name, month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
+              const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: p.name, month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
               return (
                 <Table
                   headers={[t`場所`, ...Array.from({ length: 12 }, (_, i) => monthName(i + 1)), t`計`]}

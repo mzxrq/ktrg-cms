@@ -8,6 +8,7 @@ import { createSessionService } from "../auth/session-service";
 import type { AuthUser } from "../auth/user";
 import { apiBase } from "../lib/api-errors";
 import { createGa4Client, Ga4Error, ga4SettingsFrom, type Ga4Client } from "./ga4";
+import { createMemoryVisitStore } from "../visits/visits";
 import { createMemoryReportStore, createReportService, fromGa4, ga4Requests, reportRoutes } from "./report";
 
 const now = () => new Date("2026-12-16T03:00:00Z");
@@ -119,6 +120,55 @@ describe("the report", () => {
     expect(failed.ga4).toEqual({ status: "error" });
     expect(failed.signups).toHaveLength(2);
     expect(lines).toEqual(["[report] GA4 not read: report 403"]);
+  });
+});
+
+describe("our own counts for months GA4 has nothing for", () => {
+  const OTHER = "0e5f8a3c-2222-4222-8222-222222222222";
+  async function visits() {
+    const v = createMemoryVisitStore();
+    for (let i = 0; i < 6; i++) await v.add("2026-11-03", { country: "JP", region: "Nara", city: "Gose" }, `/spots/${SPOT}`);
+    await v.add("2026-11-04", { country: "JP", region: "Osaka", city: "Sakai" }, "/");
+    return v;
+  }
+  const store = createMemoryReportStore({
+    spotNames: [{ id: SPOT, name: "葛城一言主神社" }, { id: OTHER, name: "犬鳴山" }],
+    placePageViews: [
+      { month: "2026-11", path: `/spots/${SPOT}`, views: 6 },
+      { month: "2026-12", path: `/spots/${OTHER}`, views: 9 },
+      { month: "2026-11", path: "/spots/not-a-place", views: 4 },
+    ],
+  });
+  // GA4 counted people in December only (set up then); its one place view is December's.
+  const ga4: Ga4Client = {
+    run: async () => [[], [], [], [], [], [["202612", "new", "4"], ["202611", "new", "0"]], [["202612", `/spots/${OTHER}`, "2"], ["202611", `/spots/${SPOT}`, "1"]]],
+  };
+
+  test("a month GA4 has: GA4's numbers, with ours only for the earlier months of the year", async () => {
+    const r = await createReportService({ store, ga4, visits: await visits(), now }).monthly("2026-12");
+    expect(r.own?.months).toEqual(["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]);
+    expect(r.own?.daily).toEqual([]);
+    expect(r.placeViews).toEqual([
+      { spotId: OTHER, name: "犬鳴山", month: "2026-12", views: 2 },
+      { spotId: SPOT, name: "葛城一言主神社", month: "2026-11", views: 6 },
+    ]);
+  });
+
+  test("a month before GA4: our views per day and region, small cities kept unnamed", async () => {
+    const r = await createReportService({ store, ga4, visits: await visits(), now }).monthly("2026-11");
+    expect(r.own?.daily).toEqual([{ day: "2026-11-03", views: 6 }, { day: "2026-11-04", views: 1 }]);
+    expect(r.own?.regions).toEqual([{ country: "JP", region: "Nara", city: "Gose", views: 6 }]);
+    expect(r.own?.hiddenCityViews).toBe(1);
+  });
+
+  test("GA4 off: every month is ours; GA4 failing: none are, the report says it failed", async () => {
+    const off = await createReportService({ store, visits: await visits(), now }).monthly("2026-12");
+    expect(off.own?.months).toHaveLength(12);
+    expect(off.placeViews.map((v) => v.month).sort()).toEqual(["2026-11", "2026-12"]);
+    const failing: Ga4Client = { run: async () => Promise.reject(new Ga4Error("report", 403)) };
+    const failed = await createReportService({ store, ga4: failing, visits: await visits(), now, log: () => {} }).monthly("2026-12");
+    expect(failed.own).toBeNull();
+    expect(failed.placeViews).toEqual([]);
   });
 });
 
