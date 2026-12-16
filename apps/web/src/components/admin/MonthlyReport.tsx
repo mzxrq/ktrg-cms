@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { I18nProvider } from "@lingui/react";
 import type { MonthlyReport as Report } from "@ktrg/api"; // type only: nothing from the API is bundled
 import { useLingui } from "@lingui/react/macro";
+import { useOtherI18n } from "./useOtherI18n";
 import { useAgeRangeNames, useGenderNames } from "@/components/auth/AboutYou";
-import { axisTicks, countryName, niceMax } from "@/lib/admin/visits";
+import { axisTicks, countryName, niceMax, regionName } from "@/lib/admin/visits";
+import { ChartScrubber } from "./ChartScrubber";
 import { firstYearOf, monthDays, percent, periodIndex, periods, pivot, stackByDay, type Period } from "@/lib/admin/report";
 
 // The monthly report, laid out like the sample PDF the organisation gave us (2026-12-16): a cover, then one section per
@@ -56,24 +59,8 @@ type Series = { label: string; color: string; values: number[] };
  * day shows its values; `xOf` is where day i sits in the drawing's 0..W.
  */
 function Frame({ days, max, label, series, xOf, children }: { days: string[]; max: number; label: string; series: Series[]; xOf: (i: number) => number; children: ReactNode }) {
-  const { t } = useLingui();
-  const [index, setIndex] = useState<number | null>(null);
   const ticks = axisTicks(max);
-  const nearest = (x: number) => days.reduce((best, _, i) => (Math.abs(xOf(i) - x) < Math.abs(xOf(best) - x) ? i : best), 0);
-  const at = (e: PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setIndex(nearest(((e.clientX - r.left) / r.width) * W));
-  };
-  const key = (e: KeyboardEvent<HTMLDivElement>) => {
-    const cur = index ?? -1;
-    const next = e.key === "ArrowRight" ? cur + 1 : e.key === "ArrowLeft" ? cur - 1 : e.key === "Home" ? 0 : e.key === "End" ? days.length - 1 : null;
-    if (e.key === "Escape") setIndex(null);
-    if (next === null) return;
-    e.preventDefault();
-    setIndex(Math.min(days.length - 1, Math.max(0, next)));
-  };
-  const at100 = index === null ? 0 : (xOf(index) / W) * 100;
-  const reading = index === null ? null : `${dayLabel(days[index]!)} ${series.map((s) => `${s.label} ${(s.values[index] ?? 0).toLocaleString()}`).join("、")}`;
+  const points = days.map((d, i) => ({ at: (xOf(i) / W) * 100, title: dayLabel(d), rows: series.map((s) => ({ label: s.label, color: s.color, value: (s.values[i] ?? 0).toLocaleString() })) }));
   return (
     <figure className="flex flex-col gap-1">
       <div className="flex gap-2">
@@ -84,48 +71,14 @@ function Frame({ days, max, label, series, xOf, children }: { days: string[]; ma
             </span>
           ))}
         </div>
-        <div
-          role="slider"
-          tabIndex={0}
-          aria-label={t`${label}。左右の矢印キーで日を移動できます。`}
-          aria-valuemin={1}
-          aria-valuemax={days.length}
-          aria-valuenow={index === null ? undefined : index + 1}
-          aria-valuetext={reading ?? undefined}
-          onPointerDown={at}
-          onPointerMove={at}
-          onPointerLeave={() => setIndex(null)}
-          onPointerCancel={() => setIndex(null)}
-          onKeyDown={key}
-          onBlur={() => setIndex(null)}
-          style={{ touchAction: "pan-y" }}
-          className="relative h-[240px] min-w-0 flex-1 cursor-crosshair outline-offset-4"
-        >
+        <ChartScrubber label={label} points={points} className="h-[240px]">
           <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-full w-full overflow-visible">
             {ticks.map((t) => (
               <line key={t} x1="0" x2={W} y1={H - (t / max) * H} y2={H - (t / max) * H} stroke="var(--color-line)" strokeOpacity="0.35" vectorEffect="non-scaling-stroke" />
             ))}
             {children}
           </svg>
-          {index === null ? null : (
-            <>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 border-l-2 border-dashed border-ink/60 print:hidden" style={{ left: `${at100}%` }} />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1 flex flex-col gap-0.5 whitespace-nowrap rounded-lg bg-ink px-3 py-2 text-base tabular-nums text-paper print:hidden"
-                style={{ left: `${Math.min(85, Math.max(15, at100))}%`, transform: "translateX(-50%)" }}
-              >
-                <span className="font-bold">{dayLabel(days[index]!)}</span>
-                {series.map((s) => (
-                  <span key={s.label} className="flex items-center gap-1.5">
-                    <span className="inline-block size-3 rounded-sm" style={{ background: s.color }} />
-                    {s.label} {(s.values[index] ?? 0).toLocaleString()}
-                  </span>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+        </ChartScrubber>
       </div>
       <div aria-hidden="true" className="ml-8 flex justify-between text-sm tabular-nums text-muted">
         {days.filter((_, i) => i % 5 === 0).map((d) => (
@@ -265,7 +218,44 @@ function Table({ headers, rows, foot, numeric = [] }: { headers: string[]; rows:
   );
 }
 
-export function MonthlyReport({ report }: { report: Report }) {
+/**
+ * The report with its own language switch, so a Japanese and an English copy can be printed without changing the admin's
+ * language. Everything inside, labels, month names, number formats and place names, follows the report's language.
+ */
+export function MonthlyReportIn({ report, adminLocale, controls }: { report: Report; adminLocale: string; /** The month picker: shares the row, the language on the right (below it on a narrow screen). */ controls: ReactNode }) {
+  const { t } = useLingui();
+  const adminLang = adminLocale === "en" ? "en" : "ja";
+  const [lang, setLang] = useState<"ja" | "en">(adminLang);
+  const other = useOtherI18n(adminLang, lang);
+  const body = (
+    <div lang={lang}>
+      <MonthlyReport report={report} />
+    </div>
+  );
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 print:hidden">
+        {controls}
+        <div role="group" aria-labelledby="report-lang" className="flex flex-col gap-1">
+          <span id="report-lang" className="text-base font-bold">
+            {t`レポートの言語`}
+          </span>
+          <div className="flex gap-2">
+            {/* Each button is a language's own name, never translated. */}
+            {(["ja", "en"] as const).map((l) => (
+              <button key={l} type="button" lang={l} aria-pressed={lang === l} onClick={() => setLang(l)} className="tap-target rounded-full border border-line px-5 text-base font-bold aria-pressed:bg-selected aria-pressed:text-on-selected">
+                {l === "ja" ? "日本語" : "English"}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      {lang === adminLang ? body : other ? <I18nProvider i18n={other}>{body}</I18nProvider> : <p role="status" className="text-lg">{t`読み込み中`}</p>}
+    </div>
+  );
+}
+
+function MonthlyReport({ report }: { report: Report }) {
   const { t, i18n } = useLingui();
   const ageNames = useAgeRangeNames();
   const genderNames = useGenderNames();
@@ -278,6 +268,20 @@ export function MonthlyReport({ report }: { report: Report }) {
   const rest = t`その他`;
   const consent = t`アクセス数は、アクセス解析に同意した方のみの集計です。`;
   const g = report.ga4;
+  /** A place's name in the report's language. */
+  const nameOf = (p: { name: string | null; nameEn: string | null }): string | null => {
+    if (i18n.locale === "en" && p.nameEn) return p.nameEn;
+    return p.name;
+  };
+  const unknown = t`不明`;
+  /**
+   * One row's place as "country / region / city" in the report's language. A part may be empty (our counts: an opted-out
+   * visitor, or no trusted location) or GA4's literal "(not set)".
+   */
+  const placeLabel = (country: string, region: string, city: string): string => {
+    const known = [country, region, city].filter((part) => (part !== "") && (part !== "(not set)"));
+    return known.length > 0 ? known.join(" / ") : unknown;
+  };
   // A month GA4 has nothing for (off, or before it was set up): our own counts stand in where they can.
   const own = report.own?.months.includes(report.month) ? report.own : null;
   const monthList = (months: string[]) => months.map((m) => monthName(Number(m.slice(5, 7)))).join("、");
@@ -305,7 +309,7 @@ export function MonthlyReport({ report }: { report: Report }) {
   const genders = [...report.genders].sort((a, b) => (a.key === null ? 1 : b.key === null ? -1 : Object.keys(genderNames).indexOf(a.key) - Object.keys(genderNames).indexOf(b.key)));
   const userTotal = report.ages.reduce((a, r) => a + r.users, 0);
   const columns = periods(year, firstYearOf([...report.signups, ...report.stamps].map((s) => s.month), year));
-  const stampTable = pivot(report.stamps.map((s) => ({ id: s.spotId, name: s.name, month: s.month, n: s.stamps })), columns.length, (m) => periodIndex(m, columns), t`（名前なし）`);
+  const stampTable = pivot(report.stamps.map((s) => ({ id: s.spotId, name: nameOf(s), month: s.month, n: s.stamps })), columns.length, (m) => periodIndex(m, columns), t`（名前なし）`);
   const signupCells = columns.map((_, i) => report.signups.filter((s) => periodIndex(s.month, columns) === i).reduce((a, s) => a + s.users, 0));
 
   return (
@@ -358,7 +362,7 @@ export function MonthlyReport({ report }: { report: Report }) {
               numeric={[1, 2]}
               rows={own.regions.map((r) => {
                 const total = own.regions.reduce((a, x) => a + x.views, 0) + own.hiddenCityViews;
-                return [[countryName(r.country, i18n.locale) || "(not set)", r.region || "(not set)", r.city || "(not set)"].join(" / "), r.views.toLocaleString(), percent(r.views, total)];
+                return [placeLabel(countryName(r.country, i18n.locale), regionName(r.country, r.region, i18n.locale), r.city), r.views.toLocaleString(), percent(r.views, total)];
               })}
             />
             <p className="text-base text-muted">{t`${own.minCityViews}回に満たない市・町は、名前を出さず合計だけにしています（${own.hiddenCityViews}回）。`}</p>
@@ -371,7 +375,7 @@ export function MonthlyReport({ report }: { report: Report }) {
               numeric={[1, 2]}
               rows={g.regions.map((r) => {
                 const total = g.regions.reduce((a, x) => a + x.users, 0);
-                return [[countryName(r.country, i18n.locale) || "(not set)", r.region || "(not set)", r.city || "(not set)"].join(" / "), r.users.toLocaleString(), percent(r.users, total)];
+                return [placeLabel(countryName(r.country, i18n.locale), r.region, r.city), r.users.toLocaleString(), percent(r.users, total)];
               })}
             />
             <div className="flex flex-col gap-6">
@@ -385,7 +389,7 @@ export function MonthlyReport({ report }: { report: Report }) {
                   return [String(year), monthName(i + 1), future ? "-" : (row?.new ?? 0).toLocaleString(), future ? "-" : (row?.returning ?? 0).toLocaleString()];
                 })}
               />
-              <Table headers={["OS", t`人数`, t`割合 (%)`]} numeric={[1, 2]} rows={g.os.map((o) => [o.key || "(not set)", o.users.toLocaleString(), percent(o.users, g.os.reduce((a, x) => a + x.users, 0))])} />
+              <Table headers={["OS", t`人数`, t`割合 (%)`]} numeric={[1, 2]} rows={g.os.map((o) => [o.key && o.key !== "(not set)" ? o.key : unknown, o.users.toLocaleString(), percent(o.users, g.os.reduce((a, x) => a + x.users, 0))])} />
             </div>
           </div>
         ) : ga4Missing}
@@ -401,7 +405,7 @@ export function MonthlyReport({ report }: { report: Report }) {
       >
         {g.status === "ok" || report.own
           ? (() => {
-              const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: p.name, month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
+              const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: nameOf(p), month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
               return (
                 <Table
                   headers={[t`場所`, ...Array.from({ length: 12 }, (_, i) => monthName(i + 1)), t`計`]}

@@ -94,19 +94,19 @@ describe("the report", () => {
         [["202611", "new", "10"], ["202612", "returning", "4"]],
         [["202612", `/spots/${SPOT}`, "2"], ["202612", `/spots/${SPOT}?stamp=1`, "1"], ["202612", "/spots/not-a-place", "9"], ["202612", "/spots/0e5f8a3c-2222-4222-8222-222222222222", "5"]],
       ],
-      new Map([[SPOT, "葛城一言主神社"]]),
+      new Map([[SPOT, { name: "葛城一言主神社", nameEn: "Katsuragi Hitokotonushi Shrine" }]]),
     );
     expect(part.visitors).toEqual([{ day: "2026-12-01", new: 2, returning: 5 }, { day: "2026-12-02", new: 3, returning: 0 }]);
     expect(part.regions[0]).toEqual({ country: "JP", region: "Nara", city: "Gose", users: 6 });
     expect(part.os.map((o) => o.key)).toEqual(["Android", "iOS"]);
     expect(part.usersByMonth).toEqual([{ month: "2026-11", new: 10, returning: 0 }, { month: "2026-12", new: 0, returning: 4 }]);
-    expect(part.placeViews).toEqual([{ spotId: SPOT, name: "葛城一言主神社", month: "2026-12", views: 3 }]);
+    expect(part.placeViews).toEqual([{ spotId: SPOT, name: "葛城一言主神社", nameEn: "Katsuragi Hitokotonushi Shrine", month: "2026-12", views: 3 }]);
   });
 
   test("our own counts stop at the report's month; without GA4 it says off, and a GA4 failure does not hide them", async () => {
     const store = createMemoryReportStore({
       signupsByMonth: [{ month: "2027-01", users: 1 }, { month: "2026-12", users: 2 }, { month: "2025-04", users: 3 }],
-      stampsBySpotMonth: [{ spotId: SPOT, name: "x", month: "2027-01", stamps: 1 }, { spotId: SPOT, name: "x", month: "2026-11", stamps: 4 }],
+      stampsBySpotMonth: [{ spotId: SPOT, name: "x", nameEn: null, month: "2027-01", stamps: 1 }, { spotId: SPOT, name: "x", nameEn: null, month: "2026-11", stamps: 4 }],
     });
     const off = await createReportService({ store, now }).monthly("2026-12");
     expect(off.ga4).toEqual({ status: "off" });
@@ -132,7 +132,7 @@ describe("our own counts for months GA4 has nothing for", () => {
     return v;
   }
   const store = createMemoryReportStore({
-    spotNames: [{ id: SPOT, name: "葛城一言主神社" }, { id: OTHER, name: "犬鳴山" }],
+    spotNames: [{ id: SPOT, name: "葛城一言主神社", nameEn: null }, { id: OTHER, name: "犬鳴山", nameEn: "Inunakisan" }],
     placePageViews: [
       { month: "2026-11", path: `/spots/${SPOT}`, views: 6 },
       { month: "2026-12", path: `/spots/${OTHER}`, views: 9 },
@@ -149,8 +149,8 @@ describe("our own counts for months GA4 has nothing for", () => {
     expect(r.own?.months).toEqual(["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]);
     expect(r.own?.daily).toEqual([]);
     expect(r.placeViews).toEqual([
-      { spotId: OTHER, name: "犬鳴山", month: "2026-12", views: 2 },
-      { spotId: SPOT, name: "葛城一言主神社", month: "2026-11", views: 6 },
+      { spotId: OTHER, name: "犬鳴山", nameEn: "Inunakisan", month: "2026-12", views: 2 },
+      { spotId: SPOT, name: "葛城一言主神社", nameEn: null, month: "2026-11", views: 6 },
     ]);
   });
 

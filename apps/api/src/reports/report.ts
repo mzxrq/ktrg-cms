@@ -18,12 +18,18 @@ export interface ReportStore {
   genders(): Promise<{ key: string | null; users: number }[]>;
   /** Participants who registered, per month (YYYY-MM, Japan time). */
   signupsByMonth(): Promise<{ month: string; users: number }[]>;
-  /** Stamps not revoked, per place and month (Japan time), with the place's Japanese name. */
-  stampsBySpotMonth(): Promise<{ spotId: string; name: string | null; month: string; stamps: number }[]>;
-  /** Every place's Japanese name, to name the page views GA4 counts by address. */
-  spotNames(): Promise<{ id: string; name: string | null }[]>;
+  /** Stamps not revoked, per place and month (Japan time), with the place's Japanese and English names. */
+  stampsBySpotMonth(): Promise<({ spotId: string; month: string; stamps: number } & PlaceNames)[]>;
+  /** Every place's names, to name the page views counted by address. */
+  spotNames(): Promise<({ id: string } & PlaceNames)[]>;
   /** Our own counted views of place pages (/spots/…) per month (YYYY-MM) and page, for days `from` to `to`. */
   placePageViews(from: string, to: string): Promise<{ month: string; path: string; views: number }[]>;
+}
+
+/** A place's name in Japanese and English (null: not written; the page falls back to Japanese). */
+export interface PlaceNames {
+  name: string | null;
+  nameEn: string | null;
 }
 
 export interface Ga4Part {
@@ -38,7 +44,7 @@ export interface Ga4Part {
   /** New and returning users per month, January to the report's month. */
   usersByMonth: { month: string; new: number; returning: number }[];
   /** Views of each place's page per month, January to the report's month. */
-  placeViews: { spotId: string; name: string | null; month: string; views: number }[];
+  placeViews: ({ spotId: string; month: string; views: number } & PlaceNames)[];
 }
 
 /** Our own counts (visit_counts), for the months of the report's year that GA4 has nothing for. */
@@ -61,12 +67,12 @@ export interface MonthlyReport {
   /** Null when GA4 failed (the report says so rather than swap sources) or nothing counts visits. */
   own: OwnPart | null;
   /** Views of each place's page per month, January to the report's month: GA4's, and ours for `own.months`. */
-  placeViews: { spotId: string; name: string | null; month: string; views: number }[];
+  placeViews: Ga4Part["placeViews"];
   ages: { key: string | null; users: number }[];
   genders: { key: string | null; users: number }[];
   /** Every month up to and including the report's. */
   signups: { month: string; users: number }[];
-  stamps: { spotId: string; name: string | null; month: string; stamps: number }[];
+  stamps: ({ spotId: string; month: string; stamps: number } & PlaceNames)[];
 }
 
 const lastDay = (month: string) => {
@@ -94,7 +100,7 @@ export function ga4Requests(month: string): Ga4Request[] {
 }
 
 /** GA4's rows as the report's parts. A page address that is not a place (or a place since deleted) is left out. */
-export function fromGa4(rows: Ga4Rows[], names: Map<string, string | null>): Ga4Part {
+export function fromGa4(rows: Ga4Rows[], names: Map<string, PlaceNames>): Ga4Part {
   const [visitorRows = [], deviceRows = [], browserRows = [], regionRows = [], osRows = [], monthRows = [], pageRows = []] = rows;
   const split = <K extends string>(list: Ga4Rows, keyOf: (v: string) => K) => {
     const out = new Map<K, { new: number; returning: number }>();
@@ -119,12 +125,12 @@ export function fromGa4(rows: Ga4Rows[], names: Map<string, string | null>): Ga4
 }
 
 /** Page views by address as views per place; an address that is not a place (or a place since deleted) is left out. */
-export function placeViews(rows: { month: string; path: string; views: number }[], names: Map<string, string | null>): Ga4Part["placeViews"] {
+export function placeViews(rows: { month: string; path: string; views: number }[], names: Map<string, PlaceNames>): Ga4Part["placeViews"] {
   const views = new Map<string, Ga4Part["placeViews"][number]>();
   for (const { month, path, views: n } of rows) {
     const id = SPOT_PATH.exec(path)?.[1]?.toLowerCase();
     if (!id || !names.has(id)) continue;
-    const row = views.get(`${id} ${month}`) ?? { spotId: id, name: names.get(id) ?? null, month, views: 0 };
+    const row = views.get(`${id} ${month}`) ?? { spotId: id, ...names.get(id)!, month, views: 0 };
     row.views += n;
     views.set(`${id} ${month}`, row);
   }
@@ -142,7 +148,7 @@ export function createReportService(deps: { store: ReportStore; ga4?: Ga4Client;
       const today = siteToday(now());
       const [y, m] = today.split("-").map(Number) as [number, number];
       const month = asked ?? (m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`);
-      const names = new Map((await deps.store.spotNames()).map((n) => [n.id, n.name]));
+      const names = new Map((await deps.store.spotNames()).map(({ id, ...n }) => [id, n]));
       const ga4 = async (): Promise<MonthlyReport["ga4"]> => {
         if (!deps.ga4) return { status: "off" };
         try {
@@ -174,7 +180,7 @@ export function createReportService(deps: { store: ReportStore; ga4?: Ga4Client;
 }
 
 /** The months of the report's year up to its month that GA4 counted nobody in, and our own counts for them. */
-async function ownPart(visits: VisitStore, store: ReportStore, month: string, gaMonths: Ga4Part["usersByMonth"], names: Map<string, string | null>) {
+async function ownPart(visits: VisitStore, store: ReportStore, month: string, gaMonths: Ga4Part["usersByMonth"], names: Map<string, PlaceNames>) {
   const counted = new Set(gaMonths.filter((m) => m.new + m.returning > 0).map((m) => m.month));
   const year = month.slice(0, 4);
   const months = Array.from({ length: Number(month.slice(5, 7)) }, (_, i) => `${year}-${String(i + 1).padStart(2, "0")}`).filter((m) => !counted.has(m));

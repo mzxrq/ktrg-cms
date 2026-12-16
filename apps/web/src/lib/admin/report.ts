@@ -21,6 +21,13 @@ export function periodIndex(month: string, columns: Period[]): number {
   return columns.findIndex((p) => (p.kind === "before" ? y <= p.year : p.kind === "quarter" ? y === p.year && Math.ceil(m / 3) === p.q : y === p.year && m === p.m));
 }
 
+/** Every month (YYYY-MM) from `first` to `last`, newest first: the report's month choices. */
+export function monthsBetween(first: string, last: string): string[] {
+  const out: string[] = [];
+  for (let [y, m] = last.split("-").map(Number) as [number, number]; `${y}-${String(m).padStart(2, "0")}` >= first; m === 1 ? ((y -= 1), (m = 12)) : (m -= 1)) out.push(`${y}-${String(m).padStart(2, "0")}`);
+  return out;
+}
+
 /** The year of the earliest month given, or `year` when there is none earlier. */
 export function firstYearOf(months: string[], year: number): number {
   return months.reduce((a, m) => Math.min(a, Number(m.slice(0, 4))), year);

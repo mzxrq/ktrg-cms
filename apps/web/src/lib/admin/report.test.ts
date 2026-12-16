@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { firstYearOf, monthDays, percent, periodIndex, periods, pivot, stackByDay } from "./report";
+import { firstYearOf, monthDays, monthsBetween, percent, periodIndex, periods, pivot, stackByDay } from "./report";
 
 describe("report tables", () => {
   test("periods: before, two years by quarter, the year by month (21 columns), and each month lands in its column", () => {
@@ -14,6 +14,12 @@ describe("report tables", () => {
     expect(periodIndex("2024-04", p)).toBe(2);
     expect(periodIndex("2025-12", p)).toBe(8);
     expect(periodIndex("2026-12", p)).toBe(20);
+  });
+
+  test("month choices run newest first across a year end, and a single month is one choice", () => {
+    expect(monthsBetween("2025-11", "2026-02")).toEqual(["2026-02", "2026-01", "2025-12", "2025-11"]);
+    expect(monthsBetween("2026-12", "2026-12")).toEqual(["2026-12"]);
+    expect(monthsBetween("2027-01", "2026-12")).toEqual([]);
   });
 
   test("periods start at the first data: a site opened this year shows only its months", () => {
