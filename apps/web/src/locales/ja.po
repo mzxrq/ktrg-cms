@@ -1049,8 +1049,13 @@ msgstr "アクセス数"
 
 #: src/app/(admin)/admin/visits/page.tsx:52
 #: src/components/admin/admin-menu.tsx:57
+#: src/components/AnalyticsConsent.tsx:37
 msgid "アクセス解析"
 msgstr "アクセス解析"
+
+#: src/components/AnalyticsConsent.tsx:66
+msgid "アクセス解析（Googleアナリティクス）"
+msgstr "アクセス解析（Googleアナリティクス）"
 
 #: src/app/(admin)/admin/visits/page.tsx:12
 msgid "アクセス解析（管理）"
@@ -1083,8 +1088,8 @@ msgstr "あと{0}か所"
 msgid "あと{remaining}か所"
 msgstr "あと{remaining}か所"
 
-#: src/components/InstallNudge.tsx:98
-#: src/components/InstallNudge.tsx:99
+#: src/components/InstallNudge.tsx:100
+#: src/components/InstallNudge.tsx:101
 msgid "あとで"
 msgstr "あとで"
 
@@ -2167,6 +2172,10 @@ msgstr "この端末に {0} 個、アカウントに {1} 個のスタンプが�
 msgid "この端末には保存しました。"
 msgstr "この端末には保存しました。"
 
+#: src/components/AnalyticsConsent.tsx:68
+msgid "この端末のみ有効です。"
+msgstr "この端末のみ有効です。"
+
 #: src/components/navigation/NavigationHud.tsx:454
 msgid "この端末はバイブレーションに対応していません。"
 msgstr "この端末はバイブレーションに対応していません。"
@@ -2370,6 +2379,10 @@ msgstr "サイトの内容"
 #: src/app/(admin)/admin/page.tsx:137
 msgid "サイトの内容を書き出す（JSON）"
 msgstr "サイトの内容を書き出す（JSON）"
+
+#: src/components/AnalyticsConsent.tsx:39
+msgid "サイトの改善のため、Googleアナリティクスによるアクセス解析用のCookieを使用しています。"
+msgstr "サイトの改善のため、Googleアナリティクスによるアクセス解析用のCookieを使用しています。"
 
 #: src/components/admin/FuriganaOverview.tsx:185
 msgid "サイトの文章を辞書が読んで、読みを考えたものです。人が確かめて承認するまで、訪れる人には表示されません。同じ字でも読み方が変わる言葉は、文に合う読みか確かめてください。1時間ごとにも読み直します。"
@@ -3382,10 +3395,15 @@ msgstr "フッター"
 #: src/app/(admin)/admin/pages/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:139
 #: src/components/admin/PageTextEditor.tsx:63
+#: src/components/AnalyticsConsent.tsx:41
 #: src/components/SiteFooter.tsx:32
 #: src/components/SiteHeader.tsx:470
 msgid "プライバシーポリシー"
 msgstr "プライバシーポリシー"
+
+#: src/components/AnalyticsConsent.tsx:68
+msgid "ブラウザのGlobal Privacy Controlが有効なため、使用しません。"
+msgstr "ブラウザのGlobal Privacy Controlが有効なため、使用しません。"
 
 #: src/components/InstallSteps.tsx:139
 msgid "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
@@ -3539,7 +3557,7 @@ msgstr "ベースの地図"
 #: src/app/(public)/notices/page.tsx:23
 #: src/app/(public)/places/page.tsx:33
 #: src/app/(public)/register/page.tsx:28
-#: src/app/(public)/settings/page.tsx:25
+#: src/app/(public)/settings/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:67
 #: src/app/(public)/sitemap/page.tsx:90
 #: src/app/(public)/sitemap/page.tsx:91
@@ -3573,7 +3591,7 @@ msgstr "ホームへ戻る"
 msgid "ホーム画面に葛城修験のアイコンが追加されたら完了です。"
 msgstr "ホーム画面に葛城修験のアイコンが追加されたら完了です。"
 
-#: src/components/InstallNudge.tsx:88
+#: src/components/InstallNudge.tsx:90
 #: src/components/InstallSteps.tsx:73
 #: src/components/InstallSteps.tsx:92
 msgid "ホーム画面に追加"
@@ -3583,7 +3601,7 @@ msgstr "ホーム画面に追加"
 msgid "ホーム画面に追加すると、アプリのようにすぐ開けます。散策中もすぐに見返せて便利です。"
 msgstr "ホーム画面に追加すると、アプリのようにすぐ開けます。散策中もすぐに見返せて便利です。"
 
-#: src/components/InstallNudge.tsx:90
+#: src/components/InstallNudge.tsx:92
 msgid "ホーム画面に追加できます"
 msgstr "ホーム画面に追加できます"
 
@@ -8653,8 +8671,8 @@ msgstr "表示形式"
 msgid "表示操作"
 msgstr "表示操作"
 
-#: src/app/(public)/settings/page.tsx:12
-#: src/app/(public)/settings/page.tsx:28
+#: src/app/(public)/settings/page.tsx:13
+#: src/app/(public)/settings/page.tsx:29
 #: src/app/(public)/sitemap/page.tsx:131
 #: src/components/SiteHeader.tsx:458
 msgid "表示設定"
@@ -8843,6 +8861,14 @@ msgstr "設定すると、標準の赤いスタンプの代わりにこの画像
 #: src/components/settings/PrefsForm.tsx:177
 msgid "設定はあとから「メニュー」の「表示設定」で変更できます。"
 msgstr "設定はあとから「メニュー」の「表示設定」で変更できます。"
+
+#: src/components/AnalyticsConsent.tsx:50
+msgid "許可しない"
+msgstr "許可しない"
+
+#: src/components/AnalyticsConsent.tsx:47
+msgid "許可する"
+msgstr "許可する"
 
 #: src/components/admin/map-editor/MapEditor.tsx:852
 msgid "該当する場所が見つかりませんでした。"
@@ -9093,7 +9119,7 @@ msgstr "追加する"
 msgid "追加するもの"
 msgstr "追加するもの"
 
-#: src/components/InstallNudge.tsx:96
+#: src/components/InstallNudge.tsx:98
 msgid "追加手順"
 msgstr "追加手順"
 
@@ -9411,7 +9437,7 @@ msgstr "金曜日"
 #: src/components/Dismissible.tsx:53
 #: src/components/ExpandableText.tsx:32
 #: src/components/GuestClaim.tsx:85
-#: src/components/InstallNudge.tsx:107
+#: src/components/InstallNudge.tsx:109
 #: src/components/map/MapHelp.tsx:70
 #: src/components/map/MapHelp.tsx:74
 #: src/components/map/MapLayersSheet.tsx:68

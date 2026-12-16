@@ -13,6 +13,7 @@ import { LocaleSelect } from "@/components/LocaleSwitcher";
 import { StampFilters } from "@/components/StampFilters";
 import { BookmarkProvider } from "@/components/useBookmarks";
 import { InstallNudge } from "@/components/InstallNudge";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { BrowserWarning } from "@/components/BrowserWarning";
 import { GuestClaim } from "@/components/GuestClaim";
 import { GuestNag } from "@/components/GuestNag";
@@ -83,6 +84,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
         </div>
       </div>
       <InstallNudge />
+      <AnalyticsConsent />
       {viewer.signedIn ? (hasGuestStamps ? <GuestClaim /> : null) : <GuestNag hasStamps={hasGuestStamps} />}
       {/* Off still draws the words marked いつも表示する (very hard ones); the key restarts it when the setting changes. */}
       <FuriganaLayer key={String(prefsState.effective.furigana)} alwaysOnly={!prefsState.effective.furigana} />

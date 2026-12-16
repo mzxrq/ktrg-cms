@@ -1,3 +1,4 @@
+import { AnalyticsConsentSwitch } from "@/components/AnalyticsConsent";
 import type { Metadata } from "next";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
@@ -28,6 +29,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <Trans>表示設定</Trans>
       </h1>
       <PrefsForm initial={prefs} signedIn={viewer.signedIn} mode="settings" next={home} />
+      <AnalyticsConsentSwitch />
     </div>
   );
 }
