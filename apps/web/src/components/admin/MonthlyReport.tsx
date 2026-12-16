@@ -33,7 +33,9 @@ const box = "border border-line/60 px-1.5 py-1";
 /** A numbered section: its own page on paper, ※ notes at its foot. `no` null: an unnumbered one (the key figures). */
 function Section({ no, title, notes, children }: { no: number | null; title: string; notes?: string[]; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-5 print:break-before-page">
+    // On paper a plain block, not a flex column: Chrome can draw a block it pushes to the next page over that page's content
+    // when the block sits in a flex column (the notes over a table, 2026-12-16).
+    <section className="flex flex-col gap-5 print:block print:break-before-page print:space-y-5">
       <header className="flex items-baseline gap-4 border-b border-ink/40 pb-2">
         {no === null ? null : <span className="text-2xl font-bold tabular-nums text-accent">{String(no).padStart(2, "0")}</span>}
         <h2 className="text-2xl font-bold tracking-wide">{title}</h2>
@@ -399,7 +401,7 @@ function MonthlyReport({ report }: { report: Report }) {
 
   return (
     // On screen a sheet of paper, so the preview looks like the print.
-    <article data-report className={`flex flex-col gap-16 rounded-sm bg-paper p-6 shadow-sm ring-1 ring-line sm:p-12 print:gap-0 print:rounded-none print:p-0 print:shadow-none print:ring-0 ${reportFont.className}`}>
+    <article data-report className={`flex flex-col gap-16 rounded-sm bg-paper p-6 shadow-sm ring-1 ring-line sm:p-12 print:block print:rounded-none print:p-0 print:shadow-none print:ring-0 ${reportFont.className}`}>
       {/* The cover: its own page on paper. */}
       <header className="flex min-h-[36rem] flex-col justify-between gap-12 border-t-8 border-brand pt-12 print:h-[92vh]">
         <div className="flex flex-col gap-5">

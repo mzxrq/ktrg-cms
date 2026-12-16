@@ -1284,6 +1284,13 @@ body.map-expanded :is([data-tabbar], [data-menu-fab], [data-scroll-top], [data-i
     background: #ffffff;
     color: var(--color-ink);
   }
+  /* A table row stays whole; a long table repeats its heading row on the next page. */
+  [data-report] tr {
+    break-inside: avoid;
+  }
+  [data-report] thead {
+    display: table-header-group;
+  }
 }
 
 @media print {
