@@ -881,13 +881,13 @@ msgstr "Ctrl＋スクロールで地図を拡大・縮小"
 
 #: src/app/(admin)/admin/visits/page.tsx:154
 #: src/components/admin/MonthlyReport.tsx:365
-msgid "GA4から読み込めませんでした。時間をおいてもう一度開いてください。"
-msgstr "GA4から読み込めませんでした。時間をおいてもう一度開いてください。"
+msgid "Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。"
+msgstr "Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。"
 
 #: src/app/(admin)/admin/visits/page.tsx:154
 #: src/components/admin/MonthlyReport.tsx:365
-msgid "GA4が接続されていないため、この欄はありません。"
-msgstr "GA4が接続されていないため、この欄はありません。"
+msgid "Google アナリティクスが接続されていないため、この欄はありません。"
+msgstr "Google アナリティクスが接続されていないため、この欄はありません。"
 
 #: src/components/admin/PositionMap.tsx:86
 msgid "Google マップで開く"
@@ -1098,8 +1098,8 @@ msgid "アクセス・交通の補足"
 msgstr "アクセス・交通の補足"
 
 #: src/app/(admin)/admin/report/page.tsx:58
-msgid "アクセス（サイト独自の集計とGA4）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
-msgstr "アクセス（サイト独自の集計とGA4）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
+msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
+msgstr "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 
 #: src/components/navigation/NavFarCard.tsx:48
 msgid "アクセスを見る"
@@ -6374,8 +6374,8 @@ msgid "地域で絞り込む"
 msgstr "地域で絞り込む"
 
 #: src/components/admin/MonthlyReport.tsx:454
-msgid "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（GA4）です。"
-msgstr "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（GA4）です。"
+msgid "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（Google アナリティクス）です。"
+msgstr "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（Google アナリティクス）です。"
 
 #: src/components/admin/SiteSettingsForm.tsx:116
 msgid "地形の濃さ"
@@ -7153,13 +7153,10 @@ msgstr "日付"
 msgid "日別のページビュー"
 msgstr "日別のページビュー"
 
+#: src/components/admin/MonthlyReport.tsx:427
 #: src/components/admin/MonthlyReport.tsx:431
 msgid "日別の新規ユーザーと再訪問ユーザー"
 msgstr "日別の新規ユーザーと再訪問ユーザー"
-
-#: src/components/admin/MonthlyReport.tsx:427
-msgid "日別の新規ユーザーと再訪問ユーザー（GA4）"
-msgstr "日別の新規ユーザーと再訪問ユーザー（GA4）"
 
 #: src/components/admin/HoursInput.tsx:15
 msgid "日曜日"
@@ -9121,8 +9118,8 @@ msgid "訪問者が見る地図（マップ画面、コースのページ）の�
 msgstr "訪問者が見る地図（マップ画面、コースのページ）の見た目です。地図を作る管理画面の地図は、見やすさのため、いつも「標準」です。"
 
 #: src/app/(admin)/admin/visits/page.tsx:137
-msgid "訪問者と端末（GA4）"
-msgstr "訪問者と端末（GA4）"
+msgid "訪問者と端末"
+msgstr "訪問者と端末"
 
 #: src/components/admin/map-editor/PlaceList.tsx:151
 msgid "設定"

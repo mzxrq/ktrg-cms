@@ -134,7 +134,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
             </Block>
           </div>
 
-          <h2 className="mt-4 font-serif text-2xl font-bold">{i18n._(msg`訪問者と端末（GA4）`)}</h2>
+          <h2 className="mt-4 font-serif text-2xl font-bold">{i18n._(msg`訪問者と端末`)}</h2>
           <p className="-mt-3 text-base text-muted">{i18n._(msg`アクセス解析に同意した方のみの集計です。上のページビュー（すべての閲覧）より少なくなります。`)}</p>
           {detail?.ga4.status === "ok" ? (
             <div className="grid gap-6 lg:grid-cols-2">
@@ -151,7 +151,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
             </div>
           ) : (
             <p role="status" className="rounded-3xl bg-surface p-6 text-lg">
-              {detail?.ga4.status === "off" ? i18n._(msg`GA4が接続されていないため、この欄はありません。`) : i18n._(msg`GA4から読み込めませんでした。時間をおいてもう一度開いてください。`)}
+              {detail?.ga4.status === "off" ? i18n._(msg`Google アナリティクスが接続されていないため、この欄はありません。`) : i18n._(msg`Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。`)}
             </p>
           )}
         </>

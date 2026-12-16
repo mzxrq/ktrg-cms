@@ -881,13 +881,13 @@ msgstr "Use Ctrl + scroll to zoom the map"
 
 #: src/app/(admin)/admin/visits/page.tsx:154
 #: src/components/admin/MonthlyReport.tsx:365
-msgid "GA4から読み込めませんでした。時間をおいてもう一度開いてください。"
-msgstr "Could not read from GA4. Please open the page again later."
+msgid "Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。"
+msgstr "Could not read from Google Analytics. Please open the page again later."
 
 #: src/app/(admin)/admin/visits/page.tsx:154
 #: src/components/admin/MonthlyReport.tsx:365
-msgid "GA4が接続されていないため、この欄はありません。"
-msgstr "GA4 is not connected, so this part is empty."
+msgid "Google アナリティクスが接続されていないため、この欄はありません。"
+msgstr "Google Analytics is not connected, so this part is empty."
 
 #: src/components/admin/PositionMap.tsx:86
 msgid "Google マップで開く"
@@ -1098,8 +1098,8 @@ msgid "アクセス・交通の補足"
 msgstr "Additional access notes"
 
 #: src/app/(admin)/admin/report/page.tsx:58
-msgid "アクセス（サイト独自の集計とGA4）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
-msgstr "Visits (the site's own counts and GA4), registered users and stamps, month by month. Use \"Print / save as PDF\" to save it as a PDF."
+msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
+msgstr "Visits (the site's own counts and Google Analytics), registered users and stamps, month by month. Use \"Print / save as PDF\" to save it as a PDF."
 
 #: src/components/navigation/NavFarCard.tsx:48
 msgid "アクセスを見る"
@@ -6374,8 +6374,8 @@ msgid "地域で絞り込む"
 msgstr "Filter by prefecture"
 
 #: src/components/admin/MonthlyReport.tsx:454
-msgid "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（GA4）です。"
-msgstr "Regions are page views (the site's own counts); new and returning users and OS are people (GA4)."
+msgid "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（Google アナリティクス）です。"
+msgstr "Regions are page views (the site's own counts); new and returning users and OS are people (Google Analytics)."
 
 #: src/components/admin/SiteSettingsForm.tsx:116
 msgid "地形の濃さ"
@@ -7153,13 +7153,10 @@ msgstr "Date"
 msgid "日別のページビュー"
 msgstr "Page views per day"
 
+#: src/components/admin/MonthlyReport.tsx:427
 #: src/components/admin/MonthlyReport.tsx:431
 msgid "日別の新規ユーザーと再訪問ユーザー"
 msgstr "New and returning users per day"
-
-#: src/components/admin/MonthlyReport.tsx:427
-msgid "日別の新規ユーザーと再訪問ユーザー（GA4）"
-msgstr "New and returning users per day (GA4)"
 
 #: src/components/admin/HoursInput.tsx:15
 msgid "日曜日"
@@ -9121,8 +9118,8 @@ msgid "訪問者が見る地図（マップ画面、コースのページ）の�
 msgstr "How the map visitors see looks (the map screen and the course pages). The maps in the admin you build courses on always use Standard, so they stay easy to read."
 
 #: src/app/(admin)/admin/visits/page.tsx:137
-msgid "訪問者と端末（GA4）"
-msgstr "Visitors and devices (GA4)"
+msgid "訪問者と端末"
+msgstr "Visitors and devices"
 
 #: src/components/admin/map-editor/PlaceList.tsx:151
 msgid "設定"

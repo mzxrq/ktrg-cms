@@ -55,7 +55,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
   return (
     <div className="flex max-w-6xl flex-col gap-6">
       <div className="print:hidden">
-        <AdminPageHeader title={<Trans>月次レポート</Trans>} intro={i18n._(msg`アクセス（サイト独自の集計とGA4）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。`)}>
+        <AdminPageHeader title={<Trans>月次レポート</Trans>} intro={i18n._(msg`アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。`)}>
           {report ? <PrintButton /> : null}
         </AdminPageHeader>
       </div>

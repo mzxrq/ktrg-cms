@@ -362,7 +362,7 @@ function MonthlyReport({ report }: { report: Report }) {
   const ga4Missing =
     g.status === "ok" ? null : (
       <p role="status" className="rounded-lg border border-line bg-surface px-4 py-3 text-lg">
-        {g.status === "off" ? t`GA4が接続されていないため、この欄はありません。` : t`GA4から読み込めませんでした。時間をおいてもう一度開いてください。`}
+        {g.status === "off" ? t`Google アナリティクスが接続されていないため、この欄はありません。` : t`Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。`}
       </p>
     );
 
@@ -411,8 +411,8 @@ function MonthlyReport({ report }: { report: Report }) {
           <Figure label={t`スタンプ獲得数`} value={report.stamps.filter((x) => x.month === report.month).reduce((a, x) => a + x.stamps, 0).toLocaleString()} />
           {g.status === "ok" ? (
             <>
-              <Figure label={t`新規ユーザー`} value={g.visitors.reduce((a, v) => a + v.new, 0).toLocaleString()} note="GA4" />
-              <Figure label={t`再訪問ユーザー`} value={g.visitors.reduce((a, v) => a + v.returning, 0).toLocaleString()} note="GA4" />
+              <Figure label={t`新規ユーザー`} value={g.visitors.reduce((a, v) => a + v.new, 0).toLocaleString()} />
+              <Figure label={t`再訪問ユーザー`} value={g.visitors.reduce((a, v) => a + v.returning, 0).toLocaleString()} />
             </>
           ) : null}
         </div>
@@ -424,7 +424,7 @@ function MonthlyReport({ report }: { report: Report }) {
         <DayCalendar month={report.month} values={new Map(own.daily.map((v) => [v.day, v.views]))} until={report.madeOn} label={t`日別のページビュー`} />
       </Section>
 
-      <Section no={2} title={t`日別の新規ユーザーと再訪問ユーザー（GA4）`} notes={g.status === "ok" ? [consent] : undefined}>
+      <Section no={2} title={t`日別の新規ユーザーと再訪問ユーザー`} notes={g.status === "ok" ? [consent] : undefined}>
         {g.status === "ok" ? (
           <LineChart
             days={days}
@@ -451,7 +451,7 @@ function MonthlyReport({ report }: { report: Report }) {
         );
       })}
 
-      <Section no={5} title={t`地域・OS別アクセス解析レポート`} notes={[t`地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（GA4）です。`, consent]}>
+      <Section no={5} title={t`地域・OS別アクセス解析レポート`} notes={[t`地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（Google アナリティクス）です。`, consent]}>
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-2">
             <Table
