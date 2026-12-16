@@ -21,6 +21,16 @@ export function periodIndex(month: string, columns: Period[]): number {
   return columns.findIndex((p) => (p.kind === "before" ? y <= p.year : p.kind === "quarter" ? y === p.year && Math.ceil(m / 3) === p.q : y === p.year && m === p.m));
 }
 
+/** A month as calendar weeks, Sunday first (as Japanese calendars): each cell a day (YYYY-MM-DD), null before the 1st and after the last day. */
+export function calendarWeeks(month: string): (string | null)[][] {
+  const days = monthDays(month);
+  const lead = new Date(`${days[0]}T00:00:00Z`).getUTCDay();
+  const cells = [...Array<null>(lead).fill(null), ...days];
+  const weeks: (string | null)[][] = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push([...cells.slice(i, i + 7), ...Array<null>(7).fill(null)].slice(0, 7));
+  return weeks;
+}
+
 /** Every month (YYYY-MM) from `first` to `last`, newest first: the report's month choices. */
 export function monthsBetween(first: string, last: string): string[] {
   const out: string[] = [];

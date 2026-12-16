@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { firstYearOf, monthDays, monthsBetween, percent, periodIndex, periods, pivot, stackByDay } from "./report";
+import { calendarWeeks, firstYearOf, monthDays, monthsBetween, percent, periodIndex, periods, pivot, stackByDay } from "./report";
 
 describe("report tables", () => {
   test("periods: before, two years by quarter, the year by month (21 columns), and each month lands in its column", () => {
@@ -14,6 +14,16 @@ describe("report tables", () => {
     expect(periodIndex("2024-04", p)).toBe(2);
     expect(periodIndex("2025-12", p)).toBe(8);
     expect(periodIndex("2026-12", p)).toBe(20);
+  });
+
+  test("a month as Sunday-first weeks, blank before the 1st and after the last day", () => {
+    const dec = calendarWeeks("2026-12"); // 2026-12-01 is a Tuesday
+    expect(dec[0]).toEqual([null, null, "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"]);
+    expect(dec.at(-1)).toEqual(["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", null, null]);
+    expect(dec).toHaveLength(5);
+    const feb = calendarWeeks("2026-02"); // starts on a Sunday, 28 days: exactly four weeks
+    expect(feb).toHaveLength(4);
+    expect(feb[0]![0]).toBe("2026-02-01");
   });
 
   test("month choices run newest first across a year end, and a single month is one choice", () => {

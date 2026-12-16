@@ -4,17 +4,22 @@ import { useState, type ReactNode } from "react";
 import { I18nProvider } from "@lingui/react";
 import type { MonthlyReport as Report } from "@ktrg/api"; // type only: nothing from the API is bundled
 import { useLingui } from "@lingui/react/macro";
+import { BIZ_UDPGothic } from "next/font/google";
 import { useOtherI18n } from "./useOtherI18n";
 import { useAgeRangeNames, useGenderNames } from "@/components/auth/AboutYou";
 import { axisTicks, countryName, niceMax, regionName } from "@/lib/admin/visits";
 import { ChartScrubber } from "./ChartScrubber";
-import { firstYearOf, monthDays, percent, periodIndex, periods, pivot, stackByDay, type Period } from "@/lib/admin/report";
+import { calendarWeeks, firstYearOf, monthDays, percent, periodIndex, periods, pivot, stackByDay, type Period } from "@/lib/admin/report";
 
 // The monthly report, laid out like the sample PDF the organisation gave us (2026-12-16): a cover, then one section per
 // printed page. Charts are plain SVG in the site's colour tokens; the browser's Print / Save as PDF makes the PDF.
 
 /** Who the report is for, on the cover, in its own official names (the user, 2026-12-16). */
 const ORGANISATION = { ja: "一般財団法人 奈良遺跡文化財保存活性化財団", en: "Nara Kofun & Heritage Foundation" };
+// The report's own face: a universal-design (UD) Japanese font made for documents (the user, 2026-12-16), so a copy prints
+// the same on any computer. Built into the site's own files by next/font: nothing is fetched from Google by the browser.
+const reportFont = BIZ_UDPGothic({ weight: ["400", "700"], subsets: ["latin"], display: "swap", fallback: ["BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Meiryo", "sans-serif"] });
+
 const COLORS = ["var(--color-ruri)", "var(--color-goal)", "var(--color-moss)", "var(--color-brand)", "var(--color-accent)", "var(--color-muted)"];
 const cell = "border border-line px-2 py-1";
 const head = `${cell} bg-surface font-bold`;
@@ -178,14 +183,56 @@ function Pie({ slices, label }: { slices: { label: string; color: string; n: num
   );
 }
 
-function Table({ headers, rows, foot, numeric = [] }: { headers: string[]; rows: ReactNode[][]; foot?: ReactNode[]; numeric?: number[] }) {
+/**
+ * Each day's number as a calendar under a chart (Sunday first), so a printed copy can be read exactly. Days after `until`
+ * (the rest of this month) are left blank.
+ */
+function DayCalendar({ month, values, until, label }: { month: string; values: Map<string, number>; until: string; label: string }) {
+  const { i18n } = useLingui();
+  const weekday = new Intl.DateTimeFormat(i18n.locale, { weekday: "short", timeZone: "UTC" });
+  // 2023-01-01 was a Sunday: the week's names in the reader's language, Sunday first.
+  const names = Array.from({ length: 7 }, (_, i) => weekday.format(new Date(Date.UTC(2023, 0, 1 + i))));
+  return (
+    <table className="w-full table-fixed border-collapse text-sm">
+      <caption className="sr-only">{label}</caption>
+      <thead>
+        <tr>
+          {names.map((n) => (
+            <th key={n} scope="col" className={head}>
+              {n}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {calendarWeeks(month).map((week, i) => (
+          <tr key={i}>
+            {week.map((d, j) => (
+              <td key={j} className={`${cell} h-12 align-top`}>
+                {d ? (
+                  <div className="flex flex-col">
+                    <span className="text-xs text-muted">{Number(d.slice(8, 10))}</span>
+                    <span className="text-right text-base font-bold tabular-nums">{d <= until ? (values.get(d) ?? 0).toLocaleString() : ""}</span>
+                  </div>
+                ) : null}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** `small`: many number columns (a year by month), in a smaller size so they fit the page width. */
+function Table({ headers, rows, foot, numeric = [], small = false }: { headers: string[]; rows: ReactNode[][]; foot?: ReactNode[]; numeric?: number[]; small?: boolean }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-base">
+      <table className={`w-full border-collapse ${small ? "text-sm" : "text-base"}`}>
         <thead>
           <tr>
             {headers.map((h) => (
-              <th key={h} scope="col" className={head}>
+              <th key={h} scope="col" className={`${head} whitespace-nowrap`}>
                 {h}
               </th>
             ))}
@@ -195,7 +242,7 @@ function Table({ headers, rows, foot, numeric = [] }: { headers: string[]; rows:
           {rows.map((r, i) => (
             <tr key={i}>
               {r.map((c, j) => (
-                <td key={j} className={`${cell} ${numeric.includes(j) ? "text-right tabular-nums" : ""}`}>
+                <td key={j} className={`${cell} ${numeric.includes(j) ? "whitespace-nowrap text-right tabular-nums" : ""}`}>
                   {c}
                 </td>
               ))}
@@ -206,7 +253,7 @@ function Table({ headers, rows, foot, numeric = [] }: { headers: string[]; rows:
           <tfoot>
             <tr>
               {foot.map((c, j) => (
-                <td key={j} className={`${head} ${numeric.includes(j) ? "text-right tabular-nums" : ""}`}>
+                <td key={j} className={`${head} ${numeric.includes(j) ? "whitespace-nowrap text-right tabular-nums" : ""}`}>
                   {c}
                 </td>
               ))}
@@ -261,7 +308,10 @@ function MonthlyReport({ report }: { report: Report }) {
   const genderNames = useGenderNames();
   const year = Number(report.month.slice(0, 4));
   const monthNumber = Number(report.month.slice(5, 7));
-  const days = monthDays(report.month);
+  // This month so far: the charts stop at the day the report was made, not at the empty end of the month.
+  const inProgress = report.madeOn.startsWith(report.month);
+  const days = monthDays(report.month).filter((d) => d <= report.madeOn);
+  const madeOnText = new Intl.DateTimeFormat(i18n.locale, { month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${report.madeOn}T00:00:00Z`));
   const monthName = (m: number) => new Intl.DateTimeFormat(i18n.locale, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(year, m - 1, 1)));
   const periodName = (p: Period) => (p.kind === "before" ? t`${p.year}年まで` : p.kind === "quarter" ? `${p.year} Q${p.q}` : monthName(p.m));
   const noAnswer = t`未回答`;
@@ -282,15 +332,11 @@ function MonthlyReport({ report }: { report: Report }) {
     const known = [country, region, city].filter((part) => (part !== "") && (part !== "(not set)"));
     return known.length > 0 ? known.join(" / ") : unknown;
   };
-  // A month GA4 has nothing for (off, or before it was set up): our own counts stand in where they can.
-  const own = report.own?.months.includes(report.month) ? report.own : null;
-  const monthList = (months: string[]) => months.map((m) => monthName(Number(m.slice(5, 7)))).join("、");
-  const ownNote = t`GA4のデータがない月は、サイト独自の集計です。同意の有無にかかわらず、すべての閲覧を数えています（人数ではなく、ページが開かれた回数です）。`;
-  const noDetail = (
-    <p role="status" className="rounded-lg border border-line bg-surface px-4 py-3 text-lg">
-      {t`この月はGA4のデータがありません。デバイス・ブラウザ・OS・新規ユーザーとリピーターは、サイト独自の集計にはありません。`}
-    </p>
-  );
+  // Views per day, by region and per place are our own counts (every visitor, the same as アクセス解析); GA4 adds what only it
+  // knows. One source per number, every month.
+  const own = report.own;
+  const ownNote = t`ページビューは、サイト独自の集計です。同意の有無にかかわらず、すべての閲覧を数えています（人数ではなく、ページが開かれた回数です）。`;
+  const sub = "text-lg font-bold";
 
   const ga4Missing =
     g.status === "ok" ? null : (
@@ -313,28 +359,31 @@ function MonthlyReport({ report }: { report: Report }) {
   const signupCells = columns.map((_, i) => report.signups.filter((s) => periodIndex(s.month, columns) === i).reduce((a, s) => a + s.users, 0));
 
   return (
-    <article data-report className="flex flex-col gap-12 print:gap-0">
+    <article data-report className={`flex flex-col gap-12 print:gap-0 ${reportFont.className}`}>
       {/* The cover: its own page on paper. */}
       <header className="flex flex-col items-center gap-10 py-16 text-center print:h-[90vh] print:justify-center">
         <div className="flex flex-col gap-5 border-2 border-goal px-16 py-10 text-2xl">
           <p>{t`葛城修験`}</p>
           <p>{t`ユーザー利用統計レポート`}</p>
           <p>{new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, monthNumber - 1, 1)))}</p>
+          {inProgress ? <p className="text-lg">{t`${madeOnText}まで（集計中）`}</p> : null}
         </div>
         <p className="text-base">{report.madeOn.replaceAll("-", "/")}</p>
         <p className="text-base">{i18n.locale === "en" ? ORGANISATION.en : ORGANISATION.ja}</p>
       </header>
 
-      <Section title={t`ユーザーアクセス解析`} notes={[own ? ownNote : consent]}>
-        {own ? (
-          <LineChart days={days} label={t`日別のページビュー`} series={[{ label: t`ページビュー`, color: COLORS[0]!, values: days.map((d) => own.daily.find((v) => v.day === d)?.views ?? 0) }]} />
-        ) : g.status === "ok" ? (
+      <Section title={t`ユーザーアクセス解析`} notes={[ownNote, consent]}>
+        <h3 className={sub}>{t`日別のページビュー`}</h3>
+        <LineChart days={days} label={t`日別のページビュー`} series={[{ label: t`ページビュー`, color: COLORS[0]!, values: days.map((d) => own.daily.find((v) => v.day === d)?.views ?? 0) }]} />
+        <DayCalendar month={report.month} values={new Map(own.daily.map((v) => [v.day, v.views]))} until={report.madeOn} label={t`日別のページビュー`} />
+        <h3 className={sub}>{t`日別の新規ユーザーと再訪問ユーザー（GA4）`}</h3>
+        {g.status === "ok" ? (
           <LineChart
             days={days}
-            label={t`日別の新規ユーザーとリピーター`}
+            label={t`日別の新規ユーザーと再訪問ユーザー`}
             series={[
               { label: t`新規ユーザー`, color: COLORS[0]!, values: days.map((d) => g.visitors.find((v) => v.day === d)?.new ?? 0) },
-              { label: t`リピーター`, color: COLORS[1]!, values: days.map((d) => g.visitors.find((v) => v.day === d)?.returning ?? 0) },
+              { label: t`再訪問ユーザー`, color: COLORS[1]!, values: days.map((d) => g.visitors.find((v) => v.day === d)?.returning ?? 0) },
             ]}
           />
         ) : ga4Missing}
@@ -343,7 +392,6 @@ function MonthlyReport({ report }: { report: Report }) {
       {(["devices", "browsers"] as const).map((part) => {
         const title = part === "devices" ? t`デバイス別アクセス数` : t`ブラウザ別アクセス数`;
         const note = part === "devices" ? t`本グラフは各ページのアクセスをデバイス別にグラフ化して表示しているものです。` : t`本グラフは各ページのアクセスをブラウザ別にグラフ化して表示しているものです。`;
-        if (own) return <Section key={part} title={title}>{noDetail}</Section>;
         if (g.status !== "ok") return <Section key={part} title={title}>{ga4Missing}</Section>;
         const s = stacks(g[part], (k) => (part === "devices" ? k.toUpperCase() : k));
         return (
@@ -354,9 +402,9 @@ function MonthlyReport({ report }: { report: Report }) {
         );
       })}
 
-      <Section title={t`地域・OS別アクセス解析レポート`} notes={[t`本集計は地域・都道府県・市区町村およびOS別のアクセスユーザー数（新規ユーザー・既存ユーザー）を集計したものです。`, consent]}>
-        {own ? (
-          <div className="flex flex-col gap-4">
+      <Section title={t`地域・OS別アクセス解析レポート`} notes={[t`地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（GA4）です。`, consent]}>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="flex flex-col gap-2">
             <Table
               headers={[t`国・都道府県・市区町村`, t`ページビュー`, t`割合 (%)`]}
               numeric={[1, 2]}
@@ -366,21 +414,11 @@ function MonthlyReport({ report }: { report: Report }) {
               })}
             />
             <p className="text-base text-muted">{t`${own.minCityViews}回に満たない市・町は、名前を出さず合計だけにしています（${own.hiddenCityViews}回）。`}</p>
-            {noDetail}
           </div>
-        ) : g.status === "ok" ? (
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Table
-              headers={[t`国・都道府県・市区町村`, t`人数`, t`割合 (%)`]}
-              numeric={[1, 2]}
-              rows={g.regions.map((r) => {
-                const total = g.regions.reduce((a, x) => a + x.users, 0);
-                return [placeLabel(countryName(r.country, i18n.locale), r.region, r.city), r.users.toLocaleString(), percent(r.users, total)];
-              })}
-            />
+          {g.status === "ok" ? (
             <div className="flex flex-col gap-6">
               <Table
-                headers={[t`年`, t`期間`, t`新規ユーザー`, t`既存ユーザー`]}
+                headers={[t`年`, t`期間`, t`新規ユーザー`, t`再訪問ユーザー`]}
                 numeric={[2, 3]}
                 rows={Array.from({ length: 12 }, (_, i) => {
                   const m = `${year}-${String(i + 1).padStart(2, "0")}`;
@@ -391,31 +429,25 @@ function MonthlyReport({ report }: { report: Report }) {
               />
               <Table headers={["OS", t`人数`, t`割合 (%)`]} numeric={[1, 2]} rows={g.os.map((o) => [o.key && o.key !== "(not set)" ? o.key : unknown, o.users.toLocaleString(), percent(o.users, g.os.reduce((a, x) => a + x.users, 0))])} />
             </div>
-          </div>
-        ) : ga4Missing}
+          ) : (
+            ga4Missing
+          )}
+        </div>
       </Section>
 
-      <Section
-        title={t`場所のページビュー`}
-        notes={[
-          t`場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。`,
-          ...(g.status === "ok" ? [consent] : []),
-          ...(report.own ? [t`${monthList(report.own.months)}は、サイト独自の集計です（同意の有無にかかわらず、すべての閲覧）。`] : []),
-        ]}
-      >
-        {g.status === "ok" || report.own
-          ? (() => {
-              const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: nameOf(p), month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
-              return (
-                <Table
-                  headers={[t`場所`, ...Array.from({ length: 12 }, (_, i) => monthName(i + 1)), t`計`]}
-                  numeric={Array.from({ length: 13 }, (_, i) => i + 1)}
-                  rows={v.rows.map((r) => [r.name, ...r.cells.map((n) => (n ? n.toLocaleString() : "")), r.total.toLocaleString()])}
-                  foot={[t`合計`, ...v.totals.map((n) => n.toLocaleString()), v.total.toLocaleString()]}
-                />
-              );
-            })()
-          : ga4Missing}
+      <Section title={t`場所のページビュー`} notes={[t`場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。`, ownNote]}>
+        {(() => {
+          const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: nameOf(p), month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
+          return (
+            <Table
+              headers={[t`場所`, ...Array.from({ length: 12 }, (_, i) => monthName(i + 1)), t`計`]}
+              numeric={Array.from({ length: 13 }, (_, i) => i + 1)}
+              small
+              rows={v.rows.map((r) => [r.name, ...r.cells.map((n) => (n ? n.toLocaleString() : "")), r.total.toLocaleString()])}
+              foot={[t`合計`, ...v.totals.map((n) => n.toLocaleString()), v.total.toLocaleString()]}
+            />
+          );
+        })()}
       </Section>
 
       <Section title={t`登録ユーザー数`} notes={[t`登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。`]}>
@@ -436,6 +468,7 @@ function MonthlyReport({ report }: { report: Report }) {
         <Table
           headers={[t`場所`, ...columns.map(periodName), t`計`]}
           numeric={Array.from({ length: columns.length + 1 }, (_, i) => i + 1)}
+          small
           rows={stampTable.rows.map((r) => [r.name, ...r.cells.map((n) => (n ? n.toLocaleString() : "")), r.total.toLocaleString()])}
           foot={[t`合計`, ...stampTable.totals.map((n) => n.toLocaleString()), stampTable.total.toLocaleString()]}
         />
