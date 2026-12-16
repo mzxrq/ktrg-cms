@@ -1,0 +1,4 @@
+# Findings checked by hand and known not to be secrets. One line per finding: commit:file:rule:line (gitleaks' fingerprint).
+# 2026-12-16, PR #693: the GA4 tests' PEM text, a key generated on each run and a one-letter stand-in (fixed in the next commit).
+5c291beed4217cc8be66a7cc8b40174ce986b5b9:apps/api/src/reports/report.test.ts:private-key:20
+5c291beed4217cc8be66a7cc8b40174ce986b5b9:apps/api/src/reports/report.test.ts:private-key:32
