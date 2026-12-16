@@ -48,7 +48,7 @@ docs/     Design language and longer project notes
 
 ## Getting started
 
-Requirements: Bun 1.4.5, Node, Git and PostgreSQL (Docker recommended). On Linux or WSL, follow `docs/linux-setup.md`.
+Requirements: Bun 1.4.5, Node, Git and PostgreSQL (Docker recommended). On Linux, follow `docs/linux-setup.md` (in WSL, also `docs/wsl-setup.md`).
 
 ```
 bun install
@@ -65,7 +65,8 @@ Geolocation and passkeys need HTTPS, so phone testing uses an HTTPS tunnel. Ever
 |---|---|
 | `COMMANDS.md` | Commands for daily work |
 | `MAINTAINING.md` | Running the live site: deploys, backups, secrets, monitoring, troubleshooting |
-| `docs/linux-setup.md` | Running the project on a Linux PC or in WSL, step by step |
+| `docs/linux-setup.md` | Running the project on a Linux PC (Mint, Ubuntu, Debian), step by step |
+| `docs/wsl-setup.md` | What is different in WSL (Linux inside Windows) |
 | `docs/HANDOVER.md` | Where everything is, who owns what, and the known risks (`CLAUDE.md`, the project rules, is kept outside this repository) |
 | `docs/design-language.md` | How visitor-side screens should look and move |
 
