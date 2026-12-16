@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { I18nProvider } from "@lingui/react";
 import type { MonthlyReport as Report } from "@ktrg/api"; // type only: nothing from the API is bundled
 import { useLingui } from "@lingui/react/macro";
@@ -325,6 +325,24 @@ export function MonthlyReportIn({ report, adminLocale, controls }: { report: Rep
 
 function MonthlyReport({ report }: { report: Report }) {
   const { t, i18n } = useLingui();
+  // A saved PDF is named after the page title: while printing (the button or Ctrl+P), the report's name and month.
+  const fileName = t`葛城修験 月次レポート ${new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${report.month}-01T00:00:00Z`))}`;
+  useEffect(() => {
+    let before = document.title;
+    const start = () => {
+      before = document.title;
+      document.title = fileName;
+    };
+    const end = () => {
+      document.title = before;
+    };
+    window.addEventListener("beforeprint", start);
+    window.addEventListener("afterprint", end);
+    return () => {
+      window.removeEventListener("beforeprint", start);
+      window.removeEventListener("afterprint", end);
+    };
+  }, [fileName]);
   const ageNames = useAgeRangeNames();
   const genderNames = useGenderNames();
   const year = Number(report.month.slice(0, 4));
@@ -523,6 +541,15 @@ function MonthlyReport({ report }: { report: Report }) {
         />
       </Section>
     </article>
+  );
+}
+
+/** The month choice: a new month opens at once (the button stays for a browser without scripts). */
+export function MonthSelect({ name, defaultValue, className, children }: { name: string; defaultValue: string; className: string; children: ReactNode }) {
+  return (
+    <select name={name} defaultValue={defaultValue} className={className} onChange={(e) => e.currentTarget.form?.requestSubmit()}>
+      {children}
+    </select>
   );
 }
 
