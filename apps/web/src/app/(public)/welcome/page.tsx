@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { msg } from "@lingui/core/macro";
 import { WelcomeFlow } from "@/components/settings/WelcomeFlow";
 import { initLingui } from "@/i18n/server";
 import { safeNextPath } from "@/lib/auth-flow";
-import { getPrefs } from "@/lib/server-prefs";
+import { getPrefsState } from "@/lib/server-prefs";
 import { getViewer } from "@/lib/viewer";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,8 +17,12 @@ export async function generateMetadata(): Promise<Metadata> {
 // changed later.
 export default async function WelcomePage({ searchParams }: { searchParams: Promise<{ next?: string; as?: string }> }) {
   await initLingui();
-  const [params, viewer, prefs] = await Promise.all([searchParams, getViewer(searchParams), getPrefs()]);
+  const [params, viewer, prefsState] = await Promise.all([searchParams, getViewer(searchParams), getPrefsState()]);
+  const prefs = prefsState.effective;
   const next = safeNextPath(params.next, "/");
+  // Done once, not shown again: going back would only repeat what 設定 already offers. A signed-in visitor counts only the
+  // account's copy, so a guest who set things up on this phone still gets the new account's questions after registering.
+  if (prefsState.signedIn ? prefsState.account?.setupDone : prefsState.device?.setupDone) redirect(next);
   const askAbout = viewer.ageRange === null && viewer.gender === null && viewer.foundVia === null;
 
   return (
