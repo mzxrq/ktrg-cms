@@ -35,6 +35,7 @@ import { createDrizzlePlaceListStore } from "../content/place-list";
 import { createDrizzleTagStore } from "../posts/tag-store";
 import { TAG_AUDIT } from "../posts/tag-list";
 import { createDrizzleVisitStore } from "../visits/visit-store";
+import { createDrizzleReportStore } from "../reports/report-store";
 import {
   auditLog,
   banners,
@@ -66,6 +67,8 @@ import {
   trailNoticeTranslations,
   users,
   visitCounts,
+  visitEvents,
+  visitMonthly,
   webauthnChallenges,
 } from "./schema";
 import { seed } from "./seed";
@@ -2185,6 +2188,54 @@ describe.skipIf(!url)("list and report stores on real PostgreSQL", () => {
       expect(s.topPages).toEqual([{ path: "/routes", views: 6 }, { path: "/routes/abc", views: 1 }]);
       expect((await store.summary("2026-11-01", "2026-11-30", "/%")).total).toBe(0);
       expect((await store.summary("2026-11-01", "2026-11-30", "/routes/")).total).toBe(1);
+    });
+  });
+
+  test("visits: a raw row is saved as given", async () => {
+    await inRollback(async (tx) => {
+      await tx.delete(visitEvents);
+      const event = { at: new Date("2026-11-10T03:14:00Z"), path: "/routes/2", visitor: "new", entry: true, device: "mobile", os: "iOS", browser: "Safari", country: "JP", region: "27", city: "Sakai" } as const;
+      await createDrizzleVisitStore(asDb(tx)).addEvent(event);
+      expect(await tx.select().from(visitEvents)).toEqual([{ id: expect.any(String), ...event }]);
+    });
+  });
+
+  test("reports: months in Japan time, pages through the export, claims a month once, and rolls old rows up once", async () => {
+    await inRollback(async (tx) => {
+      await tx.delete(visitEvents);
+      await tx.delete(visitMonthly);
+      const store = createDrizzleReportStore(asDb(tx));
+      const visits = createDrizzleVisitStore(asDb(tx));
+      const row = { path: "/", visitor: "new", entry: true, device: "mobile", os: "iOS", browser: "Safari", country: "", region: "", city: "" } as const;
+      await visits.addEvent({ ...row, at: new Date("2026-11-30T15:30:00Z") });
+      await visits.addEvent({ ...row, at: new Date("2026-11-30T14:30:00Z"), entry: false });
+
+      const sorted = async () => (await store.eventCounts("2026-11", "2026-12")).map((r) => `${r.month} ${r.dimension} ${r.value} ${r.n}`).sort();
+      const before = ["2026-11 browser Safari 1", "2026-11 device mobile 1", "2026-11 os iOS 1", "2026-12 browser Safari 1", "2026-12 device mobile 1", "2026-12 os iOS 1", "2026-12 visitor new 1"];
+      expect(await sorted()).toEqual(before);
+
+      const range = [new Date("2026-11-01"), new Date("2027-01-01")] as const;
+      const first = await store.events(...range, null, 1);
+      const rest = await store.events(...range, { at: first[0]!.at, id: first[0]!.id }, 10);
+      expect([...first, ...rest].map((e) => e.at.toISOString())).toEqual(["2026-11-30T14:30:00.000Z", "2026-11-30T15:30:00.000Z"]);
+
+      expect(await store.rollUp(new Date("2026-11-30T15:00:00Z"))).toBe(1);
+      expect(await store.rollUp(new Date("2026-11-30T15:00:00Z"))).toBe(0);
+      expect(await sorted()).toEqual(before);
+
+      expect(await store.claimMonth("1999-01")).toBe(true);
+      expect(await store.claimMonth("1999-01")).toBe(false);
+      await store.releaseMonth("1999-01");
+      expect(await store.claimMonth("1999-01")).toBe(true);
+
+      await store.saveEmailSettings({ enabled: true, recipients: ["a@example.com"], enabledAt: null });
+      expect(await store.emailSettings()).toEqual({ enabled: true, recipients: ["a@example.com"], enabledAt: null });
+
+      // The rest only has to run: its shapes are covered on the memory store.
+      await store.pageCounts("2026-11", "2026-12");
+      await store.names();
+      await store.userCounts();
+      await store.totalsBetween(...range);
     });
   });
 

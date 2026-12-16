@@ -58,6 +58,8 @@ import { createDrizzleDashboardStore } from "./dashboard/dashboard-store";
 import { dashboardRoutes } from "./dashboard/dashboard";
 import { createDrizzleVisitStore } from "./visits/visit-store";
 import { visitRoutes } from "./visits/visits";
+import { reportRoutes } from "./reports/report-routes";
+import { createDrizzleReportStore } from "./reports/report-store";
 import { createDrizzleSiteSettingsStore } from "./site-settings/site-settings-store";
 import { createDrizzlePlaceStore } from "./places/place-store";
 import { createDrizzlePlaceListStore, placeList } from "./content/place-list";
@@ -109,6 +111,7 @@ function getServices(): Services {
         places: createDrizzlePlaceStore(db),
         siteSettings: createDrizzleSiteSettingsStore(db),
         visits: createDrizzleVisitStore(db),
+        reports: createDrizzleReportStore(db),
         dashboard: createDrizzleDashboardStore(db),
         auditList: createDrizzleAuditListStore(db),
         placeList: createDrizzlePlaceListStore(db),
@@ -229,6 +232,7 @@ export function createApp(
     .use(publicPlaceRoutes(() => getServices().places))
     .use(visitRoutes(getServices, opts))
     .use(dashboardRoutes(getServices, opts))
+    .use(reportRoutes(getServices, opts))
     .use(siteSettingsRoutes(getServices, opts))
     .use(publicSettingsRoutes(() => getServices().siteSettings))
     .use(listReadRoutes(auditLogList, getServices, opts))

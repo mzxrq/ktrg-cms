@@ -55,6 +55,7 @@ export function useAdminMenu(lists: { key: string; title: string }[], isAdmin: b
     { key: "routes", href: `${base}/routes`, label: t`コース`, icon: <RouteIcon /> },
     { key: "rallies", href: `${base}/rallies`, label: t`ラリー`, icon: <FlagIcon /> },
     { key: "visits", href: `${base}/visits`, label: t`アクセス解析`, icon: <GlobeIcon /> },
+    ...(isAdmin ? [{ key: "report", href: `${base}/report`, label: t`月次レポート`, icon: <ChartIcon /> }] : []),
     { key: "attention", href: `${base}/attention`, label: t`直すところ`, icon: <WarningIcon /> },
     // Banners live on the home page's screen (ページ > ホーム), and 書き手 and tags in the blog, so they have no line of their own.
     ...lists
@@ -72,7 +73,7 @@ export function useAdminMenu(lists: { key: string; title: string }[], isAdmin: b
     { title: t`コースとラリー`, icon: <RouteIcon />, keys: ["map", "routes", "rallies", "stamps", "places", "directory", "settings"] },
     { title: t`サイトの内容`, icon: <ArticleIcon />, keys: ["notices", "furigana", "pages", "posts"], rest: true },
     { title: t`コミュニティ`, icon: <UserIcon />, keys: ["comments", "users"] },
-    { title: t`運営`, icon: <GlobeIcon />, keys: ["visits", "audit"] },
+    { title: t`運営`, icon: <GlobeIcon />, keys: ["visits", "report", "audit"] },
   ];
   const known = new Set(SECTIONS.flatMap((s) => s.keys));
   return SECTIONS.map((s) => ({

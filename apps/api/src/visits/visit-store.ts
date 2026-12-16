@@ -1,10 +1,13 @@
 import { and, between, desc, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
-import { visitCounts } from "../db/schema";
+import { visitCounts, visitEvents } from "../db/schema";
 import { MIN_CITY_VIEWS, type VisitStore, type VisitSummary } from "./visits";
 
 export function createDrizzleVisitStore(db: Db): VisitStore {
   return {
+    async addEvent(event) {
+      await db.insert(visitEvents).values(event);
+    },
     async add(day, place, path) {
       await db
         .insert(visitCounts)

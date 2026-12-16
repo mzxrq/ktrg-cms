@@ -3,6 +3,7 @@ import { Elysia } from "elysia";
 import { fail } from "../auth/http";
 import type { FuriganaServices } from "../furigana/furigana-words";
 import type { MeServices } from "../me/me-routes";
+import type { ReportServices } from "../reports/report-routes";
 
 /** Compare two secrets without leaking, through timing, how many leading characters matched. */
 function sameSecret(given: string, expected: string): boolean {
@@ -21,7 +22,7 @@ function sameSecret(given: string, expected: string): boolean {
  *   cannot be poked.
  * - It answers only with a count, never an id or an email.
  */
-export function purgeRoutes(getServices: () => Pick<MeServices, "me"> & Partial<Pick<FuriganaServices, "furigana">>, cronSecret: string | undefined) {
+export function purgeRoutes(getServices: () => Pick<MeServices, "me"> & Partial<Pick<FuriganaServices, "furigana"> & Pick<ReportServices, "reports">>, cronSecret: string | undefined) {
   /** null when the caller may go on, otherwise the refusal (404 with no secret set up, 401 with a wrong one). */
   const refuse = (authorization: string | undefined, set: Parameters<typeof fail>[0]) => {
     if (!cronSecret) return fail(set, 404, "not_found");
@@ -41,5 +42,13 @@ export function purgeRoutes(getServices: () => Pick<MeServices, "me"> & Partial<
       if (no) return no;
       const furigana = getServices().furigana;
       return { ok: true as const, ...(furigana ? await furigana.refresh(null) : { added: 0, removed: 0 }) };
+    })
+    // Called once a day: turns raw page views older than 2 years into totals, and sends last month's report if it is due.
+    .post("/monthly-report", async ({ headers, set }) => {
+      const no = refuse(headers.authorization, set);
+      if (no) return no;
+      const reports = getServices().reports;
+      if (!reports) return fail(set, 404, "not_found");
+      return { ok: true as const, rolledUp: await reports.rollUp(), email: await reports.sendDue() };
     });
 }

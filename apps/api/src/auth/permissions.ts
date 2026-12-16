@@ -68,6 +68,10 @@ export const PERMISSIONS = {
   "visit.read": ["editor", "admin"],
   /** The dashboard: the headline numbers and their goals. */
   "dashboard.read": ["admin"],
+  /** The monthly analytics report page. */
+  "report.read": ["admin"],
+  /** Export the raw page views, and set up the monthly report email. */
+  "report.manage": ["admin"],
   "audit.read": ["admin"],
   /** See the list of accounts (the users screen). No fresh login: only changing a role needs one. */
   "user.read": ["admin"],

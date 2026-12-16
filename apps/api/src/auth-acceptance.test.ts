@@ -393,6 +393,7 @@ describe("user B cannot touch user A", () => {
     // Not for people: a scheduler calls it with a bearer secret (404 without one configured); see internal/purge-routes.test.ts.
     "POST /api/v1/internal/purge-deletions",
     "POST /api/v1/internal/furigana-refresh",
+    "POST /api/v1/internal/monthly-report",
   ]);
   /** A well-formed body for each logged-in route that needs one (validation runs before the guard). */
   const BODIES: Record<string, () => unknown> = {
@@ -443,6 +444,7 @@ describe("user B cannot touch user A", () => {
       lat: null, lng: null, positionVerified: false, positionSource: null, addressJa: null, addressEn: null, phone: null, website: null, photoUrl: null, status: "unknown", lastVerified: null,
       listingConfirmed: false, listingNote: null, published: false,
     }),
+    "PUT /api/v1/admin/reports/email-settings": () => ({ enabled: false, recipients: [] }),
     "PUT /api/v1/admin/dashboard/goals": () => ({ visits: null, stamps: 500, signups: null, completions: null }),
     "PUT /api/v1/admin/settings/home-sections": () => ({ tourism: true, pinnedJourney: false }),
     "PUT /api/v1/admin/settings/map-style": () => ({ base: "pale", terrain: "hillshade", terrainOpacity: 0.5, saturation: 0, contrast: 0 }),

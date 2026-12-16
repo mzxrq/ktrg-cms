@@ -720,6 +720,10 @@ msgstr "100%が、国土地理院の地図に自分たちの調整を重ねた�
 msgid "1か所ずつ詳細編集"
 msgstr "1か所ずつ詳細編集"
 
+#: src/app/(admin)/admin/report/page.tsx:69
+msgid "1か月の利用状況です。月は日本時間で数えます。端末、OS、ブラウザ、初めてかどうかは、記録を始めた日からの数字です。"
+msgstr "1か月の利用状況です。月は日本時間で数えます。端末、OS、ブラウザ、初めてかどうかは、記録を始めた日からの数字です。"
+
 #: src/components/admin/HomeTextFields.tsx:53
 msgid "1つ目"
 msgstr "1つ目"
@@ -745,10 +749,12 @@ msgstr "1番目の経由地"
 msgid "1行目は見出しになります。"
 msgstr "1行目は見出しになります。"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:17
 msgid "20代"
 msgstr "20代"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:16
 msgid "20歳未満"
 msgstr "20歳未満"
@@ -757,10 +763,15 @@ msgstr "20歳未満"
 msgid "2つ目"
 msgstr "2つ目"
 
+#: src/app/(admin)/admin/report/page.tsx:96
+msgid "2回目以降"
+msgstr "2回目以降"
+
 #: src/components/map/TrailMap.tsx:197
 msgid "2本指で地図を操作します"
 msgstr "2本指で地図を操作します"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:18
 msgid "30代"
 msgstr "30代"
@@ -786,22 +797,27 @@ msgstr "3つ目"
 msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 msgstr "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:19
 msgid "40代"
 msgstr "40代"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:20
 msgid "50代"
 msgstr "50代"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:21
 msgid "60代"
 msgstr "60代"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:22
 msgid "70代"
 msgstr "70代"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:25
 msgid "70歳以上"
 msgstr "70歳以上"
@@ -818,6 +834,7 @@ msgstr "7日後の削除を予約し、本人に知らせました。"
 msgid "7日間は表示しない"
 msgstr "7日間は表示しない"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:23
 msgid "80代"
 msgstr "80代"
@@ -827,9 +844,14 @@ msgstr "80代"
 msgid "8文字以上にしてください。記号はなくてもかまいません。"
 msgstr "8文字以上にしてください。記号はなくてもかまいません。"
 
+#: src/app/(admin)/admin/report/page.tsx:52
 #: src/components/auth/AboutYou.tsx:24
 msgid "90歳以上"
 msgstr "90歳以上"
+
+#: src/app/(admin)/admin/report/page.tsx:132
+msgid "CSVをダウンロード"
+msgstr "CSVをダウンロード"
 
 #: src/components/map/TrailMap.tsx:198
 msgid "Ctrl＋スクロールで地図を拡大・縮小"
@@ -918,6 +940,7 @@ msgstr "ID: {0}"
 msgid "MP4（H.264）かWebM、200MBまで。スマホで見やすいよう、書き出しは720p・1.5〜2Mbps程度（8分で100MB前後）がおすすめです。ffmpegなら：ffmpeg -i 元.mp4 -vf scale=-2:720 -c:v libx264 -b:v 1800k -c:a aac -b:a 96k -movflags +faststart 出力.mp4"
 msgstr "MP4（H.264）かWebM、200MBまで。スマホで見やすいよう、書き出しは720p・1.5〜2Mbps程度（8分で100MB前後）がおすすめです。ffmpegなら：ffmpeg -i 元.mp4 -vf scale=-2:720 -c:v libx264 -b:v 1800k -c:a aac -b:a 96k -movflags +faststart 出力.mp4"
 
+#: src/app/(admin)/admin/report/page.tsx:53
 #: src/components/auth/AboutYou.tsx:141
 msgid "QRコード・看板"
 msgstr "QRコード・看板"
@@ -930,6 +953,7 @@ msgstr "Safariの画面下部（または上部）にある共有ボタン（<0/
 msgid "Safariの画面下部（または上部）にある共有ボタンをタップします。"
 msgstr "Safariの画面下部（または上部）にある共有ボタンをタップします。"
 
+#: src/app/(admin)/admin/report/page.tsx:53
 #: src/components/auth/AboutYou.tsx:143
 msgid "SNS"
 msgstr "SNS"
@@ -1107,6 +1131,10 @@ msgstr "アドバイス"
 msgid "あなたのことを、少しだけ教えてください。答えなくても大丈夫です。あとから変えられます。"
 msgstr "あなたのことを、少しだけ教えてください。答えなくても大丈夫です。あとから変えられます。"
 
+#: src/components/admin/ReportEmailForm.tsx:54
+msgid "あなたのメールアドレスに送りました。"
+msgstr "あなたのメールアドレスに送りました。"
+
 #: src/components/settings/PrefsForm.tsx:133
 msgid "アニメーション"
 msgstr "アニメーション"
@@ -1247,6 +1275,10 @@ msgstr "おすすめ"
 msgid "おすすめのスタンプラリー"
 msgstr "おすすめのスタンプラリー"
 
+#: src/components/admin/ReportEmailForm.tsx:45
+msgid "オフ"
+msgstr "オフ"
+
 #: src/components/admin/HomeSectionsForm.tsx:69
 msgid "オフ（ふつう）では、ページと一緒にスクロールします。"
 msgstr "オフ（ふつう）では、ページと一緒にスクロールします。"
@@ -1272,6 +1304,10 @@ msgstr "オフライン保存"
 #: src/components/OfflinePack.tsx:82
 msgid "オフライン保存 ({percent}%)"
 msgstr "オフライン保存 ({percent}%)"
+
+#: src/components/admin/ReportEmailForm.tsx:45
+msgid "オン"
+msgstr "オン"
 
 #: src/components/ProfileSettings.tsx:152
 msgid "お住まい"
@@ -1518,7 +1554,7 @@ msgstr "コースでつくったラリー：えらんだコースを全部終え
 msgid "コースでつくる"
 msgstr "コースでつくる"
 
-#: src/components/admin/admin-menu.tsx:72
+#: src/components/admin/admin-menu.tsx:73
 msgid "コースとラリー"
 msgstr "コースとラリー"
 
@@ -1899,6 +1935,10 @@ msgstr "このコースを選ぶ"
 msgid "このコメントを削除します。元に戻せません。"
 msgstr "このコメントを削除します。元に戻せません。"
 
+#: src/app/(admin)/admin/report/page.tsx:116
+msgid "このサイトを知ったきっかけ"
+msgstr "このサイトを知ったきっかけ"
+
 #: src/components/StampHere.tsx:147
 msgid "このスタンプだけ"
 msgstr "このスタンプだけ"
@@ -2105,6 +2145,7 @@ msgstr "この文章は日本語のみです。"
 msgid "この期間のスタンプは、まだありません。"
 msgstr "この期間のスタンプは、まだありません。"
 
+#: src/app/(admin)/admin/report/page.tsx:45
 #: src/app/(admin)/admin/visits/page.tsx:89
 msgid "この期間の記録は、まだありません。"
 msgstr "この期間の記録は、まだありません。"
@@ -2228,6 +2269,10 @@ msgstr "この設定は、本番のサイトにすぐ反映されます。すべ
 msgid "この設定は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr "この設定は、本番のサイトにすぐ反映されます。保存しますか？"
 
+#: src/app/(admin)/admin/report/settings/page.tsx:25
+msgid "この設定は、管理者だけが変えられます。"
+msgstr "この設定は、管理者だけが変えられます。"
+
 #: src/components/SpotText.tsx:26
 #: src/components/SpotText.tsx:42
 msgid "この説明は日本語のみです。"
@@ -2242,7 +2287,7 @@ msgstr "この顔・指紋のログインを消しますか？"
 msgid "コピーしました"
 msgstr "コピーしました"
 
-#: src/components/admin/admin-menu.tsx:74
+#: src/components/admin/admin-menu.tsx:75
 msgid "コミュニティ"
 msgstr "コミュニティ"
 
@@ -2363,7 +2408,7 @@ msgstr "サイトに反映しますか？"
 msgid "サイトのトップへ"
 msgstr "サイトのトップへ"
 
-#: src/components/admin/admin-menu.tsx:73
+#: src/components/admin/admin-menu.tsx:74
 msgid "サイトの内容"
 msgstr "サイトの内容"
 
@@ -2461,6 +2506,7 @@ msgid "スタッフの確認後、公開されます。"
 msgstr "スタッフの確認後、公開されます。"
 
 #: src/app/(admin)/admin/page.tsx:78
+#: src/app/(admin)/admin/report/page.tsx:92
 #: src/app/(public)/rallies/[id]/page.tsx:180
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:146
@@ -2814,6 +2860,10 @@ msgstr "スポット情報は準備中です。"
 msgid "スポット詳細を見る"
 msgstr "スポット詳細を見る"
 
+#: src/app/(admin)/admin/report/page.tsx:49
+msgid "スマートフォン"
+msgstr "スマートフォン"
+
 #: src/components/admin/PagePreview.tsx:47
 msgid "スマホ幅"
 msgstr "スマホ幅"
@@ -2835,6 +2885,7 @@ msgstr "そのほかの見出し"
 msgid "そのまま"
 msgstr "そのまま"
 
+#: src/app/(admin)/admin/report/page.tsx:49
 #: src/app/(admin)/admin/visits/page.tsx:109
 #: src/components/AccessList.tsx:9
 #: src/components/admin/map-editor/MapEditor.tsx:899
@@ -2900,6 +2951,10 @@ msgstr "ダッシュボード（管理）"
 msgid "たった今"
 msgstr "たった今"
 
+#: src/app/(admin)/admin/report/page.tsx:49
+msgid "タブレット"
+msgstr "タブレット"
+
 #: src/components/admin/useChecklistLabels.ts:22
 msgid "チェック"
 msgstr "チェック"
@@ -2907,6 +2962,10 @@ msgstr "チェック"
 #: src/components/admin/WaypointTypeFields.tsx:85
 msgid "チェックを入れると、自動ルート生成の対象から外れます。代わりに、直前の経由地からこの地点までの寄り道ルート（青い点線）を地図上で描画できます。分岐点となる経由地の直後に配置してください。"
 msgstr "チェックを入れると、自動ルート生成の対象から外れます。代わりに、直前の経由地からこの地点までの寄り道ルート（青い点線）を地図上で描画できます。分岐点となる経由地の直後に配置してください。"
+
+#: src/app/(admin)/admin/report/page.tsx:53
+msgid "チラシ"
+msgstr "チラシ"
 
 #: src/components/auth/RegisterFlow.tsx:128
 #: src/components/auth/RegisterFlow.tsx:184
@@ -3114,6 +3173,7 @@ msgstr "はじめての設定"
 msgid "はじめのラリー"
 msgstr "はじめのラリー"
 
+#: src/app/(admin)/admin/report/page.tsx:124
 #: src/app/(admin)/admin/visits/page.tsx:67
 msgid "はじめの日"
 msgstr "はじめの日"
@@ -3231,6 +3291,10 @@ msgstr "パスワードを設定しています。忘れたときは、メール
 #: src/components/PointKindName.tsx:17
 msgid "バス停"
 msgstr "バス停"
+
+#: src/app/(admin)/admin/report/page.tsx:49
+msgid "パソコン"
+msgstr "パソコン"
 
 #: src/components/admin/HomeTextFields.tsx:100
 msgid "パソコンの画面の写真"
@@ -3387,6 +3451,10 @@ msgstr "フッター"
 msgid "プライバシーポリシー"
 msgstr "プライバシーポリシー"
 
+#: src/app/(admin)/admin/report/page.tsx:102
+msgid "ブラウザ"
+msgstr "ブラウザ"
+
 #: src/components/InstallSteps.tsx:139
 msgid "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
 msgstr "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
@@ -3460,7 +3528,7 @@ msgid "プロフィール写真"
 msgstr "プロフィール写真"
 
 #: src/app/(admin)/admin/pages/page.tsx:30
-#: src/components/admin/admin-menu.tsx:63
+#: src/components/admin/admin-menu.tsx:64
 #: src/components/admin/AdminCommandPalette.tsx:134
 msgid "ページ"
 msgstr "ページ"
@@ -3481,6 +3549,10 @@ msgstr "ページが見つかりません"
 #: src/app/(admin)/admin/visits/page.tsx:52
 msgid "ページが開かれた回数を、接続元のおおよその地域（国・都道府県・市）ごとに数えています。IPアドレスや個人は記録しません。市や町の位置は、実際の場所とずれることがあります。"
 msgstr "ページが開かれた回数を、接続元のおおよその地域（国・都道府県・市）ごとに数えています。IPアドレスや個人は記録しません。市や町の位置は、実際の場所とずれることがあります。"
+
+#: src/app/(admin)/admin/report/page.tsx:121
+msgid "ページが開かれた記録を、1行ずつダウンロードします。書き出したことは変更履歴に残ります。取り扱いに注意してください。"
+msgstr "ページが開かれた記録を、1行ずつダウンロードします。書き出したことは変更履歴に残ります。取り扱いに注意してください。"
 
 #: src/components/BackToTop.tsx:15
 #: src/components/ScrollTopButton.tsx:29
@@ -3740,6 +3812,10 @@ msgstr "メールの番号で確認"
 msgid "メールの番号や顔・指紋では、これまでどおりログインできます。"
 msgstr "メールの番号や顔・指紋では、これまでどおりログインできます。"
 
+#: src/app/(admin)/admin/report/page.tsx:73
+msgid "メールの設定"
+msgstr "メールの設定"
+
 #: src/components/settings/LoginMethods.tsx:55
 msgid "メールを追加する"
 msgstr "メールを追加する"
@@ -3822,6 +3898,7 @@ msgstr "もう一度試す"
 msgid "もう一度送りました。届かないときは、1分ほど待ってからお試しください。"
 msgstr "もう一度送りました。届かないときは、1分ほど待ってからお試しください。"
 
+#: src/app/(admin)/admin/report/page.tsx:46
 #: src/app/(admin)/admin/visits/page.tsx:112
 #: src/app/(admin)/admin/visits/page.tsx:115
 #: src/app/(admin)/admin/visits/page.tsx:118
@@ -3884,9 +3961,21 @@ msgstr "よくあるご質問"
 msgid "よく寄せられる質問と、その答えをまとめています。"
 msgstr "よく寄せられる質問と、その答えをまとめています。"
 
+#: src/app/(admin)/admin/report/page.tsx:109
+msgid "よく見られたコース（月ごと）"
+msgstr "よく見られたコース（月ごと）"
+
 #: src/app/(admin)/admin/visits/page.tsx:111
 msgid "よく見られたページ"
 msgstr "よく見られたページ"
+
+#: src/app/(admin)/admin/report/page.tsx:108
+msgid "よく見られたページ（月ごと）"
+msgstr "よく見られたページ（月ごと）"
+
+#: src/app/(admin)/admin/report/page.tsx:110
+msgid "よく見られた場所（月ごと）"
+msgstr "よく見られた場所（月ごと）"
 
 #: src/components/admin/RubyEditor.tsx:47
 msgid "よみ"
@@ -4351,6 +4440,8 @@ msgstr "下書きの経由地は、公開されるまで数に入りません。
 msgid "下線"
 msgstr "下線"
 
+#: src/app/(admin)/admin/report/page.tsx:62
+#: src/app/(admin)/admin/report/page.tsx:63
 #: src/app/(admin)/admin/visits/page.tsx:38
 msgid "不明"
 msgstr "不明"
@@ -4631,6 +4722,7 @@ msgstr "例えば、所要時間4時間・距離8km・登り500m・下り500mの
 #: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:208
 #: src/components/admin/FuriganaWords.tsx:151
+#: src/components/admin/ReportEmailForm.tsx:52
 #: src/components/ProfileSettings.tsx:271
 msgid "保存"
 msgstr "保存"
@@ -4671,6 +4763,7 @@ msgstr "保存して次へ"
 #: src/components/admin/HomeSectionsForm.tsx:40
 #: src/components/admin/PhotoLibrary.tsx:303
 #: src/components/admin/RallyEditor.tsx:82
+#: src/components/admin/ReportEmailForm.tsx:31
 #: src/components/admin/useRouteDraft.ts:292
 #: src/components/ProfileSettings.tsx:217
 #: src/components/settings/PrefsForm.tsx:74
@@ -4733,6 +4826,10 @@ msgstr "保存できませんでした。"
 #: src/components/admin/LargeStyleUpload.tsx:68
 msgid "保存できませんでした。ファイルの中身か、電波を確かめてください。"
 msgstr "保存できませんでした。ファイルの中身か、電波を確かめてください。"
+
+#: src/components/admin/ReportEmailForm.tsx:31
+msgid "保存できませんでした。メールアドレスを確かめてください（10件まで）。"
+msgstr "保存できませんでした。メールアドレスを確かめてください（10件まで）。"
 
 #: src/components/ProfilePhoto.tsx:55
 msgid "保存できませんでした。もう一度お試しください。"
@@ -4801,6 +4898,10 @@ msgstr "元に戻しますか？"
 #: src/components/admin/map-editor/MapEditor.tsx:1177
 msgid "元に戻す"
 msgstr "元に戻す"
+
+#: src/app/(admin)/admin/report/page.tsx:120
+msgid "元のデータを書き出す（CSV）"
+msgstr "元のデータを書き出す（CSV）"
 
 #: src/components/admin/PhotoLibrary.tsx:323
 #: src/components/admin/PhotoListEditor.tsx:68
@@ -5363,6 +5464,15 @@ msgstr "列幅を変更"
 msgid "初めから入っている設定に戻しました。"
 msgstr "初めから入っている設定に戻しました。"
 
+#: src/app/(admin)/admin/report/page.tsx:96
+msgid "初めて"
+msgstr "初めて"
+
+#: src/app/(admin)/admin/report/page.tsx:95
+#: src/app/(admin)/admin/report/page.tsx:96
+msgid "初めての訪問と、2回目以降の訪問"
+msgstr "初めての訪問と、2回目以降の訪問"
+
 #: src/components/admin/LargeStyleUpload.tsx:91
 msgid "初めの設定に戻す"
 msgstr "初めの設定に戻す"
@@ -5555,6 +5665,11 @@ msgstr "前へ"
 msgid "前後の記事"
 msgstr "前後の記事"
 
+#. placeholder {0}: n.toLocaleString()
+#: src/app/(admin)/admin/report/page.tsx:64
+msgid "前月 {0}"
+msgstr "前月 {0}"
+
 #: src/components/admin/AdminListTable.tsx:264
 msgid "加えました。"
 msgstr "加えました。"
@@ -5700,6 +5815,10 @@ msgstr "南西"
 #: src/components/admin/CourseAreaEditor.tsx:208
 msgid "南西の角"
 msgstr "南西の角"
+
+#: src/app/(admin)/admin/report/page.tsx:71
+msgid "印刷・PDFで保存"
+msgstr "印刷・PDFで保存"
 
 #: src/components/admin/GradingFields.tsx:46
 msgid "厳しい岩場や藪こぎが続く。道を自分で見つける技術と、高い判断力が必要。"
@@ -5940,6 +6059,11 @@ msgstr "四すみの緯度・経度"
 msgid "回"
 msgstr "回"
 
+#: src/app/(admin)/admin/report/page.tsx:51
+msgid "回答しない"
+msgstr "回答しない"
+
+#: src/app/(admin)/admin/report/page.tsx:103
 #: src/app/(admin)/admin/visits/page.tsx:108
 msgid "国"
 msgstr "国"
@@ -6067,7 +6191,7 @@ msgid "地図の表示切替"
 msgstr "地図の表示切替"
 
 #: src/app/(admin)/admin/settings/page.tsx:24
-#: src/components/admin/admin-menu.tsx:66
+#: src/components/admin/admin-menu.tsx:67
 #: src/components/admin/SiteSettingsForm.tsx:91
 msgid "地図の見た目"
 msgstr "地図の見た目"
@@ -6176,6 +6300,7 @@ msgstr "地図上のスポット表示は準備中です。"
 msgid "地図上のピンをクリック"
 msgstr "地図上のピンをクリック"
 
+#: src/app/(admin)/admin/report/page.tsx:104
 #: src/app/(admin)/admin/visits/page.tsx:114
 msgid "地域（日本は都道府県）"
 msgstr "地域（日本は都道府県）"
@@ -6338,6 +6463,7 @@ msgstr "太字"
 msgid "奈良県"
 msgstr "奈良県"
 
+#: src/app/(admin)/admin/report/page.tsx:51
 #: src/components/auth/AboutYou.tsx:32
 msgid "女性"
 msgstr "女性"
@@ -6438,6 +6564,10 @@ msgstr "小さくする"
 msgid "小見出し"
 msgstr "小見出し"
 
+#: src/app/(admin)/admin/report/page.tsx:50
+msgid "少人数の区分（合計）"
+msgstr "少人数の区分（合計）"
+
 #: src/components/admin/RouteHistory.tsx:50
 msgid "履歴を読み込めませんでした。"
 msgstr "履歴を読み込めませんでした。"
@@ -6470,6 +6600,7 @@ msgstr "左折"
 msgid "市"
 msgstr "市"
 
+#: src/app/(admin)/admin/report/page.tsx:105
 #: src/app/(admin)/admin/visits/page.tsx:117
 msgid "市・町"
 msgstr "市・町"
@@ -6875,6 +7006,10 @@ msgstr "新しくページを追加する場合は、「記事とページ」か
 msgid "新しく作るには、名前（日本語）が必要です"
 msgstr "新しく作るには、名前（日本語）が必要です"
 
+#: src/app/(admin)/admin/report/page.tsx:90
+msgid "新しく登録した人"
+msgstr "新しく登録した人"
+
 #: src/components/admin/NewCourseSetup.tsx:43
 msgid "新規コース"
 msgstr "新規コース"
@@ -7027,9 +7162,42 @@ msgstr "書き手を管理する"
 msgid "書き方"
 msgstr "書き方"
 
+#: src/app/(admin)/admin/report/page.tsx:80
+msgid "月"
+msgstr "月"
+
+#: src/app/(admin)/admin/report/page.tsx:61
+msgid "月ごとの閲覧数"
+msgstr "月ごとの閲覧数"
+
 #: src/components/admin/HoursInput.tsx:15
 msgid "月曜日"
 msgstr "月曜日"
+
+#: src/components/admin/admin-menu.tsx:58
+msgid "月次レポート"
+msgstr "月次レポート"
+
+#. placeholder {0}: r.month
+#: src/app/(admin)/admin/report/page.tsx:69
+msgid "月次レポート {0}"
+msgstr "月次レポート {0}"
+
+#: src/app/(admin)/admin/report/page.tsx:16
+msgid "月次レポート（管理）"
+msgstr "月次レポート（管理）"
+
+#: src/app/(admin)/admin/report/settings/page.tsx:20
+msgid "月次レポートのメール"
+msgstr "月次レポートのメール"
+
+#: src/app/(admin)/admin/report/settings/page.tsx:11
+msgid "月次レポートのメール（管理）"
+msgstr "月次レポートのメール（管理）"
+
+#: src/app/(admin)/admin/report/page.tsx:40
+msgid "月次レポートは、管理者だけが見られます。"
+msgstr "月次レポートは、管理者だけが見られます。"
 
 #: src/components/useErrorMessages.ts:62
 msgid "有効なスタンプが残っている経由地は削除できません。先に「スタンプ」一覧で取り消すか、「非公開にする」を使用してください。"
@@ -7071,6 +7239,7 @@ msgid "未入力の場合、遥拝場所が設定されていれば「〇〇か�
 msgstr "未入力の場合、遥拝場所が設定されていれば「〇〇から遥拝」、未設定なら「ルート外」と表示されます。"
 
 #: src/app/(admin)/admin/page.tsx:40
+#: src/app/(admin)/admin/report/page.tsx:50
 msgid "未回答"
 msgstr "未回答"
 
@@ -7172,6 +7341,7 @@ msgstr "案内のみ"
 msgid "案内のみ（スタンプなし）"
 msgstr "案内のみ（スタンプなし）"
 
+#: src/app/(admin)/admin/report/page.tsx:53
 #: src/components/admin/map-editor/MapEditor.tsx:1062
 #: src/components/auth/AboutYou.tsx:144
 msgid "検索"
@@ -7357,6 +7527,10 @@ msgstr "残すのにおすすめ"
 #: src/components/navigation/NavigationHud.tsx:356
 msgid "残り {0}（{1}）"
 msgstr "残り {0}（{1}）"
+
+#: src/components/admin/ReportEmailForm.tsx:47
+msgid "毎月1日に、前の月のレポートを送ります。オンにしても、すでに終わった月の分は送りません。送り先どうしには、お互いのアドレスが見えます。"
+msgstr "毎月1日に、前の月のレポートを送ります。オンにしても、すでに終わった月の分は送りません。送り先どうしには、お互いのアドレスが見えます。"
 
 #: src/components/map/PlacesPanel.tsx:44
 #: src/components/PointKindName.tsx:15
@@ -7667,6 +7841,7 @@ msgstr "理由（管理者だけに見えます）"
 msgid "申し訳ありません。ただいまページを読み込めない状態です。再読み込みしても解決しない場合は、しばらく時間をおいてから再度お試しください。"
 msgstr "申し訳ありません。ただいまページを読み込めない状態です。再読み込みしても解決しない場合は、しばらく時間をおいてから再度お試しください。"
 
+#: src/app/(admin)/admin/report/page.tsx:51
 #: src/components/auth/AboutYou.tsx:33
 msgid "男性"
 msgstr "男性"
@@ -7741,6 +7916,23 @@ msgstr "登録ありがとうございます"
 #: src/components/admin/GoalsForm.tsx:21
 msgid "登録した人"
 msgstr "登録した人"
+
+#: src/app/(admin)/admin/report/page.tsx:115
+msgid "登録した年"
+msgstr "登録した年"
+
+#: src/app/(admin)/admin/report/page.tsx:89
+msgid "登録している人"
+msgstr "登録している人"
+
+#: src/app/(admin)/admin/report/page.tsx:113
+msgid "登録している人の年代"
+msgstr "登録している人の年代"
+
+#: src/app/(admin)/admin/report/page.tsx:114
+#: src/app/(admin)/admin/report/page.tsx:114
+msgid "登録している人の性別"
+msgstr "登録している人の性別"
 
 #: src/components/SignInPrompt.tsx:39
 msgid "登録しなくても、スタンプは押せます。"
@@ -7817,7 +8009,7 @@ msgstr "直して承認"
 msgid "直す"
 msgstr "直す"
 
-#: src/components/admin/admin-menu.tsx:58
+#: src/components/admin/admin-menu.tsx:59
 msgid "直すところ"
 msgstr "直すところ"
 
@@ -7836,6 +8028,10 @@ msgstr "省略可"
 #: src/components/ProfileSettings.tsx:155
 msgid "知ったきっかけ"
 msgstr "知ったきっかけ"
+
+#: src/app/(admin)/admin/report/page.tsx:53
+msgid "知人から"
+msgstr "知人から"
 
 #: src/components/admin/CourseMapEditor.tsx:152
 msgid "破棄"
@@ -7960,6 +8156,11 @@ msgstr "空のままにすると、コースの写真が使われます。日本
 msgid "立体の地図（3D）"
 msgstr "立体の地図（3D）"
 
+#: src/app/(admin)/admin/report/page.tsx:100
+#: src/app/(admin)/admin/report/page.tsx:100
+msgid "端末"
+msgstr "端末"
+
 #: src/components/settings/PasskeyManager.tsx:139
 msgid "端末の名前"
 msgstr "端末の名前"
@@ -8083,6 +8284,7 @@ msgstr "紹介コメント"
 msgid "紹介をスキップ"
 msgstr "紹介をスキップ"
 
+#: src/app/(admin)/admin/report/page.tsx:128
 #: src/app/(admin)/admin/visits/page.tsx:71
 msgid "終わりの日"
 msgstr "終わりの日"
@@ -8409,6 +8611,10 @@ msgstr "脚注"
 msgid "自分だけが使う端末のときに選んでください。"
 msgstr "自分だけが使う端末のときに選んでください。"
 
+#: src/components/admin/ReportEmailForm.tsx:55
+msgid "自分にテストを送る"
+msgstr "自分にテストを送る"
+
 #: src/components/GuestBackup.tsx:36
 msgid "自分に送っておくと、ブラウザのデータが消えても、このリンクからスタンプをもどせます。ほかの人には見せないでください。"
 msgstr "自分に送っておくと、ブラウザのデータが消えても、このリンクからスタンプをもどせます。ほかの人には見せないでください。"
@@ -8433,6 +8639,10 @@ msgstr "自動"
 #: src/components/landing/HeroSlides.tsx:95
 msgid "自動で切り替える"
 msgstr "自動で切り替える"
+
+#: src/components/admin/ReportEmailForm.tsx:44
+msgid "自動で送る"
+msgstr "自動で送る"
 
 #: src/components/admin/CourseAreaEditor.tsx:243
 msgid "自動にもどす"
@@ -8599,6 +8809,7 @@ msgstr "表示・設定"
 msgid "表示している読み"
 msgstr "表示している読み"
 
+#: src/app/(admin)/admin/report/page.tsx:84
 #: src/app/(admin)/admin/visits/page.tsx:79
 #: src/components/admin/HomeLayoutEditor.tsx:168
 msgid "表示する"
@@ -8732,6 +8943,7 @@ msgstr "見出しは、よくあるご質問では質問、ガイドでは手順
 msgid "観光"
 msgstr "観光"
 
+#: src/app/(admin)/admin/report/page.tsx:53
 #: src/components/auth/AboutYou.tsx:142
 msgid "観光サイト"
 msgstr "観光サイト"
@@ -8948,6 +9160,8 @@ msgid "読み込めませんでした。"
 msgstr "読み込めませんでした。"
 
 #: src/app/(admin)/admin/page.tsx:59
+#: src/app/(admin)/admin/report/page.tsx:40
+#: src/app/(admin)/admin/report/settings/page.tsx:25
 #: src/app/(admin)/admin/visits/page.tsx:85
 msgid "読み込めませんでした。しばらくしてから、ページを開き直してください。"
 msgstr "読み込めませんでした。しばらくしてから、ページを開き直してください。"
@@ -9116,6 +9330,18 @@ msgstr "送っています… {0}/{1}"
 msgid "送っています… {percent}%"
 msgstr "送っています… {percent}%"
 
+#: src/components/admin/ReportEmailForm.tsx:47
+msgid "送り先（1行に1つ）"
+msgstr "送り先（1行に1つ）"
+
+#: src/components/admin/ReportEmailForm.tsx:30
+msgid "送るときは、メールアドレスを1つ以上入れてください。"
+msgstr "送るときは、メールアドレスを1つ以上入れてください。"
+
+#: src/components/admin/ReportEmailForm.tsx:54
+msgid "送れませんでした。"
+msgstr "送れませんでした。"
+
 #: src/components/ProfileSettings.tsx:180
 msgid "送信"
 msgstr "送信"
@@ -9202,7 +9428,7 @@ msgstr "連携されていないアカウントで認証されました。連携
 msgid "進み具合、次に向かう場所、お知らせをまとめて確認できます。"
 msgstr "進み具合、次に向かう場所、お知らせをまとめて確認できます。"
 
-#: src/components/admin/admin-menu.tsx:75
+#: src/components/admin/admin-menu.tsx:76
 msgid "運営"
 msgstr "運営"
 
@@ -9475,6 +9701,10 @@ msgstr "開く"
 #: src/components/StatusWord.tsx:38
 msgid "開放中"
 msgstr "開放中"
+
+#: src/app/(admin)/admin/report/page.tsx:91
+msgid "閲覧数"
+msgstr "閲覧数"
 
 #: src/components/admin/SiteSettingsForm.tsx:52
 msgid "陰影（やわらかい影）"

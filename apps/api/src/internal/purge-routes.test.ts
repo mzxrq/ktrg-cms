@@ -45,6 +45,29 @@ describe("POST /internal/purge-deletions", () => {
   });
 });
 
+describe("POST /internal/monthly-report", () => {
+  const hit = (cronSecret: string | undefined, authorization?: string) => {
+    let calls = 0;
+    const reports = { rollUp: async () => (calls++, 3), sendDue: async () => "off" as const };
+    const app = new Elysia({ prefix: "/api/v1" }).use(purgeRoutes(() => ({ me: {}, reports }) as never, cronSecret));
+    const res = app.handle(new Request("http://localhost/api/v1/internal/monthly-report", { method: "POST", headers: authorization ? { authorization } : {} }));
+    return { res, calls: () => calls };
+  };
+
+  test("the right secret runs the cleanup and the send", async () => {
+    const r = await hit(secret, `Bearer ${secret}`).res;
+    expect(await r.json()).toEqual({ ok: true, rolledUp: 3, email: "off" });
+  });
+
+  test("a wrong secret, or none configured, does nothing", async () => {
+    for (const [configured, header, status] of [[secret, "Bearer wrong", 401], [undefined, `Bearer ${secret}`, 404]] as const) {
+      const { res, calls } = hit(configured, header);
+      expect((await res).status).toBe(status);
+      expect(calls()).toBe(0);
+    }
+  });
+});
+
 describe("POST /internal/furigana-refresh", () => {
   const hit = (cronSecret: string | undefined, authorization?: string) => {
     let calls = 0;

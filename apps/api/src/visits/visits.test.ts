@@ -40,6 +40,17 @@ describe("where a visit came from", () => {
     expect(placeFrom(from("大阪市", "27"), true).region).toBe("27");
   });
 
+  test("on a Linux server behind Cloudflare, reads Cloudflare's headers", () => {
+    const cf = (country: string, city: string) => new Headers({ "cf-ipcountry": country, "cf-region-code": "27", "cf-ipcity": city });
+    expect(placeFrom(cf("JP", "Osaka"), true)).toEqual({ country: "JP", region: "27", city: "Osaka" });
+    // Cloudflare sends UTF-8 bytes, which arrive as one character per byte.
+    expect(placeFrom(cf("BR", Buffer.from("São Paulo").toString("latin1")), true).city).toBe("São Paulo");
+    // XX is Cloudflare's "unknown", T1 is Tor: neither is a country.
+    expect(placeFrom(cf("XX", ""), true).country).toBe("");
+    expect(placeFrom(cf("T1", ""), true).country).toBe("");
+    expect(placeFrom(cf("JP", "Osaka"), false)).toEqual({ country: "", region: "", city: "" });
+  });
+
   test("the headers are not believed when the proxy is not trusted", () => {
     expect(placeFrom(from("御所市"), false)).toEqual({ country: "", region: "", city: "" });
   });
@@ -117,6 +128,58 @@ describe("counting", () => {
   });
 });
 
+describe("the raw row for each view", () => {
+  const at = new Date("2026-10-27T03:14:00Z");
+  const setup = () => {
+    const store = createMemoryVisitStore();
+    const logged: string[] = [];
+    return { store, logged, svc: createVisitService({ store, now: () => at, log: (line) => logged.push(line) }) };
+  };
+
+  test("one counted view saves one row: time, page, place, device, OS, browser and new or repeat", async () => {
+    const { svc, store } = setup();
+    await svc.record("/ja/routes/2?x=1", from("御所市"), true, { visitor: "new", entry: true, touch: true });
+    expect(store.events).toEqual([{ at, path: "/routes/2", visitor: "new", entry: true, device: "mobile", os: "iOS", browser: "Safari", country: "JP", region: "29", city: "御所市" }]);
+  });
+
+  test("the user agent itself is not in the row", async () => {
+    const { svc, store } = setup();
+    await svc.record("/", from("御所市"), true);
+    expect(JSON.stringify(store.events)).not.toContain("Mozilla");
+  });
+
+  test("a page from before this change, or a browser with storage off, is saved as unknown visitor", async () => {
+    const { svc, store } = setup();
+    await svc.record("/", from("御所市"), true);
+    expect(store.events[0]).toMatchObject({ visitor: "", entry: false });
+  });
+
+  test("Do Not Track, Global Privacy Control, bots and uncounted pages save no row", async () => {
+    const { svc, store } = setup();
+    await svc.record("/", from("x", "29", "JP", { dnt: "1" }), true);
+    await svc.record("/", from("x", "29", "JP", { "sec-gpc": "1" }), true);
+    await svc.record("/", from("x", "29", "JP", { "user-agent": "Googlebot/2.1" }), true);
+    await svc.record("/admin", from("x"), true);
+    expect(store.events).toEqual([]);
+  });
+
+  test("without a trusted proxy the row has no place", async () => {
+    const { svc, store } = setup();
+    await svc.record("/", from("御所市"), false);
+    expect(store.events[0]).toMatchObject({ country: "", region: "", city: "" });
+  });
+
+  test("a row that cannot be saved does not lose the count, and nothing about the visit is logged", async () => {
+    const { svc, store, logged } = setup();
+    store.addEvent = async () => {
+      throw new Error("Failed query: insert ... params: 御所市");
+    };
+    expect(await svc.record("/", from("御所市"), true)).toBe(true);
+    expect((await svc.summary("2026-10-27", "2026-10-27", null)).total).toBe(1);
+    expect(logged).toEqual(["[visits] raw row not saved: Error"]);
+  });
+});
+
 describe("the routes", () => {
   const user = (role: AuthUser["role"], n: number): AuthUser => ({ id: `${n}${n}${n}${n}${n}${n}${n}${n}-1111-4111-8111-111111111111`, email: `${role}@example.com`, role, locale: "ja" });
   const people = { admin: user("admin", 1), editor: user("editor", 2), participant: user("participant", 3) };
@@ -152,6 +215,12 @@ describe("the routes", () => {
     const { call } = await setup(false);
     await call(null, "POST", "/visits", { path: "/" });
     expect((await call("admin", "GET", "/admin/visits")).body.byCountry).toEqual([{ country: "", views: 1 }]);
+  });
+
+  test("the page may say new or repeat, and nothing else", async () => {
+    const { call } = await setup();
+    expect((await call(null, "POST", "/visits", { path: "/", visitor: "repeat", entry: false, touch: true })).status).toBe(200);
+    expect((await call(null, "POST", "/visits", { path: "/", visitor: "someone@example.com" })).status).toBe(422);
   });
 
   test("a bad range is refused", async () => {

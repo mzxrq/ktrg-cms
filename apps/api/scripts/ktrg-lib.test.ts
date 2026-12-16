@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { CONTENT_TABLES, LINK_PARENT, hasLocalAddress, makeSealKeys, newFiles, parseJournal, pendingMigrations, seal, unseal, upsertSql } from "./ktrg-lib";
 
 test("content sync never copies a table of personal data", () => {
-  for (const t of ["users", "sessions", "passkeys", "user_passwords", "user_identities", "stamps", "blog_comments", "audit_log", "otp_codes", "course_completions", "rally_completions", "visit_counts"])
+  for (const t of ["users", "sessions", "passkeys", "user_passwords", "user_identities", "stamps", "blog_comments", "audit_log", "otp_codes", "course_completions", "rally_completions", "visit_counts", "visit_events", "visit_monthly", "report_settings"])
     expect(CONTENT_TABLES as readonly string[]).not.toContain(t);
   for (const t of Object.keys(LINK_PARENT)) expect(CONTENT_TABLES as readonly string[]).toContain(t);
 });

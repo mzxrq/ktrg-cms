@@ -26,6 +26,9 @@ import { createPlaceService, type PlaceServices, type PlaceStore } from "./place
 import { createMapOverviewService, type MapOverviewServices } from "./map-overview/map-overview";
 import { createDashboardService, type DashboardServices, type DashboardStore } from "./dashboard/dashboard";
 import { createVisitService, type VisitServices, type VisitStore } from "./visits/visits";
+import { createMemoryReportStore } from "./reports/report-memory-store";
+import type { ReportServices } from "./reports/report-routes";
+import { createReportService, type ReportStore } from "./reports/report-service";
 import { createSiteSettingsService, type SiteSettingsServices, type SiteSettingsStore } from "./site-settings/site-settings";
 import { createUserListService, type UserListServices, type UserListStore } from "./users/user-list";
 import type { NoticeServices } from "./notices/notice-routes";
@@ -55,7 +58,7 @@ import type { PhotoDetailsStore } from "./uploads/photo-details";
 import type { FileStorage } from "./uploads/upload-storage";
 
 /** Everything the routes use. */
-export type Services = { snapshots: SnapshotStore } & AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & DashboardServices & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
+export type Services = { snapshots: SnapshotStore } & AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & ReportServices & DashboardServices & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
 
 /** What the services are built from: the storage (database or in-memory) and the outside world. */
 export interface ServiceDeps {
@@ -83,6 +86,8 @@ export interface ServiceDeps {
     siteSettings: SiteSettingsStore;
     visits: VisitStore;
     dashboard: DashboardStore;
+    /** Analytics report and export; built in memory when left out (tests, the dev page). */
+    reports?: ReportStore;
     auditList: ListReadStore<AuditListRow>;
     placeList: ListReadStore<PlaceListRow>;
     userList: UserListStore;
@@ -176,6 +181,7 @@ export function createServices(deps: ServiceDeps): Services {
     mapOverview: createMapOverviewService({ routes: () => stores.content.listRoutes(), spotsInBox: (box, limit) => stores.content.spotsInBox(box, limit), placesInBox: (box, limit) => stores.places.inBox(box, limit) }),
     siteSettings: settings,
     visits,
+    reports: createReportService({ store: stores.reports ?? createMemoryReportStore().store, visits, mailer, appOrigin: deps.passkey.origin, now }),
     dashboard: createDashboardService({ store: stores.dashboard, visits, settings, now }),
     auditList: createListReader({ store: stores.auditList }),
     placeList: createListReader({ store: stores.placeList }),

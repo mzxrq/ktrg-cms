@@ -282,6 +282,49 @@ export const visitCounts = pgTable(
 );
 
 /**
+ * One row per page view (see visits/), for export and reports. No IP address, account, visitor id or user agent: the
+ * user agent is reduced to device, os and browser before it gets here. Empty text means "unknown".
+ */
+export const visitEvents = pgTable(
+  "visit_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    at: timestamp("at", { withTimezone: true }).notNull(),
+    path: text("path").notNull(),
+    visitor: text("visitor", { enum: ["new", "repeat", ""] }).notNull(),
+    entry: boolean("entry").notNull(),
+    device: text("device", { enum: ["mobile", "tablet", "desktop"] }).notNull(),
+    os: text("os", { enum: ["iOS", "Android", "Windows", "macOS", "Linux", "other"] }).notNull(),
+    browser: text("browser", { enum: ["Chrome", "Safari", "Edge", "Firefox", "Samsung Internet", "LINE", "other"] }).notNull(),
+    country: text("country").notNull(),
+    region: text("region").notNull(),
+    city: text("city").notNull(),
+  },
+  (t) => [index("visit_events_at_idx").on(t.at)],
+);
+
+/** Monthly totals of raw visit rows that were deleted after 2 years (see reports/). */
+export const visitMonthly = pgTable(
+  "visit_monthly",
+  {
+    month: text("month").notNull(),
+    dimension: text("dimension").notNull(),
+    value: text("value").notNull(),
+    views: integer("views").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.month, t.dimension, t.value] })],
+);
+
+/**
+ * The monthly report email: its switch and recipients, and which months were sent. Not in site_settings on purpose:
+ * that table is copied around as content, and this one holds email addresses.
+ */
+export const reportSettings = pgTable("report_settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").notNull(),
+});
+
+/**
  * The details of one photo, kept with the photo so every form that uses it can fill them in (user, 2026-12-01): who
  * took it or where it is from (`credit`), the page it came from, and what it shows in Japanese and English. Keyed by the
  * photo's address, the same value forms store in photo_url and photos[].url. Set in the photo library; a form save also

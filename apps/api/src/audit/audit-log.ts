@@ -109,6 +109,10 @@ export const AUDIT_ACTIONS = {
   "site_setting.update": "site_setting",
   /** An admin downloaded the site's content (2026-12-07). */
   "site.backup": "site_setting",
+  /** An admin downloaded the raw page views, changed the monthly report email, or sent themselves a test of it. */
+  "report.export": "site_setting",
+  "report.settings": "site_setting",
+  "report.test_send": "site_setting",
   /** An admin revoked a stamp (kept as a record, hidden from progress) or took the revoke back. */
   "stamp.revoke": "stamp",
   "stamp.restore": "stamp",

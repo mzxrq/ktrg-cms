@@ -21,7 +21,7 @@ export interface Policy {
 const ja: Policy = {
   title: "プライバシーポリシー",
   draftNotice: "このプライバシーポリシーは草案です。公開前に内容を確認します。",
-  updated: "2026年11月30日（案）",
+  updated: "2026年12月16日（案）",
   sections: [
     {
       heading: "このページについて",
@@ -67,12 +67,13 @@ const ja: Policy = {
       ],
     },
     {
-      heading: "アクセス地域の集計",
+      heading: "アクセス状況の記録",
       paragraphs: [
-        "ページが開かれるたびに、接続元から推定されるおおよその地域（国・都道府県・市区町村）と閲覧されたページを集計します。どの地域の方が本プロジェクトに関心を持っているかを把握し、広報や運営に活かすためです。",
-        "プロフィールで「お住まいの地域」に回答していない場合でも、接続元からおおよその市区町村までが集計されます。市区町村より細かい位置は分かりません。本アプリがIPアドレスを読み取ったり保存したりすることはなく、ホスティング事業者が付与する地域情報のみを参照します。",
-        "IPアドレス自体は保存・記録しません。保存するのは「日別・地域別・ページ別の閲覧回数」のみで、アカウントやスタンプ履歴とは紐づけず、個人を特定できる形では扱いません。地域は接続元から推定するため、実際の現在地と異なる場合があります。",
-        "ブラウザで「Do Not Track」または「Global Privacy Control」を有効にしている場合は、閲覧回数のみを数え、地域の集計は行いません。アクセス数の少ない市区町村は名称を表示せず合算し、閲覧者からも個人が特定されないようにしています。",
+        "ページが開かれるたびに、日時、閲覧されたページ、端末の種類（スマートフォン・タブレット・パソコン）、OSとブラウザの種類、初めてのご訪問かどうか、接続元から推定されるおおよその地域（国・都道府県・市区町村）を記録します。どのように本アプリが利用されているかを把握し、改善、広報、主催者への報告に活かすためです。",
+        "IPアドレス、メールアドレス、アカウント、訪問者を識別するIDは、この記録に含めません。端末から送られるブラウザ情報（ユーザーエージェント）は種類に変換し、そのものは保存しません。初めてのご訪問かどうかは、ブラウザに「訪問したことがある」という印だけを保存して判断します。",
+        "地域は、ホスティング事業者またはネットワーク事業者（Cloudflare）が付与する情報を参照します。市区町村より細かい位置は分からず、実際の現在地と異なる場合があります。",
+        "1件ごとの記録を閲覧・書き出しできるのは管理者のみです。記録は2年間保存し、その後は月ごとの合計のみを残します。",
+        "ブラウザで「Do Not Track」または「Global Privacy Control」を有効にしている場合は、日別・ページ別の閲覧回数のみを数え、地域、端末、訪問の区別などは記録しません。",
       ],
     },
     {
@@ -95,7 +96,7 @@ const ja: Policy = {
         { term: "地図", text: "地図を表示する際、国土地理院の地図データを読み込むため、お使いの端末の接続情報（IPアドレス等）が同サービスへ送信されます。" },
         { term: "動画", text: "動画は再生ボタンを押したときにのみYouTubeから読み込みます。" },
         { term: "ナビ機能", text: "コースから外れている間の迂回ルート表示のため、現在地をOpenRouteServiceへ送信します。位置情報は保存しません。" },
-        { term: "利用状況の集計", text: "ホスティング事業者（Vercel）の集計機能と、上記の「アクセス地域の集計」により、ページ閲覧数などを個人を特定できない形で集計します。いずれもCookieは使用しません。" },
+        { term: "利用状況の集計", text: "アクセス状況は、上記の「アクセス状況の記録」のとおり本アプリ自身で記録します。外部のアクセス解析サービスやそのためのCookieは使用しません。地域の推定にはCloudflareを利用する場合があり、接続情報（IPアドレス等）が同社を通過します。" },
         { term: "メール送信", text: "ログイン用の認証コードはメール配信事業者を通じて送信します。事業者名は公開までに記載します。" },
       ],
     },
@@ -123,7 +124,7 @@ const ja: Policy = {
 const en: Policy = {
   title: "Privacy Policy",
   draftNotice: "This Privacy Policy is a draft and will be reviewed before launch.",
-  updated: "November 30, 2026 (draft)",
+  updated: "December 16, 2026 (draft)",
   sections: [
     {
       heading: "About this policy",
@@ -172,12 +173,13 @@ const en: Policy = {
       ],
     },
     {
-      heading: "Regional access analytics",
+      heading: "Access analytics",
       paragraphs: [
-        "Each time a page is viewed, we record the approximate region associated with the connection (country, prefecture or state, and city or town) alongside the page viewed. This helps us understand regional interest in the project for outreach and operations.",
-        "Even if you leave your region blank in your profile, this aggregate count includes an approximate city or town level. It never goes finer than city or town. The app never reads or stores your IP address; the region comes solely from headers provided by our hosting platform.",
-        "IP addresses are never stored or logged. We keep only daily counts per region and per page, never linked to your account or stamps and never handled in a way that identifies you. Because regions are estimated from network connections, they may differ from your actual location.",
-        "If your browser sends \"Do Not Track\" or \"Global Privacy Control\", we count only the page view and do not record any region. Cities and towns with very few visits are grouped into an unnamed total so no individual can be singled out.",
+        "Each time a page is viewed, we record the date and time, the page, the type of device (phone, tablet or computer), the operating system and browser, whether this is your first visit, and the approximate region associated with the connection (country, prefecture or state, and city or town). This helps us understand how the app is used, improve it, plan outreach and report to the project organizers.",
+        "This record does not include your IP address, email address, account or any ID that identifies you as a visitor. The browser information your device sends (the user agent) is reduced to a type and not stored itself. To tell a first visit from a later one, we save only a note in your browser that says it has visited before.",
+        "The region comes from information added by our hosting or network provider (Cloudflare). It never goes finer than city or town, and may differ from your actual location.",
+        "Only administrators can view or export individual records. They are kept for two years, after which only monthly totals remain.",
+        "If your browser sends \"Do Not Track\" or \"Global Privacy Control\", we count only views per day and page, and record no region, device or first-visit information.",
       ],
     },
     {
@@ -203,7 +205,7 @@ const en: Policy = {
         },
         { term: "Videos", text: "Videos are loaded from YouTube only when you press play." },
         { term: "Navigation", text: "While you are off-course during navigation, your location is sent to OpenRouteService to calculate a detour route. Your location is not stored." },
-        { term: "Usage analytics", text: "Our hosting provider's analytics (Vercel) and the regional access counts described above tally page views anonymously. Neither uses cookies." },
+        { term: "Usage analytics", text: "The app records access analytics itself, as described above, without third-party analytics services or analytics cookies. We may use Cloudflare to estimate the region, in which case connection details (such as your IP address) pass through its network." },
         {
           term: "Email delivery",
           text: "Login verification codes are sent through an email delivery provider. The provider's name will be added here before launch.",
