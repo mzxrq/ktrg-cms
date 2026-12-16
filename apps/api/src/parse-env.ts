@@ -45,6 +45,11 @@ const EnvSchema = Type.Object({
   // Key for OpenRouteService (openrouteservice.org), used only by the admin's "snap to trails". Unset: that button says the
   // service is not set up. Keep it on the server only; never put it in the web app or the repo.
   ORS_API_KEY: Type.Optional(Type.String({ minLength: 10 })),
+  // The monthly report's GA4 numbers (reports/ga4.ts): a service account that is a Viewer on the GA4 property. All three or
+  // none; unset, the report shows our own counts and says GA4 is not connected. The key is the JSON file's private_key.
+  GA4_PROPERTY_ID: Type.Optional(Type.String({ minLength: 1 })),
+  GA4_CLIENT_EMAIL: Type.Optional(Type.String({ minLength: 1 })),
+  GA4_PRIVATE_KEY: Type.Optional(Type.String({ minLength: 1 })),
   // API docs at /api/v1/openapi. Always on outside production; set true to show them there too.
   API_DOCS: Type.Boolean({ default: false }),
   // Photo uploads to Cloudflare R2: all five or none. Unset, partial or malformed: uploads are off

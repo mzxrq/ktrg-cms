@@ -30,6 +30,7 @@ describe("permission table", () => {
       [
         "audit.read",
         "dashboard.read",
+        "report.read",
         "banner.manage",
         "comment.create",
         "course.preview",
@@ -70,7 +71,7 @@ describe("permission table", () => {
 });
 
 describe("the editor role", () => {
-  const ADMIN_ONLY = ["audit.read", "course.preview", "dashboard.read", "site.manage", "stamp.review", "user.delete", "user.manage_roles", "user.read", "user.restrict"];
+  const ADMIN_ONLY = ["audit.read", "course.preview", "dashboard.read", "report.read", "site.manage", "stamp.review", "user.delete", "user.manage_roles", "user.read", "user.restrict"];
 
   test("an editor does the content work and the participant things, and nothing about accounts, settings, history or revoking stamps", () => {
     const forEditor: string[] = permissions.filter((p) => can("editor", p)).sort();

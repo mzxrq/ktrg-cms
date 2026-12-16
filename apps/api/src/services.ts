@@ -38,6 +38,8 @@ import { createPostService, type PostServices, type PostStore } from "./posts/po
 import type { ContentServices } from "./content/admin-routes";
 import { createContentService } from "./content/content-service";
 import { createRoutingService, withDailyCap, type RoutingService } from "./routing/routing-service";
+import type { Ga4Client } from "./reports/ga4";
+import { createMemoryReportStore, createReportService, type ReportServices, type ReportStore } from "./reports/report";
 import type { ContentStore } from "./content/content-types";
 import type { RallyAdminServices } from "./rallies/rally-admin-routes";
 import { createRallyAdminService } from "./rallies/rally-admin-service";
@@ -55,7 +57,7 @@ import type { PhotoDetailsStore } from "./uploads/photo-details";
 import type { FileStorage } from "./uploads/upload-storage";
 
 /** Everything the routes use. */
-export type Services = { snapshots: SnapshotStore } & AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & DashboardServices & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
+export type Services = { snapshots: SnapshotStore } & AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & DashboardServices & ReportServices & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
 
 /** What the services are built from: the storage (database or in-memory) and the outside world. */
 export interface ServiceDeps {
@@ -83,6 +85,8 @@ export interface ServiceDeps {
     siteSettings: SiteSettingsStore;
     visits: VisitStore;
     dashboard: DashboardStore;
+    /** The monthly report's own counts; empty when left out (tests). */
+    report?: ReportStore;
     auditList: ListReadStore<AuditListRow>;
     placeList: ListReadStore<PlaceListRow>;
     userList: UserListStore;
@@ -107,6 +111,8 @@ export interface ServiceDeps {
   publicRoutesTtlMs?: number;
   /** Snaps a drawn line to trails. Without one, the admin is told the service is not set up. */
   routing?: RoutingService;
+  /** GA4 for the monthly report; absent: the report says GA4 is not connected. */
+  ga4?: Ga4Client;
   /** The clock every service reads. Tests move it; the app uses real time. */
   now?: () => Date;
 }
@@ -177,6 +183,7 @@ export function createServices(deps: ServiceDeps): Services {
     siteSettings: settings,
     visits,
     dashboard: createDashboardService({ store: stores.dashboard, visits, settings, now }),
+    report: createReportService({ store: stores.report ?? createMemoryReportStore(), ga4: deps.ga4, visits: stores.visits, now }),
     auditList: createListReader({ store: stores.auditList }),
     placeList: createListReader({ store: stores.placeList }),
     userList: createUserListService({ store: stores.userList, mailer, now }),
