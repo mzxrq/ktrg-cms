@@ -1,14 +1,16 @@
 import { Elysia, t } from "elysia";
+import { fail } from "../auth/http";
 import { routeKit, type KitServices, type RouteOptions } from "../auth/route-kit";
 import { siteToday } from "../lib/site";
-import { MIN_CITY_VIEWS, type VisitStore } from "../visits/visits";
+import { createMemoryVisitStore, MAX_RANGE_DAYS, MIN_CITY_VIEWS, type VisitStore } from "../visits/visits";
 import { Ga4Error, type Ga4Client, type Ga4Request, type Ga4Rows } from "./ga4";
 
-// The monthly report for the manager (admin only), laid out like the sample PDF the organisation gave us: visitors, devices,
-// browsers, regions and OS from GA4 (only visitors who agreed to analytics), and registered users and stamps per place from
-// our own database. For a month GA4 has nothing for (GA4 off, or before it was set up), the visits we count ourselves
-// (visit_counts: every visitor, not only those who agreed) stand in where they can: views per day, region and place page.
-// Everything is a count: no account, email or position appears in it.
+// The monthly report for the manager (admin only), laid out like the sample PDF the organisation gave us. Each source does
+// what it does well (the user, 2026-12-16): page views per day, by region and per place from the visits we count ourselves
+// (visit_counts: every visitor, the same numbers as アクセス解析); devices, browsers, OS and new or returning visitors from
+// GA4 (only visitors who agreed to analytics); registered users and stamps per place from our own database. One source per
+// number, every month, so no month looks like a drop because the source changed. Everything is a count: no account, email
+// or position appears in it.
 
 export const MONTH_PATTERN = "^\\d{4}-(0[1-9]|1[0-2])$";
 
@@ -38,20 +40,17 @@ export interface Ga4Part {
   /** Page views per day and device (desktop, mobile, tablet). */
   devices: { day: string; key: string; views: number }[];
   browsers: { day: string; key: string; views: number }[];
-  /** Users per country, region and city in the month, most first. */
-  regions: { country: string; region: string; city: string; users: number }[];
   os: { key: string; users: number }[];
   /** New and returning users per month, January to the report's month. */
   usersByMonth: { month: string; new: number; returning: number }[];
-  /** Views of each place's page per month, January to the report's month. */
-  placeViews: ({ spotId: string; month: string; views: number } & PlaceNames)[];
 }
 
-/** Our own counts (visit_counts), for the months of the report's year that GA4 has nothing for. */
+/** Views of one place's page in one month. */
+export type PlaceViews = { spotId: string; month: string; views: number } & PlaceNames;
+
+/** Our own counts (visit_counts) for the report's month. */
 export interface OwnPart {
-  /** January to the report's month: the months GA4 has no data for. */
-  months: string[];
-  /** Views per day of the report's month; empty when GA4 has the month. */
+  /** Views per day, up to today in this month. */
   daily: { day: string; views: number }[];
   /** Views per country, region and city in the report's month, most first; cities under MIN_CITY_VIEWS only in `hiddenCityViews`. */
   regions: { country: string; region: string; city: string; views: number }[];
@@ -64,10 +63,9 @@ export interface MonthlyReport {
   /** The day the report was made (Japan time). */
   madeOn: string;
   ga4: ({ status: "ok" } & Ga4Part) | { status: "off" | "error" };
-  /** Null when GA4 failed (the report says so rather than swap sources) or nothing counts visits. */
-  own: OwnPart | null;
-  /** Views of each place's page per month, January to the report's month: GA4's, and ours for `own.months`. */
-  placeViews: Ga4Part["placeViews"];
+  own: OwnPart;
+  /** Our views of each place's page per month, January to the report's month. */
+  placeViews: PlaceViews[];
   ages: { key: string | null; users: number }[];
   genders: { key: string | null; users: number }[];
   /** Every month up to and including the report's. */
@@ -85,23 +83,23 @@ const num = (v: string | undefined) => Number(v) || 0;
 const SPOT_PATH = /^\/spots\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[/?#]|$)/i;
 
 /** The GA4 questions for a month, in the order `fromGa4` reads the answers. */
-export function ga4Requests(month: string): Ga4Request[] {
-  const monthRange = { startDate: `${month}-01`, endDate: lastDay(month) };
-  const yearRange = { startDate: `${month.slice(0, 4)}-01-01`, endDate: lastDay(month) };
+export function ga4Requests(month: string, today = "9999-12-31"): Ga4Request[] {
+  // This month so far: up to today, so days still to come are not asked for (or drawn as none).
+  const end = lastDay(month) < today ? lastDay(month) : today;
+  const monthRange = { startDate: `${month}-01`, endDate: end };
+  const yearRange = { startDate: `${month.slice(0, 4)}-01-01`, endDate: end };
   return [
     { ...monthRange, dimensions: ["date", "newVsReturning"], metrics: ["activeUsers"] },
     { ...monthRange, dimensions: ["date", "deviceCategory"], metrics: ["screenPageViews"] },
     { ...monthRange, dimensions: ["date", "browser"], metrics: ["screenPageViews"] },
-    { ...monthRange, dimensions: ["countryId", "region", "city"], metrics: ["activeUsers"] },
     { ...monthRange, dimensions: ["operatingSystem"], metrics: ["activeUsers"] },
     { ...yearRange, dimensions: ["yearMonth", "newVsReturning"], metrics: ["activeUsers"] },
-    { ...yearRange, dimensions: ["yearMonth", "pagePath"], metrics: ["screenPageViews"], beginsWith: { dimension: "pagePath", value: "/spots/" } },
   ];
 }
 
-/** GA4's rows as the report's parts. A page address that is not a place (or a place since deleted) is left out. */
-export function fromGa4(rows: Ga4Rows[], names: Map<string, PlaceNames>): Ga4Part {
-  const [visitorRows = [], deviceRows = [], browserRows = [], regionRows = [], osRows = [], monthRows = [], pageRows = []] = rows;
+/** GA4's rows as the report's parts. */
+export function fromGa4(rows: Ga4Rows[]): Ga4Part {
+  const [visitorRows = [], deviceRows = [], browserRows = [], osRows = [], monthRows = []] = rows;
   const split = <K extends string>(list: Ga4Rows, keyOf: (v: string) => K) => {
     const out = new Map<K, { new: number; returning: number }>();
     for (const [k = "", kind, n] of list) {
@@ -117,16 +115,49 @@ export function fromGa4(rows: Ga4Rows[], names: Map<string, PlaceNames>): Ga4Par
     visitors: [...split(visitorRows, gaDay)].map(([day, v]) => ({ day, ...v })).sort((a, b) => a.day.localeCompare(b.day)),
     devices: byDay(deviceRows),
     browsers: byDay(browserRows),
-    regions: regionRows.map(([country = "", region = "", city = "", n]) => ({ country, region, city, users: num(n) })).sort((a, b) => b.users - a.users),
     os: osRows.map(([key = "", n]) => ({ key, users: num(n) })).sort((a, b) => b.users - a.users),
     usersByMonth: [...split(monthRows, gaMonth)].map(([month, v]) => ({ month, ...v })).sort((a, b) => a.month.localeCompare(b.month)),
-    placeViews: placeViews(pageRows.map(([m = "", path = "", n]) => ({ month: gaMonth(m), path, views: num(n) })), names),
   };
 }
 
+/** GA4 for a range of days, as totals (no day): who came back, and on what. */
+export interface RangeGa4 {
+  newUsers: number;
+  returningUsers: number;
+  devices: { key: string; n: number }[];
+  browsers: { key: string; n: number }[];
+  os: { key: string; n: number }[];
+}
+
+export interface RangeDetail {
+  from: string;
+  to: string;
+  ga4: ({ status: "ok" } & RangeGa4) | { status: "off" | "error" };
+  /** Our own views of each place's page in the range, most first. */
+  places: Omit<PlaceViews, "month">[];
+}
+
+/** The GA4 questions for a range, in the order `fromGa4Range` reads the answers. */
+export function ga4RangeRequests(from: string, to: string): Ga4Request[] {
+  const range = { startDate: from, endDate: to };
+  return [
+    { ...range, dimensions: ["newVsReturning"], metrics: ["activeUsers"] },
+    { ...range, dimensions: ["deviceCategory"], metrics: ["screenPageViews"] },
+    { ...range, dimensions: ["browser"], metrics: ["screenPageViews"] },
+    { ...range, dimensions: ["operatingSystem"], metrics: ["activeUsers"] },
+  ];
+}
+
+export function fromGa4Range(rows: Ga4Rows[]): RangeGa4 {
+  const [whoRows = [], deviceRows = [], browserRows = [], osRows = []] = rows;
+  const counts = (list: Ga4Rows) => list.map(([key = "", n]) => ({ key, n: num(n) })).sort((a, b) => b.n - a.n);
+  const who = (kind: string) => whoRows.filter(([k]) => k === kind).reduce((a, [, n]) => a + num(n), 0);
+  return { newUsers: who("new"), returningUsers: who("returning"), devices: counts(deviceRows), browsers: counts(browserRows), os: counts(osRows) };
+}
+
 /** Page views by address as views per place; an address that is not a place (or a place since deleted) is left out. */
-export function placeViews(rows: { month: string; path: string; views: number }[], names: Map<string, PlaceNames>): Ga4Part["placeViews"] {
-  const views = new Map<string, Ga4Part["placeViews"][number]>();
+export function placeViews(rows: { month: string; path: string; views: number }[], names: Map<string, PlaceNames>): PlaceViews[] {
+  const views = new Map<string, PlaceViews>();
   for (const { month, path, views: n } of rows) {
     const id = SPOT_PATH.exec(path)?.[1]?.toLowerCase();
     if (!id || !names.has(id)) continue;
@@ -142,57 +173,60 @@ export type ReportService = ReturnType<typeof createReportService>;
 export function createReportService(deps: { store: ReportStore; ga4?: Ga4Client; visits?: VisitStore; now?: () => Date; log?: (line: string) => void }) {
   const now = deps.now ?? (() => new Date());
   const log = deps.log ?? console.error;
+  /** GA4's answer read by `parse`, or why there is none. */
+  async function askGa4<T>(requests: Ga4Request[], parse: (rows: Ga4Rows[]) => T): Promise<({ status: "ok" } & T) | { status: "off" | "error" }> {
+    if (!deps.ga4) return { status: "off" };
+    try {
+      return { status: "ok", ...parse(await deps.ga4.run(requests)) };
+    } catch (e) {
+      // The step and status only: Google's answer can echo the request.
+      log(`[report] GA4 not read: ${e instanceof Ga4Error ? `${e.step} ${e.status}` : e instanceof Error ? e.name : "unknown"}`);
+      return { status: "error" };
+    }
+  }
+
   return {
-    /** Without a month: the last full month (Japan time). */
+    /**
+     * アクセス解析's share of the report for any range of days: GA4's new and returning users, devices, browsers and OS, and
+     * our own views of each place's page, most first.
+     */
+    async range(from: string, to: string): Promise<RangeDetail> {
+      const [ga4, spotNames, pages] = await Promise.all([askGa4(ga4RangeRequests(from, to), fromGa4Range), deps.store.spotNames(), deps.store.placePageViews(from, to)]);
+      const byPlace = new Map<string, Omit<PlaceViews, "month">>();
+      for (const p of placeViews(pages, new Map(spotNames.map(({ id, ...n }) => [id, n])))) {
+        const row = byPlace.get(p.spotId) ?? { spotId: p.spotId, name: p.name, nameEn: p.nameEn, views: 0 };
+        row.views += p.views;
+        byPlace.set(p.spotId, row);
+      }
+      return { from, to, ga4, places: [...byPlace.values()].sort((a, b) => b.views - a.views) };
+    },
+
+    /** Without a month: this month so far (Japan time); `madeOn` tells the page how far it goes. */
     async monthly(asked?: string): Promise<MonthlyReport> {
       const today = siteToday(now());
-      const [y, m] = today.split("-").map(Number) as [number, number];
-      const month = asked ?? (m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`);
-      const names = new Map((await deps.store.spotNames()).map(({ id, ...n }) => [id, n]));
-      const ga4 = async (): Promise<MonthlyReport["ga4"]> => {
-        if (!deps.ga4) return { status: "off" };
-        try {
-          return { status: "ok", ...fromGa4(await deps.ga4.run(ga4Requests(month)), names) };
-        } catch (e) {
-          // The step and status only: Google's answer can echo the request.
-          log(`[report] GA4 not read: ${e instanceof Ga4Error ? `${e.step} ${e.status}` : e instanceof Error ? e.name : "unknown"}`);
-          return { status: "error" };
-        }
-      };
+      const month = asked ?? today.slice(0, 7);
+      const visits = deps.visits ?? createMemoryVisitStore();
+      // This month so far: up to today (the days still to come have nothing to count).
+      const end = lastDay(month) < today ? lastDay(month) : today;
+      const ga4 = () => askGa4(ga4Requests(month, today), fromGa4);
       // At most three database queries at a time (the pool note in dashboard.ts); GA4 is not the database.
       const [g, ages, genders, signups] = await Promise.all([ga4(), deps.store.ages(), deps.store.genders(), deps.store.signupsByMonth()]);
-      const stamps = await deps.store.stampsBySpotMonth();
-      const own = g.status === "error" || !deps.visits ? null : await ownPart(deps.visits, deps.store, month, g.status === "ok" ? g.usersByMonth : [], names);
-      const gaViews = g.status === "ok" ? g.placeViews : [];
+      const [stamps, spotNames, pages] = await Promise.all([deps.store.stampsBySpotMonth(), deps.store.spotNames(), deps.store.placePageViews(`${month.slice(0, 4)}-01-01`, end)]);
+      // One after another: summary() itself runs up to three queries at once.
+      const daily = await visits.daily(`${month}-01`, end);
+      const summary = await visits.summary(`${month}-01`, end, null);
       return {
         month,
         madeOn: today,
         ga4: g,
-        own: own?.part ?? null,
-        placeViews: [...gaViews.filter((v) => !own?.part.months.includes(v.month)), ...(own?.placeViews ?? [])],
+        own: { daily, regions: summary.byCity, hiddenCityViews: summary.hiddenCityViews, minCityViews: MIN_CITY_VIEWS },
+        placeViews: placeViews(pages, new Map(spotNames.map(({ id, ...n }) => [id, n]))),
         ages,
         genders,
         signups: signups.filter((s) => s.month <= month).sort((a, b) => a.month.localeCompare(b.month)),
         stamps: stamps.filter((s) => s.month <= month),
       };
     },
-  };
-}
-
-/** The months of the report's year up to its month that GA4 counted nobody in, and our own counts for them. */
-async function ownPart(visits: VisitStore, store: ReportStore, month: string, gaMonths: Ga4Part["usersByMonth"], names: Map<string, PlaceNames>) {
-  const counted = new Set(gaMonths.filter((m) => m.new + m.returning > 0).map((m) => m.month));
-  const year = month.slice(0, 4);
-  const months = Array.from({ length: Number(month.slice(5, 7)) }, (_, i) => `${year}-${String(i + 1).padStart(2, "0")}`).filter((m) => !counted.has(m));
-  if (months.length === 0) return null;
-  const mine = months.includes(month);
-  // One after another: summary() itself runs up to three queries at once (the pool note in dashboard.ts).
-  const daily = mine ? await visits.daily(`${month}-01`, lastDay(month)) : [];
-  const summary = mine ? await visits.summary(`${month}-01`, lastDay(month), null) : null;
-  const pages = await store.placePageViews(`${months[0]}-01`, lastDay(months.at(-1)!));
-  return {
-    part: { months, daily, regions: summary?.byCity ?? [], hiddenCityViews: summary?.hiddenCityViews ?? 0, minCityViews: MIN_CITY_VIEWS } satisfies OwnPart,
-    placeViews: placeViews(pages.filter((p) => months.includes(p.month)), names),
   };
 }
 
@@ -218,9 +252,26 @@ export function reportRoutes(getServices: () => ReportServices, opts: RouteOptio
     .use(plugins)
     .get("/", async ({ query }) => ({ ok: true as const, ...(await getServices().report.monthly(query.month)) }), {
       auth: "report.read",
-      // Each look asks Google for seven reports: kept to a person's fair share.
+      // Each look asks Google for five reports: kept to a person's fair share.
       rateLimit: { adminWriteUser: "user.id" },
       query: t.Object({ month: t.Optional(t.String({ pattern: MONTH_PATTERN })) }),
-      detail: { summary: "The monthly report: GA4 visitors, devices, browsers, regions and OS, plus registered users and stamps per place" },
-    });
+      detail: { summary: "The monthly report: our own views per day, region and place; GA4 visitors, devices, browsers and OS; registered users and stamps per place" },
+    })
+    // アクセス解析's simpler share of the report, for the days it shows. Counts only, so whoever may read visits may read it.
+    .get(
+      "/range",
+      async ({ query, set }) => {
+        // Optional in the schema so that no login is told 401 first, as on every route; both are needed here.
+        if (!query.from || !query.to) return fail(set, 422, "validation_failed");
+        const days = (Date.parse(`${query.to}T00:00:00Z`) - Date.parse(`${query.from}T00:00:00Z`)) / 86_400_000;
+        if (!(days >= 0) || days > MAX_RANGE_DAYS) return fail(set, 422, "validation_failed");
+        return { ok: true as const, ...(await getServices().report.range(query.from, query.to)) };
+      },
+      {
+        auth: "visit.read",
+        rateLimit: { adminWriteUser: "user.id" },
+        query: t.Object({ from: t.Optional(t.String({ pattern: "^\\d{4}-\\d{2}-\\d{2}$" })), to: t.Optional(t.String({ pattern: "^\\d{4}-\\d{2}-\\d{2}$" })) }),
+        detail: { summary: "For a range of days: GA4 new and returning users, devices, browsers and OS, and our own views per place" },
+      },
+    );
 }

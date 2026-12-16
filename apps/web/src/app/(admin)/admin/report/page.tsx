@@ -41,7 +41,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
         <select name="month" defaultValue={shown} className="tap-target rounded-full border border-line bg-paper px-3 text-lg font-normal">
           {monthsBetween(firstMonth, thisMonth).map((m) => (
             <option key={m} value={m}>
-              {monthLabel.format(new Date(`${m}-01T00:00:00Z`))}
+              {`${monthLabel.format(new Date(`${m}-01T00:00:00Z`))}${m === thisMonth ? i18n._(msg`（集計中）`) : ""}`}
             </option>
           ))}
         </select>
@@ -55,7 +55,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
   return (
     <div className="flex max-w-6xl flex-col gap-6">
       <div className="print:hidden">
-        <AdminPageHeader title={<Trans>月次レポート</Trans>} intro={i18n._(msg`アクセス（GA4）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。`)}>
+        <AdminPageHeader title={<Trans>月次レポート</Trans>} intro={i18n._(msg`アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。`)}>
           {report ? <PrintButton /> : null}
         </AdminPageHeader>
       </div>

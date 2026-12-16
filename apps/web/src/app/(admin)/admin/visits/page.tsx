@@ -6,6 +6,7 @@ import { adminGet } from "@/lib/admin/admin-fetch";
 import { DailyChart, Kpi, RankedRows, ShareBar } from "@/components/admin/VisitCharts";
 import { countryName, fillDays, regionName, shortPath, sharePercent, type VisitSummary } from "@/lib/admin/visits";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import type { RangeDetail } from "@ktrg/api"; // type only: nothing from the API is bundled
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
@@ -35,6 +36,11 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
   if (q.path?.startsWith("/")) params.set("path", q.path.slice(0, 200));
   const { status, body } = await adminGet<({ ok: true } & VisitSummary) | null>(`/visits${params.size ? `?${params}` : ""}`);
   const data = status === 200 && body?.ok ? body : null;
+  // The report's simpler share for the same days: GA4's who and on what, and our views per place by name.
+  const more = data ? await adminGet<({ ok: true } & RangeDetail) | null>(`/report/range?from=${data.from}&to=${data.to}`) : null;
+  const detail = more?.status === 200 && more.body?.ok ? more.body : null;
+  const people = (n: number) => i18n._(msg`${n.toLocaleString()}人`);
+  const placeName = (p: { name: string | null; nameEn: string | null }) => (i18n.locale === "en" && p.nameEn ? p.nameEn : p.name) || i18n._(msg`（名前なし）`);
   const unknown = i18n._(msg`不明`);
   const country = (c: string) => countryName(c, i18n.locale) || unknown;
   const region = (c: string, r: string) => regionName(c, r, i18n.locale) || unknown;
@@ -119,7 +125,35 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
             <Block title={i18n._(msg`市・町`)} note={i18n._(msg`${data.minCityViews}回に満たない市・町は、名前を出さず合計だけにしています（${data.hiddenCityViews}回）。`)}>
               <RankedRows rows={data.byCity.slice(0, 50).map((r) => ({ key: `${r.country}/${r.region}/${r.city}`, label: named(r.city, region(r.country, r.region)), views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
             </Block>
+            <Block title={i18n._(msg`よく見られた場所`)} note={i18n._(msg`場所のページが開かれた回数です（スタンプを押さなくても数えられます）。`)}>
+              {detail && detail.places.length > 0 ? (
+                <RankedRows rows={detail.places.map((p) => ({ key: p.spotId, label: placeName(p), views: p.views }))} total={detail.places.reduce((a, p) => a + p.views, 0)} unit={unit} more={i18n._(msg`もっと見る`)} />
+              ) : (
+                <p className="text-lg">{i18n._(msg`この期間の記録は、まだありません。`)}</p>
+              )}
+            </Block>
           </div>
+
+          <h2 className="mt-4 font-serif text-2xl font-bold">{i18n._(msg`訪問者と端末`)}</h2>
+          <p className="-mt-3 text-base text-muted">{i18n._(msg`アクセス解析に同意した方のみの集計です。上のページビュー（すべての閲覧）より少なくなります。`)}</p>
+          {detail?.ga4.status === "ok" ? (
+            <div className="grid gap-6 lg:grid-cols-2">
+              {[
+                { title: i18n._(msg`新規ユーザーと再訪問ユーザー`), rows: [{ key: "new", n: detail.ga4.newUsers }, { key: "returning", n: detail.ga4.returningUsers }], label: (k: string) => (k === "new" ? i18n._(msg`新規ユーザー`) : i18n._(msg`再訪問ユーザー`)), unit: people },
+                { title: i18n._(msg`デバイス`), rows: detail.ga4.devices, label: (k: string) => k.toUpperCase(), unit },
+                { title: i18n._(msg`ブラウザ`), rows: detail.ga4.browsers, label: (k: string) => k, unit },
+                { title: "OS", rows: detail.ga4.os, label: (k: string) => k, unit: people },
+              ].map((b) => (
+                <Block key={b.title} title={b.title}>
+                  <ShareBar rows={b.rows.map((r) => ({ key: r.key, label: r.key && r.key !== "(not set)" ? b.label(r.key) : unknown, views: r.n }))} total={b.rows.reduce((a, r) => a + r.n, 0)} restLabel={i18n._(msg`その他`)} unit={b.unit} />
+                </Block>
+              ))}
+            </div>
+          ) : (
+            <p role="status" className="rounded-3xl bg-surface p-6 text-lg">
+              {detail?.ga4.status === "off" ? i18n._(msg`Google アナリティクスが接続されていないため、この欄はありません。`) : i18n._(msg`Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。`)}
+            </p>
+          )}
         </>
       )}
     </div>
