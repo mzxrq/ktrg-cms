@@ -28,8 +28,8 @@ msgid "（名前がありません）"
 msgstr ""
 
 #: src/app/(admin)/admin/visits/page.tsx:43
-#: src/components/admin/MonthlyReport.tsx:399
-#: src/components/admin/MonthlyReport.tsx:509
+#: src/components/admin/MonthlyReport.tsx:400
+#: src/components/admin/MonthlyReport.tsx:510
 #: src/components/admin/one-map/OneMap.tsx:344
 msgid "（名前なし）"
 msgstr ""
@@ -64,7 +64,7 @@ msgid "（達成）"
 msgstr ""
 
 #: src/app/(admin)/admin/report/page.tsx:44
-#: src/components/admin/MonthlyReport.tsx:412
+#: src/components/admin/MonthlyReport.tsx:413
 msgid "（集計中）"
 msgstr ""
 
@@ -248,12 +248,12 @@ msgstr ""
 #. placeholder {1}: data.hiddenCityViews
 #. placeholder {1}: own.hiddenCityViews
 #: src/app/(admin)/admin/visits/page.tsx:125
-#: src/components/admin/MonthlyReport.tsx:485
+#: src/components/admin/MonthlyReport.tsx:486
 msgid "{0}回未満の市区町村は名称を表示せず合算しています（計{1}回）。"
 msgstr ""
 
 #. placeholder {0}: p.year
-#: src/components/admin/MonthlyReport.tsx:357
+#: src/components/admin/MonthlyReport.tsx:358
 msgid "{0}年まで"
 msgstr ""
 
@@ -263,7 +263,7 @@ msgid "{0}日前"
 msgstr "{0} วันที่แล้ว"
 
 #. placeholder {0}: days.length
-#: src/components/admin/MonthlyReport.tsx:429
+#: src/components/admin/MonthlyReport.tsx:430
 msgid "{0}日間"
 msgstr ""
 
@@ -771,7 +771,7 @@ msgstr ""
 msgid "1日あたり"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:429
+#: src/components/admin/MonthlyReport.tsx:430
 msgid "1日あたりのページビュー"
 msgstr ""
 
@@ -874,12 +874,12 @@ msgid "Ctrl＋スクロールで地図を拡大・縮小"
 msgstr "กด Ctrl + เลื่อนลูกกลิ้งเมาส์เพื่อซูมแผนที่"
 
 #: src/app/(admin)/admin/visits/page.tsx:154
-#: src/components/admin/MonthlyReport.tsx:385
+#: src/components/admin/MonthlyReport.tsx:386
 msgid "Google アナリティクスからデータを取得できませんでした。時間をおいて再度お試しください。"
 msgstr ""
 
 #: src/app/(admin)/admin/visits/page.tsx:154
-#: src/components/admin/MonthlyReport.tsx:385
+#: src/components/admin/MonthlyReport.tsx:386
 msgid "Google アナリティクスが未連携のため表示できません。"
 msgstr ""
 
@@ -1054,7 +1054,7 @@ msgstr ""
 msgid "アカウントの削除を予定しています"
 msgstr "บัญชีอยู่ระหว่างรอดำเนินการลบ"
 
-#: src/components/admin/MonthlyReport.tsx:430
+#: src/components/admin/MonthlyReport.tsx:431
 msgid "アカウントを作成した参加者"
 msgstr ""
 
@@ -1119,7 +1119,7 @@ msgstr ""
 msgid "アクセス数"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:360
+#: src/components/admin/MonthlyReport.tsx:361
 msgid "アクセス数は、アクセス解析に同意した方のみの集計です。"
 msgstr ""
 
@@ -2395,7 +2395,7 @@ msgstr ""
 msgid "サイト内の文章から辞書が自動抽出した読み候補です。承認されるまで利用者には表示されません。文脈によって読み方が変わる語は、文意に合う読みか確認してください（1時間ごとにも自動更新されます）。"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:428
+#: src/components/admin/MonthlyReport.tsx:429
 msgid "サイト独自の集計"
 msgstr ""
 
@@ -2688,11 +2688,11 @@ msgstr "ระบบสะสมแสตมป์ไม่พร้อมใช
 msgid "スタンプ済み"
 msgstr "สะสมแสตมป์แล้ว"
 
-#: src/components/admin/MonthlyReport.tsx:431
+#: src/components/admin/MonthlyReport.tsx:432
 msgid "スタンプ獲得数"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:536
+#: src/components/admin/MonthlyReport.tsx:537
 msgid "スタンプ獲得数は、登録ユーザーが場所でスタンプを押した数です（取り消したものは除きます）。"
 msgstr ""
 
@@ -2866,7 +2866,7 @@ msgstr ""
 #: src/app/(admin)/admin/visits/page.tsx:148
 #: src/components/AccessList.tsx:9
 #: src/components/admin/map-editor/MapEditor.tsx:899
-#: src/components/admin/MonthlyReport.tsx:359
+#: src/components/admin/MonthlyReport.tsx:360
 #: src/components/auth/AboutYou.tsx:34
 #: src/components/auth/AboutYou.tsx:146
 #: src/components/ElevationChart.tsx:44
@@ -2973,7 +2973,7 @@ msgstr ""
 msgid "デバイス"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:461
+#: src/components/admin/MonthlyReport.tsx:462
 msgid "デバイス別アクセス数"
 msgstr ""
 
@@ -3391,7 +3391,7 @@ msgstr "ปิดใช้งาน เนื่องจากเบราว�
 msgid "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
 msgstr "เปิดเมนูเบราว์เซอร์ (⋮ หรือ ⋯) แล้วเลือก “เพิ่มลงในหน้าจอโฮม” หรือ “ติดตั้งแอป”"
 
-#: src/components/admin/MonthlyReport.tsx:461
+#: src/components/admin/MonthlyReport.tsx:462
 msgid "ブラウザ別アクセス数"
 msgstr ""
 
@@ -3492,13 +3492,13 @@ msgstr "กลับขึ้นด้านบน"
 msgid "ページの名前を入力"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:428
-#: src/components/admin/MonthlyReport.tsx:443
-#: src/components/admin/MonthlyReport.tsx:478
+#: src/components/admin/MonthlyReport.tsx:429
+#: src/components/admin/MonthlyReport.tsx:444
+#: src/components/admin/MonthlyReport.tsx:479
 msgid "ページビュー"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:379
+#: src/components/admin/MonthlyReport.tsx:380
 msgid "ページビューは、サイト独自の集計です。同意の有無にかかわらず、すべての閲覧を数えています（人数ではなく、ページが開かれた回数です）。"
 msgstr ""
 
@@ -3554,7 +3554,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:90
 #: src/app/(public)/sitemap/page.tsx:91
 #: src/app/(public)/status/page.tsx:19
-#: src/app/(public)/story/page.tsx:42
+#: src/app/(public)/story/page.tsx:43
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:88
 #: src/components/pages/PageViews.tsx:151
@@ -3808,7 +3808,7 @@ msgstr "เบี่ยงซ้ายเล็กน้อย"
 msgid "やり直す"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:409
+#: src/components/admin/MonthlyReport.tsx:410
 msgid "ユーザー利用統計レポート"
 msgstr ""
 
@@ -4092,7 +4092,7 @@ msgstr ""
 msgid "レイヤー"
 msgstr "เลเยอร์แผนที่"
 
-#: src/components/admin/MonthlyReport.tsx:311
+#: src/components/admin/MonthlyReport.tsx:312
 msgid "レポートの言語"
 msgstr ""
 
@@ -4302,7 +4302,7 @@ msgid "下線"
 msgstr ""
 
 #: src/app/(admin)/admin/visits/page.tsx:44
-#: src/components/admin/MonthlyReport.tsx:367
+#: src/components/admin/MonthlyReport.tsx:368
 msgid "不明"
 msgstr ""
 
@@ -4365,9 +4365,9 @@ msgstr ""
 msgid "交通機関で約{n}分"
 msgstr "ประมาณ {n} นาทีโดยขนส่งสาธารณะ"
 
-#: src/components/admin/MonthlyReport.tsx:499
-#: src/components/admin/MonthlyReport.tsx:525
+#: src/components/admin/MonthlyReport.tsx:500
 #: src/components/admin/MonthlyReport.tsx:526
+#: src/components/admin/MonthlyReport.tsx:527
 msgid "人数"
 msgstr ""
 
@@ -4573,7 +4573,7 @@ msgstr "แสดงคู่กับชื่อผู้เขียนใน
 msgid "作成して編集を続ける"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:419
+#: src/components/admin/MonthlyReport.tsx:420
 msgid "作成日"
 msgstr ""
 
@@ -5031,9 +5031,9 @@ msgid "再確認する"
 msgstr "ตรวจสอบอีกครั้ง"
 
 #: src/app/(admin)/admin/visits/page.tsx:142
-#: src/components/admin/MonthlyReport.tsx:435
-#: src/components/admin/MonthlyReport.tsx:454
-#: src/components/admin/MonthlyReport.tsx:490
+#: src/components/admin/MonthlyReport.tsx:436
+#: src/components/admin/MonthlyReport.tsx:455
+#: src/components/admin/MonthlyReport.tsx:491
 msgid "再訪問ユーザー"
 msgstr ""
 
@@ -5561,10 +5561,10 @@ msgstr "บทความก่อนหน้าและถัดไป"
 msgid "前日比"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:478
-#: src/components/admin/MonthlyReport.tsx:499
-#: src/components/admin/MonthlyReport.tsx:525
+#: src/components/admin/MonthlyReport.tsx:479
+#: src/components/admin/MonthlyReport.tsx:500
 #: src/components/admin/MonthlyReport.tsx:526
+#: src/components/admin/MonthlyReport.tsx:527
 msgid "割合 (%)"
 msgstr ""
 
@@ -5706,7 +5706,7 @@ msgstr ""
 msgid "単語を追加しました。利用者に表示されます。"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:562
+#: src/components/admin/MonthlyReport.tsx:563
 msgid "印刷・PDFで保存"
 msgstr ""
 
@@ -5780,8 +5780,8 @@ msgid "各欄には現在公開中の文章が表示されており、変更し�
 msgstr ""
 
 #: src/app/(admin)/admin/visits/page.tsx:105
-#: src/components/admin/MonthlyReport.tsx:516
-#: src/components/admin/MonthlyReport.tsx:542
+#: src/components/admin/MonthlyReport.tsx:517
+#: src/components/admin/MonthlyReport.tsx:543
 msgid "合計"
 msgstr ""
 
@@ -5961,7 +5961,7 @@ msgstr "ไม่จำเป็นต้องระบุก็ได้"
 msgid "国"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:478
+#: src/components/admin/MonthlyReport.tsx:479
 msgid "国・都道府県・市区町村"
 msgstr ""
 
@@ -6201,7 +6201,7 @@ msgstr "หมุดจุดแวะบนแผนที่สำหรับ
 msgid "地図上のピンをクリック"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:474
+#: src/components/admin/MonthlyReport.tsx:475
 msgid "地域・OS別アクセス解析レポート"
 msgstr ""
 
@@ -6217,7 +6217,7 @@ msgstr ""
 msgid "地域で絞り込む"
 msgstr "กรองตามพื้นที่"
 
-#: src/components/admin/MonthlyReport.tsx:474
+#: src/components/admin/MonthlyReport.tsx:475
 msgid "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（Google アナリティクス）です。"
 msgstr ""
 
@@ -6243,16 +6243,16 @@ msgstr ""
 #: src/components/admin/BlockEditor.tsx:130
 #: src/components/admin/BlockEditor.tsx:366
 #: src/components/admin/FuriganaOverview.tsx:143
-#: src/components/admin/MonthlyReport.tsx:512
-#: src/components/admin/MonthlyReport.tsx:538
+#: src/components/admin/MonthlyReport.tsx:513
+#: src/components/admin/MonthlyReport.tsx:539
 msgid "場所"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:507
+#: src/components/admin/MonthlyReport.tsx:508
 msgid "場所のページビュー"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:507
+#: src/components/admin/MonthlyReport.tsx:508
 msgid "場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。"
 msgstr ""
 
@@ -6276,7 +6276,7 @@ msgstr ""
 msgid "場所一覧から追加する"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:536
+#: src/components/admin/MonthlyReport.tsx:537
 msgid "場所別スタンプ獲得数"
 msgstr ""
 
@@ -6461,7 +6461,7 @@ msgstr ""
 msgid "対象の場所から離れています。近づいてからもう一度お試しください。"
 msgstr "คุณอยู่ห่างจากจุดนี้เกินไป กรุณาขยับเข้าไปใกล้ขึ้นแล้วลองใหม่อีกครั้ง"
 
-#: src/components/admin/MonthlyReport.tsx:417
+#: src/components/admin/MonthlyReport.tsx:418
 msgid "対象期間"
 msgstr ""
 
@@ -6549,8 +6549,8 @@ msgstr "ดูข้อมูลการเดินทางขากลับ
 msgid "常に表示"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:490
-#: src/components/admin/MonthlyReport.tsx:529
+#: src/components/admin/MonthlyReport.tsx:491
+#: src/components/admin/MonthlyReport.tsx:530
 msgid "年"
 msgstr ""
 
@@ -6559,7 +6559,7 @@ msgstr ""
 msgid "年代"
 msgstr "ช่วงอายุ"
 
-#: src/components/admin/MonthlyReport.tsx:525
+#: src/components/admin/MonthlyReport.tsx:526
 msgid "年齢層"
 msgstr ""
 
@@ -6674,7 +6674,7 @@ msgstr "ไม่สามารถเผยแพร่ได้เนื่อ
 msgid "急な登り下りや、道がわかりにくい所がある。はしごや鎖がある所もある。"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:526
+#: src/components/admin/MonthlyReport.tsx:527
 #: src/components/auth/AboutYou.tsx:125
 #: src/components/ProfileSettings.tsx:154
 msgid "性別"
@@ -6952,9 +6952,9 @@ msgid "新規コース"
 msgstr ""
 
 #: src/app/(admin)/admin/visits/page.tsx:142
-#: src/components/admin/MonthlyReport.tsx:434
-#: src/components/admin/MonthlyReport.tsx:453
-#: src/components/admin/MonthlyReport.tsx:490
+#: src/components/admin/MonthlyReport.tsx:435
+#: src/components/admin/MonthlyReport.tsx:454
+#: src/components/admin/MonthlyReport.tsx:491
 msgid "新規ユーザー"
 msgstr ""
 
@@ -6969,7 +6969,7 @@ msgstr ""
 #: src/app/(public)/register/page.tsx:15
 #: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:130
-#: src/components/admin/MonthlyReport.tsx:529
+#: src/components/admin/MonthlyReport.tsx:530
 #: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:126
@@ -6981,7 +6981,7 @@ msgstr ""
 msgid "新規登録"
 msgstr "สมัครสมาชิก"
 
-#: src/components/admin/MonthlyReport.tsx:430
+#: src/components/admin/MonthlyReport.tsx:431
 msgid "新規登録ユーザー"
 msgstr ""
 
@@ -7011,14 +7011,14 @@ msgstr ""
 msgid "日付"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:442
 #: src/components/admin/MonthlyReport.tsx:443
 #: src/components/admin/MonthlyReport.tsx:444
+#: src/components/admin/MonthlyReport.tsx:445
 msgid "日別のページビュー"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:447
-#: src/components/admin/MonthlyReport.tsx:451
+#: src/components/admin/MonthlyReport.tsx:448
+#: src/components/admin/MonthlyReport.tsx:452
 msgid "日別の新規ユーザーと再訪問ユーザー"
 msgstr ""
 
@@ -7143,8 +7143,8 @@ msgstr "ไม่สามารถลบจุดแวะพักที่ย
 
 #: src/app/(admin)/admin/page.tsx:50
 #: src/app/(admin)/admin/visits/page.tsx:63
-#: src/components/admin/MonthlyReport.tsx:490
-#: src/components/admin/MonthlyReport.tsx:529
+#: src/components/admin/MonthlyReport.tsx:491
+#: src/components/admin/MonthlyReport.tsx:530
 msgid "期間"
 msgstr ""
 
@@ -7201,7 +7201,7 @@ msgid "未入力の場合、遥拝場所が設定されていれば「〇〇か�
 msgstr ""
 
 #: src/app/(admin)/admin/page.tsx:40
-#: src/components/admin/MonthlyReport.tsx:358
+#: src/components/admin/MonthlyReport.tsx:359
 msgid "未回答"
 msgstr ""
 
@@ -7256,11 +7256,11 @@ msgstr ""
 msgid "末尾の戻りルートを削除"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:462
+#: src/components/admin/MonthlyReport.tsx:463
 msgid "本グラフは各ページのアクセスをデバイス別にグラフ化して表示しているものです。"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:462
+#: src/components/admin/MonthlyReport.tsx:463
 msgid "本グラフは各ページのアクセスをブラウザ別にグラフ化して表示しているものです。"
 msgstr ""
 
@@ -7349,7 +7349,7 @@ msgstr ""
 msgid "検索結果"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:426
+#: src/components/admin/MonthlyReport.tsx:427
 #: src/components/admin/useChecklistLabels.ts:22
 msgid "概要"
 msgstr ""
@@ -7980,11 +7980,11 @@ msgstr "ดูเส้นทางเดินเท้าโดยไม่ส
 msgid "登録に失敗しました。もう一度お試しください。"
 msgstr "การสมัครสมาชิกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
 
-#: src/components/admin/MonthlyReport.tsx:522
+#: src/components/admin/MonthlyReport.tsx:523
 msgid "登録ユーザー数"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:522
+#: src/components/admin/MonthlyReport.tsx:523
 msgid "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 msgstr ""
 
@@ -8695,7 +8695,7 @@ msgid "英語版動画URL（YouTube またはアップロード動画）"
 msgstr ""
 
 #: src/app/layout.tsx:37
-#: src/components/admin/MonthlyReport.tsx:408
+#: src/components/admin/MonthlyReport.tsx:409
 #: src/components/landing/LandingHero.tsx:51
 msgid "葛城修験"
 msgstr "คัตสึรางิชูเก็น (Katsuragi Shugen)"
@@ -8706,7 +8706,7 @@ msgid "葛城修験"
 msgstr "คัตสึรางิชูเก็น (Katsuragi Shugen)"
 
 #. placeholder {0}: new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${report.month}-01T00:00:00Z`))
-#: src/components/admin/MonthlyReport.tsx:331
+#: src/components/admin/MonthlyReport.tsx:332
 msgid "葛城修験 月次レポート {0}"
 msgstr ""
 
@@ -8968,8 +8968,8 @@ msgstr ""
 msgid "言語を追加"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:512
-#: src/components/admin/MonthlyReport.tsx:538
+#: src/components/admin/MonthlyReport.tsx:513
+#: src/components/admin/MonthlyReport.tsx:539
 msgid "計"
 msgstr ""
 
@@ -9159,7 +9159,7 @@ msgstr ""
 msgid "読み直しています… {0} / {1} 件の文章"
 msgstr ""
 
-#: src/components/admin/MonthlyReport.tsx:323
+#: src/components/admin/MonthlyReport.tsx:324
 #: src/components/settings/PasskeyManager.tsx:121
 msgid "読み込み中"
 msgstr ""

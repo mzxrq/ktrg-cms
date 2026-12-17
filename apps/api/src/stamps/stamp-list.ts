@@ -54,7 +54,7 @@ export interface StampListServices extends KitServices {
   stampList: ListReader<StampListRow>;
 }
 
-const yesNo = { yes: { ja: "はい", en: "Yes" }, no: { ja: "いいえ", en: "No" } };
+const yesNo = { yes: { ja: "はい", en: "Yes", th: "ใช่" }, no: { ja: "いいえ", en: "No", th: "ไม่ใช่" } };
 
 /**
  * The stamps as an admin list (`stamp.review`), newest first. Stamps appear on their own when visitors collect them;
@@ -67,19 +67,20 @@ export const stampList: ReadDef<"stamps", StampListRow, StampListServices> & { f
   fields: STAMP_FIELDS,
   ops: { create: false, edit: true, delete: false },
   ui: {
-    title: { ja: "スタンプ", en: "Stamps" },
+    title: { ja: "スタンプ", en: "Stamps", th: "แสตมป์" },
     intro: {
-      ja: "参加者が場所の近くで押したスタンプです。自動で増えるので、ここで作る必要はありません。GPSの精度が低いものには印がつきます。おかしいスタンプは取り消せます（記録は残り、あとで戻せます）。",
-      en: "Stamps collected by visitors near a place. They appear on their own, so nothing is created here. Stamps with a weak GPS reading are flagged. A suspicious stamp can be revoked (the record stays and can be restored).",
+      ja: "利用者がスポット付近で獲得したスタンプの一覧です（自動記録されるため手動作成は不要です）。GPSの精度が低い記録には要確認フラグが付きます。不正が疑われるスタンプは取り消しでき、履歴から復元も可能です。",
+      en: "Stamps collected by visitors near spots (recorded automatically). Entries with low GPS accuracy are flagged for review. Suspicious stamps can be revoked and restored later if needed.",
+      th: "รายการแสตมป์ที่ผู้ใช้สะสมเมื่ออยู่ใกล้จุดแวะ (บันทึกอัตโนมัติ) รายการที่สัญญาณ GPS ความแม่นยำต่ำจะถูกทำเครื่องหมายให้ตรวจสอบ สามารถยกเลิกแสตมป์ที่น่าสงสัยและกู้คืนภายหลังได้",
     },
     titleField: "spotName",
     fields: [
-      { name: "spotName", kind: "text", label: { ja: "場所", en: "Place" }, readOnly: true, inList: {} },
-      { name: "memberId", kind: "text", label: { ja: "会員番号", en: "Member ID" }, readOnly: true, inList: {} },
-      { name: "flagged", kind: "boolean", label: { ja: "確認が必要", en: "Needs a look" }, readOnly: true, inList: { ...yesNo, tone: { yes: "warn" } } },
-      { name: "flagReason", kind: "text", label: { ja: "理由", en: "Reason" }, readOnly: true },
-      { name: "revoked", kind: "boolean", label: { ja: "取り消す", en: "Revoked" }, inList: { ...yesNo, tone: { yes: "bad" } } },
-      { name: "createdAt", kind: "datetime", label: { ja: "押した日時", en: "Collected" }, readOnly: true },
+      { name: "spotName", kind: "text", label: { ja: "スポット", en: "Spot", th: "จุดแวะ" }, readOnly: true, inList: {} },
+      { name: "memberId", kind: "text", label: { ja: "会員番号", en: "Member ID", th: "รหัสสมาชิก" }, readOnly: true, inList: {} },
+      { name: "flagged", kind: "boolean", label: { ja: "要確認", en: "Flagged", th: "ต้องตรวจสอบ" }, readOnly: true, inList: { ...yesNo, tone: { yes: "warn" } } },
+      { name: "flagReason", kind: "text", label: { ja: "理由", en: "Reason", th: "เหตุผล" }, readOnly: true },
+      { name: "revoked", kind: "boolean", label: { ja: "取り消し", en: "Revoked", th: "ยกเลิกแล้ว" }, inList: { ...yesNo, tone: { yes: "bad" } } },
+      { name: "createdAt", kind: "datetime", label: { ja: "獲得日時", en: "Collected at", th: "วันเวลาที่ได้รับ" }, readOnly: true },
     ],
   },
 };

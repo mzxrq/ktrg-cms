@@ -6,6 +6,7 @@ import type { MonthlyReport as Report } from "@ktrg/api"; // type only: nothing 
 import { useLingui } from "@lingui/react/macro";
 import { BIZ_UDPGothic } from "next/font/google";
 import { useOtherI18n } from "./useOtherI18n";
+import { pick } from "@/lib/admin/lists/config";
 import { useAgeRangeNames, useGenderNames } from "@/components/auth/AboutYou";
 import { axisTicks, countryName, niceMax, regionName } from "@/lib/admin/visits";
 import { ChartScrubber } from "./ChartScrubber";
@@ -16,7 +17,7 @@ import { calendarWeeks, firstYearOf, monthDays, percent, periodIndex, periods, p
 // Charts are plain SVG in the site's colour tokens; the browser's Print / Save as PDF makes the PDF.
 
 /** Who the report is for, on the cover, in its own official names (the user, 2026-12-16). */
-const ORGANISATION = { ja: "一般財団法人 奈良遺跡文化財保存活性化財団", en: "Nara Kofun & Heritage Foundation" };
+const ORGANISATION = { ja: "一般財団法人奈良遺跡文化財保存活性化財団", en: "Nara Kofun & Heritage Foundation", th: "มูลนิธิอนุรักษ์และส่งเสริมมรดกทางวัฒนธรรมและโบราณสถานนารา" };
 // The report's own face: a universal-design (UD) Japanese font made for documents (the user, 2026-12-16), so a copy prints
 // the same on any computer. Built into the site's own files by next/font: nothing is fetched from Google by the browser.
 const reportFont = BIZ_UDPGothic({ weight: ["400", "700"], subsets: ["latin"], display: "swap", fallback: ["BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Meiryo", "sans-serif"] });
@@ -419,7 +420,7 @@ function MonthlyReport({ report }: { report: Report }) {
             <dt className="text-muted">{t`作成日`}</dt>
             <dd>{longDate.format(new Date(`${report.madeOn}T00:00:00Z`))}</dd>
           </dl>
-          <p className="border-t border-ink/40 pt-4 text-right text-lg font-bold">{i18n.locale === "en" ? ORGANISATION.en : ORGANISATION.ja}</p>
+          <p className="border-t border-ink/40 pt-4 text-right text-lg font-bold">{pick(ORGANISATION, i18n.locale)}</p>
         </div>
       </header>
 

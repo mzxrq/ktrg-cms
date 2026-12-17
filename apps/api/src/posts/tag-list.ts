@@ -57,14 +57,15 @@ export const tagList: ListDef<"tags", typeof TAG_FIELDS, TagRow, TagServices> = 
   ops: { create: true, edit: true, delete: true },
   ui: {
     history: true,
-    title: { ja: "タグ", en: "Tags" },
+    title: { ja: "タグ", en: "Tags", th: "แท็ก" },
     intro: {
-      ja: "ブログの記事につけるタグです（イベント、季節、歴史など）。記事の「詳細」で選びます。訪れる人は、タグからその記事の一覧を見られます。",
-      en: "Tags for blog posts (events, seasons, history ...). Pick them on a post's Details tab. Visitors can list the posts of a tag.",
+      ja: "ブログ記事に付与する分類タグです（イベント、季節、歴史など）。記事編集画面の「詳細」タブで設定でき、利用者はタグ別に記事を絞り込めます。",
+      en: "Category tags for blog posts (events, seasons, history, etc.). Assign them on a post's \"Details\" tab so visitors can browse posts by tag.",
+      th: "แท็กหมวดหมู่สำหรับบทความบล็อก (เช่น กิจกรรม ฤดูกาล ประวัติศาสตร์) เลือกได้ในแท็บ “รายละเอียด” ของบทความเพื่อให้ผู้เข้าชมกรองดูบทความตามแท็กได้",
     },
-    newLabel: { ja: "新しいタグ", en: "New tag" },
-    deleteWarning: { ja: "このタグを削除します。記事からは、このタグが消えます。よろしいですか？", en: "Delete this tag? It disappears from its posts." },
+    newLabel: { ja: "新しいタグ", en: "New tag", th: "แท็กใหม่" },
+    deleteWarning: { ja: "このタグを削除します。設定済みの記事からもこのタグが解除されます。よろしいですか？", en: "Delete this tag? It will be removed from all posts using it.", th: "ต้องการลบแท็กนี้หรือไม่? แท็กนี้จะถูกนำออกจากบทความทั้งหมดที่ใช้แท็กนี้อยู่" },
     titleField: "name",
-    fields: [{ name: "name", kind: "bilingual", label: { ja: "名前", en: "Name" }, required: true }],
+    fields: [{ name: "name", kind: "bilingual", label: { ja: "タグ名", en: "Tag name", th: "ชื่อแท็ก" }, required: true }],
   },
 };

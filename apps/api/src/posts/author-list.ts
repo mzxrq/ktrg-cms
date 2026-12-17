@@ -66,17 +66,18 @@ export const authorList: ListDef<"authors", typeof AUTHOR_FIELDS, AuthorRow, Aut
   ops: { create: true, edit: true, delete: true },
   ui: {
     history: true,
-    title: { ja: "書き手", en: "Writers" },
+    title: { ja: "投稿者", en: "Authors", th: "ผู้เขียน" },
     intro: {
-      ja: "ブログの「書いた人」に選べる人です（ゲストの書き手、取材班、キャラクターなど）。名前と写真を入れます。自分の名前で書くときは、ここに入れなくてかまいません（ログイン中のアカウントのプロフィールが使われます）。",
-      en: "People a blog post can be \"written by\" (a guest writer, the survey team, a mascot ...): a name and a photo. To write as yourself you need nothing here (the profile of the account you are logged in with is used).",
+      ja: "ブログ記事の「投稿者」として選択できるプロフィールです（ゲスト寄稿者、取材班、公式キャラクターなど）。名前と写真を登録します。ご自身の名前で投稿する場合は登録不要です（ログイン中アカウントのプロフィールが使用されます）。",
+      en: "Profiles selectable as a blog post's author (guest contributors, survey team, mascot, etc.). Set a name and photo here. To post as yourself, no entry is needed—your logged-in account profile is used automatically.",
+      th: "โปรไฟล์ที่เลือกเป็นผู้เขียนบทความบล็อกได้ (เช่น นักเขียนรับเชิญ ทีมสำรวจ หรือมาสคอต) โดยระบุชื่อและรูปภาพ หากต้องการโพสต์ในชื่อของคุณเองไม่จำเป็นต้องเพิ่มที่นี่ (ระบบจะใช้โปรไฟล์ของบัญชีที่เข้าสู่ระบบอยู่)",
     },
-    newLabel: { ja: "新しい書き手", en: "New writer" },
-    deleteWarning: { ja: "この書き手を削除します。この人が書いたことになっている記事は、記事をつくったアカウントの名前に戻ります。よろしいですか？", en: "Delete this writer? Posts by them go back to showing the account that made them." },
+    newLabel: { ja: "新しい投稿者", en: "New author", th: "ผู้เขียนใหม่" },
+    deleteWarning: { ja: "この投稿者を削除します。この投稿者が設定されている記事は、記事を作成したアカウントの表示に戻ります。よろしいですか？", en: "Delete this author? Posts assigned to them will revert to showing the account that created each post.", th: "ต้องการลบผู้เขียนนี้หรือไม่? บทความที่ระบุชื่อผู้เขียนนี้จะกลับไปแสดงชื่อบัญชีผู้สร้างบทความแทน" },
     titleField: "name",
     fields: [
-      { name: "name", kind: "bilingual", label: { ja: "名前", en: "Name" }, required: true },
-      { name: "photoUrl", kind: "image", label: { ja: "写真", en: "Photo" } },
+      { name: "name", kind: "bilingual", label: { ja: "名前", en: "Name", th: "ชื่อ" }, required: true },
+      { name: "photoUrl", kind: "image", label: { ja: "写真", en: "Photo", th: "รูปภาพ" } },
     ],
   },
 };

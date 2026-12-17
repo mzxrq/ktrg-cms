@@ -22,8 +22,8 @@ msgid "（名前がありません）"
 msgstr "（名前がありません）"
 
 #: src/app/(admin)/admin/visits/page.tsx:43
-#: src/components/admin/MonthlyReport.tsx:399
-#: src/components/admin/MonthlyReport.tsx:509
+#: src/components/admin/MonthlyReport.tsx:400
+#: src/components/admin/MonthlyReport.tsx:510
 #: src/components/admin/one-map/OneMap.tsx:344
 msgid "（名前なし）"
 msgstr "（名前なし）"
@@ -58,7 +58,7 @@ msgid "（達成）"
 msgstr "（達成）"
 
 #: src/app/(admin)/admin/report/page.tsx:44
-#: src/components/admin/MonthlyReport.tsx:412
+#: src/components/admin/MonthlyReport.tsx:413
 msgid "（集計中）"
 msgstr "（集計中）"
 
@@ -242,12 +242,12 @@ msgstr "{0}回"
 #. placeholder {1}: data.hiddenCityViews
 #. placeholder {1}: own.hiddenCityViews
 #: src/app/(admin)/admin/visits/page.tsx:125
-#: src/components/admin/MonthlyReport.tsx:485
+#: src/components/admin/MonthlyReport.tsx:486
 msgid "{0}回未満の市区町村は名称を表示せず合算しています（計{1}回）。"
 msgstr "{0}回未満の市区町村は名称を表示せず合算しています（計{1}回）。"
 
 #. placeholder {0}: p.year
-#: src/components/admin/MonthlyReport.tsx:357
+#: src/components/admin/MonthlyReport.tsx:358
 msgid "{0}年まで"
 msgstr "{0}年まで"
 
@@ -257,7 +257,7 @@ msgid "{0}日前"
 msgstr "{0}日前"
 
 #. placeholder {0}: days.length
-#: src/components/admin/MonthlyReport.tsx:429
+#: src/components/admin/MonthlyReport.tsx:430
 msgid "{0}日間"
 msgstr "{0}日間"
 
@@ -765,7 +765,7 @@ msgstr "1文字ずつ、別の読みを入れます"
 msgid "1日あたり"
 msgstr "1日あたり"
 
-#: src/components/admin/MonthlyReport.tsx:429
+#: src/components/admin/MonthlyReport.tsx:430
 msgid "1日あたりのページビュー"
 msgstr "1日あたりのページビュー"
 
@@ -868,12 +868,12 @@ msgid "Ctrl＋スクロールで地図を拡大・縮小"
 msgstr "Ctrl＋スクロールで地図を拡大・縮小"
 
 #: src/app/(admin)/admin/visits/page.tsx:154
-#: src/components/admin/MonthlyReport.tsx:385
+#: src/components/admin/MonthlyReport.tsx:386
 msgid "Google アナリティクスからデータを取得できませんでした。時間をおいて再度お試しください。"
 msgstr "Google アナリティクスからデータを取得できませんでした。時間をおいて再度お試しください。"
 
 #: src/app/(admin)/admin/visits/page.tsx:154
-#: src/components/admin/MonthlyReport.tsx:385
+#: src/components/admin/MonthlyReport.tsx:386
 msgid "Google アナリティクスが未連携のため表示できません。"
 msgstr "Google アナリティクスが未連携のため表示できません。"
 
@@ -1048,7 +1048,7 @@ msgstr "アカウントの削除"
 msgid "アカウントの削除を予定しています"
 msgstr "アカウントの削除を予定しています"
 
-#: src/components/admin/MonthlyReport.tsx:430
+#: src/components/admin/MonthlyReport.tsx:431
 msgid "アカウントを作成した参加者"
 msgstr "アカウントを作成した参加者"
 
@@ -1113,7 +1113,7 @@ msgstr "アクセス情報を追加"
 msgid "アクセス数"
 msgstr "アクセス数"
 
-#: src/components/admin/MonthlyReport.tsx:360
+#: src/components/admin/MonthlyReport.tsx:361
 msgid "アクセス数は、アクセス解析に同意した方のみの集計です。"
 msgstr "アクセス数は、アクセス解析に同意した方のみの集計です。"
 
@@ -2389,7 +2389,7 @@ msgstr "サイドバーの表示"
 msgid "サイト内の文章から辞書が自動抽出した読み候補です。承認されるまで利用者には表示されません。文脈によって読み方が変わる語は、文意に合う読みか確認してください（1時間ごとにも自動更新されます）。"
 msgstr "サイト内の文章から辞書が自動抽出した読み候補です。承認されるまで利用者には表示されません。文脈によって読み方が変わる語は、文意に合う読みか確認してください（1時間ごとにも自動更新されます）。"
 
-#: src/components/admin/MonthlyReport.tsx:428
+#: src/components/admin/MonthlyReport.tsx:429
 msgid "サイト独自の集計"
 msgstr "サイト独自の集計"
 
@@ -2682,11 +2682,11 @@ msgstr "スタンプ機能は現在利用できません。"
 msgid "スタンプ済み"
 msgstr "スタンプ済み"
 
-#: src/components/admin/MonthlyReport.tsx:431
+#: src/components/admin/MonthlyReport.tsx:432
 msgid "スタンプ獲得数"
 msgstr "スタンプ獲得数"
 
-#: src/components/admin/MonthlyReport.tsx:536
+#: src/components/admin/MonthlyReport.tsx:537
 msgid "スタンプ獲得数は、登録ユーザーが場所でスタンプを押した数です（取り消したものは除きます）。"
 msgstr "スタンプ獲得数は、登録ユーザーが場所でスタンプを押した数です（取り消したものは除きます）。"
 
@@ -2860,7 +2860,7 @@ msgstr "そのまま"
 #: src/app/(admin)/admin/visits/page.tsx:148
 #: src/components/AccessList.tsx:9
 #: src/components/admin/map-editor/MapEditor.tsx:899
-#: src/components/admin/MonthlyReport.tsx:359
+#: src/components/admin/MonthlyReport.tsx:360
 #: src/components/auth/AboutYou.tsx:34
 #: src/components/auth/AboutYou.tsx:146
 #: src/components/ElevationChart.tsx:44
@@ -2967,7 +2967,7 @@ msgstr "テスト用アカウントなどを即時削除します。この操作
 msgid "デバイス"
 msgstr "デバイス"
 
-#: src/components/admin/MonthlyReport.tsx:461
+#: src/components/admin/MonthlyReport.tsx:462
 msgid "デバイス別アクセス数"
 msgstr "デバイス別アクセス数"
 
@@ -3385,7 +3385,7 @@ msgstr "ブラウザのGlobal Privacy Controlが有効なため、使用しま�
 msgid "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
 msgstr "ブラウザのメニュー（⋮ や ⋯）から、「ホーム画面に追加」または「アプリをインストール」を選択します。"
 
-#: src/components/admin/MonthlyReport.tsx:461
+#: src/components/admin/MonthlyReport.tsx:462
 msgid "ブラウザ別アクセス数"
 msgstr "ブラウザ別アクセス数"
 
@@ -3486,13 +3486,13 @@ msgstr "ページの先頭へ"
 msgid "ページの名前を入力"
 msgstr "ページの名前を入力"
 
-#: src/components/admin/MonthlyReport.tsx:428
-#: src/components/admin/MonthlyReport.tsx:443
-#: src/components/admin/MonthlyReport.tsx:478
+#: src/components/admin/MonthlyReport.tsx:429
+#: src/components/admin/MonthlyReport.tsx:444
+#: src/components/admin/MonthlyReport.tsx:479
 msgid "ページビュー"
 msgstr "ページビュー"
 
-#: src/components/admin/MonthlyReport.tsx:379
+#: src/components/admin/MonthlyReport.tsx:380
 msgid "ページビューは、サイト独自の集計です。同意の有無にかかわらず、すべての閲覧を数えています（人数ではなく、ページが開かれた回数です）。"
 msgstr "ページビューは、サイト独自の集計です。同意の有無にかかわらず、すべての閲覧を数えています（人数ではなく、ページが開かれた回数です）。"
 
@@ -3548,7 +3548,7 @@ msgstr "ベースの地図"
 #: src/app/(public)/sitemap/page.tsx:90
 #: src/app/(public)/sitemap/page.tsx:91
 #: src/app/(public)/status/page.tsx:19
-#: src/app/(public)/story/page.tsx:42
+#: src/app/(public)/story/page.tsx:43
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:88
 #: src/components/pages/PageViews.tsx:151
@@ -3802,7 +3802,7 @@ msgstr "やや左"
 msgid "やり直す"
 msgstr "やり直す"
 
-#: src/components/admin/MonthlyReport.tsx:409
+#: src/components/admin/MonthlyReport.tsx:410
 msgid "ユーザー利用統計レポート"
 msgstr "ユーザー利用統計レポート"
 
@@ -4086,7 +4086,7 @@ msgstr "ルート線未確認"
 msgid "レイヤー"
 msgstr "レイヤー"
 
-#: src/components/admin/MonthlyReport.tsx:311
+#: src/components/admin/MonthlyReport.tsx:312
 msgid "レポートの言語"
 msgstr "レポートの言語"
 
@@ -4296,7 +4296,7 @@ msgid "下線"
 msgstr "下線"
 
 #: src/app/(admin)/admin/visits/page.tsx:44
-#: src/components/admin/MonthlyReport.tsx:367
+#: src/components/admin/MonthlyReport.tsx:368
 msgid "不明"
 msgstr "不明"
 
@@ -4359,9 +4359,9 @@ msgstr "交通手段"
 msgid "交通機関で約{n}分"
 msgstr "交通機関で約{n}分"
 
-#: src/components/admin/MonthlyReport.tsx:499
-#: src/components/admin/MonthlyReport.tsx:525
+#: src/components/admin/MonthlyReport.tsx:500
 #: src/components/admin/MonthlyReport.tsx:526
+#: src/components/admin/MonthlyReport.tsx:527
 msgid "人数"
 msgstr "人数"
 
@@ -4567,7 +4567,7 @@ msgstr "作成したブログ記事の投稿者欄に表示されます。"
 msgid "作成して編集を続ける"
 msgstr "作成して編集を続ける"
 
-#: src/components/admin/MonthlyReport.tsx:419
+#: src/components/admin/MonthlyReport.tsx:420
 msgid "作成日"
 msgstr "作成日"
 
@@ -5025,9 +5025,9 @@ msgid "再確認する"
 msgstr "再確認する"
 
 #: src/app/(admin)/admin/visits/page.tsx:142
-#: src/components/admin/MonthlyReport.tsx:435
-#: src/components/admin/MonthlyReport.tsx:454
-#: src/components/admin/MonthlyReport.tsx:490
+#: src/components/admin/MonthlyReport.tsx:436
+#: src/components/admin/MonthlyReport.tsx:455
+#: src/components/admin/MonthlyReport.tsx:491
 msgid "再訪問ユーザー"
 msgstr "再訪問ユーザー"
 
@@ -5555,10 +5555,10 @@ msgstr "前後の記事"
 msgid "前日比"
 msgstr "前日比"
 
-#: src/components/admin/MonthlyReport.tsx:478
-#: src/components/admin/MonthlyReport.tsx:499
-#: src/components/admin/MonthlyReport.tsx:525
+#: src/components/admin/MonthlyReport.tsx:479
+#: src/components/admin/MonthlyReport.tsx:500
 #: src/components/admin/MonthlyReport.tsx:526
+#: src/components/admin/MonthlyReport.tsx:527
 msgid "割合 (%)"
 msgstr "割合 (%)"
 
@@ -5700,7 +5700,7 @@ msgstr "単語を追加"
 msgid "単語を追加しました。利用者に表示されます。"
 msgstr "単語を追加しました。利用者に表示されます。"
 
-#: src/components/admin/MonthlyReport.tsx:562
+#: src/components/admin/MonthlyReport.tsx:563
 msgid "印刷・PDFで保存"
 msgstr "印刷・PDFで保存"
 
@@ -5774,8 +5774,8 @@ msgid "各欄には現在公開中の文章が表示されており、変更し�
 msgstr "各欄には現在公開中の文章が表示されており、変更した欄のみ保存されます。写真・コース・お知らせはそれぞれの管理画面から編集してください。"
 
 #: src/app/(admin)/admin/visits/page.tsx:105
-#: src/components/admin/MonthlyReport.tsx:516
-#: src/components/admin/MonthlyReport.tsx:542
+#: src/components/admin/MonthlyReport.tsx:517
+#: src/components/admin/MonthlyReport.tsx:543
 msgid "合計"
 msgstr "合計"
 
@@ -5955,7 +5955,7 @@ msgstr "回答は任意です。"
 msgid "国"
 msgstr "国"
 
-#: src/components/admin/MonthlyReport.tsx:478
+#: src/components/admin/MonthlyReport.tsx:479
 msgid "国・都道府県・市区町村"
 msgstr "国・都道府県・市区町村"
 
@@ -6195,7 +6195,7 @@ msgstr "地図上のスポット表示は準備中です。"
 msgid "地図上のピンをクリック"
 msgstr "地図上のピンをクリック"
 
-#: src/components/admin/MonthlyReport.tsx:474
+#: src/components/admin/MonthlyReport.tsx:475
 msgid "地域・OS別アクセス解析レポート"
 msgstr "地域・OS別アクセス解析レポート"
 
@@ -6211,7 +6211,7 @@ msgstr "地域ごとに見る"
 msgid "地域で絞り込む"
 msgstr "地域で絞り込む"
 
-#: src/components/admin/MonthlyReport.tsx:474
+#: src/components/admin/MonthlyReport.tsx:475
 msgid "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（Google アナリティクス）です。"
 msgstr "地域別はページビュー（サイト独自の集計）、新規・再訪問ユーザーとOS別は人数（Google アナリティクス）です。"
 
@@ -6237,16 +6237,16 @@ msgstr "基本情報"
 #: src/components/admin/BlockEditor.tsx:130
 #: src/components/admin/BlockEditor.tsx:366
 #: src/components/admin/FuriganaOverview.tsx:143
-#: src/components/admin/MonthlyReport.tsx:512
-#: src/components/admin/MonthlyReport.tsx:538
+#: src/components/admin/MonthlyReport.tsx:513
+#: src/components/admin/MonthlyReport.tsx:539
 msgid "場所"
 msgstr "場所"
 
-#: src/components/admin/MonthlyReport.tsx:507
+#: src/components/admin/MonthlyReport.tsx:508
 msgid "場所のページビュー"
 msgstr "場所のページビュー"
 
-#: src/components/admin/MonthlyReport.tsx:507
+#: src/components/admin/MonthlyReport.tsx:508
 msgid "場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。"
 msgstr "場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。"
 
@@ -6270,7 +6270,7 @@ msgstr "場所を削除"
 msgid "場所一覧から追加する"
 msgstr "場所一覧から追加する"
 
-#: src/components/admin/MonthlyReport.tsx:536
+#: src/components/admin/MonthlyReport.tsx:537
 msgid "場所別スタンプ獲得数"
 msgstr "場所別スタンプ獲得数"
 
@@ -6455,7 +6455,7 @@ msgstr "対象のコースが存在しません"
 msgid "対象の場所から離れています。近づいてからもう一度お試しください。"
 msgstr "対象の場所から離れています。近づいてからもう一度お試しください。"
 
-#: src/components/admin/MonthlyReport.tsx:417
+#: src/components/admin/MonthlyReport.tsx:418
 msgid "対象期間"
 msgstr "対象期間"
 
@@ -6543,8 +6543,8 @@ msgstr "帰りの移動手段は、下のアクセス案内を確認してくだ
 msgid "常に表示"
 msgstr "常に表示"
 
-#: src/components/admin/MonthlyReport.tsx:490
-#: src/components/admin/MonthlyReport.tsx:529
+#: src/components/admin/MonthlyReport.tsx:491
+#: src/components/admin/MonthlyReport.tsx:530
 msgid "年"
 msgstr "年"
 
@@ -6553,7 +6553,7 @@ msgstr "年"
 msgid "年代"
 msgstr "年代"
 
-#: src/components/admin/MonthlyReport.tsx:525
+#: src/components/admin/MonthlyReport.tsx:526
 msgid "年齢層"
 msgstr "年齢層"
 
@@ -6668,7 +6668,7 @@ msgstr "必須項目がそろっていないため公開できません。「公
 msgid "急な登り下りや、道がわかりにくい所がある。はしごや鎖がある所もある。"
 msgstr "急な登り下りや、道がわかりにくい所がある。はしごや鎖がある所もある。"
 
-#: src/components/admin/MonthlyReport.tsx:526
+#: src/components/admin/MonthlyReport.tsx:527
 #: src/components/auth/AboutYou.tsx:125
 #: src/components/ProfileSettings.tsx:154
 msgid "性別"
@@ -6946,9 +6946,9 @@ msgid "新規コース"
 msgstr "新規コース"
 
 #: src/app/(admin)/admin/visits/page.tsx:142
-#: src/components/admin/MonthlyReport.tsx:434
-#: src/components/admin/MonthlyReport.tsx:453
-#: src/components/admin/MonthlyReport.tsx:490
+#: src/components/admin/MonthlyReport.tsx:435
+#: src/components/admin/MonthlyReport.tsx:454
+#: src/components/admin/MonthlyReport.tsx:491
 msgid "新規ユーザー"
 msgstr "新規ユーザー"
 
@@ -6963,7 +6963,7 @@ msgstr "新規作成には名称（日本語）が必要です"
 #: src/app/(public)/register/page.tsx:15
 #: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:130
-#: src/components/admin/MonthlyReport.tsx:529
+#: src/components/admin/MonthlyReport.tsx:530
 #: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:126
@@ -6975,7 +6975,7 @@ msgstr "新規作成には名称（日本語）が必要です"
 msgid "新規登録"
 msgstr "新規登録"
 
-#: src/components/admin/MonthlyReport.tsx:430
+#: src/components/admin/MonthlyReport.tsx:431
 msgid "新規登録ユーザー"
 msgstr "新規登録ユーザー"
 
@@ -7005,14 +7005,14 @@ msgstr "日ごとの数の推移"
 msgid "日付"
 msgstr "日付"
 
-#: src/components/admin/MonthlyReport.tsx:442
 #: src/components/admin/MonthlyReport.tsx:443
 #: src/components/admin/MonthlyReport.tsx:444
+#: src/components/admin/MonthlyReport.tsx:445
 msgid "日別のページビュー"
 msgstr "日別のページビュー"
 
-#: src/components/admin/MonthlyReport.tsx:447
-#: src/components/admin/MonthlyReport.tsx:451
+#: src/components/admin/MonthlyReport.tsx:448
+#: src/components/admin/MonthlyReport.tsx:452
 msgid "日別の新規ユーザーと再訪問ユーザー"
 msgstr "日別の新規ユーザーと再訪問ユーザー"
 
@@ -7137,8 +7137,8 @@ msgstr "有効なスタンプが残っている経由地は削除できません
 
 #: src/app/(admin)/admin/page.tsx:50
 #: src/app/(admin)/admin/visits/page.tsx:63
-#: src/components/admin/MonthlyReport.tsx:490
-#: src/components/admin/MonthlyReport.tsx:529
+#: src/components/admin/MonthlyReport.tsx:491
+#: src/components/admin/MonthlyReport.tsx:530
 msgid "期間"
 msgstr "期間"
 
@@ -7195,7 +7195,7 @@ msgid "未入力の場合、遥拝場所が設定されていれば「〇〇か�
 msgstr "未入力の場合、遥拝場所が設定されていれば「〇〇から遥拝」、未設定なら「ルート外」と表示されます。"
 
 #: src/app/(admin)/admin/page.tsx:40
-#: src/components/admin/MonthlyReport.tsx:358
+#: src/components/admin/MonthlyReport.tsx:359
 msgid "未回答"
 msgstr "未回答"
 
@@ -7250,11 +7250,11 @@ msgstr "未選択"
 msgid "末尾の戻りルートを削除"
 msgstr "末尾の戻りルートを削除"
 
-#: src/components/admin/MonthlyReport.tsx:462
+#: src/components/admin/MonthlyReport.tsx:463
 msgid "本グラフは各ページのアクセスをデバイス別にグラフ化して表示しているものです。"
 msgstr "本グラフは各ページのアクセスをデバイス別にグラフ化して表示しているものです。"
 
-#: src/components/admin/MonthlyReport.tsx:462
+#: src/components/admin/MonthlyReport.tsx:463
 msgid "本グラフは各ページのアクセスをブラウザ別にグラフ化して表示しているものです。"
 msgstr "本グラフは各ページのアクセスをブラウザ別にグラフ化して表示しているものです。"
 
@@ -7343,7 +7343,7 @@ msgstr "検索中…"
 msgid "検索結果"
 msgstr "検索結果"
 
-#: src/components/admin/MonthlyReport.tsx:426
+#: src/components/admin/MonthlyReport.tsx:427
 #: src/components/admin/useChecklistLabels.ts:22
 msgid "概要"
 msgstr "概要"
@@ -7974,11 +7974,11 @@ msgstr "登録せずに徒歩ルートを見る"
 msgid "登録に失敗しました。もう一度お試しください。"
 msgstr "登録に失敗しました。もう一度お試しください。"
 
-#: src/components/admin/MonthlyReport.tsx:522
+#: src/components/admin/MonthlyReport.tsx:523
 msgid "登録ユーザー数"
 msgstr "登録ユーザー数"
 
-#: src/components/admin/MonthlyReport.tsx:522
+#: src/components/admin/MonthlyReport.tsx:523
 msgid "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 msgstr "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 
@@ -8689,7 +8689,7 @@ msgid "英語版動画URL（YouTube またはアップロード動画）"
 msgstr "英語版動画URL（YouTube またはアップロード動画）"
 
 #: src/app/layout.tsx:37
-#: src/components/admin/MonthlyReport.tsx:408
+#: src/components/admin/MonthlyReport.tsx:409
 #: src/components/landing/LandingHero.tsx:51
 msgid "葛城修験"
 msgstr "葛城修験"
@@ -8700,7 +8700,7 @@ msgid "葛城修験"
 msgstr "葛城修験"
 
 #. placeholder {0}: new Intl.DateTimeFormat(i18n.locale, { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${report.month}-01T00:00:00Z`))
-#: src/components/admin/MonthlyReport.tsx:331
+#: src/components/admin/MonthlyReport.tsx:332
 msgid "葛城修験 月次レポート {0}"
 msgstr "葛城修験 月次レポート {0}"
 
@@ -8962,8 +8962,8 @@ msgstr "言語は最大{MAX_LANGUAGES}言語まで追加できます（日本語
 msgid "言語を追加"
 msgstr "言語を追加"
 
-#: src/components/admin/MonthlyReport.tsx:512
-#: src/components/admin/MonthlyReport.tsx:538
+#: src/components/admin/MonthlyReport.tsx:513
+#: src/components/admin/MonthlyReport.tsx:539
 msgid "計"
 msgstr "計"
 
@@ -9153,7 +9153,7 @@ msgstr "読みが未設定の名称"
 msgid "読み直しています… {0} / {1} 件の文章"
 msgstr "読み直しています… {0} / {1} 件の文章"
 
-#: src/components/admin/MonthlyReport.tsx:323
+#: src/components/admin/MonthlyReport.tsx:324
 #: src/components/settings/PasskeyManager.tsx:121
 msgid "読み込み中"
 msgstr "読み込み中"

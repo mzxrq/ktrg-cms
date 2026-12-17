@@ -515,6 +515,6 @@ export function AdminListTable({
 
 /** The choices of a select or yes/no field, as buttons or options: its own words, a yes/no by the words the list uses. */
 function filterChoices(f: FieldUi, locale: string): { value: string; text: string }[] {
-  if (f.kind === "boolean") return [{ value: "true", text: f.inList?.yes ? pick(f.inList.yes, locale) : pick({ ja: "はい", en: "Yes" }, locale) }, { value: "false", text: f.inList?.no ? pick(f.inList.no, locale) : pick({ ja: "いいえ", en: "No" }, locale) }];
+  if (f.kind === "boolean") return [{ value: "true", text: f.inList?.yes ? pick(f.inList.yes, locale) : pick({ ja: "はい", en: "Yes", th: "ใช่" }, locale) }, { value: "false", text: f.inList?.no ? pick(f.inList.no, locale) : pick({ ja: "いいえ", en: "No", th: "ไม่ใช่" }, locale) }];
   return (f.options ?? []).map((o) => ({ value: o.value, text: pick(o.label, locale) }));
 }
