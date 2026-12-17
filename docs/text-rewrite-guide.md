@@ -8,7 +8,7 @@ Written 2026-11-24 for PR #622. All commands run from the repository root unless
 | # | What | Where | How you save it |
 |---|------|-------|-----------------|
 | A | Screen text (buttons, headings, hints, errors), about 2,000 messages | In the code as `` t`…` ``, `<Trans>…</Trans>`, `` msg`…` `` in `apps/web/src`; the translations in `apps/web/src/locales/en.po` and `th.po` | Edit the Japanese in the code; the English and Thai in the `.po` files (section 2) |
-| B | Text kept in code outside Lingui | `apps/web/src/lib/story-text.ts` (the /story page), `lib/origin-places.ts`, `lib/admin/content-locales.ts`, `app/(public)/story/page.tsx`; in the API: the admin lists' labels and hints (`{ ja: "…", en: "…" }` in 15 files: `places/place-directory.ts`, `posts/*-list.ts`, `banners/banner-list.ts`, `users/user-list.ts`, `stamps/stamp-list.ts`, `audit/audit-labels.ts`, `audit/audit-list.ts`, `content/place-list.ts`, `furigana/furigana-words.ts`, `notices/notice-routes.ts`, `posts/comments.ts`, `db/translations.ts`, `emails/layout.ts`), and the emails in `apps/api/src/emails/*.ts` | Edit the `ja:` and `en:` side by side in the file. No extract needed. Japanese and English only |
+| B | Text kept in code outside Lingui | `apps/web/src/lib/story-text.ts` (the /story page), `lib/origin-places.ts`, `lib/admin/content-locales.ts`, `app/(public)/story/page.tsx`; in the API: the admin lists' labels and hints (`{ ja: "…", en: "…" }` in 15 files: `places/place-directory.ts`, `posts/*-list.ts`, `banners/banner-list.ts`, `users/user-list.ts`, `stamps/stamp-list.ts`, `audit/audit-labels.ts`, `audit/audit-list.ts`, `content/place-list.ts`, `furigana/furigana-words.ts`, `notices/notice-routes.ts`, `posts/comments.ts`, `db/translations.ts`, `emails/layout.ts`), and the emails in `apps/api/src/emails/*.ts` | Edit the `ja:` and `en:` (and the preview's `th:`, read by `pickPair`) side by side in the file. No extract needed. Japanese and English only |
 | C | Content (courses, waypoints, places, posts, pages, banners, home text, notices) | The database | The admin screens, as usual. Not part of the code change |
 | D | Starting data | `apps/api/src/db/seed-data.ts` | Only matters for a fresh database; leave it unless a name is wrong |
 
@@ -120,7 +120,7 @@ Japanese:
 - Say it once and short. Prefer 「保存しました」 to 「保存が完了いたしました」, 「〜できます」 to 「〜することができます」.
 - Drop filler: 「ぜひ」「さまざまな」「〜となっております」「〜させていただきます」 are rarely needed.
 - One sentence, one point. A button is a verb (「保存する」「公開する」), never a sentence.
-- Keep the team's words (CLAUDE.md, "Visitor vocabulary" and "Admin vocabulary"): コース (never ルート), 経由地, 下書き, 公開する, 公開をやめる, 権限, 場所 only for the directory.
+- Keep the team's words (CLAUDE.md, "Visitor vocabulary" and "Admin vocabulary"): コース (never ルート, except ルート線), スポット, 経由地, 下書き, 公開する, 非公開にする, 権限, 場所 only for the directory.
 - Write as the site's own voice, plain and polite (です・ます), the way a ranger would explain it at a trailhead.
 
 English:
@@ -149,7 +149,7 @@ How to write it: the same as English, in `apps/web/src/locales/th.po`. Every Tha
 Not Thai yet (it shows English for now; later work, not in this PR):
 
 - **Content from the database** (course and place names, descriptions, posts). The admin can already store Thai, but the public API only sends Japanese and English.
-- **The admin list labels and the emails** (section 1, B): Japanese and English only. A Thai reader gets the English, and Thai sign-ins get English emails.
+- **The emails** (section 1, B): Japanese and English only, because an account's language (`users.locale`) is ja or en. Thai sign-ins get English emails. (The admin list labels, /story and prefecture names have an optional `th` since 2026-12-17.)
 - **Japanese-only behaviour**: about 100 places in the code check `locale === "ja"` or `locale === "en"` (`grep -rnE '!== "en"|=== "ja"|=== "en"' apps/web/src`). A Thai reader can get the Japanese behaviour there: furigana, vertical headings, Japanese date wording. Note what looks wrong while testing; it gets fixed before Thai goes public.
 - **Dates** in Thai use the Buddhist year (2569). That is correct for Thai readers; say so if you want Western years.
 - The account's saved language stays Japanese or English.
