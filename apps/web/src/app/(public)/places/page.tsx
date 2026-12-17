@@ -9,7 +9,7 @@ import { directoryList, groupCounts, placeGroups, type PlaceGroup } from "@/lib/
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
-  return { title: i18n._(msg`お店と施設`) };
+  return { title: i18n._(msg`店舗・施設`) };
 }
 
 type Props = { searchParams: Promise<{ group?: string; route?: string }> };
@@ -37,7 +37,7 @@ export default async function PlacesPage({ searchParams }: Props) {
             <Trans>店舗・施設</Trans>
           </h1>
           <p className="max-w-prose text-lg leading-8 text-muted">
-            <Trans>コース周辺のトイレや店舗・駅・バス停などを一覧で紹介しています。営業時間は変更になる場合があるため、出かける前にご確認ください。。</Trans>
+            <Trans>コース周辺のトイレや店舗・駅・バス停などを一覧で紹介しています。営業時間は変更になる場合があるため、出かける前にご確認ください。</Trans>
           </p>
         </div>
       </div>

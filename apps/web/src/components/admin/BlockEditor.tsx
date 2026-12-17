@@ -54,7 +54,7 @@ function PhotoBlock({ node, selected, updateAttributes, deleteNode, editor, getP
     <NodeViewWrapper className="relative my-3 flex w-fit max-w-full flex-col gap-2">
       {/* eslint-disable-next-line @next/next/no-img-element -- the editor's own picture: any uploaded link, shown as it is */}
       <img src={src} alt={alt} onLoad={keepBoxInView} className="max-h-[50dvh] w-auto max-w-full self-start" />
-      <button type="button" onClick={deleteNode} aria-label={t`写真を消す`} className="tap-target absolute right-2 top-2 inline-grid place-items-center rounded-full bg-paper text-ink shadow">
+      <button type="button" onClick={deleteNode} aria-label={t`写真を削除`} className="tap-target absolute right-2 top-2 inline-grid place-items-center rounded-full bg-paper text-ink shadow">
         {/* The click must land on the button itself: the editor only leaves a button alone, not an icon inside it. */}
         <span className="pointer-events-none">
           <TrashIcon />
@@ -63,7 +63,7 @@ function PhotoBlock({ node, selected, updateAttributes, deleteNode, editor, getP
       <input
         ref={box}
         aria-label={t`写真の説明`}
-        placeholder={t`写真の説明（目の見えにくい方に読み上げられます）`}
+        placeholder={t`代替テキスト（スクリーンリーダーで読み上げられます）`}
         value={alt}
         onChange={(e) => updateAttributes({ alt: e.target.value })}
         onFocus={() => {
@@ -93,7 +93,7 @@ function CardView({ node, deleteNode }: NodeViewProps) {
   const kind = String(node.attrs.kind) as CardStyle;
   return (
     <NodeViewWrapper className={`relative rounded-lg bg-surface p-5 ${kind === "step" ? "pl-[5.25rem]" : ""}`} data-kind={kind}>
-      <button type="button" contentEditable={false} onClick={deleteNode} aria-label={t`カードを消す`} className="tap-target absolute right-2 top-2 z-10 inline-grid place-items-center rounded-full bg-paper text-ink shadow">
+      <button type="button" contentEditable={false} onClick={deleteNode} aria-label={t`カードを削除`} className="tap-target absolute right-2 top-2 z-10 inline-grid place-items-center rounded-full bg-paper text-ink shadow">
         <span className="pointer-events-none">
           <TrashIcon />
         </span>
@@ -128,10 +128,10 @@ function PlaceView({ node, deleteNode, selected }: NodeViewProps) {
       </span>
       <span className="min-w-0" contentEditable={false}>
         <span className="block text-base text-muted">{t`場所`}</span>
-        <span className="block text-lg font-bold">{found === undefined ? t`読み込んでいます…` : found ? found.name : t`この場所は見つかりません（ページには出ません）`}</span>
+        <span className="block text-lg font-bold">{found === undefined ? t`読み込んでいます…` : found ? found.name : t`該当する場所が見つかりません（公開ページには表示されません）`}</span>
         {found?.detail ? <span className="block text-base text-muted">{found.detail}</span> : null}
       </span>
-      <button type="button" contentEditable={false} onClick={deleteNode} aria-label={t`場所を消す`} className="tap-target absolute right-2 top-1/2 inline-grid -translate-y-1/2 place-items-center rounded-full bg-paper text-ink shadow">
+      <button type="button" contentEditable={false} onClick={deleteNode} aria-label={t`場所を削除`} className="tap-target absolute right-2 top-1/2 inline-grid -translate-y-1/2 place-items-center rounded-full bg-paper text-ink shadow">
         <span className="pointer-events-none">
           <TrashIcon />
         </span>
@@ -297,7 +297,7 @@ export function BlockEditor({ id, lang, label, value, onChange, look, notes = fa
       ...(short ? [] : [Photo.configure({ allowBase64: false })]),
       ...(look ? [pageCards(look, t`ここはページに表示されません`)] : []),
       ...(notes ? [footnotes(t`本文で使われていません`, t`注の文がありません`)] : []),
-      ...(cards ? [CardTitle, Card, cardMarks(t`題を入力`), Place, TableKit.configure({ table: { resizable: false } })] : []),
+      ...(cards ? [CardTitle, Card, cardMarks(t`タイトルを入力`), Place, TableKit.configure({ table: { resizable: false } })] : []),
     ],
     content: bodyToDoc(value, mode),
     editorProps: {
@@ -361,7 +361,7 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
       ? ([
           { kind: "card", name: t`カード` },
           { kind: "step", name: t`手順` },
-          { kind: "faq", name: t`たたむ質問` },
+          { kind: "faq", name: t`折りたたみ質問（FAQ）` },
           { kind: "table", name: t`表` },
           { kind: "place", name: t`場所` },
         ] as const)
@@ -529,13 +529,13 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
               {t`列を追加`}
             </button>
             <button type="button" disabled={!editor.can().deleteRow()} onClick={() => editor.chain().focus().deleteRow().run()} className={BUTTON}>
-              {t`行を消す`}
+              {t`行を削除`}
             </button>
             <button type="button" disabled={!editor.can().deleteColumn()} onClick={() => editor.chain().focus().deleteColumn().run()} className={BUTTON}>
-              {t`列を消す`}
+              {t`列を削除`}
             </button>
             <button type="button" onClick={() => editor.chain().focus().deleteTable().run()} className={BUTTON}>
-              {t`表を消す`}
+              {t`表を削除`}
             </button>
             <span className="text-base text-muted">{t`1行目は見出しになります。`}</span>
           </div>
@@ -569,7 +569,7 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
                   <input
                     type="url"
                     autoFocus
-                    aria-label={t`リンク先のアドレス`}
+                    aria-label={t`リンク先URL`}
                     placeholder="https://…"
                     value={panel.href}
                     onChange={(e) => setPanel({ kind: "link", href: e.target.value, bad: false })}
@@ -601,7 +601,7 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
                 </div>
                 {panel.bad ? (
                   <p role="alert" className="text-base font-bold text-danger">
-                    {t`https:// で始まるアドレスを入れてください。`}
+                    {t`https:// で始まるURLを入力してください。`}
                   </p>
                 ) : null}
               </>

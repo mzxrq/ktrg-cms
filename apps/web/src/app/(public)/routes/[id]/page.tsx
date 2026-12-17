@@ -69,7 +69,7 @@ export default async function RouteDetailPage({ params }: Props) {
             </p>
           ) : null}
           <p className="rounded-lg bg-surface p-4 text-lg font-bold">
-            <Trans>この区間は、準備中です。</Trans>
+            <Trans>このコースは準備中です。</Trans>
           </p>
           <RouteStats route={route} icons tips />
         </div>
@@ -125,7 +125,7 @@ export default async function RouteDetailPage({ params }: Props) {
       />
       {/* The page ends back at the list of courses (2026-11-16, user: つぎのルート read like a story's next path). */}
       <Link href="/routes" className="tap-target mx-4 flex items-center justify-between gap-3 rounded-lg bg-surface p-4 no-underline text-xl font-bold">
-        <Trans>コース一覧にもどる</Trans>
+        <Trans>コース一覧に戻る</Trans>
         <ChevronIcon />
       </Link>
       {/* Share: handy, but not what a visitor opens the page for, so it comes last (the bookmark is in the jump bar). */}

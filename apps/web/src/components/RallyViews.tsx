@@ -91,7 +91,7 @@ export function FeaturedRally({ rally, locale, account, routes = [] }: { rally: 
 
   return (
     <section className="flex flex-col gap-3 px-4">
-      <SectionBanner>{rally.lastStampedAt ? t`いまのラリー` : t`はじめのラリー`}</SectionBanner>
+      <SectionBanner>{rally.lastStampedAt ? t`進行中のラリー` : t`最初のラリー`}</SectionBanner>
       <div className="pattern-shippo rounded-lg bg-surface p-5">
         {rally.lastStampedAt ? (
           <p className="text-base text-muted">{t`最終スタンプ：${when}`}</p>
@@ -196,7 +196,7 @@ export function RallyCard({ rally, locale, account, routes = [] }: { rally: Rall
               {stamped} / {rally.total}
             </span>
             <span className="min-w-0 flex-1">
-              <PathProgress stamped={stamped} total={rally.total} label={t`スタンプの進み具合`} />
+              <PathProgress stamped={stamped} total={rally.total} label={t`スタンプの進捗`} />
             </span>
             <span className="shrink-0 transition-transform group-open:rotate-90">
               <ChevronIcon />
@@ -269,7 +269,7 @@ export function RallyHero() {
         <Trans>スタンプスポットの付近でボタンを押すと、スタンプを獲得できます。現在地はボタンを押したときに1回だけ確認し、位置情報は保存されません。</Trans>
       </p>
       <p className="max-w-[32em] text-lg leading-8">
-        <Trans>スタンプラリーは、経塚をめぐる「経塚ラリー」とコースことの「コースラリー」の2種類があります。同じスポットで獲得したスタンプは両方のラリーにカウントされます。</Trans>
+        <Trans>スタンプラリーは、経塚をめぐる「経塚ラリー」とコースごとの「コースラリー」の2種類があります。同じスポットで獲得したスタンプは両方のラリーにカウントされます。</Trans>
       </p>
       <div aria-hidden="true" className="mt-1 flex items-center gap-3">
         <Seal state="stamped" className="size-14" />

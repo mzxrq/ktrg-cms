@@ -2,7 +2,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import type { ReadDef } from "../admin-lists/list-routes";
 import type { ListReader } from "../admin-lists/list-service";
 import { afterCursor, newestFirst } from "../admin-lists/list-sql";
-import type { ListReadStore, ListRow } from "../admin-lists/list-types";
+import type { Label, ListReadStore, ListRow } from "../admin-lists/list-types";
 import type { KitServices } from "../auth/route-kit";
 import type { Db } from "../db/client";
 import { auditLog, blogAuthors, blogPostTranslations, blogTags, furiganaWords, placeTranslations, rallyTranslations, routeTranslations, spots, spotTranslations, trailNoticeTranslations, users } from "../db/schema";
@@ -90,12 +90,12 @@ export interface AuditListServices extends KitServices {
   auditList: ListReader<AuditListRow>;
 }
 
-const text = (name: string, ja: string, en: string, inList?: { ja: string; en: string }) => ({
+const text = (name: string, ja: string, en: string, inList?: Label) => ({
   name,
   kind: "text" as const,
   label: { ja, en },
   readOnly: true,
-  ...(inList ? { inList: { text: inList, empty: { ja: "なし", en: "none" } } } : {}),
+  ...(inList ? { inList: { text: inList, empty: { ja: "なし", en: "None", th: "ไม่มี" } } } : {}),
 });
 
 /** The audit log as an admin list (`audit.read`): read only, newest first. Who did what to which id, and when. */
@@ -105,18 +105,19 @@ export const auditLogList: ReadDef<"audit", AuditListRow, AuditListServices> = {
   service: (s) => s.auditList,
   ops: { create: false, edit: false, delete: false },
   ui: {
-    title: { ja: "変更の記録", en: "Change log" },
+    title: { ja: "変更履歴", en: "Audit log", th: "ประวัติการเปลี่ยนแปลง" },
     intro: {
-      ja: "管理画面での変更や、ログインに関わる大切な操作の記録です。誰が・何を・どれに・いつ、をIDで残します。人やものの名前は記録に書かず、表示するときに今の名前を読みます（消したものは名前が出ません）。管理者・編集者のログイン／ログアウトも残ります。新しいものが上です。",
-      en: "A record of changes made in the admin and of important sign-in actions: who did what to which item, and when, by ID. Names of people and items are not written into the log; their current names are read when shown (nothing is shown for something deleted). Admin and editor logins and logouts are recorded too. Newest first.",
+      ja: "管理画面での編集や認証に関する重要操作の履歴です。「誰が・いつ・どの対象に・何を行ったか」をIDで記録します。個人情報保護のため名称自体はログに保存せず、閲覧時に現在の名称を参照します（削除済み項目の名称は表示されません）。管理者・編集者のログイン／ログアウトも新しい順で記録されます。",
+      en: "Audit trail of admin edits and security-sensitive account actions, recorded by ID (who, what, target, and timestamp). Names are resolved dynamically when viewed rather than stored in the log (deleted items show no name). Staff logins and logouts are also logged, newest first.",
+      th: "บันทึกการแก้ไขในระบบผู้ดูแลและการดำเนินการด้านความปลอดภัยของบัญชี โดยบันทึกด้วย ID (ผู้ทำ รายการ เป้าหมาย และเวลา) ระบบจะไม่อัดชื่อลงในล็อกโดยตรงแต่ดึงชื่อปัจจุบันมาแสดงผล (รายการที่ถูกลบแล้วจะไม่แสดงชื่อ) รวมถึงบันทึกการเข้าและออกจากระบบของผู้ดูแล เรียงจากล่าสุด",
     },
     titleField: "action",
     // Read as a sentence: what was done (in words), to which item (its name now), by whom, when (to the second).
     fields: [
-      { name: "action", kind: "select", label: { ja: "したこと", en: "What" }, readOnly: true, options: AUDIT_ACTION_OPTIONS },
-      text("targetName", "対象", "Item", { ja: "「{value}」", en: "“{value}”" }),
-      text("actorName", "した人", "Done by", { ja: "{value}", en: "{value}" }),
-      { name: "createdAt", kind: "datetime", label: { ja: "日時", en: "When" }, readOnly: true, inList: {}, seconds: true },
+      { name: "action", kind: "select", label: { ja: "操作内容", en: "Action", th: "การดำเนินการ" }, readOnly: true, options: AUDIT_ACTION_OPTIONS },
+      text("targetName", "対象", "Item", { ja: "「{value}」", en: "“{value}”", th: "“{value}”" }),
+      text("actorName", "した人", "Done by", { ja: "{value}", en: "{value}", th: "{value}" }),
+      { name: "createdAt", kind: "datetime", label: { ja: "日時", en: "Date & time", th: "วันและเวลา" }, readOnly: true, inList: {}, seconds: true },
       text("targetType", "対象の種類", "Kind of item"),
       text("targetId", "対象のID", "Item ID"),
       text("actorUserId", "した人のID", "Done by (account ID)"),

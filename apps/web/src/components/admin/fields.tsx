@@ -182,7 +182,7 @@ export function MultilingualField({
   const note = (
     <p className="text-sm text-muted">
       {shown.includes("en") ? null : `${t`英語は未入力です（日本語を表示します）`} `}
-      {t`言語は${MAX_LANGUAGES}つまで（日本語を含む）。英語以外は、まだ訪れる人には表示されません。`}
+      {t`言語は最大${MAX_LANGUAGES}言語まで追加できます（日本語を含む）。現在、日本語と英語以外は利用者には表示されません。`}
     </p>
   );
 

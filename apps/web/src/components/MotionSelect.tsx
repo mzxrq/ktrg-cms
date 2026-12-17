@@ -8,14 +8,14 @@ export function MotionSelect({ prefs, onChange }: { prefs: Prefs; onChange: (nex
   const { t } = useLingui();
   return (
     <select
-      aria-label={t`動き`}
+      aria-label={t`画面の動き`}
       value={motionOf(prefs)}
       onChange={(e) => onChange(withMotion(prefs, e.target.value as MotionPref))}
       className="min-h-12 rounded-xl border border-line bg-paper px-3.5 text-base font-bold text-ink hover:bg-surface"
     >
-      <option value="full">{t`ふつうに動く`}</option>
-      <option value="fade">{t`フェードだけ`}</option>
-      <option value="off">{t`動かさない`}</option>
+      <option value="full">{t`標準`}</option>
+      <option value="fade">{t`フェードのみ`}</option>
+      <option value="off">{t`なし`}</option>
     </select>
   );
 }

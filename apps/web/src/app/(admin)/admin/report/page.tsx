@@ -67,7 +67,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
         <>
           <div className="print:hidden">{monthForm}</div>
           <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-            <Trans>読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+            <Trans>読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
           </p>
         </>
       )}

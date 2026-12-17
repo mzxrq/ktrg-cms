@@ -28,13 +28,13 @@ export function PhotoFocusPicker({ url, focus, onChange }: { url: string; focus:
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-base text-muted">{t`写真の中で、いちばん見せたいところを押してください。横長の表紙や四角いカードで切り取られても、そこが残ります。`}</p>
+      <p className="text-base text-muted">{t`写真の中で最も見せたい位置をクリックしてください。横長バナーや正方形カードにトリミングされても、その位置が中心に残ります。`}</p>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <button
           type="button"
           onClick={(e) => onChange(focusAt(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect()))}
           onKeyDown={key}
-          aria-label={t`写真の中心を決める。いまは左から${at.x}%、上から${at.y}%。矢印キーでも動かせます。`}
+          aria-label={t`写真の中心位置を設定（現在：左から${at.x}%、上から${at.y}%。矢印キーでも調整可能）`}
           className="relative block w-full max-w-md cursor-crosshair overflow-hidden rounded-xl"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- an editor's preview of the course photo, any allowed host */}
@@ -57,11 +57,11 @@ export function PhotoFocusPicker({ url, focus, onChange }: { url: string; focus:
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-base" aria-live="polite">
-          {focus ? t`中心：左から${at.x}%、上から${at.y}%` : t`中心：まんなか（決めていません）`}
+          {focus ? t`中心：左から${at.x}%、上から${at.y}%` : t`中心：中央（未設定）`}
         </p>
         {focus ? (
           <button type="button" onClick={() => onChange(null)} className="tap-target rounded-full border border-line px-4 text-base font-bold">
-            {t`まんなかに戻す`}
+            {t`中央に戻す`}
           </button>
         ) : null}
       </div>

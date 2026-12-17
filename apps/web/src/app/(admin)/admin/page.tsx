@@ -34,7 +34,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     osaka: i18n._(msg`大阪府`),
     wakayama: i18n._(msg`和歌山県`),
     nara: i18n._(msg`奈良県`),
-    other_japan: i18n._(msg`日本のほかの地域`),
+    other_japan: i18n._(msg`国内の他地域`),
     overseas: i18n._(msg`海外`),
   };
   const notSaid = i18n._(msg`未回答`);
@@ -56,7 +56,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       </nav>
       {!data ? (
         <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       ) : (
         <>
@@ -68,7 +68,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <DashboardTile title={i18n._(msg`アクセス`)} className="lg:col-span-2" total={data.visits.total} goal={data.goals.visits} added={data.visits.inRange} addedLabel={added} daily={data.visits.daily}>
               {data.visits.topRegion ? (
                 <p className="text-base">
-                  <Trans>いちばん多い地域</Trans>: <span className="font-bold">{i18n._(msg`${regionName(data.visits.topRegion.country, data.visits.topRegion.region, i18n.locale)}（${countryName(data.visits.topRegion.country, i18n.locale)}）`)}</span>
+                  <Trans>最多アクセス地域</Trans>: <span className="font-bold">{i18n._(msg`${regionName(data.visits.topRegion.country, data.visits.topRegion.region, i18n.locale)}（${countryName(data.visits.topRegion.country, i18n.locale)}）`)}</span>
                 </p>
               ) : null}
               <Link href="/admin/visits" className="tap-target inline-flex w-fit items-center text-base font-bold text-accent underline underline-offset-4">
@@ -77,11 +77,11 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             </DashboardTile>
             <DashboardTile title={i18n._(msg`スタンプ`)} className="lg:col-span-2" total={data.stamps.total} goal={data.goals.stamps} added={data.stamps.inRange} addedLabel={added} daily={data.stamps.daily}>
               <p className="text-base">
-                <Trans>スタンプを押した人</Trans>: <span className="font-bold">{data.stamps.stampers.toLocaleString()}</span>
+                <Trans>スタンプ獲得者数</Trans>: <span className="font-bold">{data.stamps.stampers.toLocaleString()}</span>
               </p>
               {data.stamps.flagged > 0 ? (
                 <Link href="/admin/stamps" className="tap-target inline-flex w-fit items-center text-base font-bold text-accent underline underline-offset-4">
-                  <Trans>確認が必要なスタンプ：{flagged}件</Trans>
+                  <Trans>要確認のスタンプ：{flagged}件</Trans>
                 </Link>
               ) : null}
             </DashboardTile>
@@ -91,7 +91,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
               </h2>
               {data.stampsByRoute.length === 0 ? (
                 <p className="text-lg">
-                  <Trans>この期間のスタンプは、まだありません。</Trans>
+                  <Trans>この期間のスタンプ記録はありません。</Trans>
                 </p>
               ) : (
                 <ul className="flex flex-col gap-2">
@@ -111,7 +111,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                 </ul>
               )}
             </section>
-            <DashboardTile title={i18n._(msg`登録した人`)} total={data.signups.total} goal={data.goals.signups} added={data.signups.inRange} addedLabel={added} daily={data.signups.daily}>
+            <DashboardTile title={i18n._(msg`新規登録数`)} total={data.signups.total} goal={data.goals.signups} added={data.signups.inRange} addedLabel={added} daily={data.signups.daily}>
               {data.signups.byOrigin.length > 0 ? (
                 <p className="text-base">
                   {data.signups.byOrigin.map((o) => `${o.origin ? (origins[o.origin] ?? o.origin) : notSaid} ${o.users.toLocaleString()}`).join(" ・ ")}
@@ -120,12 +120,12 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             </DashboardTile>
             <DashboardTile title={i18n._(msg`ラリー達成`)} total={data.completions.total} goal={data.goals.completions} added={data.completions.inRange} addedLabel={added}>
               <p className="text-base text-muted">
-                <Trans>ラリーを達成した人と回数です。同じ人が二つのラリーを達成すると、2と数えます。</Trans>
+                <Trans>ラリー達成の延べ件数です（1人が2つのラリーを達成した場合は2件と集計します）。</Trans>
               </p>
             </DashboardTile>
             <details className="rounded-2xl bg-surface p-4 md:col-span-2">
               <summary className="tap-target flex w-fit cursor-pointer items-center text-lg font-bold text-accent">
-                <Trans>目標を決める・変える</Trans>
+                <Trans>目標を設定・変更</Trans>
               </summary>
               <div className="mt-2">
                 <GoalsForm initial={data.goals} />
@@ -134,7 +134,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <RecentActivity locale={i18n.locale} />
             {/* The whole site's content as one file (no accounts or stamps); the download is recorded in the change log. */}
             <a href="/api/v1/admin/backup" download className="w-fit text-base font-bold underline">
-              <Trans>サイトの内容を書き出す（JSON）</Trans>
+              <Trans>サイトデータを書き出す（JSON）</Trans>
             </a>
           </div>
         </>

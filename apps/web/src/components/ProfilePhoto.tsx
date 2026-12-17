@@ -38,14 +38,14 @@ export function ProfilePhoto({ photoUrl, name }: { photoUrl: string | null; name
       <h2 id="profile-photo-title" className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">
         {t`プロフィール写真`}
       </h2>
-      <p className="text-base text-muted">{t`ブログの記事の、書いた人のところに表示されます。`}</p>
+      <p className="text-base text-muted">{t`作成したブログ記事の投稿者欄に表示されます。`}</p>
       <div className="flex flex-wrap items-center gap-4">
         <Avatar src={url} name={name} size={72} />
         <div className="flex flex-col gap-2">
           <PhotoUpload onUploaded={(u) => void save(u)} disabled={busy} />
           {url ? (
             <button type="button" disabled={busy} onClick={() => void save(null)} className="tap-target w-fit text-base font-bold text-danger underline">
-              {t`写真を外す`}
+              {t`写真を削除`}
             </button>
           ) : null}
         </div>

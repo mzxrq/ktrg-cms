@@ -30,7 +30,7 @@ export function IntroVideo({ video, title }: { video: EmbedVideo; title: string 
         )}
       </div>
       <a href={video.watchUrl} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex items-center text-lg font-bold underline">
-        {t`動画のページをひらく`}
+        {t`動画ページを開く`}
       </a>
     </div>
   );

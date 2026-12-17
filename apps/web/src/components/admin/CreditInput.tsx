@@ -12,8 +12,8 @@ export function CreditInput({ id, value, onChange, placeholder }: { id: string; 
     // By its own width, not the screen's: it is narrow in the photo library's side panel even on a wide screen.
     <div className="@container">
       <div className="grid gap-2 @lg:grid-cols-2">
-        <TextInput id={id} value={text} onChange={(v) => onChange(joinCredit(v, link))} maxLength={120} placeholder={placeholder} ariaLabel={t`出どころの文字`} />
-        <TextInput id={`${id}-link`} value={link} onChange={(v) => onChange(joinCredit(text, v))} maxLength={170} placeholder="https://…" ariaLabel={t`出どころのリンク（なくてもよい）`} />
+        <TextInput id={id} value={text} onChange={(v) => onChange(joinCredit(v, link))} maxLength={120} placeholder={placeholder} ariaLabel={t`出典・クレジット表記`} />
+        <TextInput id={`${id}-link`} value={link} onChange={(v) => onChange(joinCredit(text, v))} maxLength={170} placeholder="https://…" ariaLabel={t`出典URL（任意）`} />
       </div>
     </div>
   );

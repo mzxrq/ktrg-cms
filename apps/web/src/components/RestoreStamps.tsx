@@ -32,13 +32,13 @@ export function RestoreStamps() {
 
   return (
     <div className="flex flex-col gap-4 px-4">
-      {state.name === "working" ? <p className="text-xl">{t`もどしています…`}</p> : null}
+      {state.name === "working" ? <p className="text-xl">{t`復元中…`}</p> : null}
       {state.name === "done" ? (
         <p role="status" className="text-xl font-bold leading-snug">
-          {state.restored > 0 ? t`スタンプを${state.restored}個、もどしました。（いま ${state.total}個）` : t`もどすスタンプは、ありませんでした。（いま ${state.total}個）`}
+          {state.restored > 0 ? t`スタンプを${state.restored}個復元しました（現在 ${state.total}個）。` : t`復元できるスタンプはありませんでした（現在 ${state.total}個）。`}
         </p>
       ) : null}
-      {state.name === "failed" ? <p role="alert" className="text-xl font-bold text-danger">{t`このリンクからは、スタンプをもどせませんでした。リンクが途中で切れていないか、確かめてください。`}</p> : null}
+      {state.name === "failed" ? <p role="alert" className="text-xl font-bold text-danger">{t`このリンクからスタンプを復元できませんでした。リンクが途中で切れていないか確認してください。`}</p> : null}
       {state.name !== "working" ? (
         <Link href="/rallies" className={buttonStyle("primary", "lg", "flex")}>
           {t`ラリーを見る`}

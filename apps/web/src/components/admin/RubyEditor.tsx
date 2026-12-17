@@ -44,7 +44,7 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
             kanjiAt(i) ? (
               // The split button sits beside its box (a scissors icon, the pair of the join button's link), not under it.
               <span className="inline-flex items-center gap-1">
-                <input id={`ruby-${i}`} type="text" value={parts[i]!.reading ?? ""} onChange={(e) => patch(i, e.target.value)} maxLength={40} placeholder={t`よみ`} lang="ja" size={Math.max(4, [...parts[i]!.text].length * 3)} className={box} />
+                <input id={`ruby-${i}`} type="text" value={parts[i]!.reading ?? ""} onChange={(e) => patch(i, e.target.value)} maxLength={40} placeholder={t`読み`} lang="ja" size={Math.max(4, [...parts[i]!.text].length * 3)} className={box} />
                 {[...parts[i]!.text].length > 1 ? (
                   <button type="button" onClick={() => split(i)} className={link} aria-label={t`1文字ずつ、別の読みを入れます`} data-tip={t`1文字ずつ、別の読みを入れます`}>
                     <ScissorsIcon />
@@ -72,9 +72,9 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
       ) : null}
       {legacy ? (
         <p className="text-base text-muted">
-          {t`いまの読み（名前全体にひとつ）：${value}。上に入れると、漢字ごとの読みに置き換わります。`}
+          {t`現在の読み（名称全体）：${value}。上に入力すると、漢字ごとの読みに置き換わります。`}
           <button type="button" onClick={() => onChange("")} className="ml-2 font-bold underline underline-offset-4">
-            {t`消す`}
+            {t`削除`}
           </button>
         </p>
       ) : null}

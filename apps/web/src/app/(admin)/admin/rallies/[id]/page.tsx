@@ -10,7 +10,7 @@ import { AdminBack } from "@/components/admin/AdminBack";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
-  return { title: i18n._(msg`ラリーを直す（管理）`) };
+  return { title: i18n._(msg`ラリーの編集（管理）`) };
 }
 
 type RallyAnswer = { ok: true; rally: AdminRally } & (
@@ -32,7 +32,7 @@ export default async function EditRallyPage({ params }: { params: Promise<{ id: 
   if (one.status !== 200 || !one.body?.ok) {
     return (
       <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-        <Trans>ラリーを読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+        <Trans>ラリーを読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
       </p>
     );
   }
@@ -51,7 +51,7 @@ export default async function EditRallyPage({ params }: { params: Promise<{ id: 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
       <AdminBack href="/admin/rallies">
-        <Trans>ラリー一覧にもどる</Trans>
+        <Trans>ラリー一覧に戻る</Trans>
       </AdminBack>
       <RallyEditor initial={body.rally} memberIds={memberIds} joinedIds={joinedIds}candidates={candidates} otherCandidates={other} routeNames={routeNames} locale={i18n.locale} />
     </div>

@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site";
+import { pickPair } from "@/lib/pick-text";
 import type { FieldUi, Label, ListMeta, Tone } from "@ktrg/api"; // type only: nothing from the API is bundled
 import { formatDay } from "@/lib/format";
 
@@ -11,9 +12,8 @@ export type { FieldUi, Label, ListMeta, Tone };
 /** A row as the API sends it: its flat fields (`titleJa`, `titleEn`, ...) plus id and times. */
 export type ListItem = { id: string; createdAt: string; updatedAt: string } & Record<string, unknown>;
 
-/** An admin label in the page's language (English falls back to Japanese). */
-// Labels come in Japanese and English only: every other language reads the English.
-export const pick = (label: Label, locale: string): string => (locale !== "ja" && label.en ? label.en : label.ja);
+/** An admin label in the page's language (English falls back to Japanese; Thai only in the preview). */
+export const pick = (label: Label, locale: string): string => pickPair(label, locale);
 
 /** What names a row in the list: its title field (bilingual or text), in the page's language. */
 export function itemName(meta: ListMeta, item: ListItem, locale: string): string {

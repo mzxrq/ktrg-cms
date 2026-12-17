@@ -35,7 +35,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <Trans>このページを見る権限がありません</Trans>
         </h1>
         <p className="text-lg">
-          <Trans>管理画面は、管理者だけが使えます。権限が必要な場合は、管理者にお知らせください。</Trans>
+          <Trans>管理画面は権限のあるスタッフのみ利用できます。権限が必要な場合は管理者へご連絡ください。</Trans>
         </p>
         <Link href="/" className="tap-target inline-flex items-center text-lg font-bold text-accent underline underline-offset-4">
           <Trans>ホームへ戻る</Trans>

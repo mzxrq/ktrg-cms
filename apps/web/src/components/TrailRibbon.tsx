@@ -77,7 +77,7 @@ function RouteRow({ route, state, locale }: { route: RouteSummary; state: NodeSt
                 <span aria-hidden="true" className="shrink-0 text-brand [&_svg]:size-5">
                   <StampIcon />
                 </span>
-                {stampedCount === null ? t`スタンプ場所 ${spotCount}か所` : t`スタンプ ${stampedCount} / ${spotCount}`}
+                {stampedCount === null ? t`スタンプスポット ${spotCount}か所` : t`スタンプ ${stampedCount} / ${spotCount}`}
               </span>
             ) : null}
           </span>

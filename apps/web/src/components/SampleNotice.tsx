@@ -52,7 +52,7 @@ export function SampleNoticeHost() {
         <Trans>このデータについて</Trans>
       </h2>
       <p className="mt-3 text-lg">
-        <Trans>いま表示しているのは、見本と下書きのデータです。確認前の情報を含みます。</Trans>
+        <Trans>現在表示しているのはサンプルおよび下書きデータです。未確認の情報を含みます。</Trans>
       </p>
       <p className="mt-2 text-lg">
         <Trans>地図のコースと場所は仮のものです。実際の公開情報ではありません。</Trans>

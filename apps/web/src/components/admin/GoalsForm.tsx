@@ -18,11 +18,11 @@ export function GoalsForm({ initial }: { initial: Goals }) {
   const [savedText, setSavedText] = useState(text);
   const dirty = JSON.stringify(text) !== JSON.stringify(savedText);
   useUnsavedGuard(dirty);
-  const labels = { visits: t`アクセス数`, stamps: t`スタンプ数`, signups: t`登録した人`, completions: t`ラリーを達成した人・回数` };
+  const labels = { visits: t`アクセス数`, stamps: t`スタンプ数`, signups: t`新規登録数`, completions: t`ラリーを達成した人・回数` };
 
   async function save() {
     const goals = Object.fromEntries(KEYS.map((k) => [k, goalFromText(text[k])])) as Record<(typeof KEYS)[number], number | null>;
-    if (KEYS.some((k) => Number.isNaN(goals[k]))) return showToast({ kind: "error", text: t`1以上の整数を入れてください。` });
+    if (KEYS.some((k) => Number.isNaN(goals[k]))) return showToast({ kind: "error", text: t`1以上の整数を入力してください。` });
     setSaving(true);
     try {
       const res = await fetch("/api/v1/admin/dashboard/goals", { method: "PUT", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(goals) });
@@ -42,7 +42,7 @@ export function GoalsForm({ initial }: { initial: Goals }) {
       }}
       className="flex flex-col gap-3"
     >
-      <p className="text-base text-muted">{t`数字を空にすると、その目標はなしになります。保存すると、ページを開き直したときに反映されます。`}</p>
+      <p className="text-base text-muted">{t`空欄にすると目標なしになります。保存後、ページを再読み込みすると反映されます。`}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {KEYS.map((k) => (
           <Field key={k} label={labels[k]} htmlFor={`goal-${k}`}>

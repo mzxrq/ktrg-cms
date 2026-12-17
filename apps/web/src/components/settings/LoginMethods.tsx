@@ -47,7 +47,7 @@ function EmailMethod({ email, locale, onAdded }: { email: string | null; locale:
   return (
     <div className="flex flex-col gap-4 rounded-lg bg-surface p-4">
       <h2 className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`メールアドレスを追加する`}</h2>
-      <p className="text-lg">{t`メールを追加すると、端末をなくしたときも、メールに届く番号でログインできます。`}</p>
+      <p className="text-lg">{t`メールアドレスを登録しておくと、端末を紛失した際もメールの認証コードでログインできます。`}</p>
       {sentTo ? (
         <EmailCodeStep
           email={sentTo}
@@ -76,7 +76,7 @@ function EmailMethod({ email, locale, onAdded }: { email: string | null; locale:
           </label>
           <AuthError code={error} />
           <button type="submit" disabled={busy || !typed.trim()} className={primaryButton}>
-            {t`確認の番号を送る`}
+            {t`認証コードを送信`}
           </button>
         </form>
       )}

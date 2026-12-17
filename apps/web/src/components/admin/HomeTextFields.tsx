@@ -13,19 +13,19 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
   const { t } = useLingui();
   const text = parseHomeText(body);
   const groups: { name: string; slots: { slot: HomeSlot; label: string }[] }[] = [
-    { name: t`いちばん上`, slots: [{ slot: "heroLine", label: t`写真の上の言葉` }] },
+    { name: t`いちばん上`, slots: [{ slot: "heroLine", label: t`メイン画像上のキャッチコピー` }] },
     {
       name: t`スタンプラリー`,
       slots: [
         { slot: "rallyHeading", label: t`見出し` },
-        { slot: "rallyLead", label: t`大きな文字の一文` },
+        { slot: "rallyLead", label: t`メイン見出し` },
         { slot: "rallyText", label: t`説明` },
       ],
     },
     {
-      name: t`区間と地図`,
+      name: t`コースと地図`,
       slots: [
-        { slot: "routesHeading", label: t`区間の見出し` },
+        { slot: "routesHeading", label: t`コース一覧の見出し` },
         { slot: "mapHeading", label: t`地図の見出し` },
       ],
     },
@@ -38,7 +38,7 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
       ],
     },
     {
-      name: t`そのほかの見出し`,
+      name: t`その他の見出し`,
       slots: [
         { slot: "videoHeading", label: t`動画` },
         { slot: "officialHeading", label: t`公式サイト` },
@@ -97,8 +97,8 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
       ))}
       {/* The picture panel a desktop shows beside the story's chapters; the sea is the banner photos. Empty: a course's photo is used. */}
       <fieldset className="flex flex-col gap-3 border-t border-line pt-3">
-        <legend className="text-lg font-bold">{t`パソコンの画面の写真`}</legend>
-        <p className="text-base text-muted">{t`空のままにすると、コースの写真が使われます。日本語の欄に入れた写真は、英語の画面でも使われます。`}</p>
+        <legend className="text-lg font-bold">{t`PC表示用の写真`}</legend>
+        <p className="text-base text-muted">{t`未設定の場合はコースの写真が使用されます。日本語欄に設定した写真は英語画面にも共通で使用されます。`}</p>
         {HOME_PHOTO_SLOTS.map((slot) => {
           const id = `home-${lang}-${slot}`;
           return (

@@ -100,7 +100,7 @@ export function RallyList({ initial, locale }: { initial: AdminRally[]; locale: 
       {rallies.length > 1 ? (
         <>
           <label className="flex min-w-60 flex-col gap-1 text-base font-bold">
-            {t`ラリーをさがす`}
+            {t`ラリーを検索`}
             <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder={t`名前の一部を入力`} className="tap-target rounded-full border border-line bg-paper px-4 text-lg font-normal" />
           </label>
           <div className="flex flex-col gap-3 rounded-2xl bg-surface p-3 md:hidden">
@@ -115,7 +115,7 @@ export function RallyList({ initial, locale }: { initial: AdminRally[]; locale: 
         </p>
       ) : null}
       {rallies.length === 0 ? (
-        <p className="rounded-2xl bg-surface p-6 text-lg">{t`ラリーがまだありません。「新しいラリー」から作ってください。`}</p>
+        <p className="rounded-2xl bg-surface p-6 text-lg">{t`ラリーがまだ登録されていません。「新しいラリー」から作成してください。`}</p>
       ) : shown.length === 0 ? (
         <p className="rounded-2xl bg-surface p-6 text-lg">{t`条件に合うラリーがありません。`}</p>
       ) : (
@@ -185,7 +185,7 @@ export function RallyList({ initial, locale }: { initial: AdminRally[]; locale: 
         </>
       )}
       <Pager page={here} pages={pages} onPage={setPage} disabled={busy} hideWhenSingle />
-      {!canMove && rallies.length > 0 ? <p className="text-base text-muted">{t`並べ替えは、絞り込み・並べかえを外してからできます。`}</p> : null}
+      {!canMove && rallies.length > 0 ? <p className="text-base text-muted">{t`順序の並べ替えは、絞り込みとソートを解除すると実行できます。`}</p> : null}
     </div>
   );
 }

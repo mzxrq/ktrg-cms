@@ -198,7 +198,7 @@ export function AdminItemForm({
           <fieldset key={f.name} className="flex flex-col gap-2">
             <legend className="text-lg font-bold">{label}</legend>
             {hint ? <p className="text-base text-muted">{hint}</p> : null}
-            {all.length === 0 ? <p className="text-base text-muted">{t`まだ、ありません。`}</p> : null}
+            {all.length === 0 ? <p className="text-base text-muted">{t`まだありません。`}</p> : null}
             <div className="flex flex-wrap gap-x-5 gap-y-1">
               {all.map((c) => (
                 <label key={c.id} className="tap-target inline-flex items-center gap-2 text-lg">
@@ -237,7 +237,7 @@ export function AdminItemForm({
         return (
           <fieldset key={f.name} className="flex flex-col gap-2">
             <legend className="text-lg font-bold">{label}</legend>
-            <PhotoListEditor stored={fromList(list)} onChange={(next) => set(f.name)(JSON.stringify(toList(next)))} name={text("nameJa")} lat={at("lat")} lng={at("lng")} intro={t`先頭の写真が、メインの写真です（地図や一覧に出ます）。ほかの写真は、ページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。`} />
+            <PhotoListEditor stored={fromList(list)} onChange={(next) => set(f.name)(JSON.stringify(toList(next)))} name={text("nameJa")} lat={at("lat")} lng={at("lng")} intro={t`先頭の写真がメイン写真として地図や一覧に表示され、以降の写真はページ内に順に表示されます。第三者が撮影した写真は、撮影者名とライセンスを「出典・クレジット」に記載してください。`} />
           </fieldset>
         );
       }
@@ -326,7 +326,7 @@ export function AdminItemForm({
       <div id="form-panel-main" role={sideFields.length > 0 ? "tabpanel" : undefined} aria-labelledby={sideFields.length > 0 ? "form-tab-main" : undefined} hidden={sideFields.length > 0 && tab !== "main"}>
         <Section title={t`内容`}>
           {config.fields.filter((f) => !f.side).map(input)}
-          {editable && missing.length > 0 ? <p className="text-base text-muted">{t`「必須」の欄をすべて入れると保存できます。`}</p> : null}
+          {editable && missing.length > 0 ? <p className="text-base text-muted">{t`「必須」項目をすべて入力すると保存できます。`}</p> : null}
         </Section>
       </div>
       {sideFields.length > 0 ? (

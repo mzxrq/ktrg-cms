@@ -84,9 +84,9 @@ export function GradingFields({
 
       <div className="sm:col-span-2">
       <Field
-        label={t`道のけわしさ`}
+        label={t`道の険しさ`}
         htmlFor="route-technical"
-        hint={draft.technicalLevel ? technicalHints[draft.technicalLevel] : t`道の状態から、手で選びます。`}
+        hint={draft.technicalLevel ? technicalHints[draft.technicalLevel] : t`道の状態に応じて手動で選択します。`}
       >
         <select
           id="route-technical"

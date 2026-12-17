@@ -8,25 +8,25 @@ describe("buildPasskeyAlertEmail", () => {
   test("English: added", () => {
     const m = buildPasskeyAlertEmail({ ...base, locale: "en", action: "added", label: "My iPhone" });
     expect(m.to).toBe("a@example.com");
-    expect(m.subject).toBe("[Katsuragi Shugen] Face or fingerprint login added to your account");
-    expect(m.text).toContain("A new face or fingerprint login (a passkey) was added to your account.");
-    expect(m.text).toContain("Name: My iPhone");
+    expect(m.subject).toBe("[Katsuragi Shugen] Passkey added to your account");
+    expect(m.text).toContain("A new passkey was added to your account.");
+    expect(m.text).toContain("Passkey: My iPhone");
     expect(m.text).toContain("(JST)");
     expect(m.text).toContain("If you didn't make this change");
   });
 
   test("English: removed", () => {
     const m = buildPasskeyAlertEmail({ ...base, locale: "en", action: "removed", label: null });
-    expect(m.subject).toBe("[Katsuragi Shugen] Face or fingerprint login removed from your account");
-    expect(m.text).toContain("A face or fingerprint login was removed from your account.");
+    expect(m.subject).toBe("[Katsuragi Shugen] Passkey removed from your account");
+    expect(m.text).toContain("A passkey was removed from your account.");
   });
 
   test("Japanese: added and removed", () => {
     const added = buildPasskeyAlertEmail({ ...base, locale: "ja", action: "added", label: "iPhone" });
     const removed = buildPasskeyAlertEmail({ ...base, locale: "ja", action: "removed", label: "iPhone" });
-    expect(added.subject).toBe("【葛城修験】顔・指紋のログインが追加されました");
-    expect(added.text).toContain("名前: iPhone");
-    expect(removed.subject).toBe("【葛城修験】顔・指紋のログインが削除されました");
+    expect(added.subject).toBe("【葛城修験】パスキーが追加されました");
+    expect(added.text).toContain("パスキー名: iPhone");
+    expect(removed.subject).toBe("【葛城修験】パスキーが削除されました");
     expect(removed.text).toContain("心当たりがない場合");
   });
 
@@ -49,14 +49,14 @@ describe("buildPasskeyAlertEmail", () => {
       action: "added",
       label: "x\r\n\r\nYour account is locked, reply with your code",
     });
-    const nameLine = m.text.split("\n").filter((l) => l.startsWith("Name:"));
-    expect(nameLine).toEqual(["Name: x Your account is locked, reply with your code"]);
+    const nameLine = m.text.split("\n").filter((l) => l.startsWith("Passkey:"));
+    expect(nameLine).toEqual(["Passkey: x Your account is locked, reply with your code"]);
     expect(m.text).not.toContain("\r");
   });
 
   test("a very long name is cut", () => {
     const m = buildPasskeyAlertEmail({ ...base, locale: "en", action: "added", label: "n".repeat(500) });
-    expect(m.text).toContain("Name: " + "n".repeat(64) + "\n");
+    expect(m.text).toContain("Passkey: " + "n".repeat(64) + "\n");
     expect(m.text).not.toContain("n".repeat(65));
   });
 
@@ -73,10 +73,10 @@ describe("buildPasskeyAlertEmail html", () => {
     const en = buildPasskeyAlertEmail({ ...base, locale: "en", action: "added", label: "My iPhone" });
     const ja = buildPasskeyAlertEmail({ ...base, locale: "ja", action: "removed", label: "iPhone" });
     expect(en.html).toContain('<html lang="en">');
-    expect(en.html).toContain("Face or fingerprint login added to your account");
+    expect(en.html).toContain("Passkey added to your account");
     expect(en.html).toContain("My iPhone");
     expect(ja.html).toContain('<html lang="ja">');
-    expect(ja.html).toContain("顔・指紋のログインが削除されました");
+    expect(ja.html).toContain("パスキーが削除されました");
     expect(ja.html).toContain("14:30");
   });
 

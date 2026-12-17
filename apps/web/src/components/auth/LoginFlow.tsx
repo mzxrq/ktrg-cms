@@ -124,11 +124,11 @@ export function LoginFlow({ next, registerHref, ssoError = null }: { next?: stri
         {withPassword ? (
           <PasswordInput label={t`パスワード`} value={password} onChange={setPassword} autoComplete="current-password" autoFocus />
         ) : (
-          <p className="-mt-2 text-base text-muted">{t`ログイン用の番号をメールでお送りします。`}</p>
+          <p className="-mt-2 text-base text-muted">{t`ログイン用の認証コードをメールでお送りします。`}</p>
         )}
         <AuthError code={error} />
         <button type="submit" disabled={busy || !ready} className={primaryButton}>
-          {withPassword ? t`ログイン` : t`確認番号を送る`}
+          {withPassword ? t`ログイン` : t`認証コードを送信`}
         </button>
         {/* A forgotten password needs no reset of its own: the mailed number logs in, and the settings set a new one. */}
         <button
@@ -141,12 +141,12 @@ export function LoginFlow({ next, registerHref, ssoError = null }: { next?: stri
           }}
           className={textButton}
         >
-          {withPassword ? t`パスワードを使わずに、メールでログイン` : t`パスワードでログイン`}
+          {withPassword ? t`メールの認証コードでログイン` : t`パスワードでログイン`}
         </button>
       </form>
       <OrDivider />
       <SsoButtons returnTo={safeNextPath(next, "/")} initialError={ssoError}>
-        <GroupButton icon={<KeyIcon />} label={t`顔・指紋でログイン`} onClick={() => void withPasskey()} disabled={busy} />
+        <GroupButton icon={<KeyIcon />} label={t`パスキー（顔・指紋）でログイン`} onClick={() => void withPasskey()} disabled={busy} />
         <AuthError code={passkeyError} />
       </SsoButtons>
       <p className="text-lg">

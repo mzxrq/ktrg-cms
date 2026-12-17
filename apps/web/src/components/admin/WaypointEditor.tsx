@@ -49,7 +49,7 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
     if (busy) return;
     const found = draftProblems({ ...saved, places: [place] }).filter((p) => "key" in p && p.key === key);
     setProblems(found);
-    if (found.length > 0) return showToast({ kind: "error", text: t`保存できません。赤く示した項目を直してください。` });
+    if (found.length > 0) return showToast({ kind: "error", text: t`保存できません。赤枠の項目を修正してください。` });
     setBusy(true);
     showToast(null);
     const before = saved.places.find((p) => p.key === key)!;
@@ -104,7 +104,7 @@ export function WaypointEditor({ initial, placeId, deleteWarning }: { initial: R
   return (
     <div className="flex flex-col gap-5">
       <PublishedEditDialog
-        name={pending ? place.nameJa || t`名前のない経由地` : null}
+        name={pending ? place.nameJa || t`名称未設定の経由地` : null}
         onProceed={() => {
           if (pending) dispatch(pending);
           setPending(null);

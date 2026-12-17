@@ -10,7 +10,7 @@ export function useUnsavedGuard(dirty: boolean) {
   useEffect(() => {
     if (!dirty) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    const leave = () => confirmDialog({ title: t`ページを離れますか？`, body: t`保存していない変更は消えます。`, yes: t`離れる`, no: t`編集をつづける` });
+    const leave = () => confirmDialog({ title: t`ページを離れますか？`, body: t`未保存の変更は破棄されます。`, yes: t`離れる`, no: t`編集を続ける` });
     const follow = (e: MouseEvent) => {
       // Ctrl/Cmd/Shift-click and the middle button open another tab or window: this page stays, nothing to ask.
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;

@@ -59,7 +59,7 @@ export function SubtitleUpload({ videoUrl, uploaded, onUploaded, language = "ja"
   return (
     <div className="flex flex-col gap-1">
       <label className="tap-target inline-flex w-fit cursor-pointer items-center rounded-full border border-line px-5 text-lg font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-accent has-[:disabled]:opacity-40">
-        {busy ? t`送っています…` : t`字幕をアップロード（.srt / .vtt）`}
+        {busy ? t`アップロード中…` : t`字幕をアップロード（.srt / .vtt）`}
         <input
           type="file"
           accept=".srt,.vtt,text/vtt,application/x-subrip"
@@ -72,11 +72,11 @@ export function SubtitleUpload({ videoUrl, uploaded, onUploaded, language = "ja"
           className="sr-only"
         />
       </label>
-      <p className="text-base text-muted">{language === "en" ? t`英語の字幕です。もう一度送ると、置き換わります。字幕は動画の横に保存され、動画を入れ替えたときは、字幕も送りなおしてください。` : t`日本語の字幕です。もう一度送ると、置き換わります。字幕は動画の横に保存され、動画を入れ替えたときは、字幕も送りなおしてください。`}</p>
-      {uploaded && !done ? <p className="text-base font-bold">{t`字幕は入っています。`}</p> : null}
+      <p className="text-base text-muted">{language === "en" ? t`英語字幕です。再アップロードすると上書きされます。動画ファイルを差し替えた場合は、字幕も再度アップロードしてください。` : t`日本語字幕です。再アップロードすると上書きされます。動画ファイルを差し替えた場合は、字幕も再度アップロードしてください。`}</p>
+      {uploaded && !done ? <p className="text-base font-bold">{t`字幕設定済み`}</p> : null}
       {done ? (
         <p role="status" className="text-base font-bold">
-          {t`字幕を入れました。動画を再生して確かめてください。`}
+          {t`字幕をアップロードしました。動画を再生して確認してください。`}
         </p>
       ) : null}
       {error ? (

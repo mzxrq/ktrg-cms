@@ -10,36 +10,36 @@ export function buildAdminDeletionEmail(opts: { to: string; locale: EmailLocale;
   const due = `${formatJst(deleteOn, locale)} (JST)`;
 
   if (locale === "ja") {
-    const heading = "管理者が、アカウントの削除を予約しました";
+    const heading = "管理者によりアカウントの削除が予定されています";
     return renderEmail(to, `${subjectPrefix(locale)}${heading}`, {
       locale,
-      preheader: "7日後に、アカウントと、集めたスタンプなどのデータが削除されます。",
+      preheader: "7日後に、アカウントおよび獲得したスタンプなどの記録が削除されます。",
       heading,
       intro: [
-        "管理者が、あなたのアカウントの削除を予約しました。7日後に、アカウントと、集めたスタンプなどのデータが削除されます。",
-        "異議がある場合は、期限までにサイトへログインし、プロフィールの画面から理由を送ってください。管理者が確認します。",
+        "管理者により、ご利用のアカウントの削除が予定されています。7日後に、アカウントおよび獲得したスタンプなどの記録が削除されます。",
+        "異議がある場合は、期限までにログインし、アカウント設定から理由を送信してください。管理者が確認します。",
       ],
       details: [
         { label: "日時", value: when },
-        { label: "削除される日時", value: due },
+        { label: "削除予定日時", value: due },
       ],
-      footnotes: ["この操作に心当たりがなくても、期限までに異議を送らないと削除されます。"],
+      footnotes: ["期限までに異議の送信がない場合、予定日時をもって削除が実行されます。"],
     });
   }
 
   const heading = "An administrator has scheduled your account for deletion";
   return renderEmail(to, `${subjectPrefix(locale)}${heading}`, {
     locale,
-    preheader: "Your account and its data, such as your stamps, will be deleted in 7 days.",
+    preheader: "Your account and all records, including collected stamps, will be deleted in 7 days.",
     heading,
     intro: [
-      "An administrator has scheduled your account for deletion. Your account and its data, such as the stamps you collected, will be deleted in 7 days.",
-      "If you disagree, sign in to the site before then and send your reason from your profile page. An administrator will read it.",
+      "An administrator has scheduled your account for deletion. Your account and all records, including collected stamps, will be deleted in 7 days.",
+      "If you wish to appeal, log in before the deletion date and submit your reason from Account Settings for an administrator to review.",
     ],
     details: [
-      { label: "Time", value: when },
-      { label: "Deletion date", value: due },
+      { label: "Date & time", value: when },
+      { label: "Scheduled deletion", value: due },
     ],
-    footnotes: ["If you send nothing before then, the deletion goes ahead."],
+    footnotes: ["If no appeal is submitted by the deadline, the deletion will proceed as scheduled."],
   });
 }

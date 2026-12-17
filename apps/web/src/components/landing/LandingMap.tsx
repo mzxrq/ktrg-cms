@@ -55,7 +55,7 @@ export function LandingMap({ routes, look = defaultMapSettings }: { routes: Rout
       <div className="relative h-56 overflow-clip bg-paper [perspective:900px] @[42rem]:h-[28rem] desk:h-[70svh]">
         <div
           role="img"
-          aria-label={t`全${count}区間の位置を示した地図`}
+          aria-label={t`全${count}コースの位置を示した地図`}
           className="absolute left-1/2 top-1/2 w-[150%] [transform-style:preserve-3d] @[42rem]:w-[125%]"
           style={{ aspectRatio: `${W} / ${H}`, transform: `translate(-50%, -50%) rotateX(${TILT_DEG}deg)` }}
         >

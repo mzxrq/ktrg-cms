@@ -27,7 +27,7 @@ export function IconPicker({ label, category, value, options, onChange }: { labe
       <label className={tile(value === "")}>
         <input type="radio" name={name} value="" checked={value === ""} onChange={() => onChange("")} className="sr-only" />
         <PlaceIcon category={own} size={24} />
-        <span>{t`種類の絵`}</span>
+        <span>{t`カテゴリーアイコン`}</span>
       </label>
       {options.map((key) => (
         <label key={key} className={tile(value === key)}>

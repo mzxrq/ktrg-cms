@@ -30,7 +30,7 @@ export function BookmarkButton({
   const label = saved ? t`ブックマーク済み` : t`ブックマークする`;
   const press = () => {
     toggle(id);
-    setNote(saved ? t`ブックマークをはずしました` : t`ブックマークしました`);
+    setNote(saved ? t`ブックマークを解除しました` : t`ブックマークしました`);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setNote(null), 2500);
   };

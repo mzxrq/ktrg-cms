@@ -132,7 +132,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     const moving = lent.length;
     const gone = draft.places.length - moving;
     const body = withPlaces
-      ? t`このコースと経由地${gone}件を削除します。ほかのコースにもある経由地${moving}件は、そのコースに移って下書きに戻ります。テスト中に押したスタンプも削除されます。この操作は取り消せません。よろしいですか？`
+      ? t`このコースと経由地${gone}件を削除します。他のコースと共有されている経由地${moving}件は、共有先コースの下書きとして残ります。テスト用のスタンプも削除されます。この操作は元に戻せません。よろしいですか？`
       : t`このコースを削除します。この操作は取り消せません。よろしいですか？`;
     if (!(await confirmDialog({ title: t`削除しますか？`, body, yes: t`削除する` }))) return;
     const res = await outcome(api.admin.routes({ id: draft.id }).delete(undefined, { query: { withPlaces: withPlaces ? "true" : "false" } }));
@@ -472,7 +472,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
     onClick={() => void d.setRoutePublished(!saved.published)}
     className="tap-target rounded-full border-2 border-ink px-5 text-base font-bold disabled:opacity-40"
                   >
-    {busyKey === "route" ? t`処理中…` : saved.published ? t`公開をやめる` : t`公開する`}
+    {busyKey === "route" ? t`処理中…` : saved.published ? t`非公開にする` : t`公開する`}
                   </button>
                 }
               >
@@ -483,7 +483,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
       ? t`変更を保存してから公開できます。`
       : missingRequired > 0
         ? t`必須項目がそろうと公開できます。`
-        : t`公開すると、訪問者にこのコースが表示されます。`}
+        : t`公開すると、利用者にこのコースが表示されます。`}
                 </p>
               </StatusStrip>
             </div>

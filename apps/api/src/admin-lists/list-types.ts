@@ -50,7 +50,7 @@ export interface ListStore<R extends ListRow, F> extends ListReadStore<R> {
 // The web app has no code per table: the menu, the list page and the form are drawn from this. Admin labels are the
 // one place the API sends words to show (CLAUDE.md allows it for admin labels only), always in both languages.
 
-export type Label = { ja: string; en: string };
+export type Label = { ja: string; en: string; /** Thai, shown only where the Thai preview is switched on. */ th?: string };
 
 /** How a chip in the list is coloured (and marked, so colour is never the only cue): good, warn and bad are for a state. */
 export type Tone = "neutral" | "good" | "warn" | "bad" | "info";

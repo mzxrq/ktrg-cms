@@ -224,7 +224,7 @@ export function ProfileSettings({
       <section className="flex flex-col gap-2">
         <h2 className="mx-4 border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`ログイン`}</h2>
         <Link href="/settings/passkeys" className={`mx-4 flex items-center justify-between rounded-lg bg-surface ${rowBox}`}>
-          <span className="text-lg font-bold">{t`ログインの方法`}</span>
+          <span className="text-lg font-bold">{t`ログイン方法`}</span>
           <ChevronIcon />
         </Link>
         <Link href="/settings/devices" className={`mx-4 flex items-center justify-between rounded-lg bg-surface ${rowBox}`}>
@@ -237,7 +237,7 @@ export function ProfileSettings({
         <section className="flex flex-col gap-2">
           <h2 className="mx-4 border-l-4 border-danger pl-3 font-serif text-xl font-bold text-danger">{t`アカウントの削除`}</h2>
           <div className="mx-4 flex flex-col gap-3 rounded-lg border-2 border-danger/40 p-4">
-            <p className="text-lg leading-7">{t`アカウントと、集めたスタンプなどの記録を、すべて消します。依頼から3日のあいだは、取り消せます。`}</p>
+            <p className="text-lg leading-7">{t`アカウントおよび獲得したスタンプなどの記録をすべて削除します。申請から3日以内であれば取り消せます。`}</p>
             <button type="button" onClick={() => setConfirming(true)} className="tap-target w-full rounded-full border-2 border-danger px-4 text-lg font-bold text-danger hover:bg-paper">
               {t`アカウントを削除する`}
             </button>

@@ -79,7 +79,7 @@ export function VideoUpload({ onUploaded, disabled = false }: { onUploaded: (url
   return (
     <div className="flex flex-col gap-1">
       <label className="tap-target inline-flex w-fit cursor-pointer items-center rounded-full border border-line px-5 text-lg font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-accent has-[:disabled]:opacity-40">
-        {busy ? t`送っています… ${percent}%` : t`動画をアップロード`}
+        {busy ? t`アップロード中… ${percent}%` : t`動画をアップロード`}
         <input
           type="file"
           accept="video/mp4,video/webm"

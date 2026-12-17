@@ -26,7 +26,7 @@ export default async function ListTrashPage({ params }: { params: Promise<{ list
       <AdminBack href={`/admin/${meta.key}`}>
         <Trans>一覧へ戻る</Trans>
       </AdminBack>
-      <AdminPageHeader title={i18n._(msg`${title}のゴミ箱`)} intro={i18n._(msg`削除したものは30日のあいだここに残り、元に戻せます。`)} />
+      <AdminPageHeader title={i18n._(msg`${title}のゴミ箱`)} intro={i18n._(msg`削除した項目は30日間ここに保持され、復元できます。`)} />
       <AdminHistory meta={meta} locale={i18n.locale} />
     </div>
   );

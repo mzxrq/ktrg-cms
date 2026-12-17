@@ -64,22 +64,22 @@ export function GuestClaim() {
       {step.name === "ask" ? (
         <>
           <h2 id="guest-claim-title" className="text-2xl font-bold leading-snug">
-            {t`この端末と、アカウントの、どちらのスタンプを残しますか？`}
+            {t`この端末とアカウントのどちらのスタンプを残しますか？`}
           </h2>
           <p className="mt-3 text-lg leading-8">{t`この端末に ${step.guest} 個、アカウントに ${step.mine} 個のスタンプがあります。`}</p>
           <div className="mt-5 flex flex-col gap-3">
             <button type="button" disabled={busy} onClick={() => claim("merge")} className={primaryButton}>
-              {t`両方を合わせる（おすすめ）`}
+              {t`両方を統合する（おすすめ）`}
             </button>
             <button type="button" disabled={busy} onClick={() => claim("account")} className={secondaryButton}>
-              {t`アカウントのものだけにする`}
+              {t`アカウントのスタンプのみ残す`}
             </button>
           </div>
         </>
       ) : step.name === "moved" ? (
         <>
           <h2 id="guest-claim-title" className="text-2xl font-bold leading-snug">
-            {t`スタンプを ${step.added} 個、アカウントに移しました。`}
+            {t`${step.added}個のスタンプをアカウントに引き継ぎました。`}
           </h2>
           <button type="button" onClick={() => setStep({ name: "idle" })} className={buttonStyle("primary", "lg", "mt-5 flex w-full")}>
             {t`閉じる`}

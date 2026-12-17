@@ -153,7 +153,7 @@ export function StampOutbox({ userKey }: { userKey: string }) {
         <div data-stamp-outbox="" className="fixed inset-x-3 bottom-[calc(5.5rem+var(--nav-toast,0px)+env(safe-area-inset-bottom))] z-20 flex flex-col gap-2 md:inset-x-auto md:bottom-[calc(1.5rem+var(--nav-toast,0px))] md:right-6 md:w-[24rem]">
           {refused.length > 0 ? (
             <div role="alert" className="flex flex-col gap-2 rounded-lg border-2 border-caution bg-paper p-4 shadow-2xl">
-              <p className="text-lg font-bold leading-snug">{t`送信待ちにスタンプ${count}件は受け付けられませんでした。`}</p>
+              <p className="text-lg font-bold leading-snug">{t`送信待ちのスタンプ${count}件は受け付けられませんでした。`}</p>
               <ul className="flex list-disc flex-col gap-1 pl-5 text-base leading-snug">
                 {reasons.map((r) => (
                   <li key={r}>{messages[r]}</li>

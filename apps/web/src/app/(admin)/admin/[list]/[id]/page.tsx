@@ -13,7 +13,7 @@ import { listMetaOr404, relationChoices } from "@/lib/admin/lists/server";
 export async function generateMetadata({ params }: { params: Promise<{ list: string }> }): Promise<Metadata> {
   const i18n = await initLingui();
   const title = pick((await listMetaOr404((await params).list)).title, i18n.locale);
-  return { title: i18n._(msg`${title}を直す（管理）`) };
+  return { title: i18n._(msg`${title}の編集（管理）`) };
 }
 
 export default async function EditListItemPage({ params }: { params: Promise<{ list: string; id: string }> }) {
@@ -36,7 +36,7 @@ export default async function EditListItemPage({ params }: { params: Promise<{ l
         </>
       ) : (
         <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>{title}を読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>{title}を読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       )}
     </div>

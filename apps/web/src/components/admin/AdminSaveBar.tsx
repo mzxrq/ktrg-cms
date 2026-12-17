@@ -59,13 +59,13 @@ export function AdminSaveBar({
   });
   if (!dirty) return null;
   const discard = async () => {
-    if (onDiscard && (await confirmDialog({ title: t`変更を取り消しますか？`, body: t`保存していない変更は消えます。`, yes: t`取り消す` }))) onDiscard();
+    if (onDiscard && (await confirmDialog({ title: t`変更を取り消しますか？`, body: t`未保存の変更は破棄されます。`, yes: t`取り消す` }))) onDiscard();
   };
   return (
     <div role="region" aria-label={t`保存`} className={`sticky bottom-0 z-30 mt-6 flex flex-wrap items-center gap-3 border-t border-line bg-lift py-2.5 shadow-[0_-4px_12px_rgb(0_0_0/0.06)] ${inPlace ? "px-3" : "-mx-4 px-4 lg:-mx-8 lg:px-8"}`}>
       <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
       <p className="mr-auto text-base font-bold" aria-live="polite">
-        {t`保存していない変更があります`}
+        {t`未保存の変更があります`}
       </p>
       <kbd className="hidden rounded border border-line px-1.5 font-mono text-sm text-muted lg:inline">{mac ? "⌘S" : "Ctrl+S"}</kbd>
       {onDiscard ? (

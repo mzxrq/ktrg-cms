@@ -31,7 +31,7 @@ export function AccessPointsEditor({ value, onChange }: { value: AccessPoint[]; 
           <div className="flex flex-wrap items-center gap-3">
             <AccessIcon type={p.type} size={36} />
             <select
-              aria-label={t`交通の種類`}
+              aria-label={t`交通手段`}
               value={p.type}
               onChange={(e) => isAccessType(e.target.value) && set(i, { type: e.target.value })}
               className={`${inputClass} max-w-48`}
@@ -61,14 +61,14 @@ export function AccessPointsEditor({ value, onChange }: { value: AccessPoint[]; 
             <Field label={t`場所の名前（English）`} htmlFor={`access-${i}-name-en`}>
               <TextInput id={`access-${i}-name-en`} lang="en" value={p.nameEn ?? ""} onChange={(v) => set(i, { nameEn: nullIfEmpty(v) })} maxLength={100} />
             </Field>
-            <Field label={t`ひとこと（日本語）`} htmlFor={`access-${i}-note-ja`}>
+            <Field label={t`補足メモ（日本語）`} htmlFor={`access-${i}-note-ja`}>
               <TextInput id={`access-${i}-note-ja`} lang="ja" value={p.noteJa ?? ""} onChange={(v) => set(i, { noteJa: nullIfEmpty(v) })} maxLength={300} />
             </Field>
-            <Field label={t`ひとこと（English）`} htmlFor={`access-${i}-note-en`}>
+            <Field label={t`補足メモ（English）`} htmlFor={`access-${i}-note-en`}>
               <TextInput id={`access-${i}-note-en`} lang="en" value={p.noteEn ?? ""} onChange={(v) => set(i, { noteEn: nullIfEmpty(v) })} maxLength={300} />
             </Field>
           </div>
-          <Field label={t`リンク（任意）`} htmlFor={`access-${i}-url`} hint={t`https:// から始まるアドレス。入れると、場所の名前がリンクになります。`}>
+          <Field label={t`リンク（任意）`} htmlFor={`access-${i}-url`} hint={t`https:// で始まるURL。入力すると場所名がリンクになります。`}>
             <TextInput id={`access-${i}-url`} value={p.url ?? ""} onChange={(v) => set(i, { url: nullIfEmpty(v.trim()) })} maxLength={500} placeholder="https://" invalid={!!p.url && !/^https:\/\//.test(p.url)} />
           </Field>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -78,7 +78,7 @@ export function AccessPointsEditor({ value, onChange }: { value: AccessPoint[]; 
             <Field label={t`経度`} htmlFor={`access-${i}-lng`}>
               <NumberInput id={`access-${i}-lng`} value={p.lng ?? null} min={-180} max={180} step={0.00001} onChange={(v) => set(i, { lng: v, ...(v === null ? { checked: false } : {}) })} />
             </Field>
-            <Field label={t`どちら側の入口か`} htmlFor={`access-${i}-serves`}>
+            <Field label={t`対応する発着点`} htmlFor={`access-${i}-serves`}>
               <select id={`access-${i}-serves`} value={p.serves ?? ""} onChange={(e) => set(i, { serves: accessServes.find((s) => s === e.target.value) ?? null })} className={inputClass}>
                 <option value="">{t`指定しない`}</option>
                 {accessServes.map((s) => (
@@ -91,14 +91,14 @@ export function AccessPointsEditor({ value, onChange }: { value: AccessPoint[]; 
           </div>
           {p.lat != null && p.lng != null ? (
             <div className="flex flex-col gap-3">
-              <Field label={t`位置の出どころ`} htmlFor={`access-${i}-source`} hint={t`駅や会社の公式ページなど、位置を調べた場所の名前。`}>
+              <Field label={t`位置情報の出典`} htmlFor={`access-${i}-source`} hint={t`駅や運行会社の公式サイトなど、位置情報を確認した情報源。`}>
                 <TextInput id={`access-${i}-source`} lang="ja" value={p.source ?? ""} onChange={(v) => set(i, { source: nullIfEmpty(v), ...(v.trim() === "" ? { checked: false } : {}) })} maxLength={300} />
               </Field>
               <a href={gsiMapUrl(p.lat, p.lng)} target="_blank" rel="noopener noreferrer" className="tap-target flex w-fit items-center text-lg font-bold text-accent underline">
                 {t`地図で位置を見る（新しいタブ）`}
               </a>
               <Check id={`access-${i}-checked`} checked={p.checked === true} disabled={!p.source?.trim()} onChange={(v) => set(i, { checked: v })}>
-                {t`位置を確認した（確認するまで、利用者には位置を出しません）`}
+                {t`位置を確認済み（確認するまで利用者には表示されません）`}
               </Check>
             </div>
           ) : null}
@@ -112,7 +112,7 @@ export function AccessPointsEditor({ value, onChange }: { value: AccessPoint[]; 
       >
         <span className="inline-flex items-center gap-1">
               <PlusIcon size={20} />
-              {t`交通を追加`}
+              {t`アクセス情報を追加`}
             </span>
       </button>
     </div>
