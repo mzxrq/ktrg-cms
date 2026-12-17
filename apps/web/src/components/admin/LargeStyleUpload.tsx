@@ -44,14 +44,14 @@ export function LargeStyleUpload({ draft, onDraft }: { draft: Entry[] | null; on
       if (entries.length === 0) throw new Error("empty");
       setName(file.name);
       onDraft(entries);
-      showToast({ kind: "ok", text: t`${entries.length}件の設定を読み込みました。下の見本で確かめて、よければ「反映する」を押してください。` });
+      showToast({ kind: "ok", text: t`${entries.length}件の設定を読み込みました。下のプレビューで確認し、問題なければ「反映する」を押してください。` });
     } catch {
-      showToast({ kind: "error", text: t`このファイルは読めません。国土地理院のスタイル編集で保存したJSONファイルを選んでください。` });
+      showToast({ kind: "error", text: t`このファイルは読み込めません。国土地理院のスタイル編集で保存したJSONファイルを選択してください。` });
     }
   }
 
   async function send(entries: Entry[] | null) {
-    const ask = entries ? t`このファイルの設定を、すぐにすべての訪問者の地図に反映します。よろしいですか？` : t`アップロードしたファイルをやめて、初めから入っている設定に戻します。よろしいですか？`;
+    const ask = entries ? t`このファイルの設定をすべての利用者の地図に即時反映します。よろしいですか？` : t`アップロードしたファイルを解除し、初期設定に戻します。よろしいですか？`;
     if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: ask, yes: entries ? t`反映する` : t`元に戻す` }))) return;
     setBusy(true);
     showToast(null);
@@ -60,7 +60,7 @@ export function LargeStyleUpload({ draft, onDraft }: { draft: Entry[] | null; on
       if (res.ok) {
         setCustom(entries !== null);
         onDraft(null);
-        showToast({ kind: "ok", text: entries ? t`反映しました。訪問者の地図には、数分のうちに変わります。` : t`初めから入っている設定に戻しました。` });
+        showToast({ kind: "ok", text: entries ? t`反映しました。数分以内に利用者の地図へ適用されます。` : t`初期設定に戻しました。` });
       } else {
         showToast({ kind: "error", text: t`保存できませんでした。ファイルの中身か、電波を確かめてください。` });
       }
@@ -75,7 +75,7 @@ export function LargeStyleUpload({ draft, onDraft }: { draft: Entry[] | null; on
     <fieldset className="flex flex-col gap-3">
       <legend className="mb-1 text-lg font-bold">{t`国土地理院のスタイルファイル`}</legend>
       <p className="text-base text-muted">
-        {custom === null ? "" : custom ? t`いまは、アップロードしたファイルの設定を使っています。` : t`いまは、初めから入っている設定を使っています。`}{" "}
+        {custom === null ? "" : custom ? t`現在：アップロードしたスタイルファイルを使用中` : t`現在：初期設定を使用中`}{" "}
         {t`国土地理院の「地理院地図Vector」のスタイル編集で保存したJSONファイルから、文字・記号・線の大きさと色を取り込みます。`}
       </p>
       <input type="file" accept="application/json,.json" onChange={(e) => {
@@ -88,7 +88,7 @@ export function LargeStyleUpload({ draft, onDraft }: { draft: Entry[] | null; on
           {t`反映する`}
         </button>
         <button type="button" disabled={busy || custom !== true} onClick={() => void send(null)} className={button}>
-          {t`初めの設定に戻す`}
+          {t`初期設定に戻す`}
         </button>
       </div>
       {draft && name ? <p className="text-base">{name}</p> : null}

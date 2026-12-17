@@ -59,7 +59,7 @@ export function SsoMethods() {
 
   async function remove(item: SsoIdentityItem) {
     const name = SSO_NAMES[item.provider];
-    if (busy || !(await confirmDialog({ title: t`${name}のログインを外しますか？`, body: t`ほかの方法では、これまでどおりログインできます。`, yes: t`外す` }))) return;
+    if (busy || !(await confirmDialog({ title: t`${name}との連携を解除しますか？`, body: t`他のログイン方法は引き続き利用できます。`, yes: t`外す` }))) return;
     setBusy(true);
     setError(null);
     setLinked(false);
@@ -77,7 +77,7 @@ export function SsoMethods() {
   return (
     <div className="flex flex-col gap-4">
       <h2 className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`Google・LINE・Apple`}</h2>
-      {linked ? <p className="text-lg font-bold">{t`つなぎました。次からは、このアカウントでもログインできます。`}</p> : null}
+      {linked ? <p className="text-lg font-bold">{t`連携しました。次回からこのアカウントでもログインできます。`}</p> : null}
       <ul className="flex flex-col gap-3">
         {rows.map(({ provider, item }) => {
           const name = SSO_NAMES[provider];
@@ -91,7 +91,7 @@ export function SsoMethods() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-xl font-bold leading-snug">{name}</span>
-                <span className="block text-lg text-muted">{item ? t`${added} につないだ` : t`まだつないでいません`}</span>
+                <span className="block text-lg text-muted">{item ? t`${added} に連携済み` : t`未連携`}</span>
               </span>
               {item ? (
                 <button type="button" disabled={busy} onClick={() => void remove(item)} className={buttonStyle("secondary", "sm", "inline-flex shrink-0")}>
@@ -99,7 +99,7 @@ export function SsoMethods() {
                 </button>
               ) : (
                 <button type="button" disabled={busy} onClick={() => void connect(provider)} className={buttonStyle("action", "sm", "inline-flex shrink-0")}>
-                  {t`つなぐ`}
+                  {t`連携する`}
                 </button>
               )}
             </li>

@@ -10,8 +10,8 @@ describe("auditActionLabel", () => {
     }
   });
   test("an item and a verb, or whole words", () => {
-    expect(auditActionLabel("route.update")).toEqual({ ja: "コースを変更", en: "Course changed" });
-    expect(auditActionLabel("spot.unpublish")).toEqual({ ja: "経由地の公開をやめた", en: "Waypoint unpublished" });
-    expect(auditActionLabel("upload.create")).toEqual({ ja: "写真をアップロード", en: "Photo uploaded" });
+    expect(auditActionLabel("route.update")).toEqual({ ja: "コースを変更", en: "Course updated", th: "แก้ไขเส้นทาง" });
+    expect(auditActionLabel("spot.unpublish")).toEqual({ ja: "経由地を非公開にした", en: "Waypoint unpublished", th: "ยกเลิกการเผยแพร่จุดแวะพัก" });
+    expect(auditActionLabel("upload.create")).toEqual({ ja: "写真をアップロード", en: "Photo uploaded", th: "อัปโหลดรูปภาพ" });
   });
 });

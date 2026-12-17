@@ -77,7 +77,7 @@ export function PlacePanel(p: PlacePanelProps) {
   const blockerText: Record<PublishBlocker, string> = {
     unsaved: t`先に「経由地を保存」を押してください。`,
     no_coordinates: t`位置を設定してください（地図上で指定するか、緯度・経度を入力します）。`,
-    note_required: t`「「状況の補足」（日本語）を入力してください。「現在立ち入り禁止」など、訪問者に伝えたい内容を記載します。`,
+    note_required: t`「状況の補足」（日本語）を入力してください。「現在立ち入り禁止」など、利用者に伝えたい内容を記載します。`,
   };
   const statusName: Record<SpotStatus, string> = { open: t`通常`, caution: t`注意`, closed: t`通行止め`, info: t`案内のみ` };
   const id = `place-${place.key}`;
@@ -288,7 +288,7 @@ export function PlacePanel(p: PlacePanelProps) {
               ) : null}
 
               <fieldset className="flex flex-col gap-3">
-                <legend className="text-base font-bold">{t`いまの状態`}</legend>
+                <legend className="text-base font-bold">{t`現在の状態`}</legend>
                 <select aria-label={t`現在の状況`} value={place.status} onChange={(e) => p.onChange({ status: e.target.value as SpotStatus })} className={`${inputClass} max-w-xs`}>
                   <option value="open">{statusName.open}</option>
                   <option value="caution">{statusName.caution}</option>

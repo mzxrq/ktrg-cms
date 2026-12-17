@@ -52,7 +52,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
   const terrainNames: Record<TerrainLayer, string> = { hillshade: t`陰影（やわらかい影）`, relief: t`色別標高図（緑〜茶）` };
 
   async function save() {
-    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この設定は、本番のサイトにすぐ反映されます。すべての訪問者の地図の見た目が変わります。保存しますか？`, yes: t`保存する` }))) return;
+    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この設定は本番サイトに即時反映され、すべての利用者の地図スタイルが変更されます。保存しますか？`, yes: t`保存する` }))) return;
     setBusy(true);
     showToast(null);
     try {
@@ -80,7 +80,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
   return (
     <div className="flex flex-col gap-6">
       <p role="note" className="rounded-2xl border-2 border-caution bg-paper p-4 text-lg font-bold leading-snug">
-        {t`ここは、本番のサイト全体の設定です。保存すると、すぐにすべての訪問者の画面が変わります。内容をよく確かめてから保存してください。`}
+        {t`本番サイト全体の設定です。保存するとすべての利用者の画面に即時反映されます。内容をよく確認してから保存してください。`}
       </p>
 
       {/* On a desk the choices scroll on the left while the preview and Save stay in view on the right, so each change is
@@ -90,7 +90,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
         <h2 id="map-style" className="text-2xl font-bold">
           {t`地図の見た目`}
         </h2>
-        <p className="text-lg">{t`訪問者が見る地図（マップ画面、コースのページ）の見た目です。地図を作る管理画面の地図は、見やすさのため、いつも「標準」です。`}</p>
+        <p className="text-lg">{t`利用者向けの地図（マップ画面・コース詳細ページ）の表示スタイルです。管理画面の編集用マップは視認性のため常に「標準」で表示されます。`}</p>
 
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-lg font-bold">{t`ベースの地図`}</legend>
@@ -140,7 +140,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
             <Slider label={t`地名の大きさ`} value={s.labelScale} min={0.8} max={2} step={0.1} shown={`${Math.round(s.labelScale * 100)}%`} onChange={(v) => set({ labelScale: v })} />
             <Slider label={t`記号の大きさ`} value={s.iconScale} min={0.8} max={2} step={0.1} shown={`${Math.round(s.iconScale * 100)}%`} onChange={(v) => set({ iconScale: v })} />
             <Slider label={t`線の太さ`} value={s.lineScale} min={0.8} max={2} step={0.1} shown={`${Math.round(s.lineScale * 100)}%`} onChange={(v) => set({ lineScale: v })} />
-            <p className="text-base text-muted">{t`100%が、国土地理院の地図に自分たちの調整を重ねた大きさです。大きくしすぎると文字が重なって読めなくなります。下の見本で確かめてください。`}</p>
+            <p className="text-base text-muted">{t`100%が標準の調整サイズです。大きくしすぎると文字が重なって読みにくくなるため、下のプレビューで確認してください。`}</p>
           </fieldset>
         ) : null}
         <fieldset className="flex flex-col gap-2">
@@ -149,7 +149,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
             <input type="checkbox" className="size-6 accent-[var(--color-brand)]" checked={s.terrain3d} onChange={(e) => set({ terrain3d: e.target.checked })} />
             {t`「地図」ページで、山を立体にする`}
           </label>
-          <p className="text-base text-muted">{t`国土地理院の標高タイルで、傾けた地図の山を高く見せます。読みこむタイルが増えるので、電波の弱い山の中では重くなります。下の見本は平らなままです。「地図」ページで確かめてください。`}</p>
+          <p className="text-base text-muted">{t`国土地理院の標高タイルを使用して、地図を傾けた際に地形を立体表示します。読み込むタイル数が増えるため、電波の弱い山間部では表示に時間がかかる場合があります（下のプレビューでは平面表示となるため、「地図」ページで確認してください）。`}</p>
         </fieldset>
 
         {s.base === "large" ? <LargeStyleUpload draft={draft} onDraft={setDraft} /> : null}

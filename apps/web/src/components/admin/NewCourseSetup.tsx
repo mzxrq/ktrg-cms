@@ -29,7 +29,7 @@ export function NewCourseSetup({ d, step, setStep, wide, initial, locale, confir
 }) {
   const { t } = useLingui();
   const { draft, dispatch, guarded, saving } = d;
-  const steps = [t`名前`, t`線`, t`最初の経由地`];
+  const steps = [t`名前`, t`ルート線`, t`最初の経由地`];
   const place = draft.places.find((p) => p.key === d.selectedKey) ?? draft.places[0] ?? null;
   const ghost = "tap-target rounded-full border border-line px-5 text-base font-bold hover:bg-surface disabled:opacity-40";
 

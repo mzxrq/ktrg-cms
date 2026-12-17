@@ -73,12 +73,12 @@ export function OriginPicker({ value, onChange }: { value: OriginAnswer; onChang
     return (
       <fieldset className="flex flex-col gap-3">
         <legend className="text-lg font-bold">{t`どちらからお越しですか？`}</legend>
-        <p className="-mt-1 text-base text-muted">{t`答えなくても大丈夫です。`}</p>
+        <p className="-mt-1 text-base text-muted">{t`回答は任意です。`}</p>
         <button type="button" onClick={() => onChange({ origin: OTHER_JAPAN, place: null })} className={box}>
-          {t`日本から来ました`}
+          {t`日本国内`}
         </button>
         <button type="button" onClick={() => onChange({ origin: "overseas", place: null })} className={box}>
-          {t`海外から来ました`}
+          {t`海外`}
         </button>
       </fieldset>
     );
@@ -90,9 +90,9 @@ export function OriginPicker({ value, onChange }: { value: OriginAnswer; onChang
       <label htmlFor="origin-place" className="text-lg font-bold">
         {side === "japan" ? t`都道府県を選択してください` : t`国を選択してください`}
       </label>
-      <p className="-mt-2 text-base text-muted">{t`答えなくても大丈夫です。`}</p>
+      <p className="-mt-2 text-base text-muted">{t`回答は任意です。`}</p>
       <select id="origin-place" value={place ?? ""} onChange={(e) => pick(e.target.value)} className={inputClass}>
-        <option value="">{t`選んでください`}</option>
+        <option value="">{t`選択してください`}</option>
         {side === "japan"
           ? PREFECTURE_REGIONS.map((region) => (
               <optgroup key={region.ja} label={regionName(region, locale)}>
@@ -114,7 +114,7 @@ export function OriginPicker({ value, onChange }: { value: OriginAnswer; onChang
             ))}
       </select>
       <button type="button" onClick={() => onChange({ origin: null, place: null })} className="tap-target w-fit text-base font-bold underline underline-offset-4">
-        {t`選びなおす`}
+        {t`選び直す`}
       </button>
     </div>
   );

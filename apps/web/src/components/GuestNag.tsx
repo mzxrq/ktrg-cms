@@ -77,9 +77,9 @@ export function GuestNag({ hasStamps }: { hasStamps: boolean }) {
   return (
     <dialog ref={dialog} aria-labelledby="guest-nag-title" onClose={() => setOpen(false)} className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-lg bg-paper p-6 text-ink backdrop:bg-black/60">
       <h2 id="guest-nag-title" className="text-2xl font-bold leading-snug">
-        {t`今すぐアカウントを作りましょう。記録が消えてしまうかもしれません！`}
+        {t`アカウントを登録して、スタンプの記録を保存しましょう`}
       </h2>
-      <p className="mt-3 text-lg leading-8">{t`いまのスタンプは、このブラウザにしか残っていません。ブラウザのデータを消したり、スマホを変えたりすると、なくなります。登録すると、ずっと残り、コンプリート証ももらえます。`}</p>
+      <p className="mt-3 text-lg leading-8">{t`現在のスタンプはこのブラウザのみに保存されています。ブラウザのデータ削除や機種変更をすると失われますが、アカウント登録をすると記録を引き継げるほか、コンプリート証も発行できます。`}</p>
       <div className="mt-5 flex flex-col gap-3">
         <Link href="/register" className={buttonStyle("primary", "lg", "flex")}>
           {t`新規登録`}

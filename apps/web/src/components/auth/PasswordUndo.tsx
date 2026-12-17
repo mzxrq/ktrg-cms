@@ -29,8 +29,8 @@ export function PasswordUndo() {
   if (done) {
     return (
       <div className="flex flex-col gap-4">
-        <p role="status" className="text-lg font-bold">{t`パスワードを消して、すべての端末からログアウトしました。`}</p>
-        <p className="text-lg">{t`メールの番号でログインしなおして、ログインの方法を確認してください。`}</p>
+        <p role="status" className="text-lg font-bold">{t`パスワードを削除し、すべての端末からログアウトしました。`}</p>
+        <p className="text-lg">{t`メールの認証コードでログインし、ログイン方法を確認してください。`}</p>
         <Link href="/login" className="tap-target w-fit text-lg font-bold">
           {t`ログイン`}
         </Link>
@@ -40,10 +40,10 @@ export function PasswordUndo() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-lg">{t`パスワードの変更に心当たりがないときは、下のボタンを押してください。パスワードを消して、すべての端末からログアウトします。`}</p>
+      <p className="text-lg">{t`パスワードの変更に心当たりがない場合は、下のボタンを押してください。パスワードを削除し、すべての端末からログアウトします。`}</p>
       <AuthError code={error} />
       <button type="button" onClick={undo} disabled={busy} className={primaryButton}>
-        {t`パスワードを消してログアウトする`}
+        {t`パスワードを削除してログアウト`}
       </button>
     </div>
   );

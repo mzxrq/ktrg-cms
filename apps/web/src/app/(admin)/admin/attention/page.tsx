@@ -96,7 +96,7 @@ export default async function AttentionPage() {
               <Trans>追加推奨</Trans>
             </Tile>
             <Tile n={list.length}>
-              <Trans>対応コース</Trans>
+              <Trans>対象コース</Trans>
             </Tile>
           </div>
           {list.map((c) => (

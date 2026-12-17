@@ -57,7 +57,7 @@ export function useAdminMenu(lists: { key: string; title: string }[], isAdmin: b
     { key: "visits", href: `${base}/visits`, label: t`アクセス解析`, icon: <GlobeIcon /> },
     // The monthly report for the manager: admins only, as its API.
     ...(isAdmin ? [{ key: "report", href: `${base}/report`, label: t`月次レポート`, icon: <DocumentIcon /> }] : []),
-    { key: "attention", href: `${base}/attention`, label: t`直すところ`, icon: <WarningIcon /> },
+    { key: "attention", href: `${base}/attention`, label: t`要対応一覧`, icon: <WarningIcon /> },
     // Banners live on the home page's screen (ページ > ホーム), and 書き手 and tags in the blog, so they have no line of their own.
     ...lists
       .filter((l) => l.key !== "authors" && l.key !== "tags" && l.key !== "banners")

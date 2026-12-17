@@ -424,7 +424,7 @@ export function SiteHeader({
                   <MenuLink
                     href="/places"
                     icon={<ShopIcon />}
-                    label={t`お店・施設`}
+                    label={t`店舗・施設`}
                   />
                 </MenuLinks>
               </MenuGroup>

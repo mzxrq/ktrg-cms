@@ -119,7 +119,7 @@ export function PlaceList({ places, selectedKey, onSelectPlace, onRemovePlace, o
                     onClick={() => onRemovePlace(p.key)}
                     aria-label={t`${label}を削除`}
                     aria-disabled={p.published}
-                    title={p.published ? t`公開中の経由地は削除できません。先に「経由地」タブで非公開にしてください` : t`削除`}
+                    title={p.published ? t`公開中の経由地は削除できません。先に「経由地」タブで非公開にしてください。` : t`削除`}
                     className={`${iconButton(false)} ${p.published ? "cursor-not-allowed text-muted opacity-60" : "text-danger"}`}
                   >
                     <TrashIcon />

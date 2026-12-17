@@ -20,7 +20,7 @@ export function RoutePhoto({ src, alt, focus }: { src: string | null; alt: strin
     >
       <CameraOffIcon />
       <span className="sr-only">
-        <Trans>写真は、まだありません</Trans>
+        <Trans>写真はまだありません</Trans>
       </span>
     </span>
   );

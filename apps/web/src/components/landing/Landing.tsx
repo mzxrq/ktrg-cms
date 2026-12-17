@@ -297,7 +297,7 @@ export function Landing({
         <Trans>ストーリーを読む</Trans>
       </Link>
       <dl>
-        <Fact term={<Trans>コース</Trans>} value={<Trans>全{TOTAL_ROUTES}区間</Trans>} />
+        <Fact term={<Trans>コース</Trans>} value={<Trans>全{TOTAL_ROUTES}コース</Trans>} />
         <Fact term={<Trans>総距離</Trans>} value={<Trans>約{TRAIL_KM}km</Trans>} />
         <Fact term={<Trans>経塚</Trans>} value={<Trans>{TOTAL_MOUNDS}か所</Trans>} />
       </dl>

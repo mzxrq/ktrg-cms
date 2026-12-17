@@ -252,7 +252,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
             <option value="">{t`選ばない（すべて同じ太さで表示）`}</option>
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.bounds ? c.nameJa : t`${c.nameJa}（線がまだありません）`}
+                {c.bounds ? c.nameJa : t`${c.nameJa}（ルート線未登録）`}
               </option>
             ))}
           </select>
@@ -274,7 +274,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
       ) : null}
 
       <div className={`flex flex-col gap-4 ${editing ? "hidden" : ""}`}>
-      {choice && !choice.bounds ? <p className="text-lg text-muted">{t`このコースには、まだ線も範囲もないので、地図を動かせません。`}</p> : null}
+      {choice && !choice.bounds ? <p className="text-lg text-muted">{t`このコースにはルート線と範囲がまだ設定されていないため、地図を移動できません。`}</p> : null}
 
       <div className="relative">
         <div ref={container} className="h-[34rem] overflow-hidden rounded-2xl bg-surface" role="region" aria-label={t`すべてのコースと場所の地図`} />
@@ -299,7 +299,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
                 {place.nameJa}
                 {place.published ? null : <span className={draftTag}>{t`下書き`}</span>}
               </p>
-              <p className="text-lg text-muted">{t`お店と施設の場所`}</p>
+              <p className="text-lg text-muted">{t`店舗・施設`}</p>
               <Link href={`/admin/directory/${place.id}`} className="tap-target inline-flex items-center text-lg font-bold underline underline-offset-4">
                 {t`この場所を編集する`}
               </Link>
@@ -334,7 +334,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
           ) : !ownPlaces ? (
             <p className="text-lg">{t`読み込み中…`}</p>
           ) : ownPlaces.length === 0 ? (
-            <p className="text-lg text-muted">{t`経由地は、まだありません。`}</p>
+            <p className="text-lg text-muted">{t`経由地はまだありません。`}</p>
           ) : (
             <ul className="flex flex-col divide-y divide-line rounded-lg bg-surface px-4">
               {ownPlaces.map((p) => (
@@ -360,7 +360,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
                   {r.nameJa}
                 </button>
                 {r.open ? null : <span className={draftTag}>{t`準備中`}</span>}
-                {r.lineVerified ? null : <span className={draftTag}>{t`線を確認していない`}</span>}
+                {r.lineVerified ? null : <span className={draftTag}>{t`ルート線未確認`}</span>}
               </li>
             ))}
           </ul>
@@ -383,19 +383,19 @@ function Legend() {
       </li>
       <li className="flex items-center gap-2">
         <span aria-hidden className="inline-block h-1 w-6 rounded-full opacity-60" style={{ background: C.course }} />
-        {t`ほかのコース`}
+        {t`他のコース`}
       </li>
       <li className="flex items-center gap-2">
         {dot(C.course, C.course)}
-        {t`ほかのコースの経由地`}
+        {t`他のコースの経由地`}
       </li>
       <li className="flex items-center gap-2">
         {dot(C.place, C.place)}
-        {t`お店と施設`}
+        {t`店舗・施設`}
       </li>
       <li className="flex items-center gap-2">
         {dot(C.hollow, C.course)}
-        {t`中が白いもの：下書き、または位置を確認していない`}
+        {t`白抜きのピン：下書き、または位置未確認`}
       </li>
     </ul>
   );

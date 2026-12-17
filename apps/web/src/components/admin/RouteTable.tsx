@@ -125,7 +125,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex min-w-60 flex-1 flex-col gap-1 text-base font-bold">
-          {t`コースをさがす`}
+          {t`コースを検索`}
           <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder={t`名前の一部を入力`} className="tap-target rounded-full border border-line bg-paper px-4 text-lg font-normal" />
         </label>
       </div>
@@ -141,7 +141,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
           }}
           className={`tap-target w-fit rounded-full border-2 px-4 text-base font-bold ${needsWorkOnly ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink"}`}
         >
-          {t`手直しが必要なコースだけ（${needsWorkCount}）`}
+          {t`要対応のコースのみ（${needsWorkCount}）`}
         </button>
       </div>
 
@@ -159,7 +159,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
       ) : null}
 
       {routes.length === 0 ? (
-        <p className="rounded-2xl bg-surface p-6 text-lg">{t`コースがまだありません。「新しいコース」から作ってください。`}</p>
+        <p className="rounded-2xl bg-surface p-6 text-lg">{t`コースがまだ登録されていません。「新しいコース」から作成してください。`}</p>
       ) : (
         <>
           <div className="relative hidden overflow-x-auto rounded-2xl border border-line md:block">
@@ -172,9 +172,9 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
                   <SortHeader label={t`状態`} sortKey="state" sort={sort} onSort={onSort} filter={<HeaderFilter label={t`状態`} options={stateOptions} value={state ?? ""} onChange={pickState} />} />
                   <SortHeader label={t`公開中の経由地`} sortKey="spots" sort={sort} onSort={onSort} />
                   <th scope="col" className="p-0 font-bold">
-                    <div className="tap-target flex items-center px-3">{t`足りないもの`}</div>
+                    <div className="tap-target flex items-center px-3">{t`未完了の項目`}</div>
                     <div className="px-3 pb-2">
-                      <HeaderFilter label={t`足りないもの`} options={[{ value: "yes", text: t`手直しが必要（${needsWorkCount}）` }]} value={needsWorkOnly ? "yes" : ""} onChange={(v) => { setNeedsWorkOnly(v === "yes"); setPage(1); }} />
+                      <HeaderFilter label={t`未完了の項目`} options={[{ value: "yes", text: t`要対応（${needsWorkCount}）` }]} value={needsWorkOnly ? "yes" : ""} onChange={(v) => { setNeedsWorkOnly(v === "yes"); setPage(1); }} />
                     </div>
                   </th>
                   <SortHeader label={t`更新`} sortKey="updated" sort={sort} onSort={onSort} />
@@ -209,7 +209,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
                         {r.publishedSpotCount} / {r.spotCount}
                       </td>
                       <td className="p-3">
-                        <ul className="flex flex-wrap gap-1.5" aria-label={t`足りないもの`}>
+                        <ul className="flex flex-wrap gap-1.5" aria-label={t`未完了の項目`}>
                           {missing(r)}
                         </ul>
                       </td>
@@ -244,7 +244,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
                     </span>
                     <span className="text-base text-muted">{t`更新 ${formatUpdated(locale, r.updatedAt)}`}</span>
                   </div>
-                  <ul className="flex flex-wrap gap-1.5" aria-label={t`足りないもの`}>
+                  <ul className="flex flex-wrap gap-1.5" aria-label={t`未完了の項目`}>
                     {missing(r, true)}
                   </ul>
                   <MoveButtons name={name(r)} canEarlier={canMove && index > 0} canLater={canMove && index < routes.length - 1} onMove={(step) => void move(r.id, step)} busy={busy} />
@@ -255,7 +255,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
         </>
       )}
       <Pager page={here} pages={pages} onPage={setPage} disabled={busy} hideWhenSingle />
-      {!canMove && routes.length > 0 ? <p className="text-base text-muted">{t`並べ替えは、検索・絞り込み・並べかえを外してからできます。`}</p> : null}
+      {!canMove && routes.length > 0 ? <p className="text-base text-muted">{t`順序の並べ替えは、検索・絞り込み・ソートを解除すると実行できます。`}</p> : null}
     </div>
   );
 }

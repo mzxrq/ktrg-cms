@@ -46,11 +46,11 @@ export function DuplicateFinder({ meta, locale, choices, onChanged }: { meta: Li
   }
 
   return (
-    <section aria-label={t`重複している場所をさがす`} className="rounded-2xl bg-surface p-5">
+    <section aria-label={t`重複スポットを検索`} className="rounded-2xl bg-surface p-5">
       <div className="flex flex-col gap-3">
         <p className="text-base text-muted">{t`同じ名前で、位置が近い（150m以内、または位置が未入力）場所を、グループにして出します。各グループの先頭が、いちばん情報がそろっている場所です（残すのにおすすめ）。`}</p>
         <button type="button" disabled={busy} onClick={() => void find()} className="tap-target w-fit rounded-full bg-ink px-5 text-lg font-bold text-paper disabled:opacity-50">
-          {busy && groups === null ? t`さがしています…` : t`さがす`}
+          {busy && groups === null ? t`検索中…` : t`検索`}
         </button>
         {error ? (
           <p role="alert" className="text-lg font-bold text-danger">
@@ -63,7 +63,7 @@ export function DuplicateFinder({ meta, locale, choices, onChanged }: { meta: Li
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-lg font-bold">{t`${itemName(meta, group[0]!, locale)}（${group.length}件）`}</p>
               <button type="button" disabled={busy} onClick={() => void remove(group.slice(1).map((p) => p.id))} className="tap-target rounded-full border-2 border-danger px-4 text-base font-bold text-danger disabled:opacity-50">
-                {t`先頭だけ残して、ほかを削除`}
+                {t`先頭のみ残して他を削除`}
               </button>
             </div>
             <ul className="flex flex-col divide-y divide-line">

@@ -8,7 +8,7 @@ describe("buildOtpEmail", () => {
     const m = buildOtpEmail({ ...base, locale: "en" });
     expect(m.to).toBe("a@example.com");
     expect(m.subject).toBe("[Katsuragi Shugen] Your verification code");
-    expect(m.text).toContain("Enter this code to sign in to Katsuragi Shugen.");
+    expect(m.text).toContain("Enter this verification code to log in to Katsuragi Shugen.");
     expect(m.text).toContain("042137");
     expect(m.text).toContain("valid for 10 minutes");
     expect(m.html).toContain('<html lang="en">');

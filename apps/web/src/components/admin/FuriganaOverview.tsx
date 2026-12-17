@@ -94,7 +94,7 @@ export function FuriganaOverview() {
     setBusy(false);
     if (!r.ok) return showToast({ kind: "error", text: messages[r.key] });
     const n = r.data.approved;
-    showToast({ kind: "ok", text: t`${n}件の読みを承認しました。訪れる人に表示されます。` });
+    showToast({ kind: "ok", text: t`${n}件の読みを承認しました。利用者に表示されます。` });
     await load();
     router.refresh(); // the list of shown readings below now holds them
   }
@@ -121,7 +121,7 @@ export function FuriganaOverview() {
     setProgress(null);
     if (!r.ok) return showToast({ kind: "error", text: messages[r.key] });
     const n = r.data.added;
-    showToast({ kind: "ok", text: n > 0 ? t`辞書の読みが${n}件ふえました。確認してください。` : t`新しい言葉はありませんでした。` });
+    showToast({ kind: "ok", text: n > 0 ? t`辞書の読みが${n}件追加されました。確認してください。` : t`新しい言葉はありませんでした。` });
     await load();
   }
 
@@ -131,9 +131,9 @@ export function FuriganaOverview() {
     setBusy(true);
     const r = await listRequest("PATCH", `furigana/${p.id}`, { updatedAt: p.updatedAt, word: p.word, reading: reading.trim() });
     setBusy(false);
-    if (!r.ok) return showToast({ kind: "error", text: r.key === "validation_failed" ? t`読みが言葉に合いません。ひらがなで入れるか、漢字ごとに「${MARKUP_EXAMPLE}」と入れてください。` : messages[r.key] });
+    if (!r.ok) return showToast({ kind: "error", text: r.key === "validation_failed" ? t`読みが単語と一致しません。ひらがなで入力するか、漢字ごとに「${MARKUP_EXAMPLE}」の形式で入力してください。` : messages[r.key] });
     setFixing(null);
-    showToast({ kind: "ok", text: t`「${p.word}」の読みを直して承認しました。` });
+    showToast({ kind: "ok", text: t`「${p.word}」の読みを修正して承認しました。` });
     await load();
     router.refresh();
   }
@@ -151,9 +151,9 @@ export function FuriganaOverview() {
       {alert}
       <section aria-labelledby="unread-title" className="flex flex-col gap-3 rounded-2xl bg-surface p-4 sm:p-5">
         <h2 id="unread-title" className="text-xl font-bold text-accent">
-          {t`読みを入れてほしい名前`} <span className="text-lg text-muted tabular-nums">{unread.length}</span>
+          {t`読みが未設定の名称`} <span className="text-lg text-muted tabular-nums">{unread.length}</span>
         </h2>
-        <p className="text-base text-muted">{t`寺社・経塚・行場などの名前は、辞書には任せず人が読みを入れます。それぞれの編集画面の「名前の読み」で入れてください。`}</p>
+        <p className="text-base text-muted">{t`寺社・経塚・行場などの固有名詞は自動抽出せず手動で設定します。各編集画面の「ふりがな（読み）」欄に入力してください。`}</p>
         {unread.length === 0 ? (
           <p className="text-lg">{t`すべての名前に読みがあります。`}</p>
         ) : (
@@ -182,7 +182,7 @@ export function FuriganaOverview() {
         <p aria-live="polite" className="text-lg tabular-nums empty:hidden">
           {progress ? t`読み直しています… ${progress.done} / ${progress.total} 件の文章` : ""}
         </p>
-        <p className="text-base text-muted">{t`サイトの文章を辞書が読んで、読みを考えたものです。人が確かめて承認するまで、訪れる人には表示されません。同じ字でも読み方が変わる言葉は、文に合う読みか確かめてください。1時間ごとにも読み直します。`}</p>
+        <p className="text-base text-muted">{t`サイト内の文章から辞書が自動抽出した読み候補です。承認されるまで利用者には表示されません。文脈によって読み方が変わる語は、文意に合う読みか確認してください（1時間ごとにも自動更新されます）。`}</p>
         {pending.length === 0 ? (
           <p className="text-lg">{t`確認待ちの読みはありません。`}</p>
         ) : (
@@ -198,7 +198,7 @@ export function FuriganaOverview() {
                 {t`すべて選ぶ`}
               </label>
               <button type="button" disabled={busy || picked.size === 0} onClick={() => void approve([...picked])} className={buttonStyle("action", "md", "inline-flex")}>
-                {t`選んだ読みを承認する（${picked.size}件）`}
+                {t`選択した読みを承認（${picked.size}件）`}
               </button>
             </div>
             <ul className="divide-y divide-line/40 border-y border-line/40">
@@ -223,12 +223,12 @@ export function FuriganaOverview() {
                         <RubyEditor name={p.word} value={fixing.reading} onChange={(reading) => setFixing({ id: p.id, reading })} />
                       </div>
                       <button type="submit" disabled={busy} className={buttonStyle("action", "sm", "inline-flex shrink-0")}>
-                        {t`直して承認`}
+                        {t`修正して承認`}
                       </button>
                     </form>
                   ) : (
                     <button type="button" disabled={busy} onClick={() => setFixing({ id: p.id, reading: p.reading })} className={buttonStyle("secondary", "sm", "inline-flex")}>
-                      {t`直す`}
+                      {t`修正`}
                     </button>
                   )}
                 </li>

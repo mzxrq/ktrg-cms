@@ -122,7 +122,7 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
         </p>
       ) : null}
 
-      {items && items.length === 0 ? <p className="text-lg">{t`このアカウントでは、顔・指紋のログインをまだ使っていません。`}</p> : null}
+      {items && items.length === 0 ? <p className="text-lg">{t`このアカウントにはパスキーがまだ登録されていません。`}</p> : null}
 
       {items && items.length > 0 ? (
         <ul className="flex flex-col gap-3">
@@ -136,7 +136,7 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
               </span>
               {renaming?.id === item.id ? (
                 <form onSubmit={saveName} className="flex min-w-0 flex-1 flex-col gap-2">
-                  <label className="sr-only" htmlFor="passkey-name">{t`端末の名前`}</label>
+                  <label className="sr-only" htmlFor="passkey-name">{t`パスキー名（端末名）`}</label>
                   <input
                     id="passkey-name"
                     value={renaming.label}
@@ -157,7 +157,7 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
               ) : (
                 <>
                   <span className="min-w-0 flex-1">
-                    <span className="block break-words text-xl font-bold leading-snug">{item.label ?? t`顔・指紋のログイン ${number}`}</span>
+                    <span className="block break-words text-xl font-bold leading-snug">{item.label ?? t`パスキー ${number}`}</span>
                     <span className="block text-lg text-muted">{t`${added} に追加`}</span>
                     <button
                       type="button"
@@ -165,7 +165,7 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
                       disabled={busy}
                       className="tap-target mt-1 text-lg font-bold text-accent underline underline-offset-4"
                     >
-                      {t`名前を変える`}
+                      {t`名前を変更`}
                     </button>
                   </span>
                   <button
@@ -174,7 +174,7 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
                 disabled={busy}
                 className="tap-target shrink-0 rounded-full border-2 border-danger px-4 text-lg font-bold text-danger hover:bg-paper disabled:opacity-60"
               >
-                    {t`消す`}
+                    {t`削除`}
                   </button>
                 </>
               )}
@@ -188,11 +188,11 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
 
       {supported === true ? (
         <button type="button" onClick={add} disabled={busy} className={primaryButton}>
-          {t`顔・指紋のログインを追加する`}
+          {t`パスキーを追加する`}
         </button>
       ) : null}
-      {supported === true ? <p className="text-base text-muted">{t`ほかのアプリに保存するときは、表示される画面で選んでください。`}</p> : null}
-      {supported === false ? <p className="rounded-lg bg-surface p-4 text-lg">{t`この端末では、顔・指紋のログインを使えません。`}</p> : null}
+      {supported === true ? <p className="text-base text-muted">{t`別のパスワード管理アプリに保存する場合は、次に表示される画面で選択してください。`}</p> : null}
+      {supported === false ? <p className="rounded-lg bg-surface p-4 text-lg">{t`この端末・ブラウザはパスキーに対応していません。`}</p> : null}
 
       {reauthDialog}
       <dialog
@@ -204,9 +204,9 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
         {lastWay ? (
           <>
             <h2 id="remove-passkey-title" className="text-2xl font-bold">
-              {t`このログインは、消せません`}
+              {t`このパスキーは削除できません`}
             </h2>
-            <p className="mt-3 text-lg leading-8">{t`これが、このアカウントに入るための、ただ一つの方法です。消すと、ログインできなくなります。先に、メールアドレスを追加するか、別の端末の顔・指紋のログインを追加してください。`}</p>
+            <p className="mt-3 text-lg leading-8">{t`現在登録されている唯一のログイン方法のため削除できません。先にメールアドレスを登録するか、別の端末のパスキーを追加してください。`}</p>
             <div className="mt-6">
               <button type="button" onClick={() => setRemoving(null)} className={buttonStyle("primary", "lg", "flex w-full")}>
                 {t`わかりました`}
@@ -216,12 +216,12 @@ export function PasskeyManager({ locale, hasEmail }: { locale: string; hasEmail:
         ) : (
           <>
             <h2 id="remove-passkey-title" className="text-2xl font-bold">
-              {t`この顔・指紋のログインを消しますか？`}
+              {t`このパスキーを削除しますか？`}
             </h2>
-            <p className="mt-3 text-lg leading-8">{t`消すと、その端末では、顔や指紋でログインできなくなります。ほかにログインの方法があるときだけ、消せます。`}</p>
+            <p className="mt-3 text-lg leading-8">{t`削除すると、その端末のパスキーではログインできなくなります（他にログイン方法がある場合のみ削除できます）。`}</p>
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" disabled={busy} onClick={confirmRemove} className={dangerButton}>
-                {t`消す`}
+                {t`削除`}
               </button>
               <button type="button" disabled={busy} onClick={() => setRemoving(null)} className={secondaryButton}>
                 {t`やめる`}

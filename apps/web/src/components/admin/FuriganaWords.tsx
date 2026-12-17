@@ -54,7 +54,7 @@ export function FuriganaWords({ initial }: { initial: ListPage }) {
     setBusy(true);
     const res = await listRequest<OneItem>("PATCH", `furigana/${row.id}`, { updatedAt: row.updatedAt, word: row.word, ...changes });
     setBusy(false);
-    if (!res.ok) return showToast({ kind: "error", text: res.key === "validation_failed" ? t`読みが言葉に合いません。ひらがなで入れるか、漢字ごとに「${MARKUP_EXAMPLE}」と入れてください。` : messages[res.key] });
+    if (!res.ok) return showToast({ kind: "error", text: res.key === "validation_failed" ? t`読みが単語と一致しません。ひらがなで入力するか、漢字ごとに「${MARKUP_EXAMPLE}」の形式で入力してください。` : messages[res.key] });
     const saved = asWord(res.data.item);
     setRows((all) => all.map((r) => (r.id === row.id ? saved : r)));
     setTyped((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== row.id)));
@@ -77,30 +77,30 @@ export function FuriganaWords({ initial }: { initial: ListPage }) {
     const res = await listRequest<OneItem>("POST", "furigana", add);
     setBusy(false);
     if (!res.ok) {
-      const text = res.key === "conflict" ? t`この言葉はもう一覧にあります。` : res.key === "validation_failed" ? t`漢字を含む言葉と、それに合う読みを入れてください。` : messages[res.key];
+      const text = res.key === "conflict" ? t`この単語はすでに登録されています。` : res.key === "validation_failed" ? t`漢字を含む単語と、対応する読みを入力してください。` : messages[res.key];
       return showToast({ kind: "error", text });
     }
     setRows((all) => [asWord(res.data.item), ...all]);
     setAdd({ word: "", reading: "", always: false });
-    showToast({ kind: "ok", text: t`言葉を加えました。訪れる人に表示されます。` });
+    showToast({ kind: "ok", text: t`単語を追加しました。利用者に表示されます。` });
   }
 
   const tick = "size-5 shrink-0 accent-[var(--color-brand)]";
   return (
     <div className="flex flex-col gap-4">
-      <form onSubmit={(e) => void create(e)} className="flex flex-col gap-3 rounded-2xl bg-surface p-4 sm:p-5" aria-label={t`言葉を加える`}>
+      <form onSubmit={(e) => void create(e)} className="flex flex-col gap-3 rounded-2xl bg-surface p-4 sm:p-5" aria-label={t`単語を追加`}>
         <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
           <label className="flex flex-col gap-1 text-base font-bold">
-            {t`言葉`}
+            {t`単語`}
             <input value={add.word} onChange={(e) => setAdd({ ...add, word: e.target.value })} placeholder={t`例：臥薪嘗胆`} className={inputClass} maxLength={40} />
           </label>
           {/* One reading per run of kanji, split to single characters where needed (the same editor as a course's name). */}
           <div className="flex flex-col gap-1 text-base font-bold">
             {t`読み（ひらがな）`}
-            {add.word.trim() ? <RubyEditor name={add.word.trim()} value={add.reading} onChange={(reading) => setAdd({ ...add, reading })} /> : <p className="text-base font-normal text-muted">{t`先に言葉を入れてください。`}</p>}
+            {add.word.trim() ? <RubyEditor name={add.word.trim()} value={add.reading} onChange={(reading) => setAdd({ ...add, reading })} /> : <p className="text-base font-normal text-muted">{t`先に単語を入力してください。`}</p>}
           </div>
           <button type="submit" disabled={busy || !add.word.trim() || !add.reading.trim()} className={buttonStyle("action", "md", "inline-flex self-end")}>
-            {t`加える`}
+            {t`追加`}
           </button>
         </div>
         <label className="tap-target inline-flex w-fit items-center gap-2 text-lg">
@@ -117,14 +117,14 @@ export function FuriganaWords({ initial }: { initial: ListPage }) {
         }}
         className="flex gap-2"
       >
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label={t`言葉をさがす`} placeholder={t`言葉をさがす`} className={inputClass} />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label={t`単語を検索`} placeholder={t`単語を検索`} className={inputClass} />
         <button type="submit" disabled={busy} className={buttonStyle("secondary", "md", "inline-flex shrink-0")}>
-          {t`さがす`}
+          {t`検索`}
         </button>
       </form>
 
       {rows.length === 0 ? (
-        <p className="text-lg text-muted">{q.trim() ? t`見つかりませんでした。` : t`まだ言葉がありません。`}</p>
+        <p className="text-lg text-muted">{q.trim() ? t`見つかりませんでした。` : t`登録された単語はまだありません。`}</p>
       ) : (
         <ul className="divide-y divide-line/40 border-y border-line/40">
           {rows.map((row) => {

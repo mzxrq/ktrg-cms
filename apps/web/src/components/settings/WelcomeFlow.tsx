@@ -119,9 +119,9 @@ export function WelcomeFlow({
     return (
       <form onSubmit={savePassword} className="flex flex-col gap-6" noValidate>
         {top}
-        <h1 className="font-serif text-3xl font-bold">{t`パスワードを決めますか？`}</h1>
-        <p className="text-lg">{t`決めなくても大丈夫です。決めておくと、メールを待たずにログインできます。あとから「ログインの方法」でも決められます。`}</p>
-        <PasswordInput label={t`パスワード`} value={password} onChange={setTypedPassword} autoComplete="new-password" hint={t`8文字以上にしてください。記号はなくてもかまいません。`} />
+        <h1 className="font-serif text-3xl font-bold">{t`パスワードを設定しますか？`}</h1>
+        <p className="text-lg">{t`設定は任意です。設定しておくとメールの認証コードを待たずにログインできます。あとから「ログイン方法」で設定することも可能です。`}</p>
+        <PasswordInput label={t`パスワード`} value={password} onChange={setTypedPassword} autoComplete="new-password" hint={t`8文字以上で入力してください（記号は不要です）。`} />
         <AuthError code={error} />
         <div className="flex flex-col gap-3">
           <button type="submit" disabled={busy || !password} className={primaryButton}>
@@ -146,14 +146,14 @@ export function WelcomeFlow({
             <TickIcon size={44} />
           </span>
           <h1 className="font-serif text-3xl font-bold leading-snug text-accent">{t`登録ありがとうございます`}</h1>
-          <p className="max-w-prose text-lg leading-8">{t`あなたのことを、少しだけ教えてください。答えなくても大丈夫です。あとから変えられます。`}</p>
+          <p className="max-w-prose text-lg leading-8">{t`よろしければアンケートにご協力ください（回答は任意です。あとから変更できます）。`}</p>
         </div>
         <div className="flex flex-col gap-6">
           {name !== null ? (
             <label className="flex flex-col gap-2 text-lg font-bold">
               {t`お名前`}
               <input value={typedName} onChange={(e) => setTypedName(e.target.value)} maxLength={40} autoComplete="nickname" className={inputClass} />
-              <span className="font-normal">{t`ログインに使ったサービスの名前を入れました。コメントを書くと、ほかの方にも見えます。変えても、消してもかまいません。`}</span>
+              <span className="font-normal">{t`連携したサービスの表示名を入力しています。コメント投稿時に公開されますが、自由に変更できます。`}</span>
             </label>
           ) : null}
           <AgeRangePicker value={ageRange} onChange={setAgeRange} />
@@ -164,7 +164,7 @@ export function WelcomeFlow({
         <AuthError code={error} />
         <div className="flex flex-col gap-3">
           <button type="button" disabled={busy} onClick={saveAbout} className={primaryButton}>
-            {t`つぎへ`}
+            {t`次へ`}
           </button>
           <button type="button" disabled={busy} onClick={() => setStep("prefs")} className={secondaryButton}>
             {t`あとで答える`}
@@ -177,8 +177,8 @@ export function WelcomeFlow({
   return (
     <div className="flex flex-col gap-6">
       {top}
-      <h1 className="font-serif text-3xl font-bold text-accent">{askAbout ? t`見やすさを選びましょう` : t`登録ありがとうございます`}</h1>
-      <p className="text-lg">{t`見やすさを、あなたに合わせましょう。大きさは、選ぶとすぐに変わります。`}</p>
+      <h1 className="font-serif text-3xl font-bold text-accent">{askAbout ? t`表示設定` : t`登録ありがとうございます`}</h1>
+      <p className="text-lg">{t`文字やボタンの大きさを調整できます。選択するとすぐに反映されます。`}</p>
       <PrefsForm initial={initial} signedIn={signedIn} mode="setup" next={next} />
     </div>
   );

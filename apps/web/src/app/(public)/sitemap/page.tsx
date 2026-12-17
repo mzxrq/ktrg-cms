@@ -70,11 +70,11 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
           <h1 className="font-serif text-3xl font-bold text-accent">
             <Trans>すべてのページ</Trans>
           </h1>
-          <nav aria-label={i18n._(msg`表示のしかた`)} className="flex shrink-0 gap-2">
-            <Link href="/sitemap" aria-current={plain ? undefined : "page"} title={i18n._(msg`説明つき`)} className={choice(!plain)}>
+          <nav aria-label={i18n._(msg`表示形式`)} className="flex shrink-0 gap-2">
+            <Link href="/sitemap" aria-current={plain ? undefined : "page"} title={i18n._(msg`説明付き`)} className={choice(!plain)}>
               <DetailListIcon />
               <span className={word}>
-                <Trans>説明つき</Trans>
+                <Trans>説明付き</Trans>
               </span>
             </Link>
             <Link href="/sitemap?view=list" aria-current={plain ? "page" : undefined} title={i18n._(msg`一覧のみ`)} className={choice(plain)}>
@@ -88,20 +88,20 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
       </div>
 
       <Group title={<Trans>ホーム</Trans>}>
-        {row("/", <Trans>ホーム</Trans>, <Trans>進み具合、次に向かう場所、お知らせをまとめて確認できます。</Trans>)}
+        {row("/", <Trans>ホーム</Trans>, <Trans>スタンプの進捗、次のスポット、最新のお知らせをまとめて確認できます。</Trans>)}
         {row("/story", <Trans>葛城修験の物語</Trans>, <Trans>葛城修験の歴史と見どころを読めます。</Trans>)}
       </Group>
 
       <Group title={<Trans>マップ</Trans>}>
         {row("/map", <Trans>全体マップ</Trans>, <Trans>すべてのコースとスタンプスポットを地図で見られます。ナビもここから始めます。</Trans>)}
-        {row("/places", <Trans>店舗・施設</Trans>, <Trans>コースの近くのお店やトイレ、休憩所などを探せます。</Trans>)}
+        {row("/places", <Trans>店舗・施設</Trans>, <Trans>コース周辺の店舗やトイレ、休憩所などを探せます。</Trans>)}
       </Group>
 
       <Group title={<Trans>コース</Trans>}>
-        {row("/routes", <Trans>コース一覧</Trans>, <Trans>すべてのコースを、距離や時間、難しさで比べられます。</Trans>)}
+        {row("/routes", <Trans>コース一覧</Trans>, <Trans>すべてのコースを距離・所要時間・難易度で比較できます。</Trans>)}
         {/* The page's own title, so no new wording; the row explains the stars every course shows. */}
         <LinkRow href="/grading" plain={plain}>
-          <Trans>体力の目安と道のけわしさについて</Trans>
+          <Trans>体力の目安と道の険しさについて</Trans>
         </LinkRow>
         {routes
           .filter((route) => route.status === "ready")
@@ -118,24 +118,24 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
       </Group>
 
       <Group title={<Trans>スタンプラリー</Trans>}>
-        {row("/rallies", <Trans>スタンプ一覧</Trans>, <Trans>集めたスタンプと、ラリーの進み具合を確認できます。</Trans>)}
-        {row("/badges", <Trans>バッジ</Trans>, <Trans>コースを歩き終えるともらえるバッジを見られます。</Trans>)}
+        {row("/rallies", <Trans>スタンプ一覧</Trans>, <Trans>獲得したスタンプとラリーの進捗を確認できます。</Trans>)}
+        {row("/badges", <Trans>バッジ</Trans>, <Trans>コース完歩で獲得できるバッジを確認できます。</Trans>)}
         {row("/guide", <Trans>ガイド</Trans>, <Trans>スタンプの集め方と、アプリの使い方を説明しています。</Trans>)}
       </Group>
 
       <Group title={<Trans>アカウント</Trans>}>
-        {row("/profile", <Trans>プロフィール</Trans>, <Trans>お名前などの登録内容を確認、変更できます。</Trans>)}
-        {row("/bookmarks", <Trans>ブックマーク</Trans>, <Trans>保存したコースや場所をまとめて見られます。</Trans>)}
-        {row("/login", <Trans>ログイン</Trans>, <Trans>登録済みの方は、ここからログインします。</Trans>)}
+        {row("/profile", <Trans>プロフィール</Trans>, <Trans>お名前などの登録内容を確認・変更できます。</Trans>)}
+        {row("/bookmarks", <Trans>ブックマーク</Trans>, <Trans>ブックマークしたコースやスポットをまとめて確認できます。</Trans>)}
+        {row("/login", <Trans>ログイン</Trans>, <Trans>登録済みの方はこちらからログインできます。</Trans>)}
         {row("/register", <Trans>新規登録</Trans>, <Trans>アカウントを作成できます。</Trans>)}
         {row("/settings", <Trans>表示設定</Trans>, <Trans>文字の大きさや画面の見え方を変更できます。</Trans>)}
-        {row("/settings/passkeys", <Trans>ログイン方法</Trans>, <Trans>パスキーなど、ログインの方法を管理できます。</Trans>)}
+        {row("/settings/passkeys", <Trans>ログイン方法</Trans>, <Trans>パスキーなどのログイン方法を管理できます。</Trans>)}
       </Group>
 
       <Group title={<Trans>ご案内</Trans>}>
-        {row("/faq", <Trans>よくあるご質問</Trans>, <Trans>よく寄せられる質問と、その答えをまとめています。</Trans>)}
+        {row("/faq", <Trans>よくあるご質問</Trans>, <Trans>よくある質問と回答をまとめています。</Trans>)}
         {row("/status", <Trans>システム状況</Trans>, <Trans>アプリが正常に動いているかを確認できます。</Trans>)}
-        {row("/terms", <Trans>利用規約</Trans>, <Trans>アプリを利用するときの決まりです。</Trans>)}
+        {row("/terms", <Trans>利用規約</Trans>, <Trans>アプリをご利用いただく際の規約です。</Trans>)}
         {row("/privacy", <Trans>プライバシーポリシー</Trans>, <Trans>個人情報と位置情報の扱いについて説明しています。</Trans>)}
         {row("/licenses", <Trans>ライセンス情報</Trans>, <Trans>アプリで使っているソフトウェアと地図のライセンスです。</Trans>)}
         {pages.map((page) => (

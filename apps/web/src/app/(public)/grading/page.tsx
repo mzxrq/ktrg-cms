@@ -51,11 +51,11 @@ export default async function GradingPage() {
           <Trans>コース一覧</Trans>
         </BackLink>
         <h1 className="font-serif text-3xl font-bold text-accent">
-          <Trans>体力の目安と道のけわしさについて</Trans>
+          <Trans>体力の目安と道の険しさについて</Trans>
         </h1>
         <p className="text-lg leading-8">
           <Trans>
-            コースの「体力の目安」と「道のけわしさ」は、歩く前に大変さを知るための目安で、どちらも星の数で表します。星が少ないほどやさしいコースです。コースをめぐるのが簡単なのか、大変なのかの目安を示す簡単な指標で、公式の情報ではありません。天候や体調によって、大変さの感じ方は変わります。
+            コースの「体力の目安」と「道の険しさ」は、歩く前に難易度を把握するための目安で、どちらも星の数で表します。星が少ないほど歩きやすいコースです。あくまで簡易的な目安であり、公式の基準ではありません。天候や体調によって負担の感じ方は変わります。
           </Trans>
         </p>
       </div>
@@ -117,7 +117,7 @@ export default async function GradingPage() {
 
       <section id="technical" className={`${panel} scroll-mt-24`}>
         <h2 className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">
-          <Trans>道のけわしさ（技術的難易度）</Trans>
+          <Trans>道の険しさ（技術的難易度）</Trans>
         </h2>
         {/* <p>
           <Trans>

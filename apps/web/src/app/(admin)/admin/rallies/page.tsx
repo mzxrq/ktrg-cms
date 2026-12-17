@@ -20,7 +20,7 @@ export default async function AdminRalliesPage() {
 
   return (
     <div className="flex max-w-6xl flex-col gap-5">
-      <AdminPageHeader title={<Trans>ラリー</Trans>} intro={i18n._(msg`ラリーは、コースを集めてつくるか、経由地を集めてつくります。名前を押すと、名前・公開・中身を直せます。`)}>
+      <AdminPageHeader title={<Trans>ラリー</Trans>} intro={i18n._(msg`ラリーはコース単位または経由地単位で作成できます。名称を選択すると、名称・公開状態・構成内容を編集できます。`)}>
         <Link href="/admin/rallies/new" className="tap-target inline-flex items-center rounded-full bg-create px-5 text-lg font-bold text-on-create">
           <Trans>新しいラリー</Trans>
         </Link>
@@ -29,7 +29,7 @@ export default async function AdminRalliesPage() {
         <RallyList initial={rallies} locale={i18n.locale} />
       ) : (
         <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>ラリーを読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>ラリーを読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       )}
     </div>

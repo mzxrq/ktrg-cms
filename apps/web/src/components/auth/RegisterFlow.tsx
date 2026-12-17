@@ -125,7 +125,7 @@ export function RegisterFlow({ next, loginHref }: { next?: string; loginHref: st
         <AuthError code={error} />
         <div className="flex flex-col gap-3">
           <button type="submit" disabled={busy || !ready} className={primaryButton}>
-            {step === "origin" ? t`確認番号を送る` : t`つぎへ`}
+            {step === "origin" ? t`認証コードを送信` : t`次へ`}
           </button>
           <button type="button" onClick={() => go(step === "name" ? "start" : "name")} className={secondaryButton}>
             {t`戻る`}
@@ -142,11 +142,11 @@ export function RegisterFlow({ next, loginHref }: { next?: string; loginHref: st
         <OriginPicker value={origin} onChange={setOrigin} />
         <PrivacyNote />
         <AuthError code={error} />
-        <p className="text-base text-muted">{t`ほかのアプリに保存するときは、表示される画面で選んでください。`}</p>
+        <p className="text-base text-muted">{t`別のパスワード管理アプリに保存する場合は、次に表示される画面で選択してください。`}</p>
         <div className="flex flex-col gap-3">
           <button type="submit" disabled={busy || !hasName(name)} className={primaryButton}>
             <KeyIcon />
-            {t`顔・指紋で登録する`}
+            {t`パスキー（顔・指紋）で登録する`}
           </button>
           <button type="button" onClick={() => go("start")} className={secondaryButton}>
             {t`戻る`}
@@ -179,14 +179,14 @@ export function RegisterFlow({ next, loginHref }: { next?: string; loginHref: st
             className={inputClass}
           />
         </label>
-        <p className="-mt-2 text-base text-muted">{t`お名前などを聞いたあと、確認番号をメールでお送りします。`}</p>
+        <p className="-mt-2 text-base text-muted">{t`お名前などを入力後、認証コードをメールでお送りします。`}</p>
         <button type="submit" disabled={!email.includes("@")} className={primaryButton}>
-          {t`つぎへ`}
+          {t`次へ`}
         </button>
       </form>
       <OrDivider />
       <SsoButtons returnTo={safeNextPath(next, "/")} signUp>
-        <GroupButton icon={<KeyIcon />} label={t`顔・指紋で登録`} onClick={() => go("details")} />
+        <GroupButton icon={<KeyIcon />} label={t`パスキー（顔・指紋）で登録`} onClick={() => go("details")} />
       </SsoButtons>
       <p className="text-lg">
         {t`登録済みの方は`}{" "}

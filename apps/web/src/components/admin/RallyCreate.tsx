@@ -71,12 +71,12 @@ export function RallyCreate({
         </p>
       ) : null}
 
-      <Section title={t`つくり方`}>
+      <Section title={t`構成方法`}>
         <div className="flex flex-col gap-3 sm:flex-row">
-          {choice("course", t`コースでつくる`, t`えらんだコースを全部歩き終えると達成。コースはスタンプの経由地を全部押すと完了。`)}
-          {choice("places", t`経由地でつくる`, t`えらんだ経由地のスタンプを全部押すと達成（経塚のラリーなど）。`)}
+          {choice("course", t`コースで構成`, t`選択したコースをすべて完歩すると達成になります（各コースはスタンプ対象の経由地をすべて獲得すると完了）。`)}
+          {choice("places", t`経由地で構成`, t`選択した経由地のスタンプをすべて獲得すると達成になります（経塚ラリーなど）。`)}
         </div>
-        <p className="text-base text-muted">{t`つくり方は、あとからラリーの画面で変えられます。`}</p>
+        <p className="text-base text-muted">{t`構成方法は作成後にラリー編集画面から変更できます。`}</p>
       </Section>
 
       <Section title={t`名前`}>
@@ -95,7 +95,7 @@ export function RallyCreate({
       </Section>
 
       <p className="text-base text-muted">{t`公開は、作ったあとのラリーの画面からできます。`}</p>
-      <AdminSaveBar dirty={dirty} canSave={nameJa.trim() !== ""} busy={busy} onSave={() => void save()} saveLabel={t`下書きとして作る`} />
+      <AdminSaveBar dirty={dirty} canSave={nameJa.trim() !== ""} busy={busy} onSave={() => void save()} saveLabel={t`下書きとして作成`} />
     </div>
   );
 }

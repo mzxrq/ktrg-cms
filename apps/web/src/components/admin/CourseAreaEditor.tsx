@@ -219,28 +219,28 @@ export function CourseAreaEditor({
   const button = "tap-target inline-flex items-center justify-center rounded-full border border-line bg-paper px-5 text-base font-bold hover:bg-surface";
   const controls = (
     <>
-      <p className="text-base text-muted">{t`訪れる人の、全体の地図に出る四角です。ふだんは、確かめた線のまわりに自動で決まります。ここで手で決めると、まだ公開していないコースも、「準備中」として地図に出ます。`}</p>
+      <p className="text-base text-muted">{t`利用者向けの全体マップに表示されるコース範囲の枠です。通常は確認済みのルート線から自動設定されますが、手動で設定すると未公開のコースも「準備中」として地図に表示できます。`}</p>
       {embedded ? null : failed ? (
         <p className="text-base text-muted">{t`地図を表示できませんでした。`}</p>
       ) : (
         <div ref={container} role="application" aria-label={t`コースの範囲の地図`} className="h-96 w-full overflow-hidden rounded-xl border border-line" />
       )}
       <p className="text-base font-bold" aria-live="polite">
-        {area ? t`いまは、手で決めた四角です。` : t`いまは、自動の四角です（点線）。`}
+        {area ? t`現在：手動設定の範囲` : t`現在：自動設定の範囲（点線）`}
       </p>
-      {area ? <p className="text-base text-muted">{t`四すみの四角をドラッグすると大きさが、まん中の丸をドラッグすると位置が変わります。`}</p> : null}
+      {area ? <p className="text-base text-muted">{t`四隅の四角をドラッグするとサイズを、中央の丸をドラッグすると位置を調整できます。`}</p> : null}
       <div className="flex flex-wrap gap-3">
         {!area ? (
           <button type="button" onClick={start} className={button}>
-            {t`手で決める`}
+            {t`手動で設定`}
           </button>
         ) : (
           <>
             <button type="button" onClick={start} className={button}>
-              {t`線と経由地から作りなおす`}
+              {t`ルート線と経由地から再計算`}
             </button>
             <button type="button" onClick={() => onChange(null)} className={button}>
-              {t`自動にもどす`}
+              {t`自動設定に戻す`}
             </button>
           </>
         )}
@@ -267,7 +267,7 @@ export function CourseAreaEditor({
       ) : null}
       {area ? (
         <details className="rounded-xl border border-line p-3">
-          <summary className="cursor-pointer text-base font-bold">{t`四すみの緯度・経度`}</summary>
+          <summary className="cursor-pointer text-base font-bold">{t`四隅の緯度・経度`}</summary>
           <div className={`mt-3 grid gap-3 ${embedded ? "" : "sm:grid-cols-2"}`}>
             {CORNERS.map((c) => {
               const [lng, lat] = cornerAt(area, c);

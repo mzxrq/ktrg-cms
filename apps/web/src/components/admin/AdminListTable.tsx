@@ -162,7 +162,7 @@ export function AdminListTable({
   async function removeRows(ids: string[]) {
     if (busy || ids.length === 0) return;
     const one = ids.length === 1 ? items.find((i) => i.id === ids[0]) : undefined;
-    const ask = one ? (config.deleteWarning ? pick(config.deleteWarning, locale) : t`「${name(one)}」を削除します。元に戻せません。よろしいですか？`) : config.history ? t`選んだ${ids.length}件をゴミ箱に移します。30日のあいだは元に戻せます。` : t`選んだ${ids.length}件を削除します。元に戻せません。よろしいですか？`;
+    const ask = one ? (config.deleteWarning ? pick(config.deleteWarning, locale) : t`「${name(one)}」を削除します。元に戻せません。よろしいですか？`) : config.history ? t`選択した${ids.length}件をゴミ箱に移動します。30日以内であれば復元できます。` : t`選択した${ids.length}件を削除します。元に戻せません。よろしいですか？`;
     if (!(await confirmDialog({ title: t`削除しますか？`, body: ask, yes: t`削除する` }))) return;
     setBusy(true);
     setError(null);
@@ -196,7 +196,7 @@ export function AdminListTable({
     setBusy(false);
     setTicked(new Set());
     if (done > 0) await goTo(page);
-    if (failure) setError(done > 0 ? t`${done}件を変えました。残りは変えられませんでした：${failure}` : failure);
+    if (failure) setError(done > 0 ? t`${done}件を変更しました。残りは変更できませんでした：${failure}` : failure);
   }
 
   const canDelete = config.ops.delete;
@@ -261,7 +261,7 @@ export function AdminListTable({
               setItems((all) => [item, ...all]);
               setTotal((n) => n + 1);
               setAdding(false);
-              showToast({ kind: "ok", text: t`加えました。` });
+              showToast({ kind: "ok", text: t`追加しました。` });
             }}
           />
         </section>
@@ -269,7 +269,7 @@ export function AdminListTable({
 
       <div role="search" className="flex flex-wrap items-end gap-3">
         <label className="flex min-w-60 flex-1 flex-col gap-1 text-base font-bold">
-          {t`さがす`}
+          {t`検索`}
           <input
             type="search"
             value={q}
@@ -278,7 +278,7 @@ export function AdminListTable({
               typed.current = true;
               setQ(e.target.value);
             }}
-            placeholder={t`名前やことばの一部を入力`}
+            placeholder={t`名称やキーワードを入力`}
             className="tap-target rounded-full border border-line bg-paper px-4 text-lg font-normal"
           />
         </label>
@@ -292,7 +292,7 @@ export function AdminListTable({
             }}
             className="tap-target rounded-full px-3 text-lg font-bold text-accent underline underline-offset-4"
           >
-            {t`条件をやめる`}
+            {t`条件をクリア`}
           </button>
         ) : null}
       </div>
@@ -302,7 +302,7 @@ export function AdminListTable({
         <details className="group md:hidden" open={pickedCount > 0 || undefined}>
           <summary className="tap-target flex w-fit cursor-pointer list-none items-center gap-2 text-base font-bold text-accent [&::-webkit-details-marker]:hidden">
             <span aria-hidden="true" className="inline-flex transition-transform group-open:rotate-90"><ChevronIcon size={18} /></span>
-            {t`絞りこみ`}
+            {t`絞り込み`}
             {pickedCount > 0 ? <span className="rounded-full bg-ink px-2 text-sm text-paper">{pickedCount}</span> : null}
           </summary>
           <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-surface p-3">
@@ -318,7 +318,7 @@ export function AdminListTable({
         <details className="group hidden md:block" open={otherPicked > 0 || undefined}>
           <summary className="tap-target flex w-fit cursor-pointer list-none items-center gap-2 text-base font-bold text-accent [&::-webkit-details-marker]:hidden">
             <span aria-hidden="true" className="inline-flex transition-transform group-open:rotate-90"><ChevronIcon size={18} /></span>
-            {t`ほかの絞りこみ`}
+            {t`その他の絞り込み`}
             {otherPicked > 0 ? <span className="rounded-full bg-ink px-2 text-sm text-paper">{otherPicked}</span> : null}
           </summary>
           <div className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">{otherFilters.map(filterSelect)}</div>
@@ -331,7 +331,7 @@ export function AdminListTable({
         </p>
         {canDelete && ticked.size > 0 ? (
           <button type="button" disabled={busy} onClick={() => void removeRows([...ticked])} className="tap-target rounded-full border-2 border-danger px-4 text-base font-bold text-danger disabled:opacity-50">
-            {t`選んだ${ticked.size}件を削除`}
+            {t`選択した${ticked.size}件を削除`}
           </button>
         ) : null}
         {canPublish && ticked.size > 0 ? (
@@ -340,7 +340,7 @@ export function AdminListTable({
               {t`公開する`}
             </button>
             <button type="button" disabled={busy} onClick={() => void publishRows([...ticked], false)} className="tap-target rounded-full border border-line px-4 text-base font-bold disabled:opacity-50">
-              {t`公開をやめる`}
+              {t`非公開にする`}
             </button>
           </>
         ) : null}
@@ -355,7 +355,7 @@ export function AdminListTable({
               {t`シート（CSV）から取り込む`}
             </button>
             <button type="button" aria-expanded={tool === "duplicates"} onClick={() => setTool(tool === "duplicates" ? null : "duplicates")} className={quiet}>
-              {t`重複している場所をさがす`}
+              {t`重複スポットを検索`}
             </button>
           </div>
         ) : null}
@@ -439,7 +439,7 @@ export function AdminListTable({
           </div>
           <div className="flex flex-wrap items-center gap-3 md:hidden">
             <label className="flex items-center gap-2 text-base font-bold">
-              <span className="shrink-0">{t`並べかえ`}</span>
+              <span className="shrink-0">{t`並べ替え`}</span>
               <select
                 value={sort ? `${sort.key}:${sort.dir}` : ""}
                 onChange={(e) => {
@@ -515,6 +515,6 @@ export function AdminListTable({
 
 /** The choices of a select or yes/no field, as buttons or options: its own words, a yes/no by the words the list uses. */
 function filterChoices(f: FieldUi, locale: string): { value: string; text: string }[] {
-  if (f.kind === "boolean") return [{ value: "true", text: f.inList?.yes ? pick(f.inList.yes, locale) : pick({ ja: "はい", en: "Yes" }, locale) }, { value: "false", text: f.inList?.no ? pick(f.inList.no, locale) : pick({ ja: "いいえ", en: "No" }, locale) }];
+  if (f.kind === "boolean") return [{ value: "true", text: f.inList?.yes ? pick(f.inList.yes, locale) : pick({ ja: "はい", en: "Yes", th: "ใช่" }, locale) }, { value: "false", text: f.inList?.no ? pick(f.inList.no, locale) : pick({ ja: "いいえ", en: "No", th: "ไม่ใช่" }, locale) }];
   return (f.options ?? []).map((o) => ({ value: o.value, text: pick(o.label, locale) }));
 }

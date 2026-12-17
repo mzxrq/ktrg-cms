@@ -59,15 +59,15 @@ export default async function StampsPage({ searchParams }: { searchParams: Promi
         {featured ? <FeaturedRally rally={featured} locale={i18n.locale} account={viewer.signedIn} routes={routes} /> : null}
       </div>
       {rallies.length === 0 ? (
-        <EmptyState title={<Trans>ラリーは、まだ準備中です。</Trans>}>
-          <Trans>公開できるようになったら、ここにスタンプのラリーが表示されます。</Trans>
+        <EmptyState title={<Trans>スタンプラリーは準備中です。</Trans>}>
+          <Trans>公開され次第、ここにスタンプラリーが表示されます。</Trans>
         </EmptyState>
       ) : null}
 
       {others.length > 0 ? (
         <section className="flex flex-col gap-3 px-4">
           <SectionBanner>
-            <Trans>ラリーの一覧</Trans>
+            <Trans>スタンプラリー一覧</Trans>
           </SectionBanner>
           <ul className="list-in grid gap-3 wide:grid-cols-2 wide:gap-4 2xl:grid-cols-3">
             {others.map((rally) => (

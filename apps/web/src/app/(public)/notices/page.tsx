@@ -31,8 +31,8 @@ export default async function NoticesPage() {
         </p>
       </div>
       {notices.length === 0 ? (
-        <EmptyState title={<Trans>今、お知らせはありません。</Trans>}>
-          <Trans>通行止めなどがあれば、ここに表示されます。</Trans>
+        <EmptyState title={<Trans>現在、お知らせはありません。</Trans>}>
+          <Trans>通行止めなどの情報がある場合は、ここに表示されます。</Trans>
         </EmptyState>
       ) : (
         <NoticeRows notices={notices} locale={i18n.locale} />

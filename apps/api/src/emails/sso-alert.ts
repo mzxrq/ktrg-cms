@@ -28,7 +28,7 @@ export function buildSsoAlertEmail(opts: { to: string; locale: EmailLocale; acti
       details: [{ label: "日時", value: when }],
       footnotes: [
         "ご自身の操作であれば、対応は不要です。",
-        "心当たりがない場合は、速やかにログインし、プロフィールの「ログインの方法」を確認のうえ、見覚えのないものを削除してください。",
+        "心当たりがない場合は、速やかにログインし、アカウント設定の「ログイン方法」を確認のうえ、見覚えのないものを削除してください。",
       ],
     });
   }
@@ -43,7 +43,7 @@ export function buildSsoAlertEmail(opts: { to: string; locale: EmailLocale; acti
     details: [{ label: "Date & time", value: when }],
     footnotes: [
       "If this was you, no action is needed.",
-      `If you didn't make this change, log in to ${SITE.name.en} right away, review “Ways to log in” on your Profile page, and remove any you don't recognize.`,
+      `If you didn't make this change, log in to ${SITE.name.en} right away, review "Login methods" in Account Settings, and remove any you don't recognize.`,
     ],
   });
 }

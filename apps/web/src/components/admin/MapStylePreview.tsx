@@ -83,14 +83,14 @@ export function MapStylePreview({ settings, entries = null }: { settings: MapSet
   }, [settings, terrain, entries]);
 
   return failed ? (
-    <p className="rounded-xl bg-surface p-4 text-lg">{t`この端末では地図の見本を表示できません。`}</p>
+    <p className="rounded-xl bg-surface p-4 text-lg">{t`この端末では地図のプレビューを表示できません。`}</p>
   ) : (
     <div className="flex flex-col gap-2">
       <label className="flex items-center gap-3 text-lg">
         <input type="checkbox" checked={terrain} onChange={(e) => setTerrain(e.target.checked)} className="size-6" />
         {t`「地形」ボタンを押した状態で見る`}
       </label>
-      <div ref={container} role="region" aria-label={t`地図の見本`} className="h-[26rem] w-full overflow-hidden rounded-2xl bg-surface lg:h-[calc(100dvh-12rem)] lg:min-h-[26rem]" />
+      <div ref={container} role="region" aria-label={t`地図プレビュー`} className="h-[26rem] w-full overflow-hidden rounded-2xl bg-surface lg:h-[calc(100dvh-12rem)] lg:min-h-[26rem]" />
     </div>
   );
 }

@@ -43,7 +43,7 @@ export function ProfileCard({ publicId, name, avatarUrl = null, origin, originPl
       <Avatar src={avatarUrl} name={name} size={readOnly ? 40 : 56} />
       <div className="min-w-0 flex-1">
         <p className={`break-words font-bold leading-snug ${readOnly ? "text-lg" : "text-xl"}`}>{name ?? t`お名前は未設定です`}</p>
-        <p className={`text-muted ${text}`}>{(originPlace && placeName(originPlace, i18n.locale)) || (origin ? originNames[origin] : t`どちらからかは未設定です`)}</p>
+        <p className={`text-muted ${text}`}>{(originPlace && placeName(originPlace, i18n.locale)) || (origin ? originNames[origin] : t`お住まいは未設定です`)}</p>
         {ageRange || gender ? (
           <p className={`text-muted ${text}`}>
             {ageRange ? ageNames[ageRange] : null}

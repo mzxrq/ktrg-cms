@@ -65,8 +65,8 @@ export function HomeSectionsForm({ initial, version: readVersion }: { initial: {
         <label className="tap-target mt-2 flex items-start gap-3 text-lg">
           <input type="checkbox" checked={s.pinnedJourney} onChange={(e) => { showToast(null); setS({ ...s, pinnedJourney: e.target.checked }); }} className="mt-1.5 size-6 accent-[var(--color-brand)]" />
           <span>
-            <span className="block font-bold">{t`はじめての方のホームを、前の見せ方（画面が止まって切り替わる）にする`}</span>
-            <span className="block text-base text-muted">{t`オフ（ふつう）では、ページと一緒にスクロールします。`}</span>
+            <span className="block font-bold">{t`初回訪問時のトップページをスライド形式（画面固定で切り替え）で表示する`}</span>
+            <span className="block text-base text-muted">{t`オフ（標準）の場合は通常のスクロール表示になります。`}</span>
           </span>
         </label>
       </details>

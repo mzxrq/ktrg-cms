@@ -29,9 +29,9 @@ export function HoursInput({ id, value, onChange, disabled }: { id: string; valu
             </div>
             {periods.map((p, i) => (
               <div key={i} className="flex flex-wrap items-center gap-2">
-                <input type="time" aria-label={t`${name} ${i + 1}つ目の開く時間`} value={p.open} disabled={disabled} onChange={(e) => set(setTime(h, day, i, "open", e.target.value))} aria-invalid={isBackward(p) || undefined} className={`${inputClass} max-w-40`} />
+                <input type="time" aria-label={t`${name}（${i + 1}枠目）の開店時間`} value={p.open} disabled={disabled} onChange={(e) => set(setTime(h, day, i, "open", e.target.value))} aria-invalid={isBackward(p) || undefined} className={`${inputClass} max-w-40`} />
                 <span className="text-lg">〜</span>
-                <input type="time" aria-label={t`${name} ${i + 1}つ目の閉まる時間`} value={p.close} disabled={disabled} onChange={(e) => set(setTime(h, day, i, "close", e.target.value))} aria-invalid={isBackward(p) || undefined} className={`${inputClass} max-w-40`} />
+                <input type="time" aria-label={t`${name}（${i + 1}枠目）の閉店時間`} value={p.close} disabled={disabled} onChange={(e) => set(setTime(h, day, i, "close", e.target.value))} aria-invalid={isBackward(p) || undefined} className={`${inputClass} max-w-40`} />
                 <button type="button" disabled={disabled} onClick={() => set(removePeriod(h, day, i))} className={button}>
                   {t`削除`}
                 </button>
@@ -48,7 +48,7 @@ export function HoursInput({ id, value, onChange, disabled }: { id: string; valu
               )}
               {day === 0 && !closed ? (
                 <button type="button" disabled={disabled} onClick={() => set(copyDay(h, 0, [1, 2, 3, 4]))} className={button}>
-                  {t`火〜金に同じ時間を入れる`}
+                  {t`月曜の時間を火〜金にコピー`}
                 </button>
               ) : null}
             </div>
@@ -57,7 +57,7 @@ export function HoursInput({ id, value, onChange, disabled }: { id: string; valu
       })}
       {hasBackward(h) ? (
         <p role="alert" className="text-base font-bold text-danger">
-          {t`閉まる時間が開く時間より前になっている行があります。日をまたぐ営業は、その日の分と次の日の分に分けて入れてください。`}
+          {t`閉店時間が開店時間より前になっている行があります。日をまたぐ営業時間は、当日分と翌日分に分けて入力してください。`}
         </p>
       ) : null}
       <div className="flex flex-col gap-1">

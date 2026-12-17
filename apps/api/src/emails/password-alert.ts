@@ -29,7 +29,7 @@ export function buildPasswordAlertEmail(opts: { to: string; locale: EmailLocale;
         "ご自身の操作であれば、対応は不要です。",
         undoUrl
           ? "心当たりがない場合は、上のボタンを押してください。パスワードを削除し、すべての端末からログアウトします。このリンクは7日間有効です。"
-          : "心当たりがない場合は、メールの認証コードでログインし、プロフィールの「ログインの方法」を確認してください。",
+          : "心当たりがない場合は、メールの認証コードでログインし、アカウント設定の「ログイン方法」を確認してください。",
       ],
     });
   }
@@ -55,7 +55,7 @@ export function buildPasswordAlertEmail(opts: { to: string; locale: EmailLocale;
       "If this was you, no action is needed.",
       undoUrl
         ? "If you didn't make this change, click the button above to remove the password and log out of all devices. This link is valid for 7 days."
-        : "If you didn't make this change, log in with an email verification code and review “Ways to log in” on your Profile page.",
+        : "If you didn't make this change, log in with an email verification code and review \"Login methods\" in Account Settings.",
     ],
   });
 }

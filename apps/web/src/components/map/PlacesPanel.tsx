@@ -57,7 +57,7 @@ export function useStatusNames(): Record<PlaceStatus, string> {
     closed: t`休業中`,
     seasonal: t`季節営業`,
     gone: t`閉店・撤去`,
-    unknown: t`状態は未確認`,
+    unknown: t`状況未確認`,
   };
 }
 
@@ -106,7 +106,7 @@ export function PlaceChips({
   const offered = placeGroups.filter((g) => (counts[g] ?? 0) > 0);
   if (offered.length === 0) return null;
   return (
-    <div role="group" aria-label={label ?? t`周辺の施設を地図に出す`} className={className ?? "flex flex-wrap gap-1.5"}>
+    <div role="group" aria-label={label ?? t`周辺の施設を地図に表示`} className={className ?? "flex flex-wrap gap-1.5"}>
       {offered.map((group) => {
         const on = active.has(group);
         return (
@@ -251,14 +251,14 @@ export function PlaceCard({
         </div>
       ) : null}
       {place.lastVerified ? (
-        <p className="text-base text-muted">{t`確認した日：${checkedOn}`}</p>
+        <p className="text-base text-muted">{t`確認日：${checkedOn}`}</p>
       ) : null}
       {place.verified ? null : (
         <p className="flex items-start gap-2 text-base text-muted">
           <span className="shrink-0 text-caution">
             <WarningIcon />
           </span>
-          {t`この場所の位置は仮のもので、まだ確認されていません。`}
+          {t`この場所の位置情報は未確認です（仮の位置を表示しています）。`}
         </p>
       )}
     </div>

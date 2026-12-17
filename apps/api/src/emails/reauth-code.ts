@@ -15,34 +15,34 @@ export function buildReauthEmail(opts: {
   if (locale === "ja") {
     return renderEmail(to, `${subjectPrefix(locale)}本人確認の番号`, {
       locale,
-      preheader: `本人確認の番号は ${code} です（${ttlMinutes}分間有効）`,
-      heading: "本人確認の番号",
+      preheader: `ご本人確認の認証コードは ${code} です（${ttlMinutes}分間有効）`,
+      heading: "ご本人確認の認証コード",
       intro: [
-        "重要な操作（アカウントの権限の変更など）を続けるには、ご本人の確認が必要です。",
-        "次の番号を入力してください。",
+        "重要な操作を続けるため、ご本人確認を行います。",
+        "次の認証コードを入力してください。",
       ],
       highlight: code,
       footnotes: [
-        `この番号は${ttlMinutes}分間有効で、1回だけ使えます。`,
-        "番号は誰にも教えないでください。スタッフが番号を尋ねることはありません。",
-        "心当たりがない場合は、番号を入力しないでください。ログインしたままの端末を誰かが使っている可能性があります。",
+        `このコードは${ttlMinutes}分間有効で、1回のみ使用できます。`,
+        "このコードは他の人に教えないでください。運営スタッフがこのコードを尋ねることはありません。",
+        "心当たりがない場合は、このコードを入力しないでください。ログイン中の端末を第三者が操作している可能性があります。",
       ],
     });
   }
 
   return renderEmail(to, `${subjectPrefix(locale)}Confirm it's you`, {
     locale,
-    preheader: `Your confirmation code is ${code} (valid for ${ttlMinutes} minutes)`,
-    heading: "Confirm it's you",
+    preheader: `Your verification code is ${code} (valid for ${ttlMinutes} minutes)`,
+    heading: "Verify your identity",
     intro: [
-      "You are about to make an important change, such as changing an account's role.",
-      "Enter this code to confirm it's you.",
+      "For your security, please verify your identity to complete this action.",
+      "Enter this verification code to continue.",
     ],
     highlight: code,
     footnotes: [
-      `The code is valid for ${ttlMinutes} minutes and can be used once.`,
+      `This code is valid for ${ttlMinutes} minutes and can only be used once.`,
       "Never share this code. Our staff will never ask you for it.",
-      "If this was not you, do not enter the code: someone may be using a device where you are still signed in.",
+      "If you didn't request this, do not enter the code—someone may have access to a device where you are still logged in.",
     ],
   });
 }

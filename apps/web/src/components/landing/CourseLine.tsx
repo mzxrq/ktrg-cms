@@ -71,7 +71,7 @@ export function CourseLine({ routes, locale }: { routes: RouteSummary[]; locale:
         })}
       </ol>
       <Link href="/routes" className={buttonStyle("secondary", "lg", "flex w-full @[34rem]:w-fit")}>
-        <Trans>全{TOTAL_ROUTES}区間を見る</Trans>
+        <Trans>全{TOTAL_ROUTES}コースを見る</Trans>
       </Link>
     </div>
   );

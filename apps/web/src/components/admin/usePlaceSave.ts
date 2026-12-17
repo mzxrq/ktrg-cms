@@ -42,7 +42,7 @@ export function usePlaceSave() {
       }
     }
     const toast: Toast = failure
-      ? { kind: "error", text: wasPublished ? `${failure} ${t`この経由地は公開をやめました。`}` : failure }
+      ? { kind: "error", text: wasPublished ? `${failure} ${t`この経由地を非公開にしました。`}` : failure }
       : { kind: "ok", text: wasPublished ? t`保存しました。この経由地は下書きに戻っています。もう一度「公開する」を押してください。` : t`この経由地を保存しました。` };
     return { current, failed: failure !== null, toast };
   }
@@ -51,7 +51,7 @@ export function usePlaceSave() {
   async function publishPlace(id: string, key: string, publish: boolean): Promise<{ next: PlaceDraft | null; toast: Toast }> {
     const res = await outcome(publish ? api.admin.spots({ id }).publish.post() : api.admin.spots({ id }).unpublish.post());
     if (!res.ok) return { next: null, toast: { kind: "error", text: messages[res.key] } };
-    return { next: { ...placeFromServer(res.data.spot), key }, toast: { kind: "ok", text: publish ? t`公開しました。` : t`公開をやめました。` } };
+    return { next: { ...placeFromServer(res.data.spot), key }, toast: { kind: "ok", text: publish ? t`公開しました。` : t`非公開にしました。` } };
   }
 
   return { savePlace, publishPlace };

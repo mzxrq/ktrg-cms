@@ -18,7 +18,7 @@ export async function DashboardTile({ title, total, goal, added, addedLabel, dai
       <p className="text-4xl font-bold tabular-nums">{total.toLocaleString()}</p>
       {goal !== null && pct !== null ? (
         <div className="flex flex-col gap-1">
-          <div role="progressbar" aria-label={i18n._(msg`目標までの進み具合`)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, pct)} className="h-3 rounded-full bg-paper">
+          <div role="progressbar" aria-label={i18n._(msg`目標の達成状況`)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, pct)} className="h-3 rounded-full bg-paper">
             <div className="h-3 rounded-full bg-brand" style={{ width: `${Math.min(100, pct)}%` }} />
           </div>
           <p className="text-base">

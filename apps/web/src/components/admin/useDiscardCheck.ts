@@ -17,7 +17,7 @@ export function useDiscardCheck() {
   }, []);
   const okToClose = useCallback(async () => {
     if (!dirty.current) return true;
-    const yes = await confirmDialog({ title: t`変更を捨てますか？`, body: t`保存していない変更は消えます。`, yes: t`捨てる`, no: t`編集をつづける` });
+    const yes = await confirmDialog({ title: t`変更を破棄しますか？`, body: t`未保存の変更は破棄されます。`, yes: t`破棄する`, no: t`編集を続ける` });
     if (yes) dirty.current = false;
     return yes;
   }, [t]);

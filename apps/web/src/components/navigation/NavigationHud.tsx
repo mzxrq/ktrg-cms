@@ -253,7 +253,7 @@ export function NavigationToast() {
       : snap.problem === "unsupported"
         ? t`この端末・ブラウザは位置情報に対応していません。`
         : snap.problem === "unavailable" || snap.problem === "timeout"
-          ? t`現在地を取得できません。空の明けた場所でしばらくお待ちください。`
+          ? t`現在地を取得できません。空の開けた場所でしばらくお待ちください。`
           : null;
 
   // Off the course line: say so once (the block appears when the visitor leaves it), with the way back.
@@ -311,7 +311,7 @@ export function NavigationToast() {
   } else if (problem && snap.position === null) {
     main = <p className="text-base font-bold leading-snug">{problem}</p>;
   } else if (snap.position === null) {
-    main = <p className="text-base">{st.ignoredFixes > 0 ? t`GPSの精度が低い状態です。空の明けた場所に移動してからもう一度お試しください。` : t`現在地を取得中…`}</p>;
+    main = <p className="text-base">{st.ignoredFixes > 0 ? t`GPSの精度が低い状態です。空の開けた場所へ移動してからもう一度お試しください。` : t`現在地を取得中…`}</p>;
   } else if (!st.targetId || !target) {
     main = <p className="text-base font-bold leading-snug">{t`このコースのスタンプはすべて獲得済みです。`}</p>;
   } else {

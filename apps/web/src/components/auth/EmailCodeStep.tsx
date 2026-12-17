@@ -53,10 +53,10 @@ export function EmailCodeStep({
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
-      <p className="text-lg">{t`${email} に、6桁の番号を送りました。`}</p>
-      <p className="text-lg">{t`メールを開いて番号を見たら、この画面にもどって入力してください。届かないときは、迷惑メールのフォルダも見てください。`}</p>
+      <p className="text-lg">{t`${email} に6桁の認証コードを送信しました。`}</p>
+      <p className="text-lg">{t`メールに届いた認証コードを確認し、この画面に入力してください。届かない場合は迷惑メールフォルダもご確認ください。`}</p>
       <label className="flex flex-col gap-2 text-lg font-bold">
-        {t`確認番号`}
+        {t`認証コード`}
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -71,7 +71,7 @@ export function EmailCodeStep({
       <AuthError code={error} />
       {resent ? (
         <p role="status" className="text-lg">
-          {t`もう一度送りました。届かないときは、1分ほど待ってからお試しください。`}
+          {t`認証コードを再送しました。届かない場合は1分ほど待ってからお試しください。`}
         </p>
       ) : null}
       <div className="flex flex-col gap-3">
@@ -79,10 +79,10 @@ export function EmailCodeStep({
           {submitLabel}
         </button>
         <button type="button" onClick={resend} disabled={busy} className={secondaryButton}>
-          {t`番号をもう一度送る`}
+          {t`認証コードを再送する`}
         </button>
         <button type="button" onClick={onBack} className={`${secondaryButton} border-line`}>
-          {t`メールアドレスを直す`}
+          {t`メールアドレスを変更する`}
         </button>
       </div>
     </form>

@@ -82,7 +82,7 @@ export function BannerOrder({ initial, meta, locale }: { initial: BannerItem[]; 
     router.refresh();
   }
 
-  if (items.length === 0) return <p className="rounded-2xl bg-surface p-6 text-lg">{t`バナーがまだありません。「新しいバナー」から作ってください。`}</p>;
+  if (items.length === 0) return <p className="rounded-2xl bg-surface p-6 text-lg">{t`バナーがまだ登録されていません。「新しいバナー」から作成してください。`}</p>;
   return (
     <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line">
       {items.map((b, i) => {

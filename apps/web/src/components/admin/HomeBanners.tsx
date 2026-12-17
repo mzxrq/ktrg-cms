@@ -43,7 +43,7 @@ export function HomeBanners({ meta, items, locale }: { meta: ListMeta; items: Ba
             onDirtyChange={onDirtyChange}
             onCreated={() => {
               setAdding(false);
-              showToast({ kind: "ok", text: t`バナーを加えました。` });
+              showToast({ kind: "ok", text: t`バナーを追加しました。` });
               router.refresh();
             }}
           />

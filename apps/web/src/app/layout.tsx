@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // (the context keeps it a separate message from the plain name above).
   const home = i18n._(msg({ message: "葛城修験", context: "tab title" }));
   // What search results and link previews show. No numbers here: counts live in the content, not in code.
-  const description = i18n._(msg`大阪・和歌山・奈良にまたがる、葛城修験の山の古道を歩くための道案内とスタンプラリーです。`);
+  const description = i18n._(msg`大阪・和歌山・奈良にまたがる日本遺産「葛城修験」のコース案内・スタンプラリーアプリです。`);
   return {
     title: { default: home, template: `%s | ${site}` },
     description,

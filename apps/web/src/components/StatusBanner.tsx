@@ -74,7 +74,7 @@ export function StatusBanner({
           <StatusWord status="info" />
         </p>
         <p className="mt-2 text-lg font-bold">
-          <Trans>この場所にスタンプ対象外です。</Trans>
+          <Trans>この場所はスタンプ対象外です。</Trans>
         </p>
         {details}
       </section>

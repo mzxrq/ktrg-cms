@@ -27,7 +27,7 @@ export default async function AdminCommentsPage() {
         <CommentInbox initial={commentPageOf(body)} locale={i18n.locale} />
       ) : (
         <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>コメントを読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>コメントを読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       )}
     </div>

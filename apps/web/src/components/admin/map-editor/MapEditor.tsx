@@ -967,7 +967,7 @@ export function MapEditor(props: MapEditorProps) {
               ? t`新しい点は選択中の点（${chosenNo}番）の次に追加されます。もう一度クリックすると選択を解除できます。`
               : t`地図をクリックして点を追加します。ドラッグで移動、ダブルクリックで曲線と角を切り替えられます。`
         : selectedSide && activePair
-          ? t`寄り道を選択中です。サブコースのルート（${legName}）は、一覧の「サブコースの線を描く」または「線を描く」ツールで描画できます。`
+          ? t`寄り道を選択中です。サブコースのルート（${legName}）は、一覧の「サブコースを描画」または「線を描く」ツールで描画できます。`
         : activePair
           ? t`「${legName}」を選択中です。点をドラッグしてルートを調整できます。地図の空白部分をクリックすると選択を解除できます。`
           : hasLine
@@ -1129,7 +1129,7 @@ export function MapEditor(props: MapEditorProps) {
               {activePair && mode === "guide" ? (
                 <>
                   <span className="px-1 text-sm tabular-nums">{t`ガイド点 ${guideCount}`}</span>
-                  <button type="button" disabled={working || guideCount === 0} onClick={() => void routeThroughGuides(activeLeg?.via ?? [])} className={`${iconBtn} bg-ink text-paper hover:bg-ink`} title={t`現在のガイド点を通るルートを検索します）`}>
+                  <button type="button" disabled={working || guideCount === 0} onClick={() => void routeThroughGuides(activeLeg?.via ?? [])} className={`${iconBtn} bg-ink text-paper hover:bg-ink`} title={t`現在のガイド点を通るルートを検索します`}>
                     {working ? t`検索中…` : t`ルートを検索`}
                   </button>
                   <button type="button" disabled={working || guideCount === 0} onClick={() => changeGuides([])} className={`${iconBtn} text-danger`} title={t`ガイド点をすべて削除します（ルート線は維持されます）`}>
