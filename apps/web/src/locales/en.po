@@ -909,7 +909,7 @@ msgstr "Extract only elevation data from the GPX file and apply it to the curren
 
 #: src/components/admin/map-editor/MapEditor.tsx:771
 msgid "GPXファイルにルート線（トラック）はありませんでした。名称付きの地点のみ見つかりました。"
-msgstr "No track (route line) was found in this GPX file—only named waypoints."
+msgstr "No track (course line) was found in this GPX file—only named waypoints."
 
 #: src/components/admin/map-editor/MapEditor.tsx:1209
 msgid "GPXファイルをここにドロップして読み込み"
@@ -929,11 +929,11 @@ msgstr "GPX imported. Place at least 2 waypoints to split it into legs."
 
 #: src/components/admin/map-editor/MapEditor.tsx:781
 msgid "GPXファイルを読み込めませんでした。トラック（ルート線）が含まれるファイルを選択してください。"
-msgstr "Could not read GPX file. Choose a file containing a track (route line)."
+msgstr "Could not read GPX file. Choose a file containing a track (course line)."
 
 #: src/components/admin/map-editor/MapEditor.tsx:759
 msgid "GPXファイルを読み込めませんでした。トラック（ルート線）または名称付きの地点が含まれるファイルを選択してください。"
-msgstr "Could not read GPX file. Choose a file containing a track (route line) or named waypoints."
+msgstr "Could not read GPX file. Choose a file containing a track (course line) or named waypoints."
 
 #: src/components/admin/map-editor/MapEditor.tsx:987
 msgid "GPXを読み込む"
@@ -1396,11 +1396,11 @@ msgstr "You can place up to {MAX_GUIDE_POINTS} guide points per leg."
 
 #: src/components/admin/map-editor/MapEditor.tsx:335
 msgid "ガイド点をすべて削除しました。ルート線はそのままです。"
-msgstr "All guide points removed. The route line is unchanged."
+msgstr "All guide points removed. The course line is unchanged."
 
 #: src/components/admin/map-editor/MapEditor.tsx:1135
 msgid "ガイド点をすべて削除します（ルート線は維持されます）"
-msgstr "Remove all guide points (keeps the route line)"
+msgstr "Remove all guide points (keeps the course line)"
 
 #: src/components/admin/map-editor/MapEditor.tsx:335
 msgid "ガイド点を変更しました。「ルートを検索」を押すと、これらの点を通るルートを検索します（押したときのみ1回検索）。"
@@ -1805,7 +1805,7 @@ msgstr "in the last {days} days"
 
 #: src/components/admin/map-editor/MapEditor.tsx:783
 msgid "このGPXファイルには標高データ付きのトラックがないか、現在のルート線とほとんど一致していません。"
-msgstr "This GPX file has no track with elevation data, or it does not match the current route line."
+msgstr "This GPX file has no track with elevation data, or it does not match the current course line."
 
 #: src/app/(public)/settings/devices/page.tsx:31
 msgid "このアカウントでログインしている端末の一覧です。見覚えのない端末や紛失した端末はログアウトできます。"
@@ -4046,15 +4046,15 @@ msgstr "Course line"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1364
 msgid "ルート線がまだありません。"
-msgstr "No route line yet."
+msgstr "No course line yet."
 
 #: src/components/admin/RouteEditor.tsx:208
 msgid "ルート線から自動計算されます（ここでは編集できません）。"
-msgstr "Calculated automatically from the route line (read-only here)."
+msgstr "Calculated automatically from the course line (read-only here)."
 
 #: src/components/useErrorMessages.ts:50
 msgid "ルート線が不正です。日本国内に2点以上で描画してください。"
-msgstr "Invalid route line. Please draw a line with at least 2 points within Japan."
+msgstr "Invalid course line. Please draw a line with at least 2 points within Japan."
 
 #: src/components/admin/CourseAreaEditor.tsx:240
 msgid "ルート線と経由地から再計算"
@@ -4062,19 +4062,19 @@ msgstr "Recalculate from course and waypoints"
 
 #: src/components/admin/map-editor/MapEditor.tsx:974
 msgid "ルート線をクリックすると区間を選択できます。ピンをドラッグすると経由地を移動できます。"
-msgstr "Click the route line to select a leg, or drag pins to move waypoints."
+msgstr "Click the course line to select a leg, or drag pins to move waypoints."
 
 #: src/components/admin/RouteEditor.tsx:211
 msgid "ルート線を引くと標高から自動で入力されます。"
-msgstr "Filled automatically from elevation once a route line is drawn."
+msgstr "Filled automatically from elevation once a course line is drawn."
 
 #: src/components/admin/RouteEditor.tsx:208
 msgid "ルート線を引くと自動で入力されます。"
-msgstr "Filled automatically once a route line is drawn."
+msgstr "Filled automatically once a course line is drawn."
 
 #: src/app/(admin)/admin/attention/page.tsx:59
 msgid "ルート線未登録"
-msgstr "No route line"
+msgstr "No course line"
 
 #: src/app/(admin)/admin/attention/page.tsx:58
 #: src/components/admin/one-map/OneMap.tsx:363
@@ -5304,7 +5304,7 @@ msgstr "Divergence"
 
 #: src/components/admin/map-editor/PlaceList.tsx:184
 msgid "分岐点からこの寄り道までのルート線を描画します（本線は維持されます）"
-msgstr "Draw a route line from the branch point to this side trip (the main route stays unchanged)."
+msgstr "Draw a course line from the branch point to this side trip (the main route stays unchanged)."
 
 #: src/components/admin/PhotoFocusPicker.tsx:49
 msgid "切り取られたときの見え方"
@@ -6054,7 +6054,7 @@ msgstr "Map & line"
 
 #: src/components/admin/WaypointTypeFields.tsx:97
 msgid "地図には表示されますが、番号やルート線は付かず、総距離・歩行時間にも含まれません。下の表示ラベルが「寄り道」の代わりに表示されます。"
-msgstr "Shown on the map without a number or route line, and excluded from total distance and walking time. The display label below is shown to visitors instead of \"Side trip\"."
+msgstr "Shown on the map without a number or course line, and excluded from total distance and walking time. The display label below is shown to visitors instead of \"Side trip\"."
 
 #: src/components/SampleNotice.tsx:58
 msgid "地図のコースと場所は仮のものです。実際の公開情報ではありません。"
@@ -6727,7 +6727,7 @@ msgstr "Set manually"
 
 #: src/components/admin/RouteEditor.tsx:208
 msgid "手動入力（空にするとルート線から自動計算）"
-msgstr "Manual override (clear to auto-calculate from the route line)"
+msgstr "Manual override (clear to auto-calculate from the course line)"
 
 #: src/components/admin/RouteEditor.tsx:211
 msgid "手動入力（空にすると標高から自動計算）"
