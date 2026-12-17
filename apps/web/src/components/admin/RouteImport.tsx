@@ -74,25 +74,25 @@ export function RouteImport({ routes, onImported }: { routes: AdminRoute[]; onIm
   const files = useMemo(() => new Map(photos.map((f) => [f.name.toLowerCase(), f])), [photos]);
   const where = (p: { sheet: "route" | "place"; line: number }) => (p.sheet === "route" ? t`「コース」シート ${p.line} 行目` : t`「経由地」シート ${p.line} 行目`);
   const problemText: Record<ProblemKind, string> = {
-    whole: t`整数で書いてください`,
-    number: t`数字で書いてください`,
-    prefecture: t`大阪府・和歌山県・奈良県のどれかで書いてください`,
-    kind: t`「書き方」シートにある種類の名前で書いてください`,
-    yesno: t`「はい」か「いいえ」で書いてください`,
-    range: t`範囲をこえています`,
-    pair: t`緯度と経度は、両方書いてください`,
-    duplicate: t`同じ番号の行が、前にもあります`,
-    missing: t`書いてありません`,
+    whole: t`整数で入力してください`,
+    number: t`数値で入力してください`,
+    prefecture: t`大阪府・和歌山県・奈良県のいずれかを入力してください`,
+    kind: t`「書き方」シートに記載されている種類名を入力してください`,
+    yesno: t`「はい」または「いいえ」を入力してください`,
+    range: t`範囲を超えています`,
+    pair: t`緯度と経度は両方入力してください`,
+    duplicate: t`同じ番号の行が重複しています`,
+    missing: t`未入力です`,
   };
   const skipText = (r: NonNullable<ReportItem["reason"]>) =>
     r === "name_required"
-      ? t`新しく作るには、名前（日本語）が必要です`
+      ? t`新規作成には名称（日本語）が必要です`
       : r === "route_gap"
-        ? t`前の番号のコースがまだないので、作れません`
+        ? t`前の番号のコースが存在しないため作成できません`
         : r === "route_missing"
-          ? t`このコースがまだありません`
+          ? t`対象のコースが存在しません`
           : r === "place_gap"
-            ? t`前の番号の経由地がまだないので、作れません`
+            ? t`前の番号の経由地が存在しないため作成できません`
             : messages[r];
 
   async function download() {
@@ -152,10 +152,10 @@ export function RouteImport({ routes, onImported }: { routes: AdminRoute[]; onIm
       {open ? (
         <section aria-label={t`ファイルから取り込む`} className="flex basis-full flex-col gap-4 rounded-2xl bg-surface p-5">
           <p className="text-lg">
-            {t`ひな形（.xlsx）に書いて、ここで選びます。空のセルは「今のまま」です。取り込んだだけでは、公開されません。`}
+            {t`ひな形（.xlsx）に入力して選択してください。空欄のセルは現在の値が維持されます（取り込み時点では公開されません）。`}
           </p>
           <label className="flex flex-col gap-1 text-base font-bold">
-            {t`書いたファイル（.xlsx）`}
+            {t`入力済みのファイル（.xlsx）`}
             <input
               type="file"
               accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -190,17 +190,17 @@ export function RouteImport({ routes, onImported }: { routes: AdminRoute[]; onIm
           {preview ? (
             <div className="flex flex-col gap-3" aria-live="polite">
               <p className="text-lg font-bold">
-                {t`コース ${preview.routes.length} 行（今あるものを更新 ${updating}、新しく作る ${creating}）、経由地 ${preview.places.length} 行`}
+                {t`コース ${preview.routes.length}行（既存を更新：${updating}、新規作成：${creating}）、経由地 ${preview.places.length}行`}
               </p>
               {preview.photoNames.length > 0 ? (
-                <p className="text-base">{t`写真 ${preview.photoNames.length - missingPhotos.length} / ${preview.photoNames.length} 枚が、選んだファイルの中にありました。`}</p>
+                <p className="text-base">{t`写真 ${preview.photoNames.length - missingPhotos.length} / ${preview.photoNames.length}枚が選択したファイル内に見つかりました。`}</p>
               ) : null}
               {missingPhotos.length > 0 ? (
-                <p className="text-base text-danger">{t`見つからない写真（その写真だけ入りません）：${missingPhotos.join("、")}`}</p>
+                <p className="text-base text-danger">{t`見つからない写真（該当写真のみスキップされます）：${missingPhotos.join("、")}`}</p>
               ) : null}
               {preview.problems.length > 0 ? (
                 <div>
-                  <p className="text-base font-bold text-danger">{t`次の行は、まちがいがあるので取り込みません：`}</p>
+                  <p className="text-base font-bold text-danger">{t`次の行はエラーがあるため取り込まれません：`}</p>
                   <ul className="list-disc pl-6 text-base">
                     {preview.problems.map((p, i) => (
                       <li key={i}>
@@ -212,7 +212,7 @@ export function RouteImport({ routes, onImported }: { routes: AdminRoute[]; onIm
               ) : null}
               {tooMany ? (
                 <p role="alert" className="text-lg font-bold text-danger">
-                  {t`一度に取り込める数をこえています（${writes} 回の保存が必要で、上限は ${IMPORT_WRITE_LIMIT} 回です）。ファイルを分けて、時間をおいて取り込んでください。`}
+                  {t`一度に取り込める上限を超えています（${writes}回の保存が必要ですが、上限は${IMPORT_WRITE_LIMIT}回です）。ファイルを分割し、時間をおいて取り込んでください。`}
                 </p>
               ) : null}
               <button
@@ -247,13 +247,13 @@ export function RouteImport({ routes, onImported }: { routes: AdminRoute[]; onIm
                     ) : null,
                     r.photo ? (
                       <li key={`p${i}`}>
-                        {where(r)}：{t`写真「${r.photo.name}」は入りませんでした（${r.photo.reason === "photo_missing" ? t`選んだファイルの中にありません` : messages[r.photo.reason]}）`}
+                        {where(r)}：{t`写真「${r.photo.name}」を取り込めませんでした（${r.photo.reason === "photo_missing" ? t`選択したファイル内にありません` : messages[r.photo.reason]}）`}
                       </li>
                     ) : null,
                   ])}
                 </ul>
               ) : null}
-              <p className="text-base">{t`位置を取り込んだ経由地は「位置を確認していない」状態です。出どころを調べて、編集画面で確認してください。`}</p>
+              <p className="text-base">{t`位置情報を取り込んだ経由地は「位置未確認」の状態になります。出典を確認のうえ、編集画面でチェックを入れてください。`}</p>
             </div>
           ) : null}
         </section>

@@ -165,9 +165,9 @@ export function StampHere({
           <div className="flex items-center gap-4 px-4">
             <StampFace state="stamped" number={1} image={stampImage} rough className="stamp-land h-16 w-16 shrink-0" />
             <div>
-              <p className="text-xl font-bold leading-snug">{phase.already ? t`このスタンプは獲得済みです。` : t`スタンプを押しました！`}</p>
+              <p className="text-xl font-bold leading-snug">{phase.already ? t`このスタンプは獲得済みです。` : t`スタンプを獲得しました！`}</p>
               {/* A hidden bonus: the map only shows the 遥拝 waypoint, so reaching the place itself earns a cheer (2026-12-03, user). */}
-              {phase.atPlace && !phase.already ? <p className="text-lg leading-snug">{t`すごい！勇敢な行者ですね！`}</p> : null}
+              {phase.atPlace && !phase.already ? <p className="text-lg leading-snug">{t`スタンプ帳に記録しました。道中お気をつけてお進みください。`}</p> : null}
             </div>
           </div>
           <AlsoSeals also={phase.also} startMs={phase.already ? 0 : PRESS_HOLD_MS} />
@@ -206,7 +206,7 @@ export function StampHere({
           }}
         />
       ) : phase.name === "sending" ? (
-        <LoadingOverlay label={t`スタンプを押しています…`} />
+        <LoadingOverlay label={t`スタンプを取得中…`} />
       ) : null}
       {phase.name === "problem" ? (
         <div role="alert" className="flex flex-col gap-1 rounded-lg border-2 border-caution bg-paper px-4 py-3 text-lg leading-7 shadow-lg">
@@ -241,7 +241,7 @@ export function StampHere({
             {phase.name === "locating"
               ? t`現在地を確認中…`
               : phase.name === "sending"
-                ? t`スタンプを押しています…`
+                ? t`スタンプを取得中…`
                 : phase.name === "problem"
                   ? t`もう一度試す`
                   : t`スタンプを押す`}

@@ -97,7 +97,7 @@ export function SpotSheet({
       {/* A waypoint other places are stamped at (遥拝, or a closed place's 閉鎖時のスタンプ地点): one press gives those too. */}
       {stampable && spot.stampedHere?.length ? (
         <p className="mx-4 -mt-4 text-lg">
-          <Trans>他の獲得できるスタンプ：{spot.stampedHere.map((p) => (locale === "ja" ? p.nameJa : (p.nameEn ?? p.nameJa))).join(locale === "ja" ? "、" : ", ")}</Trans>
+          <Trans>この地点で獲得できる他のスタンプ：{spot.stampedHere.map((p) => (locale === "ja" ? p.nameJa : (p.nameEn ?? p.nameJa))).join(locale === "ja" ? "、" : ", ")}</Trans>
         </p>
       ) : null}
 

@@ -61,16 +61,16 @@ export function ReauthSteps({ onDone, onCancel }: { onDone: () => void; onCancel
   return (
     <>
       <h2 id="reauth-title" className="text-2xl font-bold">
-        {t`本人かどうか、確認します`}
+        {t`ご本人確認`}
       </h2>
-      <p className="mt-3 text-lg leading-8">{t`大切な操作なので、もう一度、確認します。`}</p>
+      <p className="mt-3 text-lg leading-8">{t`セキュリティ保護のため、もう一度ご本人確認を行います。`}</p>
 
       {step === "choose" ? (
         <div className="mt-5 flex flex-col gap-3">
           <AuthError code={error} />
           {supported ? (
             <button type="button" disabled={busy} onClick={() => void run(reauthWithPasskey, onDone)} className={primaryButton}>
-              {t`顔・指紋・ロック番号で確認`}
+              {t`パスキー（顔・指紋・画面ロック）で確認`}
             </button>
           ) : null}
           {linked.map((p) => {
@@ -94,7 +94,7 @@ export function ReauthSteps({ onDone, onCancel }: { onDone: () => void; onCancel
               onClick={() => void run(requestReauthCode, () => setStep("code"))}
               className={supported ? secondaryButton : primaryButton}
             >
-              {t`メールの番号で確認`}
+              {t`メールの認証コードで確認`}
             </button>
           ) : null}
           <button type="button" disabled={busy} onClick={onCancel} className={`${secondaryButton} border-line`}>
@@ -103,7 +103,7 @@ export function ReauthSteps({ onDone, onCancel }: { onDone: () => void; onCancel
         </div>
       ) : (
         <form onSubmit={submitCode} className="mt-5 flex flex-col gap-4" noValidate>
-          <p className="text-lg">{t`メールに、6桁の番号を送りました。`}</p>
+          <p className="text-lg">{t`メールに6桁の認証コードを送信しました。`}</p>
           <input
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -112,7 +112,7 @@ export function ReauthSteps({ onDone, onCancel }: { onDone: () => void; onCancel
             autoFocus
             maxLength={6}
             placeholder="123456"
-            aria-label={t`確認番号`}
+            aria-label={t`認証コード`}
             className={`${inputClass} text-center text-3xl tracking-[0.3em]`}
           />
           <AuthError code={error} />

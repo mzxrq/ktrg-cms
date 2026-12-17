@@ -52,7 +52,7 @@ export function PhotoListEditor({ stored, onChange, name, lat, lng, intro }: { s
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-base text-muted">{intro ?? t`先頭の写真が、この経由地のメイン写真です。ほかの写真は、この経由地のページに順に並びます。他の人が撮った写真は、撮った人と使用条件を、「出どころ」に書いてください。`}</p>
+      <p className="text-base text-muted">{intro ?? t`先頭の写真がこの経由地のメイン写真になり、以降の写真は詳細ページに順に表示されます。第三者が撮影した写真は、撮影者名とライセンスを「出典・クレジット」に記載してください。`}</p>
 
       {photos.length > 0 ? (
         <ol className="flex flex-col gap-3">
@@ -73,10 +73,10 @@ export function PhotoListEditor({ stored, onChange, name, lat, lng, intro }: { s
                 </label>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <TextInput id={`${groupName}-name-${i}`} value={p.nameJa ?? ""} onChange={(v) => set(patchPhoto(photos, i, { nameJa: v }))} maxLength={200} placeholder={t`例：本殿`} />
-                  <TextInput id={`${groupName}-name-en-${i}`} lang="en" value={p.nameEn ?? ""} onChange={(v) => set(patchPhoto(photos, i, { nameEn: v }))} maxLength={200} placeholder={t`英語（なくてもよい）`} ariaLabel={t`名前（英語）`} />
+                  <TextInput id={`${groupName}-name-en-${i}`} lang="en" value={p.nameEn ?? ""} onChange={(v) => set(patchPhoto(photos, i, { nameEn: v }))} maxLength={200} placeholder={t`英語（任意）`} ariaLabel={t`名前（英語）`} />
                 </div>
                 <label htmlFor={`${groupName}-credit-${i}`} className="text-base text-muted">
-                  {t`出どころ（撮った人、使用条件）`}
+                  {t`出典・クレジット（撮影者・ライセンス）`}
                 </label>
                 <CreditInput id={`${groupName}-credit-${i}`} value={p.credit ?? ""} onChange={(v) => set(patchPhoto(photos, i, { credit: v }))} placeholder={t`例：山田太郎, CC BY-SA 4.0`} />
                 <div className="flex flex-wrap items-center gap-2">
@@ -99,7 +99,7 @@ export function PhotoListEditor({ stored, onChange, name, lat, lng, intro }: { s
           ))}
         </ol>
       ) : (
-        <p className="text-base">{t`写真は、まだありません。`}</p>
+        <p className="text-base">{t`写真はまだありません。`}</p>
       )}
 
       <div className="flex flex-wrap items-center gap-2">

@@ -39,7 +39,7 @@ export function AdminHistory({ meta, locale, itemId, onRestored }: { meta: ListM
 
   async function restore(k: Kept) {
     const name = itemName(meta, k.item, locale);
-    if (!(await confirmDialog({ title: t`元に戻しますか？`, body: itemId ? t`${formatDayTime(locale, k.createdAt)}の内容に戻します。いまの内容は履歴に残ります。` : t`「${name}」を元に戻します。`, yes: t`元に戻す` }))) return;
+    if (!(await confirmDialog({ title: t`元に戻しますか？`, body: itemId ? t`${formatDayTime(locale, k.createdAt)}時点の内容に戻しますか？現在の内容も履歴に残ります。` : t`「${name}」を元に戻します。`, yes: t`元に戻す` }))) return;
     setBusy(true);
     // The row's current save time, read now, so the restore is checked against the latest save.
     const now = itemId ? await listRequest<{ item: ListItem }>("GET", `${meta.key}/${itemId}`) : null;
@@ -62,8 +62,8 @@ export function AdminHistory({ meta, locale, itemId, onRestored }: { meta: ListM
   }
 
   if (rows === null) return <p className="text-base text-muted">{t`読み込み中…`}</p>;
-  if (failed) return <p role="alert" className="text-base font-bold text-danger">{t`読み込めませんでした。しばらくしてから、開き直してください。`}</p>;
-  if (rows.length === 0) return <p className="text-base text-muted">{itemId ? t`まだ変更の履歴はありません。` : t`ゴミ箱は空です。`}</p>;
+  if (failed) return <p role="alert" className="text-base font-bold text-danger">{t`読み込めませんでした。時間をおいて再度お試しください。`}</p>;
+  if (rows.length === 0) return <p className="text-base text-muted">{itemId ? t`変更履歴はまだありません。` : t`ゴミ箱は空です。`}</p>;
   return (
     <ul className="flex flex-col divide-y divide-line rounded-md border border-line">
       {rows.map((k) => (

@@ -101,18 +101,18 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
       </div>
 
       <p role="note" className="rounded-2xl border-2 border-caution bg-paper p-4 text-lg font-bold leading-snug">
-        {t`ここは、本番のサイトの文章です。保存すると、すぐにすべての訪問者の画面が変わります。`}
+        {t`本番サイトに表示される文章です。保存するとすぐにすべての利用者の画面へ反映されます。`}
       </p>
       {pageKey === "home" ? (
-        <p className="rounded-2xl bg-surface p-4 text-base leading-7">{t`欄には、いまサイトに出ている文章が入っています。書きかえた欄だけが保存されます。写真はバナー、コースはコース、お知らせはお知らせの画面で変えられます。`}</p>
+        <p className="rounded-2xl bg-surface p-4 text-base leading-7">{t`各欄には現在公開中の文章が表示されており、変更した欄のみ保存されます。写真・コース・お知らせはそれぞれの管理画面から編集してください。`}</p>
       ) : (
       <div className="rounded-2xl bg-surface p-4 text-base leading-7">
         <p className="font-bold">{t`書き方`}</p>
         <ul className="list-disc pl-6">
           <li>{t`見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。`}</li>
           {pageKey === "guide" ? <li>{t`線から下は、いちばん下の注意書きになります。`}</li> : null}
-          {pageKey === "terms" || pageKey === "privacy" ? <li>{t`書きかえると、「案です」の表示や更新日の表示は出なくなります。日付などは、本文に書いてください。`}</li> : null}
-          <li>{t`題と本文の両方を空にして保存すると、もとの文章に戻ります。`}</li>
+          {pageKey === "terms" || pageKey === "privacy" ? <li>{t`編集して保存すると、草案の注記や更新日の自動表示は非表示になります。日付などは本文内に記載してください。`}</li> : null}
+          <li>{t`タイトルと本文の両方を空にして保存すると、初期テキストに戻ります。`}</li>
         </ul>
       </div>
       )}
@@ -146,21 +146,21 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
         }
         return (
           <Section key={lang} title={name}>
-            <Field label={t`題`} htmlFor={`${pageKey}-${lang}-title`}>
+            <Field label={t`タイトル`} htmlFor={`${pageKey}-${lang}-title`}>
               <TextInput id={`${pageKey}-${lang}-title`} lang={lang} value={text[lang].title} onChange={(v) => edit(lang, { title: v })} maxLength={200} />
             </Field>
             <Field label={t`本文`} htmlFor={`${pageKey}-${lang}-body`}>
               <BlockEditorLoader id={`${pageKey}-${lang}-body`} lang={lang} label={`${name} ${t`本文`}`} value={text[lang].body} onChange={(v) => edit(lang, { body: v })} look={pageKey === "faq" || pageKey === "guide" ? pageKey : undefined} />
             </Field>
             <button type="button" onClick={() => edit(lang, { title: "", body: "" })} className="tap-target w-fit rounded-full border border-line px-5 text-base font-bold">
-              {t`${name}を空にして、もとの文章に戻す`}
+              {t`${name}を空にして初期テキストに戻す`}
             </button>
           </Section>
         );
       })}
       </div>
       <p className="text-base text-muted" lang={locale}>
-        {t`ほかの言語（ドイツ語など）の訪問者には、English の文章が表示されます。`}
+        {t`他の言語（ドイツ語など）の利用者には English の文章が表示されます。`}
       </p>
       <AdminSaveBar dirty={dirty} canSave busy={busy} onSave={() => void save()} />
     </div>

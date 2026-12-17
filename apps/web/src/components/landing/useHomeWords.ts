@@ -20,7 +20,7 @@ export function useHomeWords(own: HomeText = {}): Record<HomeSlot, string> {
     beforeHeading: t`出かける前に`,
     before1: t`山道が含まれます。事前に天候を確認し、飲み物・軽食、歩きやすい靴を用意してください。`,
     before2: t`山間部は電波がつながりにくい場合があります。`,
-    before3: t`通行止めなどで道が通れない場合は、無理をせず引き返しください。`,
+    before3: t`通行止めなどで道が通れない場合は、無理をせず引き返してください。`,
     beforeNotice: t`出かける前に公式サイトで最新情報を確認してください。`,
     startHeading: t`さあ、始めましょう`,
     ...own,

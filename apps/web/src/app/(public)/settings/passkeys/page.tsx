@@ -9,7 +9,7 @@ import { getViewer } from "@/lib/viewer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
-  return { title: i18n._(msg`ログインの方法`) };
+  return { title: i18n._(msg`ログイン方法`) };
 }
 
 // The passkeys of the signed-in account (WBS 3.1.8, 3.3.5): see them, add this phone's, remove one.
@@ -23,12 +23,12 @@ export default async function PasskeysPage({ searchParams }: { searchParams: Pro
         <Trans>プロフィール</Trans>
       </BackLink>
       <h1 className="font-serif text-3xl font-bold text-accent">
-        <Trans>ログインの方法</Trans>
+        <Trans>ログイン方法</Trans>
       </h1>
       {viewer.signedIn ? (
         <>
           <p className="text-lg">
-            <Trans>この端末で設定すると、顔や指紋で、メールを待たずにログインできます。画面に「パスキー」と出ることがありますが、同じものです。</Trans>
+            <Trans>設定すると、次回から顔認証や指紋認証（パスキー）を使って、メールの認証コードなしで素早くログインできます。</Trans>
           </p>
           <LoginMethods locale={i18n.locale} staff={viewer.role === "admin" || viewer.role === "editor"} />
         </>

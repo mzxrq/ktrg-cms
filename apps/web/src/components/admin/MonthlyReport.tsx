@@ -382,7 +382,7 @@ function MonthlyReport({ report }: { report: Report }) {
   const ga4Missing =
     g.status === "ok" ? null : (
       <p role="status" className="rounded-lg border border-line bg-surface px-4 py-3 text-lg">
-        {g.status === "off" ? t`Google アナリティクスが接続されていないため、この欄はありません。` : t`Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。`}
+        {g.status === "off" ? t`Google アナリティクスが未連携のため表示できません。` : t`Google アナリティクスからデータを取得できませんでした。時間をおいて再度お試しください。`}
       </p>
     );
 
@@ -482,7 +482,7 @@ function MonthlyReport({ report }: { report: Report }) {
                 return [placeLabel(countryName(r.country, i18n.locale), regionName(r.country, r.region, i18n.locale), r.city), r.views.toLocaleString(), percent(r.views, total)];
               })}
             />
-            <p className="text-base text-muted">{t`${own.minCityViews}回に満たない市・町は、名前を出さず合計だけにしています（${own.hiddenCityViews}回）。`}</p>
+            <p className="text-base text-muted">{t`${own.minCityViews}回未満の市区町村は名称を表示せず合算しています（計${own.hiddenCityViews}回）。`}</p>
           </div>
           {g.status === "ok" ? (
             <div className="flex flex-col gap-6">

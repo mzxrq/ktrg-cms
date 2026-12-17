@@ -85,7 +85,7 @@ export function RallyEditor({
 
   async function setPublished(published: boolean) {
     start();
-    finish(asResult(await outcome(one().patch({ updatedAt: saved.updatedAt, published }))), published ? t`公開しました。` : t`公開をやめました。`);
+    finish(asResult(await outcome(one().patch({ updatedAt: saved.updatedAt, published }))), published ? t`公開しました。` : t`非公開にしました。`);
   }
 
   async function saveMembers() {
@@ -94,7 +94,7 @@ export function RallyEditor({
       saved.kind === "places"
         ? await outcome(one().places.put({ updatedAt: saved.updatedAt, spotIds: ids, joined }))
         : await outcome(one().courses.put({ updatedAt: saved.updatedAt, routeIds: ids }));
-    if (finish(asResult(res), t`ラリーの中身を保存しました。`)) {
+    if (finish(asResult(res), t`ラリーの構成内容を保存しました。`)) {
       setSavedIds(ids);
       setSavedJoined(joined);
       setJoined(joined);
@@ -105,10 +105,10 @@ export function RallyEditor({
   async function changeKind() {
     const to = cands.other.kind;
     const unfinished = saved.completionCount > 0 ? t`達成した ${saved.completionCount} 人の記録は残ります。` : "";
-    if (!(await confirmDialog({ title: t`つくり方を変えますか？`, body: t`つくり方を変えます。いまの中身は外れ、えらんだものが入ります。${unfinished}よろしいですか？`, yes: t`変える` }))) return;
+    if (!(await confirmDialog({ title: t`構成方法を変更しますか？`, body: t`構成方法を変更します。現在の内容は解除され、選択した項目に置き換わります。${unfinished}よろしいですか？`, yes: t`変える` }))) return;
     start();
     const res = await outcome(one().kind.put({ updatedAt: saved.updatedAt, kind: to, ...(to === "places" ? { spotIds: newIds } : { routeIds: newIds }) }));
-    if (finish(asResult(res), t`つくり方を変えました。`)) {
+    if (finish(asResult(res), t`構成方法を変更しました。`)) {
       setCands({ mine: cands.other, other: cands.mine });
       setSavedIds(newIds);
       setIds(newIds);
@@ -120,7 +120,7 @@ export function RallyEditor({
   }
 
   async function remove() {
-    const warning = saved.completionCount > 0 ? t`このラリーを削除します。達成した ${saved.completionCount} 人の達成記録も消えます（スタンプは残ります）。よろしいですか？` : t`このラリーを削除します。よろしいですか？`;
+    const warning = saved.completionCount > 0 ? t`このラリーを削除します。達成済みの${saved.completionCount}人の達成記録も削除されます（獲得したスタンプは残ります）。よろしいですか？` : t`このラリーを削除します。よろしいですか？`;
     if (!(await confirmDialog({ title: t`削除しますか？`, body: warning, yes: t`削除する` }))) return;
     setBusy(true);
     const res = await outcome(one().delete());
@@ -141,15 +141,15 @@ export function RallyEditor({
           disabled={busy || namesChanged || membersChanged || (!saved.published && saved.memberCount === 0)}
           className={`tap-target rounded-full px-8 text-xl font-bold disabled:opacity-40 ${saved.published ? "border border-line bg-paper text-ink" : "bg-ink text-paper"}`}
         >
-          {saved.published ? t`公開をやめる` : t`公開する`}
+          {saved.published ? t`非公開にする` : t`公開する`}
         </button>
       </div>
       <p className="text-lg text-muted">
-        {saved.kind === "places" ? t`経由地でつくったラリー：えらんだ経由地のスタンプを全部押すと達成。` : t`コースでつくったラリー：えらんだコースを全部終えると達成。`}
+        {saved.kind === "places" ? t`経由地構成のラリー：選択した経由地のスタンプをすべて獲得すると達成。` : t`コース構成のラリー：選択したコースをすべて完了すると達成。`}
         {" ・ "}
         {t`達成した人 ${saved.completionCount}`}
       </p>
-      {namesChanged || membersChanged ? <p className="text-base text-muted">{t`保存していない変更があります。先に保存してから公開を切りかえてください。`}</p> : null}
+      {namesChanged || membersChanged ? <p className="text-base text-muted">{t`未保存の変更があります。先に保存してから公開状態を切り替えてください。`}</p> : null}
 
 
       <Section title={t`名前`}>
@@ -185,19 +185,19 @@ export function RallyEditor({
           disabled={busy}
         />
         <button type="button" onClick={saveMembers} disabled={busy || !membersChanged} className="tap-target w-fit rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-50">
-          {t`ラリーの中身を保存`}
+          {t`構成内容を保存`}
         </button>
         <p className="text-base text-muted">{t`下書きの経由地は、公開されるまで数に入りません。スタンプの記録は変わりません。`}</p>
       </Section>
 
-      <Section title={t`つくり方`}>
-        <p className="text-base">{saved.kind === "places" ? t`いまは「経由地でつくる」です。` : t`いまは「コースでつくる」です。`}</p>
+      <Section title={t`構成方法`}>
+        <p className="text-base">{saved.kind === "places" ? t`現在の構成：「経由地で構成」` : t`現在の構成：「コースで構成」`}</p>
         {switching ? (
           <div className="flex flex-col gap-4">
             <p className="text-base text-muted">
               {cands.other.kind === "course"
-                ? t`「コースでつくる」に変えます。えらんだコースを全部歩き終えると達成になります。いまの経由地は外れるので、入れるコースをえらんでください。`
-                : t`「経由地でつくる」に変えます。えらんだ経由地のスタンプを全部押すと達成になります。いまのコースは外れるので、入れる経由地をえらんでください。`}
+                ? t`「コースで構成」に変更します。選択したコースをすべて完了すると達成になります。現在の経由地設定は解除されるため、含めるコースを選択してください。`
+                : t`「経由地で構成」に変更します。選択した経由地のスタンプをすべて獲得すると達成になります。現在のコース設定は解除されるため、含める経由地を選択してください。`}
             </p>
             <RallyMemberPicker candidates={cands.other} selected={newIds} onChange={setNewIds} routeNames={routeNames} locale={locale} disabled={busy} />
             <div className="flex flex-wrap gap-3">
@@ -207,18 +207,18 @@ export function RallyEditor({
                 disabled={busy || namesChanged || membersChanged || (saved.published && newIds.length === 0)}
                 className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-50"
               >
-                {t`つくり方を変える`}
+                {t`構成方法を変更`}
               </button>
               <button type="button" onClick={() => { setSwitching(false); setNewIds([]); }} disabled={busy} className="tap-target rounded-full border border-line px-6 text-lg font-bold disabled:opacity-50">
                 {t`やめる`}
               </button>
             </div>
-            {namesChanged || membersChanged ? <p className="text-base text-muted">{t`保存していない変更があります。先に保存してください。`}</p> : null}
-            {saved.published && newIds.length === 0 ? <p className="text-base text-muted">{t`公開中のラリーは、からにできません。1つ以上えらんでください。`}</p> : null}
+            {namesChanged || membersChanged ? <p className="text-base text-muted">{t`未保存の変更があります。先に保存してください。`}</p> : null}
+            {saved.published && newIds.length === 0 ? <p className="text-base text-muted">{t`公開中のラリーは空にできません。1つ以上選択してください。`}</p> : null}
           </div>
         ) : (
           <button type="button" onClick={() => setSwitching(true)} disabled={busy} className="tap-target w-fit rounded-full border border-line px-6 text-lg font-bold disabled:opacity-50">
-            {t`つくり方を変える…`}
+            {t`構成方法を変更…`}
           </button>
         )}
         <p className="text-base text-muted">{t`達成した人の記録は残ります。スタンプは変わりません。`}</p>

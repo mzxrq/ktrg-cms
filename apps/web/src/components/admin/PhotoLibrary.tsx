@@ -134,7 +134,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <input type="search" value={query} onChange={(e) => (setQuery(e.target.value), setPage(1))} placeholder={t`名前でさがす`} aria-label={t`名前でさがす`} className={`${inputClass} min-w-48 flex-1`} />
+          <input type="search" value={query} onChange={(e) => (setQuery(e.target.value), setPage(1))} placeholder={t`名前で検索`} aria-label={t`名前で検索`} className={`${inputClass} min-w-48 flex-1`} />
           <label className="flex items-center gap-2 whitespace-nowrap text-base font-bold">
             {t`並べ方`}
             <select
@@ -256,7 +256,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
         <p className="flex min-w-0 items-center gap-2 break-all text-base text-muted">
           {chosen ? `${fileName(chosen.key)}（${formatSize(chosen.size)}）` : t`写真を選んでください。`}
           {chosen ? (
-            <button type="button" onClick={() => setSelected(null)} aria-label={t`選ぶのをやめる`} className="tap-target inline-flex shrink-0 items-center justify-center rounded-full bg-surface px-3 text-xl font-bold text-ink">
+            <button type="button" onClick={() => setSelected(null)} aria-label={t`選択を解除`} className="tap-target inline-flex shrink-0 items-center justify-center rounded-full bg-surface px-3 text-xl font-bold text-ink">
               <XIcon size={20} />
             </button>
           ) : null}
@@ -313,10 +313,10 @@ function PhotoDetailsForm({ photo, onSaved }: { photo: LibraryPhoto; onSaved: (d
       </label>
       <div className="flex flex-col gap-2">
         <TextInput id="photo-details-name" value={form.nameJa} onChange={edit("nameJa")} maxLength={200} placeholder={t`例：本殿`} />
-        <TextInput id="photo-details-name-en" lang="en" value={form.nameEn} onChange={edit("nameEn")} maxLength={200} placeholder={t`英語（なくてもよい）`} ariaLabel={t`名前（英語）`} />
+        <TextInput id="photo-details-name-en" lang="en" value={form.nameEn} onChange={edit("nameEn")} maxLength={200} placeholder={t`英語（任意）`} ariaLabel={t`名前（英語）`} />
       </div>
       <label htmlFor="photo-details-credit" className="text-base text-muted">
-        {t`出どころ（撮った人、使用条件）`}
+        {t`出典・クレジット（撮影者・ライセンス）`}
       </label>
       <CreditInput id="photo-details-credit" value={form.credit} onChange={edit("credit")} placeholder={t`例：山田太郎, CC BY-SA 4.0`} />
       <label htmlFor="photo-details-source" className="text-base text-muted">

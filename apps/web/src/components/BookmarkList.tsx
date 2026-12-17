@@ -41,8 +41,8 @@ export function BookmarkList({
   });
   if (saved.length === 0) {
     return (
-      <EmptyState title={t`ブックマークは、まだありません。`}>
-        {t`コースやラリー、ブログの記事で、しおりのボタンを押すと、ここに保存されます。ログインしていれば、アカウントに保存されます。`}
+      <EmptyState title={t`ブックマークはまだありません。`}>
+        {t`コースやラリー、ブログ記事のブックマークボタンを押すとここに保存されます。ログイン中はアカウントに保存されます。`}
       </EmptyState>
     );
   }
@@ -58,7 +58,7 @@ export function BookmarkList({
             </span>
             <ChevronIcon />
           </Link>
-          <button type="button" onClick={() => toggle(b.id)} aria-label={t`${b.name}のブックマークをはずす`} className="tap-target flex size-12 shrink-0 items-center justify-center text-accent">
+          <button type="button" onClick={() => toggle(b.id)} aria-label={t`${b.name}のブックマークを解除`} className="tap-target flex size-12 shrink-0 items-center justify-center text-accent">
             <BookmarkIcon filled />
           </button>
         </li>

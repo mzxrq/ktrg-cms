@@ -48,7 +48,7 @@ export default async function AdminListPage({ params }: { params: Promise<{ list
         <div className="flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,1fr)_26rem] xl:items-start">
           <div className="flex min-w-0 flex-col gap-4">
             <h2 className="text-xl font-bold text-accent">
-              <Trans>表示している読み</Trans>
+              <Trans>公開中のふりがな</Trans>
             </h2>
             {/* Readings are edited in place (no page per word); drawn afresh when approving beside it changes the server's first page. */}
             <FuriganaWords key={`${page.total ?? ""}:${page.items[0]?.id ?? ""}`} initial={page} />
@@ -62,17 +62,17 @@ export default async function AdminListPage({ params }: { params: Promise<{ list
           {meta.key === "posts" ? (
             <div className="flex flex-wrap gap-x-6">
               <Link href="/admin/authors" className="tap-target inline-flex w-fit items-center text-base underline underline-offset-4">
-                <Trans>書き手を管理する</Trans>
+                <Trans>投稿者を管理</Trans>
               </Link>
               <Link href="/admin/tags" className="tap-target inline-flex w-fit items-center text-base underline underline-offset-4">
-                <Trans>タグを管理する</Trans>
+                <Trans>タグを管理</Trans>
               </Link>
             </div>
           ) : null}
         </AdminListTable>
       ) : (
         <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>{title}を読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>{title}を読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       )}
     </div>

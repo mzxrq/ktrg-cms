@@ -58,9 +58,9 @@ function Editor({ initial, sharedWith, routeNames, locale, onDirtyChange, onSave
     onShowProblem: (kind) =>
       showToast({
         kind: "error",
-        text: t`保存できません。直す項目は、コースのページにあります。`,
+        text: t`保存できません。コース編集画面で修正が必要な項目があります。`,
         // The edits are not lost: the course page offers back the copy this browser keeps (RestoreOffer).
-        action: { label: t`コースのページで直す`, run: () => router.push(`/admin/routes/${id}?tab=${kind.startsWith("place_") ? "places" : "overview"}`) },
+        action: { label: t`コース編集画面で修正`, run: () => router.push(`/admin/routes/${id}?tab=${kind.startsWith("place_") ? "places" : "overview"}`) },
       }),
     onCreated: () => {}, // a new course from the map is step 6
   });

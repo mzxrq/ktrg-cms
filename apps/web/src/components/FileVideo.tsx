@@ -45,7 +45,7 @@ export function FileVideoPlayer({ video, title, subtitles = false, language = "j
               }}
               className={buttonStyle("primary", "md", "inline-flex")}
             >
-              {t`もう一度ためす`}
+              {t`もう一度試す`}
             </button>
             <a href={video.src} target="_blank" rel="noopener noreferrer" className="tap-target inline-flex items-center text-lg font-bold text-accent underline underline-offset-4">
               {t`動画を直接開く`}

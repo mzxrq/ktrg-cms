@@ -72,11 +72,11 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
       {/* Always shown, like the course list's search and filters (it used to fold away). */}
       <form method="get" className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1 text-base font-bold">
-            <Trans>はじめの日</Trans>
+            <Trans>開始日</Trans>
             <input type="date" name="from" defaultValue={data?.from ?? ""} className="tap-target rounded-full border border-line bg-paper px-3 text-lg font-normal" />
           </label>
           <label className="flex flex-col gap-1 text-base font-bold">
-            <Trans>終わりの日</Trans>
+            <Trans>終了日</Trans>
             <input type="date" name="to" defaultValue={data?.to ?? ""} className="tap-target rounded-full border border-line bg-paper px-3 text-lg font-normal" />
           </label>
           <label className="flex min-w-48 flex-1 flex-col gap-1 text-base font-bold">
@@ -90,11 +90,11 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
 
       {!data ? (
         <p role="alert" className="rounded-3xl bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       ) : data.total === 0 ? (
         <p className="rounded-3xl bg-surface p-6 text-lg font-bold">
-          <Trans>この期間の記録は、まだありません。</Trans>
+          <Trans>この期間の記録はありません。</Trans>
         </p>
       ) : (
         <>
@@ -104,7 +104,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Kpi label={i18n._(msg`合計`)} value={data.total.toLocaleString()} note={i18n._(msg`回`)} />
             <Kpi label={i18n._(msg`1日あたり`)} value={Math.round(data.total / Math.max(1, days.length)).toLocaleString()} note={i18n._(msg`回`)} />
-            <Kpi label={i18n._(msg`いちばん多い日`)} value={peak.views.toLocaleString()} note={peak.day ? date(peak.day) : ""} />
+            <Kpi label={i18n._(msg`最多アクセス日`)} value={peak.views.toLocaleString()} note={peak.day ? date(peak.day) : ""} />
             <Kpi label={i18n._(msg`日本から`)} value={`${sharePercent(japan, data.total)}%`} note={unit(japan)} />
           </div>
 
@@ -122,19 +122,19 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
             <Block title={i18n._(msg`地域（日本は都道府県）`)}>
               <RankedRows rows={data.byRegion.slice(0, 30).map((r) => ({ key: `${r.country}/${r.region}`, label: named(region(r.country, r.region), country(r.country)), views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
             </Block>
-            <Block title={i18n._(msg`市・町`)} note={i18n._(msg`${data.minCityViews}回に満たない市・町は、名前を出さず合計だけにしています（${data.hiddenCityViews}回）。`)}>
+            <Block title={i18n._(msg`市・町`)} note={i18n._(msg`${data.minCityViews}回未満の市区町村は名称を表示せず合算しています（計${data.hiddenCityViews}回）。`)}>
               <RankedRows rows={data.byCity.slice(0, 50).map((r) => ({ key: `${r.country}/${r.region}/${r.city}`, label: named(r.city, region(r.country, r.region)), views: r.views }))} total={data.total} unit={unit} more={i18n._(msg`もっと見る`)} />
             </Block>
-            <Block title={i18n._(msg`よく見られた場所`)} note={i18n._(msg`場所のページが開かれた回数です（スタンプを押さなくても数えられます）。`)}>
+            <Block title={i18n._(msg`よく見られたスポット`)} note={i18n._(msg`スポット詳細ページの閲覧回数です（スタンプ獲得の有無にかかわらず集計されます）。`)}>
               {detail && detail.places.length > 0 ? (
                 <RankedRows rows={detail.places.map((p) => ({ key: p.spotId, label: placeName(p), views: p.views }))} total={detail.places.reduce((a, p) => a + p.views, 0)} unit={unit} more={i18n._(msg`もっと見る`)} />
               ) : (
-                <p className="text-lg">{i18n._(msg`この期間の記録は、まだありません。`)}</p>
+                <p className="text-lg">{i18n._(msg`この期間の記録はありません。`)}</p>
               )}
             </Block>
           </div>
 
-          <h2 className="mt-4 font-serif text-2xl font-bold">{i18n._(msg`訪問者と端末`)}</h2>
+          <h2 className="mt-4 font-serif text-2xl font-bold">{i18n._(msg`利用者とデバイス`)}</h2>
           <p className="-mt-3 text-base text-muted">{i18n._(msg`アクセス解析に同意した方のみの集計です。上のページビュー（すべての閲覧）より少なくなります。`)}</p>
           {detail?.ga4.status === "ok" ? (
             <div className="grid gap-6 lg:grid-cols-2">
@@ -151,7 +151,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
             </div>
           ) : (
             <p role="status" className="rounded-3xl bg-surface p-6 text-lg">
-              {detail?.ga4.status === "off" ? i18n._(msg`Google アナリティクスが接続されていないため、この欄はありません。`) : i18n._(msg`Google アナリティクスから読み込めませんでした。時間をおいてもう一度開いてください。`)}
+              {detail?.ga4.status === "off" ? i18n._(msg`Google アナリティクスが未連携のため表示できません。`) : i18n._(msg`Google アナリティクスからデータを取得できませんでした。時間をおいて再度お試しください。`)}
             </p>
           )}
         </>

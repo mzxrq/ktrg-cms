@@ -27,7 +27,7 @@ export function SortHeader({ label, sortKey, sort, onSort, filter }: { label: st
 export function HeaderFilter({ label, options, value, onChange }: { label: string; options: { value: string; text: string }[]; value: string; onChange: (value: string) => void }) {
   const { t } = useLingui();
   return (
-    <select aria-label={t`${label}でしぼりこむ`} value={value} onChange={(e) => onChange(e.target.value)} className={`tap-target w-full min-w-24 rounded-full border-2 bg-paper px-2 text-base ${value ? "border-ink font-bold" : "border-line font-normal"}`}>
+    <select aria-label={t`${label}で絞り込む`} value={value} onChange={(e) => onChange(e.target.value)} className={`tap-target w-full min-w-24 rounded-full border-2 bg-paper px-2 text-base ${value ? "border-ink font-bold" : "border-line font-normal"}`}>
       <option value="">{t`すべて`}</option>
       {options.map((o) => (
         <option key={o.value} value={o.value}>

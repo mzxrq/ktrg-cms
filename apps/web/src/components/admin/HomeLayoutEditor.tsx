@@ -53,7 +53,7 @@ export function HomeLayoutEditor({ initial, version: readVersion, locale, text, 
     journey: t`いちばん上`,
     walk: t`いちばん上`,
     notices: t`お知らせ`,
-    courses: t`区間と地図`,
+    courses: t`コースと地図`,
     story: t`葛城修験とは`,
     film: t`動画`,
     start: t`さあ、始めましょう`,
@@ -252,7 +252,7 @@ function BlockFields({ section, lang, locale, onChange }: { section: Exclude<Hom
           <li key={postId} className="flex items-center gap-3">
             <PostName id={postId} locale={locale} />
             <button type="button" onClick={() => onChange({ postIds: section.postIds.filter((x) => x !== postId) })} className="tap-target rounded-full border border-line px-4 text-base font-bold">
-              {t`はずす`}
+              {t`解除`}
             </button>
           </li>
         ))}

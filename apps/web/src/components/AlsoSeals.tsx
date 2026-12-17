@@ -22,7 +22,7 @@ export function AlsoSeals({ also, startMs = 0 }: { also: { nameJa: string; nameE
         <span className="stamp-land inline-flex shrink-0" style={{ animationDelay: `${startMs + LAND_MS * i}ms` }}>
           <StampFace state="stamped" rough className="h-12 w-12" />
         </span>
-        <p className="text-lg leading-snug">{t`「${name}」のスタンプも押しました。`}</p>
+        <p className="text-lg leading-snug">{t`「${name}」のスタンプも獲得しました。`}</p>
       </div>
     );
   });

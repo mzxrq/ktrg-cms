@@ -33,9 +33,9 @@ export function GuestBackup() {
       <button type="button" onClick={copy} className={buttonStyle("secondary", "md", "inline-flex self-start")}>
         {t`スタンプのバックアップリンク`}
       </button>
-      {state === "copied" ? <p role="status" className="text-base leading-7">{t`自分に送っておくと、ブラウザのデータが消えても、このリンクからスタンプをもどせます。ほかの人には見せないでください。`}</p> : null}
+      {state === "copied" ? <p role="status" className="text-base leading-7">{t`自分宛てに保存しておくと、ブラウザのデータが消えてもこのリンクからスタンプを復元できます。他の人には共有しないでください。`}</p> : null}
       {state === "empty" ? <p role="status" className="text-base">{t`まだスタンプがありません。`}</p> : null}
-      {state === "failed" ? <p role="alert" className="text-base text-danger">{t`リンクを作れませんでした。もう一度お試しください。`}</p> : null}
+      {state === "failed" ? <p role="alert" className="text-base text-danger">{t`リンクを作成できませんでした。もう一度お試しください。`}</p> : null}
     </div>
   );
 }

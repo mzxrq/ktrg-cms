@@ -51,7 +51,7 @@ export function useRouteDraft(
   // An error with fields to fix offers a way to them.
   // A caller that has just found problems passes them: `problems` is only new on the next render.
   const setMessage = (m: { kind: "error" | "ok"; text: string } | null, now: DraftProblem[] = problems) =>
-    showToast(m && (m.kind === "error" && now.length > 0 ? { ...m, action: { label: t`直す場所を見る`, run: () => showFirstProblem(now[0]!.kind) } } : m));
+    showToast(m && (m.kind === "error" && now.length > 0 ? { ...m, action: { label: t`要修正箇所を表示`, run: () => showFirstProblem(now[0]!.kind) } } : m));
   const [problems, setProblems] = useState<DraftProblem[]>([]);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
@@ -155,7 +155,7 @@ export function useRouteDraft(
     // screen, in red) and everything else is saved, so one blank row never costs the rest of the work.
     const routeProblem = found.find((p) => !p.kind.startsWith("place_"));
     if (routeProblem) {
-      setMessage({ kind: "error", text: t`保存できません。赤く示した項目を直してください。` }, found);
+      setMessage({ kind: "error", text: t`保存できません。赤枠の項目を修正してください。` }, found);
       showFirstProblem(routeProblem.kind); // the tab that holds the red item, and the item itself
       return;
     }
@@ -189,7 +189,7 @@ export function useRouteDraft(
         }
         const next: PlaceDraft = { ...placeFromServer(res.data.spot), key: step.key };
         freshUpdatedAt.set(step.key, next.updatedAt!);
-        unpublished.push(next.nameJa || t`名前のない経由地`);
+        unpublished.push(next.nameJa || t`名称未設定の経由地`);
         base = { ...base, places: base.places.map((p) => (p.key === step.key ? next : p)) };
         setSavedCopy(base);
       } else if (step.op === "deleteSpot") {
@@ -269,7 +269,7 @@ export function useRouteDraft(
       }
       // A waypoint that was taken off the site before the failure stays off: say so.
       const names = unpublished.join("、");
-      setMessage({ kind: "error", text: unpublished.length > 0 ? `${failure} ${t`すでに公開をやめた経由地があります（${names}）。「経由地」タブで確かめてください。`}` : failure }, found);
+      setMessage({ kind: "error", text: unpublished.length > 0 ? `${failure} ${t`すでに非公開になっている経由地があります（${names}）。「経由地」タブで確認してください。`}` : failure }, found);
       setSaving(false);
       return;
     }
@@ -289,8 +289,8 @@ export function useRouteDraft(
     const heldCount = held.size;
     setMessage(
       heldCount === 0
-        ? { kind: unsourced ? "error" : "ok", text: unsourced ? t`保存しました。ただし、情報源が空のため、線は「確認していない」状態で保存しました。情報源を入れて、もう一度保存してください。` : t`保存しました。` }
-        : { kind: "error", text: t`保存しました。ただし、未完成の経由地が${heldCount}件あり、まだ保存していません（赤く示した項目）。` },
+        ? { kind: unsourced ? "error" : "ok", text: unsourced ? t`保存しました。ただし情報源が未入力のため、ルート線は「未確認」として保存されました。情報源を入力して再度保存してください。` : t`保存しました。` }
+        : { kind: "error", text: t`保存しました。ただし未入力項目のある経由地が${heldCount}件あるため保存されていません（赤枠の項目を確認してください）。` },
       heldCount === 0 ? [] : found,
     );
     setProblems(heldCount === 0 ? [] : found);
@@ -309,7 +309,7 @@ export function useRouteDraft(
     const found = draftProblems({ ...before, places: [place] }).filter((p) => "key" in p && p.key === key);
     if (found.length > 0) {
       setProblems((old) => [...old.filter((p) => !("key" in p && p.key === key)), ...found]);
-      setMessage({ kind: "error", text: t`保存できません。赤く示した項目を直してください。` }, found);
+      setMessage({ kind: "error", text: t`保存できません。赤枠の項目を修正してください。` }, found);
       return;
     }
     setProblems((old) => old.filter((p) => !("key" in p && p.key === key)));
@@ -333,7 +333,7 @@ export function useRouteDraft(
     const live = draft.places.filter((p) => p.id && p.published);
     if (!draft.id || live.length === 0 || busyKey || saving) return;
     const count = live.length;
-    if (!(await confirmDialog({ title: t`公開をやめますか？`, body: t`公開中の${count}か所を、すべて公開をやめます。コースは「準備中」として一覧に残ります。よろしいですか？`, yes: t`公開をやめる` }))) return;
+    if (!(await confirmDialog({ title: t`非公開にしますか？`, body: t`公開中の経由地${count}か所をすべて非公開にします。コースは「準備中」として一覧に残ります。よろしいですか？`, yes: t`非公開にする` }))) return;
     setBusyKey("all");
     setMessage(null);
     // One request: the server takes them all back in one step, so it is all or nothing.
@@ -352,7 +352,7 @@ export function useRouteDraft(
       places = places.map((p) => (p.key === key ? next : p));
     }
     setSavedCopy({ ...savedRef.current, places });
-    setMessage({ kind: "ok", text: t`${count}か所の公開をやめました。コースは「準備中」として一覧に残ります。` });
+    setMessage({ kind: "ok", text: t`経由地${count}か所を非公開にしました。コースは「準備中」として一覧に残ります。` });
     setBusyKey(null);
   }
 
@@ -364,8 +364,8 @@ export function useRouteDraft(
     const before = savedRef.current;
     if (!before.id || !before.updatedAt || dirty || busyKey || saving) return;
     const asked = publish
-      ? await confirmDialog({ title: t`サイトに反映しますか？`, body: t`このコースを公開します。訪問者に、コースと公開中の経由地が表示されます。よろしいですか？`, yes: t`公開する` })
-      : await confirmDialog({ title: t`公開をやめますか？`, body: t`このコースの公開をやめます。コースは「準備中」として一覧に残り、経由地は表示されなくなります。よろしいですか？`, yes: t`公開をやめる` });
+      ? await confirmDialog({ title: t`サイトに反映しますか？`, body: t`このコースを公開します。利用者にコースと公開中の経由地が表示されます。よろしいですか？`, yes: t`公開する` })
+      : await confirmDialog({ title: t`非公開にしますか？`, body: t`このコースを非公開にします。コースは「準備中」として一覧に残り、経由地は表示されなくなります。よろしいですか？`, yes: t`非公開にする` });
     if (!asked) return;
     setBusyKey("route");
     setMessage(null);
@@ -376,7 +376,7 @@ export function useRouteDraft(
       const next = { ...before, updatedAt: res.data.route.updatedAt, published: res.data.route.published };
       dispatch({ type: "loaded", draft: next });
       setSavedCopy(next);
-      setMessage({ kind: "ok", text: publish ? t`公開しました。` : t`公開をやめました。` });
+      setMessage({ kind: "ok", text: publish ? t`公開しました。` : t`非公開にしました。` });
     } else setMessage({ kind: "error", text: messages[res.key] });
     setBusyKey(null);
   }

@@ -160,7 +160,7 @@ export function SidebarToggle() {
   const title = t`サイドバーの表示`;
   const modes: { mode: RailMode; label: string }[] = [
     { mode: "expanded", label: t`開いたまま` },
-    { mode: "collapsed", label: t`たたむ` },
+    { mode: "collapsed", label: t`折りたたむ` },
     { mode: "hover", label: t`マウスを乗せると開く` },
   ];
   const row = "flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-left text-base hover:bg-surface";
@@ -193,7 +193,7 @@ export function SidebarToggle() {
           <div className="my-1 border-t border-line" />
           <button type="button" role="menuitem" onClick={toggle} aria-controls="admin-sidebar" className={row}>
             <span aria-hidden="true" className="size-1.5 shrink-0" />
-            {hidden ? t`メニューを出す` : t`メニューを隠す`}
+            {hidden ? t`メニューを表示` : t`メニューを隠す`}
           </button>
         </div>
       ) : null}

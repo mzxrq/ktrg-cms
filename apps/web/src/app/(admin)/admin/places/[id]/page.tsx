@@ -14,7 +14,7 @@ import type { AdminRoute, AdminSpot } from "@/lib/admin/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
-  return { title: i18n._(msg`経由地を直す（管理）`) };
+  return { title: i18n._(msg`経由地の編集（管理）`) };
 }
 
 /** One waypoint, edited where the list is. A place on two courses is edited here once, on its home course. */

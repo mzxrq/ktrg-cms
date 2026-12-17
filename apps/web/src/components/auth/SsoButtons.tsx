@@ -153,7 +153,7 @@ export function SsoButtons({
       {providers.length > 0 ? (
         <p className="text-base leading-7">
           <Trans>
-            はじめての方は、そのままアカウントがつくられます。メールアドレスが届いたときは、ログインできなくなったときのためだけに使います。くわしくは
+            初めての方はそのままアカウントが作成されます。連携元から提供されたメールアドレスは、ログインできなくなった際の復旧にのみ使用します。詳しくは
             <Link href="/privacy" className="font-bold underline">
               プライバシーポリシー
             </Link>

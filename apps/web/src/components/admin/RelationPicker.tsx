@@ -84,7 +84,7 @@ export function RelationPicker({
         {selected ? <span className="font-bold">{selected.name}{selected.detail ? <span className="font-normal text-muted">　{selected.detail}</span> : null}</span> : <span className="text-muted">{noneLabel}</span>}
         {selected ? (
           <button type="button" onClick={() => pick("")} className="ml-3 text-base font-bold text-accent underline underline-offset-4">
-            {t`はずす`}
+            {t`解除`}
           </button>
         ) : null}
       </p>

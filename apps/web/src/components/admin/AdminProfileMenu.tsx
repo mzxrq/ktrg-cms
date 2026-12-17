@@ -148,11 +148,11 @@ export function AdminProfileMenu({ name, avatarUrl = null, role }: { name: strin
           </Link>
           <Link href="/settings" className={row} onClick={() => setOpen(false)}>
             <GearIcon size={20} />
-            {t`見やすさの設定`}
+            {t`表示設定`}
           </Link>
           <Link href="/settings/passkeys" className={row} onClick={() => setOpen(false)}>
             <FingerprintIcon size={20} />
-            {t`顔・指紋のログイン`}
+            {t`パスキー`}
           </Link>
           <p className={heading}>{t`表示・設定`}</p>
           <div className="flex items-center justify-between gap-3 px-3 py-1">

@@ -20,7 +20,7 @@ export default async function AdminRoutesPage() {
 
   return (
     <div className="flex max-w-6xl flex-col gap-5">
-      <AdminPageHeader title={<Trans>コース</Trans>} intro={i18n._(msg`歩く順番に並んでいます。名前を押すと、文章や地図を直せます。`)}>
+      <AdminPageHeader title={<Trans>コース</Trans>} intro={i18n._(msg`コース順に並んでいます。名称を選択すると、説明文や地図を編集できます。`)}>
         <Link href="/admin/routes/new" className="tap-target inline-flex items-center rounded-full bg-create px-5 text-lg font-bold text-on-create">
           <Trans>新しいコース</Trans>
         </Link>
@@ -29,7 +29,7 @@ export default async function AdminRoutesPage() {
         <RouteTable initial={routes} locale={i18n.locale} />
       ) : (
         <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-          <Trans>コースを読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+          <Trans>コースを読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
         </p>
       )}
     </div>

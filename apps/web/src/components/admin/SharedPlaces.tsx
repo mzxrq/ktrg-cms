@@ -91,12 +91,12 @@ export function SharedPlaces({ routeId, initial, lent, routeNames, locale }: { r
   const results = (found ?? []).filter((f) => f.routeId !== routeId && !taken.has(f.id));
 
   return (
-    <section aria-label={t`ほかのコースと共有する経由地`} className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-4">
-      <h3 className="text-lg font-bold">{t`ほかのコースと共有する経由地`}</h3>
-      <p className="text-base text-muted">{t`コースの終わりが次のコースの始まりのときは、同じ場所を二つのコースに置けます。スタンプは1つで、両方のコースに数えられます。内容を直すときは、もとのコースで直します。`}</p>
+    <section aria-label={t`他のコースと共有する経由地`} className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-4">
+      <h3 className="text-lg font-bold">{t`他のコースと共有する経由地`}</h3>
+      <p className="text-base text-muted">{t`コースの終点が次のコースの始点になる場合など、同じ経由地を複数のコースで共有できます。スタンプは共通で、両方のコースにカウントされます。内容の編集は元のコースで行います。`}</p>
       {lent.length > 0 ? (
         <div className="flex flex-col gap-1 rounded-xl bg-surface p-3 text-base">
-          <p className="font-bold">{t`このコースの経由地で、ほかのコースにも置いているもの`}</p>
+          <p className="font-bold">{t`他のコースでも共有されているこのコースの経由地`}</p>
           <ul className="list-disc pl-6">
             {lent.map((l) => (
               <li key={l.key}>
@@ -106,7 +106,7 @@ export function SharedPlaces({ routeId, initial, lent, routeNames, locale }: { r
                   <span key={id}>
                     {i > 0 ? "、" : ""}
                     <Link href={`/admin/routes/${id}`} className="text-accent underline underline-offset-4">
-                      {routeNames[id] ?? t`もとのコース`}
+                      {routeNames[id] ?? t`元のコース`}
                     </Link>
                   </span>
                 ))}
@@ -122,7 +122,7 @@ export function SharedPlaces({ routeId, initial, lent, routeNames, locale }: { r
               <span className="min-w-0 flex-1 text-lg">
                 <span className="font-bold">{nameOf(s)}</span>{" "}
                 <Link href={`/admin/routes/${s.routeId}`} className="text-base text-accent underline underline-offset-4">
-                  {routeNames[s.routeId] ?? t`もとのコース`}
+                  {routeNames[s.routeId] ?? t`元のコース`}
                 </Link>
               </span>
               <label className="flex items-center gap-2 text-base">
@@ -142,7 +142,7 @@ export function SharedPlaces({ routeId, initial, lent, routeNames, locale }: { r
                 />
               </label>
               <button type="button" disabled={busy !== null} onClick={() => void remove(s.id)} className={`${chip} border-danger text-danger`}>
-                {t`はずす`}
+                {t`解除`}
               </button>
             </li>
           ))}
@@ -164,7 +164,7 @@ export function SharedPlaces({ routeId, initial, lent, routeNames, locale }: { r
                   <span className="font-bold">{f.name}</span> <span className="text-base text-muted">{routeNames[f.routeId] ?? ""}</span>
                 </span>
                 <button type="button" disabled={busy !== null} onClick={() => void add(f)} className={chip}>
-                  {t`このコースに置く`}
+                  {t`このコースに追加`}
                 </button>
               </li>
             ))}
@@ -183,7 +183,7 @@ export function SharedPlaces({ routeId, initial, lent, routeNames, locale }: { r
         </div>
       ) : (
         <button type="button" onClick={() => setAdding(true)} className={`${chip} self-start`}>
-          {t`ほかのコースの経由地を加える`}
+          {t`他のコースの経由地を追加`}
         </button>
       )}
     </section>

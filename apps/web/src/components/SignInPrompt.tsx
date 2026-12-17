@@ -36,10 +36,10 @@ export async function SignInPrompt({ compact = false }: { compact?: boolean }) {
         <StampFace state="empty" className="h-12 w-12 shrink-0" />
         <div className="text-lg">
           <p className="font-bold">
-            <Trans>登録しなくても、スタンプは押せます。</Trans>
+            <Trans>アカウント登録なしでもスタンプを獲得できます。</Trans>
           </p>
           <p className="mt-1 text-muted">
-            <Trans>ただし、この端末にしか残りません。登録すると、なくならず、コンプリート証ももらえます。</Trans>
+            <Trans>ただし記録はこの端末のみに保存されます。登録するとデータを保護でき、コンプリート証も発行できます。</Trans>
           </p>
         </div>
       </div>

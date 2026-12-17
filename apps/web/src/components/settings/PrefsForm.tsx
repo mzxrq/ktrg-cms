@@ -57,7 +57,7 @@ export function PrefsForm({
     setMessage(null);
     const onAccount = await persistPrefs(value, signedIn);
     setSaving(false);
-    if (!onAccount) setMessage(t`この端末には保存しました。`);
+    if (!onAccount) setMessage(t`この端末に保存しました。`);
     return onAccount;
   }
 

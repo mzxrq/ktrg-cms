@@ -61,7 +61,7 @@ export function UserActions({ item, locale, onItem }: { item: ListItem; locale: 
   return (
     <>
       <Section title={t`制限`}>
-        <p className="text-base text-muted">{t`制限されたアカウントは、ログインと閲覧はできますが、スタンプを押すこととコメントを書くことはできません。自分のデータを見たり、削除を頼んだりはできます。`}</p>
+        <p className="text-base text-muted">{t`制限されたアカウントはログインと閲覧のみ可能となり、スタンプの獲得やコメント投稿はできません（自身のデータ確認や削除申請は可能です）。`}</p>
         {restricted ? (
           <div className="flex flex-col gap-3">
             <p className="rounded-xl border-2 border-danger p-3 text-lg">
@@ -97,7 +97,7 @@ export function UserActions({ item, locale, onItem }: { item: ListItem; locale: 
       <Section title={t`アカウントの削除`}>
         {pending ? (
           <div className="flex flex-col gap-3">
-            <p className="rounded-xl border-2 border-caution p-3 text-lg font-bold">{byAdmin ? t`管理者が削除を予約しました。7日たつと、アカウントとスタンプが消えます。` : t`削除が予約されています。3日たつと、アカウントとスタンプが消えます。`}</p>
+            <p className="rounded-xl border-2 border-caution p-3 text-lg font-bold">{byAdmin ? t`管理者により削除が予約されています。7日経過するとアカウントとスタンプ履歴が削除されます。` : t`削除が申請されています。3日経過するとアカウントとスタンプ履歴が削除されます。`}</p>
             {appeal ? (
               <div className="flex flex-col gap-1 rounded-xl bg-surface p-3">
                 <p className="text-lg font-bold">{t`本人からの異議`}</p>
@@ -110,15 +110,15 @@ export function UserActions({ item, locale, onItem }: { item: ListItem; locale: 
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            <p className="text-base text-muted">{t`ふつうは、7日後に削除する方法を使います。本人にメールで知らせ、本人は異議を送れます。その間は、取り消せます。`}</p>
+            <p className="text-base text-muted">{t`通常は「7日後に削除」を使用します。本人にメールで通知され、猶予期間中は異議申し立てや削除の取り消しが可能です。`}</p>
             <button type="button" disabled={busy} onClick={() => void run(() => listRequest<{ item?: ListItem }>("POST", `users/${id}/deletion-request`), t`7日後の削除を予約し、本人に知らせました。`)} className="tap-target w-fit rounded-full border-2 border-danger px-6 text-lg font-bold text-danger disabled:opacity-50">
               {t`7日後に削除する`}
             </button>
           </div>
         )}
         <div className="mt-2 flex flex-col gap-3 border-t-2 border-line pt-4">
-          <p className="text-base text-muted">{t`テスト用のアカウントなどは、今すぐ消せます。元に戻せません。スタンプ・コメント・ログインの情報もすべて消えます。`}</p>
-          <Field label={t`確認のため、会員番号（${memberId}）を入れてください`} htmlFor="delete-now-confirm">
+          <p className="text-base text-muted">{t`テスト用アカウントなどを即時削除します。この操作は元に戻せません（スタンプ・コメント・ログイン情報もすべて削除されます）。`}</p>
+          <Field label={t`確認のため、会員番号（${memberId}）を入力してください`} htmlFor="delete-now-confirm">
             <TextInput id="delete-now-confirm" value={confirm} onChange={setConfirm} maxLength={20} />
           </Field>
           <button

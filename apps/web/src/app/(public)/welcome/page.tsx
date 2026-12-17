@@ -9,7 +9,7 @@ import { getViewer } from "@/lib/viewer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
-  return { title: i18n._(msg`はじめての設定`) };
+  return { title: i18n._(msg`初期設定`) };
 }
 
 // The first screens after registering: a few optional questions about you (age band, gender), then how big

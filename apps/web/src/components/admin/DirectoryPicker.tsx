@@ -128,14 +128,14 @@ export function NearbyPlacesManager({ routeId, from }: { routeId: string; from: 
         {linked ? <span className="rounded-full bg-surface px-2 text-base">{linked.length}</span> : null}
       </summary>
       <div className="mt-3 flex flex-col gap-3">
-      <p className="text-base text-muted">{t`場所一覧の場所を、このコースにひもづけます。コースのページに「周辺の場所」として並び、大きな地図にもピンが出ます。変更はすぐに保存されます。`}</p>
+      <p className="text-base text-muted">{t`施設一覧のスポットをこのコースに紐づけます。コース詳細ページに「周辺の施設」として表示され、全体マップにもピンが表示されます。変更は即時保存されます。`}</p>
       {error ? (
         <p role="alert" className="text-base font-bold text-danger">
           {messages[error]}
         </p>
       ) : null}
 
-      {linked && linked.length === 0 ? <p className="text-base">{t`まだ、ひもづけた場所はありません。`}</p> : null}
+      {linked && linked.length === 0 ? <p className="text-base">{t`紐づけられた施設はまだありません。`}</p> : null}
       <ul className="flex max-h-96 flex-col gap-1 overflow-y-auto">
         {(linked ?? []).map((p) => (
           <li key={p.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-surface px-3 py-1.5">
@@ -145,7 +145,7 @@ export function NearbyPlacesManager({ routeId, from }: { routeId: string; from: 
               {p.published ? null : <span className="ml-2 rounded-full border border-dashed border-line px-1.5 text-sm text-muted">{t`下書き`}</span>}
             </span>
             <button type="button" disabled={busy !== null} onClick={() => void link(p, null)} className={chip}>
-              {t`はずす`}
+              {t`解除`}
             </button>
           </li>
         ))}
@@ -174,7 +174,7 @@ export function NearbyPlacesManager({ routeId, from }: { routeId: string; from: 
                   <span className="font-bold">{p.nameJa}</span>
                   <span className="ml-2 text-sm text-muted">{names[(placeCategories as readonly string[]).includes(p.category) ? (p.category as keyof typeof names) : "other"]}</span>
                   {distance(p.meters) ? <span className="ml-2 text-sm tabular-nums">{distance(p.meters)}</span> : null}
-                  {p.routeId ? <span className="ml-2 text-sm text-muted">{t`別のコースにひもづいています`}</span> : null}
+                  {p.routeId ? <span className="ml-2 text-sm text-muted">{t`他のコースに紐づけ済み`}</span> : null}
                 </span>
                 <button type="button" disabled={busy !== null} onClick={() => void link(p, routeId)} className={chip}>
                   {t`このコースに追加`}

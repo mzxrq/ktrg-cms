@@ -48,11 +48,11 @@ export function PasswordMethod({ hasEmail }: { hasEmail: boolean }) {
     setState({ hasPassword: true, allowed: true });
     setEditing(false);
     setTyped("");
-    setDone(t`パスワードを保存しました。確認のメールを送りました。`);
+    setDone(t`パスワードを保存し、確認メールを送信しました。`);
   }
 
   async function remove() {
-    if (busy || !(await confirmDialog({ title: t`パスワードを消しますか？`, body: t`メールの番号や顔・指紋では、これまでどおりログインできます。`, yes: t`消す` }))) return;
+    if (busy || !(await confirmDialog({ title: t`パスワードを削除しますか？`, body: t`メールの認証コードやパスキーでは、引き続きログインできます。`, yes: t`削除` }))) return;
     setBusy(true);
     setError(null);
     setDone(null);
@@ -60,20 +60,20 @@ export function PasswordMethod({ hasEmail }: { hasEmail: boolean }) {
     setBusy(false);
     if (!res.ok) return setError(res.code === "cancelled" ? null : res.code);
     setState({ hasPassword: false, allowed: true });
-    setDone(t`パスワードを消しました。`);
+    setDone(t`パスワードを削除しました。`);
   }
 
   return (
     <div className="flex flex-col gap-4 rounded-lg bg-surface p-4">
       <h2 className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`パスワード`}</h2>
       {!hasEmail ? (
-        <p className="text-lg">{t`パスワードを使うには、先にメールアドレスを追加してください。忘れたときに、メールで確認するためです。`}</p>
+        <p className="text-lg">{t`パスワードを設定するには、忘れた際の再設定用として先にメールアドレスを登録してください。`}</p>
       ) : (
         <>
           <p className="text-lg">
             {state.hasPassword
-              ? t`パスワードを設定しています。忘れたときは、メールの番号でログインして、ここで決めなおせます。`
-              : t`パスワードは、なくてもかまいません。決めておくと、メールを待たずにログインできます。`}
+              ? t`パスワードは設定済みです。忘れた場合はメールの認証コードでログインし、ここから再設定できます。`
+              : t`パスワードの設定は任意です。設定しておくと、メールの認証コードを待たずにログインできます。`}
           </p>
           {done ? (
             <p role="status" className="text-lg font-bold">
@@ -83,7 +83,7 @@ export function PasswordMethod({ hasEmail }: { hasEmail: boolean }) {
           <AuthError code={error} />
           {editing || !state.hasPassword ? (
             <form onSubmit={save} className="flex flex-col gap-4" noValidate>
-              <PasswordInput label={t`新しいパスワード`} value={typed} onChange={setTyped} autoComplete="new-password" hint={t`8文字以上にしてください。記号はなくてもかまいません。`} />
+              <PasswordInput label={t`新しいパスワード`} value={typed} onChange={setTyped} autoComplete="new-password" hint={t`8文字以上で入力してください（記号は不要です）。`} />
               <button type="submit" disabled={busy || !typed} className={primaryButton}>
                 {t`パスワードを保存する`}
               </button>
@@ -96,10 +96,10 @@ export function PasswordMethod({ hasEmail }: { hasEmail: boolean }) {
           ) : (
             <div className="flex flex-col gap-3">
               <button type="button" onClick={() => setEditing(true)} className={secondaryButton}>
-                {t`パスワードを変える`}
+                {t`パスワードを変更`}
               </button>
               <button type="button" onClick={remove} disabled={busy} className={secondaryButton}>
-                {t`パスワードを消す`}
+                {t`パスワードを削除`}
               </button>
             </div>
           )}

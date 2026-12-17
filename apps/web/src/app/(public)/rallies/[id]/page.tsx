@@ -123,7 +123,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
             <Trans>コンプリート！</Trans>
           </p>
           <p className="text-xl font-bold">
-            <Trans>{rally.total}か所、すべてそろいました。</Trans>
+            <Trans>全{rally.total}か所のスタンプを獲得しました。</Trans>
           </p>
           {finishedAt ? (
             <p className="text-lg text-muted">
@@ -143,7 +143,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
             {stamped}
             <span className="ml-2 text-3xl text-muted">/ {rally.total}</span>
           </p>
-          <Bar stamped={stamped} total={rally.total} label={i18n._(msg`スタンプの進み具合`)} />
+          <Bar stamped={stamped} total={rally.total} label={i18n._(msg`スタンプの進捗`)} />
           <p className="text-xl font-bold">{stamped === 0 ? <Trans>まだスタンプはありません。</Trans> : <Trans>あと{rally.total - stamped}か所</Trans>}</p>
           <LastUpdated iso={detail.updatedAt} locale={i18n.locale} />
         </section>
@@ -152,7 +152,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
       {!isSoon(rally) ? (
         <section className="order-5 mx-4 flex flex-col gap-3 wide:order-none">
           <Link href={startHref} className={stamped === 0 ? button : quietButton}>
-            {stamped === 0 ? <Trans>いますぐはじめる</Trans> : <Trans>つづきをはじめる</Trans>}
+            {stamped === 0 ? <Trans>今すぐ始める</Trans> : <Trans>続きから始める</Trans>}
           </Link>
           {canStampHere ? <RallyNearbyStamp places={detail.places} held={held} locale={i18n.locale} rallyName={name} quiet={stamped === 0} /> : null}
           <BookmarkButton id={rally.id} wide />
@@ -162,7 +162,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
       {rally.total > 0 ? (
         <section className="order-7 flex flex-col gap-3 px-4 wide:order-none">
           <h2 className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">
-            <Trans>めぐる場所</Trans>
+            <Trans>スポット一覧</Trans>
           </h2>
           <RallyBook pages={pages}>
             <RallyTrail places={pages} held={heldSet} locale={i18n.locale} />

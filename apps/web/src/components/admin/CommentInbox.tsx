@@ -99,7 +99,7 @@ export function CommentInbox({ initial, locale }: { initial: CommentPage; locale
 
   return (
     <div className="flex flex-col gap-4">
-      <div role="group" aria-label={t`いまの状態`} className="flex flex-wrap gap-2 border-b border-line pb-3">
+      <div role="group" aria-label={t`現在の状態`} className="flex flex-wrap gap-2 border-b border-line pb-3">
         {COMMENT_TABS.map((k) => (
           <button key={k} type="button" aria-pressed={tab === k} disabled={busy} onClick={() => void load(k, 1)} className={`tap-target rounded-full px-5 text-lg font-bold ${tab === k ? "bg-ink text-paper" : "hover:bg-surface"}`}>
             {tabName[k]}
@@ -115,7 +115,7 @@ export function CommentInbox({ initial, locale }: { initial: CommentPage; locale
           void load(tab, 1);
         }}
       >
-        <input type="search" value={words} onChange={(e) => setWords(e.target.value)} aria-label={t`コメントをさがす`} placeholder={t`コメントをさがす`} className="tap-target min-w-0 flex-1 rounded-full border border-line bg-paper px-4 text-lg" />
+        <input type="search" value={words} onChange={(e) => setWords(e.target.value)} aria-label={t`コメントを検索`} placeholder={t`コメントを検索`} className="tap-target min-w-0 flex-1 rounded-full border border-line bg-paper px-4 text-lg" />
         <button type="submit" disabled={busy} className="tap-target rounded-full bg-ink px-5 text-lg font-bold text-paper">
           {t`探す`}
         </button>

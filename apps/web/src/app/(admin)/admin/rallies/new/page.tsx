@@ -24,7 +24,7 @@ export default async function NewRallyPage() {
   if (!places.body?.ok || !courses.body?.ok || !routes.body?.ok) {
     return (
       <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
-        <Trans>ラリーを読み込めませんでした。しばらくしてから、ページを開き直してください。</Trans>
+        <Trans>ラリーを読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
       </p>
     );
   }
@@ -33,7 +33,7 @@ export default async function NewRallyPage() {
   return (
     <div className="flex max-w-4xl flex-col gap-4">
       <AdminBack href="/admin/rallies">
-        <Trans>ラリー一覧にもどる</Trans>
+        <Trans>ラリー一覧に戻る</Trans>
       </AdminBack>
       <RallyCreate places={places.body.candidates} courses={courses.body.candidates} routeNames={routeNames} locale={i18n.locale} />
     </div>

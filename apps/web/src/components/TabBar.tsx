@@ -163,8 +163,8 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
           type="button"
           onClick={() => setFolded(!mini)}
           aria-expanded={!mini}
-          aria-label={mini ? t`メニューを開く` : t`メニューをたたむ`}
-          title={mini ? t`開く` : t`たたむ`}
+          aria-label={mini ? t`メニューを開く` : t`メニューを折りたたむ`}
+          title={mini ? t`開く` : t`折りたたむ`}
           className={`tap-target hidden items-center justify-center rounded-full text-ink hover:bg-surface wide:inline-flex ${mini ? "mx-auto mt-3 shrink-0" : "absolute right-5 top-5"}`}
         >
           <PanelIcon />
