@@ -282,6 +282,19 @@ export const visitCounts = pgTable(
 );
 
 /**
+ * The monthly report by email, one row per report month (YYYY-MM): the one-time print link the scheduled job is given (only its
+ * SHA-256 is kept; cleared once used), when the report was read through it, and when it was emailed. A month is emailed once.
+ */
+export const reportMailings = pgTable("report_mailings", {
+  month: text("month").primaryKey(),
+  printTokenHash: text("print_token_hash"),
+  printTokenExpiresAt: timestamp("print_token_expires_at", { withTimezone: true }),
+  printedAt: timestamp("printed_at", { withTimezone: true }),
+  sentAt: timestamp("sent_at", { withTimezone: true }),
+  createdAt: createdAt(),
+});
+
+/**
  * The details of one photo, kept with the photo so every form that uses it can fill them in (user, 2026-12-01): who
  * took it or where it is from (`credit`), the page it came from, and what it shows in Japanese and English. Keyed by the
  * photo's address, the same value forms store in photo_url and photos[].url. Set in the photo library; a form save also

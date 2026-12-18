@@ -84,6 +84,8 @@ export const users = pgTable(
     restrictedAt: timestamp("restricted_at", { withTimezone: true }),
     restrictedUntil: timestamp("restricted_until", { withTimezone: true }),
     restrictionReason: text("restriction_reason"),
+    // An admin asked for the monthly report by email (reports/report-mail.ts); only sent while they may still read it.
+    reportEmail: boolean("report_email").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
