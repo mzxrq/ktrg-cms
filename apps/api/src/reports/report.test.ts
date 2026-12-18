@@ -123,12 +123,15 @@ describe("the report", () => {
     const store = createMemoryReportStore({
       signupsByMonth: [{ month: "2027-01", users: 1 }, { month: "2026-12", users: 2 }, { month: "2025-04", users: 3 }],
       stampsBySpotMonth: [{ spotId: SPOT, name: "x", nameEn: null, month: "2027-01", stamps: 1 }, { spotId: SPOT, name: "x", nameEn: null, month: "2026-11", stamps: 4 }],
+      rallyStampsByMonth: [{ rallyId: SPOT, kind: "places", name: "経塚スタンプラリー", month: "2026-12", n: 3 }, { rallyId: SPOT, kind: "places", name: "経塚スタンプラリー", month: "2027-01", n: 1 }],
+      rallyFinishesByMonth: [{ rallyId: SPOT, kind: "course", name: "x", month: "2027-02", n: 1 }],
     });
     const off = await createReportService({ store, now }).monthly("2026-12");
     expect(off.ga4).toEqual({ status: "off" });
     expect(off.madeOn).toBe("2026-12-16");
     expect(off.signups.map((s) => s.month)).toEqual(["2025-04", "2026-12"]);
     expect(off.stamps).toHaveLength(1);
+    expect(off.rallies).toEqual({ stamps: [{ rallyId: SPOT, kind: "places", name: "経塚スタンプラリー", month: "2026-12", n: 3 }], finished: [] });
 
     const lines: string[] = [];
     const failing: Ga4Client = { run: async () => Promise.reject(new Ga4Error("report", 403)) };
