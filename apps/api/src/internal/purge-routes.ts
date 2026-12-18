@@ -21,13 +21,15 @@ function sameSecret(given: string, expected: string): boolean {
  *   cannot be poked.
  * - It answers only with a count, never an id or an email.
  */
+/** For a scheduler's route: null when the caller may go on, otherwise the refusal (404 with no secret set up, 401 with a wrong one). */
+export const cronRefusal = (cronSecret: string | undefined) => (authorization: string | undefined, set: Parameters<typeof fail>[0]) => {
+  if (!cronSecret) return fail(set, 404, "not_found");
+  const match = /^Bearer (.+)$/.exec(authorization ?? "");
+  return !match || !sameSecret(match[1]!, cronSecret) ? fail(set, 401, "unauthenticated") : null;
+};
+
 export function purgeRoutes(getServices: () => Pick<MeServices, "me"> & Partial<Pick<FuriganaServices, "furigana">>, cronSecret: string | undefined) {
-  /** null when the caller may go on, otherwise the refusal (404 with no secret set up, 401 with a wrong one). */
-  const refuse = (authorization: string | undefined, set: Parameters<typeof fail>[0]) => {
-    if (!cronSecret) return fail(set, 404, "not_found");
-    const match = /^Bearer (.+)$/.exec(authorization ?? "");
-    return !match || !sameSecret(match[1]!, cronSecret) ? fail(set, 401, "unauthenticated") : null;
-  };
+  const refuse = cronRefusal(cronSecret);
   return new Elysia({ prefix: "/internal", detail: { hide: true } })
     .post("/purge-deletions", async ({ headers, set }) => {
       const no = refuse(headers.authorization, set);

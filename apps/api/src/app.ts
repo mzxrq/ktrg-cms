@@ -58,7 +58,9 @@ import { createDrizzleDashboardStore } from "./dashboard/dashboard-store";
 import { dashboardRoutes } from "./dashboard/dashboard";
 import { createGa4Client, ga4SettingsFrom } from "./reports/ga4";
 import { reportRoutes } from "./reports/report";
+import { reportMailRoutes } from "./reports/report-mail-routes";
 import { createDrizzleReportStore } from "./reports/report-store";
+import { createDrizzleReportMailStore } from "./reports/report-mail-store";
 import { createDrizzleVisitStore } from "./visits/visit-store";
 import { visitRoutes } from "./visits/visits";
 import { createDrizzleSiteSettingsStore } from "./site-settings/site-settings-store";
@@ -114,6 +116,7 @@ function getServices(): Services {
         visits: createDrizzleVisitStore(db),
         dashboard: createDrizzleDashboardStore(db),
         report: createDrizzleReportStore(db),
+        reportMail: createDrizzleReportMailStore(db),
         auditList: createDrizzleAuditListStore(db),
         placeList: createDrizzlePlaceListStore(db),
         userList: createDrizzleUserListStore(db),
@@ -241,6 +244,7 @@ export function createApp(
     .use(listReadRoutes(placeList, getServices, opts))
     .use(listReadRoutes(userList, getServices, opts))
     .use(userRoleRoutes(getServices, opts))
+    .use(reportMailRoutes(getServices, opts, opts.cronSecret))
     .use(purgeRoutes(getServices, opts.cronSecret));
 }
 

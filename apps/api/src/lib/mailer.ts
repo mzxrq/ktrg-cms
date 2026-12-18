@@ -6,6 +6,8 @@ export interface MailMessage {
   subject: string;
   text: string;
   html?: string;
+  /** Files sent with the email (the monthly report's PDF). */
+  attachments?: { filename: string; content: Buffer; contentType: string }[];
 }
 
 /**
@@ -33,8 +35,9 @@ export function createConsoleMailer(
   log: (line: string) => void = console.log,
 ): Mailer {
   return {
-    async send({ to, subject, text }) {
-      log(`[mail:console] from=${from} to=${to} subject=${subject}\n${text}`);
+    async send({ to, subject, text, attachments }) {
+      const files = attachments?.map((a) => `\n[attachment] ${a.filename} (${a.content.length} bytes)`).join("") ?? "";
+      log(`[mail:console] from=${from} to=${to} subject=${subject}\n${text}${files}`);
     },
   };
 }
