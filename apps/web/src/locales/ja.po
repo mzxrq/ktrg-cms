@@ -57,7 +57,7 @@ msgstr "（解除するまで）"
 msgid "（達成）"
 msgstr "（達成）"
 
-#: src/app/(admin)/admin/report/page.tsx:44
+#: src/app/(admin)/admin/report/page.tsx:47
 #: src/components/admin/MonthlyReport.tsx:388
 msgid "（集計中）"
 msgstr "（集計中）"
@@ -1097,7 +1097,7 @@ msgstr "アクセス・交通"
 msgid "アクセス・交通の補足"
 msgstr "アクセス・交通の補足"
 
-#: src/app/(admin)/admin/report/page.tsx:60
+#: src/app/(admin)/admin/report/page.tsx:70
 msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 msgstr "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 
@@ -4091,6 +4091,14 @@ msgstr "ルート線未確認"
 #: src/components/map/MapLayersSheet.tsx:53
 msgid "レイヤー"
 msgstr "レイヤー"
+
+#: src/components/admin/ReportSubscription.tsx:31
+msgid "レポートのメール配信を停止しました。"
+msgstr "レポートのメール配信を停止しました。"
+
+#: src/app/report-print/page.tsx:42
+msgid "レポートを読み込めませんでした。リンクの有効期限が切れているか、すでに使用されています。"
+msgstr "レポートを読み込めませんでした。リンクの有効期限が切れているか、すでに使用されています。"
 
 #: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
@@ -7110,7 +7118,7 @@ msgstr "更新できませんでした。保存済みの地図はそのまま使
 msgid "書き方"
 msgstr "書き方"
 
-#: src/app/(admin)/admin/report/page.tsx:40
+#: src/app/(admin)/admin/report/page.tsx:43
 msgid "月"
 msgstr "月"
 
@@ -7122,8 +7130,12 @@ msgstr "月曜の時間を火〜金にコピー"
 msgid "月曜日"
 msgstr "月曜日"
 
-#: src/app/(admin)/admin/report/page.tsx:16
-#: src/app/(admin)/admin/report/page.tsx:60
+#: src/components/admin/ReportSubscription.tsx:44
+msgid "月次アクセス総集計レポートをメールで受け取る"
+msgstr "月次アクセス総集計レポートをメールで受け取る"
+
+#: src/app/(admin)/admin/report/page.tsx:17
+#: src/app/(admin)/admin/report/page.tsx:70
 #: src/components/admin/admin-menu.tsx:59
 msgid "月次レポート"
 msgstr "月次レポート"
@@ -7540,6 +7552,10 @@ msgstr "残すのにおすすめ"
 #: src/components/navigation/NavigationHud.tsx:356
 msgid "残り {0}（{1}）"
 msgstr "残り {0}（{1}）"
+
+#: src/components/admin/ReportSubscription.tsx:31
+msgid "毎月1日に、前月のレポートをメールでお送りします。"
+msgstr "毎月1日に、前月のレポートをメールでお送りします。"
 
 #: src/components/map/PlacesPanel.tsx:44
 #: src/components/PointKindName.tsx:15
@@ -8781,7 +8797,7 @@ msgstr "表示"
 msgid "表示・設定"
 msgstr "表示・設定"
 
-#: src/app/(admin)/admin/report/page.tsx:51
+#: src/app/(admin)/admin/report/page.tsx:54
 #: src/app/(admin)/admin/visits/page.tsx:87
 #: src/components/admin/HomeLayoutEditor.tsx:168
 msgid "表示する"
@@ -9175,7 +9191,7 @@ msgstr "読み込めませんでした。"
 
 #: src/app/(admin)/admin/attention/page.tsx:83
 #: src/app/(admin)/admin/page.tsx:59
-#: src/app/(admin)/admin/report/page.tsx:70
+#: src/app/(admin)/admin/report/page.tsx:80
 #: src/app/(admin)/admin/visits/page.tsx:93
 msgid "読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr "読み込めませんでした。時間をおいてページを再読み込みしてください。"

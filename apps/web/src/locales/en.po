@@ -57,7 +57,7 @@ msgstr " (until an admin lifts it)"
 msgid "（達成）"
 msgstr "(reached)"
 
-#: src/app/(admin)/admin/report/page.tsx:44
+#: src/app/(admin)/admin/report/page.tsx:47
 #: src/components/admin/MonthlyReport.tsx:388
 msgid "（集計中）"
 msgstr " (in progress)"
@@ -1097,7 +1097,7 @@ msgstr "Access & Transport"
 msgid "アクセス・交通の補足"
 msgstr "Additional access notes"
 
-#: src/app/(admin)/admin/report/page.tsx:60
+#: src/app/(admin)/admin/report/page.tsx:70
 msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 msgstr "Visits (the site's own counts and Google Analytics), registered users and stamps, month by month. Use \"Print / save as PDF\" to save it as a PDF."
 
@@ -4091,6 +4091,14 @@ msgstr "Course line unverified"
 #: src/components/map/MapLayersSheet.tsx:53
 msgid "レイヤー"
 msgstr "Layers"
+
+#: src/components/admin/ReportSubscription.tsx:31
+msgid "レポートのメール配信を停止しました。"
+msgstr "You will no longer receive the report by email."
+
+#: src/app/report-print/page.tsx:42
+msgid "レポートを読み込めませんでした。リンクの有効期限が切れているか、すでに使用されています。"
+msgstr "The report could not be loaded. The link has expired or has already been used."
 
 #: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
@@ -7110,7 +7118,7 @@ msgstr "Could not update. Your previously saved map is still available."
 msgid "書き方"
 msgstr "How to write"
 
-#: src/app/(admin)/admin/report/page.tsx:40
+#: src/app/(admin)/admin/report/page.tsx:43
 msgid "月"
 msgstr "Month"
 
@@ -7122,8 +7130,12 @@ msgstr "Copy Monday's hours to Tuesday–Friday"
 msgid "月曜日"
 msgstr "Monday"
 
-#: src/app/(admin)/admin/report/page.tsx:16
-#: src/app/(admin)/admin/report/page.tsx:60
+#: src/components/admin/ReportSubscription.tsx:44
+msgid "月次アクセス総集計レポートをメールで受け取る"
+msgstr "Subscribe to the monthly site access report"
+
+#: src/app/(admin)/admin/report/page.tsx:17
+#: src/app/(admin)/admin/report/page.tsx:70
 #: src/components/admin/admin-menu.tsx:59
 msgid "月次レポート"
 msgstr "Monthly report"
@@ -7540,6 +7552,10 @@ msgstr "Best to keep"
 #: src/components/navigation/NavigationHud.tsx:356
 msgid "残り {0}（{1}）"
 msgstr "{0} left ({1})"
+
+#: src/components/admin/ReportSubscription.tsx:31
+msgid "毎月1日に、前月のレポートをメールでお送りします。"
+msgstr "The previous month's report will be emailed to you on the 1st of each month."
 
 #: src/components/map/PlacesPanel.tsx:44
 #: src/components/PointKindName.tsx:15
@@ -8781,7 +8797,7 @@ msgstr "View"
 msgid "表示・設定"
 msgstr "Display & Settings"
 
-#: src/app/(admin)/admin/report/page.tsx:51
+#: src/app/(admin)/admin/report/page.tsx:54
 #: src/app/(admin)/admin/visits/page.tsx:87
 #: src/components/admin/HomeLayoutEditor.tsx:168
 msgid "表示する"
@@ -9175,7 +9191,7 @@ msgstr "Could not load."
 
 #: src/app/(admin)/admin/attention/page.tsx:83
 #: src/app/(admin)/admin/page.tsx:59
-#: src/app/(admin)/admin/report/page.tsx:70
+#: src/app/(admin)/admin/report/page.tsx:80
 #: src/app/(admin)/admin/visits/page.tsx:93
 msgid "読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr "Could not load data. Please wait a moment and reload the page."
