@@ -22,6 +22,10 @@ export interface ReportStore {
   signupsByMonth(): Promise<{ month: string; users: number }[]>;
   /** Stamps not revoked, per place and month (Japan time), with the place's Japanese and English names. */
   stampsBySpotMonth(): Promise<({ spotId: string; month: string; stamps: number } & PlaceNames)[]>;
+  /** Stamps not revoked per published rally and month (Japan time): a rally of places by its places, a rally of courses by its courses' places. */
+  rallyStampsByMonth(): Promise<RallyCount[]>;
+  /** Visitors who finished each published rally, per month (Japan time). */
+  rallyFinishesByMonth(): Promise<RallyCount[]>;
   /** Every place's names, to name the page views counted by address. */
   spotNames(): Promise<({ id: string } & PlaceNames)[]>;
   /** Our own counted views of place pages (/spots/…) per month (YYYY-MM) and page, for days `from` to `to`. */
@@ -32,6 +36,15 @@ export interface ReportStore {
 export interface PlaceNames {
   name: string | null;
   nameEn: string | null;
+}
+
+/** One rally's count in one month, with its Japanese name (null: not written). */
+export interface RallyCount {
+  rallyId: string;
+  kind: "places" | "course";
+  name: string | null;
+  month: string;
+  n: number;
 }
 
 export interface Ga4Part {
@@ -71,6 +84,8 @@ export interface MonthlyReport {
   /** Every month up to and including the report's. */
   signups: { month: string; users: number }[];
   stamps: ({ spotId: string; month: string; stamps: number } & PlaceNames)[];
+  /** Per rally and month: stamps in it and visitors who finished it, up to the report's month. */
+  rallies: { stamps: RallyCount[]; finished: RallyCount[] };
 }
 
 const lastDay = (month: string) => {
@@ -212,6 +227,7 @@ export function createReportService(deps: { store: ReportStore; ga4?: Ga4Client;
       // At most three database queries at a time (the pool note in dashboard.ts); GA4 is not the database.
       const [g, ages, genders, signups] = await Promise.all([ga4(), deps.store.ages(), deps.store.genders(), deps.store.signupsByMonth()]);
       const [stamps, spotNames, pages] = await Promise.all([deps.store.stampsBySpotMonth(), deps.store.spotNames(), deps.store.placePageViews(`${month.slice(0, 4)}-01-01`, end)]);
+      const [rallyStamps, finished] = await Promise.all([deps.store.rallyStampsByMonth(), deps.store.rallyFinishesByMonth()]);
       // One after another: summary() itself runs up to three queries at once.
       const daily = await visits.daily(`${month}-01`, end);
       const summary = await visits.summary(`${month}-01`, end, null);
@@ -225,6 +241,7 @@ export function createReportService(deps: { store: ReportStore; ga4?: Ga4Client;
         genders,
         signups: signups.filter((s) => s.month <= month).sort((a, b) => a.month.localeCompare(b.month)),
         stamps: stamps.filter((s) => s.month <= month),
+        rallies: { stamps: rallyStamps.filter((r) => r.month <= month), finished: finished.filter((r) => r.month <= month) },
       };
     },
   };
@@ -237,6 +254,8 @@ export function createMemoryReportStore(data: Partial<{ [K in keyof ReportStore]
     genders: async () => data.genders ?? [],
     signupsByMonth: async () => data.signupsByMonth ?? [],
     stampsBySpotMonth: async () => data.stampsBySpotMonth ?? [],
+    rallyStampsByMonth: async () => data.rallyStampsByMonth ?? [],
+    rallyFinishesByMonth: async () => data.rallyFinishesByMonth ?? [],
     spotNames: async () => data.spotNames ?? [],
     placePageViews: async (from, to) => (data.placePageViews ?? []).filter((r) => r.month >= from.slice(0, 7) && r.month <= to.slice(0, 7)),
   };
@@ -255,7 +274,7 @@ export function reportRoutes(getServices: () => ReportServices, opts: RouteOptio
       // Each look asks Google for five reports: kept to a person's fair share.
       rateLimit: { adminWriteUser: "user.id" },
       query: t.Object({ month: t.Optional(t.String({ pattern: MONTH_PATTERN })) }),
-      detail: { summary: "The monthly report: our own views per day, region and place; GA4 visitors, devices, browsers and OS; registered users and stamps per place" },
+      detail: { summary: "The monthly report: our own views per day, region and place; GA4 visitors, devices, browsers and OS; registered users, stamps per place and stamps and finishes per rally" },
     })
     // アクセス解析's simpler share of the report, for the days it shows. Counts only, so whoever may read visits may read it.
     .get(

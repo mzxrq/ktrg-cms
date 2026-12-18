@@ -289,39 +289,20 @@ function Table({ headers, rows, foot, numeric = [], small = false }: { headers: 
   );
 }
 
-/**
- * The report with its own language switch, so a Japanese and an English copy can be printed without changing the admin's
- * language. Everything inside, labels, month names, number formats and place names, follows the report's language.
- */
-export function MonthlyReportIn({ report, adminLocale, controls }: { report: Report; adminLocale: string; /** The month picker: shares the row, the language on the right (below it on a narrow screen). */ controls: ReactNode }) {
+/** The report, always in Japanese (the manager, 2026-12-18: no English copy), whatever the admin's own language. */
+export function MonthlyReportIn({ report, adminLocale, controls }: { report: Report; adminLocale: string; /** The month picker. */ controls: ReactNode }) {
   const { t } = useLingui();
   const adminLang = adminLocale === "en" ? "en" : "ja";
-  const [lang, setLang] = useState<"ja" | "en">(adminLang);
-  const other = useOtherI18n(adminLang, lang);
+  const japanese = useOtherI18n(adminLang, "ja");
   const body = (
-    <div lang={lang}>
+    <div lang="ja">
       <MonthlyReport report={report} />
     </div>
   );
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 print:hidden">
-        {controls}
-        <div role="group" aria-labelledby="report-lang" className="flex flex-col gap-1">
-          <span id="report-lang" className="text-base font-bold">
-            {t`レポートの言語`}
-          </span>
-          <div className="flex gap-2">
-            {/* Each button is a language's own name, never translated. */}
-            {(["ja", "en"] as const).map((l) => (
-              <button key={l} type="button" lang={l} aria-pressed={lang === l} onClick={() => setLang(l)} className="tap-target rounded-full border border-line px-5 text-base font-bold aria-pressed:bg-selected aria-pressed:text-on-selected">
-                {l === "ja" ? "日本語" : "English"}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      {lang === adminLang ? body : other ? <I18nProvider i18n={other}>{body}</I18nProvider> : <p role="status" className="text-lg">{t`読み込み中`}</p>}
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-4 print:hidden">{controls}</div>
+      {adminLang === "ja" ? body : japanese ? <I18nProvider i18n={japanese}>{body}</I18nProvider> : <p role="status" className="text-lg">{t`読み込み中`}</p>}
     </div>
   );
 }
@@ -360,11 +341,6 @@ function MonthlyReport({ report }: { report: Report }) {
   const rest = t`その他`;
   const consent = t`アクセス数は、アクセス解析に同意した方のみの集計です。`;
   const g = report.ga4;
-  /** A place's name in the report's language. */
-  const nameOf = (p: { name: string | null; nameEn: string | null }): string | null => {
-    if (i18n.locale === "en" && p.nameEn) return p.nameEn;
-    return p.name;
-  };
   const unknown = t`不明`;
   /**
    * One row's place as "country / region / city" in the report's language. A part may be empty (our counts: an opted-out
@@ -396,8 +372,7 @@ function MonthlyReport({ report }: { report: Report }) {
   const ages = [...report.ages].sort((a, b) => (a.key === null ? 1 : b.key === null ? -1 : Object.keys(ageNames).indexOf(a.key) - Object.keys(ageNames).indexOf(b.key)));
   const genders = [...report.genders].sort((a, b) => (a.key === null ? 1 : b.key === null ? -1 : Object.keys(genderNames).indexOf(a.key) - Object.keys(genderNames).indexOf(b.key)));
   const userTotal = report.ages.reduce((a, r) => a + r.users, 0);
-  const columns = periods(year, firstYearOf([...report.signups, ...report.stamps].map((s) => s.month), year));
-  const stampTable = pivot(report.stamps.map((s) => ({ id: s.spotId, name: nameOf(s), month: s.month, n: s.stamps })), columns.length, (m) => periodIndex(m, columns), t`（名前なし）`);
+  const columns = periods(year, firstYearOf([...report.signups, ...report.stamps, ...report.rallies.finished].map((s) => s.month), year));
   const signupCells = columns.map((_, i) => report.signups.filter((s) => periodIndex(s.month, columns) === i).reduce((a, s) => a + s.users, 0));
 
   return (
@@ -507,7 +482,7 @@ function MonthlyReport({ report }: { report: Report }) {
 
       <Section no={6} title={t`場所のページビュー`} notes={[t`場所のページビューは、場所のページが開かれた回数です。スタンプを押さなくても数えられます。`, ownNote]}>
         {(() => {
-          const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: nameOf(p), month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
+          const v = pivot(report.placeViews.map((p) => ({ id: p.spotId, name: p.name, month: p.month, n: p.views })), 12, (m) => (m.startsWith(`${year}-`) ? Number(m.slice(5, 7)) - 1 : -1), t`（名前なし）`);
           return (
             <Table
               headers={[t`場所`, ...Array.from({ length: 12 }, (_, i) => monthName(i + 1)), t`計`]}
@@ -534,15 +509,31 @@ function MonthlyReport({ report }: { report: Report }) {
         </div>
       </Section>
 
-      <Section no={8} title={t`場所別スタンプ獲得数`} notes={[t`スタンプ獲得数は、登録ユーザーが場所でスタンプを押した数です（取り消したものは除きます）。`]}>
-        <Table
-          headers={[t`場所`, ...columns.map(periodName), t`計`]}
-          numeric={Array.from({ length: columns.length + 1 }, (_, i) => i + 1)}
-          small
-          rows={stampTable.rows.map((r) => [r.name, ...r.cells.map((n) => (n ? n.toLocaleString() : "")), r.total.toLocaleString()])}
-          foot={[t`合計`, ...stampTable.totals.map((n) => n.toLocaleString()), stampTable.total.toLocaleString()]}
-        />
-      </Section>
+      {([
+        [8, t`経塚スタンプラリー`, "places"],
+        [9, t`コース別スタンプラリー`, "course"],
+      ] as const).map(([no, title, kind]) => (
+        <Section key={kind} no={no} title={title} notes={[t`スタンプ獲得数は、登録ユーザーがラリーの場所でスタンプを押した数です（取り消したものは除きます）。1か所のスタンプは、その場所を含むすべてのラリーで数えます。`, t`達成者数は、ラリーを達成した登録ユーザーの数です（達成した月に数えます）。`]}>
+          {([
+            [t`スタンプ獲得数`, report.rallies.stamps],
+            [t`達成者数`, report.rallies.finished],
+          ] as const).map(([label, counts]) => {
+            const table = pivot(counts.filter((r) => r.kind === kind).map((r) => ({ id: r.rallyId, name: r.name, month: r.month, n: r.n })), columns.length, (m) => periodIndex(m, columns), t`（名前なし）`);
+            return (
+              <div key={label} className="flex flex-col gap-2">
+                <h3 className="text-lg font-bold">{label}</h3>
+                <Table
+                  headers={[t`ラリー`, ...columns.map(periodName), t`計`]}
+                  numeric={Array.from({ length: columns.length + 1 }, (_, i) => i + 1)}
+                  small
+                  rows={table.rows.map((r) => [r.name, ...r.cells.map((n) => (n ? n.toLocaleString() : "")), r.total.toLocaleString()])}
+                  foot={[t`合計`, ...table.totals.map((n) => n.toLocaleString()), table.total.toLocaleString()]}
+                />
+              </div>
+            );
+          })}
+        </Section>
+      ))}
     </article>
   );
 }
