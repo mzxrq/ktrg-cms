@@ -63,6 +63,8 @@ export const AUTH_LIMITS = {
   // Keyed by user id: deletion requests and cancels. Each request emails the owner, so a
   // request/cancel loop must not be able to flood their inbox.
   meDeletionUser: { name: "me-deletion-user", limit: 5, windowMs: 15 * MINUTE },
+  // Keyed by IP: reading the monthly report through its one-time print link (once a month, from the web server).
+  reportPrintIp: { name: "report-print-ip", limit: 20, windowMs: 15 * MINUTE },
   // Keyed by IP: the page-view count. A person opens a page every few seconds at most; a script would be inflating the numbers.
   visitIp: { name: "visit-ip", limit: 120, windowMs: 15 * MINUTE },
   // Keyed by IP: a video's subtitles are read when it is played; the site's cache answers most of them.

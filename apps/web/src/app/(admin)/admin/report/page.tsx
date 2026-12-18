@@ -10,6 +10,7 @@ import { todayInJapan } from "@/lib/notices";
 import { getViewer } from "@/lib/viewer";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { MonthlyReportIn, MonthSelect, PrintButton } from "@/components/admin/MonthlyReport";
+import { ReportSubscription } from "@/components/admin/ReportSubscription";
 
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
@@ -27,6 +28,8 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
   const asked = q.month && MONTH.test(q.month) ? q.month : null;
   const { status, body } = await adminGet<({ ok: true } & Report) | null>(`/report${asked ? `?month=${asked}` : ""}`);
   const report = status === 200 && body?.ok ? body : null;
+  const subscription = await adminGet<{ ok: true; subscribed: boolean } | null>("/report/subscription");
+  const subscribed = subscription.status === 200 && subscription.body?.ok ? subscription.body.subscribed : null;
   // The choices: from the first month with a registration or stamp (nothing earlier to report; both lists hold every month up
   // to the report's) to this month, newest first.
   const thisMonth = todayInJapan().slice(0, 7);
@@ -53,6 +56,13 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
       </noscript>
     </form>
   );
+  // Unread (the API did not answer): left off the page rather than shown in a state that may be wrong.
+  const controls = (
+    <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+      {monthForm}
+      {subscribed === null ? null : <ReportSubscription initial={subscribed} />}
+    </div>
+  );
 
   return (
     <div className="flex max-w-6xl flex-col gap-6">
@@ -62,10 +72,10 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
         </AdminPageHeader>
       </div>
       {report ? (
-        <MonthlyReportIn report={report} adminLocale={i18n.locale} controls={monthForm} />
+        <MonthlyReportIn report={report} adminLocale={i18n.locale} controls={controls} />
       ) : (
         <>
-          <div className="print:hidden">{monthForm}</div>
+          <div className="print:hidden">{controls}</div>
           <p role="alert" className="rounded-2xl bg-surface p-6 text-lg font-bold text-danger">
             <Trans>読み込めませんでした。時間をおいてページを再読み込みしてください。</Trans>
           </p>

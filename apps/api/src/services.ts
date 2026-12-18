@@ -40,6 +40,7 @@ import { createContentService } from "./content/content-service";
 import { createRoutingService, withDailyCap, type RoutingService } from "./routing/routing-service";
 import type { Ga4Client } from "./reports/ga4";
 import { createMemoryReportStore, createReportService, type ReportServices, type ReportStore } from "./reports/report";
+import { createMemoryReportMailStore, createReportMailService, type ReportMailService, type ReportMailStore } from "./reports/report-mail";
 import type { ContentStore } from "./content/content-types";
 import type { RallyAdminServices } from "./rallies/rally-admin-routes";
 import { createRallyAdminService } from "./rallies/rally-admin-service";
@@ -57,7 +58,7 @@ import type { PhotoDetailsStore } from "./uploads/photo-details";
 import type { FileStorage } from "./uploads/upload-storage";
 
 /** Everything the routes use. */
-export type Services = { snapshots: SnapshotStore } & AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & DashboardServices & ReportServices & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
+export type Services = { snapshots: SnapshotStore } & AuthServices & PasskeyServices & PasswordServices & SsoServices & MeServices & ContentServices & UploadServices & RallyAdminServices & StampServices & StampListServices & NoticeServices & PostServices & CommentServices & AuthorServices & TagServices & BannerServices & PlaceServices & SiteSettingsServices & VisitServices & DashboardServices & ReportServices & { reportMail: ReportMailService } & AuditListServices & PlaceListServices & UserListServices & GuestServices & FuriganaServices & NavigationServices & MapOverviewServices;
 
 /** What the services are built from: the storage (database or in-memory) and the outside world. */
 export interface ServiceDeps {
@@ -87,6 +88,8 @@ export interface ServiceDeps {
     dashboard: DashboardStore;
     /** The monthly report's own counts; empty when left out (tests). */
     report?: ReportStore;
+    /** Who subscribed to the monthly report email, and each month's mailing; in memory when left out (tests). */
+    reportMail?: ReportMailStore;
     auditList: ListReadStore<AuditListRow>;
     placeList: ListReadStore<PlaceListRow>;
     userList: UserListStore;
@@ -123,6 +126,7 @@ export interface ServiceDeps {
  */
 export function createServices(deps: ServiceDeps): Services {
   const { stores, mailer, secret, now } = deps;
+  const report = createReportService({ store: stores.report ?? createMemoryReportStore(), ga4: deps.ga4, visits: stores.visits, now });
   const rateLimit = createRateLimiter({ store: stores.rateLimit, secret, now });
   const stamps = createStampService({ store: stores.stamps });
   const posts = createPostService({ store: stores.posts, photoHosts: deps.photoHosts, now, placeExists: async (id) => (await stores.places.get(id)) !== null, routeExists: async (id) => (await stores.content.getRoute(id)) !== null, spotExists: async (id) => (await stores.content.getSpot(id)) !== null, authorExists: async (id) => (await stores.authors.get(id)) !== null, tagExists: async (id) => (await stores.tags.get(id)) !== null });
@@ -183,7 +187,8 @@ export function createServices(deps: ServiceDeps): Services {
     siteSettings: settings,
     visits,
     dashboard: createDashboardService({ store: stores.dashboard, visits, settings, now }),
-    report: createReportService({ store: stores.report ?? createMemoryReportStore(), ga4: deps.ga4, visits: stores.visits, now }),
+    report,
+    reportMail: createReportMailService({ store: stores.reportMail ?? createMemoryReportMailStore(), report, mailer, appOrigin: deps.passkey.origin, now }),
     auditList: createListReader({ store: stores.auditList }),
     placeList: createListReader({ store: stores.placeList }),
     userList: createUserListService({ store: stores.userList, mailer, now }),

@@ -393,6 +393,9 @@ describe("user B cannot touch user A", () => {
     // Not for people: a scheduler calls it with a bearer secret (404 without one configured); see internal/purge-routes.test.ts.
     "POST /api/v1/internal/purge-deletions",
     "POST /api/v1/internal/furigana-refresh",
+    // The monthly report email's two steps; see reports/report-mail.test.ts.
+    "POST /api/v1/internal/monthly-report/start",
+    "POST /api/v1/internal/monthly-report/send",
   ]);
   /** A well-formed body for each logged-in route that needs one (validation runs before the guard). */
   const BODIES: Record<string, () => unknown> = {
@@ -400,6 +403,7 @@ describe("user B cannot touch user A", () => {
     "POST /api/v1/admin/furigana/refresh/read": () => ({ from: 0 }),
     "POST /api/v1/admin/furigana/refresh/apply": () => ({ words: [] }),
     "PATCH /api/v1/auth/passkeys/:id": () => ({ label: "x" }),
+    "PUT /api/v1/admin/report/subscription": () => ({ subscribed: true }),
     "POST /api/v1/auth/sso/:provider/link": () => ({}),
     "POST /api/v1/auth/sso/:provider/reauth": () => ({}),
     "PUT /api/v1/auth/password": () => ({ password: "yamabushi-walk" }),
