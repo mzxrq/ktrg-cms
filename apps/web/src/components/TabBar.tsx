@@ -133,9 +133,9 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
 
   const tabs = useSiteTabs();
 
-  // The label is capped at 4.25vw so "Routes" still fits a 320 px phone at the largest text size; wider screens never hit the cap.
+  // The label is capped at 4.5vw so "Courses" and スタンプ still fit a 320 px phone at the largest text size; at the normal size only screens under 356 px hit the cap.
   const item =
-    "flex min-h-[3.25rem] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[1.125rem] text-[min(0.875rem,4.25vw)] font-bold leading-tight [&_svg]:size-6 wide:min-h-14 md:flex-row md:justify-start md:gap-4 md:rounded-xl md:px-5 md:text-xl";
+    "flex min-h-[3.25rem] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[1.125rem] text-[min(1rem,4.5vw)] font-bold leading-tight [&_svg]:size-6 wide:min-h-14 md:flex-row md:justify-start md:gap-4 md:rounded-xl md:px-5 md:text-xl";
   // Folded, a tab is its icon over its word again, as on a phone.
   const miniItem = mini
     ? ` wide:flex-col wide:justify-center wide:gap-0.5 wide:rounded-[1.125rem] wide:px-0 wide:text-sm ${low ? "wide:min-h-12" : ""}`

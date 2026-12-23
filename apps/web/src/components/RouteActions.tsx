@@ -20,12 +20,14 @@ export function RouteActions({ route, settings }: { route: MapScreenRoute; setti
   const fixed = canNavigate(route);
   const row = "flex flex-wrap items-center gap-2 print:hidden";
   return (
-    // Over the navigation's own toast too (--nav-toast), which sits on the tab bar while a navigation runs.
+    // Over the navigation's own toast too (--nav-toast), which sits on the tab bar while a navigation runs. z-21: over the
+    // page's jump bar (FoldJumps, z-20), which can start at the same height. The shadow fills the gap down to the tab bar,
+    // which is a little lower than --tabbar-room.
     <div
       data-fixed-bar={fixed ? "" : undefined}
       className={
         fixed
-          ? `${row} fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset)+var(--nav-toast,0px))] z-20 border-t border-line/30 bg-paper px-4 py-2 @4xl:static @4xl:mt-4 @4xl:border-0 @4xl:bg-transparent @4xl:p-0`
+          ? `${row} fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset)+var(--nav-toast,0px))] z-21 border-t border-line/30 bg-paper px-4 py-2 shadow-[0_1.5rem_0_var(--color-paper)] @4xl:static @4xl:mt-4 @4xl:shadow-none @4xl:border-0 @4xl:bg-transparent @4xl:p-0`
           : `${row} mt-4`
       }
     >

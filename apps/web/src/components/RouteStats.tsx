@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { ChartIcon, ClockIcon, FlagIcon, MountainIcon, RouteIcon, RulerIcon } from "@/components/icons";
+import { useAboutTime } from "@/components/JourneyFacts";
 import { InfoTip } from "@/components/InfoTip";
 import { Stars } from "@/components/Stars";
 import { WalkStyleWord } from "@/components/RouteJourney";
@@ -10,6 +11,26 @@ import type { RouteSummary } from "@/lib/content";
 import type { WalkStyle } from "@/lib/walk-style";
 
 type Stats = Pick<RouteSummary, "distanceKm" | "elevationGainM" | "expectedTimeMin" | "difficulty" | "physicalLevel" | "technicalLevel">;
+
+/** The size of the walk in one line, for the top of the course page: 14.6km・約5時間25分・登り315m. */
+export function WalkSize({ route }: { route: Pick<Stats, "distanceKm" | "elevationGainM" | "expectedTimeMin"> }) {
+  const { t, i18n } = useLingui();
+  const about = useAboutTime();
+  const numbers = new Intl.NumberFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { maximumFractionDigits: 1 });
+  const km = route.distanceKm === null ? null : numbers.format(route.distanceKm);
+  const climb = route.elevationGainM === null ? null : numbers.format(route.elevationGainM);
+  const parts = [km && t`${km}km`, route.expectedTimeMin === null ? null : about(route.expectedTimeMin), climb && t`登り${climb}m`].filter(Boolean);
+  return parts.length > 0 ? (
+    <p className="mt-3 text-xl font-bold tabular-nums">
+      {parts.map((part, i) => (
+        <span key={i} className="inline-block">
+          {part}
+          {i < parts.length - 1 ? "・" : null}
+        </span>
+      ))}
+    </p>
+  ) : null;
+}
 
 /**
  * Distance, climb, time and difficulty. Anything the CMS has not filled in yet is simply

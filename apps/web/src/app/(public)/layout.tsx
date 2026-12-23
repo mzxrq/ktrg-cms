@@ -1,5 +1,5 @@
 import { VisitBeacon } from "@/components/VisitBeacon";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { ReactNode } from "react";
 import { MenuProvider } from "@/components/MenuProvider";
 import { StampOutbox } from "@/components/StampOutbox";
@@ -14,6 +14,7 @@ import { StampFilters } from "@/components/StampFilters";
 import { BookmarkProvider } from "@/components/useBookmarks";
 import { InstallNudge } from "@/components/InstallNudge";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
+import { parseConsent } from "@/lib/analytics-consent";
 import { BrowserWarning } from "@/components/BrowserWarning";
 import { GuestClaim } from "@/components/GuestClaim";
 import { GuestNag } from "@/components/GuestNag";
@@ -37,7 +38,8 @@ import { initLingui } from "@/i18n/server";
 export default async function PublicLayout({ children }: { children: ReactNode }) {
   const i18n = await initLingui();
   const sample = sampleContentEnabled();
-  const [viewer, prefsState, jar] = await Promise.all([getViewer(), getPrefsState(), cookies()]);
+  const [viewer, prefsState, jar, sent] = await Promise.all([getViewer(), getPrefsState(), cookies(), headers()]);
+  const askConsent = parseConsent(jar.toString(), sent.get("sec-gpc") === "1") === null;
   // Stamps held without an account live in a signed cookie (guest/ in the API); the server only needs to know it is there.
   const hasGuestStamps = jar.has("guest") || jar.has("__Host-guest");
 
@@ -59,6 +61,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
         />
         {/* A phone column; from a tablet up it takes the full width (2026-11-19: a tablet reads like a phone page, not a strip in the middle). */}
         <div className="min-w-0 max-w-xl flex-1 md:flex md:min-h-dvh md:max-w-none md:flex-col">
+          <AnalyticsConsent ask={askConsent} />
           <SiteHeader
             signedIn={viewer.signedIn}
             staff={viewer.role === "editor" || viewer.role === "admin"}
@@ -84,7 +87,6 @@ export default async function PublicLayout({ children }: { children: ReactNode }
         </div>
       </div>
       <InstallNudge />
-      <AnalyticsConsent />
       {viewer.signedIn ? (hasGuestStamps ? <GuestClaim /> : null) : <GuestNag hasStamps={hasGuestStamps} />}
       {/* Off still draws the words marked いつも表示する (very hard ones); the key restarts it when the setting changes. */}
       <FuriganaLayer key={String(prefsState.effective.furigana)} alwaysOnly={!prefsState.effective.furigana} />
