@@ -6,8 +6,10 @@ import type { RoutePoint, SpotListItem } from "@/lib/content";
 import { pickText } from "@/lib/pick-text";
 import { plainRich } from "@/lib/rich-text";
 import type { NodeState } from "@/lib/ribbon";
+import type { CourseLeg } from "@/lib/course-legs";
 import type { WalkRow } from "@/lib/route-stops";
 import { ChevronIcon } from "./icons";
+import { useAboutTime } from "./JourneyFacts";
 import { Localized } from "./Localized";
 import { PointKindName } from "./PointKindName";
 import { RoutePhoto } from "./RoutePhoto";
@@ -24,6 +26,8 @@ import { offersNoStamp } from "@/lib/spot-status";
 // this one page without opening each place (older visitors would rather scroll than tap in and back). The start and the goal carry a badge; a walk that comes
 // back to its start lists that place again at the end as the goal (both rows lead to its one page, with the same stamp).
 // Between two places on the way: how far it is along the line (or the boat or bus ride the editor gave).
+// With `legs` (行き方, /routes/[id]/access) it is the short version: no photos or descriptions, and each leg says its time, its climb and
+// its junctions.
 
 const COLUMN = "3.25rem"; // the node column; the line runs through its middle
 const NODE_CENTER = "2.125rem"; // the row has 0.75rem above the 44 px node
@@ -75,7 +79,7 @@ const chip = "rounded-lg border-2 border-dashed border-line px-2 text-base font-
 
 const ROLE_BADGE = { start: "", goal: "badge-goal", turnaround: "badge-goal" } as const;
 
-export function StopList({ rows, hrefFor, locale }: { rows: WalkRow[]; hrefFor: (id: string) => string; locale: string }) {
+export function StopList({ rows, hrefFor, locale, legs }: { rows: WalkRow[]; hrefFor: (id: string) => string; locale: string; legs?: (CourseLeg | null)[] }) {
   const ids = useId();
   // The walk so far: the line is moss up to the last stamped place.
   const stampedUpTo = rows.reduce<boolean[]>((acc, { stop: s }) => [...acc, s.type === "stamp" ? s.spot.stamped === true : (acc[acc.length - 1] ?? false)], []);
@@ -88,16 +92,18 @@ export function StopList({ rows, hrefFor, locale }: { rows: WalkRow[]; hrefFor: 
         const before = rows[index - 1]?.stop;
         const item = stop.type === "stamp" ? stop.spot : stop.point;
         const name = pickText(locale, item.nameJa, item.nameEn);
-        const description = pickText(locale, item.descriptionJa ?? null, item.descriptionEn ?? null);
-        const photo = item.photoUrl ?? null;
+        const description = legs ? null : pickText(locale, item.descriptionJa ?? null, item.descriptionEn ?? null);
+        const photo = legs ? null : (item.photoUrl ?? null);
         const sideTrip = item.stopBy === true;
         const node =
           stop.number !== null && stop.type === "stamp" ? <TrailNode state={nodeFor(stop.spot)} order={stop.number} share={0} /> : <SideNode solid={!sideTrip} />;
         return (
           <li key={key} className="relative">
-            {index > 0 ? <Segment done={doneAbove} from="0" to={`calc(100% - ${NODE_CENTER})`} /> : null}
             {hasNext ? <Segment done={done} from={NODE_CENTER} to="0" /> : null}
-            <Leg km={legKm} spot={stop.type === "stamp" && before?.type === "stamp" ? stop.spot : null} />
+            <div className="relative">
+              {index > 0 ? <Segment done={doneAbove} from="0" to={`-${NODE_CENTER}`} /> : null}
+              {legs ? <TimedLeg leg={legs[index] ?? null} locale={locale} /> : <Leg km={legKm} spot={stop.type === "stamp" && before?.type === "stamp" ? stop.spot : null} />}
+            </div>
             {/* Named by the place name alone: the whole card stays one big tap target, but a screen reader does not read the description as the link's name. */}
             <Link href={hrefFor(item.id)} aria-labelledby={`${ids}-${index}`} className="tap-target group relative grid items-start" style={{ gridTemplateColumns: `${COLUMN} 1fr` }}>
               <span className="flex justify-center pt-3">{node}</span>
@@ -135,7 +141,7 @@ export function StopList({ rows, hrefFor, locale }: { rows: WalkRow[]; hrefFor: 
                     <span lang={description.lang}>{plainRich(description.text)}</span>
                   </span>
                 ) : null}
-                {stop.type === "stamp" ? <StampMeta spot={stop.spot} locale={locale} /> : <PointMeta point={stop.point} locale={locale} />}
+                {stop.type === "stamp" ? legs && stop.spot.status === "open" && !stop.spot.stamped ? null : <StampMeta spot={stop.spot} locale={locale} /> : <PointMeta point={stop.point} locale={locale} />}
               </Card>
             </Link>
           </li>
@@ -158,21 +164,71 @@ function Leg({ km, spot }: { km: number | null; spot: SpotListItem | null }) {
   return (
     <p className="text-base text-muted tabular-nums" style={{ paddingLeft: COLUMN }}>
       {ride ? (
-        mode === "ferry" ? (
-          <Trans>フェリーで約{minutes}分</Trans>
-        ) : mode === "bus" ? (
-          <Trans>バスで約{minutes}分</Trans>
-        ) : mode === "train" ? (
-          <Trans>電車で約{minutes}分</Trans>
-        ) : (
-          <Trans>乗り物で約{minutes}分</Trans>
-        )
+        <RideWord mode={mode} minutes={minutes} />
       ) : minutes !== undefined ? (
         <Trans>{shownKm} km・徒歩約{minutes}分</Trans>
       ) : (
         <Trans>{shownKm} km</Trans>
       )}
     </p>
+  );
+}
+
+function RideWord({ mode, minutes }: { mode: "ferry" | "bus" | "train" | "other"; minutes: number }) {
+  return mode === "ferry" ? (
+    <Trans>フェリーで約{minutes}分</Trans>
+  ) : mode === "bus" ? (
+    <Trans>バスで約{minutes}分</Trans>
+  ) : mode === "train" ? (
+    <Trans>電車で約{minutes}分</Trans>
+  ) : (
+    <Trans>乗り物で約{minutes}分</Trans>
+  );
+}
+
+/** A climb worth a warning before a leg. */
+const STEEP_LEG_M = 100;
+
+/** The leg as 行き方 tells it: the ride, then the walk with its time (to 5 minutes) and a big climb, then what to watch for. */
+function TimedLeg({ leg, locale }: { leg: CourseLeg | null; locale: string }) {
+  const about = useAboutTime();
+  if (!leg) return null;
+  const { walk, rides, notes } = leg;
+  const km = walk ? Math.max(0.1, Math.round(walk.km * 10) / 10) : 0;
+  const time = walk ? about(Math.max(5, Math.round(walk.min / 5) * 5)) : "";
+  const climb = walk ? Math.round(walk.climbM / 10) * 10 : 0;
+  return (
+    <div className="flex flex-col gap-1 py-1 text-lg text-muted tabular-nums" style={{ paddingLeft: COLUMN }}>
+      {rides.map((r, i) => (r.minutes === undefined ? null : <p key={i}><RideWord mode={r.mode} minutes={r.minutes} /></p>))}
+      {walk ? (
+        <p>
+          {climb >= STEEP_LEG_M ? (
+            <Trans>
+              徒歩 {km} km・{time}・登り{climb}m
+            </Trans>
+          ) : (
+            <Trans>
+              徒歩 {km} km・{time}
+            </Trans>
+          )}
+        </p>
+      ) : null}
+      {notes.map((p) => {
+        const words = pickText(locale, p.descriptionJa ?? null, p.descriptionEn ?? null);
+        return (
+          <div key={p.id} className="my-1 rounded-lg border border-line bg-paper p-3 leading-7 text-ink">
+            <p className="font-bold">
+              <PointKindName kind={p.kind} />: <Localized value={pickText(locale, p.nameJa, p.nameEn)} />
+            </p>
+            {words?.text.trim() ? (
+              <p lang={words.lang} className="whitespace-pre-line">
+                {plainRich(words.text)}
+              </p>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

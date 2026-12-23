@@ -104,6 +104,8 @@ export interface WalkRow {
   role: "start" | "goal" | "turnaround" | null;
   /** Kilometres along the route line from the row before that is on the way; null when unknown or for a side trip. */
   legKm: number | null;
+  /** Metres along the route line; null as for `legKm`. */
+  atM: number | null;
 }
 
 /** A stop farther than this from the drawn line is not measured along it (a station a short walk off the trail still is). */
@@ -122,8 +124,9 @@ export function walkRows(stops: readonly TrailStop[], journey: Journey | null, l
     key: idOf(stop),
     role: journey && stop === journey.start ? "start" : journey && !back && stop === journey.goal ? "goal" : journey?.turnaround === stop ? "turnaround" : null,
     legKm: null,
+    atM: null,
   }));
-  if (journey && back) rows.push({ stop: journey.start, key: `${idOf(journey.start)}:goal`, role: "goal", legKm: null });
+  if (journey && back) rows.push({ stop: journey.start, key: `${idOf(journey.start)}:goal`, role: "goal", legKm: null, atM: null });
 
   const points: LinePoint[] = (line ?? []).map((p) => [p.lng, p.lat]);
   if (points.length < 2) return rows;
@@ -142,6 +145,7 @@ export function walkRows(stops: readonly TrailStop[], journey: Journey | null, l
       if (hit && hit.offM <= ROW_MAX_OFF_LINE_M) atM = hit.alongM;
     }
     if (prevM !== null && atM !== null && atM > prevM) row.legKm = Math.round((atM - prevM) / 100) / 10;
+    row.atM = atM;
     if (atM !== null) prevM = atM;
   }
   return rows;

@@ -16,22 +16,40 @@ const model = buildModel(line, stops);
 const walk = (fixes: NavReading[], stamped: ReadonlySet<string> = none, s: NavState = initialState()) => fixes.reduce((st, f) => applyFix(model, st, f, stamped), s);
 const close = (a: number, b: number, tol: number) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol);
 
-describe("the nearest stop, wherever the visitor joins", () => {
+describe("the next stop in course order, wherever the visitor joins", () => {
   test("no target before the first fix", () => {
     expect(initialState().targetId).toBeNull();
   });
 
-  test("joining at the start heads for a; joining in the middle heads for b; at the far end for c", () => {
+  test("joining at the start heads for a; joining in the middle heads for the next one ahead; at the far end for c", () => {
     expect(walk([at(135.0)]).targetId).toBe("a");
+    expect(walk([at(135.0038)]).targetId).toBe("b"); // a is nearer, but behind
     expect(walk([at(135.0055)]).targetId).toBe("b");
     expect(walk([at(135.0099)]).targetId).toBe("c");
   });
 
-  test("after a stamp the next nearest is chosen, even when it is behind (walking the course backwards)", () => {
+  test("with nothing left ahead the course is walked backwards", () => {
     const s = walk([at(135.0098)], new Set(["c"]));
     expect(s.targetId).toBe("b");
     expect(s.bearingDeg!).toBeGreaterThan(260); // west
     expect(s.bearingDeg!).toBeLessThan(280);
+  });
+
+  test("the goal is kept when another stop comes nearer; standing in that one offers its stamp, then the goal is back", () => {
+    let s = walk([at(135.0038)]);
+    s = walk([at(135.0032)], none, s);
+    expect(s).toMatchObject({ targetId: "a", goalId: "b", inRadius: true }); // inside a's area
+    s = walk([at(135.0042)], none, s);
+    expect(s).toMatchObject({ targetId: "b", goalId: "b" });
+  });
+
+  test("a stop that cannot be placed on the line keeps its turn, and arriving at the next one leaves it behind", () => {
+    const m = buildModel(line, [stops[0]!, { id: "x", lng: 135.0045, lat: LAT + 0.002, radiusM: 30 }, ...stops.slice(1)]);
+    expect(m.stopAlongM[1]).toBeNull();
+    let s = applyFix(m, initialState(), at(135.003), new Set(["a"]));
+    expect(s.targetId).toBe("x");
+    for (const lng of [135.004, 135.005, 135.006]) s = applyFix(m, s, at(lng), new Set(["a"]));
+    expect(s).toMatchObject({ targetId: "b", goalId: "b" });
   });
 
   test("everything stamped: no target, no distance", () => {

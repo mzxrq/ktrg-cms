@@ -26,7 +26,7 @@ export interface NavSnapshot {
   position: NavReading | null;
   /** The walking path being followed off the course line, for the map; null when there is none. */
   pathLine: readonly LinePoint[] | null;
-  /** The stop the visitor chose to head for instead of the nearest one; null while it is chosen automatically. */
+  /** The stop the visitor chose to head for instead of the next one in course order; null while the order leads. */
   forcedId: string | null;
   /** A stop just walked past without stamping: the screen asks whether to go on or go back. */
   passedId: string | null;
@@ -181,7 +181,15 @@ export function createNavigationController(deps: ControllerDeps) {
       const target = snap.state.targetId;
       if (last && target && deps.fetchPath && !asking) askForPath(target, last);
     },
-    /** Head for this stop instead of the nearest one (null: back to choosing the nearest). */
+    /** The visitor means to walk the course the way they are going: head for the next stop in that direction. */
+    walkThisWay() {
+      const { alongM, targetId } = snap.state;
+      const stopM = model.stopAlongM[model.stops.findIndex((s) => s.id === targetId)] ?? null;
+      if (!last || alongM === null || stopM === null) return;
+      forced = null;
+      emit({ forcedId: null, state: applyFix(model, { ...snap.state, dir: alongM > stopM ? 1 : -1, goalId: null, targetId: null, wrongWay: false }, last, finished(), path, null) });
+    },
+    /** Head for this stop instead of the next one in course order (null: back to the course order). */
     setTarget(id: string | null) {
       forced = id;
       if (id !== null && skipped.has(id)) skipped = new Set([...skipped].filter((s) => s !== id));
@@ -214,7 +222,7 @@ export function createNavigationController(deps: ControllerDeps) {
     markStamped(id: string, also: readonly string[] = []) {
       // One press can stamp several places (遥拝): all are done at once.
       stamped = new Set([...stamped, id, ...also]);
-      if (forced !== null && stamped.has(forced)) forced = null; // the chosen stop is done: back to the nearest
+      if (forced !== null && stamped.has(forced)) forced = null; // the chosen stop is done: back to the course order
       emit({ stamped, forcedId: forced, passedId: snap.passedId === id ? null : snap.passedId, state: last ? applyFix(model, snap.state, last, finished(), path, forced) : snap.state });
     },
     refreshStamps,

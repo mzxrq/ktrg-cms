@@ -7,11 +7,12 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { getRouteLine } from "@/lib/navigation/line-client";
 import { askCompass } from "@/lib/navigation/compass";
 import { loadResume } from "@/lib/navigation/resume";
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Medal } from "@/components/Medal";
 import { LoadingOverlay } from "@/components/LoadingOverlay";
 import { StampHere } from "@/components/StampHere";
 import { compassPoint, OFF_ROUTE_LOCKED_M, offRouteCardShown, type CompassPoint, type TurnKind } from "@/lib/navigation/geometry";
+import { nextMark, type Ahead } from "@/lib/navigation/guide";
 import { modelFromMapRoute } from "@/lib/navigation/input";
 import { canNavigate, type MapScreenRoute } from "@/lib/map-screen";
 import { courseProgress } from "@/lib/navigation/progress";
@@ -22,10 +23,10 @@ import { ArrivalStrip, EndPrompt, PassedPrompt } from "./NavPrompts";
 import { NavElevation } from "./NavElevation";
 import { legProfile } from "@/lib/navigation/elevation";
 import { NavFarCard } from "./NavFarCard";
-import { NavTargetPicker } from "./NavTargetPicker";
+import { NavMore, navToolClass } from "./NavMore";
 import { useNavigation, type NavStopInfo } from "./NavigationProvider";
 import { buttonStyle } from "@/components/button";
-import { CloseIcon, PlayIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
+import { CloseIcon, PinIcon, PlayIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
 
 // The navigation toast: a small card floating at the bottom of the screen while a navigation runs, on every tab (on a
 // phone just above the tab bar and the phone's own bar, on a wider screen at the bottom right). Two lines: which way and
@@ -40,28 +41,48 @@ const quiet = buttonStyle("secondary", "sm", "flex shrink-0 whitespace-nowrap");
 const STALE_MS = 30_000;
 /** A turn is announced from this far away ("in 120 m, turn left"); further off, the toast gives the direction. */
 const TURN_ANNOUNCE_M = 300;
-/** The right-hand turns as drawn (the left ones are their mirror): the way to go, where its head sits, and the road left behind. */
-const TURN_SHAPES = {
-  slight: { way: "M20 44 V33 Q20 24 30 15", x: 32, y: 13, deg: 45, road: 20 },
-  turn: { way: "M16 44 V32 Q16 23 26 23 H30", x: 32, y: 23, deg: 90, road: 16 },
-  sharp: { way: "M15 44 V19 Q15 8 25 13 L31 20", x: 32, y: 22, deg: 135, road: 15 },
+/** The signs as one drawn line, like the app's icons; the left turns are the mirror of these. */
+const SIGNS = {
+  ahead: "M12 21V4M6 10l6-6 6 6",
+  slight: "M9 21v-7a4 4 0 0 1 1.17-2.83L17.5 4M11 4h6.5v6.5",
+  turn: "M7 21v-7a4 4 0 0 1 4-4h8M15 6l4 4-4 4",
+  sharp: "M7 21V8.5a4 4 0 0 1 6.83-2.83L19 11M19 5v6h-6",
+  back: "M17 21V9a5 5 0 0 0-10 0v7M3 12l4 4 4-4",
+  stamp: "M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
 };
 
-/**
- * The turn sign, drawn like a car navigation's junction: white on the brand red, the way to go as one thick curve into a big
- * head, with the road straight on left faint behind it. Straight up when no turn is near.
- */
-function TurnSign({ kind }: { kind: TurnKind | null }) {
-  const shape = !kind || kind === "u-turn" ? null : TURN_SHAPES[kind.startsWith("slight") ? "slight" : kind.startsWith("sharp") ? "sharp" : "turn"];
-  const { way, x, y, deg } = shape ?? (kind === "u-turn" ? { way: "M34 44 V21 a10 10 0 0 0 -20 0 V27", x: 14, y: 30, deg: 180 } : { way: "M25 44 V17", x: 25, y: 15, deg: 0 });
+/** A turn, straight on (null), or the place of a stamp reached. */
+type Sign = TurnKind | null | "stamp";
+
+/** The sign of an instruction, in the colour of its words: a line on the paper, with no box behind it. */
+function TurnSign({ sign, size }: { sign: Sign; size: string }) {
+  const shape = sign === null ? "ahead" : sign === "stamp" ? "stamp" : sign === "u-turn" ? "back" : sign.startsWith("slight") ? "slight" : sign.startsWith("sharp") ? "sharp" : "turn";
   return (
-    <svg viewBox="0 0 50 50" aria-hidden="true" className="size-14 shrink-0 rounded-xl bg-brand text-white">
-      <g transform={kind?.endsWith("left") ? "matrix(-1 0 0 1 50 0)" : undefined}>
-        {shape ? <path d={`M${shape.road} 28 V7`} fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="7" strokeLinecap="round" /> : null}
-        <path d={way} fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M0 -11 L12 4 L-12 4 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" transform={`translate(${x} ${y}) rotate(${deg})`} />
-      </g>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`${size} shrink-0`} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={SIGNS[shape]} transform={sign?.endsWith("left") ? "matrix(-1 0 0 1 24 0)" : undefined} />
     </svg>
+  );
+}
+
+/** The marks that have a side to turn to; the others get the straight sign and their words. */
+const isTurn = (kind: Ahead["kind"]): kind is TurnKind => kind !== "junction" && kind !== "winding" && kind !== "danger";
+
+/**
+ * One instruction: a short line saying where, the word to act on, and what comes after it. `large` is the map's banner, read
+ * at arm's length while walking; elsewhere it is a small card.
+ */
+function Instruction({ sign, small, big, then, large }: { sign: Sign; small: ReactNode; big: ReactNode; then: ReactNode; large: boolean }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <div className={`flex min-w-0 items-center ${large ? "gap-4" : "gap-3"}`}>
+        <TurnSign sign={sign} size={large ? "size-19" : "size-12"} />
+        <div className="min-w-0">
+          <p className={`${large ? "text-xl" : "text-base"} font-bold leading-snug tabular-nums`}>{small}</p>
+          <p className={`${large ? "text-[2rem]" : "text-xl"} font-bold leading-tight tabular-nums`}>{big}</p>
+        </div>
+      </div>
+      {then ? <p className={`leading-snug tabular-nums ${large ? "border-t border-current/40 pt-2 text-lg" : "text-base"}`}>{then}</p> : null}
+    </div>
   );
 }
 
@@ -84,7 +105,7 @@ async function beginNavigation(route: MapScreenRoute, start: ReturnType<typeof u
   const stampStops = route.stops?.filter((s) => !s.noStamp && s.stampAt) ?? [];
   if (stampStops.length === 0) return false;
   const fetched = route.line === null && route.hasLine ? await getRouteLine(route.id) : null;
-  const stops: Record<string, NavStopInfo> = Object.fromEntries(stampStops.map((s) => [s.id, { name: s.name, nameLang: s.nameLang, status: s.stampSource?.status ?? s.status, photo: s.photo ?? route.photo, ...(s.stampSource ? { statusSpotId: s.stampSource.spotId } : {}), ...(s.alsoHere ? { alsoHere: s.alsoHere } : {}) }]));
+  const stops: Record<string, NavStopInfo> = Object.fromEntries(stampStops.map((s) => [s.id, { name: s.name, nameLang: s.nameLang, order: s.order, status: s.stampSource?.status ?? s.status, photo: s.photo ?? route.photo, ...(s.stampSource ? { statusSpotId: s.stampSource.spotId } : {}), ...(s.alsoHere ? { alsoHere: s.alsoHere } : {}) }]));
   start({ routeId: route.id, routeName: route.name, access: route.accessPoints, stops, model: modelFromMapRoute(route, fetched) });
   return true;
 }
@@ -136,14 +157,14 @@ export function NavigationStart({ route, more, compact, onStarted }: { route: Ma
         {starting ? t`ナビを準備中…` : session ? t`このコースのナビに切り替え` : t`ナビを開始`}
       </button>
       {more}
-      <p className="text-base leading-snug">{t`現在地から最寄りのスタンプスポットまで案内します。`}</p>
+      <p className="text-base leading-snug">{t`コース順に次のスタンプスポットまで案内します。途中からの開始も可能です。`}</p>
     </section>
   );
 }
 
 export function NavigationToast() {
   const { t, i18n } = useLingui();
-  const { session, stop, markStamped, skipPassed, returnToPassed, voiceByDefault, setToastPx, setBannerPx, sheetUp, awake, setAwake } = useNavigation();
+  const { session, stop, markStamped, skipPassed, returnToPassed, walkThisWay, voiceByDefault, setToastPx, setBannerPx, sheetUp, awake, setAwake } = useNavigation();
   // Only offered where the browser can keep the screen on (not on the server: the switch appears after hydration).
   const canStayAwake = useSyncExternalStore(noChange, () => "wakeLock" in navigator, () => false);
   const pathname = usePathname();
@@ -183,7 +204,8 @@ export function NavigationToast() {
       setToastPx(0);
       root.style.removeProperty("--nav-toast");
     };
-  }, [shown, tucked, setToastPx]);
+    // The map has its own panel: a navigation started on another page swaps the card for it, and that one is measured then.
+  }, [shown, tucked, pathname, setToastPx]);
 
   // The banner at the top of the map: tell the map how far down it reaches, so the sheet never rises under it.
   const bannerShown = shown && pathname === "/map";
@@ -215,7 +237,7 @@ export function NavigationToast() {
   const finding = snap.lastFixAtMs === null && !snap.problem && !snap.paused ? <LoadingOverlay label={t`現在地を取得中…`} onCancel={stop} /> : null;
   const st = snap.state;
   const target = st.targetId ? session.stops[st.targetId] : undefined;
-  const turnWords: Record<TurnKind, string> = {
+  const turnWords: Record<Ahead["kind"], string> = {
     "slight-left": t`やや左`,
     left: t`左折`,
     "sharp-left": t`大きく左`,
@@ -223,6 +245,9 @@ export function NavigationToast() {
     right: t`右折`,
     "sharp-right": t`大きく右`,
     "u-turn": t`Uターン`,
+    junction: t`分岐点`,
+    winding: t`連続カーブ`,
+    danger: t`注意`,
   };
   // Which way, relative to where the visitor walks (no line to follow).
   const steerWords: Record<TurnKind | "straight", string> = {
@@ -303,11 +328,19 @@ export function NavigationToast() {
           ? t`スタンプの履歴を読み込めませんでした。`
           : null;
 
+  const targetAt = st.targetId ? session.model.stops.findIndex((s) => s.id === st.targetId) : -1;
+  const targetAlongM = targetAt >= 0 ? (session.model.stopAlongM[targetAt] ?? null) : null;
+  const canStamp = Boolean(st.inRadius && st.targetId && target);
+  const passed = snap.passedId ? session.stops[snap.passedId] : undefined;
+  // At a stamp place the strip itself turns into the arrival (N2-4): no card over the map.
+  const arrived = canStamp && !passed;
+  const onMap = pathname === "/map";
+
   // Far from the course, with no walking path chosen: how to get there, not a distance and direction that mean nothing.
   const far = isFar;
   let main;
   if (far) {
-    main = pathname === "/map" ? <NavFarCard /> : <p className="text-base font-bold leading-snug">{t`このコースは現在地から離れています。電車やバスなどで向かってください。`}</p>;
+    main = onMap ? <NavFarCard /> : <p className="text-base font-bold leading-snug">{t`このコースは現在地から離れています。電車やバスなどで向かってください。`}</p>;
   } else if (problem && snap.position === null) {
     main = <p className="text-base font-bold leading-snug">{problem}</p>;
   } else if (snap.position === null) {
@@ -317,30 +350,60 @@ export function NavigationToast() {
   } else {
     const direction = st.bearingDeg !== null ? compass[compassPoint(st.bearingDeg)] : "";
     const turn = st.turn && st.turn.inM <= TURN_ANNOUNCE_M ? st.turn : null;
-    const turnIn = turn ? meters(turn.inM) : "";
-    const turnWord = turn ? turnWords[turn.kind] : "";
-    // Within a few metres the turn is "now".
-    const turnText = turn ? (turn.inM < 15 ? t`すぐ${turnWord}` : t`${turnIn}先 ${turnWord}`) : "";
     const steer = !turn && st.mode === "straight" ? st.steer : null;
-    const steerWord = steer ? steerWords[steer] : "";
-    // Words a walker can use: left, right, along the path. A compass word only when nothing better is known.
     const onWay = st.mode === "line" || st.mode === "path";
-    const line1 = turn ? turnText : steer ? t`${steerWord} ${distText}` : onWay ? t`道なりに ${distText}` : direction ? t`${direction} ${distText}` : distText;
-    const mode = st.mode === "line" ? null : st.mode === "path" ? t`コース外・迂回ルート` : t`コース外・直線案内`;
-    const line2 = turn ? distText : mode;
-    main = (
-      <div className="flex min-w-0 items-center gap-3">
-        <TurnSign kind={turn?.kind ?? (steer && steer !== "straight" ? steer : null)} />
-        <div className="min-w-0">
-          <p className="truncate text-xl font-bold leading-tight tabular-nums">{line1}</p>
-          {/* The distance comes first and nothing is cut: a long place name may take a second line. */}
-          <p className="text-base leading-snug text-muted">
-            <span className="sr-only">{t`次のスポット`} </span>
-            {line2 ? <span className="whitespace-nowrap tabular-nums">{line2} · </span> : null}
-            <span lang={target.nameLang}>{target.name}</span>
-          </p>
-        </div>
-      </div>
+    const name = <span lang={target.nameLang}>{target.name}</span>;
+    // What follows the turn: the next thing to act on, or the stop itself. Only along the course line, where it is known.
+    const after = turn?.atM !== undefined && targetAlongM !== null ? nextMark(session.model.marks ?? [], turn.atM, targetAlongM) : null;
+    const ahead = !turn && st.turn ? st.turn : null; // still too far to act on
+    const say: { sign: Sign; small: ReactNode; big: ReactNode; then: ReactNode } = arrived
+      ? {
+          sign: "stamp",
+          small: name,
+          big: t`到着しました`,
+          then: t`スタンプ獲得後、次のスポットへ案内します`,
+        }
+      : st.wrongWay
+        ? { sign: "u-turn", small: t`進行方向が逆です`, big: t`引き返す`, then: <Trans>{name}は反対方向です</Trans> }
+        : turn
+          ? {
+              sign: isTurn(turn.kind) ? turn.kind : null,
+              // Within a few metres the turn is "now".
+              small: turn.inM < 15 ? t`すぐ` : t`${meters(turn.inM)}先`,
+              big: turnWords[turn.kind],
+              // At a junction the editor's own words matter more than what follows it.
+              then: turn.name ? <b>{turn.name}</b> : turn.atM === undefined ? null : !after ? <Trans>その先、{name}まで道なりです</Trans> : after.inM <= TURN_ANNOUNCE_M ? t`その先、${meters(after.inM)}で${turnWords[after.kind]}` : t`その先は道なりです`,
+            }
+          : onWay
+            ? {
+                sign: null,
+                small: st.mode === "path" ? t`コース外・迂回ルート` : <Trans>{name}まで</Trans>,
+                big: t`道なりに進む`,
+                then: ahead ? t`次は${meters(ahead.inM)}先で${turnWords[ahead.kind]}` : null,
+              }
+            : {
+                sign: steer && steer !== "straight" ? steer : null,
+                small: t`コース外・直線案内`,
+                // Words a walker can use: left, right. A compass word only when nothing better is known.
+                big: steer ? `${steerWords[steer]} ${distText}` : direction ? t`${direction} ${distText}` : distText,
+                then: null,
+              };
+    // Elsewhere there is no panel below to name the stop, so the card says it itself.
+    main = onMap ? (
+      <Instruction {...say} then={tucked ? null : say.then} large={!tucked} />
+    ) : (
+      <Instruction
+        {...say}
+        then={
+          arrived ? null : (
+            <>
+              <span className="sr-only">{t`次のスポット`} </span>
+              {distText} · {name}
+            </>
+          )
+        }
+        large={false}
+      />
     );
   }
 
@@ -369,12 +432,32 @@ export function NavigationToast() {
     </div>
   );
 
+  // The next stop as the map numbers it, and how far: the only figures a walker needs at a glance.
+  const nextStop = target ? (
+    <div className="flex items-center gap-3">
+      <span aria-hidden="true" className="grid size-13 shrink-0 place-items-center rounded-full bg-brand-strong text-2xl font-bold text-on-brand-strong tabular-nums">
+        {target.order ?? <PinIcon />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xl font-bold leading-snug">
+          <span className="sr-only">{t`次のスポット`} </span>
+          <span lang={target.nameLang}>{target.name}</span>
+        </p>
+        {distText ? <p className="text-lg leading-snug tabular-nums">{progress.toNextMin === null ? t`残り${distText}` : t`残り${distText}・約${mins(progress.toNextMin)}`}</p> : null}
+      </div>
+    </div>
+  ) : null;
+
   // The climb to the next stop, when the course line carries elevations and the visitor is on it.
-  const targetAt = st.targetId ? session.model.stops.findIndex((s) => s.id === st.targetId) : -1;
-  const targetAlongM = targetAt >= 0 ? (session.model.stopAlongM[targetAt] ?? null) : null;
   const profile = st.mode === "line" && st.alongM !== null && targetAlongM !== null ? legProfile(session.model.line, session.model.cum, st.alongM, targetAlongM) : null;
 
-  const canStamp = Boolean(st.inRadius && st.targetId && target);
+  // Walking the other way on purpose is fine: one tap and the course is followed in that direction.
+  const otherWay = st.wrongWay && st.otherWay ? (
+    <button type="button" onClick={walkThisWay} className={buttonStyle("secondary", "md", "flex w-full")}>
+      {t`この方向に進む`}
+    </button>
+  ) : null;
+
   const stampButton = (aside?: ReactNode) =>
     st.targetId && target && canStamp ? (
       <StampHere
@@ -391,9 +474,6 @@ export function NavigationToast() {
       />
     ) : null;
 
-  const passed = snap.passedId ? session.stops[snap.passedId] : undefined;
-  // At a stamp place the strip itself turns into the arrival (N2-4): no card over the map.
-  const arrived = canStamp && !passed;
   const arrivalStrip = arrived && target ? <ArrivalStrip key={st.targetId} name={target.name} nameLang={target.nameLang} photo={target.photo} /> : null;
   const prompts = passed ? <PassedPrompt key={snap.passedId} name={passed.name} nameLang={passed.nameLang} onGoOn={skipPassed} onGoBack={returnToPassed} /> : null;
 
@@ -408,50 +488,23 @@ export function NavigationToast() {
   ) : null;
 
   // On the map: the instruction on a banner at the top, and at the bottom the stamp button (when in range) and the exit.
-  if (pathname === "/map") {
+  if (onMap) {
+    // The wrong way is the one instruction that must not be missed: the banner turns dark.
+    const alarm = st.wrongWay && !arrived && !far;
     return (
       <>
         {prompts}
         {endPrompt}
         {finding}
-        {/* Phone: the top of the screen itself, from the status bar down (a solid box there keeps iOS from blurring it). */}
-        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className="fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 bg-paper px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[calc(50%-14rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30">
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">{main}</div>
-            {canStayAwake && !tucked ? (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={awake}
-                aria-label={t`画面を常時点灯する（バッテリー消費が増えます）`}
-                title={t`画面を常時点灯する（バッテリー消費が増えます）`}
-                onClick={() => setAwake(!awake)}
-                className={`tap-target inline-flex shrink-0 items-center justify-center rounded-full border border-ink ${awake ? "bg-ink text-paper" : "bg-paper text-ink"}`}
-              >
-                <SunIcon />
-              </button>
-            ) : null}
-            {voice.supported && !far && !tucked ? (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={voice.on}
-                aria-label={t`音声案内`}
-                title={t`音声案内`}
-                onClick={voice.toggle}
-                className={`tap-target inline-flex shrink-0 items-center justify-center rounded-full border border-ink ${voice.on ? "bg-ink text-paper" : "bg-paper text-ink"}`}
-              >
-                {voice.on ? <SoundOnIcon /> : <SoundOffIcon />}
-              </button>
-            ) : null}
-          </div>
+        {/* Phone: the top of the screen itself, from the status bar down (a solid box there keeps iOS from blurring it). Beside a sidebar: right of the course panel, clear of the map's buttons. On a tablet: centred, but left of the メニュー button. */}
+        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className={`fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[min(50%-14rem,100%-39.5rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] wide:left-[calc(var(--rail)+var(--map-panel)+0.75rem)] wide:w-[min(28rem,calc(100vw-var(--rail)-var(--map-panel)-5.5rem))] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30 ${alarm ? "bg-ink text-paper" : "bg-paper"}`}>
+          {main}
           {tucked ? (
-            <button type="button" onClick={() => window.dispatchEvent(new Event(NAV_RESUME_EVENT))} className={buttonStyle("primary", "md", "mt-1 flex w-full")}>
+            <button type="button" onClick={() => window.dispatchEvent(new Event(NAV_RESUME_EVENT))} className={buttonStyle(alarm ? "secondary" : "primary", "md", "mt-1 flex w-full")}>
               {t`ナビに戻る`}
             </button>
           ) : null}
           {note ? <p className="text-base leading-snug">{note}</p> : null}
-          {voice.supported && voice.on && !voice.canVibrate && !far && !tucked ? <p className="text-base text-muted">{t`この端末はバイブレーションに対応していません。`}</p> : null}
         </section>
         <section
           ref={box}
@@ -461,20 +514,39 @@ export function NavigationToast() {
           // Away first, then the sheet rises (MapScreen waits NAV_HANDOFF_MS); back only after the sheet has gone down (the delay).
           // Above the tab bar's top edge when it shows (--tabbar-room + --bar-inset, globals.css): the map's overview keeps the
           // tabs. With no tab bar it reaches the bottom and pads for the system bar itself (the inset minus what the bar took).
-          className={`fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset))] z-30 transition duration-200 ease-out motion-reduce:transition-none md:inset-x-auto md:bottom-6 md:right-6 md:w-[24rem] ${tucked ? "pointer-events-none translate-y-[calc(100%+2rem)] opacity-0" : "translate-y-0 opacity-100 delay-200"}`}
+          className={`fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset))] z-30 transition duration-200 ease-out motion-reduce:transition-none md:inset-x-auto md:bottom-6 md:right-6 md:w-[24rem] wide:w-[min(24rem,calc(100vw-var(--rail)-var(--map-panel)-2.25rem))] ${tucked ? "pointer-events-none translate-y-[calc(100%+2rem)] opacity-0" : "translate-y-0 opacity-100 delay-200"}`}
         >
           {/* Its own box: the pattern's class sets `position` and would undo the `fixed` above. */}
           <div className="pattern-shippo flex flex-col gap-3 rounded-t-2xl border-t border-line/30 bg-paper px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px)-var(--bar-inset))] pt-3 shadow-[0_-4px_24px_rgb(0_0_0/0.28)] md:rounded-lg md:pb-3">
           {offRouteCard}
-          {far ? null : (arrivalStrip ?? progressLine)}
-          {far || arrived || !profile ? null : <NavElevation profile={profile} />}
+          {far ? null : (arrivalStrip ?? nextStop)}
+          {far ? null : otherWay}
           {far ? null : stampButton()}
-          <div className={far ? "" : "grid grid-cols-2 gap-2"}>
-            {far ? null : <NavTargetPicker />}
+          {far ? (
             <button type="button" onClick={() => setEnding(true)} className={buttonStyle("secondary", "md", "flex w-full")}>
               {t`ナビを終了`}
             </button>
-          </div>
+          ) : (
+            <div className="flex gap-2">
+              {voice.supported ? (
+                <button type="button" role="switch" aria-checked={voice.on} onClick={voice.toggle} className={navToolClass(voice.on)}>
+                  {voice.on ? <SoundOnIcon /> : <SoundOffIcon />}
+                  {voice.on ? t`音声 オン` : t`音声 オフ`}
+                </button>
+              ) : null}
+              {canStayAwake ? (
+                <button type="button" role="switch" aria-checked={awake} title={t`画面を常時点灯する（バッテリー消費が増えます）`} onClick={() => setAwake(!awake)} className={navToolClass(awake)}>
+                  <SunIcon />
+                  {awake ? t`常時点灯` : t`自動消灯`}
+                </button>
+              ) : null}
+              <NavMore onEnd={() => setEnding(true)}>
+                {progressLine}
+                {profile ? <NavElevation profile={profile} /> : null}
+                {voice.supported && voice.on && !voice.canVibrate ? <p className="text-base text-muted">{t`この端末はバイブレーションに対応していません。`}</p> : null}
+              </NavMore>
+            </div>
+          )}
           </div>
         </section>
       </>
@@ -504,6 +576,7 @@ export function NavigationToast() {
         </div>
       </div>
       {offRouteBlock}
+      {otherWay}
       {note ? <p className="text-base leading-snug">{note}</p> : null}
       {arrivalStrip}
       {stampButton()}

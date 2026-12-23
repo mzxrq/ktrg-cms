@@ -8,19 +8,20 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { buttonStyle } from "@/components/button";
 import { GTM_ID, readConsent, saveConsent, subscribeConsent, tagAllowedOn, type Consent } from "@/lib/analytics-consent";
 
-/** The visitor's choice; undefined while the server renders (nothing is drawn until the browser knows). */
-function useConsent(): Consent | null | undefined {
-  return useSyncExternalStore(subscribeConsent, readConsent, () => undefined);
+/** The visitor's choice; `onServer` stands in while the server renders (undefined: nothing is drawn until the browser knows). */
+function useConsent(onServer?: null): Consent | null | undefined {
+  return useSyncExternalStore(subscribeConsent, readConsent, () => onServer);
 }
 
 /**
  * Google Tag Manager (GA4) after a yes, on public pages other than sign-in and personal ones; and the banner asking
- * for that yes. Without NEXT_PUBLIC_GTM_ID neither is drawn. Public layout only, never admin or staff.
+ * for that yes: on a phone the first thing on the page, over the header, so it covers no button (2026-12-23); from a tablet
+ * up a card in the corner. `ask`: the server saw no choice yet, so it draws the banner and the page does not jump. Without NEXT_PUBLIC_GTM_ID neither is drawn. Public layout only, never admin or staff.
  */
-export function AnalyticsConsent() {
+export function AnalyticsConsent({ ask }: { ask: boolean }) {
   const { t } = useLingui();
   const pathname = usePathname() ?? "/";
-  const consent = useConsent();
+  const consent = useConsent(ask ? null : undefined);
   if (!GTM_ID || consent === undefined) return null;
 
   if (consent === "granted") {
@@ -34,7 +35,8 @@ export function AnalyticsConsent() {
   if (consent === "denied") return null;
 
   return (
-    <div role="region" aria-label={t`アクセス解析`} className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-30 flex flex-col gap-3 rounded-lg bg-paper px-4 py-3 shadow-2xl ring-1 ring-line/30 md:inset-x-auto md:bottom-4 md:right-4 md:max-w-md print:hidden">
+    // On a phone the map fills the screen to every edge: it asks on the next page instead.
+    <div role="region" aria-label={t`アクセス解析`} className={`${pathname === "/map" ? "hidden md:flex" : "flex"} flex-col gap-3 border-b border-line/30 bg-paper px-4 py-3 md:fixed md:bottom-4 md:right-4 md:z-30 md:max-w-md md:rounded-lg md:border-0 md:shadow-2xl md:ring-1 md:ring-line/30 print:hidden`}>
       <p className="text-base leading-relaxed">
         <Trans>サイトの改善のため、Googleアナリティクスによるアクセス解析用のCookieを使用しています。</Trans>{" "}
         <Link href="/privacy" className="underline">

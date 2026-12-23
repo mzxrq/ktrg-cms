@@ -14,7 +14,7 @@ Status: **built** (N1 to N6, #283 to #294, 2026-11-04). Later changes: `docs/nav
 
 - 「この区間をナビする」 is a button deep in a course's panel in the bottom sheet (`NavigationStart`, `MapScreen.tsx`). Pressing it starts a session; the screen stays the **browse map** with the sheet, and a small toast bar (`NavigationToast`, `NavigationHud.tsx`) carries the turn sign, distance and stop name.
 - The map does follow the visitor and take the heading while a session runs (`MapScreenCanvas.tsx`, `user`, `towardsDeg`), but nothing changes the screen's character: no full-screen mode, no big instruction, no course progress, no way to leave except the toast's 終了.
-- Core logic is good and tested (pure functions): nearest unstamped open stop, on-line guidance, off-line walking path from OpenRouteService (signed-in only, at most every 30 s), straight fallback, turn announcements, poor-accuracy fixes dropped, position paused when hidden.
+- Core logic is good and tested (pure functions): nearest unstamped open stop (since 2026-12-22: the next one in course order, `lib/navigation/guide.ts`), on-line guidance, off-line walking path from OpenRouteService (signed-in only, at most every 30 s), straight fallback, turn announcements, poor-accuracy fixes dropped, position paused when hidden.
 
 So the engine exists; the **experience around it** is what is missing.
 

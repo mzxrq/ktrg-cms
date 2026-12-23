@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const spotIds = new Set(courses.flatMap((c) => c?.spots.map((s) => s.id) ?? []));
   const paths = [
     ...PAGES,
-    ...ready.map((r) => `/routes/${r.id}`),
+    ...ready.flatMap((r) => [`/routes/${r.id}`, `/routes/${r.id}/access`]),
     ...[...spotIds].map((id) => `/spots/${id}`),
     ...(rallies ?? []).map((r) => `/rallies/${r.id}`),
     ...pages.map((p) => `/p/${p.slug}`),

@@ -2,10 +2,10 @@
 // state (once per turn, once per departure, once per arrival), and its words in ja and en. The browser's own
 // speechSynthesis and vibration do the rest (NavigationHud). Off by default; no audio files, no library.
 
-import type { TurnKind } from "./geometry";
+import type { Ahead } from "./guide";
 import type { NavState } from "./session";
 
-export type Cue = { kind: "soon"; inM: number; turn: TurnKind } | { kind: "now"; turn: TurnKind } | { kind: "offRoute" } | { kind: "arrived" };
+export type Cue = { kind: "soon"; inM: number; turn: Ahead["kind"]; name?: string } | { kind: "now"; turn: Ahead["kind"]; name?: string } | { kind: "wrongWay" } | { kind: "offRoute" } | { kind: "arrived" };
 
 export interface CueMemory {
   /** The turn already announced "in 200 m" / "now", as `targetId:kind`. */
@@ -13,19 +13,26 @@ export interface CueMemory {
   nowKey: string | null;
   /** Metres to the turn at the last fix: a jump up means the turn was passed and the next one is a new turn. */
   lastInM: number | null;
+  /** What was said about the course's own marks (guide.ts), so a jumping GPS never repeats one. */
+  said: ReadonlySet<string>;
   off: boolean;
+  wrong: boolean;
   arrivedAt: string | null;
 }
 
-export const emptyCueMemory = (): CueMemory => ({ soonKey: null, nowKey: null, lastInM: null, off: false, arrivedAt: null });
+export const emptyCueMemory = (): CueMemory => ({ soonKey: null, nowKey: null, lastInM: null, said: new Set(), off: false, wrong: false, arrivedAt: null });
 
 /** A turn is announced from this far ("soon") and again when it is this close ("now"). */
 export const SOON_M = 200;
 export const NOW_M = 30;
+/** A danger and a stretch of bends are said once, from here. */
+export const ONCE_M = 150;
+/** A plain corner of the course is said once, from here: about a minute's walk. A named junction is said at SOON_M and at NOW_M. */
+export const CORNER_M = 50;
 
 /** The next cue to give for this state, if any, and the memory to carry to the next fix. At most one cue per call. */
 export function nextCue(mem: CueMemory, state: NavState): { cue: Cue | null; mem: CueMemory } {
-  if (state.targetId === null) return { cue: null, mem: { ...emptyCueMemory(), off: state.offRoute } };
+  if (state.targetId === null) return { cue: null, mem: { ...emptyCueMemory(), said: mem.said, off: state.offRoute } };
   let m = { ...mem };
 
   if (state.offRoute && !m.off) return { cue: { kind: "offRoute" }, mem: { ...m, off: true } };
@@ -34,7 +41,12 @@ export function nextCue(mem: CueMemory, state: NavState): { cue: Cue | null; mem
   if (state.inRadius && m.arrivedAt !== state.targetId) return { cue: { kind: "arrived" }, mem: { ...m, arrivedAt: state.targetId } };
   if (!state.inRadius) m.arrivedAt = null;
 
+  // Walking back over the same stretch, its marks are news again.
+  if (state.wrongWay && !m.wrong) return { cue: { kind: "wrongWay" }, mem: { ...m, wrong: true, said: new Set() } };
+  if (!state.wrongWay) m.wrong = false;
+
   const turn = state.turn;
+  if (turn?.atM !== undefined) return markCue(m, { ...turn, atM: turn.atM });
   if (!turn || (m.lastInM !== null && turn.inM > m.lastInM + 30)) m = { ...m, soonKey: null, nowKey: null };
   m.lastInM = turn ? turn.inM : null;
   if (!turn) return { cue: null, mem: m };
@@ -45,11 +57,23 @@ export function nextCue(mem: CueMemory, state: NavState): { cue: Cue | null; mem
   return { cue: null, mem: m };
 }
 
+/** The cue for one of the course's own marks: said once, and a named junction once more at it. */
+function markCue(mem: CueMemory, { kind, inM, atM, name }: Ahead & { atM: number }): { cue: Cue | null; mem: CueMemory } {
+  const m = { ...mem, soonKey: null, nowKey: null, lastInM: null };
+  const from = kind === "danger" || kind === "winding" ? ONCE_M : name ? SOON_M : CORNER_M;
+  const key = `${kind}@${Math.round(atM)}`;
+  const say = (cue: Cue, ...keys: string[]) => ({ cue, mem: { ...m, said: new Set([...m.said, ...keys]) } });
+  const words = { turn: kind, ...(name ? { name } : {}) };
+  if (from === SOON_M && inM <= NOW_M && !m.said.has(`now:${key}`)) return say({ kind: "now", ...words }, `now:${key}`, `soon:${key}`);
+  if (inM <= from && !m.said.has(`soon:${key}`)) return say({ kind: "soon", inM, ...words }, `soon:${key}`);
+  return { cue: null, mem: m };
+}
+
 // shortcut: the spoken words live here as a small ja/en table, not in the Lingui catalogues, because this module is pure
 // and runs outside React; add them to the catalogues if a third language is ever spoken.
-const TURN: Record<"ja" | "en", Record<TurnKind, string>> = {
-  ja: { "slight-left": "やや左へ", left: "左へ", "sharp-left": "大きく左へ", "slight-right": "やや右へ", right: "右へ", "sharp-right": "大きく右へ", "u-turn": "引き返します" },
-  en: { "slight-left": "bear left", left: "turn left", "sharp-left": "turn sharp left", "slight-right": "bear right", right: "turn right", "sharp-right": "turn sharp right", "u-turn": "make a U-turn" },
+const TURN: Record<"ja" | "en", Record<Ahead["kind"], string>> = {
+  ja: { "slight-left": "やや左へ", left: "左へ", "sharp-left": "大きく左へ", "slight-right": "やや右へ", right: "右へ", "sharp-right": "大きく右へ", "u-turn": "引き返します", junction: "分岐です", winding: "カーブが続きます", danger: "ご注意ください" },
+  en: { "slight-left": "bear left", left: "turn left", "sharp-left": "turn sharp left", "slight-right": "bear right", right: "turn right", "sharp-right": "turn sharp right", "u-turn": "make a U-turn", junction: "the path divides", winding: "the path winds for a while", danger: "take care" },
 };
 
 /** Voice guidance starts on for walkers who said they are 70 or over (the privacy policy says so); they can turn it off. */
@@ -59,13 +83,16 @@ export const speaksByDefault = (ageRange: string | null | undefined) => ageRange
 export function cueText(cue: Cue, locale: string, name?: string): string {
   const l = locale === "ja" ? "ja" : "en";
   const ja = l === "ja";
+  const note = (words?: string) => (words ? (ja ? `。${words}` : `. ${words}`) : "");
   switch (cue.kind) {
     case "soon": {
       const m = Math.max(50, Math.round(cue.inM / 50) * 50);
-      return ja ? `約${m}メートル先、${TURN.ja[cue.turn]}` : `In about ${m} meters, ${TURN.en[cue.turn]}`;
+      return (ja ? `約${m}メートル先、${TURN.ja[cue.turn]}` : `In about ${m} meters, ${TURN.en[cue.turn]}`) + note(cue.name);
     }
     case "now":
-      return ja ? `まもなく、${TURN.ja[cue.turn]}` : `Now, ${TURN.en[cue.turn]}`;
+      return (ja ? `まもなく、${TURN.ja[cue.turn]}` : `Now, ${TURN.en[cue.turn]}`) + note(cue.name);
+    case "wrongWay":
+      return ja ? "進行方向が逆です。引き返してください" : "You are walking the wrong way. Please turn back";
     case "offRoute":
       return ja ? "道からはずれています" : "You are off the trail";
     case "arrived":

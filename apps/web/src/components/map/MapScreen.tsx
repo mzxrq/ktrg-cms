@@ -19,6 +19,7 @@ import { useNavigation } from "@/components/navigation/NavigationProvider";
 import { StatusWord } from "@/components/StatusWord";
 import { LOW_QUERY, WIDE_QUERY, watchQuery } from "@/lib/screen";
 import { mapMemory, resumeFrom } from "@/lib/map-memory";
+import { previewRoutes } from "@/lib/landing-story";
 import { fenceOf, sheetHeightPx, type MapScreenPoint, type MapScreenRoute, type MapScreenStop, type SheetSnap } from "@/lib/map-screen";
 import type { MapSettings } from "@/lib/map-settings";
 import type { StampMock } from "@/lib/stamp-flow";
@@ -89,8 +90,8 @@ export function MapScreen({
   const [viaMounds, setViaMounds] = useState(returning?.viaMounds ?? false);
   // A nearby place (a shop, a toilet ...) tapped on the map: shown in the sheet over the course or stop, which 戻る brings back.
   const [place, setPlace] = useState<MapScreenPoint | null>(null);
-  // Coming back to the map during a navigation: the navigation has the bottom of the screen; the sheet waits below.
-  const [snap, setSnap] = useState<SheetSnap>(returning?.snap ?? (initialRouteId ? "half" : nav.session ? "hidden" : "peek"));
+  // Coming to the map during a navigation, also from ナビ開始 on the course's page: the navigation has the bottom of the screen; the sheet waits below.
+  const [snap, setSnap] = useState<SheetSnap>(returning?.snap ?? (nav.session && (!initialRouteId || initialRouteId === nav.session.routeId) ? "hidden" : initialRouteId ? "half" : "peek"));
   useEffect(() => {
     mapMemory.place = { routeId, stopId, viaMounds, snap };
   }, [routeId, stopId, viaMounds, snap]);
@@ -470,10 +471,10 @@ function CourseActions({ route, onStamps, className = "" }: { route: MapScreenRo
   );
 }
 
-/** The 19 courses as numbered buttons, so a course can be chosen without finding its area on the map. */
+/** The 19 courses as numbered buttons, the open ones first, so a course can be chosen without finding its area on the map. */
 function RouteChips({ routes, onChoose, selectedId, column = false }: { routes: MapScreenRoute[]; onChoose: (id: string) => void; selectedId: string | null; column?: boolean }) {
   const { t } = useLingui();
-  const ordered = [...routes].sort((a, b) => a.order - b.order);
+  const ordered = previewRoutes(routes, routes.length);
   return (
     <div role="group" aria-label={t`コースを選択`} className={column ? "mt-2 flex min-h-0 flex-1 flex-col items-center gap-2 overflow-y-auto pb-3 [scrollbar-width:thin]" : "-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-2"}>
       {ordered.map((r) => {
@@ -499,9 +500,9 @@ function RouteChips({ routes, onChoose, selectedId, column = false }: { routes: 
   );
 }
 
-/** Every course as a row, so a course can be chosen by its name without finding it on the map. */
+/** Every course as a row, the open ones first, so a course can be chosen by its name without finding it on the map. */
 function CourseList({ routes, onChoose, locale }: { routes: MapScreenRoute[]; onChoose: (id: string) => void; locale: string }) {
-  const ordered = [...routes].sort((a, b) => a.order - b.order);
+  const ordered = previewRoutes(routes, routes.length);
   return (
     <ol className="flex flex-col gap-2">
       {ordered.map((r) => (

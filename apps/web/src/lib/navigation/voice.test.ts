@@ -34,6 +34,18 @@ describe("nextCue", () => {
     expect(run([st({ offRoute: true, inRadius: true })])).toEqual(["offRoute"]);
   });
 
+  test("the course's own marks: a corner once, a named junction twice, a danger once, none repeated when GPS jumps back", () => {
+    const mark = (kind: "left" | "danger", inM: number, name?: string) => st({ turn: { kind, inM, atM: 900, ...(name ? { name } : {}) } });
+    expect(run([mark("left", 180), mark("left", 45), mark("left", 20), mark("left", 60), mark("left", 40)])).toEqual([null, "soon", null, null, null]);
+    expect(run([mark("left", 180, "石の道標"), mark("left", 45, "石の道標"), mark("left", 20, "石の道標")])).toEqual(["soon", null, "now"]);
+    expect(run([mark("danger", 160, "崖"), mark("danger", 140, "崖"), mark("danger", 10, "崖")])).toEqual([null, "soon", null]);
+  });
+
+  test("the wrong way is said once each time", () => {
+    const wrong = st({ wrongWay: true });
+    expect(run([st({}), wrong, wrong, st({}), wrong])).toEqual([null, "wrongWay", null, null, "wrongWay"]);
+  });
+
   test("nothing to say with no target", () => {
     expect(run([st({ targetId: null, turn: { kind: "left", inM: 10 } })])).toEqual([null]);
   });
@@ -43,6 +55,7 @@ describe("cueText", () => {
   test("ja and en, distances rounded to 50 m", () => {
     expect(cueText({ kind: "soon", inM: 187, turn: "right" }, "ja")).toBe("約200メートル先、右へ");
     expect(cueText({ kind: "soon", inM: 187, turn: "right" }, "en")).toBe("In about 200 meters, turn right");
+    expect(cueText({ kind: "now", turn: "left", name: "石の道標" }, "ja")).toBe("まもなく、左へ。石の道標");
     expect(cueText({ kind: "arrived" }, "ja", "加太神社")).toBe("加太神社に着きました");
     expect(cueText({ kind: "offRoute" }, "en")).toBe("You are off the trail");
   });

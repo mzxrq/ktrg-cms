@@ -48,6 +48,33 @@ export interface Projection {
   offM: number;
 }
 
+interface Window {
+  fromM: number;
+  toM: number;
+}
+const WHOLE_LINE: Window = { fromM: 0, toM: Number.POSITIVE_INFINITY };
+
+/** The nearest point to `p` on segment `i` (from point i to i+1), inside the window; null when the segment is outside it. */
+function projectOnSegment(line: readonly LinePoint[], cum: readonly number[], i: number, p: LatLng, window: Window): Projection | null {
+  if (cum[i + 1]! < window.fromM || cum[i]! > window.toM) return null;
+  const a = line[i]!;
+  const b = line[i + 1]!;
+  // Flat local map around this segment: metres per degree of longitude shrink with latitude.
+  const kx = ((EARTH_RADIUS_M * Math.PI) / 180) * Math.cos(toRad((a[1] + b[1]) / 2));
+  const ky = (EARTH_RADIUS_M * Math.PI) / 180;
+  const sx = (b[0] - a[0]) * kx;
+  const sy = (b[1] - a[1]) * ky;
+  const px = (p.lng - a[0]) * kx;
+  const py = (p.lat - a[1]) * ky;
+  const len2 = sx * sx + sy * sy;
+  // Only the part of this segment inside the window counts, so a stop cannot snap back to a pass it already left.
+  const segM = cum[i + 1]! - cum[i]!;
+  const tLo = segM === 0 ? 0 : Math.max(0, (window.fromM - cum[i]!) / segM);
+  const tHi = segM === 0 ? 1 : Math.min(1, (window.toM - cum[i]!) / segM);
+  const t = len2 === 0 ? 0 : Math.max(tLo, Math.min(tHi, (px * sx + py * sy) / len2));
+  return { alongM: cum[i]! + t * segM, offM: Math.hypot(px - t * sx, py - t * sy) };
+}
+
 /**
  * The nearest point on the line to `p`, looking only at the part of the line between `fromM` and `toM` (along the
  * line). A route that doubles back passes near the same spot twice; the window keeps a fix or a stop on the right pass.
@@ -55,34 +82,32 @@ export interface Projection {
  * shortcut: scans every segment in the window, which is microseconds for a few thousand points; use a segment index
  * if lines ever reach hundreds of thousands of points or a fix is matched many times a second.
  */
-export function projectOnLine(
-  line: readonly LinePoint[],
-  cum: readonly number[],
-  p: LatLng,
-  window: { fromM: number; toM: number } = { fromM: 0, toM: Number.POSITIVE_INFINITY },
-): Projection | null {
+export function projectOnLine(line: readonly LinePoint[], cum: readonly number[], p: LatLng, window: Window = WHOLE_LINE): Projection | null {
   let best: Projection | null = null;
   for (let i = 0; i + 1 < line.length; i++) {
-    if (cum[i + 1]! < window.fromM || cum[i]! > window.toM) continue;
-    const a = line[i]!;
-    const b = line[i + 1]!;
-    // Flat local map around this segment: metres per degree of longitude shrink with latitude.
-    const kx = ((EARTH_RADIUS_M * Math.PI) / 180) * Math.cos(toRad((a[1] + b[1]) / 2));
-    const ky = (EARTH_RADIUS_M * Math.PI) / 180;
-    const sx = (b[0] - a[0]) * kx;
-    const sy = (b[1] - a[1]) * ky;
-    const px = (p.lng - a[0]) * kx;
-    const py = (p.lat - a[1]) * ky;
-    const len2 = sx * sx + sy * sy;
-    // Only the part of this segment inside the window counts, so a stop cannot snap back to a pass it already left.
-    const segM = cum[i + 1]! - cum[i]!;
-    const tLo = segM === 0 ? 0 : Math.max(0, (window.fromM - cum[i]!) / segM);
-    const tHi = segM === 0 ? 1 : Math.min(1, (window.toM - cum[i]!) / segM);
-    const t = len2 === 0 ? 0 : Math.max(tLo, Math.min(tHi, (px * sx + py * sy) / len2));
-    const off = Math.hypot(px - t * sx, py - t * sy);
-    if (!best || off < best.offM) best = { alongM: cum[i]! + t * (cum[i + 1]! - cum[i]!), offM: off };
+    const hit = projectOnSegment(line, cum, i, p, window);
+    if (hit && (!best || hit.offM < best.offM)) best = hit;
   }
   return best;
+}
+
+/** A pass this much farther away than the nearest one is still a possible one: GPS cannot tell them apart. */
+const PASS_SLACK_M = 30;
+
+/**
+ * Every place where the line comes nearest to `p` before going away again, about as near as it ever does, in order along it:
+ * a loop or a way there and back passes the same spot twice.
+ */
+export function passesNear(line: readonly LinePoint[], cum: readonly number[], p: LatLng, window: Window = WHOLE_LINE): Projection[] {
+  // On a segment the nearest point is a place of its own; at a corner it is one only if neither side goes on nearer.
+  const hits: (Projection & { inner: boolean })[] = [];
+  for (let i = 0; i + 1 < line.length; i++) {
+    const hit = projectOnSegment(line, cum, i, p, window);
+    if (hit) hits.push({ ...hit, inner: hit.alongM - cum[i]! > 0.01 && cum[i + 1]! - hit.alongM > 0.01 });
+  }
+  const limit = hits.reduce((m, h) => Math.min(m, h.offM), Number.POSITIVE_INFINITY) + PASS_SLACK_M;
+  const off = (i: number) => hits[i]?.offM ?? Number.POSITIVE_INFINITY;
+  return hits.filter((h, i) => h.offM <= limit && (h.inner || (h.offM < off(i - 1) && h.offM <= off(i + 1)))).map(({ alongM, offM }) => ({ alongM, offM }));
 }
 
 export interface Leg {
@@ -117,8 +142,8 @@ export function cutLegs(line: readonly LinePoint[], cum: readonly number[], stop
 }
 
 /**
- * Index of the stop to head for: the NEAREST one (straight line) not yet stamped and not closed, so a visitor can join
- * the course anywhere and walk it either way (the user's rule, 2026-10-20). Null when none are left.
+ * Index of the nearest stop (straight line) not yet stamped and not closed; null when none are left. Where a course has no
+ * line this is where a walk begins; with one, the course order decides (guide.ts, `nextInOrder`).
  */
 export function nearestTarget(
   stops: readonly (Stop & { status?: "open" | "caution" | "closed" | "info" })[],
@@ -236,7 +261,7 @@ export function nextTurn(
   cum: readonly number[],
   alongM: number,
   targetAlongM: number,
-): { kind: TurnKind; inM: number } | null {
+): { kind: TurnKind; inM: number; deg: number } | null {
   if (line.length < 3) return null;
   const dir = Math.sign(targetAlongM - alongM);
   if (dir === 0) return null;
@@ -258,7 +283,7 @@ export function nextTurn(
       const d2 = deltaAt(s2);
       if (d2 !== null && Math.abs(d2) > Math.abs(best.d)) best = { s: s2, d: d2 };
     }
-    return { kind: turnKind(best.d)!, inM: Math.abs(best.s - alongM) };
+    return { kind: turnKind(best.d)!, inM: Math.abs(best.s - alongM), deg: best.d };
   }
   return null;
 }

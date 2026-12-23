@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { buttonStyle } from "@/components/button";
 import { CheckOfficial } from "@/components/CheckOfficial";
 import { Trans } from "@lingui/react/macro";
 import { ElevationProfile } from "@/components/ElevationProfile";
@@ -16,8 +18,8 @@ import { LastUpdated } from "@/components/LastUpdated";
 import { Notice } from "@/components/Notice";
 import { PlaceLine } from "@/components/PlaceLine";
 import { RichText } from "@/components/RichText";
-import { RouteJourney } from "@/components/RouteJourney";
-import { RouteStats } from "@/components/RouteStats";
+import { JourneySentence, RouteJourney } from "@/components/RouteJourney";
+import { RouteStats, WalkSize } from "@/components/RouteStats";
 import { StopList } from "@/components/StopList";
 import type { MapStop } from "@/components/map/TrailMap";
 import { TrailMapLoader } from "@/components/map/TrailMapLoader";
@@ -91,6 +93,8 @@ export interface RouteViewProps {
   spotHref: (id: string) => string;
   /** The visitor's actions (RouteActions: navigation, offline map, bookmark). The admin's preview leaves it out. */
   actions?: ReactNode;
+  /** The course's 行き方 page. The admin's preview leaves it out. */
+  accessHref?: string;
   /** Trail notices for this route: right under the name and the numbers (safety first, but after the cover). */
   notices?: ReactNode;
   /** Show "スタンプ 3 / 14" over the walk: only for a visitor who has stamped somewhere (the admin's preview leaves it out). */
@@ -104,7 +108,7 @@ export interface RouteViewProps {
  * and the places (stamp places numbered, the others marked "no stamp") as a trail. The public page and the admin's live preview both render this, so what an
  * editor sees while typing is what visitors get. It reads no cookies and calls no server API.
  */
-export function RouteView({ route, locale, places, settings, placesFirst, labels, spotHref, actions, notices, showStampCount = false, back }: RouteViewProps) {
+export function RouteView({ route, locale, places, settings, placesFirst, labels, spotHref, actions, accessHref, notices, showStampCount = false, back }: RouteViewProps) {
   const description = pickText(locale, route.descriptionJa, route.descriptionEn);
   const stops = buildStops(route, locale, spotHref, labels);
   const draftPositions = route.spots.some((s) => s.position && !s.position.verified);
@@ -181,10 +185,15 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
                 <PlaceLine prefecture={route.prefecture} place={municipalityName(locale, route.municipalities)} locale={locale} />
               </p>
             ) : null}
-            <div className="mt-5">
-              <RouteStats route={route} icons tips walkStyle={journey?.style ?? null} />
-            </div>
-            {/* The three actions: a bar above the tab bar on a phone, a row here from @4xl (RouteActions). */}
+            {/* First what decides a visit: how big the walk is, from where to where, and how to get there (2026-12-23). */}
+            <WalkSize route={route} />
+            {journey ? <JourneySentence journey={journey} locale={locale} /> : null}
+            {accessHref && journey ? (
+              <Link href={accessHref} className={buttonStyle("secondary", "md", "mt-5 flex w-full wide:max-w-md")}>
+                <Trans>アクセス（電車・バス）</Trans>
+              </Link>
+            ) : null}
+            {/* The three actions: a bar above the tab bar on a phone, a row here beside the sidebar (RouteActions). */}
             {actions}
           </header>
 
@@ -192,13 +201,15 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
 
           {notices ? <div className="order-4 flex flex-col gap-3 @4xl:order-none @4xl:[&>section]:mx-0">{notices}</div> : null}
 
-          {description ? (
-            <section className="order-5 px-4 @4xl:order-none">
+          <section className="order-5 flex flex-col gap-5 px-4 empty:hidden @4xl:order-none">
+            {description ? (
               <ExpandableText text={description.text} className="max-w-prose whitespace-pre-line text-lg leading-8">
                 <RichText text={description.text} lang={description.lang} />
               </ExpandableText>
-            </section>
-          ) : null}
+            ) : null}
+            {/* The numbers are in the header already (WalkSize): here the shape of the walk and its two levels. */}
+            <RouteStats route={{ ...route, distanceKm: null, elevationGainM: null, expectedTimeMin: null }} icons tips walkStyle={journey?.style ?? null} />
+          </section>
 
           {trail.length === 0 ? (
             <div className="order-8 @4xl:order-none">

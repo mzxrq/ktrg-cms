@@ -49,6 +49,7 @@ msgstr ""
 msgid "（名称未設定）"
 msgstr ""
 
+#: src/app/(public)/routes/[id]/access/page.tsx:42
 #: src/components/AccessList.tsx:29
 #: src/components/landing/Landing.tsx:221
 #: src/components/navigation/NavFarCard.tsx:41
@@ -233,6 +234,11 @@ msgstr ""
 msgid "{0}個のスタンプをアカウントに引き継ぎました。"
 msgstr "โอนย้ายแสตมป์ {0} ดวงเข้าสู่บัญชีของคุณแล้ว"
 
+#. placeholder {0}: meters(turn.inM)
+#: src/components/navigation/NavigationHud.tsx:372
+msgid "{0}先"
+msgstr ""
+
 #. placeholder {0}: age.n
 #: src/components/OfflinePack.tsx:69
 msgid "{0}分前"
@@ -289,7 +295,7 @@ msgstr "เชื่อมต่อเมื่อ {added}"
 msgid "{amount}{unit}"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:362
+#: src/components/navigation/NavigationHud.tsx:425
 msgid "{arrival}ごろ着"
 msgstr "ถึงประมาณ {arrival}"
 
@@ -305,7 +311,7 @@ msgstr ""
 msgid "{city}を削除"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:328
+#: src/components/navigation/NavigationHud.tsx:388
 msgid "{direction} {distText}"
 msgstr "มุ่งหน้าทิศ{direction} {distText}"
 
@@ -334,18 +340,19 @@ msgstr "เราได้ส่งรหัสยืนยัน 6 หลัก
 msgid "{from}から遥拝"
 msgstr "สักการะระยะไกลจาก{from}"
 
-#: src/components/navigation/NavigationHud.tsx:352
-#: src/components/RouteStats.tsx:43
+#: src/components/navigation/NavigationHud.tsx:415
+#: src/components/RouteStats.tsx:64
 msgid "{hours}時間"
 msgstr "{hours} ชม."
 
-#: src/components/navigation/NavigationHud.tsx:352
-#: src/components/RouteStats.tsx:43
+#: src/components/navigation/NavigationHud.tsx:415
+#: src/components/RouteStats.tsx:64
 msgid "{hours}時間{minutes}分"
 msgstr "{hours} ชม. {minutes} นาที"
 
 #: src/components/ElevationProfile.tsx:41
-#: src/components/RouteStats.tsx:32
+#: src/components/RouteStats.tsx:22
+#: src/components/RouteStats.tsx:53
 #: src/components/SpotStats.tsx:33
 msgid "{km}km"
 msgstr "{km} กม."
@@ -386,12 +393,12 @@ msgstr ""
 msgid "{label}を後ろへ"
 msgstr ""
 
-#: src/components/RouteStats.tsx:36
+#: src/components/RouteStats.tsx:57
 msgid "{meters}m"
 msgstr "{meters} ม."
 
-#: src/components/navigation/NavigationHud.tsx:352
-#: src/components/RouteStats.tsx:43
+#: src/components/navigation/NavigationHud.tsx:415
+#: src/components/RouteStats.tsx:64
 msgid "{minutes}分"
 msgstr "{minutes} นาที"
 
@@ -445,6 +452,14 @@ msgstr "ยืนยันด้วย {name}"
 msgid "{name}との連携を解除しますか？"
 msgstr "ต้องการยกเลิกการเชื่อมต่อกับ {name} หรือไม่?"
 
+#: src/components/navigation/NavigationHud.tsx:367
+msgid "{name}は反対方向です"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:380
+msgid "{name}まで"
+msgstr ""
+
 #: src/components/admin/PageTextEditor.tsx:156
 msgid "{name}を空にして初期テキストに戻す"
 msgstr ""
@@ -465,16 +480,16 @@ msgstr "ลำดับที่ {number} ยังไม่ได้สะส�
 msgid "{number}番 次のスタンプ"
 msgstr "ลำดับที่ {number} แสตมป์ถัดไป"
 
-#: src/components/map/MapScreen.tsx:482
-#: src/components/map/MapScreenCanvas.tsx:587
+#: src/components/map/MapScreen.tsx:483
+#: src/components/map/MapScreenCanvas.tsx:589
 msgid "{order}. {name}"
 msgstr "{order}. {name}"
 
-#: src/components/map/MapScreenCanvas.tsx:587
+#: src/components/map/MapScreenCanvas.tsx:589
 msgid "{order}. {name}（スタンプ済み）"
 msgstr "{order}. {name} (สะสมแสตมป์แล้ว)"
 
-#: src/components/map/MapScreenCanvas.tsx:587
+#: src/components/map/MapScreenCanvas.tsx:589
 msgid "{order}. {name}（準備中）"
 msgstr "{order}. {name} (เร็วๆ นี้)"
 
@@ -506,15 +521,15 @@ msgstr ""
 msgid "{row}行目を削除"
 msgstr ""
 
-#: src/components/StopList.tsx:173
+#: src/components/StopList.tsx:171
 msgid "{shownKm} km"
 msgstr "{shownKm} กม."
 
-#: src/components/StopList.tsx:171
+#: src/components/StopList.tsx:169
 msgid "{shownKm} km・徒歩約{minutes}分"
 msgstr "{shownKm} กม. · เดินประมาณ {minutes} นาที"
 
-#: src/components/map/MapScreen.tsx:609
+#: src/components/map/MapScreen.tsx:610
 msgid "{spotCount}個"
 msgstr "{spotCount} จุด"
 
@@ -522,9 +537,17 @@ msgstr "{spotCount} จุด"
 msgid "{STAR_COUNT}段階中{n}"
 msgstr "{n} จาก {STAR_COUNT}"
 
-#: src/components/navigation/NavigationHud.tsx:328
-msgid "{steerWord} {distText}"
-msgstr "{steerWord} · {distText}"
+#: src/components/RouteJourney.tsx:75
+msgid "{start}を出発し、{end}で折り返すコースです。"
+msgstr ""
+
+#: src/components/RouteJourney.tsx:75
+msgid "{start}を出発し、{end}まで歩くコースです。"
+msgstr ""
+
+#: src/components/RouteJourney.tsx:75
+msgid "{start}を出発し、同じ場所に戻るコースです。"
+msgstr ""
 
 #: src/components/admin/RallyMemberPicker.tsx:132
 msgid "{text} を1つ前へ"
@@ -564,7 +587,7 @@ msgstr ""
 msgid "{TOTAL_MOUNDS}か所"
 msgstr "{TOTAL_MOUNDS} จุด"
 
-#: src/components/JourneyFacts.tsx:26
+#: src/components/JourneyFacts.tsx:33
 msgid "{total}か所"
 msgstr "{total} จุด"
 
@@ -572,20 +595,16 @@ msgstr "{total} จุด"
 msgid "{total}件"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:323
-msgid "{turnIn}先 {turnWord}"
-msgstr "อีก {turnIn} {turnWord}"
-
 #: src/components/landing/TrailNotices.tsx:56
 msgid "{until}まで"
 msgstr "ถึง {until}"
 
-#: src/components/navigation/NavigationHud.tsx:245
+#: src/components/navigation/NavigationHud.tsx:270
 #: src/components/navigation/NavTargetPicker.tsx:29
 msgid "{v}km"
 msgstr "{v} กม."
 
-#: src/components/navigation/NavigationHud.tsx:245
+#: src/components/navigation/NavigationHud.tsx:270
 #: src/components/navigation/NavTargetPicker.tsx:29
 msgid "{v}m"
 msgstr "{v} ม."
@@ -736,6 +755,14 @@ msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:898
 msgid "【戻り】"
+msgstr ""
+
+#: src/app/(public)/routes/[id]/access/page.tsx:115
+msgid "<0/>から"
+msgstr ""
+
+#: src/app/(public)/routes/[id]/access/page.tsx:98
+msgid "<0/>まで"
 msgstr ""
 
 #: src/components/navigation/NavPrompts.tsx:135
@@ -895,7 +922,11 @@ msgstr "Google, LINE และ Apple"
 msgid "Googleマップ"
 msgstr "Google Maps"
 
-#: src/components/navigation/NavigationHud.tsx:314
+#: src/app/(public)/routes/[id]/access/page.tsx:39
+msgid "Googleマップで経路を見る"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:347
 #: src/components/useErrorMessages.ts:60
 #: src/components/useStampMessages.ts:18
 msgid "GPSの精度が低い状態です。空の開けた場所へ移動してからもう一度お試しください。"
@@ -998,7 +1029,7 @@ msgstr "URL อาจไม่ถูกต้อง หรือหน้าน�
 msgid "URLをコピー"
 msgstr "คัดลอก URL"
 
-#: src/components/navigation/NavigationHud.tsx:225
+#: src/components/navigation/NavigationHud.tsx:247
 msgid "Uターン"
 msgstr "กลับหลังหัน"
 
@@ -1029,7 +1060,7 @@ msgstr ""
 
 #: src/app/(public)/sitemap/page.tsx:126
 #: src/components/admin/AdminProfileMenu.tsx:144
-#: src/components/SiteHeader.tsx:357
+#: src/components/SiteHeader.tsx:361
 msgid "アカウント"
 msgstr "บัญชี"
 
@@ -1082,20 +1113,20 @@ msgstr "ต้องการสร้างบัญชีผู้ใช้ไ
 msgid "アカウント登録なしでもスタンプを獲得できます。"
 msgstr "คุณสามารถสะสมแสตมป์ได้โดยไม่ต้องสมัครสมาชิก"
 
-#: src/components/SiteHeader.tsx:368
+#: src/components/SiteHeader.tsx:372
 msgid "アカウント設定"
 msgstr "การตั้งค่าบัญชี"
 
 #: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:54
 #: src/components/RallyBook.tsx:158
-#: src/components/RouteView.tsx:134
+#: src/components/RouteView.tsx:138
 msgid "アクセス"
 msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:297
 #: src/components/admin/useChecklistLabels.ts:18
-#: src/components/RouteView.tsx:260
+#: src/components/RouteView.tsx:271
 msgid "アクセス・交通"
 msgstr ""
 
@@ -1105,6 +1136,10 @@ msgstr ""
 
 #: src/app/(admin)/admin/report/page.tsx:70
 msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
+msgstr ""
+
+#: src/components/RouteView.tsx:193
+msgid "アクセス（電車・バス）"
 msgstr ""
 
 #: src/components/navigation/NavFarCard.tsx:48
@@ -1125,11 +1160,11 @@ msgstr ""
 
 #: src/app/(admin)/admin/visits/page.tsx:60
 #: src/components/admin/admin-menu.tsx:57
-#: src/components/AnalyticsConsent.tsx:37
+#: src/components/AnalyticsConsent.tsx:39
 msgid "アクセス解析"
 msgstr ""
 
-#: src/components/AnalyticsConsent.tsx:66
+#: src/components/AnalyticsConsent.tsx:68
 msgid "アクセス解析（Googleアナリティクス）"
 msgstr "การวิเคราะห์การใช้งาน (Google Analytics)"
 
@@ -1199,7 +1234,7 @@ msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:305
 #: src/components/admin/RouteEditor.tsx:306
-#: src/components/RouteView.tsx:283
+#: src/components/RouteView.tsx:294
 msgid "アドバイス"
 msgstr ""
 
@@ -1376,7 +1411,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:123
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:63
-#: src/components/SiteHeader.tsx:290
+#: src/components/SiteHeader.tsx:294
 msgid "ガイド"
 msgstr ""
 
@@ -1528,7 +1563,7 @@ msgstr ""
 msgid "コースがまだ登録されていません。「新しいコース」から作成してください。"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:272
+#: src/components/navigation/NavigationHud.tsx:297
 msgid "コースから外れています"
 msgstr "ออกนอกเส้นทาง"
 
@@ -1566,7 +1601,7 @@ msgstr ""
 msgid "コースのラリー"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:271
+#: src/components/map/MapScreen.tsx:272
 msgid "コースの一覧"
 msgstr "เส้นทางทั้งหมด"
 
@@ -1578,7 +1613,7 @@ msgstr ""
 msgid "コースの出発地点から近い順（直線距離）"
 msgstr "เรียงตามระยะใกล้จุดเริ่มต้นเส้นทาง (ระยะเส้นตรง)"
 
-#: src/components/RouteView.tsx:245
+#: src/components/RouteView.tsx:256
 msgid "コースの動画"
 msgstr "วิดีโอแนะนำเส้นทาง"
 
@@ -1622,13 +1657,13 @@ msgid "コースの順序を変更"
 msgstr ""
 
 #. placeholder {0}: meters(back.m)
-#: src/components/navigation/NavigationHud.tsx:263
+#: src/components/navigation/NavigationHud.tsx:288
 msgid "コースまで {0}"
 msgstr "อีก {0} ถึงเส้นทาง"
 
 #. placeholder {0}: meters(back.m)
 #. placeholder {1}: compass[compassPoint(back.deg)]
-#: src/components/navigation/NavigationHud.tsx:263
+#: src/components/navigation/NavigationHud.tsx:288
 msgid "コースまで {0}（{1}）"
 msgstr "อีก {0} ถึงเส้นทาง ({1})"
 
@@ -1679,13 +1714,13 @@ msgstr ""
 msgid "コースを選ぶと、ルートとスタンプスポットが表示されます。"
 msgstr "เลือกเส้นทางเพื่อแสดงแนวเส้นทางและจุดสะสมแสตมป์"
 
-#: src/components/map/MapScreen.tsx:478
+#: src/components/map/MapScreen.tsx:479
 msgid "コースを選択"
 msgstr "เลือกเส้นทาง"
 
 #: src/app/(public)/grading/page.tsx:51
-#: src/app/(public)/routes/[id]/page.tsx:51
-#: src/app/(public)/routes/[id]/page.tsx:103
+#: src/app/(public)/routes/[id]/page.tsx:50
+#: src/app/(public)/routes/[id]/page.tsx:97
 #: src/app/(public)/routes/page.tsx:42
 #: src/app/(public)/sitemap/page.tsx:101
 #: src/components/admin/NewCourseSetup.tsx:40
@@ -1694,7 +1729,7 @@ msgstr "เลือกเส้นทาง"
 msgid "コース一覧"
 msgstr "เส้นทางทั้งหมด"
 
-#: src/app/(public)/routes/[id]/page.tsx:128
+#: src/app/(public)/routes/[id]/page.tsx:123
 msgid "コース一覧に戻る"
 msgstr "กลับไปยังเส้นทางทั้งหมด"
 
@@ -1702,7 +1737,7 @@ msgstr "กลับไปยังเส้นทางทั้งหมด"
 msgid "コース一覧の見出し"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:398
+#: src/components/map/MapScreen.tsx:399
 msgid "コース一覧を見る"
 msgstr "ดูเส้นทางทั้งหมด"
 
@@ -1742,11 +1777,11 @@ msgstr "รวบรวมห้องน้ำ ร้านค้า สถา�
 msgid "コース周辺の店舗やトイレ、休憩所などを探せます。"
 msgstr "ค้นหาร้านค้า ห้องน้ำ จุดพักผ่อน และสิ่งอำนวยความสะดวกใกล้เส้นทาง"
 
-#: src/components/navigation/NavigationHud.tsx:329
+#: src/components/navigation/NavigationHud.tsx:386
 msgid "コース外・直線案内"
 msgstr "นอกเส้นทาง · นำทางแนวตรง"
 
-#: src/components/navigation/NavigationHud.tsx:329
+#: src/components/navigation/NavigationHud.tsx:380
 msgid "コース外・迂回ルート"
 msgstr "นอกเส้นทาง · เส้นทางอ้อม"
 
@@ -1759,11 +1794,11 @@ msgid "コース定数 ＝ 1.8 × 時間（h） ＋ 0.3 × 距離（km） ＋ 10
 msgstr "ค่าคงที่ของเส้นทาง = 1.8 × เวลา (ชม.) + 0.3 × ระยะทาง (กม.) + 10 × ระยะไต่ขึ้น (กม.) + 0.6 × ระยะเดินลง (กม.)"
 
 #: src/components/admin/CourseBasicFields.tsx:24
-#: src/components/RouteStats.tsx:29
+#: src/components/RouteStats.tsx:50
 msgid "コース形式"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:398
+#: src/components/map/MapScreen.tsx:399
 msgid "コース情報を見る"
 msgstr "ดูข้อมูลเส้นทาง"
 
@@ -1787,13 +1822,21 @@ msgstr ""
 msgid "コース順に並んでいます。名称を選択すると、説明文や地図を編集できます。"
 msgstr ""
 
+#: src/components/navigation/NavTargetPicker.tsx:87
+msgid "コース順に戻す"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:160
+msgid "コース順に次のスタンプスポットまで案内します。途中からの開始も可能です。"
+msgstr ""
+
 #: src/app/(public)/map/page.tsx:27
-#: src/app/(public)/routes/[id]/page.tsx:92
-#: src/app/(public)/routes/[id]/page.tsx:111
+#: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:39
-#: src/components/RouteJourney.tsx:102
-#: src/components/StopList.tsx:107
+#: src/components/RouteJourney.tsx:115
+#: src/components/StopList.tsx:113
+#: src/lib/course-map-route.ts:13
 msgid "ゴール"
 msgstr "เส้นชัย"
 
@@ -1837,7 +1880,7 @@ msgstr "บัญชีนี้ถูกจำกัดสิทธิ์ชั
 msgid "このアカウントへ送信する"
 msgstr "ส่งเข้าบัญชีนี้"
 
-#: src/components/SiteHeader.tsx:465
+#: src/components/SiteHeader.tsx:469
 msgid "このアプリについて"
 msgstr "เกี่ยวกับแอปนี้"
 
@@ -1862,15 +1905,15 @@ msgstr ""
 msgid "このコースのアクセス情報はまだ登録されていません。"
 msgstr "ยังไม่มีข้อมูลการเดินทางสำหรับเส้นทางนี้"
 
-#: src/app/(public)/routes/[id]/page.tsx:120
+#: src/app/(public)/routes/[id]/page.tsx:115
 msgid "このコースのお知らせをフィードで受け取る"
 msgstr "ติดตามประกาศของเส้นทางนี้ผ่านฟีด (RSS)"
 
-#: src/components/navigation/NavigationHud.tsx:316
+#: src/components/navigation/NavigationHud.tsx:349
 msgid "このコースのスタンプはすべて獲得済みです。"
 msgstr "คุณสะสมแสตมป์ครบทุกจุดในเส้นทางนี้แล้ว"
 
-#: src/components/navigation/NavigationHud.tsx:136
+#: src/components/navigation/NavigationHud.tsx:157
 msgid "このコースのナビに切り替え"
 msgstr "สลับมานำทางเส้นทางนี้"
 
@@ -1882,13 +1925,13 @@ msgstr ""
 msgid "このコースは公開されています。"
 msgstr ""
 
-#: src/app/(public)/routes/[id]/page.tsx:72
-#: src/components/map/MapScreen.tsx:606
+#: src/app/(public)/routes/[id]/page.tsx:71
+#: src/components/map/MapScreen.tsx:607
 msgid "このコースは準備中です。"
 msgstr "เส้นทางนี้กำลังอยู่ในระหว่างเตรียมการ"
 
 #: src/components/navigation/NavFarCard.tsx:46
-#: src/components/navigation/NavigationHud.tsx:310
+#: src/components/navigation/NavigationHud.tsx:343
 msgid "このコースは現在地から離れています。電車やバスなどで向かってください。"
 msgstr "เส้นทางนี้อยู่ไกลจากตำแหน่งปัจจุบันของคุณ กรุณาเดินทางไปยังจุดเริ่มต้นด้วยรถไฟหรือรถบัส"
 
@@ -2118,11 +2161,15 @@ msgstr ""
 msgid "この文章は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr ""
 
-#: src/components/RouteView.tsx:236
-#: src/components/RouteView.tsx:271
-#: src/components/RouteView.tsx:289
+#: src/components/RouteView.tsx:247
+#: src/components/RouteView.tsx:282
+#: src/components/RouteView.tsx:300
 msgid "この文章は日本語のみです。"
 msgstr "เนื้อหานี้มีเฉพาะภาษาญี่ปุ่นเท่านั้น"
+
+#: src/components/navigation/NavigationHud.tsx:457
+msgid "この方向に進む"
+msgstr ""
 
 #: src/app/(admin)/admin/page.tsx:94
 msgid "この期間のスタンプ記録はありません。"
@@ -2153,7 +2200,7 @@ msgstr "อุปกรณ์หรือเบราว์เซอร์นี
 msgid "この端末・ブラウザはパスキーに対応していません。メールでログインしてください。"
 msgstr "อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับพาสคีย์ กรุณาเข้าสู่ระบบด้วยอีเมล"
 
-#: src/components/navigation/NavigationHud.tsx:254
+#: src/components/navigation/NavigationHud.tsx:279
 msgid "この端末・ブラウザは位置情報に対応していません。"
 msgstr "อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับบริการระบุตำแหน่ง"
 
@@ -2165,7 +2212,7 @@ msgstr ""
 msgid "この端末では地図のプレビューを表示できません。"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:685
+#: src/components/map/MapScreenCanvas.tsx:687
 msgid "この端末では地図を表示できません。下の一覧からコースを選択できます。"
 msgstr "ไม่สามารถแสดงแผนที่บนอุปกรณ์นี้ได้ คุณสามารถเลือกเส้นทางจากรายการด้านล่างแทน"
 
@@ -2187,11 +2234,11 @@ msgstr "บนอุปกรณ์นี้มี {0} แสตมป์ แล
 msgid "この端末に保存しました。"
 msgstr "บันทึกการตั้งค่าบนอุปกรณ์นี้แล้ว"
 
-#: src/components/AnalyticsConsent.tsx:68
+#: src/components/AnalyticsConsent.tsx:70
 msgid "この端末のみ有効です。"
 msgstr "มีผลเฉพาะบนอุปกรณ์นี้เท่านั้น"
 
-#: src/components/navigation/NavigationHud.tsx:454
+#: src/components/navigation/NavigationHud.tsx:546
 msgid "この端末はバイブレーションに対応していません。"
 msgstr "อุปกรณ์นี้ไม่รองรับระบบสั่น"
 
@@ -2387,7 +2434,7 @@ msgstr ""
 msgid "サイトの内容"
 msgstr ""
 
-#: src/components/AnalyticsConsent.tsx:39
+#: src/components/AnalyticsConsent.tsx:41
 msgid "サイトの改善のため、Googleアナリティクスによるアクセス解析用のCookieを使用しています。"
 msgstr "เราใช้คุกกี้เพื่อวิเคราะห์การใช้งานด้วย Google Analytics เพื่อนำมาพัฒนาเว็บไซต์"
 
@@ -2420,7 +2467,7 @@ msgstr "ขยายเพิ่มเติม"
 msgid "シート（CSV）から取り込む"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:186
+#: src/components/map/MapSheet.tsx:187
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr "ความสูงของแผงข้อมูล (ปรับได้ด้วยปุ่มลูกศรขึ้นและลง)"
 
@@ -2428,7 +2475,7 @@ msgstr "ความสูงของแผงข้อมูล (ปรับ�
 #: src/app/(public)/status/page.tsx:10
 #: src/app/(public)/status/page.tsx:22
 #: src/components/SiteFooter.tsx:23
-#: src/components/SiteHeader.tsx:468
+#: src/components/SiteHeader.tsx:472
 msgid "システム状況"
 msgstr "สถานะระบบ"
 
@@ -2436,21 +2483,21 @@ msgstr "สถานะระบบ"
 msgid "スキップ"
 msgstr "ข้าม"
 
-#: src/components/navigation/NavigationHud.tsx:323
-msgid "すぐ{turnWord}"
-msgstr "{turnWord}ตรงนี้"
+#: src/components/navigation/NavigationHud.tsx:372
+msgid "すぐ"
+msgstr ""
 
 #: src/components/landing/ScrollCue.tsx:36
 msgid "スクロール"
 msgstr "เลื่อนลง"
 
 #: src/app/(public)/map/page.tsx:27
-#: src/app/(public)/routes/[id]/page.tsx:92
-#: src/app/(public)/routes/[id]/page.tsx:111
+#: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:36
-#: src/components/RouteJourney.tsx:98
-#: src/components/StopList.tsx:107
+#: src/components/RouteJourney.tsx:111
+#: src/components/StopList.tsx:113
+#: src/lib/course-map-route.ts:13
 msgid "スタート"
 msgstr "จุดเริ่มต้น"
 
@@ -2474,10 +2521,10 @@ msgstr "ความคิดเห็นของคุณจะแสดงผ
 #: src/app/(public)/rallies/[id]/page.tsx:180
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:146
-#: src/components/JourneyFacts.tsx:27
+#: src/components/JourneyFacts.tsx:34
 #: src/components/landing/HomeProgress.tsx:104
-#: src/components/map/MapScreen.tsx:462
-#: src/components/map/MapScreen.tsx:609
+#: src/components/map/MapScreen.tsx:463
+#: src/components/map/MapScreen.tsx:610
 #: src/components/site-tabs.tsx:16
 #: src/components/SpotStats.tsx:38
 msgid "スタンプ"
@@ -2488,7 +2535,7 @@ msgstr ""
 #. placeholder {1}: b.total
 #. placeholder {1}: progress.total
 #: src/components/BookmarkList.tsx:57
-#: src/components/navigation/NavigationHud.tsx:365
+#: src/components/navigation/NavigationHud.tsx:428
 msgid "スタンプ {0} / {1}"
 msgstr "แสตมป์ {0} / {1}"
 
@@ -2497,7 +2544,7 @@ msgid "スタンプ {spotCount}か所"
 msgstr "จุดสะสมแสตมป์ {spotCount} จุด"
 
 #: src/components/RoutePill.tsx:55
-#: src/components/RouteView.tsx:216
+#: src/components/RouteView.tsx:227
 #: src/components/TrailRibbon.tsx:80
 msgid "スタンプ {stampedCount} / {spotCount}"
 msgstr "แสตมป์ {stampedCount} / {spotCount}"
@@ -2514,7 +2561,7 @@ msgstr ""
 msgid "スタンプが多いコース"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:536
+#: src/components/map/MapScreen.tsx:537
 #: src/components/StopParts.tsx:46
 msgid "スタンプスポット"
 msgstr "จุดสะสมแสตมป์"
@@ -2539,7 +2586,7 @@ msgstr "กรุณากดเมื่ออยู่ใกล้จุดส
 msgid "スタンプスポットの近くにいるか確認するため、端末の現在地を1度だけ取得します。"
 msgstr "เราจะตรวจสอบตำแหน่งของอุปกรณ์เพียง 1 ครั้งเพื่อยืนยันว่าคุณอยู่ใกล้จุดสะสมแสตมป์"
 
-#: src/components/map/MapScreen.tsx:622
+#: src/components/map/MapScreen.tsx:623
 msgid "スタンプスポットは準備中です。"
 msgstr "จุดสะสมแสตมป์นี้กำลังอยู่ในระหว่างเตรียมการ"
 
@@ -2559,7 +2606,7 @@ msgstr "ลิงก์สำรองข้อมูลแสตมป์"
 msgid "スタンプの取得時刻が正しくありません。端末の日時設定を確認してください。"
 msgstr "เวลาที่บันทึกแสตมป์ไม่ถูกต้อง กรุณาตรวจสอบการตั้งค่าวันที่และเวลาบนอุปกรณ์ของคุณ"
 
-#: src/components/navigation/NavigationHud.tsx:303
+#: src/components/navigation/NavigationHud.tsx:328
 msgid "スタンプの履歴を読み込めませんでした。"
 msgstr "ไม่สามารถโหลดประวัติแสตมป์ของคุณได้"
 
@@ -2601,7 +2648,7 @@ msgstr "รับแสตมป์ได้ที่ {from}"
 #: src/components/landing/useHomeWords.ts:9
 #: src/components/pages/PageViews.tsx:33
 #: src/components/RallyViews.tsx:173
-#: src/components/SiteHeader.tsx:100
+#: src/components/SiteHeader.tsx:102
 msgid "スタンプラリー"
 msgstr "แรลลี่สะสมแสตมป์"
 
@@ -2684,13 +2731,17 @@ msgid "スタンプ機能は現在利用できません。"
 msgstr "ระบบสะสมแสตมป์ไม่พร้อมใช้งานในขณะนี้"
 
 #: src/app/(public)/map/page.tsx:27
-#: src/app/(public)/routes/[id]/page.tsx:92
-#: src/app/(public)/routes/[id]/page.tsx:111
+#: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
-#: src/components/map/MapScreen.tsx:554
-#: src/components/StopList.tsx:210
+#: src/components/map/MapScreen.tsx:555
+#: src/components/StopList.tsx:266
+#: src/lib/course-map-route.ts:13
 msgid "スタンプ済み"
 msgstr "สะสมแสตมป์แล้ว"
+
+#: src/components/navigation/NavigationHud.tsx:364
+msgid "スタンプ獲得後、次のスポットへ案内します"
+msgstr ""
 
 #: src/components/admin/MonthlyReport.tsx:407
 #: src/components/admin/MonthlyReport.tsx:518
@@ -2776,7 +2827,7 @@ msgstr "คุณสะสมแสตมป์ครบทุกดวงแล
 #: src/app/(public)/sitemap/page.tsx:16
 #: src/app/(public)/sitemap/page.tsx:71
 #: src/components/SiteFooter.tsx:26
-#: src/components/SiteHeader.tsx:472
+#: src/components/SiteHeader.tsx:476
 msgid "すべてのページ"
 msgstr "หน้าทั้งหมด"
 
@@ -2809,7 +2860,7 @@ msgid "すべて見る"
 msgstr "ดูทั้งหมด"
 
 #. placeholder {0}: route.spots.length
-#: src/components/map/MapScreen.tsx:579
+#: src/components/map/MapScreen.tsx:580
 msgid "すべて見る（{0}か所）"
 msgstr "ดูทั้งหมด ({0} จุด)"
 
@@ -2834,7 +2885,7 @@ msgstr "ดูจุดแวะตามลำดับ"
 msgid "スポット一覧"
 msgstr "รายการจุดแวะ"
 
-#: src/components/RouteView.tsx:205
+#: src/components/RouteView.tsx:216
 msgid "スポット情報は準備中です。"
 msgstr "ข้อมูลจุดแวะกำลังอยู่ในระหว่างเตรียมการ"
 
@@ -2842,7 +2893,7 @@ msgstr "ข้อมูลจุดแวะกำลังอยู่ในร
 msgid "スポット詳細ページの閲覧回数です（スタンプ獲得の有無にかかわらず集計されます）。"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:710
+#: src/components/map/MapScreen.tsx:711
 msgid "スポット詳細を見る"
 msgstr "ดูรายละเอียดจุดแวะ"
 
@@ -2877,8 +2928,9 @@ msgstr ""
 #: src/components/ElevationChart.tsx:44
 #: src/components/map/PlacesPanel.tsx:31
 #: src/components/map/PlacesPanel.tsx:49
+#: src/components/navigation/NavMore.tsx:28
 #: src/components/PointKindName.tsx:22
-#: src/components/SiteHeader.tsx:412
+#: src/components/SiteHeader.tsx:416
 msgid "その他"
 msgstr ""
 
@@ -2893,6 +2945,20 @@ msgstr ""
 #: src/app/(public)/blog/[id]/page.tsx:251
 msgid "その他の記事"
 msgstr "บทความอื่นๆ"
+
+#. placeholder {0}: meters(after.inM)
+#. placeholder {1}: turnWords[after.kind]
+#: src/components/navigation/NavigationHud.tsx:375
+msgid "その先、{0}で{1}"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:375
+msgid "その先、{name}まで道なりです"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:375
+msgid "その先は道なりです"
+msgstr ""
 
 #: src/components/admin/AdminProfileMenu.tsx:166
 #: src/components/ThemeSwitcher.tsx:30
@@ -2962,7 +3028,7 @@ msgid "データを読み込めませんでした。時間をおいてページ�
 msgstr ""
 
 #: src/components/admin/AdminProfileMenu.tsx:163
-#: src/components/SiteHeader.tsx:437
+#: src/components/SiteHeader.tsx:441
 msgid "テーマ"
 msgstr ""
 
@@ -3033,21 +3099,26 @@ msgstr ""
 msgid "なし"
 msgstr "ไม่มี"
 
-#: src/components/map/MapScreen.tsx:282
-#: src/components/navigation/NavigationHud.tsx:450
+#: src/components/map/MapScreen.tsx:283
+#: src/components/navigation/NavigationHud.tsx:504
 msgid "ナビに戻る"
 msgstr "กลับสู่การนำทาง"
 
-#: src/components/navigation/NavigationHud.tsx:458
+#: src/components/navigation/NavigationHud.tsx:511
 msgid "ナビの操作"
 msgstr "แผงควบคุมการนำทาง"
 
-#: src/components/navigation/NavigationHud.tsx:136
+#: src/components/navigation/NavMore.tsx:33
+msgid "ナビの詳細と操作"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:157
 msgid "ナビを準備中…"
 msgstr "กำลังเตรียมการนำทาง…"
 
-#: src/components/navigation/NavigationHud.tsx:475
-#: src/components/navigation/NavigationHud.tsx:501
+#: src/components/navigation/NavigationHud.tsx:527
+#: src/components/navigation/NavigationHud.tsx:573
+#: src/components/navigation/NavMore.tsx:48
 #: src/components/navigation/NavPrompts.tsx:98
 msgid "ナビを終了"
 msgstr "จบการนำทาง"
@@ -3060,16 +3131,16 @@ msgstr "ต้องการจบการนำทางหรือไม่
 msgid "ナビを続ける"
 msgstr "นำทางต่อ"
 
-#: src/components/navigation/NavigationHud.tsx:136
+#: src/components/navigation/NavigationHud.tsx:157
 msgid "ナビを開始"
 msgstr "เริ่มนำทาง"
 
-#: src/components/navigation/NavigationHud.tsx:120
+#: src/components/navigation/NavigationHud.tsx:141
 msgid "ナビを開始します"
 msgstr "เริ่มการนำทาง"
 
-#: src/components/navigation/NavigationHud.tsx:418
-#: src/components/navigation/NavigationHud.tsx:488
+#: src/components/navigation/NavigationHud.tsx:500
+#: src/components/navigation/NavigationHud.tsx:560
 msgid "ナビ中：{routeName}"
 msgstr "กำลังนำทาง: {routeName}"
 
@@ -3077,7 +3148,7 @@ msgstr "กำลังนำทาง: {routeName}"
 msgid "ナビ中は画面が消えません。上の太陽ボタンで切り替えられます。電池の減りが早くなるため、長いコースでは残量にご注意ください。"
 msgstr "หน้าจอจะเปิดค้างไว้ระหว่างนำทาง สามารถสลับเปิด/ปิดได้ที่ปุ่มรูปดวงอาทิตย์ด้านบน เนื่องจากใช้แบตเตอรี่มากขึ้น กรุณาระวังระดับแบตเตอรี่เมื่อเดินเส้นทางไกล"
 
-#: src/components/navigation/NavigationHud.tsx:129
+#: src/components/navigation/NavigationHud.tsx:150
 msgid "ナビ開始"
 msgstr "นำทาง"
 
@@ -3151,11 +3222,11 @@ msgstr "ชื่อพาสคีย์ (ชื่ออุปกรณ์)"
 msgid "パスキー認証がキャンセルされました。もう一度お試しください。"
 msgstr "การยืนยันด้วยพาสคีย์ถูกยกเลิก กรุณาลองใหม่อีกครั้ง"
 
-#: src/components/StopList.tsx:164
+#: src/components/StopList.tsx:181
 msgid "バスで約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยรถบัส"
 
-#: src/components/map/MapScreen.tsx:533
+#: src/components/map/MapScreen.tsx:534
 msgid "バスで約{n}分"
 msgstr "ประมาณ {n} นาทีโดยรถบัส"
 
@@ -3249,7 +3320,7 @@ msgstr "ป้ายรถเมล์"
 msgid "パソコン幅"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:297
+#: src/components/navigation/NavigationHud.tsx:322
 msgid "バックグラウンド中は位置情報の取得を一時停止しています。"
 msgstr "หยุดอัปเดตตำแหน่งชั่วคราวขณะที่แอปทำงานอยู่เบื้องหลัง"
 
@@ -3258,7 +3329,7 @@ msgstr "หยุดอัปเดตตำแหน่งชั่วครา
 #: src/app/(public)/rallies/page.tsx:40
 #: src/app/(public)/sitemap/page.tsx:122
 #: src/components/landing/HomeProgress.tsx:107
-#: src/components/SiteHeader.tsx:286
+#: src/components/SiteHeader.tsx:290
 msgid "バッジ"
 msgstr "เหรียญตรา"
 
@@ -3334,7 +3405,7 @@ msgstr "เฟดเท่านั้น"
 msgid "フェリー"
 msgstr "เรือเฟอร์รี่"
 
-#: src/components/StopList.tsx:162
+#: src/components/StopList.tsx:179
 msgid "フェリーで約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยเรือเฟอร์รี่"
 
@@ -3342,8 +3413,8 @@ msgstr "ประมาณ {minutes} นาทีโดยเรือเฟอ�
 #: src/app/(public)/bookmarks/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:128
 #: src/components/landing/HomeProgress.tsx:110
-#: src/components/SiteHeader.tsx:102
-#: src/components/SiteHeader.tsx:417
+#: src/components/SiteHeader.tsx:104
+#: src/components/SiteHeader.tsx:421
 msgid "ブックマーク"
 msgstr "บุ๊กมาร์ก"
 
@@ -3378,9 +3449,9 @@ msgstr "ส่วนท้ายหน้า"
 #: src/app/(admin)/admin/pages/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:139
 #: src/components/admin/PageTextEditor.tsx:63
-#: src/components/AnalyticsConsent.tsx:41
+#: src/components/AnalyticsConsent.tsx:43
 #: src/components/SiteFooter.tsx:32
-#: src/components/SiteHeader.tsx:470
+#: src/components/SiteHeader.tsx:474
 msgid "プライバシーポリシー"
 msgstr ""
 
@@ -3388,7 +3459,7 @@ msgstr ""
 msgid "ブラウザ"
 msgstr ""
 
-#: src/components/AnalyticsConsent.tsx:68
+#: src/components/AnalyticsConsent.tsx:70
 msgid "ブラウザのGlobal Privacy Controlが有効なため、使用しません。"
 msgstr "ปิดใช้งาน เนื่องจากเบราว์เซอร์ของคุณเปิด Global Privacy Control ไว้"
 
@@ -3425,8 +3496,8 @@ msgstr ""
 #: src/components/admin/HomeLayoutEditor.tsx:60
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/BlogCard.tsx:43
-#: src/components/SiteHeader.tsx:104
-#: src/components/SiteHeader.tsx:422
+#: src/components/SiteHeader.tsx:106
+#: src/components/SiteHeader.tsx:426
 msgid "ブログ"
 msgstr "บล็อก"
 
@@ -3565,7 +3636,7 @@ msgstr ""
 #: src/components/pages/PageViews.tsx:151
 #: src/components/pages/PageViews.tsx:191
 #: src/components/site-tabs.tsx:13
-#: src/components/SiteHeader.tsx:248
+#: src/components/SiteHeader.tsx:252
 #: src/components/TabBar.tsx:153
 msgid "ホーム"
 msgstr ""
@@ -3717,7 +3788,7 @@ msgstr "เพิ่มอีเมล"
 msgid "メインの写真"
 msgstr ""
 
-#: src/components/SiteHeader.tsx:334
+#: src/components/SiteHeader.tsx:338
 #: src/components/TabBar.tsx:175
 msgid "メインメニュー"
 msgstr "เมนูหลัก"
@@ -3735,7 +3806,7 @@ msgid "メイン見出し"
 msgstr ""
 
 #: src/components/admin/AdminNav.tsx:70
-#: src/components/SiteHeader.tsx:319
+#: src/components/SiteHeader.tsx:323
 #: src/components/TabBar.tsx:221
 #: src/components/TabBar.tsx:240
 msgid "メニュー"
@@ -3798,13 +3869,13 @@ msgstr ""
 msgid "やめる"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:222
-#: src/components/navigation/NavigationHud.tsx:233
+#: src/components/navigation/NavigationHud.tsx:244
+#: src/components/navigation/NavigationHud.tsx:258
 msgid "やや右"
 msgstr "เบี่ยงขวาเล็กน้อย"
 
-#: src/components/navigation/NavigationHud.tsx:219
-#: src/components/navigation/NavigationHud.tsx:230
+#: src/components/navigation/NavigationHud.tsx:241
+#: src/components/navigation/NavigationHud.tsx:255
 msgid "やや左"
 msgstr "เบี่ยงซ้ายเล็กน้อย"
 
@@ -3825,7 +3896,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:136
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:20
-#: src/components/SiteHeader.tsx:467
+#: src/components/SiteHeader.tsx:471
 msgid "よくあるご質問"
 msgstr ""
 
@@ -3851,7 +3922,7 @@ msgstr "บอกข้อมูลเกี่ยวกับตัวคุณ
 
 #: src/app/(public)/sitemap/page.tsx:140
 #: src/components/SiteFooter.tsx:35
-#: src/components/SiteHeader.tsx:471
+#: src/components/SiteHeader.tsx:475
 msgid "ライセンス情報"
 msgstr "ข้อมูลสัญญาอนุญาต"
 
@@ -4109,7 +4180,7 @@ msgstr ""
 #: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
 #: src/components/settings/DeviceList.tsx:77
-#: src/components/SiteHeader.tsx:384
+#: src/components/SiteHeader.tsx:388
 msgid "ログアウト"
 msgstr ""
 
@@ -4117,11 +4188,11 @@ msgstr ""
 msgid "ログアウトしました。"
 msgstr "ออกจากระบบแล้ว"
 
-#: src/components/SiteHeader.tsx:179
+#: src/components/SiteHeader.tsx:181
 msgid "ログアウトしますか？"
 msgstr "ต้องการออกจากระบบหรือไม่?"
 
-#: src/components/SiteHeader.tsx:181
+#: src/components/SiteHeader.tsx:183
 msgid "ログアウトする"
 msgstr "ออกจากระบบ"
 
@@ -4139,7 +4210,7 @@ msgstr "ออกจากระบบ"
 #: src/components/ProfileSettings.tsx:225
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
-#: src/components/SiteHeader.tsx:399
+#: src/components/SiteHeader.tsx:403
 msgid "ログイン"
 msgstr "เข้าสู่ระบบ"
 
@@ -4363,7 +4434,7 @@ msgstr ""
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr "ไม่สามารถเผยแพร่แรลลี่ที่ว่างเปล่า หรือลบรายการทั้งหมดออกจากแรลลี่ที่เผยแพร่อยู่ได้"
 
-#: src/components/StopList.tsx:168
+#: src/components/StopList.tsx:185
 msgid "乗り物で約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยยานพาหนะ"
 
@@ -4371,7 +4442,7 @@ msgstr "ประมาณ {minutes} นาทีโดยยานพาหน�
 msgid "交通手段"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:533
+#: src/components/map/MapScreen.tsx:534
 msgid "交通機関で約{n}分"
 msgstr "ประมาณ {n} นาทีโดยขนส่งสาธารณะ"
 
@@ -4454,7 +4525,7 @@ msgstr ""
 msgid "仮のコース・位置（未確認）"
 msgstr "เส้นทางและตำแหน่งชั่วคราว (ยังไม่ได้รับการยืนยัน)"
 
-#: src/components/map/MapScreenCanvas.tsx:752
+#: src/components/map/MapScreenCanvas.tsx:754
 msgid "仮の位置を表示中（目安）"
 msgstr "แสดงตำแหน่งโดยประมาณ (ยังไม่ได้รับการยืนยัน)"
 
@@ -4504,7 +4575,7 @@ msgstr ""
 msgid "位置情報が公式情報で確認されていません。確認後、「位置を確認済み」にチェックを入れてください。"
 msgstr "ตำแหน่งที่ตั้งยังไม่ได้รับการตรวจสอบกับแหล่งข้อมูลทางการ กรุณาตรวจสอบแล้วทำเครื่องหมายที่ “ยืนยันตำแหน่งแล้ว”"
 
-#: src/components/navigation/NavigationHud.tsx:252
+#: src/components/navigation/NavigationHud.tsx:277
 msgid "位置情報が許可されていません。ブラウザの設定でこのサイトの位置情報を許可してください。"
 msgstr "การเข้าถึงตำแหน่งถูกปิดกั้น กรุณาอนุญาตให้เว็บไซต์นี้เข้าถึงตำแหน่งในการตั้งค่าเบราว์เซอร์"
 
@@ -4545,12 +4616,12 @@ msgstr ""
 msgid "住所"
 msgstr "ที่อยู่"
 
-#: src/components/RouteStats.tsx:48
+#: src/components/RouteStats.tsx:69
 msgid "体力"
 msgstr "ความเหนื่อย"
 
 #: src/components/admin/GradingFields.tsx:52
-#: src/components/RouteStats.tsx:48
+#: src/components/RouteStats.tsx:69
 msgid "体力の目安"
 msgstr ""
 
@@ -4558,7 +4629,7 @@ msgstr ""
 msgid "体力の目安（体力度）"
 msgstr "ระดับความเหนื่อย (พละกำลังที่ใช้)"
 
-#: src/components/RouteStats.tsx:54
+#: src/components/RouteStats.tsx:75
 msgid "体力の目安とは"
 msgstr "เกี่ยวกับระดับความเหนื่อย"
 
@@ -4863,7 +4934,7 @@ msgstr "สะสมแสตมป์ครบทั้ง {total} จุดแ
 
 #: src/app/(public)/sitemap/page.tsx:96
 #: src/components/landing/useHomeWords.ts:13
-#: src/components/map/MapScreen.tsx:282
+#: src/components/map/MapScreen.tsx:283
 msgid "全体マップ"
 msgstr "แผนที่ภาพรวม"
 
@@ -4902,7 +4973,7 @@ msgstr "เส้นทางจะแสดงที่นี่ทันที
 msgid "公開され次第、ここにスタンプラリーが表示されます。"
 msgstr "แรลลี่สะสมแสตมป์จะแสดงที่นี่เมื่อเปิดให้ใช้งาน"
 
-#: src/components/RouteView.tsx:206
+#: src/components/RouteView.tsx:217
 msgid "公開され次第、ここにスポット一覧が表示されます。"
 msgstr "รายการจุดแวะจะแสดงที่นี่ทันทีที่เผยแพร่"
 
@@ -5059,7 +5130,7 @@ msgstr "ต่ำสุด {lowest} ม."
 msgid "最初のコースを歩いてみませんか？"
 msgstr "พร้อมออกเดินเส้นทางแรกของคุณหรือยัง?"
 
-#: src/components/JourneyFacts.tsx:50
+#: src/components/JourneyFacts.tsx:57
 msgid "最初のスタンプを集めてみましょう。スポットは全{total}か所です。"
 msgstr "มาเริ่มสะสมแสตมป์ดวงแรกกันเลย แรลลี่นี้มีทั้งหมด {total} จุด"
 
@@ -5079,7 +5150,7 @@ msgstr ""
 msgid "最多アクセス日"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "最大"
 msgstr "เต็มจอ"
 
@@ -5088,7 +5159,7 @@ msgstr "เต็มจอ"
 msgid "最寄りアクセス"
 msgstr "จุดเดินทางที่ใกล้ที่สุด"
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "最小"
 msgstr "ย่อเล็กสุด"
 
@@ -5274,7 +5345,7 @@ msgstr "กรุณาตรวจสอบข้อมูลล่าสุด
 #: src/components/admin/PlacePanel.tsx:162
 #: src/components/admin/RouteEditor.tsx:308
 #: src/components/admin/RouteEditor.tsx:309
-#: src/components/RouteView.tsx:298
+#: src/components/RouteView.tsx:309
 #: src/components/SpotText.tsx:51
 msgid "出典"
 msgstr ""
@@ -5301,7 +5372,7 @@ msgstr ""
 msgid "出典URLは https:// で始まる形式で入力してください。"
 msgstr "URL แหล่งที่มาต้องขึ้นต้นด้วย https://"
 
-#: src/components/RouteJourney.tsx:77
+#: src/components/RouteJourney.tsx:90
 msgid "出発地点に戻るコースです。"
 msgstr "เส้นทางนี้จะวนกลับมาที่จุดเริ่มต้น"
 
@@ -5317,6 +5388,10 @@ msgstr ""
 #: src/components/PointKindName.tsx:11
 msgid "分岐"
 msgstr "ทางแยก"
+
+#: src/components/navigation/NavigationHud.tsx:248
+msgid "分岐点"
+msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:184
 msgid "分岐点からこの寄り道までのルート線を描画します（本線は維持されます）"
@@ -5387,10 +5462,11 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:138
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
-#: src/components/SiteHeader.tsx:469
+#: src/components/SiteHeader.tsx:473
 msgid "利用規約"
 msgstr ""
 
+#: src/components/navigation/NavigationHud.tsx:363
 #: src/components/navigation/NavPrompts.tsx:63
 msgid "到着しました"
 msgstr "เดินทางมาถึงแล้ว"
@@ -5590,7 +5666,7 @@ msgstr ""
 #: src/components/admin/HomeTextFields.tsx:43
 #: src/components/admin/RouteEditor.tsx:264
 #: src/components/admin/useChecklistLabels.ts:20
-#: src/components/RouteView.tsx:133
+#: src/components/RouteView.tsx:137
 msgid "動画"
 msgstr ""
 
@@ -5627,11 +5703,11 @@ msgstr "เปิดวิดีโอโดยตรง"
 msgid "動画を見る"
 msgstr "เล่นวิดีโอ"
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "北"
 msgstr "เหนือ"
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "北東"
 msgstr "ตะวันออกเฉียงเหนือ"
 
@@ -5639,7 +5715,7 @@ msgstr "ตะวันออกเฉียงเหนือ"
 msgid "北東の角"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "北西"
 msgstr "ตะวันตกเฉียงเหนือ"
 
@@ -5675,15 +5751,15 @@ msgstr ""
 msgid "匿名"
 msgstr "ไม่ระบุชื่อ"
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "半分"
 msgstr "ครึ่งจอ"
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "南"
 msgstr "ใต้"
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "南東"
 msgstr "ตะวันออกเฉียงใต้"
 
@@ -5691,7 +5767,7 @@ msgstr "ตะวันออกเฉียงใต้"
 msgid "南東の角"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "南西"
 msgstr "ตะวันตกเฉียงใต้"
 
@@ -5768,7 +5844,7 @@ msgstr ""
 msgid "古い順"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:234
+#: src/components/navigation/NavigationHud.tsx:259
 msgid "右"
 msgstr "ขวา"
 
@@ -5777,11 +5853,11 @@ msgstr "ขวา"
 msgid "右上の「追加」をタップします。"
 msgstr "แตะ “เพิ่ม” (Add) ที่มุมขวาบน"
 
-#: src/components/navigation/NavigationHud.tsx:235
+#: src/components/navigation/NavigationHud.tsx:260
 msgid "右後ろ"
 msgstr "เยื้องหลังขวา"
 
-#: src/components/navigation/NavigationHud.tsx:223
+#: src/components/navigation/NavigationHud.tsx:245
 msgid "右折"
 msgstr "เลี้ยวขวา"
 
@@ -6023,9 +6099,9 @@ msgstr ""
 #: src/app/(admin)/admin/map/page.tsx:26
 #: src/components/admin/admin-menu.tsx:54
 #: src/components/map/TrailMap.tsx:504
-#: src/components/navigation/NavigationHud.tsx:498
-#: src/components/RouteView.tsx:129
-#: src/components/RouteView.tsx:311
+#: src/components/navigation/NavigationHud.tsx:570
+#: src/components/RouteView.tsx:133
+#: src/components/RouteView.tsx:322
 msgid "地図"
 msgstr ""
 
@@ -6093,7 +6169,7 @@ msgstr ""
 msgid "地図の表示"
 msgstr "การแสดงผลแผนที่"
 
-#: src/components/map/MapScreenCanvas.tsx:698
+#: src/components/map/MapScreenCanvas.tsx:700
 msgid "地図の表示切替"
 msgstr "สลับรูปแบบแผนที่"
 
@@ -6119,7 +6195,7 @@ msgstr "รายละเอียดแผนที่"
 msgid "地図プレビュー"
 msgstr ""
 
-#: src/components/map/MapScreenCanvas.tsx:796
+#: src/components/map/MapScreenCanvas.tsx:798
 msgid "地図を2D表示にする（北が上）"
 msgstr "สลับเป็นมุมมอง 2 มิติ (ทิศเหนืออยู่ด้านบน)"
 
@@ -6168,7 +6244,7 @@ msgid "地図を保存中… {percent}%"
 msgstr "กำลังบันทึกแผนที่… {percent}%"
 
 #: src/components/map/MapHelp.tsx:35
-#: src/components/map/MapScreenCanvas.tsx:796
+#: src/components/map/MapScreenCanvas.tsx:798
 msgid "地図を傾ける"
 msgstr "ปรับเอียงแผนที่"
 
@@ -6192,7 +6268,7 @@ msgstr "ดูแผนที่"
 #: src/components/admin/map-editor/MapEditor.tsx:1210
 #: src/components/admin/map-editor/MapEditorLoader.tsx:11
 #: src/components/admin/one-map/OneMapLoader.tsx:11
-#: src/components/map/MapScreenCanvas.tsx:694
+#: src/components/map/MapScreenCanvas.tsx:696
 #: src/components/map/MapScreenCanvasLoader.tsx:12
 #: src/components/map/TrailMap.tsx:541
 #: src/components/map/TrailMapLoader.tsx:12
@@ -6203,7 +6279,7 @@ msgstr ""
 msgid "地図上で遥拝場所となる経由地のピンをクリックしてください"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:583
+#: src/components/map/MapScreen.tsx:584
 msgid "地図上のスポット表示は準備中です。"
 msgstr "หมุดจุดแวะบนแผนที่สำหรับเส้นทางนี้กำลังอยู่ในระหว่างเตรียมการ"
 
@@ -6237,9 +6313,9 @@ msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1204
 #: src/components/admin/map-editor/MapEditor.tsx:1204
-#: src/components/map/MapScreenCanvas.tsx:764
-#: src/components/map/MapScreenCanvas.tsx:785
-#: src/components/map/MapScreenCanvas.tsx:786
+#: src/components/map/MapScreenCanvas.tsx:766
+#: src/components/map/MapScreenCanvas.tsx:787
+#: src/components/map/MapScreenCanvas.tsx:788
 #: src/components/map/TrailMap.tsx:567
 #: src/components/map/TrailMap.tsx:567
 msgid "地形の陰影"
@@ -6342,11 +6418,11 @@ msgstr ""
 msgid "大きくする"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:224
+#: src/components/navigation/NavigationHud.tsx:246
 msgid "大きく右"
 msgstr "หักเลี้ยวขวา"
 
-#: src/components/navigation/NavigationHud.tsx:221
+#: src/components/navigation/NavigationHud.tsx:243
 msgid "大きく左"
 msgstr "หักเลี้ยวซ้าย"
 
@@ -6429,8 +6505,8 @@ msgstr ""
 msgid "寄り道におすすめ"
 msgstr "จุดแวะข้างทางแนะนำ"
 
-#: src/components/map/MapScreenCanvas.tsx:729
-#: src/components/map/MapScreenCanvas.tsx:766
+#: src/components/map/MapScreenCanvas.tsx:731
+#: src/components/map/MapScreenCanvas.tsx:768
 msgid "寄り道ルート"
 msgstr "เส้นทางแวะชมข้างทาง"
 
@@ -6514,15 +6590,15 @@ msgstr "บริเวณพื้นที่ภูเขาอาจมีส
 msgid "岩場やガレ場、手を使う急な登り下りがある。道がわかりにくい所も多い。"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:231
+#: src/components/navigation/NavigationHud.tsx:256
 msgid "左"
 msgstr "ซ้าย"
 
-#: src/components/navigation/NavigationHud.tsx:232
+#: src/components/navigation/NavigationHud.tsx:257
 msgid "左後ろ"
 msgstr "เยื้องหลังซ้าย"
 
-#: src/components/navigation/NavigationHud.tsx:220
+#: src/components/navigation/NavigationHud.tsx:242
 msgid "左折"
 msgstr "เลี้ยวซ้าย"
 
@@ -6542,16 +6618,20 @@ msgstr ""
 msgid "市区町村"
 msgstr ""
 
-#: src/components/RouteJourney.tsx:86
+#: src/components/RouteJourney.tsx:99
 msgid "帰り"
 msgstr "ขากลับ"
 
-#: src/components/RouteJourney.tsx:108
+#: src/components/RouteJourney.tsx:121
 msgid "帰りの移動手段は、下のアクセス案内を確認してください。"
 msgstr "ดูข้อมูลการเดินทางขากลับได้ในส่วนข้อมูลการเดินทางด้านล่าง"
 
 #: src/components/admin/HomeLayoutEditor.tsx:165
 msgid "常に表示"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:540
+msgid "常時点灯"
 msgstr ""
 
 #: src/components/admin/MonthlyReport.tsx:466
@@ -6578,9 +6658,13 @@ msgstr "ขยาย"
 #: src/app/(public)/sitemap/page.tsx:97
 #: src/components/admin/one-map/OneMap.tsx:302
 #: src/components/admin/one-map/OneMap.tsx:394
-#: src/components/SiteHeader.tsx:427
+#: src/components/SiteHeader.tsx:431
 msgid "店舗・施設"
 msgstr "ร้านค้าและสิ่งอำนวยความสะดวก"
+
+#: src/components/navigation/NavigationHud.tsx:367
+msgid "引き返す"
+msgstr ""
 
 #: src/components/admin/SiteSettingsForm.tsx:123
 msgid "影の色"
@@ -6598,7 +6682,11 @@ msgstr "ไป-กลับทางเดิม"
 msgid "往復（同じルートを戻る）"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:236
+#: src/app/(public)/routes/[id]/access/page.tsx:98
+msgid "往路"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:261
 msgid "後ろ"
 msgstr "ด้านหลัง"
 
@@ -6607,9 +6695,18 @@ msgstr "ด้านหลัง"
 msgid "後ろへ"
 msgstr ""
 
+#: src/app/(public)/routes/[id]/access/page.tsx:111
 #: src/components/AccessList.tsx:9
 msgid "徒歩"
 msgstr "เดินเท้า"
+
+#: src/components/StopList.tsx:210
+msgid "徒歩 {km} km・{time}"
+msgstr ""
+
+#: src/components/StopList.tsx:206
+msgid "徒歩 {km} km・{time}・登り{climb}m"
+msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1224
 msgid "徒歩（自動ルート）"
@@ -6637,7 +6734,7 @@ msgid "徒歩案内の距離上限"
 msgstr ""
 
 #. placeholder {0}: leg.minutes
-#: src/components/map/MapScreen.tsx:555
+#: src/components/map/MapScreen.tsx:556
 msgid "徒歩約{0}分"
 msgstr "เดินประมาณ {0} นาที"
 
@@ -6653,6 +6750,10 @@ msgstr "ไม่มีแสตมป์ใหม่ให้กู้คืน
 #: src/components/RestoreStamps.tsx:35
 msgid "復元中…"
 msgstr "กำลังกู้คืน…"
+
+#: src/app/(public)/routes/[id]/access/page.tsx:115
+msgid "復路"
+msgstr ""
 
 #. placeholder {0}: labels.item[i.id]
 #: src/components/admin/RouteTable.tsx:104
@@ -6706,9 +6807,9 @@ msgstr ""
 #: src/components/auth/RegisterFlow.tsx:152
 #: src/components/ConfirmDialog.tsx:112
 #: src/components/map/MapHelp.tsx:66
-#: src/components/map/MapScreen.tsx:282
+#: src/components/map/MapScreen.tsx:283
 #: src/components/navigation/NavPrompts.tsx:147
-#: src/components/SiteHeader.tsx:237
+#: src/components/SiteHeader.tsx:241
 msgid "戻る"
 msgstr ""
 
@@ -6728,7 +6829,7 @@ msgstr ""
 msgid "所要時間（分）"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:582
+#: src/components/map/MapScreen.tsx:583
 msgid "所要時間は前のスポットからの目安です（休憩を含みません）。実際と異なる場合があります。"
 msgstr "เวลาที่ใช้เป็นค่าประมาณจากจุดแวะก่อนหน้า (ไม่รวมเวลาพัก) เวลาเดินจริงอาจแตกต่างกันไป"
 
@@ -6770,15 +6871,15 @@ msgid "折りたたみ質問（FAQ）"
 msgstr ""
 
 #: src/components/admin/AdminFrame.tsx:163
-#: src/components/map/MapScreen.tsx:579
-#: src/components/map/MapSheet.tsx:171
+#: src/components/map/MapScreen.tsx:580
 #: src/components/map/MapSheet.tsx:172
+#: src/components/map/MapSheet.tsx:173
 #: src/components/TabBar.tsx:167
 msgid "折りたたむ"
 msgstr "ย่อเก็บ"
 
-#: src/components/RouteJourney.tsx:88
-#: src/components/StopList.tsx:107
+#: src/components/RouteJourney.tsx:101
+#: src/components/StopList.tsx:113
 msgid "折り返し"
 msgstr "จุดกลับตัว"
 
@@ -6789,7 +6890,7 @@ msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1195
 #: src/components/admin/map-editor/MapEditor.tsx:1195
-#: src/components/map/MapScreenCanvas.tsx:774
+#: src/components/map/MapScreenCanvas.tsx:776
 #: src/components/map/TrailMap.tsx:556
 msgid "拡大"
 msgstr ""
@@ -6982,7 +7083,7 @@ msgstr ""
 #: src/components/navigation/NavFarCard.tsx:118
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
-#: src/components/SiteHeader.tsx:406
+#: src/components/SiteHeader.tsx:410
 msgid "新規登録"
 msgstr "สมัครสมาชิก"
 
@@ -7088,12 +7189,12 @@ msgstr ""
 msgid "時刻表"
 msgstr "ตารางเวลา"
 
-#: src/components/map/MapScreen.tsx:639
+#: src/components/map/MapScreen.tsx:640
 #: src/components/map/PlacesPanel.tsx:244
-#: src/components/RouteStats.tsx:41
-#: src/components/RouteStats.tsx:66
-#: src/components/RouteStats.tsx:97
-#: src/components/RouteStats.tsx:121
+#: src/components/RouteStats.tsx:62
+#: src/components/RouteStats.tsx:87
+#: src/components/RouteStats.tsx:118
+#: src/components/RouteStats.tsx:142
 msgid "時間"
 msgstr "เวลา"
 
@@ -7325,7 +7426,7 @@ msgstr ""
 msgid "条件をクリア"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "東"
 msgstr "ตะวันออก"
 
@@ -7452,7 +7553,8 @@ msgstr "ถัดไป"
 #: src/components/map/TrailMap.tsx:653
 #: src/components/map/TrailMap.tsx:673
 #: src/components/map/TrailMap.tsx:736
-#: src/components/navigation/NavigationHud.tsx:338
+#: src/components/navigation/NavigationHud.tsx:400
+#: src/components/navigation/NavigationHud.tsx:443
 #: src/components/RallyBook.tsx:131
 #: src/components/RallyBook.tsx:189
 msgid "次のスポット"
@@ -7484,6 +7586,12 @@ msgstr ""
 msgid "次の記事"
 msgstr "บทความถัดไป"
 
+#. placeholder {0}: meters(ahead.inM)
+#. placeholder {1}: turnWords[ahead.kind]
+#: src/components/navigation/NavigationHud.tsx:382
+msgid "次は{0}先で{1}"
+msgstr ""
+
 #: src/app/(public)/blog/page.tsx:102
 #: src/components/admin/CommentInbox.tsx:213
 #: src/components/admin/NewCourseSetup.tsx:95
@@ -7500,7 +7608,7 @@ msgid "次へ進む（{left}秒）"
 msgstr "ไปจุดถัดไป ({left} วินาที)"
 
 #. placeholder {0}: mins(progress.toNextMin)
-#: src/components/navigation/NavigationHud.tsx:361
+#: src/components/navigation/NavigationHud.tsx:424
 msgid "次まで {0}"
 msgstr "ถึงจุดถัดไปใน {0}"
 
@@ -7528,15 +7636,15 @@ msgstr "ออกเดินตามเส้นทางเพื่อสะ
 msgid "歩いてスタンプを集めよう。"
 msgstr "ออกเดินตามเส้นทางแล้วสะสมแสตมป์กันเถอะ"
 
-#: src/components/JourneyFacts.tsx:38
+#: src/components/JourneyFacts.tsx:45
 msgid "歩行時間"
 msgstr "เวลาเดิน"
 
-#: src/components/RouteStats.tsx:55
+#: src/components/RouteStats.tsx:76
 msgid "歩行時間・距離・高低差から、必要な体力を星1（やさしい）～星5（とてもきつい）で表した目安です。"
 msgstr "ประเมินพละกำลังที่ต้องใช้จากเวลาเดิน ระยะทาง และความต่างระดับความสูง แสดงตั้งแต่ 1 ดาว (ง่าย) ถึง 5 ดาว (หนักมาก)"
 
-#: src/components/RouteView.tsx:131
+#: src/components/RouteView.tsx:135
 msgid "歴史"
 msgstr "ประวัติศาสตร์"
 
@@ -7544,7 +7652,7 @@ msgstr "ประวัติศาสตร์"
 #: src/components/admin/RouteEditor.tsx:294
 #: src/components/admin/RouteEditor.tsx:295
 #: src/components/admin/useChecklistLabels.ts:17
-#: src/components/RouteView.tsx:230
+#: src/components/RouteView.tsx:241
 #: src/components/SpotText.tsx:35
 msgid "歴史・由来"
 msgstr ""
@@ -7555,9 +7663,18 @@ msgstr ""
 
 #. placeholder {0}: meters(progress.leftM)
 #. placeholder {1}: mins(progress.leftMin)
-#: src/components/navigation/NavigationHud.tsx:356
+#: src/components/navigation/NavigationHud.tsx:419
 msgid "残り {0}（{1}）"
 msgstr "เหลืออีก {0} ({1})"
+
+#: src/components/navigation/NavigationHud.tsx:446
+msgid "残り{distText}"
+msgstr ""
+
+#. placeholder {0}: mins(progress.toNextMin)
+#: src/components/navigation/NavigationHud.tsx:446
+msgid "残り{distText}・約{0}"
+msgstr ""
 
 #: src/components/admin/ReportSubscription.tsx:31
 msgid "毎月1日に、前月のレポートをメールでお送りします。"
@@ -7582,6 +7699,7 @@ msgid "注の文がありません"
 msgstr ""
 
 #: src/components/admin/PlacePanel.tsx:82
+#: src/components/navigation/NavigationHud.tsx:250
 #: src/components/StatusWord.tsx:31
 msgid "注意"
 msgstr ""
@@ -7797,7 +7915,7 @@ msgstr ""
 msgid "現在の状況"
 msgstr ""
 
-#: src/components/navigation/NavTargetPicker.tsx:76
+#: src/components/navigation/NavTargetPicker.tsx:77
 msgid "現在の目的地"
 msgstr "จุดหมายปัจจุบัน"
 
@@ -7813,9 +7931,9 @@ msgstr "ไม่สามารถรับแสตมป์ที่นี่
 msgid "現在地がコースからこの距離以上離れている場合、徒歩ではなく電車・バスでのアクセスを案内します（未入力時は 5 km）。"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:139
-msgid "現在地から最寄りのスタンプスポットまで案内します。"
-msgstr "นำทางจากตำแหน่งปัจจุบันไปยังจุดสะสมแสตมป์ที่ใกล้ที่สุด"
+#: src/app/(public)/routes/[id]/access/page.tsx:100
+msgid "現在地からの経路と、電車・バスの時刻をGoogleマップで確認できます。"
+msgstr ""
 
 #: src/components/StampHere.tsx:215
 msgid "現在地から約{km}km"
@@ -7829,15 +7947,15 @@ msgstr "ห่างจากตำแหน่งปัจจุบันปร
 msgid "現在地の取得に時間がかかっています。空の開けた場所で、もう一度お試しください。"
 msgstr "การระบุตำแหน่งใช้เวลานานเกินไป กรุณาลองใหม่อีกครั้งในบริเวณที่โล่งแจ้ง"
 
-#: src/components/navigation/NavigationHud.tsx:301
+#: src/components/navigation/NavigationHud.tsx:326
 msgid "現在地は{ageS}秒前の情報です。"
 msgstr "อัปเดตตำแหน่งล่าสุดเมื่อ {ageS} วินาทีที่แล้ว"
 
-#: src/components/map/MapScreenCanvas.tsx:809
+#: src/components/map/MapScreenCanvas.tsx:811
 msgid "現在地を中心に表示（進行方向が上）"
 msgstr "จัดกึ่งกลางที่ตำแหน่งปัจจุบัน (หันตามทิศที่มุ่งหน้า)"
 
-#: src/components/navigation/NavigationHud.tsx:256
+#: src/components/navigation/NavigationHud.tsx:281
 msgid "現在地を取得できません。空の開けた場所でしばらくお待ちください。"
 msgstr "ไม่สามารถระบุตำแหน่งของคุณได้ กรุณารอสักครู่ในบริเวณที่โล่งแจ้ง"
 
@@ -7845,8 +7963,8 @@ msgstr "ไม่สามารถระบุตำแหน่งของค
 msgid "現在地を取得できませんでした。空の開けた場所で、もう一度お試しください。"
 msgstr "ไม่สามารถระบุตำแหน่งปัจจุบันได้ กรุณาลองใหม่อีกครั้งในบริเวณที่โล่งแจ้ง"
 
-#: src/components/navigation/NavigationHud.tsx:215
-#: src/components/navigation/NavigationHud.tsx:314
+#: src/components/navigation/NavigationHud.tsx:237
+#: src/components/navigation/NavigationHud.tsx:347
 #: src/components/RallyNearbyStamp.tsx:96
 #: src/components/StampHere.tsx:202
 msgid "現在地を取得中…"
@@ -7923,8 +8041,7 @@ msgstr "ไม่สามารถบันทึกรูปภาพได้
 msgid "画面の動き"
 msgstr "แอนิเมชันหน้าจอ"
 
-#: src/components/navigation/NavigationHud.tsx:426
-#: src/components/navigation/NavigationHud.tsx:427
+#: src/components/navigation/NavigationHud.tsx:538
 msgid "画面を常時点灯する（バッテリー消費が増えます）"
 msgstr "เปิดหน้าจอค้างไว้เสมอ (ใช้แบตเตอรี่มากขึ้น)"
 
@@ -7941,7 +8058,7 @@ msgid "異議を受け付けました。再送信すると内容が上書きさ�
 msgstr "ได้รับคำคัดค้านของคุณแล้ว หากส่งใหม่อีกครั้งจะเขียนทับข้อความเดิม"
 
 #: src/components/ElevationChart.tsx:143
-#: src/components/RouteStats.tsx:36
+#: src/components/RouteStats.tsx:57
 msgid "登り"
 msgstr "ขาขึ้น"
 
@@ -7963,6 +8080,10 @@ msgstr "ไต่ขึ้น {0} ม."
 #: src/components/ElevationChart.tsx:159
 msgid "登り {up}m"
 msgstr "ไต่ขึ้น {up} ม."
+
+#: src/components/RouteStats.tsx:22
+msgid "登り{climb}m"
+msgstr ""
 
 #: src/components/navigation/NavElevation.tsx:18
 msgid "登り{up}m・下り{down}m"
@@ -8044,15 +8165,15 @@ msgstr ""
 msgid "目標を設定・変更"
 msgstr ""
 
-#: src/components/navigation/NavTargetPicker.tsx:44
+#: src/components/navigation/NavTargetPicker.tsx:45
 msgid "目的地を変更"
 msgstr "เปลี่ยนจุดหมาย"
 
-#: src/components/navigation/NavTargetPicker.tsx:62
+#: src/components/navigation/NavTargetPicker.tsx:63
 msgid "目的地を選ぶ"
 msgstr "เลือกจุดหมาย"
 
-#: src/components/navigation/NavigationHud.tsx:229
+#: src/components/navigation/NavigationHud.tsx:254
 msgid "直進"
 msgstr "ตรงไป"
 
@@ -8185,7 +8306,7 @@ msgstr ""
 msgid "管理メニュー"
 msgstr ""
 
-#: src/components/SiteHeader.tsx:374
+#: src/components/SiteHeader.tsx:378
 msgid "管理画面"
 msgstr "หน้าผู้ดูแลระบบ"
 
@@ -8239,15 +8360,15 @@ msgstr "ประมาณ {amount} กม."
 msgid "約{amount}m"
 msgstr "ประมาณ {amount} ม."
 
-#: src/components/JourneyFacts.tsx:15
+#: src/components/JourneyFacts.tsx:10
 msgid "約{h}時間"
 msgstr "ประมาณ {h} ชม."
 
-#: src/components/JourneyFacts.tsx:15
+#: src/components/JourneyFacts.tsx:10
 msgid "約{h}時間{m}分"
 msgstr "ประมาณ {h} ชม. {m} นาที"
 
-#: src/components/JourneyFacts.tsx:15
+#: src/components/JourneyFacts.tsx:10
 msgid "約{m}分"
 msgstr "ประมาณ {m} นาที"
 
@@ -8284,7 +8405,7 @@ msgstr ""
 msgid "紹介をスキップ"
 msgstr "ข้ามคำแนะนำ"
 
-#: src/components/navigation/NavigationHud.tsx:502
+#: src/components/navigation/NavigationHud.tsx:574
 msgid "終了"
 msgstr "จบ"
 
@@ -8299,7 +8420,7 @@ msgstr ""
 msgid "経塚"
 msgstr "เนินฝังพระสูตร"
 
-#: src/components/map/MapScreenCanvas.tsx:628
+#: src/components/map/MapScreenCanvas.tsx:630
 msgid "経塚 {name}"
 msgstr "เนินฝังพระสูตร {name}"
 
@@ -8484,7 +8605,7 @@ msgstr "ออกเดินสำรวจต่อกันไหม?"
 msgid "続きを読む"
 msgstr "อ่านเพิ่มเติม"
 
-#: src/components/JourneyFacts.tsx:32
+#: src/components/JourneyFacts.tsx:39
 #: src/components/landing/Journey.tsx:66
 #: src/components/landing/Landing.tsx:301
 msgid "総距離"
@@ -8597,7 +8718,7 @@ msgstr ""
 
 #: src/components/admin/map-editor/MapEditor.tsx:1198
 #: src/components/admin/map-editor/MapEditor.tsx:1198
-#: src/components/map/MapScreenCanvas.tsx:774
+#: src/components/map/MapScreenCanvas.tsx:776
 #: src/components/map/TrailMap.tsx:561
 msgid "縮小"
 msgstr ""
@@ -8643,6 +8764,10 @@ msgstr "เล่นสไลด์ต่ออัตโนมัติ"
 msgid "自動の切り替えを止める"
 msgstr "หยุดสไลด์อัตโนมัติ"
 
+#: src/components/navigation/NavigationHud.tsx:540
+msgid "自動消灯"
+msgstr ""
+
 #: src/components/admin/CourseAreaEditor.tsx:243
 msgid "自動設定に戻す"
 msgstr ""
@@ -8657,7 +8782,7 @@ msgstr "ตู้กดน้ำอัตโนมัติ"
 msgid "船"
 msgstr ""
 
-#: src/components/map/MapScreen.tsx:533
+#: src/components/map/MapScreen.tsx:534
 msgid "船で約{n}分"
 msgstr "ประมาณ {n} นาทีโดยเรือ"
 
@@ -8754,7 +8879,7 @@ msgstr "อ่านประวัติศาสตร์และจุดน
 msgid "葛城修験の物語"
 msgstr "เรื่องราวของคัตสึรางิชูเก็น"
 
-#: src/components/SiteHeader.tsx:98
+#: src/components/SiteHeader.tsx:100
 msgid "葛城修験の道のり"
 msgstr "เส้นทางแห่งคัตสึรางิชูเก็น"
 
@@ -8762,13 +8887,18 @@ msgstr "เส้นทางแห่งคัตสึรางิชูเก
 msgid "葛城修験日本遺産活用推進協議会の公式サイト"
 msgstr "เว็บไซต์ทางการของสภาส่งเสริมการใช้ประโยชน์มรดกญี่ปุ่นคัตสึรางิชูเก็น"
 
-#: src/components/RouteJourney.tsx:86
+#: src/components/RouteJourney.tsx:99
 msgid "行き"
 msgstr "ขาไป"
 
-#: src/components/RouteJourney.tsx:93
+#: src/components/RouteJourney.tsx:106
 msgid "行きと同じ道を戻ります。"
 msgstr "เดินทางกลับตามเส้นทางเดิม"
+
+#: src/app/(public)/routes/[id]/access/page.tsx:30
+#: src/app/(public)/routes/[id]/access/page.tsx:93
+msgid "行き方"
+msgstr ""
 
 #: src/components/admin/BlockEditor.tsx:532
 msgid "行を削除"
@@ -8799,7 +8929,7 @@ msgid "表示"
 msgstr ""
 
 #: src/components/admin/AdminProfileMenu.tsx:157
-#: src/components/SiteHeader.tsx:432
+#: src/components/SiteHeader.tsx:436
 msgid "表示・設定"
 msgstr ""
 
@@ -8860,7 +8990,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:131
 #: src/components/admin/AdminProfileMenu.tsx:151
 #: src/components/settings/WelcomeFlow.tsx:180
-#: src/components/SiteHeader.tsx:458
+#: src/components/SiteHeader.tsx:462
 msgid "表示設定"
 msgstr "การตั้งค่าการแสดงผล"
 
@@ -8880,7 +9010,7 @@ msgstr ""
 msgid "補足メモ（日本語）"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:239
+#: src/components/navigation/NavigationHud.tsx:264
 msgid "西"
 msgstr "ตะวันตก"
 
@@ -8973,7 +9103,7 @@ msgstr ""
 #: src/components/admin/AdminProfileMenu.tsx:159
 #: src/components/LocaleSwitcher.tsx:20
 #: src/components/LocaleSwitcher.tsx:55
-#: src/components/SiteHeader.tsx:444
+#: src/components/SiteHeader.tsx:448
 msgid "言語"
 msgstr ""
 
@@ -9056,11 +9186,11 @@ msgstr "คุณสามารถเปลี่ยนการตั้งค
 msgid "設定は任意です。設定しておくとメールの認証コードを待たずにログインできます。あとから「ログイン方法」で設定することも可能です。"
 msgstr "ไม่จำเป็นต้องตั้งก็ได้ การตั้งรหัสผ่านช่วยให้เข้าสู่ระบบได้โดยไม่ต้องรอรหัสทางอีเมล และสามารถมาตั้งภายหลังได้ที่เมนู “วิธีเข้าสู่ระบบ”"
 
-#: src/components/AnalyticsConsent.tsx:50
+#: src/components/AnalyticsConsent.tsx:52
 msgid "許可しない"
 msgstr "ไม่อนุญาต"
 
-#: src/components/AnalyticsConsent.tsx:47
+#: src/components/AnalyticsConsent.tsx:49
 msgid "許可する"
 msgstr "อนุญาต"
 
@@ -9081,8 +9211,8 @@ msgid "該当する店舗・施設はありません。"
 msgstr "ไม่พบร้านค้าหรือสิ่งอำนวยความสะดวกที่ตรงกับเงื่อนไข"
 
 #: src/components/InfoTip.tsx:42
-#: src/components/map/MapScreen.tsx:601
-#: src/components/map/MapScreen.tsx:650
+#: src/components/map/MapScreen.tsx:602
+#: src/components/map/MapScreen.tsx:651
 msgid "詳しく見る"
 msgstr "ดูรายละเอียด"
 
@@ -9091,7 +9221,7 @@ msgid "詳しく読む"
 msgstr "อ่านเพิ่มเติม"
 
 #: src/components/admin/AdminItemForm.tsx:317
-#: src/components/map/MapScreen.tsx:467
+#: src/components/map/MapScreen.tsx:468
 msgid "詳細"
 msgstr ""
 
@@ -9100,7 +9230,7 @@ msgstr ""
 msgid "詳細を見る"
 msgstr "ดูรายละเอียด"
 
-#: src/components/map/MapScreen.tsx:428
+#: src/components/map/MapScreen.tsx:429
 #: src/components/map/MapSheet.tsx:147
 msgid "詳細情報"
 msgstr "รายละเอียด"
@@ -9226,9 +9356,9 @@ msgid "赤"
 msgstr "สีแดง"
 
 #: src/components/admin/RouteEditor.tsx:208
-#: src/components/RouteStats.tsx:32
-#: src/components/RouteStats.tsx:66
-#: src/components/RouteStats.tsx:97
+#: src/components/RouteStats.tsx:53
+#: src/components/RouteStats.tsx:87
+#: src/components/RouteStats.tsx:118
 msgid "距離"
 msgstr ""
 
@@ -9279,10 +9409,6 @@ msgstr ""
 #: src/components/admin/FuriganaOverview.tsx:124
 msgid "辞書の読みが{n}件追加されました。確認してください。"
 msgstr ""
-
-#: src/components/navigation/NavTargetPicker.tsx:86
-msgid "近い順に戻す"
-msgstr "รีเซ็ตเป็นจุดที่ใกล้ที่สุด"
 
 #: src/components/NearestPlaces.tsx:52
 msgid "近くに{category}はありません。"
@@ -9366,9 +9492,14 @@ msgstr "แสตมป์ที่รอส่งจำนวน {count} รา
 msgid "送信待ちのスタンプが{pending}件あります。"
 msgstr "มีแสตมป์รอการอัปโหลด {pending} รายการ"
 
-#: src/components/SiteHeader.tsx:180
+#: src/components/SiteHeader.tsx:182
 msgid "送信待ちのスタンプが{waiting}件あります。ログアウトすると、再ログインするまで送信できません。このままログアウトしますか？"
 msgstr "คุณมีแสตมป์ที่รอส่งอยู่ {waiting} รายการ หากออกจากระบบจะไม่สามารถส่งข้อมูลได้จนกว่าจะเข้าสู่ระบบอีกครั้ง ต้องการออกจากระบบหรือไม่?"
+
+#. placeholder {0}: stations.join("・")
+#: src/app/(public)/routes/[id]/access/page.tsx:118
+msgid "途中で終了する場合は、{0}から電車を利用できます。"
+msgstr ""
 
 #: src/components/RouteJourney.tsx:20
 msgid "通り抜け"
@@ -9443,9 +9574,17 @@ msgstr "เชื่อมต่อเรียบร้อยแล้ว ค�
 msgid "連携する"
 msgstr "เชื่อมต่อ"
 
+#: src/components/navigation/NavigationHud.tsx:249
+msgid "連続カーブ"
+msgstr ""
+
 #: src/components/RallyViews.tsx:94
 msgid "進行中のラリー"
 msgstr "แรลลี่ที่กำลังทำอยู่"
+
+#: src/components/navigation/NavigationHud.tsx:367
+msgid "進行方向が逆です"
+msgstr ""
 
 #: src/components/admin/admin-menu.tsx:77
 msgid "運営"
@@ -9456,12 +9595,12 @@ msgstr ""
 msgid "過去{0}日"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:328
-msgid "道なりに {distText}"
-msgstr "เดินตามทางไปอีก {distText}"
+#: src/components/navigation/NavigationHud.tsx:381
+msgid "道なりに進む"
+msgstr ""
 
-#: src/components/RouteView.tsx:130
-#: src/components/RouteView.tsx:213
+#: src/components/RouteView.tsx:134
+#: src/components/RouteView.tsx:224
 msgid "道のり"
 msgstr "เส้นทางเดิน"
 
@@ -9470,7 +9609,7 @@ msgid "道の状態に応じて手動で選択します。"
 msgstr ""
 
 #: src/components/admin/GradingFields.tsx:87
-#: src/components/RouteStats.tsx:49
+#: src/components/RouteStats.tsx:70
 msgid "道の険しさ"
 msgstr "ความยากของทาง"
 
@@ -9478,11 +9617,11 @@ msgstr "ความยากของทาง"
 msgid "道の険しさ（技術的難易度）"
 msgstr "ความยากของเส้นทาง (ความยากเชิงเทคนิค)"
 
-#: src/components/RouteStats.tsx:58
+#: src/components/RouteStats.tsx:79
 msgid "道の険しさとは"
 msgstr "เกี่ยวกับความยากของเส้นทาง"
 
-#: src/components/RouteStats.tsx:59
+#: src/components/RouteStats.tsx:80
 msgid "道の険しさや迷いやすさを、星1（整備された歩きやすい道）～星5（岩場や手を使う箇所が多い道）で表した目安です。"
 msgstr "ประเมินความสมบุกสมบันและโอกาสหลงทาง ตั้งแต่ 1 ดาว (ทางเดินสะดวกได้รับการดูแลดี) ถึง 5 ดาว (ทางโขดหินชันที่ต้องใช้มือช่วยปีนป่าย)"
 
@@ -9603,7 +9742,7 @@ msgstr "กรุณาเลือก"
 msgid "選択を解除"
 msgstr ""
 
-#: src/components/navigation/NavTargetPicker.tsx:48
+#: src/components/navigation/NavTargetPicker.tsx:49
 msgid "選択中"
 msgstr "เลือกอยู่"
 
@@ -9667,20 +9806,21 @@ msgstr ""
 #: src/components/map/MapHelp.tsx:70
 #: src/components/map/MapHelp.tsx:74
 #: src/components/map/MapLayersSheet.tsx:68
-#: src/components/map/MapScreen.tsx:437
-#: src/components/map/MapScreen.tsx:437
+#: src/components/map/MapScreen.tsx:438
+#: src/components/map/MapScreen.tsx:438
 #: src/components/map/PlacesPanel.tsx:219
 #: src/components/map/StopCard.tsx:51
 #: src/components/map/TrailMap.tsx:516
 #: src/components/map/TrailMap.tsx:603
 #: src/components/navigation/NavFarCard.tsx:56
 #: src/components/navigation/NavFarCard.tsx:137
-#: src/components/navigation/NavigationHud.tsx:288
-#: src/components/navigation/NavTargetPicker.tsx:90
+#: src/components/navigation/NavigationHud.tsx:313
+#: src/components/navigation/NavMore.tsx:51
+#: src/components/navigation/NavTargetPicker.tsx:91
 #: src/components/ProfileSettings.tsx:281
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
-#: src/components/SiteHeader.tsx:327
+#: src/components/SiteHeader.tsx:331
 #: src/components/StampOutbox.tsx:163
 #: src/components/StampProgressPopup.tsx:61
 #: src/components/TabBar.tsx:226
@@ -9698,11 +9838,11 @@ msgid "閉店時間が開店時間より前になっている行があります�
 msgstr ""
 
 #: src/app/(public)/map/page.tsx:27
-#: src/app/(public)/routes/[id]/page.tsx:92
-#: src/app/(public)/routes/[id]/page.tsx:111
+#: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
-#: src/components/navigation/NavTargetPicker.tsx:76
+#: src/components/navigation/NavTargetPicker.tsx:77
 #: src/components/StatusWord.tsx:13
+#: src/lib/course-map-route.ts:13
 msgid "閉鎖中"
 msgstr "ปิดชั่วคราว"
 
@@ -9718,8 +9858,8 @@ msgstr ""
 msgid "開いたまま"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:171
 #: src/components/map/MapSheet.tsx:172
+#: src/components/map/MapSheet.tsx:173
 #: src/components/TabBar.tsx:167
 msgid "開く"
 msgstr "เปิด"
@@ -9744,7 +9884,7 @@ msgstr ""
 msgid "陰影起伏図の急斜面の色"
 msgstr ""
 
-#: src/components/RouteStats.tsx:49
+#: src/components/RouteStats.tsx:70
 msgid "険しさ"
 msgstr "ความยาก"
 
@@ -9756,7 +9896,7 @@ msgstr ""
 msgid "離れる"
 msgstr ""
 
-#: src/components/RouteStats.tsx:50
+#: src/components/RouteStats.tsx:71
 msgid "難易度"
 msgstr "ระดับความยาก"
 
@@ -9795,11 +9935,11 @@ msgstr "รถไฟ"
 msgid "電車・バスなどで向かう"
 msgstr "เดินทางด้วยรถไฟ รถบัส หรือขนส่งสาธารณะ"
 
-#: src/components/StopList.tsx:166
+#: src/components/StopList.tsx:183
 msgid "電車で約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยรถไฟ"
 
-#: src/components/map/MapScreen.tsx:533
+#: src/components/map/MapScreen.tsx:534
 msgid "電車で約{n}分"
 msgstr "ประมาณ {n} นาทีโดยรถไฟ"
 
@@ -9825,7 +9965,7 @@ msgstr ""
 
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/CommentInbox.tsx:31
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "非表示"
 msgstr ""
 
@@ -9834,10 +9974,13 @@ msgstr ""
 msgid "非表示にする"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:439
-#: src/components/navigation/NavigationHud.tsx:440
-msgid "音声案内"
-msgstr "เสียงนำทาง"
+#: src/components/navigation/NavigationHud.tsx:534
+msgid "音声 オフ"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:534
+msgid "音声 オン"
+msgstr ""
 
 #: src/components/navigation/useNavVoice.ts:76
 msgid "音声案内をオンにしました"

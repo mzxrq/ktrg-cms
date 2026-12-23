@@ -115,8 +115,9 @@ export function MapScreenCanvas({
   const userMarker = useRef<Marker | null>(null);
   // Following the visitor: the map stays centred on them, turned so the way they walk is up. Moving the map by hand
   // stops it (and turns north back up); the button starts it again.
-  const [follow, setFollow] = useState(false);
-  const followRef = useRef(false);
+  // From the start when a navigation already has a position: it was started on the course's page, before this map loaded.
+  const [follow, setFollow] = useState(user !== null);
+  const followRef = useRef(follow);
   const setFollowing = (on: boolean) => {
     followRef.current = on;
     setFollow(on);
@@ -508,6 +509,7 @@ export function MapScreenCanvas({
     }
     keptRoute.current = undefined;
     if (!map || !ready) return;
+    if (followRef.current && userRef.current && !far) return; // the walker comes first; the course is framed when following ends
     const points = route ? framePoints(route.line || !lines[route.id] ? route : { ...route, line: lines[route.id] ?? null }) : routes.flatMap((r) => (r.area ? framePoints(r) : []));
     // Navigating from far away: the visitor is in the frame too, so the screen shows where they are and where the course is
     // (2026-11-16, user: the map should come to where the walker is). Near the course the following below takes over.

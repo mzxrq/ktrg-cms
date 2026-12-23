@@ -64,6 +64,19 @@ function Connector({ children }: { children?: ReactNode }) {
   );
 }
 
+/** The walk in one sentence, for the top of the course page. Nothing when nobody has said how it goes. */
+export function JourneySentence({ journey, locale }: { journey: Journey; locale: string }) {
+  const start = <Localized value={stopName(journey.start, locale)} tag={false} />;
+  const to = journey.style === "one_way" ? journey.goal : journey.style === "out_and_back" ? journey.turnaround : null;
+  const end = to ? <Localized value={stopName(to, locale)} tag={false} /> : null;
+  if (!journey.style || (journey.style !== "loop" && !end)) return null;
+  return (
+    <p className="mt-2 text-lg leading-8">
+      {journey.style === "loop" ? <Trans>{start}を出発し、同じ場所に戻るコースです。</Trans> : journey.style === "out_and_back" ? <Trans>{start}を出発し、{end}で折り返すコースです。</Trans> : <Trans>{start}を出発し、{end}まで歩くコースです。</Trans>}
+    </p>
+  );
+}
+
 export function RouteJourney({ journey, locale }: { journey: Journey; locale: string }) {
   const { start, goal, style, turnaround } = journey;
   const note = "text-lg";
