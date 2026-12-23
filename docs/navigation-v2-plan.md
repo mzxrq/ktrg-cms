@@ -14,7 +14,7 @@ Status: **built 2026-11-16 except N2-3** (the fixes from a real Android phone's 
 
 | Piece | File | Note |
 |---|---|---|
-| Toast at the bottom while navigating (turn sign, distance, stop) | `components/navigation/NavigationHud.tsx` (485 lines) | reports its height as `--nav-toast` |
+| Toast at the bottom while navigating (turn sign, distance, stop); on the map since 2026-12-23 one large instruction on top, the next stop below, the rest behind その他 (`NavMore.tsx`) | `components/navigation/NavigationHud.tsx` (485 lines) | reports its height as `--nav-toast` |
 | Arrival card (photo, stamp button, later) | `NavPrompts.tsx` | `max-h-full overflow-y-auto`: **the photo pushes the stamp button below the fold on a short screen** |
 | End-navigation confirm | `NavPrompts.tsx` | short, fits |
 | Far from the course (transit, links) | `NavFarCard.tsx` | `max-h-[85dvh] overflow-y-auto`, buttons at the end: **scrolls** |

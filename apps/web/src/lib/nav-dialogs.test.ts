@@ -5,7 +5,7 @@ import { join } from "node:path";
 // Rule 1 of docs/navigation-v2-plan.md (user, 2026-11-16: a dialog that makes the walker scroll to its buttons is not
 // acceptable): a navigation dialog never scrolls as a whole; its buttons sit in a footer (data-nav-footer) that stays on
 // screen, and only the part between header and footer may scroll.
-const files = ["NavPrompts.tsx", "NavFarCard.tsx", "NavTargetPicker.tsx"];
+const files = ["NavPrompts.tsx", "NavFarCard.tsx", "NavTargetPicker.tsx", "NavMore.tsx"];
 const read = (f: string) => readFileSync(join(import.meta.dir, "..", "components", "navigation", f), "utf8");
 
 test.each(files)("%s: the dialog box does not scroll, and its buttons are in a footer that stays on screen", (f) => {
@@ -30,7 +30,7 @@ test("arrival lives in the strip: no arrival card, a small photo that hides on a
   expect(src).not.toContain("ArrivalPrompt");
   expect(src).toMatch(/size-16 shrink-0[^"]*\[@media\(max-height:34rem\)\]:hidden/);
   const hud = read("NavigationHud.tsx");
-  expect(hud).toContain("{far ? null : (arrivalStrip ?? progressLine)}");
+  expect(hud).toContain("{far ? null : (arrivalStrip ?? nextStop)}");
   expect(hud).not.toContain("setLaterId");
 });
 

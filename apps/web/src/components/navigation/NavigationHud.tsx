@@ -7,12 +7,12 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { getRouteLine } from "@/lib/navigation/line-client";
 import { askCompass } from "@/lib/navigation/compass";
 import { loadResume } from "@/lib/navigation/resume";
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Medal } from "@/components/Medal";
 import { LoadingOverlay } from "@/components/LoadingOverlay";
 import { StampHere } from "@/components/StampHere";
 import { compassPoint, OFF_ROUTE_LOCKED_M, offRouteCardShown, type CompassPoint, type TurnKind } from "@/lib/navigation/geometry";
-import type { Ahead } from "@/lib/navigation/guide";
+import { nextMark, type Ahead } from "@/lib/navigation/guide";
 import { modelFromMapRoute } from "@/lib/navigation/input";
 import { canNavigate, type MapScreenRoute } from "@/lib/map-screen";
 import { courseProgress } from "@/lib/navigation/progress";
@@ -23,10 +23,10 @@ import { ArrivalStrip, EndPrompt, PassedPrompt } from "./NavPrompts";
 import { NavElevation } from "./NavElevation";
 import { legProfile } from "@/lib/navigation/elevation";
 import { NavFarCard } from "./NavFarCard";
-import { NavTargetPicker } from "./NavTargetPicker";
+import { NavMore, navToolClass } from "./NavMore";
 import { useNavigation, type NavStopInfo } from "./NavigationProvider";
 import { buttonStyle } from "@/components/button";
-import { CloseIcon, PlayIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
+import { CloseIcon, PinIcon, PlayIcon, SoundOffIcon, SoundOnIcon, StampIcon, SunIcon } from "@/components/icons";
 
 // The navigation toast: a small card floating at the bottom of the screen while a navigation runs, on every tab (on a
 // phone just above the tab bar and the phone's own bar, on a wider screen at the bottom right). Two lines: which way and
@@ -52,11 +52,11 @@ const TURN_SHAPES = {
  * The turn sign, drawn like a car navigation's junction: white on the brand red, the way to go as one thick curve into a big
  * head, with the road straight on left faint behind it. Straight up when no turn is near.
  */
-function TurnSign({ kind }: { kind: TurnKind | null }) {
+function TurnSign({ kind, size }: { kind: TurnKind | null; size: string }) {
   const shape = !kind || kind === "u-turn" ? null : TURN_SHAPES[kind.startsWith("slight") ? "slight" : kind.startsWith("sharp") ? "sharp" : "turn"];
   const { way, x, y, deg } = shape ?? (kind === "u-turn" ? { way: "M34 44 V21 a10 10 0 0 0 -20 0 V27", x: 14, y: 30, deg: 180 } : { way: "M25 44 V17", x: 25, y: 15, deg: 0 });
   return (
-    <svg viewBox="0 0 50 50" aria-hidden="true" className="size-14 shrink-0 rounded-xl bg-brand text-white">
+    <svg viewBox="0 0 50 50" aria-hidden="true" className={`${size} shrink-0 rounded-xl bg-brand text-white`}>
       <g transform={kind?.endsWith("left") ? "matrix(-1 0 0 1 50 0)" : undefined}>
         {shape ? <path d={`M${shape.road} 28 V7`} fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="7" strokeLinecap="round" /> : null}
         <path d={way} fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
@@ -68,6 +68,34 @@ function TurnSign({ kind }: { kind: TurnKind | null }) {
 
 /** The marks that have a side to turn to; the others get the straight sign and their words. */
 const isTurn = (kind: Ahead["kind"]): kind is TurnKind => kind !== "junction" && kind !== "winding" && kind !== "danger";
+
+/** A turn, straight on (null), or the stamp of a place reached. */
+type Sign = TurnKind | null | "stamp";
+
+/**
+ * One instruction: a short line saying where, the word to act on, and what comes after it. `large` is the map's banner, read
+ * at arm's length while walking; elsewhere it is a small card.
+ */
+function Instruction({ sign, small, big, then, large }: { sign: Sign; small: ReactNode; big: ReactNode; then: ReactNode; large: boolean }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <div className={`flex min-w-0 items-center ${large ? "gap-4" : "gap-3"}`}>
+        {sign === "stamp" ? (
+          <span aria-hidden="true" className={`${large ? "size-20" : "size-14"} grid shrink-0 place-items-center rounded-xl bg-brand text-white [&_svg]:size-3/5`}>
+            <StampIcon />
+          </span>
+        ) : (
+          <TurnSign kind={sign} size={large ? "size-20" : "size-14"} />
+        )}
+        <div className="min-w-0">
+          <p className={`${large ? "text-xl" : "text-base"} font-bold leading-snug tabular-nums`}>{small}</p>
+          <p className={`${large ? "text-[2rem]" : "text-xl"} font-bold leading-tight tabular-nums`}>{big}</p>
+        </div>
+      </div>
+      {then ? <p className={`leading-snug tabular-nums ${large ? "border-t border-current/40 pt-2 text-lg" : "text-base"}`}>{then}</p> : null}
+    </div>
+  );
+}
 
 /** For useSyncExternalStore: a fact that never changes during the visit. */
 const noChange = () => () => {};
@@ -88,7 +116,7 @@ async function beginNavigation(route: MapScreenRoute, start: ReturnType<typeof u
   const stampStops = route.stops?.filter((s) => !s.noStamp && s.stampAt) ?? [];
   if (stampStops.length === 0) return false;
   const fetched = route.line === null && route.hasLine ? await getRouteLine(route.id) : null;
-  const stops: Record<string, NavStopInfo> = Object.fromEntries(stampStops.map((s) => [s.id, { name: s.name, nameLang: s.nameLang, status: s.stampSource?.status ?? s.status, photo: s.photo ?? route.photo, ...(s.stampSource ? { statusSpotId: s.stampSource.spotId } : {}), ...(s.alsoHere ? { alsoHere: s.alsoHere } : {}) }]));
+  const stops: Record<string, NavStopInfo> = Object.fromEntries(stampStops.map((s) => [s.id, { name: s.name, nameLang: s.nameLang, order: s.order, status: s.stampSource?.status ?? s.status, photo: s.photo ?? route.photo, ...(s.stampSource ? { statusSpotId: s.stampSource.spotId } : {}), ...(s.alsoHere ? { alsoHere: s.alsoHere } : {}) }]));
   start({ routeId: route.id, routeName: route.name, access: route.accessPoints, stops, model: modelFromMapRoute(route, fetched) });
   return true;
 }
@@ -187,7 +215,8 @@ export function NavigationToast() {
       setToastPx(0);
       root.style.removeProperty("--nav-toast");
     };
-  }, [shown, tucked, setToastPx]);
+    // The map has its own panel: a navigation started on another page swaps the card for it, and that one is measured then.
+  }, [shown, tucked, pathname, setToastPx]);
 
   // The banner at the top of the map: tell the map how far down it reaches, so the sheet never rises under it.
   const bannerShown = shown && pathname === "/map";
@@ -310,11 +339,19 @@ export function NavigationToast() {
           ? t`スタンプの履歴を読み込めませんでした。`
           : null;
 
+  const targetAt = st.targetId ? session.model.stops.findIndex((s) => s.id === st.targetId) : -1;
+  const targetAlongM = targetAt >= 0 ? (session.model.stopAlongM[targetAt] ?? null) : null;
+  const canStamp = Boolean(st.inRadius && st.targetId && target);
+  const passed = snap.passedId ? session.stops[snap.passedId] : undefined;
+  // At a stamp place the strip itself turns into the arrival (N2-4): no card over the map.
+  const arrived = canStamp && !passed;
+  const onMap = pathname === "/map";
+
   // Far from the course, with no walking path chosen: how to get there, not a distance and direction that mean nothing.
   const far = isFar;
   let main;
   if (far) {
-    main = pathname === "/map" ? <NavFarCard /> : <p className="text-base font-bold leading-snug">{t`このコースは現在地から離れています。電車やバスなどで向かってください。`}</p>;
+    main = onMap ? <NavFarCard /> : <p className="text-base font-bold leading-snug">{t`このコースは現在地から離れています。電車やバスなどで向かってください。`}</p>;
   } else if (problem && snap.position === null) {
     main = <p className="text-base font-bold leading-snug">{problem}</p>;
   } else if (snap.position === null) {
@@ -324,31 +361,60 @@ export function NavigationToast() {
   } else {
     const direction = st.bearingDeg !== null ? compass[compassPoint(st.bearingDeg)] : "";
     const turn = st.turn && st.turn.inM <= TURN_ANNOUNCE_M ? st.turn : null;
-    const turnIn = turn ? meters(turn.inM) : "";
-    const turnWord = turn ? turnWords[turn.kind] : "";
-    // Within a few metres the turn is "now".
-    const turnText = turn ? (turn.inM < 15 ? t`すぐ${turnWord}` : t`${turnIn}先 ${turnWord}`) : "";
     const steer = !turn && st.mode === "straight" ? st.steer : null;
-    const steerWord = steer ? steerWords[steer] : "";
-    // Words a walker can use: left, right, along the path. A compass word only when nothing better is known.
     const onWay = st.mode === "line" || st.mode === "path";
-    const line1 = st.wrongWay ? t`引き返す` : turn ? turnText : steer ? t`${steerWord} ${distText}` : onWay ? t`道なりに ${distText}` : direction ? t`${direction} ${distText}` : distText;
-    const mode = st.mode === "line" ? null : st.mode === "path" ? t`コース外・迂回ルート` : t`コース外・直線案内`;
-    const line2 = st.wrongWay ? t`進行方向が逆です` : turn ? distText : mode;
-    main = (
-      <div className="flex min-w-0 items-center gap-3">
-        <TurnSign kind={st.wrongWay ? "u-turn" : turn && isTurn(turn.kind) ? turn.kind : steer && steer !== "straight" ? steer : null} />
-        <div className="min-w-0">
-          <p className="truncate text-xl font-bold leading-tight tabular-nums">{line1}</p>
-          {/* The distance comes first and nothing is cut: a long place name may take a second line. */}
-          <p className="text-base leading-snug text-muted">
-            <span className="sr-only">{t`次のスポット`} </span>
-            {line2 ? <span className="whitespace-nowrap tabular-nums">{line2} · </span> : null}
-            <span lang={target.nameLang}>{target.name}</span>
-          </p>
-          {turn?.name ? <p className="text-base font-bold leading-snug">{turn.name}</p> : null}
-        </div>
-      </div>
+    const name = <span lang={target.nameLang}>{target.name}</span>;
+    // What follows the turn: the next thing to act on, or the stop itself. Only along the course line, where it is known.
+    const after = turn?.atM !== undefined && targetAlongM !== null ? nextMark(session.model.marks ?? [], turn.atM, targetAlongM) : null;
+    const ahead = !turn && st.turn ? st.turn : null; // still too far to act on
+    const say: { sign: Sign; small: ReactNode; big: ReactNode; then: ReactNode } = arrived
+      ? {
+          sign: "stamp",
+          small: name,
+          big: t`到着しました`,
+          then: t`スタンプ獲得後、次のスポットへ案内します`,
+        }
+      : st.wrongWay
+        ? { sign: "u-turn", small: t`進行方向が逆です`, big: t`引き返す`, then: <Trans>{name}は反対方向です</Trans> }
+        : turn
+          ? {
+              sign: isTurn(turn.kind) ? turn.kind : null,
+              // Within a few metres the turn is "now".
+              small: turn.inM < 15 ? t`すぐ` : t`${meters(turn.inM)}先`,
+              big: turnWords[turn.kind],
+              // At a junction the editor's own words matter more than what follows it.
+              then: turn.name ? <b>{turn.name}</b> : turn.atM === undefined ? null : !after ? <Trans>その先、{name}まで道なりです</Trans> : after.inM <= TURN_ANNOUNCE_M ? t`その先、${meters(after.inM)}で${turnWords[after.kind]}` : t`その先は道なりです`,
+            }
+          : onWay
+            ? {
+                sign: null,
+                small: st.mode === "path" ? t`コース外・迂回ルート` : <Trans>{name}まで</Trans>,
+                big: t`道なりに進む`,
+                then: ahead ? t`次は${meters(ahead.inM)}先で${turnWords[ahead.kind]}` : null,
+              }
+            : {
+                sign: steer && steer !== "straight" ? steer : null,
+                small: t`コース外・直線案内`,
+                // Words a walker can use: left, right. A compass word only when nothing better is known.
+                big: steer ? `${steerWords[steer]} ${distText}` : direction ? t`${direction} ${distText}` : distText,
+                then: null,
+              };
+    // Elsewhere there is no panel below to name the stop, so the card says it itself.
+    main = onMap ? (
+      <Instruction {...say} then={tucked ? null : say.then} large={!tucked} />
+    ) : (
+      <Instruction
+        {...say}
+        then={
+          arrived ? null : (
+            <>
+              <span className="sr-only">{t`次のスポット`} </span>
+              {distText} · {name}
+            </>
+          )
+        }
+        large={false}
+      />
     );
   }
 
@@ -377,12 +443,25 @@ export function NavigationToast() {
     </div>
   );
 
+  // The next stop as the map numbers it, and how far: the only figures a walker needs at a glance.
+  const nextStop = target ? (
+    <div className="flex items-center gap-3">
+      <span aria-hidden="true" className="grid size-13 shrink-0 place-items-center rounded-full bg-brand-strong text-2xl font-bold text-on-brand-strong tabular-nums">
+        {target.order ?? <PinIcon />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xl font-bold leading-snug">
+          <span className="sr-only">{t`次のスポット`} </span>
+          <span lang={target.nameLang}>{target.name}</span>
+        </p>
+        {distText ? <p className="text-lg leading-snug tabular-nums">{progress.toNextMin === null ? t`残り${distText}` : t`残り${distText}・約${mins(progress.toNextMin)}`}</p> : null}
+      </div>
+    </div>
+  ) : null;
+
   // The climb to the next stop, when the course line carries elevations and the visitor is on it.
-  const targetAt = st.targetId ? session.model.stops.findIndex((s) => s.id === st.targetId) : -1;
-  const targetAlongM = targetAt >= 0 ? (session.model.stopAlongM[targetAt] ?? null) : null;
   const profile = st.mode === "line" && st.alongM !== null && targetAlongM !== null ? legProfile(session.model.line, session.model.cum, st.alongM, targetAlongM) : null;
 
-  const canStamp = Boolean(st.inRadius && st.targetId && target);
   // Walking the other way on purpose is fine: one tap and the course is followed in that direction.
   const otherWay = st.wrongWay && st.otherWay ? (
     <button type="button" onClick={walkThisWay} className={buttonStyle("secondary", "md", "flex w-full")}>
@@ -406,9 +485,6 @@ export function NavigationToast() {
       />
     ) : null;
 
-  const passed = snap.passedId ? session.stops[snap.passedId] : undefined;
-  // At a stamp place the strip itself turns into the arrival (N2-4): no card over the map.
-  const arrived = canStamp && !passed;
   const arrivalStrip = arrived && target ? <ArrivalStrip key={st.targetId} name={target.name} nameLang={target.nameLang} photo={target.photo} /> : null;
   const prompts = passed ? <PassedPrompt key={snap.passedId} name={passed.name} nameLang={passed.nameLang} onGoOn={skipPassed} onGoBack={returnToPassed} /> : null;
 
@@ -423,50 +499,23 @@ export function NavigationToast() {
   ) : null;
 
   // On the map: the instruction on a banner at the top, and at the bottom the stamp button (when in range) and the exit.
-  if (pathname === "/map") {
+  if (onMap) {
+    // The wrong way is the one instruction that must not be missed: the banner turns dark.
+    const alarm = st.wrongWay && !arrived && !far;
     return (
       <>
         {prompts}
         {endPrompt}
         {finding}
         {/* Phone: the top of the screen itself, from the status bar down (a solid box there keeps iOS from blurring it). */}
-        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className="fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 bg-paper px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[calc(50%-14rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30">
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">{main}</div>
-            {canStayAwake && !tucked ? (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={awake}
-                aria-label={t`画面を常時点灯する（バッテリー消費が増えます）`}
-                title={t`画面を常時点灯する（バッテリー消費が増えます）`}
-                onClick={() => setAwake(!awake)}
-                className={`tap-target inline-flex shrink-0 items-center justify-center rounded-full border border-ink ${awake ? "bg-ink text-paper" : "bg-paper text-ink"}`}
-              >
-                <SunIcon />
-              </button>
-            ) : null}
-            {voice.supported && !far && !tucked ? (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={voice.on}
-                aria-label={t`音声案内`}
-                title={t`音声案内`}
-                onClick={voice.toggle}
-                className={`tap-target inline-flex shrink-0 items-center justify-center rounded-full border border-ink ${voice.on ? "bg-ink text-paper" : "bg-paper text-ink"}`}
-              >
-                {voice.on ? <SoundOnIcon /> : <SoundOffIcon />}
-              </button>
-            ) : null}
-          </div>
+        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className={`fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[calc(50%-14rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30 ${alarm ? "bg-ink text-paper" : "bg-paper"}`}>
+          {main}
           {tucked ? (
-            <button type="button" onClick={() => window.dispatchEvent(new Event(NAV_RESUME_EVENT))} className={buttonStyle("primary", "md", "mt-1 flex w-full")}>
+            <button type="button" onClick={() => window.dispatchEvent(new Event(NAV_RESUME_EVENT))} className={buttonStyle(alarm ? "secondary" : "primary", "md", "mt-1 flex w-full")}>
               {t`ナビに戻る`}
             </button>
           ) : null}
           {note ? <p className="text-base leading-snug">{note}</p> : null}
-          {voice.supported && voice.on && !voice.canVibrate && !far && !tucked ? <p className="text-base text-muted">{t`この端末はバイブレーションに対応していません。`}</p> : null}
         </section>
         <section
           ref={box}
@@ -481,16 +530,34 @@ export function NavigationToast() {
           {/* Its own box: the pattern's class sets `position` and would undo the `fixed` above. */}
           <div className="pattern-shippo flex flex-col gap-3 rounded-t-2xl border-t border-line/30 bg-paper px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px)-var(--bar-inset))] pt-3 shadow-[0_-4px_24px_rgb(0_0_0/0.28)] md:rounded-lg md:pb-3">
           {offRouteCard}
-          {far ? null : (arrivalStrip ?? progressLine)}
-          {far || arrived || !profile ? null : <NavElevation profile={profile} />}
+          {far ? null : (arrivalStrip ?? nextStop)}
           {far ? null : otherWay}
           {far ? null : stampButton()}
-          <div className={far ? "" : "grid grid-cols-2 gap-2"}>
-            {far ? null : <NavTargetPicker />}
+          {far ? (
             <button type="button" onClick={() => setEnding(true)} className={buttonStyle("secondary", "md", "flex w-full")}>
               {t`ナビを終了`}
             </button>
-          </div>
+          ) : (
+            <div className="flex gap-2">
+              {voice.supported ? (
+                <button type="button" role="switch" aria-checked={voice.on} onClick={voice.toggle} className={navToolClass(voice.on)}>
+                  {voice.on ? <SoundOnIcon /> : <SoundOffIcon />}
+                  {voice.on ? t`音声 オン` : t`音声 オフ`}
+                </button>
+              ) : null}
+              {canStayAwake ? (
+                <button type="button" role="switch" aria-checked={awake} title={t`画面を常時点灯する（バッテリー消費が増えます）`} onClick={() => setAwake(!awake)} className={navToolClass(awake)}>
+                  <SunIcon />
+                  {awake ? t`常時点灯` : t`自動消灯`}
+                </button>
+              ) : null}
+              <NavMore onEnd={() => setEnding(true)}>
+                {progressLine}
+                {profile ? <NavElevation profile={profile} /> : null}
+                {voice.supported && voice.on && !voice.canVibrate ? <p className="text-base text-muted">{t`この端末はバイブレーションに対応していません。`}</p> : null}
+              </NavMore>
+            </div>
+          )}
           </div>
         </section>
       </>

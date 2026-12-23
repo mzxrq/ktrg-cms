@@ -89,8 +89,8 @@ export function MapScreen({
   const [viaMounds, setViaMounds] = useState(returning?.viaMounds ?? false);
   // A nearby place (a shop, a toilet ...) tapped on the map: shown in the sheet over the course or stop, which 戻る brings back.
   const [place, setPlace] = useState<MapScreenPoint | null>(null);
-  // Coming back to the map during a navigation: the navigation has the bottom of the screen; the sheet waits below.
-  const [snap, setSnap] = useState<SheetSnap>(returning?.snap ?? (initialRouteId ? "half" : nav.session ? "hidden" : "peek"));
+  // Coming to the map during a navigation, also from ナビ開始 on the course's page: the navigation has the bottom of the screen; the sheet waits below.
+  const [snap, setSnap] = useState<SheetSnap>(returning?.snap ?? (nav.session && (!initialRouteId || initialRouteId === nav.session.routeId) ? "hidden" : initialRouteId ? "half" : "peek"));
   useEffect(() => {
     mapMemory.place = { routeId, stopId, viaMounds, snap };
   }, [routeId, stopId, viaMounds, snap]);

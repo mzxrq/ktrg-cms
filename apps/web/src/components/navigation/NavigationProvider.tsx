@@ -31,6 +31,8 @@ export interface NavSession {
 export interface NavStopInfo {
   name: string;
   nameLang: "ja" | "en";
+  /** Its number on the map; null for a side trip. */
+  order: number | null;
   status: "open" | "caution" | "closed" | "info";
   /** Shown in the arrival strip (ArrivalStrip). */
   photo: MapPhoto | null;

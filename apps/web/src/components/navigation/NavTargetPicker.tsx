@@ -13,7 +13,7 @@ import { TickIcon } from "@/components/icons";
  * 「ほかの場所へ向かう」: pick any stop still to stamp as the target instead of the next one in course order (to skip one on purpose, or to
  * head for the one you want). A stop you stamp hands the choice back to the course order; 「コース順に戻す」 does it by hand.
  */
-export function NavTargetPicker() {
+export function NavTargetPicker({ onPicked }: { onPicked?: () => void }) {
   const { t, i18n } = useLingui();
   const { session, setTarget } = useNavigation();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -31,6 +31,7 @@ export function NavTargetPicker() {
   const pick = (id: string | null) => {
     setTarget(id);
     dialog.current?.close();
+    onPicked?.();
   };
   // A tap on the dimmed map lands on the dialog itself, not on anything inside it.
   const closeOnBackdrop = (e: MouseEvent<HTMLDialogElement>) => {
