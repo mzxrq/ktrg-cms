@@ -12,12 +12,15 @@ import { NearbyPlaces, type Nearby } from "./NearbyPlaces";
 import { LastUpdated } from "@/components/LastUpdated";
 import { NearestPlaces, type NearestGroup } from "./NearestPlaces";
 import { SpotGallery } from "./SpotGallery";
-import { StampHere } from "./StampHere";
+import type { StampHere } from "./StampHere";
+import { StampSpot } from "./StampSpot";
+import { StopNeighbours } from "./StopNeighbours";
 import { StampElsewhere } from "./SideWord";
 import { stampStatusSource } from "@/lib/stamp-point";
 import { StatusBanner } from "./StatusBanner";
 import type { StampMock } from "@/lib/stamp-flow";
 import { buttonStyle } from "@/components/button";
+import type { neighboursOf } from "@/lib/route-stops";
 
 /**
  * The spot detail sheet (WBS 3.2.5). Presentational on purpose: today it is the
@@ -34,6 +37,8 @@ export function SpotSheet({
   nearby = [],
   nearest = [],
   place,
+  courseOrder,
+  neighbours,
 }: {
   spot: SpotDetail;
   locale: string;
@@ -44,6 +49,9 @@ export function SpotSheet({
   nearest?: NearestGroup[];
   /** Its number on the course and the walk from the stop before, when the course is known. */
   place?: StopPlace;
+  courseOrder?: number;
+  /** The stops before and after it on the walk. */
+  neighbours?: ReturnType<typeof neighboursOf>;
   /** Development only: pretend answers for the stamp button. */
   stampMock?: StampMock;
   /** Where the spot's course stood before this stamp, for the "stamp collected" popup. */
@@ -66,20 +74,25 @@ export function SpotSheet({
 
   return (
     <article className="flex flex-col gap-6">
-      {photo ? <CoverPhoto photo={photo} /> : null}
+      {photo ? <CoverPhoto photo={photo} flat /> : null}
       <header className={`relative px-4 ${photo ? "-mt-20" : ""}`}>
         <h1 className="font-serif text-4xl font-bold leading-tight text-accent has-[rt]:pt-4">
           <NameRuby title={pickText(locale, spot.nameJa, spot.nameEn)} reading={spot.nameKana} />
         </h1>
-        <p className="mt-2 text-lg text-muted">
-          <Localized value={pickText(locale, spot.routeNameJa, spot.routeNameEn)} />
+        {/* The place's own course and its number on it, always in sight: "back" may lead to the map or the home page. */}
+        <p className="mt-2 flex flex-wrap items-center gap-x-3 text-lg">
+          <Link href={`/routes/${spot.routeId}`} className="tap-target inline-flex items-center font-bold underline underline-offset-4">
+            {courseOrder !== undefined ? <span className="mr-1 shrink-0"><Trans>コース{courseOrder}</Trans></span> : null}
+            <Localized value={pickText(locale, spot.routeNameJa, spot.routeNameEn)} />
+          </Link>
+          {place && place.total > 0 ? <span className="tabular-nums text-muted"><Trans>{place.number} / {place.total}か所</Trans></span> : null}
         </p>
         <div className="mt-5">
           <SpotStats spot={spot} place={place} />
         </div>
         {/* Only a place with a (checked) position can be shown on the map; the map opens on this course and this stop. */}
         {spot.position ? (
-          <Link href={`/map?route=${encodeURIComponent(spot.routeId)}&stop=${encodeURIComponent(spot.id)}`} className={buttonStyle("secondary", "md", "mt-5 inline-flex")}>
+          <Link href={`/map?route=${encodeURIComponent(spot.routeId)}&stop=${encodeURIComponent(spot.id)}`} className={buttonStyle("secondary", "md", "mt-5 inline-flex @4xl:hidden")}>
             <Trans>地図で見る</Trans>
           </Link>
         ) : null}
@@ -91,7 +104,11 @@ export function SpotSheet({
       ) : null}
 
       {stampable ? (
-      <StampCard className="mx-4" stamped={spot.stamped === true} image={spot.stampImageUrl} />
+        <div className="flex flex-col items-start gap-3 px-4">
+          <StampCard className="w-full" stamped={spot.stamped === true} image={spot.stampImageUrl} />
+          {/* A computer's スマートフォンで開く is put here (StampSpot). */}
+          <div id="stamp-phone" className="empty:hidden" />
+        </div>
       ) : null}
       {stampable ? <StampElsewhere item={spot} locale={locale} className="mx-4 -mt-4 block text-lg" /> : null}
       {/* A waypoint other places are stamped at (遥拝, or a closed place's 閉鎖時のスタンプ地点): one press gives those too. */}
@@ -101,7 +118,7 @@ export function SpotSheet({
         </p>
       ) : null}
 
-      <SpotText description={description} history={history} source={source} />
+      <SpotText description={description} history={null} />
 
       {gallery.length > 0 ? (
         <section className="px-4">
@@ -109,6 +126,17 @@ export function SpotSheet({
             <Trans>写真</Trans>
           </h2>
           <SpotGallery photos={gallery} alt={pickText(locale, spot.nameJa, spot.nameEn)?.text ?? spot.nameJa} locale={locale} />
+        </section>
+      ) : null}
+
+      <SpotText description={null} history={history} source={source} />
+
+      {neighbours && (neighbours.before || neighbours.after) ? (
+        <section className="px-4">
+          <h2 className="mb-2 border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">
+            <Trans>前後のスポット</Trans>
+          </h2>
+          <StopNeighbours {...neighbours} locale={locale} />
         </section>
       ) : null}
 
@@ -138,7 +166,7 @@ export function SpotSheet({
       <LastUpdated iso={spot.updatedAt} locale={locale} className="px-4" />
 
       {stampable ? (
-        <StampHere spotId={spot.id} statusSpotId={stampSource.spotId} status={stampStatus} alsoHere={spot.stampedHere} alreadyStamped={spot.stamped === true} stampImage={spot.stampImageUrl} loginHref={loginHref} mock={stampMock} progress={stampProgress} />
+        <StampSpot slot="stamp-phone" spotId={spot.id} statusSpotId={stampSource.spotId} status={stampStatus} alsoHere={spot.stampedHere} alreadyStamped={spot.stamped === true} stampImage={spot.stampImageUrl} loginHref={loginHref} mock={stampMock} progress={stampProgress} />
       ) : null}
     </article>
   );

@@ -494,11 +494,11 @@ rt {
 .map-marker[data-kind="next"] {
   z-index: 2;
 }
-/* The stop pointed at in the list beside the map. */
-.map-marker[data-pointed] {
+/* The stop pointed at in the list beside the map, or whose own page the map is on. */
+.map-marker:is([data-pointed], [data-here]) {
   z-index: 3;
 }
-.map-marker[data-pointed] .map-pin-svg {
+.map-marker:is([data-pointed], [data-here]) .map-pin-svg {
   transform: scale(1.5);
   transform-origin: 50% 100%;
 }
@@ -658,9 +658,14 @@ dialog::backdrop {
   outline-offset: 1px;
 }
 
-/* The place pointed at in the list beside the map. */
-.place-marker[data-pointed] {
+/* The place pointed at in the list beside the map, or whose own page the map is on. */
+.place-marker:is([data-pointed], [data-here]) {
   z-index: 3;
+  /* Its size, not `scale`: that would also stretch the map's own transform, which puts the pin in its place. */
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.place-marker:is([data-pointed], [data-here]) > svg {
   scale: 1.8;
 }
 

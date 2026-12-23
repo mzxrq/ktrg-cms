@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useLingui } from "@lingui/react/macro";
 import { buttonStyle } from "@/components/button";
-import { RoutePhoto } from "@/components/RoutePhoto";
 import { ChevronIcon, MapIcon } from "@/components/icons";
-import { placePicture } from "@/lib/place-icons";
+import { Hours } from "./Hours";
+import { PlaceThumb } from "./PlaceThumb";
 import { useCategoryNames, useGroupNames, useStatusNames } from "@/components/map/PlacesPanel";
 import { placeGroups, type PlaceCategory, type PlaceGroup, type PlaceStatus } from "@/lib/places";
 
@@ -32,19 +32,6 @@ const href = (group?: PlaceGroup, route?: number) => {
   const s = q.toString();
   return s ? `/places?${s}` : "/places";
 };
-
-/** A place's photo, or until it has one the drawn picture of what it is, on white as the pictures are drawn for it. */
-function Thumb({ place }: { place: DirectoryRow }) {
-  return (
-    <span className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-white shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]" aria-hidden="true">
-      {place.photoUrl ? (
-        <RoutePhoto src={place.photoUrl} alt="" />
-      ) : (
-        <svg viewBox="0 0 24 24" className="size-11" focusable="false" dangerouslySetInnerHTML={{ __html: placePicture(place.category, place.icon) }} />
-      )}
-    </span>
-  );
-}
 
 /**
  * The shops and facilities along the courses: a tab per group (only groups with places), a course filter that works
@@ -132,7 +119,7 @@ export function DirectoryView({
           {rows.map((p) => (
             <li key={p.id} data-place={p.id} className="rounded-lg bg-surface">
               <Link href={`/places/${p.id}`} className="tap-target flex items-center gap-4 rounded-lg p-3 no-underline hover:bg-line/20">
-                <Thumb place={p} />
+                <PlaceThumb place={p} />
                 <span className="min-w-0 flex-1">
                   <span lang={p.nameLang} className="block text-lg font-bold leading-snug">
                     {p.name}
@@ -142,7 +129,7 @@ export function DirectoryView({
                     {p.routes.length > 0 ? <span>{t`コース${p.routes.join(i18n.locale === "ja" ? "、" : ", ")}`}</span> : null}
                     {p.status === "closed" || p.status === "seasonal" ? <span className="font-bold text-ink">{statusNames[p.status]}</span> : null}
                   </span>
-                  {p.hours ? <span className="block text-base">{p.hours}</span> : null}
+                  {p.hours ? <span className="block text-base"><Hours text={p.hours} /></span> : null}
                 </span>
                 <ChevronIcon />
               </Link>

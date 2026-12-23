@@ -19,6 +19,9 @@ export function transitLink(p: AccessPoint, service: TransitService): string | n
 /** Google Maps' train and bus directions to a checked place, or away from it; the visitor's own place is never in the link. */
 export const transitDirections = (end: "origin" | "destination", at: LatLng) => `https://www.google.com/maps/dir/?api=1&${end}=${at.lat},${at.lng}&travelmode=transit`;
 
+/** Google Maps' directions to a checked place, by whichever way of travelling the visitor picks there. */
+export const directionsTo = (at: LatLng) => `https://www.google.com/maps/dir/?api=1&destination=${at.lat},${at.lng}`;
+
 /** The two ends of a course: its line's first and last point, or with no line its first and last stop. Null with fewer than two. */
 export function courseEnds(model: { line: readonly LinePoint[]; stops: readonly LatLng[] }): { start: LatLng; end: LatLng } | null {
   if (model.line.length >= 2) {

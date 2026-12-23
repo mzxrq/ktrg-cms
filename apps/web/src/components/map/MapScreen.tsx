@@ -29,6 +29,7 @@ import { SheetHero } from "./SheetHero";
 import { RoutePhoto } from "@/components/RoutePhoto";
 import { RoutePill } from "@/components/RoutePill";
 import { buttonStyle } from "@/components/button";
+import { Hours } from "@/components/places/Hours";
 import type { PlaceGroup } from "@/lib/places";
 import { NameRuby } from "@/components/Ruby";
 
@@ -647,7 +648,7 @@ function PointPanel({ point }: { point: MapScreenPoint }) {
       {point.hours ? (
         <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 border-y border-line/40 py-2 text-lg leading-7">
           <dt className="text-muted">{t`時間`}</dt>
-          <dd className="min-w-0 break-words">{point.hours}</dd>
+          <dd className="min-w-0 break-words"><Hours text={point.hours} /></dd>
         </dl>
       ) : null}
       {point.description ? (

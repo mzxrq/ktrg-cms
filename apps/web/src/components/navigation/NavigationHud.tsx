@@ -3,7 +3,7 @@
 import { SITE } from "@/lib/site";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { COMPUTER_QUERY, watchQuery } from "@/lib/screen";
+import { useComputer } from "@/components/useComputer";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { getRouteLine } from "@/lib/navigation/line-client";
@@ -133,7 +133,6 @@ export function NavigationResume({ routes, onResume }: { routes: readonly MapScr
 /** `more` is the sheet's other button: it sits right under this one, above the note, and stands alone when there is nothing to start. */
 // Loaded only when asked for: the QR code's own code is not for every visitor.
 const PhoneHandoff = dynamic(() => import("./PhoneHandoff").then((m) => m.PhoneHandoff), { ssr: false });
-const watchComputer = (onChange: () => void) => watchQuery(COMPUTER_QUERY, onChange);
 
 export function NavigationStart({ route, more, compact, onStarted }: { route: MapScreenRoute; more: ReactNode; /** One small button (the map's minimized bar, 2026-12-04): its class, and no note under it. */ compact?: string; /** Called once the navigation has begun (the course page then opens the map). */ onStarted?: () => void }) {
   const { t, i18n } = useLingui();
@@ -141,7 +140,7 @@ export function NavigationStart({ route, more, compact, onStarted }: { route: Ma
   const [starting, setStarting] = useState(false);
   const [handing, setHanding] = useState(false);
   // On a computer the button hands the course to the visitor's phone; with a navigation already running here it stays as it is.
-  const computer = useSyncExternalStore(watchComputer, () => window.matchMedia(COMPUTER_QUERY).matches, () => false) && !session;
+  const computer = useComputer() && !session;
   if (!canNavigate(route)) return more;
   if (session?.routeId === route.id) return more; // the toast already shows it
   const go = () => {
@@ -152,7 +151,7 @@ export function NavigationStart({ route, more, compact, onStarted }: { route: Ma
     void askCompass();
     void beginNavigation(route, start).then((began) => began && onStarted?.()).finally(() => setStarting(false));
   };
-  const handoff = handing ? <PhoneHandoff routeId={route.id} onHere={go} onClose={() => setHanding(false)} /> : null;
+  const handoff = handing ? <PhoneHandoff path={`/routes/${encodeURIComponent(route.id)}`} lead={t`スマートフォンのカメラで読み取ると、このコースのページが開きます。`} here={t`このパソコンでナビを開始`} onHere={go} onClose={() => setHanding(false)} /> : null;
   const press = computer ? () => setHanding(true) : go;
   if (compact !== undefined) {
     return (

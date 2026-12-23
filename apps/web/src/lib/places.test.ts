@@ -6,8 +6,7 @@ import {
   groupOf,
   placeCategories,
   placeGroups,
-  sortByDistance,
-} from "./places";
+  sortByDistance, around, hoursLines } from "./places";
 
 describe("groups", () => {
   test("every category belongs to a group", () => {
@@ -63,4 +62,17 @@ describe("distance", () => {
     expect(sorted[0]!.meters).toBeLessThan(sorted[1]!.meters);
     expect(items[0]!.id).toBe("far"); // the input is not changed
   });
+});
+
+test("opening hours read one set of days to a line, however they were typed", () => {
+  expect(hoursLines("水 11時～14時\n\n月・火 11時～14時\n      17時～22時")).toEqual(["水 11時～14時", "月・火 11時～14時", "17時～22時"]);
+  expect(hoursLines("平日 10時～17時 | 日 9時～17時")).toEqual(["平日 10時～17時", "日 9時～17時"]);
+});
+
+test("a page's own map starts on the stop and its neighbours, or on the place and the stop nearest to it", () => {
+  const at = (id: string, lat: number) => ({ id, position: { lat, lng: 135 } });
+  const stops = [at("a", 1), at("b", 2), at("c", 3), at("d", 4)];
+  expect(around("c", stops, []).map((p) => p.lat)).toEqual([2, 3, 4]);
+  expect(around("a", stops, []).map((p) => p.lat)).toEqual([1, 2]);
+  expect(around("shop", stops, [at("shop", 3.9)]).map((p) => p.lat)).toEqual([3.9, 4]);
 });

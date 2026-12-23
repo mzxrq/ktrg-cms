@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { TickIcon, WarningIcon } from "@/components/icons";
+import { Hours } from "@/components/places/Hours";
 import { Pager } from "@/components/Pager";
 import { PlaceGroupPicture, PlaceIcon } from "@/components/PlaceIcon";
 import { RichText } from "@/components/RichText";
@@ -245,7 +246,7 @@ export function PlaceCard({
               </a>
             </PlaceRow>
           ) : null}
-          {place.hours ? <PlaceRow term={t`時間`}>{place.hours}</PlaceRow> : null}
+          {place.hours ? <PlaceRow term={t`時間`}><Hours text={place.hours} /></PlaceRow> : null}
           {place.closedDays ? <PlaceRow term={t`休み`}>{place.closedDays}</PlaceRow> : null}
         </dl>
       ) : null}

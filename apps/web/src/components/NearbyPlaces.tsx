@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLingui } from "@lingui/react/macro";
 import { ChevronIcon } from "@/components/icons";
 import { useCategoryNames, useDistanceText } from "@/components/map/PlacesPanel";
-import { PlaceIcon } from "@/components/PlaceIcon";
+import { PlaceThumb } from "@/components/places/PlaceThumb";
 import type { PlaceCategory } from "@/lib/places";
 
 export interface Nearby {
@@ -13,6 +13,7 @@ export interface Nearby {
   nameLang: "ja" | "en";
   category: PlaceCategory;
   icon?: string | null;
+  photoUrl: string | null;
   meters: number;
 }
 
@@ -24,16 +25,18 @@ export function NearbyPlaces({ places }: { places: Nearby[] }) {
   return (
     <ul aria-label={t`周辺の施設`} className="flex flex-col">
       {places.map((p) => (
-        <li key={p.id} className="border-t border-line/30 first:border-t-0">
+        <li key={p.id} data-place={p.id} className="border-t border-line/30 first:border-t-0">
           <Link href={`/places/${p.id}`} className="flex items-center justify-between gap-3 py-3 no-underline">
-            <PlaceIcon category={p.category} icon={p.icon} />
+            <PlaceThumb place={p} />
             <span className="min-w-0 flex-1">
               <span lang={p.nameLang} className="block text-lg font-bold leading-snug">
                 {p.name}
               </span>
-              <span className="block text-base text-muted">{category[p.category]}</span>
+              <span className="flex flex-wrap gap-x-3 text-base text-muted">
+                <span>{category[p.category]}</span>
+                <span className="tabular-nums text-ink">{distance(p.meters)}</span>
+              </span>
             </span>
-            <span className="shrink-0 text-lg tabular-nums">{distance(p.meters)}</span>
             <ChevronIcon />
           </Link>
         </li>

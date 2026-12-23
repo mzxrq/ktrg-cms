@@ -36,7 +36,7 @@ import type { FlyStop } from "@/lib/fly-along";
 import type { MapSettings } from "@/lib/map-settings";
 import type { StopRole } from "@/lib/route-stops";
 import type { PointKind } from "@/lib/point-kinds";
-import { groupCounts, groupOf, sortByDistance, type Coord, type MapPlace, type PlaceGroup } from "@/lib/places";
+import { around, groupCounts, groupOf, sortByDistance, type Coord, type MapPlace, type PlaceGroup } from "@/lib/places";
 import { createMarkerElement, createPlaceMarkerElement } from "./MapMarker";
 import { useCursorMarker } from "./useCursorMarker";
 import { PlaceCard, PlaceChips, PlaceList, TickBadge, filterPill } from "./PlacesPanel";
@@ -114,6 +114,7 @@ export function TrailMap({
   settings,
   placesFirst,
   placesOnly = false,
+  here,
   lineElevations,
 }: {
   stops: MapStop[];
@@ -129,6 +130,8 @@ export function TrailMap({
   placesFirst: boolean;
   /** The map beside the list of places (/places): no course, every place it is given, which the list itself filters. */
   placesOnly?: boolean;
+  /** The stop or place whose page this map is on: its pin is marked and the view starts around it. */
+  here?: string;
 }) {
   const { t, i18n } = useLingui();
   const sectionRef = useRef<HTMLElement>(null);
@@ -318,9 +321,11 @@ export function TrailMap({
   // Mark the selected marker for screen readers and for the highlighted look.
   useEffect(() => {
     buttonByKey.current.forEach((el, key) =>
-      el.setAttribute("aria-pressed", String(selected !== null && key === `${selected.kind}:${selected.id}`)),
-    );
-  }, [selected, mapGen, stops, visiblePlaces]);
+{
+      el.setAttribute("aria-pressed", String(selected !== null && key === `${selected.kind}:${selected.id}`));
+      el.toggleAttribute("data-here", here !== undefined && key.endsWith(`:${here}`));
+    });
+  }, [selected, mapGen, stops, visiblePlaces, here]);
 
   // Pointing at a stop or place in the list beside the map (data-stop, data-place), or reaching it with the keyboard, marks its pin.
   useEffect(() => {
@@ -345,15 +350,13 @@ export function TrailMap({
     else map.cooperativeGestures.enable();
     const timer = window.setTimeout(() => {
       map.resize();
-      const bounds = boundsOf([
-        ...stops.map((s) => s.position),
-        ...(line ?? []),
-        ...visiblePlaces.map((p) => p.position),
-      ]);
+      const bounds = boundsOf(
+        here ? around(here, stops, visiblePlaces) : [...stops.map((s) => s.position), ...(line ?? []), ...visiblePlaces.map((p) => p.position)],
+      );
       if (bounds) map.fitBounds(bounds, expanded ? FIT_EXPANDED : FIT);
     }, 150);
     return () => window.clearTimeout(timer);
-  }, [expanded, loaded, mapGen, stops, line, visiblePlaces]);
+  }, [expanded, loaded, mapGen, stops, line, visiblePlaces, here]);
 
   useEffect(() => {
     const map = mapRef.current;
