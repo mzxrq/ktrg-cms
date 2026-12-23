@@ -72,7 +72,7 @@ function markCue(mem: CueMemory, { kind, inM, atM, name }: Ahead & { atM: number
 // shortcut: the spoken words live here as a small ja/en table, not in the Lingui catalogues, because this module is pure
 // and runs outside React; add them to the catalogues if a third language is ever spoken.
 const TURN: Record<"ja" | "en", Record<Ahead["kind"], string>> = {
-  ja: { "slight-left": "やや左へ", left: "左へ", "sharp-left": "大きく左へ", "slight-right": "やや右へ", right: "右へ", "sharp-right": "大きく右へ", "u-turn": "引き返します", junction: "分かれ道です", winding: "曲がり道が続きます", danger: "注意してください" },
+  ja: { "slight-left": "やや左へ", left: "左へ", "sharp-left": "大きく左へ", "slight-right": "やや右へ", right: "右へ", "sharp-right": "大きく右へ", "u-turn": "引き返します", junction: "分岐です", winding: "カーブが続きます", danger: "ご注意ください" },
   en: { "slight-left": "bear left", left: "turn left", "sharp-left": "turn sharp left", "slight-right": "bear right", right: "turn right", "sharp-right": "turn sharp right", "u-turn": "make a U-turn", junction: "the path divides", winding: "the path winds for a while", danger: "take care" },
 };
 
@@ -92,7 +92,7 @@ export function cueText(cue: Cue, locale: string, name?: string): string {
     case "now":
       return (ja ? `まもなく、${TURN.ja[cue.turn]}` : `Now, ${TURN.en[cue.turn]}`) + note(cue.name);
     case "wrongWay":
-      return ja ? "反対の方向へ歩いています。引き返してください" : "You are walking the wrong way. Please turn back";
+      return ja ? "進行方向が逆です。引き返してください" : "You are walking the wrong way. Please turn back";
     case "offRoute":
       return ja ? "道からはずれています" : "You are off the trail";
     case "arrived":

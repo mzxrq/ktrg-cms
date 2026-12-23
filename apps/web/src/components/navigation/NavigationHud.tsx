@@ -140,7 +140,7 @@ export function NavigationStart({ route, more, compact, onStarted }: { route: Ma
         {starting ? t`ナビを準備中…` : session ? t`このコースのナビに切り替え` : t`ナビを開始`}
       </button>
       {more}
-      <p className="text-base leading-snug">{t`コースの順番に、次のスタンプスポットまで案内します。途中からでも始められます。`}</p>
+      <p className="text-base leading-snug">{t`コース順に次のスタンプスポットまで案内します。途中からの開始も可能です。`}</p>
     </section>
   );
 }
@@ -227,8 +227,8 @@ export function NavigationToast() {
     right: t`右折`,
     "sharp-right": t`大きく右`,
     "u-turn": t`Uターン`,
-    junction: t`分かれ道`,
-    winding: t`曲がり道`,
+    junction: t`分岐`,
+    winding: t`連続カーブ`,
     danger: t`注意`,
   };
   // Which way, relative to where the visitor walks (no line to follow).
@@ -334,7 +334,7 @@ export function NavigationToast() {
     const onWay = st.mode === "line" || st.mode === "path";
     const line1 = st.wrongWay ? t`引き返す` : turn ? turnText : steer ? t`${steerWord} ${distText}` : onWay ? t`道なりに ${distText}` : direction ? t`${direction} ${distText}` : distText;
     const mode = st.mode === "line" ? null : st.mode === "path" ? t`コース外・迂回ルート` : t`コース外・直線案内`;
-    const line2 = st.wrongWay ? t`反対の方向です` : turn ? distText : mode;
+    const line2 = st.wrongWay ? t`進行方向が逆です` : turn ? distText : mode;
     main = (
       <div className="flex min-w-0 items-center gap-3">
         <TurnSign kind={st.wrongWay ? "u-turn" : turn && isTurn(turn.kind) ? turn.kind : steer && steer !== "straight" ? steer : null} />
@@ -386,7 +386,7 @@ export function NavigationToast() {
   // Walking the other way on purpose is fine: one tap and the course is followed in that direction.
   const otherWay = st.wrongWay && st.otherWay ? (
     <button type="button" onClick={walkThisWay} className={buttonStyle("secondary", "md", "flex w-full")}>
-      {t`この向きで歩く`}
+      {t`この方向に進む`}
     </button>
   ) : null;
 

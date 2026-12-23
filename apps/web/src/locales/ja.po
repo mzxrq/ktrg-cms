@@ -1615,14 +1615,6 @@ msgstr "コースの説明"
 msgid "コースの順序を変更"
 msgstr "コースの順序を変更"
 
-#: src/components/navigation/NavigationHud.tsx:143
-msgid "コースの順番に、次のスタンプスポットまで案内します。途中からでも始められます。"
-msgstr "コースの順番に、次のスタンプスポットまで案内します。途中からでも始められます。"
-
-#: src/components/navigation/NavTargetPicker.tsx:86
-msgid "コースの順番に戻す"
-msgstr "コースの順番に戻す"
-
 #. placeholder {0}: meters(back.m)
 #: src/components/navigation/NavigationHud.tsx:270
 msgid "コースまで {0}"
@@ -1788,6 +1780,14 @@ msgstr "コース編集画面で修正"
 #: src/app/(admin)/admin/routes/page.tsx:23
 msgid "コース順に並んでいます。名称を選択すると、説明文や地図を編集できます。"
 msgstr "コース順に並んでいます。名称を選択すると、説明文や地図を編集できます。"
+
+#: src/components/navigation/NavTargetPicker.tsx:86
+msgid "コース順に戻す"
+msgstr "コース順に戻す"
+
+#: src/components/navigation/NavigationHud.tsx:143
+msgid "コース順に次のスタンプスポットまで案内します。途中からの開始も可能です。"
+msgstr "コース順に次のスタンプスポットまで案内します。途中からの開始も可能です。"
 
 #: src/app/(public)/map/page.tsx:27
 #: src/app/(public)/routes/[id]/page.tsx:92
@@ -2069,10 +2069,6 @@ msgstr "この区間を表示"
 msgid "この単語はすでに登録されています。"
 msgstr "この単語はすでに登録されています。"
 
-#: src/components/navigation/NavigationHud.tsx:389
-msgid "この向きで歩く"
-msgstr "この向きで歩く"
-
 #: src/app/(public)/routes/page.tsx:58
 msgid "この地域のコースはまだありません。"
 msgstr "この地域のコースはまだありません。"
@@ -2129,6 +2125,10 @@ msgstr "この文章は、本番のサイトにすぐ反映されます。保存
 #: src/components/RouteView.tsx:289
 msgid "この文章は日本語のみです。"
 msgstr "この文章は日本語のみです。"
+
+#: src/components/navigation/NavigationHud.tsx:389
+msgid "この方向に進む"
+msgstr "この方向に進む"
 
 #: src/app/(admin)/admin/page.tsx:94
 msgid "この期間のスタンプ記録はありません。"
@@ -5321,9 +5321,6 @@ msgid "分"
 msgstr "分"
 
 #: src/components/navigation/NavigationHud.tsx:230
-msgid "分かれ道"
-msgstr "分かれ道"
-
 #: src/components/PointKindName.tsx:11
 msgid "分岐"
 msgstr "分岐"
@@ -5737,10 +5734,6 @@ msgstr "厳しい岩場や藪こぎが続く。道を自分で見つける技術
 #: src/components/auth/AboutYou.tsx:145
 msgid "友人・知人"
 msgstr "友人・知人"
-
-#: src/components/navigation/NavigationHud.tsx:337
-msgid "反対の方向です"
-msgstr "反対の方向です"
 
 #: src/components/admin/LargeStyleUpload.tsx:63
 msgid "反映しました。数分以内に利用者の地図へ適用されます。"
@@ -7118,10 +7111,6 @@ msgstr "時間"
 #: src/components/admin/HoursInput.tsx:45
 msgid "時間を追加（昼休みなど）"
 msgstr "時間を追加（昼休みなど）"
-
-#: src/components/navigation/NavigationHud.tsx:231
-msgid "曲がり道"
-msgstr "曲がり道"
 
 #: src/components/admin/RallyList.tsx:136
 #: src/components/admin/RouteTable.tsx:180
@@ -9458,9 +9447,17 @@ msgstr "連携しました。次回からこのアカウントでもログイン
 msgid "連携する"
 msgstr "連携する"
 
+#: src/components/navigation/NavigationHud.tsx:231
+msgid "連続カーブ"
+msgstr "連続カーブ"
+
 #: src/components/RallyViews.tsx:94
 msgid "進行中のラリー"
 msgstr "進行中のラリー"
+
+#: src/components/navigation/NavigationHud.tsx:337
+msgid "進行方向が逆です"
+msgstr "進行方向が逆です"
 
 #: src/components/admin/admin-menu.tsx:77
 msgid "運営"

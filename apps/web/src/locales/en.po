@@ -1615,14 +1615,6 @@ msgstr "Course description"
 msgid "コースの順序を変更"
 msgstr "Reordered courses"
 
-#: src/components/navigation/NavigationHud.tsx:143
-msgid "コースの順番に、次のスタンプスポットまで案内します。途中からでも始められます。"
-msgstr "Guides you to the next stamp spot in course order. You can start partway along."
-
-#: src/components/navigation/NavTargetPicker.tsx:86
-msgid "コースの順番に戻す"
-msgstr "Back to course order"
-
 #. placeholder {0}: meters(back.m)
 #: src/components/navigation/NavigationHud.tsx:270
 msgid "コースまで {0}"
@@ -1788,6 +1780,14 @@ msgstr "Open course edit page"
 #: src/app/(admin)/admin/routes/page.tsx:23
 msgid "コース順に並んでいます。名称を選択すると、説明文や地図を編集できます。"
 msgstr "Listed in walking order. Select a course name to edit its description and map."
+
+#: src/components/navigation/NavTargetPicker.tsx:86
+msgid "コース順に戻す"
+msgstr "Back to course order"
+
+#: src/components/navigation/NavigationHud.tsx:143
+msgid "コース順に次のスタンプスポットまで案内します。途中からの開始も可能です。"
+msgstr "Guides you to the next stamp spot in course order. You can start partway along."
 
 #: src/app/(public)/map/page.tsx:27
 #: src/app/(public)/routes/[id]/page.tsx:92
@@ -2069,10 +2069,6 @@ msgstr "Fit to this leg"
 msgid "この単語はすでに登録されています。"
 msgstr "This word is already in the list."
 
-#: src/components/navigation/NavigationHud.tsx:389
-msgid "この向きで歩く"
-msgstr "Walk this way"
-
 #: src/app/(public)/routes/page.tsx:58
 msgid "この地域のコースはまだありません。"
 msgstr "There are no courses in this area yet."
@@ -2129,6 +2125,10 @@ msgstr "This text goes live at once. Save it?"
 #: src/components/RouteView.tsx:289
 msgid "この文章は日本語のみです。"
 msgstr "This text is only available in Japanese."
+
+#: src/components/navigation/NavigationHud.tsx:389
+msgid "この方向に進む"
+msgstr "Continue this way"
 
 #: src/app/(admin)/admin/page.tsx:94
 msgid "この期間のスタンプ記録はありません。"
@@ -5321,9 +5321,6 @@ msgid "分"
 msgstr "min"
 
 #: src/components/navigation/NavigationHud.tsx:230
-msgid "分かれ道"
-msgstr "Fork"
-
 #: src/components/PointKindName.tsx:11
 msgid "分岐"
 msgstr "Divergence"
@@ -5737,10 +5734,6 @@ msgstr "Long stretches of steep rock and thick undergrowth. Requires route-findi
 #: src/components/auth/AboutYou.tsx:145
 msgid "友人・知人"
 msgstr "Friend or acquaintance"
-
-#: src/components/navigation/NavigationHud.tsx:337
-msgid "反対の方向です"
-msgstr "Wrong way"
 
 #: src/components/admin/LargeStyleUpload.tsx:63
 msgid "反映しました。数分以内に利用者の地図へ適用されます。"
@@ -7118,10 +7111,6 @@ msgstr "Time"
 #: src/components/admin/HoursInput.tsx:45
 msgid "時間を追加（昼休みなど）"
 msgstr "Add hours (e.g. a lunch break)"
-
-#: src/components/navigation/NavigationHud.tsx:231
-msgid "曲がり道"
-msgstr "Winding path"
 
 #: src/components/admin/RallyList.tsx:136
 #: src/components/admin/RouteTable.tsx:180
@@ -9458,9 +9447,17 @@ msgstr "Connected. You can now use this account to log in."
 msgid "連携する"
 msgstr "Connect"
 
+#: src/components/navigation/NavigationHud.tsx:231
+msgid "連続カーブ"
+msgstr "Winding path"
+
 #: src/components/RallyViews.tsx:94
 msgid "進行中のラリー"
 msgstr "Current rally"
+
+#: src/components/navigation/NavigationHud.tsx:337
+msgid "進行方向が逆です"
+msgstr "Wrong way"
 
 #: src/components/admin/admin-menu.tsx:77
 msgid "運営"

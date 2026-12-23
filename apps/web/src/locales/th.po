@@ -1621,14 +1621,6 @@ msgstr ""
 msgid "コースの順序を変更"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:143
-msgid "コースの順番に、次のスタンプスポットまで案内します。途中からでも始められます。"
-msgstr ""
-
-#: src/components/navigation/NavTargetPicker.tsx:86
-msgid "コースの順番に戻す"
-msgstr ""
-
 #. placeholder {0}: meters(back.m)
 #: src/components/navigation/NavigationHud.tsx:270
 msgid "コースまで {0}"
@@ -1793,6 +1785,14 @@ msgstr ""
 
 #: src/app/(admin)/admin/routes/page.tsx:23
 msgid "コース順に並んでいます。名称を選択すると、説明文や地図を編集できます。"
+msgstr ""
+
+#: src/components/navigation/NavTargetPicker.tsx:86
+msgid "コース順に戻す"
+msgstr ""
+
+#: src/components/navigation/NavigationHud.tsx:143
+msgid "コース順に次のスタンプスポットまで案内します。途中からの開始も可能です。"
 msgstr ""
 
 #: src/app/(public)/map/page.tsx:27
@@ -2075,10 +2075,6 @@ msgstr ""
 msgid "この単語はすでに登録されています。"
 msgstr ""
 
-#: src/components/navigation/NavigationHud.tsx:389
-msgid "この向きで歩く"
-msgstr ""
-
 #: src/app/(public)/routes/page.tsx:58
 msgid "この地域のコースはまだありません。"
 msgstr "ยังไม่มีเส้นทางในพื้นที่นี้"
@@ -2135,6 +2131,10 @@ msgstr ""
 #: src/components/RouteView.tsx:289
 msgid "この文章は日本語のみです。"
 msgstr "เนื้อหานี้มีเฉพาะภาษาญี่ปุ่นเท่านั้น"
+
+#: src/components/navigation/NavigationHud.tsx:389
+msgid "この方向に進む"
+msgstr ""
 
 #: src/app/(admin)/admin/page.tsx:94
 msgid "この期間のスタンプ記録はありません。"
@@ -5327,9 +5327,6 @@ msgid "分"
 msgstr ""
 
 #: src/components/navigation/NavigationHud.tsx:230
-msgid "分かれ道"
-msgstr ""
-
 #: src/components/PointKindName.tsx:11
 msgid "分岐"
 msgstr "ทางแยก"
@@ -5743,10 +5740,6 @@ msgstr ""
 #: src/components/auth/AboutYou.tsx:145
 msgid "友人・知人"
 msgstr "เพื่อนหรือคนรู้จัก"
-
-#: src/components/navigation/NavigationHud.tsx:337
-msgid "反対の方向です"
-msgstr ""
 
 #: src/components/admin/LargeStyleUpload.tsx:63
 msgid "反映しました。数分以内に利用者の地図へ適用されます。"
@@ -7123,10 +7116,6 @@ msgstr "เวลา"
 
 #: src/components/admin/HoursInput.tsx:45
 msgid "時間を追加（昼休みなど）"
-msgstr ""
-
-#: src/components/navigation/NavigationHud.tsx:231
-msgid "曲がり道"
 msgstr ""
 
 #: src/components/admin/RallyList.tsx:136
@@ -9464,9 +9453,17 @@ msgstr "เชื่อมต่อเรียบร้อยแล้ว ค�
 msgid "連携する"
 msgstr "เชื่อมต่อ"
 
+#: src/components/navigation/NavigationHud.tsx:231
+msgid "連続カーブ"
+msgstr ""
+
 #: src/components/RallyViews.tsx:94
 msgid "進行中のラリー"
 msgstr "แรลลี่ที่กำลังทำอยู่"
+
+#: src/components/navigation/NavigationHud.tsx:337
+msgid "進行方向が逆です"
+msgstr ""
 
 #: src/components/admin/admin-menu.tsx:77
 msgid "運営"
