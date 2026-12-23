@@ -18,7 +18,7 @@ import { initLingui } from "@/i18n/server";
 // in development when none are published.
 export async function generateMetadata(): Promise<Metadata> {
   const i18n = await initLingui();
-  return { title: i18n._(msg`ラリー`) };
+  return { title: i18n._(msg`スタンプラリー`) };
 }
 
 export default async function StampsPage({ searchParams }: { searchParams: Promise<{ as?: string }> }) {
@@ -34,7 +34,7 @@ export default async function StampsPage({ searchParams }: { searchParams: Promi
           On a tablet the bar draws バッジ and ? (SiteHeader), so they are left out here; the heading stays for screen readers. */}
       <div className="flex items-center justify-end gap-3 px-4 md:-mb-6 wide:mb-0 wide:justify-start">
         <h1 className="min-w-0 flex-1 font-serif text-3xl font-bold text-accent wide:text-4xl sr-only wide:not-sr-only">
-          <Trans>ラリー</Trans>
+          <Trans>スタンプラリー</Trans>
         </h1>
         <Link href="/badges" className="tap-target inline-flex items-center md:hidden wide:inline-flex rounded-full bg-surface px-5 text-xl font-bold text-accent">
           <Trans>バッジ</Trans>

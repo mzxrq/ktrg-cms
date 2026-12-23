@@ -493,6 +493,10 @@ msgstr "{order}. {name} (สะสมแสตมป์แล้ว)"
 msgid "{order}. {name}（準備中）"
 msgstr "{order}. {name} (เร็วๆ นี้)"
 
+#: src/components/landing/CourseMapSection.tsx:25
+msgid "{other}を見る"
+msgstr "ดู: {other}"
+
 #: src/app/(admin)/admin/page.tsx:53
 msgid "{r}日"
 msgstr ""
@@ -758,7 +762,7 @@ msgstr ""
 msgid "【戻り】"
 msgstr ""
 
-#: src/app/(public)/routes/[id]/access/page.tsx:122
+#: src/app/(public)/routes/[id]/access/page.tsx:127
 msgid "<0/>から"
 msgstr ""
 
@@ -1136,13 +1140,13 @@ msgstr "การตั้งค่าบัญชี"
 #: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:54
 #: src/components/RallyBook.tsx:158
-#: src/components/RouteView.tsx:145
+#: src/components/RouteView.tsx:148
 msgid "アクセス"
 msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:297
 #: src/components/admin/useChecklistLabels.ts:18
-#: src/components/RouteView.tsx:275
+#: src/components/RouteView.tsx:278
 msgid "アクセス・交通"
 msgstr ""
 
@@ -1154,7 +1158,7 @@ msgstr ""
 msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 msgstr ""
 
-#: src/components/RouteView.tsx:197
+#: src/components/RouteView.tsx:200
 msgid "アクセス（電車・バス）"
 msgstr ""
 
@@ -1250,7 +1254,7 @@ msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:305
 #: src/components/admin/RouteEditor.tsx:306
-#: src/components/RouteView.tsx:298
+#: src/components/RouteView.tsx:301
 msgid "アドバイス"
 msgstr ""
 
@@ -1632,7 +1636,7 @@ msgstr ""
 msgid "コースの出発地点から近い順（直線距離）"
 msgstr "เรียงตามระยะใกล้จุดเริ่มต้นเส้นทาง (ระยะเส้นตรง)"
 
-#: src/components/RouteView.tsx:260
+#: src/components/RouteView.tsx:263
 msgid "コースの動画"
 msgstr "วิดีโอแนะนำเส้นทาง"
 
@@ -1756,7 +1760,6 @@ msgstr "กลับไปยังเส้นทางทั้งหมด"
 msgid "コース一覧の見出し"
 msgstr ""
 
-#: src/components/landing/CourseTrail.tsx:42
 #: src/components/map/MapScreen.tsx:399
 msgid "コース一覧を見る"
 msgstr "ดูเส้นทางทั้งหมด"
@@ -2198,9 +2201,10 @@ msgstr ""
 msgid "この文章は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr ""
 
-#: src/components/RouteView.tsx:251
-#: src/components/RouteView.tsx:286
-#: src/components/RouteView.tsx:304
+#: src/app/(public)/routes/[id]/access/page.tsx:116
+#: src/components/RouteView.tsx:254
+#: src/components/RouteView.tsx:289
+#: src/components/RouteView.tsx:307
 msgid "この文章は日本語のみです。"
 msgstr "เนื้อหานี้มีเฉพาะภาษาญี่ปุ่นเท่านั้น"
 
@@ -2586,7 +2590,7 @@ msgid "スタンプ {spotCount}か所"
 msgstr "จุดสะสมแสตมป์ {spotCount} จุด"
 
 #: src/components/RoutePill.tsx:55
-#: src/components/RouteView.tsx:231
+#: src/components/RouteView.tsx:234
 #: src/components/TrailRibbon.tsx:80
 msgid "スタンプ {stampedCount} / {spotCount}"
 msgstr "แสตมป์ {stampedCount} / {spotCount}"
@@ -2688,7 +2692,11 @@ msgid "スタンプは{from}で獲得できます"
 msgstr "รับแสตมป์ได้ที่ {from}"
 
 #: src/app/(public)/badges/page.tsx:38
+#: src/app/(public)/rallies/[id]/page.tsx:99
+#: src/app/(public)/rallies/page.tsx:21
+#: src/app/(public)/rallies/page.tsx:37
 #: src/app/(public)/sitemap/page.tsx:120
+#: src/app/(public)/sitemap/page.tsx:121
 #: src/components/pages/PageViews.tsx:33
 #: src/components/RallyViews.tsx:173
 #: src/components/SiteHeader.tsx:103
@@ -2703,7 +2711,11 @@ msgstr "แรลลี่สะสมแสตมป์มี 2 ประเภ
 msgid "スタンプラリーは準備中です。"
 msgstr "แรลลี่สะสมแสตมป์กำลังอยู่ในระหว่างเตรียมการ"
 
+#: src/components/landing/HomeProgress.tsx:100
+#: src/components/landing/HomeProgress.tsx:147
+#: src/components/landing/Landing.tsx:156
 #: src/components/landing/WalkSteps.tsx:36
+#: src/components/RestoreStamps.tsx:44
 msgid "スタンプラリーを見る"
 msgstr "ดูแรลลี่สะสมแสตมป์"
 
@@ -2749,10 +2761,6 @@ msgstr "ได้รับแสตมป์แล้ว!"
 msgid "スタンプを集める"
 msgstr "สะสมตราประทับ"
 
-#: src/app/(public)/sitemap/page.tsx:121
-msgid "スタンプ一覧"
-msgstr "แสตมป์ทั้งหมด"
-
 #: src/components/admin/WaypointTypeFields.tsx:63
 msgid "スタンプ対象"
 msgstr ""
@@ -2768,11 +2776,6 @@ msgstr "บันทึกไว้ในสมุดสะสมแสตมป
 #: src/components/StampHere.tsx:170
 msgid "スタンプ帳に記録しました。道中お気をつけてお進みください。"
 msgstr "บันทึกลงในสมุดสะสมแสตมป์แล้ว ขอให้เดินทางต่อไปอย่างปลอดภัย"
-
-#: src/components/landing/HomeProgress.tsx:100
-#: src/components/landing/HomeProgress.tsx:147
-msgid "スタンプ帳を見る"
-msgstr "ดูสมุดตราประทับ"
 
 #: src/components/admin/GoalsForm.tsx:21
 msgid "スタンプ数"
@@ -2939,7 +2942,7 @@ msgstr "ดูจุดแวะตามลำดับ"
 msgid "スポット一覧"
 msgstr "รายการจุดแวะ"
 
-#: src/components/RouteView.tsx:220
+#: src/components/RouteView.tsx:223
 msgid "スポット情報は準備中です。"
 msgstr "ข้อมูลจุดแวะกำลังอยู่ในระหว่างเตรียมการ"
 
@@ -4006,9 +4009,6 @@ msgid "ライト"
 msgstr ""
 
 #: src/app/(admin)/admin/rallies/page.tsx:23
-#: src/app/(public)/rallies/[id]/page.tsx:99
-#: src/app/(public)/rallies/page.tsx:21
-#: src/app/(public)/rallies/page.tsx:37
 #: src/components/admin/admin-menu.tsx:56
 #: src/components/admin/MonthlyReport.tsx:526
 #: src/components/BookmarkList.tsx:55
@@ -4073,11 +4073,6 @@ msgstr ""
 #: src/components/admin/RallyList.tsx:103
 msgid "ラリーを検索"
 msgstr ""
-
-#: src/components/landing/Landing.tsx:156
-#: src/components/RestoreStamps.tsx:44
-msgid "ラリーを見る"
-msgstr "ดูแรลลี่"
 
 #: src/app/(admin)/admin/rallies/[id]/page.tsx:35
 #: src/app/(admin)/admin/rallies/new/page.tsx:27
@@ -4996,7 +4991,7 @@ msgstr "สะสมแสตมป์ครบทั้ง {0} จุดแล�
 msgid "全{count}コースの位置を示した地図"
 msgstr "แผนที่แสดงตำแหน่งของทั้ง {count} เส้นทาง"
 
-#: src/components/landing/CourseTrail.tsx:18
+#: src/components/landing/CourseTrail.tsx:16
 #: src/components/landing/Journey.tsx:73
 #: src/components/landing/Landing.tsx:319
 msgid "全{TOTAL_ROUTES}コース"
@@ -5051,7 +5046,7 @@ msgstr "เส้นทางจะแสดงที่นี่ทันที
 msgid "公開され次第、ここにスタンプラリーが表示されます。"
 msgstr "แรลลี่สะสมแสตมป์จะแสดงที่นี่เมื่อเปิดให้ใช้งาน"
 
-#: src/components/RouteView.tsx:221
+#: src/components/RouteView.tsx:224
 msgid "公開され次第、ここにスポット一覧が表示されます。"
 msgstr "รายการจุดแวะจะแสดงที่นี่ทันทีที่เผยแพร่"
 
@@ -5427,7 +5422,7 @@ msgstr "กรุณาตรวจสอบข้อมูลล่าสุด
 #: src/components/admin/PlacePanel.tsx:162
 #: src/components/admin/RouteEditor.tsx:308
 #: src/components/admin/RouteEditor.tsx:309
-#: src/components/RouteView.tsx:313
+#: src/components/RouteView.tsx:316
 #: src/components/SpotText.tsx:51
 msgid "出典"
 msgstr ""
@@ -5753,7 +5748,7 @@ msgstr ""
 #: src/components/admin/HomeTextFields.tsx:43
 #: src/components/admin/RouteEditor.tsx:264
 #: src/components/admin/useChecklistLabels.ts:20
-#: src/components/RouteView.tsx:144
+#: src/components/RouteView.tsx:147
 msgid "動画"
 msgstr ""
 
@@ -6187,8 +6182,8 @@ msgstr ""
 #: src/components/admin/admin-menu.tsx:54
 #: src/components/map/TrailMap.tsx:518
 #: src/components/navigation/NavigationHud.tsx:585
-#: src/components/RouteView.tsx:140
-#: src/components/RouteView.tsx:326
+#: src/components/RouteView.tsx:143
+#: src/components/RouteView.tsx:329
 msgid "地図"
 msgstr ""
 
@@ -6786,7 +6781,7 @@ msgstr "ด้านหลัง"
 msgid "後ろへ"
 msgstr ""
 
-#: src/app/(public)/routes/[id]/access/page.tsx:118
+#: src/app/(public)/routes/[id]/access/page.tsx:123
 #: src/components/AccessList.tsx:9
 msgid "徒歩"
 msgstr "เดินเท้า"
@@ -6842,7 +6837,7 @@ msgstr "ไม่มีแสตมป์ใหม่ให้กู้คืน
 msgid "復元中…"
 msgstr "กำลังกู้คืน…"
 
-#: src/app/(public)/routes/[id]/access/page.tsx:122
+#: src/app/(public)/routes/[id]/access/page.tsx:127
 msgid "復路"
 msgstr ""
 
@@ -7754,7 +7749,7 @@ msgstr "เวลาเดิน"
 msgid "歩行時間・距離・高低差から、必要な体力を星1（やさしい）～星5（とてもきつい）で表した目安です。"
 msgstr "ประเมินพละกำลังที่ต้องใช้จากเวลาเดิน ระยะทาง และความต่างระดับความสูง แสดงตั้งแต่ 1 ดาว (ง่าย) ถึง 5 ดาว (หนักมาก)"
 
-#: src/components/RouteView.tsx:142
+#: src/components/RouteView.tsx:145
 msgid "歴史"
 msgstr "ประวัติศาสตร์"
 
@@ -7762,7 +7757,7 @@ msgstr "ประวัติศาสตร์"
 #: src/components/admin/RouteEditor.tsx:294
 #: src/components/admin/RouteEditor.tsx:295
 #: src/components/admin/useChecklistLabels.ts:17
-#: src/components/RouteView.tsx:245
+#: src/components/RouteView.tsx:248
 #: src/components/SpotText.tsx:35
 msgid "歴史・由来"
 msgstr ""
@@ -8005,7 +8000,7 @@ msgid "現在、お知らせはありません。"
 msgstr "ขณะนี้ยังไม่มีประกาศ"
 
 #. placeholder {0}: current.order
-#: src/components/landing/CourseTrail.tsx:22
+#: src/components/landing/CourseTrail.tsx:20
 msgid "現在、コース{0}を歩いています。"
 msgstr "กำลังเดินเส้นทางที่ {0}"
 
@@ -9651,7 +9646,7 @@ msgid "送信待ちのスタンプが{waiting}件あります。ログアウト�
 msgstr "คุณมีแสตมป์ที่รอส่งอยู่ {waiting} รายการ หากออกจากระบบจะไม่สามารถส่งข้อมูลได้จนกว่าจะเข้าสู่ระบบอีกครั้ง ต้องการออกจากระบบหรือไม่?"
 
 #. placeholder {0}: stations.join("・")
-#: src/app/(public)/routes/[id]/access/page.tsx:125
+#: src/app/(public)/routes/[id]/access/page.tsx:130
 msgid "途中で終了する場合は、{0}から電車を利用できます。"
 msgstr ""
 
@@ -9753,8 +9748,8 @@ msgstr ""
 msgid "道なりに進む"
 msgstr ""
 
-#: src/components/RouteView.tsx:141
-#: src/components/RouteView.tsx:228
+#: src/components/RouteView.tsx:144
+#: src/components/RouteView.tsx:231
 msgid "道のり"
 msgstr "เส้นทางเดิน"
 

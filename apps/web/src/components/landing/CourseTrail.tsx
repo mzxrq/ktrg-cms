@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { Trans } from "@lingui/react/macro";
-import { ChevronIcon } from "@/components/icons";
 import type { RouteSummary } from "@/lib/content";
 import { sealPoints, stageLine } from "@/lib/journey";
 import { TOTAL_ROUTES } from "@/lib/rally";
@@ -38,10 +36,6 @@ export function CourseTrail({ routes, current }: { routes: RouteSummary[]; /** T
           );
         })}
       </div>
-      <Link href="/routes" className="tap-target inline-flex w-fit items-center gap-1 text-lg font-bold text-accent underline underline-offset-4">
-        <Trans>コース一覧を見る</Trans>
-        <ChevronIcon />
-      </Link>
     </section>
   );
 }

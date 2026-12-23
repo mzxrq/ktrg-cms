@@ -41,7 +41,7 @@ export function RestoreStamps() {
       {state.name === "failed" ? <p role="alert" className="text-xl font-bold text-danger">{t`このリンクからスタンプを復元できませんでした。リンクが途中で切れていないか確認してください。`}</p> : null}
       {state.name !== "working" ? (
         <Link href="/rallies" className={buttonStyle("primary", "lg", "flex")}>
-          {t`ラリーを見る`}
+          {t`スタンプラリーを見る`}
         </Link>
       ) : null}
     </div>

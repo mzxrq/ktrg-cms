@@ -86,3 +86,5 @@ Panning the trail sideways across the screen (considered, not chosen); a new map
 - Buttons darken or fade a little under the mouse; `ButtonLink` is as wide as its words need.
 - The home page leaves out its language pickers while the sidebar shows one (`menu-locale`).
 - One course alone in 今歩けるコース / ほかのコース lies across the page.
+- Back (`BackLink`, `lib/back.ts`): 戻る, to the page before, on every screen size. Shift, or no page before on this site, names and opens the page above.
+- ナビ開始 on a computer (`COMPUTER_QUERY`: a mouse, not a tablet) is スマートフォンで開く, a QR code of the course's page (`PhoneHandoff`); navigating on the computer stays possible from there.

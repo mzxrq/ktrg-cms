@@ -111,6 +111,11 @@ export default async function RouteAccessPage({ params }: Props) {
             {access ? (
               <div className="whitespace-pre-line text-lg leading-8">
                 <RichText text={access.text} lang={access.lang} />
+                {access.fallback ? (
+                  <p className="mt-2 text-base text-muted">
+                    <Trans>この文章は日本語のみです。</Trans>
+                  </p>
+                ) : null}
               </div>
             ) : null}
           </Part>

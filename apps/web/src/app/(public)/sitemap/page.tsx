@@ -118,7 +118,7 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
       </Group>
 
       <Group title={<Trans>スタンプラリー</Trans>}>
-        {row("/rallies", <Trans>スタンプ一覧</Trans>, <Trans>獲得したスタンプとラリーの進捗を確認できます。</Trans>)}
+        {row("/rallies", <Trans>スタンプラリー</Trans>, <Trans>獲得したスタンプとラリーの進捗を確認できます。</Trans>)}
         {row("/badges", <Trans>バッジ</Trans>, <Trans>コース完歩で獲得できるバッジを確認できます。</Trans>)}
         {row("/guide", <Trans>ガイド</Trans>, <Trans>スタンプの集め方と、アプリの使い方を説明しています。</Trans>)}
       </Group>

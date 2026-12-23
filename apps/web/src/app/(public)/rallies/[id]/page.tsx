@@ -96,7 +96,7 @@ export default async function RallyPage({ params, searchParams }: Props) {
       <div className="contents wide:flex wide:min-w-0 wide:flex-col wide:gap-6">
       <div className="order-1 px-4 wide:order-none">
         <BackLink href="/rallies">
-          <Trans>ラリー</Trans>
+          <Trans>スタンプラリー</Trans>
         </BackLink>
       </div>
 

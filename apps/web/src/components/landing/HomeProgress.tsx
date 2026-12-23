@@ -97,7 +97,7 @@ export function HomeProgress({ locale, route, ahead, routes, stamped, total, asi
           <h2 className="text-2xl font-bold leading-snug">{stamped === 0 ? <Trans>まだスタンプはありません。</Trans> : stamped >= total ? <Trans>すべてのスタンプを獲得しました！</Trans> : <Trans>公開中のスタンプをすべて獲得しました。</Trans>}</h2>
           {stamped > 0 ? (
             <Link href="/rallies" className={link}>
-              <Trans>スタンプ帳を見る</Trans>
+              <Trans>スタンプラリーを見る</Trans>
               <ChevronIcon />
             </Link>
           ) : null}
@@ -144,7 +144,7 @@ export function HomeProgress({ locale, route, ahead, routes, stamped, total, asi
             ))}
           </ol>
           <Link href="/rallies" className={link}>
-            <Trans>スタンプ帳を見る</Trans>
+            <Trans>スタンプラリーを見る</Trans>
             <ChevronIcon />
           </Link>
         </section>

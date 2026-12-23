@@ -153,7 +153,7 @@ export function Landing({
                     <Trans>コースを探す</Trans>
                   </Link>
                   <Link href="/rallies" className={buttonStyle("secondary", "lg", "flex")}>
-                    <Trans>ラリーを見る</Trans>
+                    <Trans>スタンプラリーを見る</Trans>
                   </Link>
                 </div>
                 <p className="text-lg">
