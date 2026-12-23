@@ -1,7 +1,8 @@
 import type { GalleryPhoto, RouteDetail, RoutePoint } from "../content";
 import { stampableByDefault, type PointKind } from "../point-kinds";
 import { areaFromBounds, sketchFromPoints } from "../route-geometry";
-import { climbM, descentM, elevationsOf, lengthKm, type LngLatEle } from "./line";
+import { climbOn } from "../elevation-profile";
+import { elevationsOf, lengthKm, type LngLatEle } from "./line";
 import { capLegs, joinLegs, legsFromJoined, offLineKeys, pathStops, reconcileLegs, sidePairs, splitLine, type Leg } from "./legs";
 import type { Translations } from "./content-locales";
 import type { AccessPoint } from "../access-points";
@@ -325,17 +326,18 @@ const HISTORY = 100;
  */
 export function walkedStats(line: readonly LngLatEle[], legs: readonly Leg[]): { km: number | null; climb: number | null; descent: number | null } {
   if (!legs.some((l) => l.ride && !l.side)) {
-    const eles = elevationsOf([...line]);
-    return { km: line.length >= 2 ? lengthKm(line) : null, climb: eles ? climbM(eles) : null, descent: eles ? descentM(eles) : null };
+    const up = elevationsOf([...line]) ? climbOn(line) : null;
+    return { km: line.length >= 2 ? lengthKm(line) : null, climb: up?.climb ?? null, descent: up?.descent ?? null };
   }
   const walked = legs.filter((l) => !l.ride && !l.side);
   const km = Math.round(walked.reduce((n, l) => n + lengthKm(l.points), 0) * 100) / 100;
-  const climbs = walked.map((l) => elevationsOf(l.points));
-  const all = walked.map((l) => elevationsOf(l.points));
+  const end = ([lng, lat]: LngLatEle) => ({ lng, lat });
+  const rides = legs.flatMap((l) => (l.ride && !l.side ? [{ from: end(l.points[0]!), to: end(l.points.at(-1)!), mode: l.ride.mode }] : []));
+  const up = walked.every((l) => elevationsOf(l.points)) ? climbOn(line, rides) : null;
   return {
     km: km > 0 ? km : null,
-    climb: climbs.every((c) => c !== null) ? climbs.reduce((n, c) => n + climbM(c!), 0) : null,
-    descent: all.every((c) => c !== null) ? all.reduce((n, c) => n + descentM(c!), 0) : null,
+    climb: up?.climb ?? null,
+    descent: up?.descent ?? null,
   };
 }
 
