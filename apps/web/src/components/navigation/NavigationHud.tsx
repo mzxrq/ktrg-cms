@@ -26,7 +26,7 @@ import { NavFarCard } from "./NavFarCard";
 import { NavMore, navToolClass } from "./NavMore";
 import { useNavigation, type NavStopInfo } from "./NavigationProvider";
 import { buttonStyle } from "@/components/button";
-import { CloseIcon, PinIcon, PlayIcon, SoundOffIcon, SoundOnIcon, StampIcon, SunIcon } from "@/components/icons";
+import { CloseIcon, PinIcon, PlayIcon, SoundOffIcon, SoundOnIcon, SunIcon } from "@/components/icons";
 
 // The navigation toast: a small card floating at the bottom of the screen while a navigation runs, on every tab (on a
 // phone just above the tab bar and the phone's own bar, on a wider screen at the bottom right). Two lines: which way and
@@ -41,36 +41,31 @@ const quiet = buttonStyle("secondary", "sm", "flex shrink-0 whitespace-nowrap");
 const STALE_MS = 30_000;
 /** A turn is announced from this far away ("in 120 m, turn left"); further off, the toast gives the direction. */
 const TURN_ANNOUNCE_M = 300;
-/** The right-hand turns as drawn (the left ones are their mirror): the way to go, where its head sits, and the road left behind. */
-const TURN_SHAPES = {
-  slight: { way: "M20 44 V33 Q20 24 30 15", x: 32, y: 13, deg: 45, road: 20 },
-  turn: { way: "M16 44 V32 Q16 23 26 23 H30", x: 32, y: 23, deg: 90, road: 16 },
-  sharp: { way: "M15 44 V19 Q15 8 25 13 L31 20", x: 32, y: 22, deg: 135, road: 15 },
+/** The signs as one drawn line, like the app's icons; the left turns are the mirror of these. */
+const SIGNS = {
+  ahead: "M12 21V4M6 10l6-6 6 6",
+  slight: "M9 21v-7a4 4 0 0 1 1.17-2.83L17.5 4M11 4h6.5v6.5",
+  turn: "M7 21v-7a4 4 0 0 1 4-4h8M15 6l4 4-4 4",
+  sharp: "M7 21V8.5a4 4 0 0 1 6.83-2.83L19 11M19 5v6h-6",
+  back: "M17 21V9a5 5 0 0 0-10 0v7M3 12l4 4 4-4",
+  stamp: "M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
 };
 
-/**
- * The turn sign, drawn like a car navigation's junction: white on the brand red, the way to go as one thick curve into a big
- * head, with the road straight on left faint behind it. Straight up when no turn is near.
- */
-function TurnSign({ kind, size }: { kind: TurnKind | null; size: string }) {
-  const shape = !kind || kind === "u-turn" ? null : TURN_SHAPES[kind.startsWith("slight") ? "slight" : kind.startsWith("sharp") ? "sharp" : "turn"];
-  const { way, x, y, deg } = shape ?? (kind === "u-turn" ? { way: "M34 44 V21 a10 10 0 0 0 -20 0 V27", x: 14, y: 30, deg: 180 } : { way: "M25 44 V17", x: 25, y: 15, deg: 0 });
+/** A turn, straight on (null), or the place of a stamp reached. */
+type Sign = TurnKind | null | "stamp";
+
+/** The sign of an instruction, in the colour of its words: a line on the paper, with no box behind it. */
+function TurnSign({ sign, size }: { sign: Sign; size: string }) {
+  const shape = sign === null ? "ahead" : sign === "stamp" ? "stamp" : sign === "u-turn" ? "back" : sign.startsWith("slight") ? "slight" : sign.startsWith("sharp") ? "sharp" : "turn";
   return (
-    <svg viewBox="0 0 50 50" aria-hidden="true" className={`${size} shrink-0 rounded-xl bg-brand text-white`}>
-      <g transform={kind?.endsWith("left") ? "matrix(-1 0 0 1 50 0)" : undefined}>
-        {shape ? <path d={`M${shape.road} 28 V7`} fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="7" strokeLinecap="round" /> : null}
-        <path d={way} fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M0 -11 L12 4 L-12 4 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" transform={`translate(${x} ${y}) rotate(${deg})`} />
-      </g>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`${size} shrink-0`} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={SIGNS[shape]} transform={sign?.endsWith("left") ? "matrix(-1 0 0 1 24 0)" : undefined} />
     </svg>
   );
 }
 
 /** The marks that have a side to turn to; the others get the straight sign and their words. */
 const isTurn = (kind: Ahead["kind"]): kind is TurnKind => kind !== "junction" && kind !== "winding" && kind !== "danger";
-
-/** A turn, straight on (null), or the stamp of a place reached. */
-type Sign = TurnKind | null | "stamp";
 
 /**
  * One instruction: a short line saying where, the word to act on, and what comes after it. `large` is the map's banner, read
@@ -80,13 +75,7 @@ function Instruction({ sign, small, big, then, large }: { sign: Sign; small: Rea
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className={`flex min-w-0 items-center ${large ? "gap-4" : "gap-3"}`}>
-        {sign === "stamp" ? (
-          <span aria-hidden="true" className={`${large ? "size-20" : "size-14"} grid shrink-0 place-items-center rounded-xl bg-brand text-white [&_svg]:size-3/5`}>
-            <StampIcon />
-          </span>
-        ) : (
-          <TurnSign kind={sign} size={large ? "size-20" : "size-14"} />
-        )}
+        <TurnSign sign={sign} size={large ? "size-19" : "size-12"} />
         <div className="min-w-0">
           <p className={`${large ? "text-xl" : "text-base"} font-bold leading-snug tabular-nums`}>{small}</p>
           <p className={`${large ? "text-[2rem]" : "text-xl"} font-bold leading-tight tabular-nums`}>{big}</p>
