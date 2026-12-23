@@ -760,7 +760,7 @@ msgstr "From <0/>"
 msgid "<0/>から出発"
 msgstr "Starts at <0/>"
 
-#: src/components/landing/HomeProgress.tsx:76
+#: src/components/landing/HomeProgress.tsx:65
 msgid "<0/>から出発します。"
 msgstr "This course starts at <0/>."
 
@@ -1703,7 +1703,7 @@ msgstr "Search courses"
 msgid "コースを編集"
 msgstr "Edited course"
 
-#: src/components/landing/HomeProgress.tsx:81
+#: src/components/landing/HomeProgress.tsx:73
 #: src/components/map/MapHelp.tsx:13
 #: src/components/RallyViews.tsx:251
 msgid "コースを見る"
@@ -1897,6 +1897,10 @@ msgstr "About this app"
 msgid "このアプリを知ったきっかけ"
 msgstr "How did you find out about this?"
 
+#: src/components/landing/HomeProgress.tsx:132
+msgid "このコースで獲得できるスタンプは、あと{left}個です。"
+msgstr "Stamps left to collect on this course: {left}"
+
 #: src/components/admin/RouteEditor.tsx:135
 msgid "このコースと経由地{gone}件を削除します。他のコースと共有されている経由地{moving}件は、共有先コースの下書きとして残ります。テスト用のスタンプも削除されます。この操作は元に戻せません。よろしいですか？"
 msgstr "Delete this course and {gone} waypoints? {moving} shared waypoints will remain on their other courses as drafts, and test stamps will be deleted. This cannot be undone. Continue?"
@@ -1921,6 +1925,10 @@ msgstr "Follow this course's notices in a feed reader"
 #: src/components/navigation/NavigationHud.tsx:349
 msgid "このコースのスタンプはすべて獲得済みです。"
 msgstr "You have collected all stamps on this course."
+
+#: src/components/landing/HomeProgress.tsx:111
+msgid "このコースのスポット"
+msgstr "Places on this course"
 
 #: src/components/navigation/NavigationHud.tsx:157
 msgid "このコースのナビに切り替え"
@@ -2086,6 +2094,10 @@ msgstr "This line does not match the waypoint order or positions, so it was not 
 #: src/components/useErrorMessages.ts:38
 msgid "このログイン方法は現在利用できません。"
 msgstr "This sign-in method isn't currently available."
+
+#: src/components/landing/HomeProgress.tsx:111
+msgid "この先のスポット"
+msgstr "Places ahead"
 
 #: src/components/admin/RouteImport.tsx:224
 msgid "この内容で取り込む"
@@ -2531,7 +2543,7 @@ msgstr "Your comment will be published after staff review."
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:146
 #: src/components/JourneyFacts.tsx:34
-#: src/components/landing/HomeProgress.tsx:104
+#: src/components/landing/HomeProgress.tsx:122
 #: src/components/map/MapScreen.tsx:463
 #: src/components/map/MapScreen.tsx:610
 #: src/components/site-tabs.tsx:16
@@ -2732,8 +2744,8 @@ msgstr "Recorded in your stamp book."
 msgid "スタンプ帳に記録しました。道中お気をつけてお進みください。"
 msgstr "Recorded in your stamp book. Have a safe walk along the trail."
 
-#: src/components/landing/HomeProgress.tsx:92
-#: src/components/landing/HomeProgress.tsx:125
+#: src/components/landing/HomeProgress.tsx:100
+#: src/components/landing/HomeProgress.tsx:147
 msgid "スタンプ帳を見る"
 msgstr "See the stamp book"
 
@@ -2836,7 +2848,7 @@ msgstr "See all courses"
 msgid "すべてのコースを距離・所要時間・難易度で比較できます。"
 msgstr "Compare all courses by distance, walking time, and difficulty."
 
-#: src/components/landing/HomeProgress.tsx:89
+#: src/components/landing/HomeProgress.tsx:97
 msgid "すべてのスタンプを獲得しました！"
 msgstr "You've collected every stamp!"
 
@@ -3720,7 +3732,7 @@ msgid "まだスタンプがありません。"
 msgstr "No stamps yet."
 
 #: src/app/(public)/rallies/[id]/page.tsx:147
-#: src/components/landing/HomeProgress.tsx:89
+#: src/components/landing/HomeProgress.tsx:97
 #: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
 msgstr "No stamps yet."
@@ -5064,7 +5076,7 @@ msgstr "Published stamp waypoints"
 msgid "公開中のスタンプの経由地なし（達成できません）"
 msgstr "No published stamp waypoints (cannot be finished)"
 
-#: src/components/landing/HomeProgress.tsx:89
+#: src/components/landing/HomeProgress.tsx:97
 msgid "公開中のスタンプをすべて獲得しました。"
 msgstr "You have all the stamps you can collect at the moment."
 
@@ -5156,7 +5168,7 @@ msgstr "Reload"
 msgid "最低 {lowest}m"
 msgstr "Lowest {lowest}m"
 
-#: src/components/landing/HomeProgress.tsx:36
+#: src/components/landing/HomeProgress.tsx:47
 msgid "最初のコース"
 msgstr "Your first course"
 
@@ -5632,7 +5644,7 @@ msgid "前のスポットから"
 msgstr "From previous spot"
 
 #. placeholder {0}: about(shownMinutes(next.walk.min))
-#: src/components/landing/HomeProgress.tsx:43
+#: src/components/landing/HomeProgress.tsx:55
 msgid "前のスポットから{km}km・{0}"
 msgstr "{km} km from the previous place · {0}"
 
@@ -7031,7 +7043,7 @@ msgstr "Only text becomes smaller. Buttons stay standard size."
 msgid "文字の大きさや画面の見え方を変更できます。"
 msgstr "Change the text size and how the screen looks."
 
-#: src/app/(public)/page.tsx:72
+#: src/app/(public)/page.tsx:73
 msgid "文字やボタンの大きさを変更できます。"
 msgstr "You can change the text and button size."
 
@@ -7578,7 +7590,7 @@ msgstr "Fetching elevation…"
 msgid "横の長さ"
 msgstr "Width"
 
-#: src/components/landing/HomeProgress.tsx:118
+#: src/components/landing/HomeProgress.tsx:140
 #: src/components/RallyTrail.tsx:39
 #: src/components/RallyViews.tsx:112
 #: src/components/StampGrid.tsx:77
@@ -7588,11 +7600,11 @@ msgstr "Width"
 msgid "次"
 msgstr "Next"
 
-#: src/components/landing/HomeProgress.tsx:36
+#: src/components/landing/HomeProgress.tsx:47
 msgid "次のコース"
 msgstr "Next course"
 
-#: src/components/landing/HomeProgress.tsx:36
+#: src/components/landing/HomeProgress.tsx:47
 #: src/components/map/TrailMap.tsx:653
 #: src/components/map/TrailMap.tsx:673
 #: src/components/map/TrailMap.tsx:736
@@ -7689,7 +7701,7 @@ msgstr "How it works"
 msgid "歩き方と葛城修験とは"
 msgstr "How it works, and about Katsuragi Shugen"
 
-#: src/components/landing/LandingHero.tsx:66
+#: src/components/landing/LandingHero.tsx:71
 msgid "歩けるコースを見る"
 msgstr "See open courses"
 
@@ -8691,7 +8703,7 @@ msgstr "Filter"
 msgid "続きから始める"
 msgstr "Continue"
 
-#: src/components/landing/HomeProgress.tsx:81
+#: src/components/landing/HomeProgress.tsx:73
 msgid "続きのコースを開く"
 msgstr "Open your course"
 
@@ -8932,7 +8944,7 @@ msgstr "English video URL (YouTube or uploaded video)"
 
 #: src/app/layout.tsx:37
 #: src/components/admin/MonthlyReport.tsx:384
-#: src/components/landing/LandingHero.tsx:28
+#: src/components/landing/LandingHero.tsx:35
 msgid "葛城修験"
 msgstr "Katsuragi Shugen | Ancient Mountain Trails & Stamp Rally"
 
@@ -8994,7 +9006,7 @@ msgstr "You'll return along the same trail."
 msgid "行き方"
 msgstr "Getting there"
 
-#: src/components/landing/HomeProgress.tsx:83
+#: src/components/landing/HomeProgress.tsx:77
 msgid "行き方を見る"
 msgstr "See how to get there"
 
@@ -9062,7 +9074,7 @@ msgstr "Display label (Japanese)"
 msgid "表示ラベル（英語・任意）"
 msgstr "Display label (English, optional)"
 
-#: src/app/(public)/page.tsx:69
+#: src/app/(public)/page.tsx:70
 msgid "表示を見やすく設定しませんか？"
 msgstr "Adjust your display settings?"
 

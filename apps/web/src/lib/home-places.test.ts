@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { RouteDetail } from "./content";
-import { courseHook, placesToShow } from "./home-places";
+import { courseHook, placesAhead, placesToShow } from "./home-places";
 
 const spot = (id: string, more = {}) => ({ id, status: "open", kind: "temple", photoUrl: `https://x/${id}.jpg`, ...more });
 const course = (spots: object[]) => [{ spots }] as unknown as RouteDetail[];
@@ -16,4 +16,10 @@ test("a course's card carries the first sentence of its history, without marks",
   expect(courseHook(route, "ja")).toBe("大和葛城山の麓は、古代史が彩る地です。");
   expect(courseHook(route, "en")).toBe("The foot of Mt. Katsuragi is old.");
   expect(courseHook({ historyJa: null, historyEn: null }, "ja")).toBeNull();
+});
+
+test("the places ahead: open ones with a photo and no stamp yet, without the next one or a station; five, else three", () => {
+  const slots = [spot("done", { stamped: true }), spot("next"), spot("s", { kind: "station" }), spot("a"), spot("b"), spot("c"), spot("d")].map((s) => ({ spot: s }) as never);
+  expect(placesAhead(slots, "next").map((s) => s.id)).toEqual(["a", "b", "c"]);
+  expect(placesAhead(slots.slice(0, 5), "next")).toEqual([]);
 });

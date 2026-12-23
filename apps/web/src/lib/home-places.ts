@@ -1,7 +1,7 @@
 import type { RouteDetail, SpotListItem } from "./content";
 import { plainRich } from "./rich-text";
 
-// What draws a first-time visitor in: a few places along the open courses, and one sentence on each course. Pure; tests in home-places.test.ts.
+// What draws a visitor in: a few places along the open courses or still ahead, and one sentence on each. Pure; tests in home-places.test.ts.
 
 // shortcut: the best photos picked by hand (2026-12-23), first one largest; give editors a box for it when they want to change them.
 const PICKED: readonly string[] = [
@@ -22,8 +22,17 @@ export function placesToShow(routes: readonly RouteDetail[]): SpotListItem[] {
   return shown.length === TILES ? shown : [];
 }
 
-/** The first sentence of a course's history, for its card; null when it has none in this language. */
-export function courseHook(route: Pick<RouteDetail, "historyJa" | "historyEn">, locale: string): string | null {
-  const text = plainRich((locale === "ja" ? route.historyJa : route.historyEn) ?? "").trim();
+/** The places of one course still to visit, in order, without `next` (it has the large photo): five, else three, else none. */
+export function placesAhead(slots: readonly { spot: SpotListItem }[], next: string | undefined): SpotListItem[] {
+  const left = slots.map((s) => s.spot).filter((s) => s.photoUrl && s.status === "open" && !s.stamped && s.id !== next && s.kind !== "station" && s.kind !== "bus_stop");
+  return left.slice(0, left.length >= TILES ? TILES : left.length >= 3 ? 3 : 0);
+}
+
+/** The first sentence of a text in the visitor's language; null when it has none in it. */
+export function firstSentence(ja: string | null | undefined, en: string | null | undefined, locale: string): string | null {
+  const text = plainRich((locale === "ja" ? ja : en) ?? "").trim();
   return (locale === "ja" ? /^[^。\n]+。/ : /^.+?(?:[a-z0-9]{3}|\))\.(?=\s|$)/).exec(text)?.[0] ?? null;
 }
+
+/** Why to walk a course: the first sentence of its history. */
+export const courseHook = (route: Pick<RouteDetail, "historyJa" | "historyEn">, locale: string) => firstSentence(route.historyJa, route.historyEn, locale);

@@ -766,7 +766,7 @@ msgstr ""
 msgid "<0/>から出発"
 msgstr "เริ่มที่ <0/>"
 
-#: src/components/landing/HomeProgress.tsx:76
+#: src/components/landing/HomeProgress.tsx:65
 msgid "<0/>から出発します。"
 msgstr "เส้นทางนี้เริ่มที่ <0/>"
 
@@ -1709,7 +1709,7 @@ msgstr ""
 msgid "コースを編集"
 msgstr ""
 
-#: src/components/landing/HomeProgress.tsx:81
+#: src/components/landing/HomeProgress.tsx:73
 #: src/components/map/MapHelp.tsx:13
 #: src/components/RallyViews.tsx:251
 msgid "コースを見る"
@@ -1903,6 +1903,10 @@ msgstr "เกี่ยวกับแอปนี้"
 msgid "このアプリを知ったきっかけ"
 msgstr "คุณรู้จักแอปนี้ได้อย่างไร?"
 
+#: src/components/landing/HomeProgress.tsx:132
+msgid "このコースで獲得できるスタンプは、あと{left}個です。"
+msgstr "ตราประทับที่ยังเก็บได้ในเส้นทางนี้: อีก {left} ดวง"
+
 #: src/components/admin/RouteEditor.tsx:135
 msgid "このコースと経由地{gone}件を削除します。他のコースと共有されている経由地{moving}件は、共有先コースの下書きとして残ります。テスト用のスタンプも削除されます。この操作は元に戻せません。よろしいですか？"
 msgstr ""
@@ -1927,6 +1931,10 @@ msgstr "ติดตามประกาศของเส้นทางนี
 #: src/components/navigation/NavigationHud.tsx:349
 msgid "このコースのスタンプはすべて獲得済みです。"
 msgstr "คุณสะสมแสตมป์ครบทุกจุดในเส้นทางนี้แล้ว"
+
+#: src/components/landing/HomeProgress.tsx:111
+msgid "このコースのスポット"
+msgstr "จุดในเส้นทางนี้"
 
 #: src/components/navigation/NavigationHud.tsx:157
 msgid "このコースのナビに切り替え"
@@ -2092,6 +2100,10 @@ msgstr ""
 #: src/components/useErrorMessages.ts:38
 msgid "このログイン方法は現在利用できません。"
 msgstr "วิธีเข้าสู่ระบบนี้ไม่สามารถใช้งานได้ในขณะนี้"
+
+#: src/components/landing/HomeProgress.tsx:111
+msgid "この先のスポット"
+msgstr "จุดที่รออยู่ข้างหน้า"
 
 #: src/components/admin/RouteImport.tsx:224
 msgid "この内容で取り込む"
@@ -2537,7 +2549,7 @@ msgstr "ความคิดเห็นของคุณจะแสดงผ
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:146
 #: src/components/JourneyFacts.tsx:34
-#: src/components/landing/HomeProgress.tsx:104
+#: src/components/landing/HomeProgress.tsx:122
 #: src/components/map/MapScreen.tsx:463
 #: src/components/map/MapScreen.tsx:610
 #: src/components/site-tabs.tsx:16
@@ -2738,8 +2750,8 @@ msgstr "บันทึกไว้ในสมุดสะสมแสตมป
 msgid "スタンプ帳に記録しました。道中お気をつけてお進みください。"
 msgstr "บันทึกลงในสมุดสะสมแสตมป์แล้ว ขอให้เดินทางต่อไปอย่างปลอดภัย"
 
-#: src/components/landing/HomeProgress.tsx:92
-#: src/components/landing/HomeProgress.tsx:125
+#: src/components/landing/HomeProgress.tsx:100
+#: src/components/landing/HomeProgress.tsx:147
 msgid "スタンプ帳を見る"
 msgstr "ดูสมุดตราประทับ"
 
@@ -2842,7 +2854,7 @@ msgstr "ดูเส้นทางทั้งหมด"
 msgid "すべてのコースを距離・所要時間・難易度で比較できます。"
 msgstr "เปรียบเทียบทุกเส้นทางตามระยะทาง เวลาเดิน และระดับความยาก"
 
-#: src/components/landing/HomeProgress.tsx:89
+#: src/components/landing/HomeProgress.tsx:97
 msgid "すべてのスタンプを獲得しました！"
 msgstr "คุณสะสมแสตมป์ครบทุกดวงแล้ว!"
 
@@ -3726,7 +3738,7 @@ msgid "まだスタンプがありません。"
 msgstr "ยังไม่มีแสตมป์"
 
 #: src/app/(public)/rallies/[id]/page.tsx:147
-#: src/components/landing/HomeProgress.tsx:89
+#: src/components/landing/HomeProgress.tsx:97
 #: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
 msgstr "ยังไม่มีแสตมป์"
@@ -5070,7 +5082,7 @@ msgstr ""
 msgid "公開中のスタンプの経由地なし（達成できません）"
 msgstr ""
 
-#: src/components/landing/HomeProgress.tsx:89
+#: src/components/landing/HomeProgress.tsx:97
 msgid "公開中のスタンプをすべて獲得しました。"
 msgstr "คุณได้ตราประทับที่สะสมได้ในขณะนี้ครบแล้ว"
 
@@ -5162,7 +5174,7 @@ msgstr "โหลดใหม่"
 msgid "最低 {lowest}m"
 msgstr "ต่ำสุด {lowest} ม."
 
-#: src/components/landing/HomeProgress.tsx:36
+#: src/components/landing/HomeProgress.tsx:47
 msgid "最初のコース"
 msgstr "เส้นทางแรก"
 
@@ -5638,7 +5650,7 @@ msgid "前のスポットから"
 msgstr "จากจุดแวะก่อนหน้า"
 
 #. placeholder {0}: about(shownMinutes(next.walk.min))
-#: src/components/landing/HomeProgress.tsx:43
+#: src/components/landing/HomeProgress.tsx:55
 msgid "前のスポットから{km}km・{0}"
 msgstr "{km} กม. จากจุดก่อนหน้า · {0}"
 
@@ -7037,7 +7049,7 @@ msgstr "ย่อขนาดเฉพาะตัวอักษร ขนา�
 msgid "文字の大きさや画面の見え方を変更できます。"
 msgstr "ปรับขนาดตัวอักษรและรูปแบบการแสดงผลหน้าจอ"
 
-#: src/app/(public)/page.tsx:72
+#: src/app/(public)/page.tsx:73
 msgid "文字やボタンの大きさを変更できます。"
 msgstr "คุณสามารถปรับขนาดตัวอักษรและปุ่มได้"
 
@@ -7584,7 +7596,7 @@ msgstr ""
 msgid "横の長さ"
 msgstr ""
 
-#: src/components/landing/HomeProgress.tsx:118
+#: src/components/landing/HomeProgress.tsx:140
 #: src/components/RallyTrail.tsx:39
 #: src/components/RallyViews.tsx:112
 #: src/components/StampGrid.tsx:77
@@ -7594,11 +7606,11 @@ msgstr ""
 msgid "次"
 msgstr "ถัดไป"
 
-#: src/components/landing/HomeProgress.tsx:36
+#: src/components/landing/HomeProgress.tsx:47
 msgid "次のコース"
 msgstr "เส้นทางถัดไป"
 
-#: src/components/landing/HomeProgress.tsx:36
+#: src/components/landing/HomeProgress.tsx:47
 #: src/components/map/TrailMap.tsx:653
 #: src/components/map/TrailMap.tsx:673
 #: src/components/map/TrailMap.tsx:736
@@ -7695,7 +7707,7 @@ msgstr "วิธีเดิน"
 msgid "歩き方と葛城修験とは"
 msgstr ""
 
-#: src/components/landing/LandingHero.tsx:66
+#: src/components/landing/LandingHero.tsx:71
 msgid "歩けるコースを見る"
 msgstr "ดูเส้นทางที่เปิดให้เดิน"
 
@@ -8697,7 +8709,7 @@ msgstr "กรองข้อมูล"
 msgid "続きから始める"
 msgstr "ดำเนินการต่อ"
 
-#: src/components/landing/HomeProgress.tsx:81
+#: src/components/landing/HomeProgress.tsx:73
 msgid "続きのコースを開く"
 msgstr "เปิดเส้นทางที่เดินค้างไว้"
 
@@ -8938,7 +8950,7 @@ msgstr ""
 
 #: src/app/layout.tsx:37
 #: src/components/admin/MonthlyReport.tsx:384
-#: src/components/landing/LandingHero.tsx:28
+#: src/components/landing/LandingHero.tsx:35
 msgid "葛城修験"
 msgstr "คัตสึรางิชูเก็น (Katsuragi Shugen)"
 
@@ -9000,7 +9012,7 @@ msgstr "เดินทางกลับตามเส้นทางเดิ
 msgid "行き方"
 msgstr ""
 
-#: src/components/landing/HomeProgress.tsx:83
+#: src/components/landing/HomeProgress.tsx:77
 msgid "行き方を見る"
 msgstr "ดูวิธีเดินทาง"
 
@@ -9068,7 +9080,7 @@ msgstr ""
 msgid "表示ラベル（英語・任意）"
 msgstr ""
 
-#: src/app/(public)/page.tsx:69
+#: src/app/(public)/page.tsx:70
 msgid "表示を見やすく設定しませんか？"
 msgstr "ปรับการแสดงผลให้อ่านง่ายขึ้นไหม?"
 

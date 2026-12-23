@@ -10,6 +10,13 @@ import { LocaleSelect } from "@/components/LocaleSwitcher";
 
 const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unoptimized: false };
 
+/** The large opening photo and the one button on it, on a first visit and for a returning visitor (HomeProgress.tsx). */
+export const HERO_HEIGHT = "h-[min(86svh,48rem)] min-h-96";
+export const heroButton = "tap-target inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-on-night px-6 py-3 text-xl font-bold text-night";
+
+/** Japanese set down the right side of that photo, apart from the button so it has the whole height. Its size follows the screen's height: nine characters always fit in one line. */
+export const DOWN_THE_PHOTO = "tall:absolute tall:right-6 tall:top-20 tall:text-[min(2.25rem,6.8svh)]! tall:tracking-[0.05em] tall:[writing-mode:vertical-rl] tall:@[42rem]:right-14 tall:@[42rem]:text-[min(3rem,6.8svh)]!";
+
 /** The logo in white: its colours are theme tokens, so they are set to white for this one. Not where the sidebar already shows it (2026-12-04, user). */
 const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-0 wide:hidden [--color-brand:#fff] [--color-ink:#fff] [filter:drop-shadow(0_1px_4px_rgb(0_0_0/0.6))]`} />;
 
@@ -42,7 +49,7 @@ export function LandingHero({ slides, locale, line, bare = false }: { slides: Ba
   return (
     // data-cover: like a course page's photo, the picture runs behind the status bar of the installed app (globals.css).
     // data-hero-logo: the phone's top bar hides its own small logo over this one (globals.css).
-    <section data-cover data-hero-logo="" aria-labelledby="hero-title" className={`relative overflow-hidden bg-surface ${bare ? "h-80 @[42rem]:h-[27rem]" : "h-[min(86svh,48rem)] min-h-96"}`}>
+    <section data-cover data-hero-logo="" aria-labelledby="hero-title" className={`relative overflow-hidden bg-surface ${bare ? "h-80 @[42rem]:h-[27rem]" : HERO_HEIGHT}`}>
       <HeroSlides slides={photos}>
         {bare ? (
           <>
@@ -57,12 +64,10 @@ export function LandingHero({ slides, locale, line, bare = false }: { slides: Ba
           <>
             {/* Dark only where words stand. */}
             <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/40" />
-            <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 pb-14 pt-20 @[42rem]:px-12 @[42rem]:pb-16">
-              <div className="flex min-h-0 flex-1 flex-col gap-5 tall:flex-row tall:items-start tall:justify-between wide:tall:justify-end">
-                {logo("h-16 self-start @[42rem]:h-24")}
-                <Line line={line} className="text-4xl! @[42rem]:text-5xl! tall:mr-6 tall:max-h-full tall:tracking-[0.05em] tall:[writing-mode:vertical-rl]" />
-              </div>
-              <a href="#routes-title" className="pointer-events-auto tap-target inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-on-night px-6 py-3 text-xl font-bold text-night">
+            <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col gap-5 px-6 pb-14 pt-20 @[42rem]:px-12 @[42rem]:pb-16">
+              {logo("h-16 self-start @[42rem]:h-24")}
+              <Line line={line} className={`text-4xl! @[42rem]:text-5xl! ${DOWN_THE_PHOTO}`} />
+              <a href="#routes-title" className={`pointer-events-auto mt-auto ${heroButton}`}>
                 <Trans>歩けるコースを見る</Trans>
                 <ChevronIcon />
               </a>

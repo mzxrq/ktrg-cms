@@ -18,7 +18,7 @@ import { getPrefs } from "@/lib/server-prefs";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 import { courseAhead, courseToContinue } from "@/lib/home-next";
-import { courseHook, placesToShow } from "@/lib/home-places";
+import { courseHook, placesAhead, placesToShow } from "@/lib/home-places";
 import { getMyStamps } from "@/lib/my-stamps";
 import { TOTAL_STAMPS } from "@/lib/rally";
 import { journeyOf, trailStops } from "@/lib/route-stops";
@@ -47,10 +47,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   const total = routes.reduce((n, r) => n + r.spotCount, 0) || TOTAL_STAMPS;
   const found = courseToContinue(details);
-  const ahead = found && courseAhead(found);
+  const way = found && courseAhead(found);
+  const ahead = way && { ...way, places: placesAhead(way.slots, way.next?.spot.id) };
   const prefs = await getPrefs();
 
-  // Under the photo of the next place: the way on, the notices, this course's stamps, and where it lies among all the courses.
+  // Under the photo of the next place: the notices, the places ahead, this course's stamps, and where it lies among all the courses.
   const top = (
     <div className="flex flex-col gap-8">
       <HomeProgress
@@ -78,5 +79,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   );
 
   // flow here only sets the chapter headings across on a desktop (there is no journey for a returning visitor).
-  return <Landing {...page} hero={found ? <NextHero route={found} next={ahead?.next ?? null} first={stamped === 0} locale={i18n.locale} /> : undefined} top={top} nextId={found?.id} newcomer={stamped === 0} sections={sectionsFor(layout, "member", i18n.locale)} flow={!sections.pinnedJourney} />;
+  return <Landing {...page} hero={found ? <NextHero route={found} start={ahead?.start} next={ahead?.next ?? null} first={stamped === 0} locale={i18n.locale} /> : undefined} top={top} nextId={found?.id} newcomer={stamped === 0} sections={sectionsFor(layout, "member", i18n.locale)} flow={!sections.pinnedJourney} />;
 }
