@@ -1,7 +1,6 @@
   import type { Metadata } from "next";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { BackLink } from "@/components/BackLink";
 import { DirectoryView } from "@/components/places/DirectoryView";
 import { initLingui } from "@/i18n/server";
 import { listPlaces, listRoutes, pickText } from "@/lib/content";
@@ -29,9 +28,6 @@ export default async function PlacesPage({ searchParams }: Props) {
   return (
     <div className="page-narrow flex flex-col gap-6 pt-2">
       <div className="flex flex-col gap-6 px-4">
-        <BackLink href="/">
-          <Trans>ホーム</Trans>
-        </BackLink>
         <div className="flex flex-col gap-2">
           <h1 className="font-serif text-3xl font-bold text-accent">
             <Trans>店舗・施設</Trans>

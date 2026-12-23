@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { canGoBack, goBack, watchBack } from "@/lib/back";
+import { backPath, goBack, pageKind, watchBack, type PageKind } from "@/lib/back";
 import { ChevronLeftIcon } from "./icons";
 
 const typing = (e: KeyboardEvent) => e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]") !== null;
@@ -27,14 +27,38 @@ function useShift() {
   return held;
 }
 
+function useBackNames(): Record<PageKind, string> {
+  const { t } = useLingui();
+  return {
+    home: t`ホームに戻る`,
+    map: t`マップに戻る`,
+    courses: t`コース一覧に戻る`,
+    course: t`コースに戻る`,
+    access: t`行き方に戻る`,
+    spot: t`スポットに戻る`,
+    places: t`店舗・施設に戻る`,
+    place: t`店舗・施設の詳細に戻る`,
+    rallies: t`スタンプラリーに戻る`,
+    rally: t`ラリーの詳細に戻る`,
+    blog: t`ブログに戻る`,
+    post: t`ブログの記事に戻る`,
+    bookmarks: t`ブックマークに戻る`,
+    profile: t`プロフィールに戻る`,
+  };
+}
+
 /**
- * The way back on a desktop (a phone and a tablet have it in the top bar): 戻る, to the page before. With Shift held, or
+ * The way back on a desktop (a phone and a tablet have it in the top bar), to the page before, by its name. Only on
+ * pages one goes into (a course, a place, an article), not on those the menu or the footer opens (2026-12-23, user). With Shift held, or
  * with no page before (opened from outside), it names and opens the page above, `href` and `children`.
  */
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   const { t } = useLingui();
   const router = useRouter();
-  const back = useSyncExternalStore(watchBack, canGoBack, () => false);
+  const names = useBackNames();
+  const from = useSyncExternalStore(watchBack, backPath, () => null);
+  const back = from !== null;
+  const kind = from ? pageKind(from) : null;
   const shift = useShift();
   const onClick = (e: MouseEvent) => {
     // Ctrl, Cmd or the middle button: a new tab with the page above, as with any link.
@@ -52,7 +76,7 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
       className="back-link tap-target inline-flex items-center gap-1 text-lg font-bold text-accent underline underline-offset-4"
     >
       <ChevronLeftIcon />
-      {back && !shift ? t`戻る` : children}
+      {back && !shift ? (kind ? names[kind] : t`前のページに戻る`) : children}
     </Link>
   );
 }

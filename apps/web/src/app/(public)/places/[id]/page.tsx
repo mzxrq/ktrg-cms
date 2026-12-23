@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Trans } from "@lingui/react/macro";
-import { Breadcrumb } from "@/components/Breadcrumb";
+import { BackLink } from "@/components/BackLink";
 import { buttonStyle } from "@/components/button";
 import { RouteCard, SpotCard } from "@/components/blog/LinkedCards";
 import { HeroPhoto } from "@/components/map/HeroPhoto";
@@ -10,11 +10,9 @@ import { SpotGallery } from "@/components/SpotGallery";
 import { PlaceFacts } from "@/components/PlaceFacts";
 import { RichText } from "@/components/RichText";
 import { NameRuby } from "@/components/Ruby";
-import { GroupName } from "@/components/places/GroupName";
 import { initLingui } from "@/i18n/server";
 import { getSpot, listPlaces, listRoutes, pickText } from "@/lib/content";
 import { formatDay } from "@/lib/format";
-import { groupOf } from "@/lib/places";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -36,7 +34,6 @@ export default async function PlacePage({ params }: Props) {
   const description = pickText(locale, place.descriptionJa, place.descriptionEn);
   const course = routes.find((r) => place.routes.includes(r.order)) ?? null;
   const near = place.nearSpotId ? ((await getSpot(place.nearSpotId)) ?? null) : null;
-  const group = groupOf(place.category);
   // The main photo stays at the top; the others follow in a row of their own.
   const morePhotos = (place.photos ?? []).filter((p) => p.url !== place.photoUrl);
   // The place alone, not its course: the map opens its sheet over the whole map, and 戻る comes back to that.
@@ -44,13 +41,10 @@ export default async function PlacePage({ params }: Props) {
 
   return (
     <div className="page-narrow flex flex-col gap-6 pt-2">
-      <div className="flex flex-wrap items-center gap-1 px-4">
-        <Breadcrumb href="/places">
+      <div className="px-4">
+        <BackLink href="/places">
           <Trans>店舗・施設</Trans>
-        </Breadcrumb>
-        <Breadcrumb href={`/places?group=${group}`}>
-          <GroupName group={group} />
-        </Breadcrumb>
+        </BackLink>
       </div>
 
       <div className="flex flex-col gap-4 px-4">

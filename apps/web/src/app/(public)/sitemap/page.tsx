@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { BackLink } from "@/components/BackLink";
 import { ChevronIcon, DetailListIcon, ListIcon } from "@/components/icons";
 import { Localized } from "@/components/Localized";
 import { SectionBanner } from "@/components/SectionBanner";
@@ -63,9 +62,6 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
   return (
     <div className="page-narrow flex flex-col gap-8 pt-2">
       <div className="flex flex-col gap-6 px-4">
-        <BackLink href="/">
-          <Trans>ホーム</Trans>
-        </BackLink>
         <div className="flex items-center justify-between gap-3">
           <h1 className="font-serif text-3xl font-bold text-accent">
             <Trans>すべてのページ</Trans>

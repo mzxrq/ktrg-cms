@@ -50,7 +50,7 @@ const parentOf = (pathname: string) =>
       : "/routes"
     : pathname.startsWith("/spots/")
       ? "/map"
-      : "/";
+      : (/^\/(places|rallies|blog)(?=\/.)/.exec(pathname)?.[0] ?? "/");
 
 /**
  * The top bar: a back button on the left (where a thumb expects it), the logo in the middle and the data-notice

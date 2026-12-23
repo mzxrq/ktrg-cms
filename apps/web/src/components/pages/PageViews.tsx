@@ -59,9 +59,6 @@ export function FaqView({ help, open = false }: { help: Help; open?: boolean }) 
   return (
     <div className="page-narrow flex flex-col gap-6 pt-2">
       <div className="flex flex-col gap-6 px-4">
-        <BackLink href="/guide">
-          <Trans>ガイド</Trans>
-        </BackLink>
         <h1 className="font-serif text-3xl font-bold text-accent">{help.faqTitle}</h1>
       </div>
       <ul className="mx-4 flex flex-col gap-3">
@@ -84,9 +81,6 @@ export function TermsView({ terms: t, locale }: { terms: Terms; locale: string }
   return (
     <div className="page-narrow flex flex-col gap-8 pt-2">
       <div className="flex flex-col gap-6 px-4">
-        <BackLink href="/">
-          <Trans>ホーム</Trans>
-        </BackLink>
         <h1 className="font-serif text-3xl font-bold text-accent" lang="ja">
           {t.title}
         </h1>
@@ -147,9 +141,6 @@ export function PolicyView({ policy }: { policy: Policy }) {
   return (
     <div className="page-narrow flex flex-col gap-8 pt-2">
       <div className="flex flex-col gap-6 px-4">
-        <BackLink href="/">
-          <Trans>ホーム</Trans>
-        </BackLink>
         <h1 className="font-serif text-3xl font-bold text-accent">{policy.title}</h1>
       </div>
       {policy.draftNotice ? <Notice>{policy.draftNotice}</Notice> : null}

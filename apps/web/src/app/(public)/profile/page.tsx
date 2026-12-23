@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { BackLink } from "@/components/BackLink";
 import { ProfileCard } from "@/components/ProfileCard";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { ProfileSettings } from "@/components/ProfileSettings";
@@ -23,11 +22,6 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const viewer = await getViewer(searchParams);
   return (
     <div className="page-narrow flex flex-col gap-6 pt-2">
-      <div className="px-4">
-        <BackLink href="/">
-          <Trans>ホーム</Trans>
-        </BackLink>
-      </div>
       <h1 className="px-4 font-serif text-3xl font-bold text-accent wide:text-4xl">
         <Trans>プロフィール</Trans>
       </h1>

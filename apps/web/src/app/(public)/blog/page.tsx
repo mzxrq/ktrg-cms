@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { BackLink } from "@/components/BackLink";
 import { EmptyState } from "@/components/EmptyState";
 import { PostRow } from "@/components/blog/PostRow";
 import { initLingui } from "@/i18n/server";
@@ -45,9 +44,6 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 pt-2">
       <div className="flex flex-col gap-4 px-4 wide:px-0">
-        <BackLink href="/">
-          <Trans>ホーム</Trans>
-        </BackLink>
         <div className="flex flex-col gap-1">
           <h1 className="sr-only font-serif text-3xl font-bold text-accent wide:not-sr-only">
             <Trans>ブログ</Trans>
