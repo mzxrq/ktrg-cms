@@ -199,7 +199,9 @@ export function SiteHeader({
 
   return (
     <header
-      className={`print:hidden site-header ${onLanding ? "sticky top-0 z-30 h-0" : "relative z-30 wide:sticky wide:top-0 wide:h-0"}`}
+      // With the menu open, one layer over what floats on a page (z-30: the navigation's cards, the cookie notice), and still
+      // under the menu button (TabBar, z-40).
+      className={`print:hidden site-header ${backdropMounted ? "z-31" : "z-30"} ${onLanding ? "sticky top-0 h-0" : "relative wide:sticky wide:top-0 wide:h-0"}`}
     >
       {backdropMounted ? (
         // Tapping outside the panel closes it. (Escape and the button do the same for the keyboard.) On a tablet the dimmed

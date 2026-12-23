@@ -496,8 +496,8 @@ export function NavigationToast() {
         {prompts}
         {endPrompt}
         {finding}
-        {/* Phone: the top of the screen itself, from the status bar down (a solid box there keeps iOS from blurring it). Beside a sidebar: right of the course panel, clear of the map's buttons. */}
-        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className={`fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[calc(50%-14rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] wide:left-[calc(var(--rail)+var(--map-panel)+0.75rem)] wide:w-[min(28rem,calc(100vw-var(--rail)-var(--map-panel)-5.5rem))] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30 ${alarm ? "bg-ink text-paper" : "bg-paper"}`}>
+        {/* Phone: the top of the screen itself, from the status bar down (a solid box there keeps iOS from blurring it). Beside a sidebar: right of the course panel, clear of the map's buttons. On a tablet: centred, but left of the メニュー button. */}
+        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className={`fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[min(50%-14rem,100%-39.5rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] wide:left-[calc(var(--rail)+var(--map-panel)+0.75rem)] wide:w-[min(28rem,calc(100vw-var(--rail)-var(--map-panel)-5.5rem))] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30 ${alarm ? "bg-ink text-paper" : "bg-paper"}`}>
           {main}
           {tucked ? (
             <button type="button" onClick={() => window.dispatchEvent(new Event(NAV_RESUME_EVENT))} className={buttonStyle(alarm ? "secondary" : "primary", "md", "mt-1 flex w-full")}>

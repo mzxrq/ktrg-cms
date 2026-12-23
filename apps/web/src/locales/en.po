@@ -1054,7 +1054,7 @@ msgstr "Outdoor"
 
 #: src/app/(public)/sitemap/page.tsx:126
 #: src/components/admin/AdminProfileMenu.tsx:144
-#: src/components/SiteHeader.tsx:359
+#: src/components/SiteHeader.tsx:361
 msgid "アカウント"
 msgstr "Account"
 
@@ -1107,7 +1107,7 @@ msgstr "Create an account?"
 msgid "アカウント登録なしでもスタンプを獲得できます。"
 msgstr "You can collect stamps without creating an account."
 
-#: src/components/SiteHeader.tsx:370
+#: src/components/SiteHeader.tsx:372
 msgid "アカウント設定"
 msgstr "Account settings"
 
@@ -1405,7 +1405,7 @@ msgstr "Remove card"
 #: src/app/(public)/sitemap/page.tsx:123
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:63
-#: src/components/SiteHeader.tsx:292
+#: src/components/SiteHeader.tsx:294
 msgid "ガイド"
 msgstr "Guides"
 
@@ -1874,7 +1874,7 @@ msgstr "This account is currently restricted. You can't collect stamps or post c
 msgid "このアカウントへ送信する"
 msgstr "Send to this account"
 
-#: src/components/SiteHeader.tsx:467
+#: src/components/SiteHeader.tsx:469
 msgid "このアプリについて"
 msgstr "About this app"
 
@@ -2469,7 +2469,7 @@ msgstr "Sheet height (use up and down arrow keys to adjust)"
 #: src/app/(public)/status/page.tsx:10
 #: src/app/(public)/status/page.tsx:22
 #: src/components/SiteFooter.tsx:23
-#: src/components/SiteHeader.tsx:470
+#: src/components/SiteHeader.tsx:472
 msgid "システム状況"
 msgstr "System Status"
 
@@ -2821,7 +2821,7 @@ msgstr "You've collected every stamp!"
 #: src/app/(public)/sitemap/page.tsx:16
 #: src/app/(public)/sitemap/page.tsx:71
 #: src/components/SiteFooter.tsx:26
-#: src/components/SiteHeader.tsx:474
+#: src/components/SiteHeader.tsx:476
 msgid "すべてのページ"
 msgstr "All pages"
 
@@ -2924,7 +2924,7 @@ msgstr "As is"
 #: src/components/map/PlacesPanel.tsx:49
 #: src/components/navigation/NavMore.tsx:28
 #: src/components/PointKindName.tsx:22
-#: src/components/SiteHeader.tsx:414
+#: src/components/SiteHeader.tsx:416
 msgid "その他"
 msgstr "Other"
 
@@ -3022,7 +3022,7 @@ msgid "データを読み込めませんでした。時間をおいてページ�
 msgstr "Failed to load data. Please wait a moment and reload the page."
 
 #: src/components/admin/AdminProfileMenu.tsx:163
-#: src/components/SiteHeader.tsx:439
+#: src/components/SiteHeader.tsx:441
 msgid "テーマ"
 msgstr "Theme"
 
@@ -3323,7 +3323,7 @@ msgstr "Location updates are paused while the app is in the background."
 #: src/app/(public)/rallies/page.tsx:40
 #: src/app/(public)/sitemap/page.tsx:122
 #: src/components/landing/HomeProgress.tsx:107
-#: src/components/SiteHeader.tsx:288
+#: src/components/SiteHeader.tsx:290
 msgid "バッジ"
 msgstr "Badges"
 
@@ -3408,7 +3408,7 @@ msgstr "About {minutes} min by ferry"
 #: src/app/(public)/sitemap/page.tsx:128
 #: src/components/landing/HomeProgress.tsx:110
 #: src/components/SiteHeader.tsx:104
-#: src/components/SiteHeader.tsx:419
+#: src/components/SiteHeader.tsx:421
 msgid "ブックマーク"
 msgstr "Bookmarks"
 
@@ -3445,7 +3445,7 @@ msgstr "Footer"
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
 #: src/components/SiteFooter.tsx:32
-#: src/components/SiteHeader.tsx:472
+#: src/components/SiteHeader.tsx:474
 msgid "プライバシーポリシー"
 msgstr "Privacy policy"
 
@@ -3491,7 +3491,7 @@ msgstr "Preview (the video visitors see)"
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/BlogCard.tsx:43
 #: src/components/SiteHeader.tsx:106
-#: src/components/SiteHeader.tsx:424
+#: src/components/SiteHeader.tsx:426
 msgid "ブログ"
 msgstr "Blog"
 
@@ -3630,7 +3630,7 @@ msgstr "Base map"
 #: src/components/pages/PageViews.tsx:151
 #: src/components/pages/PageViews.tsx:191
 #: src/components/site-tabs.tsx:13
-#: src/components/SiteHeader.tsx:250
+#: src/components/SiteHeader.tsx:252
 #: src/components/TabBar.tsx:153
 msgid "ホーム"
 msgstr "Home"
@@ -3782,7 +3782,7 @@ msgstr "Add email"
 msgid "メインの写真"
 msgstr "Main photo"
 
-#: src/components/SiteHeader.tsx:336
+#: src/components/SiteHeader.tsx:338
 #: src/components/TabBar.tsx:175
 msgid "メインメニュー"
 msgstr "Main menu"
@@ -3800,7 +3800,7 @@ msgid "メイン見出し"
 msgstr "Main headline"
 
 #: src/components/admin/AdminNav.tsx:70
-#: src/components/SiteHeader.tsx:321
+#: src/components/SiteHeader.tsx:323
 #: src/components/TabBar.tsx:221
 #: src/components/TabBar.tsx:240
 msgid "メニュー"
@@ -3890,7 +3890,7 @@ msgstr "Comfortable"
 #: src/app/(public)/sitemap/page.tsx:136
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:20
-#: src/components/SiteHeader.tsx:469
+#: src/components/SiteHeader.tsx:471
 msgid "よくあるご質問"
 msgstr "FAQ"
 
@@ -3916,7 +3916,7 @@ msgstr "Tell us a bit about yourself (optional—you can update this anytime)."
 
 #: src/app/(public)/sitemap/page.tsx:140
 #: src/components/SiteFooter.tsx:35
-#: src/components/SiteHeader.tsx:473
+#: src/components/SiteHeader.tsx:475
 msgid "ライセンス情報"
 msgstr "Licenses"
 
@@ -4174,7 +4174,7 @@ msgstr "The report could not be loaded. The link has expired or has already been
 #: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
 #: src/components/settings/DeviceList.tsx:77
-#: src/components/SiteHeader.tsx:386
+#: src/components/SiteHeader.tsx:388
 msgid "ログアウト"
 msgstr "Log out"
 
@@ -4204,7 +4204,7 @@ msgstr "Log out"
 #: src/components/ProfileSettings.tsx:225
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
-#: src/components/SiteHeader.tsx:401
+#: src/components/SiteHeader.tsx:403
 msgid "ログイン"
 msgstr "Log in"
 
@@ -5456,7 +5456,7 @@ msgstr "Controls map style on public pages (Map screen and course pages). Admin 
 #: src/app/(public)/sitemap/page.tsx:138
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
-#: src/components/SiteHeader.tsx:471
+#: src/components/SiteHeader.tsx:473
 msgid "利用規約"
 msgstr "Terms of use"
 
@@ -6652,7 +6652,7 @@ msgstr "Expand"
 #: src/app/(public)/sitemap/page.tsx:97
 #: src/components/admin/one-map/OneMap.tsx:302
 #: src/components/admin/one-map/OneMap.tsx:394
-#: src/components/SiteHeader.tsx:429
+#: src/components/SiteHeader.tsx:431
 msgid "店舗・施設"
 msgstr "Shops & Facilities"
 
@@ -6803,7 +6803,7 @@ msgstr "No need to add a separate return waypoint. Visitors will see this spot a
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:283
 #: src/components/navigation/NavPrompts.tsx:147
-#: src/components/SiteHeader.tsx:239
+#: src/components/SiteHeader.tsx:241
 msgid "戻る"
 msgstr "Back"
 
@@ -7077,7 +7077,7 @@ msgstr "A Japanese name is required to create a new entry"
 #: src/components/navigation/NavFarCard.tsx:118
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
-#: src/components/SiteHeader.tsx:408
+#: src/components/SiteHeader.tsx:410
 msgid "新規登録"
 msgstr "Register"
 
@@ -8300,7 +8300,7 @@ msgstr "Bullet list"
 msgid "管理メニュー"
 msgstr "Admin menu"
 
-#: src/components/SiteHeader.tsx:376
+#: src/components/SiteHeader.tsx:378
 msgid "管理画面"
 msgstr "Admin area"
 
@@ -8923,7 +8923,7 @@ msgid "表示"
 msgstr "View"
 
 #: src/components/admin/AdminProfileMenu.tsx:157
-#: src/components/SiteHeader.tsx:434
+#: src/components/SiteHeader.tsx:436
 msgid "表示・設定"
 msgstr "Display & Settings"
 
@@ -8984,7 +8984,7 @@ msgstr "View controls"
 #: src/app/(public)/sitemap/page.tsx:131
 #: src/components/admin/AdminProfileMenu.tsx:151
 #: src/components/settings/WelcomeFlow.tsx:180
-#: src/components/SiteHeader.tsx:460
+#: src/components/SiteHeader.tsx:462
 msgid "表示設定"
 msgstr "Display settings"
 
@@ -9097,7 +9097,7 @@ msgstr "Unlink"
 #: src/components/admin/AdminProfileMenu.tsx:159
 #: src/components/LocaleSwitcher.tsx:20
 #: src/components/LocaleSwitcher.tsx:55
-#: src/components/SiteHeader.tsx:446
+#: src/components/SiteHeader.tsx:448
 msgid "言語"
 msgstr "Language"
 
@@ -9814,7 +9814,7 @@ msgstr "Friday"
 #: src/components/ProfileSettings.tsx:281
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
-#: src/components/SiteHeader.tsx:329
+#: src/components/SiteHeader.tsx:331
 #: src/components/StampOutbox.tsx:163
 #: src/components/StampProgressPopup.tsx:61
 #: src/components/TabBar.tsx:226
