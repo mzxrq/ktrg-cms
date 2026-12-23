@@ -2,6 +2,15 @@ import { useLingui } from "@lingui/react/macro";
 import { walkTime, type JourneyFacts as Facts } from "@/lib/rally-journey";
 import { Walker } from "./Walker";
 
+/** Minutes as words: 約1時間30分. */
+export function useAboutTime(): (minutes: number) => string {
+  const { t } = useLingui();
+  return (minutes) => {
+    const { hours: h, minutes: m } = walkTime(minutes);
+    return h > 0 && m > 0 ? t`約${h}時間${m}分` : h > 0 ? t`約${h}時間` : t`約${m}分`;
+  };
+}
+
 /**
  * What a visitor who has not started a rally wants to know first: how big the walk is (places, trail length, time), the
  * walker standing at the start of a dotted path, and an invitation. Shown in place of "0 / N, no stamps yet".
@@ -9,10 +18,8 @@ import { Walker } from "./Walker";
 export function JourneyFacts({ facts, compact = false }: { facts: Facts; compact?: boolean }) {
   const { t } = useLingui();
   const total = facts.places;
-  const time = facts.minutes === null ? null : walkTime(facts.minutes);
-  const h = time?.hours ?? 0;
-  const m = time?.minutes ?? 0;
-  const timeText = time === null ? null : h > 0 && m > 0 ? t`約${h}時間${m}分` : h > 0 ? t`約${h}時間` : t`約${m}分`;
+  const about = useAboutTime();
+  const timeText = facts.minutes === null ? null : about(facts.minutes);
   // Tiles wrap onto a second line rather than squeeze: English "31 places" or "111.6 km" does not fit a third of a phone.
   const tile = "min-w-[6.5rem] flex-1 rounded-xl bg-paper px-1 py-2 text-center";
   // Wraps at spaces (English "About 64 h 30 min" is wider than a phone tile); a number and its unit are held together

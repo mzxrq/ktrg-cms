@@ -10,11 +10,14 @@ export type TransitService = "google" | "yahoo";
 /** The link for one service, or null when the entry has no checked position. */
 export function transitLink(p: AccessPoint, service: TransitService): string | null {
   if (!p.checked || p.lat == null || p.lng == null) return null;
-  if (service === "google") return `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=transit`;
+  if (service === "google") return transitDirections("destination", { lat: p.lat, lng: p.lng });
   // shortcut: Yahoo! マップ opens the station on its map (the visitor taps its route button there); a direct route link is
   // added when its address format is confirmed on a phone (plan, slice T4).
   return `https://map.yahoo.co.jp/place?lat=${p.lat}&lon=${p.lng}&zoom=17`;
 }
+
+/** Google Maps' train and bus directions to a checked place, or away from it; the visitor's own place is never in the link. */
+export const transitDirections = (end: "origin" | "destination", at: LatLng) => `https://www.google.com/maps/dir/?api=1&${end}=${at.lat},${at.lng}&travelmode=transit`;
 
 /** The two ends of a course: its line's first and last point, or with no line its first and last stop. Null with fewer than two. */
 export function courseEnds(model: { line: readonly LinePoint[]; stops: readonly LatLng[] }): { start: LatLng; end: LatLng } | null {

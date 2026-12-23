@@ -44,7 +44,9 @@ const barButton =
 /** Where "back" goes when this visit has no earlier page of the site to return to (a link opened from outside). */
 const parentOf = (pathname: string) =>
   pathname.startsWith("/routes/")
-    ? "/routes"
+    ? pathname.endsWith("/access")
+      ? pathname.slice(0, -"/access".length)
+      : "/routes"
     : pathname.startsWith("/spots/")
       ? "/map"
       : "/";

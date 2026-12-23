@@ -127,6 +127,9 @@ export function walkMinutes(line: readonly LinePoint[], cum: readonly number[], 
   return { forth, back };
 }
 
+/** The climb inside a walked stretch's minutes, in metres. */
+export const climbOf = (minutes: number, walkedM: number) => Math.max(0, minutes - walkedM / WALK_M_PER_MIN) * CLIMB_M_PER_MIN;
+
 /** Minutes from one place on the line to another, in the direction walked. */
 export function minutesBetween(cum: readonly number[], minutes: WalkMinutes | undefined, fromM: number, toM: number): number {
   if (!minutes || cum.length < 2) return Math.abs(toM - fromM) / WALK_M_PER_MIN;

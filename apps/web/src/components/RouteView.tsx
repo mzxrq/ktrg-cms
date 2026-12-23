@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { buttonStyle } from "@/components/button";
 import { CheckOfficial } from "@/components/CheckOfficial";
 import { Trans } from "@lingui/react/macro";
 import { ElevationProfile } from "@/components/ElevationProfile";
@@ -91,6 +93,8 @@ export interface RouteViewProps {
   spotHref: (id: string) => string;
   /** The visitor's actions (RouteActions: navigation, offline map, bookmark). The admin's preview leaves it out. */
   actions?: ReactNode;
+  /** The course's 行き方 page. The admin's preview leaves it out. */
+  accessHref?: string;
   /** Trail notices for this route: right under the name and the numbers (safety first, but after the cover). */
   notices?: ReactNode;
   /** Show "スタンプ 3 / 14" over the walk: only for a visitor who has stamped somewhere (the admin's preview leaves it out). */
@@ -104,7 +108,7 @@ export interface RouteViewProps {
  * and the places (stamp places numbered, the others marked "no stamp") as a trail. The public page and the admin's live preview both render this, so what an
  * editor sees while typing is what visitors get. It reads no cookies and calls no server API.
  */
-export function RouteView({ route, locale, places, settings, placesFirst, labels, spotHref, actions, notices, showStampCount = false, back }: RouteViewProps) {
+export function RouteView({ route, locale, places, settings, placesFirst, labels, spotHref, actions, accessHref, notices, showStampCount = false, back }: RouteViewProps) {
   const description = pickText(locale, route.descriptionJa, route.descriptionEn);
   const stops = buildStops(route, locale, spotHref, labels);
   const draftPositions = route.spots.some((s) => s.position && !s.position.verified);
@@ -180,6 +184,12 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
               <p className="mt-2 text-lg text-muted">
                 <PlaceLine prefecture={route.prefecture} place={municipalityName(locale, route.municipalities)} locale={locale} />
               </p>
+            ) : null}
+            {/* Over the numbers: under them the stuck action bar covers it on a short phone. */}
+            {accessHref && journey ? (
+              <Link href={accessHref} className={buttonStyle("secondary", "md", "mt-5 flex w-full")}>
+                <Trans>アクセス（電車・バス）</Trans>
+              </Link>
             ) : null}
             <div className="mt-5">
               <RouteStats route={route} icons tips walkStyle={journey?.style ?? null} />

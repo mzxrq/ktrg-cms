@@ -11,14 +11,13 @@ import { PlaceLine } from "@/components/PlaceLine";
 import { RouteActions } from "@/components/RouteActions";
 import { RouteStats } from "@/components/RouteStats";
 import { TrailMapLoader } from "@/components/map/TrailMapLoader";
-import { mapRoutes } from "@/lib/map-routes";
+import { courseMapRoute } from "@/lib/course-map-route";
 import { municipalityName } from "@/lib/municipalities";
-import { getViewer } from "@/lib/viewer";
 import { ShareButtons } from "@/components/ShareButtons";
 import { RouteView } from "@/components/RouteView";
 import Link from "next/link";
 import { ChevronIcon } from "@/components/icons";
-import { getRoute, listPlaces, listPlacesForRoute, listRoutes, pickText, toMapPlace } from "@/lib/content";
+import { getRoute, listPlacesForRoute, pickText, toMapPlace } from "@/lib/content";
 import { initLingui } from "@/i18n/server";
 import { getMapSettings } from "@/lib/site-settings";
 import { getMyStamps } from "@/lib/my-stamps";
@@ -85,12 +84,7 @@ export default async function RouteDetailPage({ params }: Props) {
   // The places are looked up by the route's number, so they wait for the route.
   const placeRows = await listPlacesForRoute(route.order);
   const places = placeRows.map((p) => toMapPlace(i18n.locale, p));
-  // The one course as the map builds it, so ナビ開始 here is the map's own (NavigationStart).
-  const [summaries, directory, viewer] = await Promise.all([listRoutes(), listPlaces(), getViewer()]);
-  const summary = summaries.find((r) => r.id === route.id);
-  const mapRoute = summary
-    ? (await mapRoutes([summary], directory, viewer, i18n.locale, { stamped: i18n._(msg`スタンプ済み`), closed: i18n._(msg`閉鎖中`), start: i18n._(msg`スタート`), goal: i18n._(msg`ゴール`) }))[0]
-    : undefined;
+  const mapRoute = await courseMapRoute(route.id, i18n);
   const notices = allNotices.filter((n) => n.routeId === null || n.routeId === route.id);
 
   return (
@@ -110,6 +104,7 @@ export default async function RouteDetailPage({ params }: Props) {
         placesFirst={prefs.placesOnMap}
         labels={{ stamped: i18n._(msg`スタンプ済み`), closed: i18n._(msg`閉鎖中`), start: i18n._(msg`スタート`), goal: i18n._(msg`ゴール`) }}
         spotHref={(id) => `/spots/${id}`}
+        accessHref={`/routes/${route.id}/access`}
         actions={mapRoute ? <RouteActions route={mapRoute} settings={settings} /> : null}
         showStampCount={mine.ids.size > 0}
         notices={
