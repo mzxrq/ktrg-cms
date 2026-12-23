@@ -10,8 +10,8 @@ import { offersNoStamp } from "@/lib/spot-status";
 import { TickIcon } from "@/components/icons";
 
 /**
- * 「ほかの場所へ向かう」: pick any stop still to stamp as the target instead of the nearest one (to skip one on purpose, or to
- * head for the one you want). A stop you stamp hands the choice back to the nearest; 「近い順にもどす」 does it by hand.
+ * 「ほかの場所へ向かう」: pick any stop still to stamp as the target instead of the next one in course order (to skip one on purpose, or to
+ * head for the one you want). A stop you stamp hands the choice back to the course order; 「コースの順番に戻す」 does it by hand.
  */
 export function NavTargetPicker() {
   const { t, i18n } = useLingui();
@@ -83,7 +83,7 @@ export function NavTargetPicker() {
         <div data-nav-footer className="flex shrink-0 flex-col gap-2 border-t border-line px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-4 md:pb-5">
           {snap.forcedId ? (
             <button type="button" onClick={() => pick(null)} className={buttonStyle("primary", "lg", "flex w-full")}>
-              {t`近い順に戻す`}
+              {t`コースの順番に戻す`}
             </button>
           ) : null}
           <button type="button" onClick={() => dialog.current?.close()} className={buttonStyle("secondary", "lg", "flex w-full")}>

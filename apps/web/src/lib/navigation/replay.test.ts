@@ -56,19 +56,48 @@ describe("replayed walks", () => {
     expect(r.frames.map((f) => f.snapshot.passedId).find(Boolean)).toBe("a");
   });
 
-  // Today (W3): walking away from the target on the line only makes the distance grow; nothing is said. N3-3 adds a cue.
-  test("today: walking the wrong way along the line gives no cue", async () => {
+  test("walking the wrong way along the line is said once, and the target stays", async () => {
     const r = await replay(straightModel, walkAlong(straight, { speedMps: -1.2, fromM: 1000 }), { stamped: ["a"] });
     const first = r.frames.slice(0, 40);
     expect(first.every((f) => f.snapshot.state.targetId === "b")).toBe(true);
     expect(first.at(-1)!.snapshot.state.distanceM!).toBeGreaterThan(first[0]!.snapshot.state.distanceM! + 200);
-    expect(first.filter((f) => f.cue).length).toBe(0);
+    expect(first.flatMap((f) => (f.cue ? [f.cue.kind] : []))).toEqual(["wrongWay"]);
+    expect(first.at(-1)!.snapshot.state.wrongWay).toBe(true);
   });
 
-  // Today (W2): every bend of a single path is spoken as a turn. N3-3 brings this down to one switchback cue.
-  test("today: 600 m of switchbacks with no choice anywhere is spoken as dozens of turns", async () => {
+  test("600 m of switchbacks with no choice anywhere is said once", async () => {
     const r = await replay(zigzagModel, walkAlong(zigzag));
-    expect(cues(r, "soon") + cues(r, "now")).toBe(61);
+    expect(r.frames.flatMap((f) => (f.cue && f.cue.kind !== "arrived" ? [f.cue] : []))).toMatchObject([{ kind: "soon", turn: "winding" }]);
+  });
+
+  // Out 800 m to a shrine and back the same way to a fork, then on: two stops are passed on the way out, before their turn.
+  const spur = [...Array.from({ length: 17 }, (_, i) => pt(i * 50)), ...Array.from({ length: 12 }, (_, i) => pt(750 - i * 50)), ...Array.from({ length: 12 }, (_, i) => pt(200, (i + 1) * 50))];
+  const spurModel = modelOf(spur, [spot("start", pt(0), 1), spot("shrine", pt(800), 2), spot("house", pt(400), 3), spot("end", pt(200, 600), 4)]);
+
+  test("up to a shrine and back the same way: no wrong way, no turning back, whatever the GPS does", async () => {
+    for (const noiseM of [0, 10, 25]) {
+      const r = await replay(spurModel, walkAlong(spur, { noiseM, accuracyM: 5 + noiseM, seed: 5 }), { stampOnArrival: true });
+      expect(r.stamped).toEqual(["start", "house", "shrine", "end"]); // the house is stamped in passing; the shrine stays the goal
+      expect(cues(r, "wrongWay")).toBe(0);
+    }
+  });
+
+  test("without a stamp, a skip or a choice, the goal never changes on its own", async () => {
+    const r = await replay(straightModel, walkAlong(straight, { noiseM: 35, accuracyM: 40, seed: 3, toM: 1000 }), { stamped: ["a"] });
+    expect(new Set(r.frames.map((f) => f.snapshot.state.targetId))).toEqual(new Set(["b"]));
+  });
+
+  test("a loop begins at its first stop, not at the end that lies in the same place", async () => {
+    const loop = [pt(0), pt(500), pt(500, 500), pt(0, 500), pt(0, 1)];
+    const m = modelOf(loop, [spot("station", pt(0), 1), spot("east", pt(500, 200), 2), spot("north", pt(100, 500), 3)]);
+    const r = await replay(m, walkAlong(loop), { stampOnArrival: true });
+    expect(r.stamped).toEqual(["station", "east", "north"]);
+  });
+
+  test("starting from the goal, the course is followed backwards", async () => {
+    const r = await replay(straightModel, walkAlong(straight, { speedMps: -1.2, fromM: 1900 }), { stampOnArrival: true });
+    expect(r.stamped).toEqual(["c", "b", "a"]);
+    expect(cues(r, "wrongWay")).toBe(0);
   });
 
   test("far from the course it says so (train or bus), and near it guides on foot again", async () => {

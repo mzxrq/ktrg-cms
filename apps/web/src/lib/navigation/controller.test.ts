@@ -243,7 +243,7 @@ describe("a navigation session", () => {
 });
 
 describe("choosing a stop", () => {
-  test("setTarget heads for that stop at once, stamping it hands the choice back to the nearest, and null clears it", async () => {
+  test("setTarget heads for that stop at once, stamping it hands the choice back to the course order, and null clears it", async () => {
     const s = setup();
     await s.c.start();
     s.walk(135.003);
@@ -258,6 +258,18 @@ describe("choosing a stop", () => {
     s.c.setTarget("b");
     s.c.setTarget(null);
     expect(s.c.snapshot).toMatchObject({ forcedId: null, state: { targetId: "a" } });
+  });
+});
+
+describe("walking the other way on purpose", () => {
+  test("one choice follows the course in that direction, and it stays so after a stamp", async () => {
+    const s = setup();
+    await s.c.start();
+    for (const lng of [135.0075, 135.007, 135.0066, 135.0045]) s.walk(lng); // toward c would be east
+    s.c.setTarget(null);
+    expect(s.c.snapshot.state).toMatchObject({ targetId: "c", wrongWay: true, otherWay: true });
+    s.c.walkThisWay();
+    expect(s.c.snapshot.state).toMatchObject({ targetId: "a", wrongWay: false, dir: -1 });
   });
 });
 

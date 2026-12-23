@@ -51,6 +51,8 @@ interface NavigationApi {
   /** A stop was walked past: leave it behind, or go back to it. */
   skipPassed(): void;
   returnToPassed(): void;
+  /** Walking the other way on purpose: follow the course in that direction. */
+  walkThisWay(): void;
   /** Voice guidance starts on for this visitor unless they have chosen (see speaksByDefault). */
   voiceByDefault: boolean;
   /** Far from the course, the visitor chose a walking route after all (anyone; a guest is offered signing up first). */
@@ -73,7 +75,7 @@ interface NavigationApi {
   setSheetUp(up: boolean): void;
 }
 
-const NavigationContext = createContext<NavigationApi>({ session: null, start: () => {}, stop: () => {}, markStamped: () => {}, setTarget: () => {}, skipPassed: () => {}, returnToPassed: () => {}, voiceByDefault: false, chooseWalk: () => {}, signedIn: false, awake: true, setAwake: () => {}, toastPx: 0, setToastPx: () => {}, bannerPx: 0, setBannerPx: () => {}, sheetUp: false, setSheetUp: () => {} });
+const NavigationContext = createContext<NavigationApi>({ session: null, start: () => {}, stop: () => {}, markStamped: () => {}, setTarget: () => {}, skipPassed: () => {}, returnToPassed: () => {}, walkThisWay: () => {}, voiceByDefault: false, chooseWalk: () => {}, signedIn: false, awake: true, setAwake: () => {}, toastPx: 0, setToastPx: () => {}, bannerPx: 0, setBannerPx: () => {}, sheetUp: false, setSheetUp: () => {} });
 
 /**
  * A GPS that walks the course by itself (N3-1): `?navsim=1` (with `speed`, `noise`, `from`, `accuracy`) on the first page
@@ -149,6 +151,8 @@ export function NavigationProvider({ children, signedIn, voiceByDefault = false 
   const skipPassed = useCallback(() => controller.current?.skipPassed(), []);
   const returnToPassed = useCallback(() => controller.current?.returnToPassed(), []);
 
+  const walkThisWay = useCallback(() => controller.current?.walkThisWay(), []);
+
   const running = session !== null;
 
   // The screen stays on while a navigation runs (2026-11-16, user: wake lock on by default, with an on/off switch: it uses
@@ -201,7 +205,7 @@ export function NavigationProvider({ children, signedIn, voiceByDefault = false 
   // Leaving the site (or a full reload) ends the session; nothing is kept.
   useEffect(() => () => controller.current?.stop(), []);
 
-  const api = useMemo(() => ({ session, start, stop, markStamped, setTarget, skipPassed, returnToPassed, voiceByDefault, chooseWalk, signedIn, awake, setAwake, toastPx, setToastPx, bannerPx, setBannerPx, sheetUp, setSheetUp }), [session, start, stop, markStamped, setTarget, skipPassed, returnToPassed, voiceByDefault, chooseWalk, signedIn, awake, setAwake, toastPx, bannerPx, sheetUp]);
+  const api = useMemo(() => ({ session, start, stop, markStamped, setTarget, skipPassed, returnToPassed, walkThisWay, voiceByDefault, chooseWalk, signedIn, awake, setAwake, toastPx, setToastPx, bannerPx, setBannerPx, sheetUp, setSheetUp }), [session, start, stop, markStamped, setTarget, skipPassed, returnToPassed, walkThisWay, voiceByDefault, chooseWalk, signedIn, awake, setAwake, toastPx, bannerPx, sheetUp]);
   return <NavigationContext.Provider value={api}>{children}</NavigationContext.Provider>;
 }
 

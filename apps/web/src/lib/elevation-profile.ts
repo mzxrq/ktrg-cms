@@ -11,6 +11,8 @@ export interface RideSpan {
   from: LatLng;
   to: LatLng;
   mode: "ferry" | "bus" | "train" | "other";
+  /** How long it takes, as the editor typed it. */
+  minutes?: number;
 }
 
 /** Recorded elevation is only good to a few metres, so it is averaged over this distance before use. */
@@ -140,14 +142,14 @@ function nearestPoint(line: readonly LatLng[], p: LatLng, start: number): number
 }
 
 /** Where each ride lies on the line, as point indices (rides taken in order along the line; one that does not fit is dropped). */
-function rideIndexes(line: readonly LatLng[], rides: readonly RideSpan[]): { i0: number; i1: number; mode: RideSpan["mode"] }[] {
-  const out: { i0: number; i1: number; mode: RideSpan["mode"] }[] = [];
+export function rideIndexes(line: readonly LatLng[], rides: readonly RideSpan[]): { i0: number; i1: number; mode: RideSpan["mode"]; minutes?: number }[] {
+  const out: { i0: number; i1: number; mode: RideSpan["mode"]; minutes?: number }[] = [];
   let from = 0;
   for (const r of rides) {
     const i0 = nearestPoint(line, r.from, from);
     const i1 = nearestPoint(line, r.to, i0);
     if (i1 <= i0) continue;
-    out.push({ i0, i1, mode: r.mode });
+    out.push({ i0, i1, mode: r.mode, minutes: r.minutes });
     from = i1;
   }
   return out;

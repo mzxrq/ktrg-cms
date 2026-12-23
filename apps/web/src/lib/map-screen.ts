@@ -98,6 +98,8 @@ export interface MapScreenStop {
 /** A route's navigation point (a toilet, a turn, a viewpoint ...) shown on the map once the course is open and zoomed in. */
 export interface MapScreenPoint {
   id: string;
+  /** A waypoint that guides the way (分岐, 危険): navigation announces it. */
+  guide?: "turn" | "danger";
   /** The place picture group it is drawn with (see lib/places.ts). */
   category: PlaceCategory;
   /** The picture chosen for a directory place; null or left out draws its category's. */

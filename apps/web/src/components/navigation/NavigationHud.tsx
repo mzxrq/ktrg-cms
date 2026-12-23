@@ -12,6 +12,7 @@ import { Medal } from "@/components/Medal";
 import { LoadingOverlay } from "@/components/LoadingOverlay";
 import { StampHere } from "@/components/StampHere";
 import { compassPoint, OFF_ROUTE_LOCKED_M, offRouteCardShown, type CompassPoint, type TurnKind } from "@/lib/navigation/geometry";
+import type { Ahead } from "@/lib/navigation/guide";
 import { modelFromMapRoute } from "@/lib/navigation/input";
 import { canNavigate, type MapScreenRoute } from "@/lib/map-screen";
 import { courseProgress } from "@/lib/navigation/progress";
@@ -64,6 +65,9 @@ function TurnSign({ kind }: { kind: TurnKind | null }) {
     </svg>
   );
 }
+
+/** The marks that have a side to turn to; the others get the straight sign and their words. */
+const isTurn = (kind: Ahead["kind"]): kind is TurnKind => kind !== "junction" && kind !== "winding" && kind !== "danger";
 
 /** For useSyncExternalStore: a fact that never changes during the visit. */
 const noChange = () => () => {};
@@ -136,14 +140,14 @@ export function NavigationStart({ route, more, compact, onStarted }: { route: Ma
         {starting ? t`ナビを準備中…` : session ? t`このコースのナビに切り替え` : t`ナビを開始`}
       </button>
       {more}
-      <p className="text-base leading-snug">{t`現在地から最寄りのスタンプスポットまで案内します。`}</p>
+      <p className="text-base leading-snug">{t`コースの順番に、次のスタンプスポットまで案内します。途中からでも始められます。`}</p>
     </section>
   );
 }
 
 export function NavigationToast() {
   const { t, i18n } = useLingui();
-  const { session, stop, markStamped, skipPassed, returnToPassed, voiceByDefault, setToastPx, setBannerPx, sheetUp, awake, setAwake } = useNavigation();
+  const { session, stop, markStamped, skipPassed, returnToPassed, walkThisWay, voiceByDefault, setToastPx, setBannerPx, sheetUp, awake, setAwake } = useNavigation();
   // Only offered where the browser can keep the screen on (not on the server: the switch appears after hydration).
   const canStayAwake = useSyncExternalStore(noChange, () => "wakeLock" in navigator, () => false);
   const pathname = usePathname();
@@ -215,7 +219,7 @@ export function NavigationToast() {
   const finding = snap.lastFixAtMs === null && !snap.problem && !snap.paused ? <LoadingOverlay label={t`現在地を取得中…`} onCancel={stop} /> : null;
   const st = snap.state;
   const target = st.targetId ? session.stops[st.targetId] : undefined;
-  const turnWords: Record<TurnKind, string> = {
+  const turnWords: Record<Ahead["kind"], string> = {
     "slight-left": t`やや左`,
     left: t`左折`,
     "sharp-left": t`大きく左`,
@@ -223,6 +227,9 @@ export function NavigationToast() {
     right: t`右折`,
     "sharp-right": t`大きく右`,
     "u-turn": t`Uターン`,
+    junction: t`分かれ道`,
+    winding: t`曲がり道`,
+    danger: t`注意`,
   };
   // Which way, relative to where the visitor walks (no line to follow).
   const steerWords: Record<TurnKind | "straight", string> = {
@@ -325,12 +332,12 @@ export function NavigationToast() {
     const steerWord = steer ? steerWords[steer] : "";
     // Words a walker can use: left, right, along the path. A compass word only when nothing better is known.
     const onWay = st.mode === "line" || st.mode === "path";
-    const line1 = turn ? turnText : steer ? t`${steerWord} ${distText}` : onWay ? t`道なりに ${distText}` : direction ? t`${direction} ${distText}` : distText;
+    const line1 = st.wrongWay ? t`引き返す` : turn ? turnText : steer ? t`${steerWord} ${distText}` : onWay ? t`道なりに ${distText}` : direction ? t`${direction} ${distText}` : distText;
     const mode = st.mode === "line" ? null : st.mode === "path" ? t`コース外・迂回ルート` : t`コース外・直線案内`;
-    const line2 = turn ? distText : mode;
+    const line2 = st.wrongWay ? t`反対の方向です` : turn ? distText : mode;
     main = (
       <div className="flex min-w-0 items-center gap-3">
-        <TurnSign kind={turn?.kind ?? (steer && steer !== "straight" ? steer : null)} />
+        <TurnSign kind={st.wrongWay ? "u-turn" : turn && isTurn(turn.kind) ? turn.kind : steer && steer !== "straight" ? steer : null} />
         <div className="min-w-0">
           <p className="truncate text-xl font-bold leading-tight tabular-nums">{line1}</p>
           {/* The distance comes first and nothing is cut: a long place name may take a second line. */}
@@ -339,6 +346,7 @@ export function NavigationToast() {
             {line2 ? <span className="whitespace-nowrap tabular-nums">{line2} · </span> : null}
             <span lang={target.nameLang}>{target.name}</span>
           </p>
+          {turn?.name ? <p className="text-base font-bold leading-snug">{turn.name}</p> : null}
         </div>
       </div>
     );
@@ -375,6 +383,13 @@ export function NavigationToast() {
   const profile = st.mode === "line" && st.alongM !== null && targetAlongM !== null ? legProfile(session.model.line, session.model.cum, st.alongM, targetAlongM) : null;
 
   const canStamp = Boolean(st.inRadius && st.targetId && target);
+  // Walking the other way on purpose is fine: one tap and the course is followed in that direction.
+  const otherWay = st.wrongWay && st.otherWay ? (
+    <button type="button" onClick={walkThisWay} className={buttonStyle("secondary", "md", "flex w-full")}>
+      {t`この向きで歩く`}
+    </button>
+  ) : null;
+
   const stampButton = (aside?: ReactNode) =>
     st.targetId && target && canStamp ? (
       <StampHere
@@ -468,6 +483,7 @@ export function NavigationToast() {
           {offRouteCard}
           {far ? null : (arrivalStrip ?? progressLine)}
           {far || arrived || !profile ? null : <NavElevation profile={profile} />}
+          {far ? null : otherWay}
           {far ? null : stampButton()}
           <div className={far ? "" : "grid grid-cols-2 gap-2"}>
             {far ? null : <NavTargetPicker />}
@@ -504,6 +520,7 @@ export function NavigationToast() {
         </div>
       </div>
       {offRouteBlock}
+      {otherWay}
       {note ? <p className="text-base leading-snug">{note}</p> : null}
       {arrivalStrip}
       {stampButton()}

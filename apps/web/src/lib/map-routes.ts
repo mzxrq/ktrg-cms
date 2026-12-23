@@ -70,7 +70,7 @@ export async function mapRoutes(routes: RouteSummary[], places: PlaceItem[], vie
             points = detail.points.filter((p) => isGuidanceOnly(p.kind)).flatMap((p): MapScreenPoint[] => {
               const pointName = pickText(locale, p.nameJa, p.nameEn);
               return p.position && pointName
-                ? [{ id: p.id, category: categoryOfKind(p.kind), name: pointName.text, nameLang: pointName.lang, position: { lat: p.position.lat, lng: p.position.lng } }]
+                ? [{ id: p.id, ...(p.kind === "turn" || p.kind === "danger" ? { guide: p.kind } : {}), category: categoryOfKind(p.kind), name: pointName.text, nameLang: pointName.lang, position: { lat: p.position.lat, lng: p.position.lng } }]
                 : [];
             });
             photo = detail.photoUrl ? { src: detail.photoUrl, alt: name?.text ?? detail.nameJa, credit: detail.photoCredit ?? null, focus: detail.photoFocus ?? null } : null;
