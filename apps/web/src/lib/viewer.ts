@@ -3,7 +3,7 @@
 // the server forwards it to GET /me (it is never readable from the browser's JavaScript).
 
 import { cache } from "react";
-import { ageRanges, foundVias, genders, origins, type AgeRange, type FoundVia, type Gender, type Origin } from "./auth-flow";
+import { ageRanges, foundVias, genderChoices, origins, type AgeRange, type FoundVia, type Gender, type Origin } from "./auth-flow";
 import { accountPrefs, type Prefs } from "./prefs";
 import { readJson } from "@/lib/read-json";
 
@@ -71,7 +71,7 @@ export function viewerFromMe(status: number, body: unknown): Viewer {
     origin: origins.find((o) => o === me.origin) ?? null,
     originPlace: typeof me.originPlace === "string" ? me.originPlace : null,
     ageRange: ageRanges.find((a) => a === me.ageRange) ?? null,
-    gender: genders.find((g) => g === me.gender) ?? null,
+    gender: genderChoices.find((g) => g === me.gender) ?? null,
     email: typeof me.email === "string" && me.email ? me.email : null,
     foundVia: foundVias.find((f) => f === me.foundVia) ?? null,
     preferences: accountPrefs(me.preferences),

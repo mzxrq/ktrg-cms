@@ -4,7 +4,7 @@ import { useLingui } from "@lingui/react/macro";
 import {
   ageRanges,
   foundVias,
-  genders,
+  genderChoices,
   type AgeRange,
   type FoundVia,
   type Gender,
@@ -108,8 +108,7 @@ export function AgeRangePicker({
 }
 
 /**
- * "Your gender": "答えたくない" is a real choice, so nobody has to say. Tapping the chosen tile again
- * clears it (which means "not answered yet").
+ * "Your gender": optional, so nobody has to say. Tapping the chosen tile again clears it.
  */
 export function GenderPicker({
   value,
@@ -125,7 +124,7 @@ export function GenderPicker({
       <legend className="text-lg font-bold">{t`性別`}</legend>
       <Tiles
         name="gender"
-        keys={genders}
+        keys={genderChoices}
         names={names}
         value={value}
         onChange={onChange}

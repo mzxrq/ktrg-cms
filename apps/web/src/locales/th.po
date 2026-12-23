@@ -856,7 +856,7 @@ msgstr "มุมมอง 3 มิติ"
 msgid "3つ目"
 msgstr ""
 
-#: src/components/ProfileSettings.tsx:295
+#: src/components/ProfileSettings.tsx:300
 msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 msgstr "คุณสามารถเข้าสู่ระบบมายกเลิกได้ภายใน 3 วัน หากพ้น 3 วันไปแล้วจะไม่สามารถกู้คืนได้"
 
@@ -1006,7 +1006,7 @@ msgid "https:// で始まるURLを入力してください。空にすると動�
 msgstr ""
 
 #. placeholder {0}: formatPublicId(publicId)
-#: src/components/ProfileCard.tsx:56
+#: src/components/ProfileCard.tsx:52
 msgid "ID: {0}"
 msgstr "ID: {0}"
 
@@ -1018,7 +1018,7 @@ msgstr ""
 msgid "PC表示用の写真"
 msgstr ""
 
-#: src/components/auth/AboutYou.tsx:141
+#: src/components/auth/AboutYou.tsx:140
 msgid "QRコード・看板"
 msgstr "คิวอาร์โค้ด / ป้ายประชาสัมพันธ์"
 
@@ -1034,7 +1034,7 @@ msgstr "แตะปุ่มแชร์ที่ด้านล่าง (ห�
 msgid "Shiftキーを押しながらクリックすると、上の階層のページに移動します。"
 msgstr "กด Shift ค้างไว้แล้วคลิกเพื่อไปยังหน้าหลักของหัวข้อนี้"
 
-#: src/components/auth/AboutYou.tsx:143
+#: src/components/auth/AboutYou.tsx:142
 msgid "SNS"
 msgstr "โซเชียลมีเดีย"
 
@@ -1085,10 +1085,6 @@ msgstr ""
 msgid "アカウント"
 msgstr "บัญชี"
 
-#: src/components/ProfileSettings.tsx:240
-msgid "アカウントおよび獲得したスタンプなどの記録をすべて削除します。申請から3日以内であれば取り消せます。"
-msgstr "ลบบัญชีและข้อมูลทั้งหมด รวมถึงแสตมป์ที่สะสมไว้ คุณสามารถยกเลิกได้ภายใน 3 วันนับจากวันที่ส่งคำขอ"
-
 #: src/components/GuestClaim.tsx:75
 msgid "アカウントのスタンプのみ残す"
 msgstr "เก็บเฉพาะแสตมป์ในบัญชี"
@@ -1098,7 +1094,6 @@ msgid "アカウントの制限・削除"
 msgstr ""
 
 #: src/components/admin/UserActions.tsx:97
-#: src/components/ProfileSettings.tsx:238
 msgid "アカウントの削除"
 msgstr ""
 
@@ -1114,11 +1109,11 @@ msgstr ""
 msgid "アカウントを作成できます。"
 msgstr "สร้างบัญชีผู้ใช้ใหม่"
 
-#: src/components/ProfileSettings.tsx:292
+#: src/components/ProfileSettings.tsx:297
 msgid "アカウントを削除しますか？"
 msgstr "ต้องการลบบัญชีของคุณหรือไม่?"
 
-#: src/components/ProfileSettings.tsx:242
+#: src/components/ProfileSettings.tsx:247
 msgid "アカウントを削除する"
 msgstr "ลบบัญชี"
 
@@ -1363,13 +1358,13 @@ msgstr "บันทึกเพื่อใช้ออฟไลน์ ({percen
 msgid "お住まい"
 msgstr "ถิ่นที่อยู่"
 
-#: src/components/ProfileCard.tsx:46
+#: src/components/ProfileCard.tsx:43
 msgid "お住まいは未設定です"
 msgstr "ยังไม่ได้ระบุพื้นที่"
 
 #: src/components/auth/RegisterFlow.tsx:73
 #: src/components/ProfileSettings.tsx:151
-#: src/components/ProfileSettings.tsx:266
+#: src/components/ProfileSettings.tsx:270
 #: src/components/settings/WelcomeFlow.tsx:154
 msgid "お名前"
 msgstr "ชื่อของคุณ"
@@ -1382,7 +1377,7 @@ msgstr "ดูและแก้ไขชื่อที่แสดงรวม
 msgid "お名前などを入力後、認証コードをメールでお送りします。"
 msgstr "หลังจากกรอกชื่อและข้อมูลเบื้องต้นแล้ว เราจะส่งรหัสยืนยันให้ทางอีเมล"
 
-#: src/components/ProfileCard.tsx:45
+#: src/components/ProfileCard.tsx:42
 msgid "お名前は未設定です"
 msgstr "ยังไม่ได้ตั้งชื่อ"
 
@@ -1496,7 +1491,7 @@ msgid "カフェ・喫茶"
 msgstr "คาเฟ่ / ร้านกาแฟ"
 
 #: src/components/OfflinePack.tsx:105
-#: src/components/ProfileSettings.tsx:301
+#: src/components/ProfileSettings.tsx:306
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:268
 msgid "キャンセル"
@@ -1906,7 +1901,7 @@ msgstr "ส่งเข้าบัญชีนี้"
 msgid "このアプリについて"
 msgstr "เกี่ยวกับแอปนี้"
 
-#: src/components/auth/AboutYou.tsx:162
+#: src/components/auth/AboutYou.tsx:161
 msgid "このアプリを知ったきっかけ"
 msgstr "คุณรู้จักแอปนี้ได้อย่างไร?"
 
@@ -2417,6 +2412,10 @@ msgstr "บันทึกหรือแชร์ใบรับรอง"
 #: src/components/PrivacyNote.tsx:13
 msgid "ご入力いただいた情報は、利用状況の把握のみに使用し、個人を特定できない形で集計します。詳しくは<0>プライバシーポリシー</0>をご覧ください。（回答は任意です）"
 msgstr "ข้อมูลที่คุณระบุจะใช้เพื่อทำความเข้าใจภาพรวมการใช้งานแอปเท่านั้น และจะถูกรวบรวมโดยไม่ระบุตัวตน ดูรายละเอียดได้ที่<0>นโยบายความเป็นส่วนตัว</0> (ไม่จำเป็นต้องตอบทุกข้อ)"
+
+#: src/components/ProfileSettings.tsx:155
+msgid "ご利用のきっかけ"
+msgstr "คุณรู้จักเราได้อย่างไร"
 
 #: src/components/auth/ReauthDialog.tsx:64
 msgid "ご本人確認"
@@ -2967,7 +2966,7 @@ msgstr ""
 #: src/components/admin/map-editor/MapEditor.tsx:899
 #: src/components/admin/MonthlyReport.tsx:341
 #: src/components/auth/AboutYou.tsx:34
-#: src/components/auth/AboutYou.tsx:146
+#: src/components/auth/AboutYou.tsx:145
 #: src/components/ElevationChart.tsx:44
 #: src/components/map/PlacesPanel.tsx:31
 #: src/components/map/PlacesPanel.tsx:49
@@ -3065,6 +3064,10 @@ msgstr ""
 #: src/components/admin/WaypointTypeFields.tsx:85
 msgid "チェックを入れると、自動ルート生成の対象から外れます。代わりに、直前の経由地からこの地点までの寄り道ルート（青い点線）を地図上で描画できます。分岐点となる経由地の直後に配置してください。"
 msgstr ""
+
+#: src/components/ProfileSettings.tsx:242
+msgid "データとアカウント"
+msgstr "ข้อมูลและบัญชี"
 
 #: src/components/StatusChecks.tsx:74
 msgid "データベース（スタンプ・ログイン・各種データ）"
@@ -3558,13 +3561,12 @@ msgstr "ดูบทความบล็อกทั้งหมด"
 msgid "ブログ一覧"
 msgstr "บล็อกทั้งหมด"
 
-#: src/app/(public)/profile/page.tsx:15
-#: src/app/(public)/profile/page.tsx:26
+#: src/app/(public)/profile/page.tsx:16
+#: src/app/(public)/profile/page.tsx:32
 #: src/app/(public)/settings/devices/page.tsx:23
 #: src/app/(public)/settings/passkeys/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:127
-#: src/components/ProfileCard.tsx:42
-#: src/components/ProfileSettings.tsx:194
+#: src/components/ProfileCard.tsx:39
 msgid "プロフィール"
 msgstr "โปรไฟล์"
 
@@ -3669,6 +3671,7 @@ msgstr ""
 #: src/app/(public)/login/page.tsx:30
 #: src/app/(public)/notices/page.tsx:23
 #: src/app/(public)/places/page.tsx:33
+#: src/app/(public)/profile/page.tsx:28
 #: src/app/(public)/register/page.tsx:28
 #: src/app/(public)/settings/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:67
@@ -4255,7 +4258,7 @@ msgstr "ออกจากระบบ"
 #: src/components/blog/CommentSection.tsx:127
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:162
-#: src/components/ProfileSettings.tsx:225
+#: src/components/ProfileSettings.tsx:224
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
 #: src/components/SiteHeader.tsx:404
@@ -4288,7 +4291,7 @@ msgstr ""
 
 #: src/app/(public)/settings/devices/page.tsx:12
 #: src/app/(public)/settings/devices/page.tsx:26
-#: src/components/ProfileSettings.tsx:231
+#: src/components/ProfileSettings.tsx:234
 msgid "ログイン中の端末"
 msgstr "อุปกรณ์ที่เข้าสู่ระบบอยู่"
 
@@ -4299,7 +4302,7 @@ msgstr "พบแสตมป์ที่เก็บไว้ก่อนเข
 #: src/app/(public)/settings/passkeys/page.tsx:12
 #: src/app/(public)/settings/passkeys/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:132
-#: src/components/ProfileSettings.tsx:227
+#: src/components/ProfileSettings.tsx:228
 msgid "ログイン方法"
 msgstr "วิธีเข้าสู่ระบบ"
 
@@ -4746,7 +4749,7 @@ msgstr "ตัวอย่างเช่น เส้นทางที่ใ�
 #: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:208
 #: src/components/admin/FuriganaWords.tsx:151
-#: src/components/ProfileSettings.tsx:271
+#: src/components/ProfileSettings.tsx:275
 msgid "保存"
 msgstr ""
 
@@ -5640,11 +5643,11 @@ msgstr ""
 msgid "削除を取り消す"
 msgstr "ยกเลิกการลบบัญชี"
 
-#: src/components/ProfileSettings.tsx:298
+#: src/components/ProfileSettings.tsx:303
 msgid "削除を申請"
 msgstr "ส่งคำขอลบบัญชี"
 
-#: src/components/ProfileSettings.tsx:294
+#: src/components/ProfileSettings.tsx:299
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr "เมื่อส่งคำขอลบ บัญชีและข้อมูลทั้งหมดรวมถึงแสตมป์ที่สะสมไว้จะถูกลบอย่างถาวรในอีก 3 วัน"
 
@@ -5862,7 +5865,7 @@ msgstr ""
 msgid "厳しい岩場や藪こぎが続く。道を自分で見つける技術と、高い判断力が必要。"
 msgstr ""
 
-#: src/components/auth/AboutYou.tsx:145
+#: src/components/auth/AboutYou.tsx:144
 msgid "友人・知人"
 msgstr "เพื่อนหรือคนรู้จัก"
 
@@ -6847,7 +6850,7 @@ msgid "急な登り下りや、道がわかりにくい所がある。はしご�
 msgstr ""
 
 #: src/components/admin/MonthlyReport.tsx:502
-#: src/components/auth/AboutYou.tsx:125
+#: src/components/auth/AboutYou.tsx:124
 #: src/components/ProfileSettings.tsx:154
 msgid "性別"
 msgstr ""
@@ -7510,7 +7513,7 @@ msgstr ""
 #: src/components/admin/DuplicateFinder.tsx:53
 #: src/components/admin/FuriganaWords.tsx:122
 #: src/components/admin/map-editor/MapEditor.tsx:1062
-#: src/components/auth/AboutYou.tsx:144
+#: src/components/auth/AboutYou.tsx:143
 msgid "検索"
 msgstr ""
 
@@ -8241,6 +8244,10 @@ msgstr ""
 msgid "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 msgstr ""
 
+#: src/components/ProfileSettings.tsx:194
+msgid "登録情報"
+msgstr "ข้อมูลของคุณ"
+
 #: src/components/auth/RegisterFlow.tsx:192
 #: src/components/landing/Landing.tsx:160
 msgid "登録済みの方は"
@@ -8298,10 +8305,6 @@ msgstr "ตรงไป"
 #: src/components/admin/WaypointTypeFields.tsx:108
 msgid "省略可"
 msgstr ""
-
-#: src/components/ProfileSettings.tsx:155
-msgid "知ったきっかけ"
-msgstr "รู้จักแอปนี้จากที่ใด"
 
 #: src/components/admin/CourseMapEditor.tsx:152
 msgid "破棄"
@@ -8432,7 +8435,7 @@ msgstr "หน้าผู้ดูแลระบบ"
 msgid "管理画面は権限のあるスタッフのみ利用できます。権限が必要な場合は管理者へご連絡ください。"
 msgstr ""
 
-#: src/app/(public)/profile/page.tsx:34
+#: src/app/(public)/profile/page.tsx:40
 msgid "管理画面を開く"
 msgstr "เปิดหน้าผู้ดูแลระบบ"
 
@@ -9205,7 +9208,7 @@ msgstr ""
 msgid "観光"
 msgstr "ท่องเที่ยว"
 
-#: src/components/auth/AboutYou.tsx:142
+#: src/components/auth/AboutYou.tsx:141
 msgid "観光サイト"
 msgstr "เว็บไซต์ท่องเที่ยว"
 
@@ -9888,6 +9891,10 @@ msgstr ""
 msgid "選択中の区間の線を削除"
 msgstr ""
 
+#: src/components/ProfileSettings.tsx:281
+msgid "選択中の項目をもう一度押すと、未設定に戻ります。"
+msgstr "กดตัวเลือกที่เลือกไว้อีกครั้งเพื่อล้างคำตอบ"
+
 #: src/components/admin/RouteTable.tsx:133
 #: src/components/admin/RouteTable.tsx:171
 #: src/components/admin/RouteTable.tsx:171
@@ -9946,7 +9953,7 @@ msgstr ""
 #: src/components/navigation/NavigationHud.tsx:313
 #: src/components/navigation/NavMore.tsx:51
 #: src/components/navigation/NavTargetPicker.tsx:91
-#: src/components/ProfileSettings.tsx:281
+#: src/components/ProfileSettings.tsx:286
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:332

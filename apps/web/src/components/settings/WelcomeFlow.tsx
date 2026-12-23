@@ -21,7 +21,7 @@ import type { Prefs } from "@/lib/prefs";
 
 /**
  * The first screens after registering. An account with an email is first offered a password, which it can skip. Then a few optional questions about the person (age band and gender,
- * with "答えたくない" as a real answer), then how big things should be and how the map shows places.
+ * all optional), then how big things should be and how the map shows places.
  * People use this app over many outings, so it is worth asking once; nothing here is required, and it can
  * all be changed later (profile on the stamp page, 見やすさの設定 in the menu).
  */

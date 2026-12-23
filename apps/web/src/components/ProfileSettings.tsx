@@ -20,8 +20,8 @@ import { formatUpdated } from "@/lib/format";
 type Field = "displayName" | "origin" | "ageRange" | "gender" | "foundVia";
 
 const dangerButton = "tap-target flex min-h-12 w-full items-center justify-center rounded-full bg-danger px-6 text-xl font-bold text-paper disabled:opacity-60";
-const rowBox = "tap-target flex items-center justify-between gap-3 px-4 py-3 text-left";
-const row = `w-full ${rowBox}`;
+const list = "mx-4 divide-y divide-line/30 overflow-hidden rounded-lg bg-surface";
+const row = "tap-target flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[color-mix(in_srgb,var(--color-muted)_14%,var(--color-surface))]";
 
 /**
  * The profile page's settings, as a list like a phone's settings: each answer is a row, tapping it opens a small sheet,
@@ -152,7 +152,7 @@ export function ProfileSettings({
     { field: "origin", label: t`お住まい`, value: (originPlace && placeName(originPlace, locale)) || (origin ? originNames[origin] : unset) },
     { field: "ageRange", label: t`年代`, value: ageRange ? ageNames[ageRange] : unset },
     { field: "gender", label: t`性別`, value: gender ? genderNames[gender] : unset },
-    { field: "foundVia", label: t`知ったきっかけ`, value: foundVia ? foundViaNames[foundVia] : unset },
+    { field: "foundVia", label: t`ご利用のきっかけ`, value: foundVia ? foundViaNames[foundVia] : unset },
   ];
   const due = deletionDueAt ? formatUpdated(locale, deletionDueAt) : "";
 
@@ -191,8 +191,8 @@ export function ProfileSettings({
       ) : null}
 
       <section className="flex flex-col gap-2">
-        <h2 className="mx-4 border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`プロフィール`}</h2>
-        <ul className="mx-4 divide-y divide-line/30 overflow-hidden rounded-lg bg-surface">
+        <h2 className="mx-4 border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`登録情報`}</h2>
+        <ul className={list}>
           {rows.map((r) => (
             <li key={r.field}>
               <button
@@ -214,36 +214,40 @@ export function ProfileSettings({
             </li>
           ))}
         </ul>
-        <p role="status" className="mx-4 min-h-7 text-lg font-bold text-moss">{saved ? t`保存しました。` : ""}</p>
+        <p role="status" className="mx-4 text-lg font-bold text-moss">{saved ? t`保存しました。` : ""}</p>
         <div className="mx-4">
           <PrivacyNote />
         </div>
-        <DataDownload />
       </section>
 
       <section className="flex flex-col gap-2">
         <h2 className="mx-4 border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`ログイン`}</h2>
-        <Link href="/settings/passkeys" className={`mx-4 flex items-center justify-between rounded-lg bg-surface ${rowBox}`}>
-          <span className="text-lg font-bold">{t`ログイン方法`}</span>
-          <ChevronIcon />
-        </Link>
-        <Link href="/settings/devices" className={`mx-4 flex items-center justify-between rounded-lg bg-surface ${rowBox}`}>
-          <span className="text-lg font-bold">{t`ログイン中の端末`}</span>
-          <ChevronIcon />
-        </Link>
+        <ul className={list}>
+          <li>
+            <Link href="/settings/passkeys" className={row}>
+              <span className="text-lg font-bold">{t`ログイン方法`}</span>
+              <ChevronIcon />
+            </Link>
+          </li>
+          <li>
+            <Link href="/settings/devices" className={row}>
+              <span className="text-lg font-bold">{t`ログイン中の端末`}</span>
+              <ChevronIcon />
+            </Link>
+          </li>
+        </ul>
       </section>
 
-      {deletionDueAt ? null : (
-        <section className="flex flex-col gap-2">
-          <h2 className="mx-4 border-l-4 border-danger pl-3 font-serif text-xl font-bold text-danger">{t`アカウントの削除`}</h2>
-          <div className="mx-4 flex flex-col gap-3 rounded-lg border-2 border-danger/40 p-4">
-            <p className="text-lg leading-7">{t`アカウントおよび獲得したスタンプなどの記録をすべて削除します。申請から3日以内であれば取り消せます。`}</p>
-            <button type="button" onClick={() => setConfirming(true)} className="tap-target w-full rounded-full border-2 border-danger px-4 text-lg font-bold text-danger hover:bg-paper">
-              {t`アカウントを削除する`}
-            </button>
-          </div>
-        </section>
-      )}
+      <section className="flex flex-col gap-2">
+        <h2 className="mx-4 border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">{t`データとアカウント`}</h2>
+        <DataDownload />
+        {/* A quiet row: what it does, and the three days to undo it, are said in the window it opens. */}
+        {deletionDueAt ? null : (
+          <button type="button" onClick={() => setConfirming(true)} className="tap-target mx-4 mt-2 w-fit text-lg font-bold text-danger underline underline-offset-4">
+            {t`アカウントを削除する`}
+          </button>
+        )}
+      </section>
       <AuthError code={error && !editing ? error : null} />
       <SsoReturnError />
 
@@ -274,6 +278,7 @@ export function ProfileSettings({
         ) : editing ? (
           <div className="flex flex-col gap-4" id="profile-sheet-title">
             {picker[editing]}
+            {editing !== "origin" && { ageRange, gender, foundVia }[editing] ? <p className="text-base text-muted">{t`選択中の項目をもう一度押すと、未設定に戻ります。`}</p> : null}
             <AuthError code={error} />
           </div>
         ) : null}

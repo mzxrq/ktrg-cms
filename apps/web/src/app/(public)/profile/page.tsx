@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
+import { BackLink } from "@/components/BackLink";
 import { ProfileCard } from "@/components/ProfileCard";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { ProfileSettings } from "@/components/ProfileSettings";
@@ -21,13 +22,18 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const i18n = await initLingui();
   const viewer = await getViewer(searchParams);
   return (
-    <div className="flex flex-col gap-6 pt-2 wide:pt-0">
+    <div className="page-narrow flex flex-col gap-6 pt-2">
+      <div className="px-4">
+        <BackLink href="/">
+          <Trans>ホーム</Trans>
+        </BackLink>
+      </div>
       <h1 className="px-4 font-serif text-3xl font-bold text-accent wide:text-4xl">
         <Trans>プロフィール</Trans>
       </h1>
       {viewer.signedIn ? (
         <>
-          <ProfileCard publicId={viewer.publicId} deletionDueAt={viewer.deletionDueAt} locale={i18n.locale} name={viewer.name} avatarUrl={viewer.avatarUrl ?? null} origin={viewer.origin} originPlace={viewer.originPlace} ageRange={viewer.ageRange} gender={viewer.gender} foundVia={viewer.foundVia} email={viewer.email} />
+          <ProfileCard publicId={viewer.publicId} deletionDueAt={viewer.deletionDueAt} locale={i18n.locale} name={viewer.name} avatarUrl={viewer.avatarUrl ?? null} origin={viewer.origin} originPlace={viewer.originPlace} ageRange={viewer.ageRange} gender={viewer.gender} email={viewer.email} />
           {viewer.role === "editor" || viewer.role === "admin" ? (
             <>
               <Link prefetch={false} href="/admin" className={buttonStyle("primary", "lg", "mx-4 flex")}>

@@ -850,7 +850,7 @@ msgstr "3D view"
 msgid "3つ目"
 msgstr "Third"
 
-#: src/components/ProfileSettings.tsx:295
+#: src/components/ProfileSettings.tsx:300
 msgid "3日以内であれば、ログインして取り消すことができます。3日を過ぎると元に戻せません。"
 msgstr "You can log in and cancel within 3 days. After 3 days, this cannot be undone."
 
@@ -1000,7 +1000,7 @@ msgid "https:// で始まるURLを入力してください。空にすると動�
 msgstr "Enter a URL starting with https://. Leave blank to hide the video."
 
 #. placeholder {0}: formatPublicId(publicId)
-#: src/components/ProfileCard.tsx:56
+#: src/components/ProfileCard.tsx:52
 msgid "ID: {0}"
 msgstr "ID: {0}"
 
@@ -1012,7 +1012,7 @@ msgstr "MP4 (H.264) or WebM, up to 200 MB. For phones, export at about 720p and 
 msgid "PC表示用の写真"
 msgstr "Desktop photos"
 
-#: src/components/auth/AboutYou.tsx:141
+#: src/components/auth/AboutYou.tsx:140
 msgid "QRコード・看板"
 msgstr "QR code or sign"
 
@@ -1028,7 +1028,7 @@ msgstr "Tap the share button at the bottom (or top) of the Safari screen."
 msgid "Shiftキーを押しながらクリックすると、上の階層のページに移動します。"
 msgstr "Hold Shift and click to go up to the parent page."
 
-#: src/components/auth/AboutYou.tsx:143
+#: src/components/auth/AboutYou.tsx:142
 msgid "SNS"
 msgstr "Social media"
 
@@ -1079,10 +1079,6 @@ msgstr "Outdoor"
 msgid "アカウント"
 msgstr "Account"
 
-#: src/components/ProfileSettings.tsx:240
-msgid "アカウントおよび獲得したスタンプなどの記録をすべて削除します。申請から3日以内であれば取り消せます。"
-msgstr "Deletes your account and all records, including collected stamps. You can cancel within 3 days of your request."
-
 #: src/components/GuestClaim.tsx:75
 msgid "アカウントのスタンプのみ残す"
 msgstr "Keep account stamps only"
@@ -1092,7 +1088,6 @@ msgid "アカウントの制限・削除"
 msgstr "Restrict or delete the account"
 
 #: src/components/admin/UserActions.tsx:97
-#: src/components/ProfileSettings.tsx:238
 msgid "アカウントの削除"
 msgstr "Delete account"
 
@@ -1108,11 +1103,11 @@ msgstr "Participants who created an account"
 msgid "アカウントを作成できます。"
 msgstr "Create an account."
 
-#: src/components/ProfileSettings.tsx:292
+#: src/components/ProfileSettings.tsx:297
 msgid "アカウントを削除しますか？"
 msgstr "Delete your account?"
 
-#: src/components/ProfileSettings.tsx:242
+#: src/components/ProfileSettings.tsx:247
 msgid "アカウントを削除する"
 msgstr "Delete account"
 
@@ -1357,13 +1352,13 @@ msgstr "Save for offline use ({percent}%)"
 msgid "お住まい"
 msgstr "Where from"
 
-#: src/components/ProfileCard.tsx:46
+#: src/components/ProfileCard.tsx:43
 msgid "お住まいは未設定です"
 msgstr "Region not set"
 
 #: src/components/auth/RegisterFlow.tsx:73
 #: src/components/ProfileSettings.tsx:151
-#: src/components/ProfileSettings.tsx:266
+#: src/components/ProfileSettings.tsx:270
 #: src/components/settings/WelcomeFlow.tsx:154
 msgid "お名前"
 msgstr "Your name"
@@ -1376,7 +1371,7 @@ msgstr "View and update your display name and profile details."
 msgid "お名前などを入力後、認証コードをメールでお送りします。"
 msgstr "After entering your name and optional details, we'll email you a verification code."
 
-#: src/components/ProfileCard.tsx:45
+#: src/components/ProfileCard.tsx:42
 msgid "お名前は未設定です"
 msgstr "No name set"
 
@@ -1490,7 +1485,7 @@ msgid "カフェ・喫茶"
 msgstr "Cafe"
 
 #: src/components/OfflinePack.tsx:105
-#: src/components/ProfileSettings.tsx:301
+#: src/components/ProfileSettings.tsx:306
 #: src/components/RallyNearbyStamp.tsx:114
 #: src/components/StampHere.tsx:268
 msgid "キャンセル"
@@ -1900,7 +1895,7 @@ msgstr "Send to this account"
 msgid "このアプリについて"
 msgstr "About this app"
 
-#: src/components/auth/AboutYou.tsx:162
+#: src/components/auth/AboutYou.tsx:161
 msgid "このアプリを知ったきっかけ"
 msgstr "How did you find out about this?"
 
@@ -2411,6 +2406,10 @@ msgstr "Save or share your certificate"
 #: src/components/PrivacyNote.tsx:13
 msgid "ご入力いただいた情報は、利用状況の把握のみに使用し、個人を特定できない形で集計します。詳しくは<0>プライバシーポリシー</0>をご覧ください。（回答は任意です）"
 msgstr "The information you provide is used only to understand app usage and is aggregated anonymously. See our <0>Privacy Policy</0> for details. (Answers are optional)"
+
+#: src/components/ProfileSettings.tsx:155
+msgid "ご利用のきっかけ"
+msgstr "How you found us"
 
 #: src/components/auth/ReauthDialog.tsx:64
 msgid "ご本人確認"
@@ -2961,7 +2960,7 @@ msgstr "As is"
 #: src/components/admin/map-editor/MapEditor.tsx:899
 #: src/components/admin/MonthlyReport.tsx:341
 #: src/components/auth/AboutYou.tsx:34
-#: src/components/auth/AboutYou.tsx:146
+#: src/components/auth/AboutYou.tsx:145
 #: src/components/ElevationChart.tsx:44
 #: src/components/map/PlacesPanel.tsx:31
 #: src/components/map/PlacesPanel.tsx:49
@@ -3059,6 +3058,10 @@ msgstr "Check"
 #: src/components/admin/WaypointTypeFields.tsx:85
 msgid "チェックを入れると、自動ルート生成の対象から外れます。代わりに、直前の経由地からこの地点までの寄り道ルート（青い点線）を地図上で描画できます。分岐点となる経由地の直後に配置してください。"
 msgstr "When checked, this point is excluded from automatic route generation. Instead, you can draw a side-trip line (thin blue dashed line) on the map from the previous waypoint to this point. Place it right after the junction waypoint."
+
+#: src/components/ProfileSettings.tsx:242
+msgid "データとアカウント"
+msgstr "Data and account"
 
 #: src/components/StatusChecks.tsx:74
 msgid "データベース（スタンプ・ログイン・各種データ）"
@@ -3552,13 +3555,12 @@ msgstr "See all posts"
 msgid "ブログ一覧"
 msgstr "Blog"
 
-#: src/app/(public)/profile/page.tsx:15
-#: src/app/(public)/profile/page.tsx:26
+#: src/app/(public)/profile/page.tsx:16
+#: src/app/(public)/profile/page.tsx:32
 #: src/app/(public)/settings/devices/page.tsx:23
 #: src/app/(public)/settings/passkeys/page.tsx:23
 #: src/app/(public)/sitemap/page.tsx:127
-#: src/components/ProfileCard.tsx:42
-#: src/components/ProfileSettings.tsx:194
+#: src/components/ProfileCard.tsx:39
 msgid "プロフィール"
 msgstr "Profile"
 
@@ -3663,6 +3665,7 @@ msgstr "Base map"
 #: src/app/(public)/login/page.tsx:30
 #: src/app/(public)/notices/page.tsx:23
 #: src/app/(public)/places/page.tsx:33
+#: src/app/(public)/profile/page.tsx:28
 #: src/app/(public)/register/page.tsx:28
 #: src/app/(public)/settings/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:67
@@ -4249,7 +4252,7 @@ msgstr "Log out"
 #: src/components/blog/CommentSection.tsx:127
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:162
-#: src/components/ProfileSettings.tsx:225
+#: src/components/ProfileSettings.tsx:224
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
 #: src/components/SiteHeader.tsx:404
@@ -4282,7 +4285,7 @@ msgstr "Signed in"
 
 #: src/app/(public)/settings/devices/page.tsx:12
 #: src/app/(public)/settings/devices/page.tsx:26
-#: src/components/ProfileSettings.tsx:231
+#: src/components/ProfileSettings.tsx:234
 msgid "ログイン中の端末"
 msgstr "Logged-in devices"
 
@@ -4293,7 +4296,7 @@ msgstr "Stamps collected before logging in"
 #: src/app/(public)/settings/passkeys/page.tsx:12
 #: src/app/(public)/settings/passkeys/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:132
-#: src/components/ProfileSettings.tsx:227
+#: src/components/ProfileSettings.tsx:228
 msgid "ログイン方法"
 msgstr "Sign-in Methods"
 
@@ -4740,7 +4743,7 @@ msgstr "For example, for a 4-hour, 8 km course with 500 m of ascent and 500 m of
 #: src/components/admin/AdminSaveBar.tsx:78
 #: src/components/admin/CourseMapEditor.tsx:208
 #: src/components/admin/FuriganaWords.tsx:151
-#: src/components/ProfileSettings.tsx:271
+#: src/components/ProfileSettings.tsx:275
 msgid "保存"
 msgstr "Save"
 
@@ -5634,11 +5637,11 @@ msgstr "Cancel the scheduled deletion"
 msgid "削除を取り消す"
 msgstr "Cancel deletion"
 
-#: src/components/ProfileSettings.tsx:298
+#: src/components/ProfileSettings.tsx:303
 msgid "削除を申請"
 msgstr "Request deletion"
 
-#: src/components/ProfileSettings.tsx:294
+#: src/components/ProfileSettings.tsx:299
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr "Requesting deletion will permanently delete your account and all records, including collected stamps, in 3 days."
 
@@ -5856,7 +5859,7 @@ msgstr "Print / save as PDF"
 msgid "厳しい岩場や藪こぎが続く。道を自分で見つける技術と、高い判断力が必要。"
 msgstr "Long stretches of steep rock and thick undergrowth. Requires route-finding skill and sound judgment."
 
-#: src/components/auth/AboutYou.tsx:145
+#: src/components/auth/AboutYou.tsx:144
 msgid "友人・知人"
 msgstr "Friend or acquaintance"
 
@@ -6841,7 +6844,7 @@ msgid "急な登り下りや、道がわかりにくい所がある。はしご�
 msgstr "Steep climbs and descents, and some places that are hard to follow. Some places have ladders or chains."
 
 #: src/components/admin/MonthlyReport.tsx:502
-#: src/components/auth/AboutYou.tsx:125
+#: src/components/auth/AboutYou.tsx:124
 #: src/components/ProfileSettings.tsx:154
 msgid "性別"
 msgstr "Gender"
@@ -7504,7 +7507,7 @@ msgstr "Info only (no stamp)"
 #: src/components/admin/DuplicateFinder.tsx:53
 #: src/components/admin/FuriganaWords.tsx:122
 #: src/components/admin/map-editor/MapEditor.tsx:1062
-#: src/components/auth/AboutYou.tsx:144
+#: src/components/auth/AboutYou.tsx:143
 msgid "検索"
 msgstr "Search"
 
@@ -8235,6 +8238,10 @@ msgstr "Registered users"
 msgid "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 msgstr "Registered users are participants who made an account. The site can be read without one, but collecting stamps needs one."
 
+#: src/components/ProfileSettings.tsx:194
+msgid "登録情報"
+msgstr "Your details"
+
 #: src/components/auth/RegisterFlow.tsx:192
 #: src/components/landing/Landing.tsx:160
 msgid "登録済みの方は"
@@ -8292,10 +8299,6 @@ msgstr "Straight"
 #: src/components/admin/WaypointTypeFields.tsx:108
 msgid "省略可"
 msgstr "Optional"
-
-#: src/components/ProfileSettings.tsx:155
-msgid "知ったきっかけ"
-msgstr "How you found it"
 
 #: src/components/admin/CourseMapEditor.tsx:152
 msgid "破棄"
@@ -8426,7 +8429,7 @@ msgstr "Admin area"
 msgid "管理画面は権限のあるスタッフのみ利用できます。権限が必要な場合は管理者へご連絡ください。"
 msgstr "Only authorized staff can access the admin area. Contact an administrator if you need access."
 
-#: src/app/(public)/profile/page.tsx:34
+#: src/app/(public)/profile/page.tsx:40
 msgid "管理画面を開く"
 msgstr "Open the admin area"
 
@@ -9199,7 +9202,7 @@ msgstr "A heading is the question in the FAQ and the name of a step in the guide
 msgid "観光"
 msgstr "Sightseeing"
 
-#: src/components/auth/AboutYou.tsx:142
+#: src/components/auth/AboutYou.tsx:141
 msgid "観光サイト"
 msgstr "Tourism website"
 
@@ -9882,6 +9885,10 @@ msgstr "Selected leg"
 msgid "選択中の区間の線を削除"
 msgstr "Delete selected leg"
 
+#: src/components/ProfileSettings.tsx:281
+msgid "選択中の項目をもう一度押すと、未設定に戻ります。"
+msgstr "Press the chosen answer again to clear it."
+
 #: src/components/admin/RouteTable.tsx:133
 #: src/components/admin/RouteTable.tsx:171
 #: src/components/admin/RouteTable.tsx:171
@@ -9940,7 +9947,7 @@ msgstr "Friday"
 #: src/components/navigation/NavigationHud.tsx:313
 #: src/components/navigation/NavMore.tsx:51
 #: src/components/navigation/NavTargetPicker.tsx:91
-#: src/components/ProfileSettings.tsx:281
+#: src/components/ProfileSettings.tsx:286
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:332
