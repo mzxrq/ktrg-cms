@@ -496,8 +496,8 @@ export function NavigationToast() {
         {prompts}
         {endPrompt}
         {finding}
-        {/* Phone: the top of the screen itself, from the status bar down (a solid box there keeps iOS from blurring it). */}
-        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className={`fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[calc(50%-14rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30 ${alarm ? "bg-ink text-paper" : "bg-paper"}`}>
+        {/* Phone: the top of the screen itself, from the status bar down (a solid box there keeps iOS from blurring it). Beside a sidebar: right of the course panel, clear of the map's buttons. */}
+        <section ref={banner} aria-label={t`ナビ中：${routeName}`} className={`fixed inset-x-0 top-0 z-30 flex max-h-[70dvh] flex-col gap-1 overflow-y-auto rounded-b-2xl border-b border-line/30 px-4 pb-3 pt-[calc(0.75rem+var(--top-clear))] shadow-lg md:inset-x-auto md:left-[calc(50%-14rem)] md:top-[calc(0.5rem+var(--top-clear))] md:w-[28rem] wide:left-[calc(var(--rail)+var(--map-panel)+0.75rem)] wide:w-[min(28rem,calc(100vw-var(--rail)-var(--map-panel)-5.5rem))] md:rounded-lg md:border-b-0 md:pt-3 md:shadow-2xl md:ring-1 md:ring-line/30 ${alarm ? "bg-ink text-paper" : "bg-paper"}`}>
           {main}
           {tucked ? (
             <button type="button" onClick={() => window.dispatchEvent(new Event(NAV_RESUME_EVENT))} className={buttonStyle(alarm ? "secondary" : "primary", "md", "mt-1 flex w-full")}>
@@ -514,7 +514,7 @@ export function NavigationToast() {
           // Away first, then the sheet rises (MapScreen waits NAV_HANDOFF_MS); back only after the sheet has gone down (the delay).
           // Above the tab bar's top edge when it shows (--tabbar-room + --bar-inset, globals.css): the map's overview keeps the
           // tabs. With no tab bar it reaches the bottom and pads for the system bar itself (the inset minus what the bar took).
-          className={`fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset))] z-30 transition duration-200 ease-out motion-reduce:transition-none md:inset-x-auto md:bottom-6 md:right-6 md:w-[24rem] ${tucked ? "pointer-events-none translate-y-[calc(100%+2rem)] opacity-0" : "translate-y-0 opacity-100 delay-200"}`}
+          className={`fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset))] z-30 transition duration-200 ease-out motion-reduce:transition-none md:inset-x-auto md:bottom-6 md:right-6 md:w-[24rem] wide:w-[min(24rem,calc(100vw-var(--rail)-var(--map-panel)-2.25rem))] ${tucked ? "pointer-events-none translate-y-[calc(100%+2rem)] opacity-0" : "translate-y-0 opacity-100 delay-200"}`}
         >
           {/* Its own box: the pattern's class sets `position` and would undo the `fixed` above. */}
           <div className="pattern-shippo flex flex-col gap-3 rounded-t-2xl border-t border-line/30 bg-paper px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px)-var(--bar-inset))] pt-3 shadow-[0_-4px_24px_rgb(0_0_0/0.28)] md:rounded-lg md:pb-3">

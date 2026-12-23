@@ -2467,7 +2467,7 @@ msgstr "ขยายเพิ่มเติม"
 msgid "シート（CSV）から取り込む"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:186
+#: src/components/map/MapSheet.tsx:187
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr "ความสูงของแผงข้อมูล (ปรับได้ด้วยปุ่มลูกศรขึ้นและลง)"
 
@@ -5150,7 +5150,7 @@ msgstr ""
 msgid "最多アクセス日"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "最大"
 msgstr "เต็มจอ"
 
@@ -5159,7 +5159,7 @@ msgstr "เต็มจอ"
 msgid "最寄りアクセス"
 msgstr "จุดเดินทางที่ใกล้ที่สุด"
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "最小"
 msgstr "ย่อเล็กสุด"
 
@@ -5751,7 +5751,7 @@ msgstr ""
 msgid "匿名"
 msgstr "ไม่ระบุชื่อ"
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "半分"
 msgstr "ครึ่งจอ"
 
@@ -6872,8 +6872,8 @@ msgstr ""
 
 #: src/components/admin/AdminFrame.tsx:163
 #: src/components/map/MapScreen.tsx:580
-#: src/components/map/MapSheet.tsx:171
 #: src/components/map/MapSheet.tsx:172
+#: src/components/map/MapSheet.tsx:173
 #: src/components/TabBar.tsx:167
 msgid "折りたたむ"
 msgstr "ย่อเก็บ"
@@ -9858,8 +9858,8 @@ msgstr ""
 msgid "開いたまま"
 msgstr ""
 
-#: src/components/map/MapSheet.tsx:171
 #: src/components/map/MapSheet.tsx:172
+#: src/components/map/MapSheet.tsx:173
 #: src/components/TabBar.tsx:167
 msgid "開く"
 msgstr "เปิด"
@@ -9965,7 +9965,7 @@ msgstr ""
 
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/CommentInbox.tsx:31
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "非表示"
 msgstr ""
 

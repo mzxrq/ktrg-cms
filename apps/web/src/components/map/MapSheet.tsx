@@ -145,6 +145,7 @@ export function MapSheet({
   return (
     <section
       aria-label={t`詳細情報`}
+      data-map-panel={panel ? (folded ? "folded" : "open") : undefined}
       className={
         panel
           ? `absolute bottom-3 left-3 top-3 z-[5] flex flex-col overflow-hidden rounded-lg bg-paper shadow-[0_4px_24px_rgb(0_0_0/0.28)] transition-[width] motion-reduce:transition-none ${folded ? "w-[4.5rem]" : "w-[26rem] [@media(max-height:600px)]:w-[20rem]"}`

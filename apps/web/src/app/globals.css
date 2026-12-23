@@ -1231,6 +1231,22 @@ body.map-expanded :is([data-tabbar], [data-menu-fab], [data-scroll-top], [data-i
     --rail: calc(5rem + env(safe-area-inset-left) + env(safe-area-inset-right));
   }
 }
+/* How far the map's floating panel (MapSheet) reaches over the map, its 0.75rem margin included: the navigation's cards keep
+   to the rest (2026-12-23). The same widths as MapSheet's own. */
+:root {
+  --map-panel: 0px;
+}
+:root:has([data-map-panel="open"]) {
+  --map-panel: 26.75rem;
+}
+@media (max-height: 600px) {
+  :root:has([data-map-panel="open"]) {
+    --map-panel: 20.75rem;
+  }
+}
+:root:has([data-map-panel="folded"]) {
+  --map-panel: 5.25rem;
+}
 /* A phone on its side: the Dynamic Island sits at one end, so the rail and the page keep clear of both (the insets are 0 elsewhere). */
 @media (min-width: 1024px), (min-width: 768px) and (max-height: 600px) {
   [data-rail="mini"] {

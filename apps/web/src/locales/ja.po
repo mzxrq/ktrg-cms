@@ -2461,7 +2461,7 @@ msgstr "さらに広げる"
 msgid "シート（CSV）から取り込む"
 msgstr "シート（CSV）から取り込む"
 
-#: src/components/map/MapSheet.tsx:186
+#: src/components/map/MapSheet.tsx:187
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr "シートの高さ（上下の矢印キーで調整できます）"
 
@@ -5144,7 +5144,7 @@ msgstr "最多アクセス地域"
 msgid "最多アクセス日"
 msgstr "最多アクセス日"
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "最大"
 msgstr "最大"
 
@@ -5153,7 +5153,7 @@ msgstr "最大"
 msgid "最寄りアクセス"
 msgstr "最寄りアクセス"
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "最小"
 msgstr "最小"
 
@@ -5745,7 +5745,7 @@ msgstr "区間を選択"
 msgid "匿名"
 msgstr "匿名"
 
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "半分"
 msgstr "半分"
 
@@ -6866,8 +6866,8 @@ msgstr "折りたたみ質問（FAQ）"
 
 #: src/components/admin/AdminFrame.tsx:163
 #: src/components/map/MapScreen.tsx:580
-#: src/components/map/MapSheet.tsx:171
 #: src/components/map/MapSheet.tsx:172
+#: src/components/map/MapSheet.tsx:173
 #: src/components/TabBar.tsx:167
 msgid "折りたたむ"
 msgstr "折りたたむ"
@@ -9852,8 +9852,8 @@ msgstr "閉鎖時のスタンプ地点"
 msgid "開いたまま"
 msgstr "開いたまま"
 
-#: src/components/map/MapSheet.tsx:171
 #: src/components/map/MapSheet.tsx:172
+#: src/components/map/MapSheet.tsx:173
 #: src/components/TabBar.tsx:167
 msgid "開く"
 msgstr "開く"
@@ -9959,7 +9959,7 @@ msgstr "非公開にする"
 
 #: src/components/admin/CommentInbox.tsx:30
 #: src/components/admin/CommentInbox.tsx:31
-#: src/components/map/MapSheet.tsx:191
+#: src/components/map/MapSheet.tsx:192
 msgid "非表示"
 msgstr "非表示"
 
