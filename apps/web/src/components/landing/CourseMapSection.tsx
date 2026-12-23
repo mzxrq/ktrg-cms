@@ -23,7 +23,7 @@ export function CourseMapSection({ ground, labels, line, map, decoration }: { gr
   return (
     <section data-ground aria-labelledby="routes-title" className={`${ground} @container relative isolate flex flex-col gap-5 overflow-hidden pb-12 pt-8 @[42rem]:py-20`}>
       {decoration}
-      <h2 id="routes-title" className="mx-auto w-full max-w-5xl px-5 text-3xl font-bold leading-snug text-inherit @[42rem]:px-10 @[42rem]:text-4xl">
+      <h2 id="routes-title" className="mx-auto w-full max-w-5xl scroll-mt-20 px-5 text-3xl font-bold leading-snug text-inherit @[42rem]:px-10 @[42rem]:text-4xl">
         {view === "courses" ? labels.courses : labels.map}
       </h2>
       {view === "courses" ? line : map}

@@ -1,13 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
 import type { HomeSlot, HomeText } from "@/lib/home-text";
-import { TOTAL_ROUTES } from "@/lib/rally";
+import { TRAIL_KM } from "@/lib/rally";
 
 /** The home page's words: the app's own, with what an editor wrote laid over them. The editor's screen reads the app's own from here too. */
 export function useHomeWords(own: HomeText = {}): Record<HomeSlot, string> {
   const { t } = useLingui();
   return {
-    heroLine: t`「祈り」を見つめる再発見の旅`,
-    leadText: t`葛城修験の道をたどる、全${TOTAL_ROUTES}コースの案内です。地図と音声案内で歩き、スタンプを集められます。`,
+    heroLine: t`「祈り」を見つめる\n再発見の旅`,
+    leadHeading: t`海から始まる、\n祈りの道`,
+    leadText: t`海に浮かぶ友ヶ島から、\n奈良へ連なる山々まで。\n約${TRAIL_KM}kmの道が続きます。\n\n7世紀に役行者が\n開いたと伝わる道を、\n今も山伏が歩いています。\n\n海辺の岩屋、山あいの社、\n森に残る砲台。\nその先に何があるのか、\nご自身の足でお確かめください。`,
     rallyHeading: t`歩き方`,
     rallyLead: t`スタンプを集める`,
     rallyText: t`スタンプ設置場所の近くでボタンを押すと、スタンプが記録されます。現在地はボタンを押したときに一度だけ確認し、保存しません。`,

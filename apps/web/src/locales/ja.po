@@ -11,8 +11,8 @@ msgstr "（{0} まで）"
 msgid "（{ageText}・{0} MB）"
 msgstr "（{ageText}・{0} MB）"
 
-#: src/components/landing/Landing.tsx:223
-#: src/components/landing/Landing.tsx:257
+#: src/components/landing/Landing.tsx:230
+#: src/components/landing/Landing.tsx:264
 msgid "（公式サイト、新しいタブで開きます）"
 msgstr "（公式サイト、新しいタブで開きます）"
 
@@ -45,7 +45,7 @@ msgstr "（名称未設定）"
 
 #: src/app/(public)/routes/[id]/access/page.tsx:42
 #: src/components/AccessList.tsx:29
-#: src/components/landing/Landing.tsx:233
+#: src/components/landing/Landing.tsx:240
 #: src/components/navigation/NavFarCard.tsx:41
 msgid "（外部サイトを新しいタブで開きます）"
 msgstr "（外部サイトを新しいタブで開きます）"
@@ -577,7 +577,7 @@ msgid "{title}を読み込めませんでした。時間をおいてページを
 msgstr "{title}を読み込めませんでした。時間をおいてページを再読み込みしてください。"
 
 #: src/components/landing/Journey.tsx:75
-#: src/components/landing/Landing.tsx:314
+#: src/components/landing/Landing.tsx:321
 msgid "{TOTAL_MOUNDS}か所"
 msgstr "{TOTAL_MOUNDS}か所"
 
@@ -727,8 +727,10 @@ msgid "「状況の補足」（日本語）を入力してください。「現�
 msgstr "「状況の補足」（日本語）を入力してください。「現在立ち入り禁止」など、利用者に伝えたい内容を記載します。"
 
 #: src/components/landing/useHomeWords.ts:9
-msgid "「祈り」を見つめる再発見の旅"
-msgstr "「祈り」を見つめる再発見の旅"
+msgid "「祈り」を見つめる\n"
+"再発見の旅"
+msgstr "「祈り」を見つめる\n"
+"再発見の旅"
 
 #. placeholder {0}: p.line
 #: src/components/admin/RouteImport.tsx:75
@@ -755,7 +757,7 @@ msgstr "【戻り】"
 msgid "<0/>から"
 msgstr "<0/>から"
 
-#: src/components/landing/CourseCards.tsx:48
+#: src/components/landing/CourseCards.tsx:49
 msgid "<0/>から出発"
 msgstr "<0/>から出発"
 
@@ -1375,7 +1377,7 @@ msgstr "お名前などを入力後、認証コードをメールでお送りし
 msgid "お名前は未設定です"
 msgstr "お名前は未設定です"
 
-#: src/components/landing/Landing.tsx:247
+#: src/components/landing/Landing.tsx:254
 msgid "お土産"
 msgstr "お土産"
 
@@ -1503,7 +1505,7 @@ msgstr "くっきり表示"
 msgid "クリックでこの点を削除"
 msgstr "クリックでこの点を削除"
 
-#: src/components/landing/Landing.tsx:246
+#: src/components/landing/Landing.tsx:253
 msgid "グルメ"
 msgstr "グルメ"
 
@@ -1528,7 +1530,7 @@ msgstr "ゲスト状態で保存できるスタンプの上限に達しました
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:73
-#: src/components/landing/Landing.tsx:312
+#: src/components/landing/Landing.tsx:319
 #: src/components/places/DirectoryView.tsx:81
 #: src/components/site-tabs.tsx:15
 msgid "コース"
@@ -1690,8 +1692,7 @@ msgstr "コースを作成"
 msgid "コースを削除"
 msgstr "コースを削除"
 
-#: src/components/landing/Landing.tsx:146
-#: src/components/landing/LandingHero.tsx:76
+#: src/components/landing/Landing.tsx:153
 msgid "コースを探す"
 msgstr "コースを探す"
 
@@ -2402,7 +2403,7 @@ msgid "ご案内"
 msgstr "ご案内"
 
 #: src/components/admin/HomeLayoutEditor.tsx:59
-#: src/components/landing/useHomeWords.ts:27
+#: src/components/landing/useHomeWords.ts:28
 msgid "さあ、始めましょう"
 msgstr "さあ、始めましょう"
 
@@ -2708,7 +2709,7 @@ msgstr "スタンプを押せる経由地がまだありません。コースの
 msgid "スタンプを獲得しました！"
 msgstr "スタンプを獲得しました！"
 
-#: src/components/landing/useHomeWords.ts:12
+#: src/components/landing/useHomeWords.ts:13
 msgid "スタンプを集める"
 msgstr "スタンプを集める"
 
@@ -2783,7 +2784,7 @@ msgstr "スタンプ獲得範囲（m）"
 msgid "スタンプ獲得者数"
 msgstr "スタンプ獲得者数"
 
-#: src/components/landing/useHomeWords.ts:13
+#: src/components/landing/useHomeWords.ts:14
 msgid "スタンプ設置場所の近くでボタンを押すと、スタンプが記録されます。現在地はボタンを押したときに一度だけ確認し、保存しません。"
 msgstr "スタンプ設置場所の近くでボタンを押すと、スタンプが記録されます。現在地はボタンを押したときに一度だけ確認し、保存しません。"
 
@@ -2796,7 +2797,8 @@ msgid "すでに非公開になっている経由地があります（{names}）
 msgstr "すでに非公開になっている経由地があります（{names}）。「経由地」タブで確認してください。"
 
 #: src/components/landing/Journey.tsx:66
-#: src/components/landing/Landing.tsx:309
+#: src/components/landing/Landing.tsx:316
+#: src/components/landing/Landing.tsx:387
 msgid "ストーリーを読む"
 msgstr "ストーリーを読む"
 
@@ -2949,7 +2951,7 @@ msgstr "そのまま"
 msgid "その他"
 msgstr "その他"
 
-#: src/components/landing/CourseCards.tsx:68
+#: src/components/landing/CourseCards.tsx:69
 msgid "その他のコースは準備中です。"
 msgstr "その他のコースは準備中です。"
 
@@ -3694,7 +3696,7 @@ msgstr "ホーム画面に追加できます"
 msgid "ほかにもあります。もう少し入れて絞ってください。"
 msgstr "ほかにもあります。もう少し入れて絞ってください。"
 
-#: src/components/landing/Landing.tsx:191
+#: src/components/landing/Landing.tsx:198
 msgid "ほかのコース"
 msgstr "ほかのコース"
 
@@ -3933,7 +3935,7 @@ msgstr "よく見られたスポット"
 msgid "よく見られたページ"
 msgstr "よく見られたページ"
 
-#: src/components/landing/Landing.tsx:395
+#: src/components/landing/Landing.tsx:409
 msgid "より引用しています。"
 msgstr "より引用しています。"
 
@@ -4021,7 +4023,7 @@ msgstr "ラリーを削除しても、スタンプやコースの達成は消え
 msgid "ラリーを検索"
 msgstr "ラリーを検索"
 
-#: src/components/landing/Landing.tsx:149
+#: src/components/landing/Landing.tsx:156
 #: src/components/RestoreStamps.tsx:44
 msgid "ラリーを見る"
 msgstr "ラリーを見る"
@@ -4226,8 +4228,7 @@ msgstr "ログアウトする"
 #: src/components/auth/RegisterFlow.tsx:194
 #: src/components/blog/CommentSection.tsx:127
 #: src/components/GuestNag.tsx:88
-#: src/components/landing/Landing.tsx:155
-#: src/components/landing/LandingHero.tsx:82
+#: src/components/landing/Landing.tsx:162
 #: src/components/ProfileSettings.tsx:225
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
@@ -4489,7 +4490,7 @@ msgstr "今すぐ送信"
 msgid "今後はこの確認を表示しない"
 msgstr "今後はこの確認を表示しない"
 
-#: src/components/landing/useHomeWords.ts:14
+#: src/components/landing/useHomeWords.ts:15
 msgid "今歩けるコース"
 msgstr "今歩けるコース"
 
@@ -4663,7 +4664,7 @@ msgstr "体力の目安とは"
 msgid "体力の目安と道の険しさについて"
 msgstr "体力の目安と道の険しさについて"
 
-#: src/components/landing/Landing.tsx:248
+#: src/components/landing/Landing.tsx:255
 msgid "体験"
 msgstr "体験"
 
@@ -4946,11 +4947,11 @@ msgstr "全{count}コースの位置を示した地図"
 
 #: src/components/landing/CourseTrail.tsx:18
 #: src/components/landing/Journey.tsx:73
-#: src/components/landing/Landing.tsx:312
+#: src/components/landing/Landing.tsx:319
 msgid "全{TOTAL_ROUTES}コース"
 msgstr "全{TOTAL_ROUTES}コース"
 
-#: src/components/landing/CourseCards.tsx:72
+#: src/components/landing/CourseCards.tsx:73
 msgid "全{TOTAL_ROUTES}コースを見る"
 msgstr "全{TOTAL_ROUTES}コースを見る"
 
@@ -4959,7 +4960,7 @@ msgid "全{total}か所のスタンプを獲得しました"
 msgstr "全{total}か所のスタンプを獲得しました"
 
 #: src/app/(public)/sitemap/page.tsx:96
-#: src/components/landing/useHomeWords.ts:15
+#: src/components/landing/useHomeWords.ts:16
 #: src/components/map/MapScreen.tsx:283
 msgid "全体マップ"
 msgstr "全体マップ"
@@ -4978,7 +4979,7 @@ msgstr "全画面表示"
 msgid "公式サイト"
 msgstr "公式サイト"
 
-#: src/components/landing/useHomeWords.ts:20
+#: src/components/landing/useHomeWords.ts:21
 msgid "公式サイトで詳しく見る"
 msgstr "公式サイトで詳しく見る"
 
@@ -5269,7 +5270,7 @@ msgstr "写真URLは https:// で始まる形式で入力してください。"
 msgid "写真とURL"
 msgstr "写真とURL"
 
-#: src/components/landing/Landing.tsx:391
+#: src/components/landing/Landing.tsx:405
 msgid "写真と文章の一部は、"
 msgstr "写真と文章の一部は、"
 
@@ -5363,12 +5364,12 @@ msgstr "処理中…"
 
 #: src/components/admin/HomeLayoutEditor.tsx:63
 #: src/components/admin/HomeTextFields.tsx:50
-#: src/components/landing/useHomeWords.ts:22
+#: src/components/landing/useHomeWords.ts:23
 msgid "出かける前に"
 msgstr "出かける前に"
 
 #: src/components/CheckOfficial.tsx:5
-#: src/components/landing/useHomeWords.ts:26
+#: src/components/landing/useHomeWords.ts:27
 msgid "出かける前に公式サイトで最新情報を確認してください。"
 msgstr "出かける前に公式サイトで最新情報を確認してください。"
 
@@ -5713,7 +5714,7 @@ msgstr "動画URL（YouTube またはアップロード動画）"
 msgid "動画URLは https:// で始まるYouTube、またはアップロード済み動画（.mp4・.webm）のみ指定できます。"
 msgstr "動画URLは https:// で始まるYouTube、またはアップロード済み動画（.mp4・.webm）のみ指定できます。"
 
-#: src/components/landing/useHomeWords.ts:19
+#: src/components/landing/useHomeWords.ts:20
 msgid "動画で見る"
 msgstr "動画で見る"
 
@@ -6048,7 +6049,7 @@ msgstr "周辺施設を最初から表示"
 msgid "和歌山県"
 msgstr "和歌山県"
 
-#: src/components/landing/useHomeWords.ts:17
+#: src/components/landing/useHomeWords.ts:18
 msgid "和泉山脈から金剛山地へ。大阪・和歌山・奈良の境にのびるこの山並みは、古くから「葛城」と呼ばれ、神の宿る山として敬われてきました。山で心身を鍛える修験道を開いたと伝わる役行者が、初めて修行をしたのも、この山々だといわれています。"
 msgstr "和泉山脈から金剛山地へ。大阪・和歌山・奈良の境にのびるこの山並みは、古くから「葛城」と呼ばれ、神の宿る山として敬われてきました。山で心身を鍛える修験道を開いたと伝わる役行者が、初めて修行をしたのも、この山々だといわれています。"
 
@@ -6526,7 +6527,7 @@ msgstr "季節営業"
 msgid "完了"
 msgstr "完了"
 
-#: src/components/landing/Landing.tsx:249
+#: src/components/landing/Landing.tsx:256
 msgid "宿泊"
 msgstr "宿泊"
 
@@ -6617,11 +6618,11 @@ msgstr "履歴はまだありません。"
 msgid "履歴を読み込めませんでした。"
 msgstr "履歴を読み込めませんでした。"
 
-#: src/components/landing/useHomeWords.ts:23
+#: src/components/landing/useHomeWords.ts:24
 msgid "山道が含まれます。事前に天候を確認し、飲み物・軽食、歩きやすい靴を用意してください。"
 msgstr "山道が含まれます。事前に天候を確認し、飲み物・軽食、歩きやすい靴を用意してください。"
 
-#: src/components/landing/useHomeWords.ts:24
+#: src/components/landing/useHomeWords.ts:25
 msgid "山間部は電波がつながりにくい場合があります。"
 msgstr "山間部は電波がつながりにくい場合があります。"
 
@@ -6709,7 +6710,7 @@ msgstr "引き返す"
 msgid "影の色"
 msgstr "影の色"
 
-#: src/components/landing/useHomeWords.ts:18
+#: src/components/landing/useHomeWords.ts:19
 msgid "役小角（役行者）"
 msgstr "役小角（役行者）"
 
@@ -7031,7 +7032,7 @@ msgstr "文字のみ小さくなります。ボタンの大きさは標準のま
 msgid "文字の大きさや画面の見え方を変更できます。"
 msgstr "文字の大きさや画面の見え方を変更できます。"
 
-#: src/app/(public)/page.tsx:68
+#: src/app/(public)/page.tsx:72
 msgid "文字やボタンの大きさを変更できます。"
 msgstr "文字やボタンの大きさを変更できます。"
 
@@ -7117,8 +7118,7 @@ msgstr "新規作成には名称（日本語）が必要です"
 #: src/components/admin/MonthlyReport.tsx:505
 #: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
-#: src/components/landing/Landing.tsx:143
-#: src/components/landing/LandingHero.tsx:73
+#: src/components/landing/Landing.tsx:150
 #: src/components/navigation/NavFarCard.tsx:118
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
@@ -7200,15 +7200,15 @@ msgstr "日本語のみ"
 msgid "日本語字幕です。再アップロードすると上書きされます。動画ファイルを差し替えた場合は、字幕も再度アップロードしてください。"
 msgstr "日本語字幕です。再アップロードすると上書きされます。動画ファイルを差し替えた場合は、字幕も再度アップロードしてください。"
 
-#: src/components/landing/Landing.tsx:231
+#: src/components/landing/Landing.tsx:238
 msgid "日本遺産"
 msgstr "日本遺産"
 
-#: src/components/landing/Landing.tsx:215
+#: src/components/landing/Landing.tsx:222
 msgid "日本遺産 葛城修験ストーリー"
 msgstr "日本遺産 葛城修験ストーリー"
 
-#: src/components/landing/Landing.tsx:205
+#: src/components/landing/Landing.tsx:212
 msgid "日本遺産「葛城修験」PR動画（180秒）"
 msgstr "日本遺産「葛城修験」PR動画（180秒）"
 
@@ -7507,7 +7507,7 @@ msgstr "概要"
 msgid "構成内容を保存"
 msgstr "構成内容を保存"
 
-#: src/components/landing/Landing.tsx:217
+#: src/components/landing/Landing.tsx:224
 msgid "構成文化財"
 msgstr "構成文化財"
 
@@ -7682,13 +7682,17 @@ msgstr "歩いてスタンプを集めましょう"
 
 #: src/components/admin/HomeTextFields.tsx:18
 #: src/components/admin/HomeTextFields.tsx:61
-#: src/components/landing/useHomeWords.ts:11
+#: src/components/landing/useHomeWords.ts:12
 msgid "歩き方"
 msgstr "歩き方"
 
 #: src/components/admin/HomeLayoutEditor.tsx:53
 msgid "歩き方と葛城修験とは"
 msgstr "歩き方と葛城修験とは"
+
+#: src/components/landing/LandingHero.tsx:66
+msgid "歩けるコースを見る"
+msgstr "歩けるコースを見る"
 
 #: src/components/JourneyFacts.tsx:45
 msgid "歩行時間"
@@ -7766,11 +7770,43 @@ msgstr "注意箇所"
 msgid "海"
 msgstr "海"
 
+#: src/components/landing/useHomeWords.ts:10
+msgid "海から始まる、\n"
+"祈りの道"
+msgstr "海から始まる、\n"
+"祈りの道"
+
 #. placeholder {0}: ridge.courses
 #. placeholder {1}: ridge.topM
 #: src/components/landing/Journey.tsx:105
 msgid "海から山へ。{0}コースの標高をつないだ高低図です（最高地点：約{1}m）。"
 msgstr "海から山へ。{0}コースの標高をつないだ高低図です（最高地点：約{1}m）。"
+
+#: src/components/landing/useHomeWords.ts:11
+msgid "海に浮かぶ友ヶ島から、\n"
+"奈良へ連なる山々まで。\n"
+"約{TRAIL_KM}kmの道が続きます。\n"
+"\n"
+"7世紀に役行者が\n"
+"開いたと伝わる道を、\n"
+"今も山伏が歩いています。\n"
+"\n"
+"海辺の岩屋、山あいの社、\n"
+"森に残る砲台。\n"
+"その先に何があるのか、\n"
+"ご自身の足でお確かめください。"
+msgstr "海に浮かぶ友ヶ島から、\n"
+"奈良へ連なる山々まで。\n"
+"約{TRAIL_KM}kmの道が続きます。\n"
+"\n"
+"7世紀に役行者が\n"
+"開いたと伝わる道を、\n"
+"今も山伏が歩いています。\n"
+"\n"
+"海辺の岩屋、山あいの社、\n"
+"森に残る砲台。\n"
+"その先に何があるのか、\n"
+"ご自身の足でお確かめください。"
 
 #: src/app/(admin)/admin/page.tsx:38
 #: src/components/auth/authUi.tsx:52
@@ -8181,8 +8217,7 @@ msgid "登録ユーザー数は、アカウントを作成した参加者の数�
 msgstr "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 
 #: src/components/auth/RegisterFlow.tsx:192
-#: src/components/landing/Landing.tsx:153
-#: src/components/landing/LandingHero.tsx:80
+#: src/components/landing/Landing.tsx:160
 msgid "登録済みの方は"
 msgstr "登録済みの方は"
 
@@ -8443,7 +8478,7 @@ msgid "約{n}m"
 msgstr "約{n}m"
 
 #: src/components/landing/Journey.tsx:74
-#: src/components/landing/Landing.tsx:313
+#: src/components/landing/Landing.tsx:320
 msgid "約{TRAIL_KM}km"
 msgstr "約{TRAIL_KM}km"
 
@@ -8463,6 +8498,10 @@ msgstr "紹介コメント"
 msgid "紹介をスキップ"
 msgstr "紹介をスキップ"
 
+#: src/components/admin/HomeTextFields.tsx:16
+msgid "紹介文の見出し"
+msgstr "紹介文の見出し"
+
 #: src/components/navigation/NavigationHud.tsx:574
 msgid "終了"
 msgstr "終了"
@@ -8473,7 +8512,7 @@ msgstr "終了日"
 
 #: src/components/landing/DeskPanel.tsx:42
 #: src/components/landing/Journey.tsx:75
-#: src/components/landing/Landing.tsx:314
+#: src/components/landing/Landing.tsx:321
 #: src/components/PointKindName.tsx:9
 msgid "経塚"
 msgstr "経塚"
@@ -8665,7 +8704,7 @@ msgstr "続きを読む"
 
 #: src/components/JourneyFacts.tsx:39
 #: src/components/landing/Journey.tsx:74
-#: src/components/landing/Landing.tsx:313
+#: src/components/landing/Landing.tsx:320
 msgid "総距離"
 msgstr "総距離"
 
@@ -8896,7 +8935,7 @@ msgstr "英語版動画URL（YouTube またはアップロード動画）"
 
 #: src/app/layout.tsx:37
 #: src/components/admin/MonthlyReport.tsx:384
-#: src/components/landing/LandingHero.tsx:59
+#: src/components/landing/LandingHero.tsx:28
 msgid "葛城修験"
 msgstr "葛城修験"
 
@@ -8913,7 +8952,7 @@ msgstr "葛城修験 月次レポート {0}"
 #: src/components/admin/HomeLayoutEditor.tsx:57
 #: src/components/admin/HomeTextFields.tsx:33
 #: src/components/admin/HomeTextFields.tsx:61
-#: src/components/landing/useHomeWords.ts:16
+#: src/components/landing/useHomeWords.ts:17
 msgid "葛城修験とは"
 msgstr "葛城修験とは"
 
@@ -8925,7 +8964,7 @@ msgstr "葛城修験にまつわる記事を読めます。"
 msgid "葛城修験のコース情報や、現地の様子をお届けします。"
 msgstr "葛城修験のコース情報や、現地の様子をお届けします。"
 
-#: src/components/landing/Landing.tsx:216
+#: src/components/landing/Landing.tsx:223
 msgid "葛城修験の基礎知識"
 msgstr "葛城修験の基礎知識"
 
@@ -8941,11 +8980,7 @@ msgstr "葛城修験の物語"
 msgid "葛城修験の道のり"
 msgstr "葛城修験の道のり"
 
-#: src/components/landing/useHomeWords.ts:10
-msgid "葛城修験の道をたどる、全{TOTAL_ROUTES}コースの案内です。地図と音声案内で歩き、スタンプを集められます。"
-msgstr "葛城修験の道をたどる、全{TOTAL_ROUTES}コースの案内です。地図と音声案内で歩き、スタンプを集められます。"
-
-#: src/components/landing/Landing.tsx:393
+#: src/components/landing/Landing.tsx:407
 msgid "葛城修験日本遺産活用推進協議会の公式サイト"
 msgstr "葛城修験日本遺産活用推進協議会の公式サイト"
 
@@ -9030,7 +9065,7 @@ msgstr "表示ラベル（日本語）"
 msgid "表示ラベル（英語・任意）"
 msgstr "表示ラベル（英語・任意）"
 
-#: src/app/(public)/page.tsx:65
+#: src/app/(public)/page.tsx:69
 msgid "表示を見やすく設定しませんか？"
 msgstr "表示を見やすく設定しませんか？"
 
@@ -9141,7 +9176,7 @@ msgstr "見出し"
 msgid "見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。"
 msgstr "見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。"
 
-#: src/components/landing/Landing.tsx:245
+#: src/components/landing/Landing.tsx:252
 msgid "観光"
 msgstr "観光"
 
@@ -9151,7 +9186,7 @@ msgstr "観光サイト"
 
 #: src/components/admin/HomeLayoutEditor.tsx:62
 #: src/components/admin/HomeTextFields.tsx:45
-#: src/components/landing/useHomeWords.ts:21
+#: src/components/landing/useHomeWords.ts:22
 msgid "観光情報"
 msgstr "観光情報"
 
@@ -9607,7 +9642,7 @@ msgstr "通行止め"
 msgid "通行止めなど、運営からのお知らせを確認できます。"
 msgstr "通行止めなど、運営からのお知らせを確認できます。"
 
-#: src/components/landing/useHomeWords.ts:25
+#: src/components/landing/useHomeWords.ts:26
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返してください。"
 msgstr "通行止めなどで道が通れない場合は、無理をせず引き返してください。"
 

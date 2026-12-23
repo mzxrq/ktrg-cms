@@ -18,6 +18,7 @@ import { getPrefs } from "@/lib/server-prefs";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 import { courseAhead, courseToContinue } from "@/lib/home-next";
+import { courseHook, placesToShow } from "@/lib/home-places";
 import { getMyStamps } from "@/lib/my-stamps";
 import { TOTAL_STAMPS } from "@/lib/rally";
 import { journeyOf, trailStops } from "@/lib/route-stops";
@@ -32,9 +33,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   // shortcut: one read per open course for where it starts (two are open now), put the start in the course list's answer when many open.
   const details = (await Promise.all(routes.filter((r) => r.status === "ready").map((r) => getRoute(r.id)))).filter((r) => r !== undefined);
   const starts = Object.fromEntries(details.flatMap((r) => journeyOf(trailStops(r))?.start ? [[r.id, journeyOf(trailStops(r))!.start]] : []));
+  const hooks = Object.fromEntries(details.map((r) => [r.id, courseHook(r, i18n.locale)]));
   const introVideo = homeIntroVideo();
   const slides = slidesToShow(banners, sampleContentEnabled());
-  const page = { locale: i18n.locale, routes, starts, notices, introVideo, slides, posts, showTourism: sections.tourism, text, chapterPhotos, mapLook, links: postLinks(posts, pages) };
+  const page = { locale: i18n.locale, routes, starts, hooks, places: placesToShow(details), notices, introVideo, slides, posts, showTourism: sections.tourism, text, chapterPhotos, mapLook, links: postLinks(posts, pages) };
 
   const stamped = routes.reduce((n, r) => n + (r.stampedCount ?? 0), 0);
   // Someone with no account and no stamp yet gets the landing page for a first-time visitor; anyone with progress (a guest's

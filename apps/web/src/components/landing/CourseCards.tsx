@@ -18,7 +18,7 @@ import type { TrailStop } from "@/lib/route-stops";
 export type CourseStarts = Record<string, TrailStop>;
 
 /** The courses that can be walked now, each with a large photo, its size and where it starts; `skip` leaves out the one shown above. */
-export function CourseCards({ routes, starts = {}, skip, locale }: { routes: RouteSummary[]; starts?: CourseStarts; skip?: string; locale: string }) {
+export function CourseCards({ routes, starts = {}, hooks = {}, skip, locale }: { routes: RouteSummary[]; starts?: CourseStarts; hooks?: Record<string, string | null>; skip?: string; locale: string }) {
   const ready = routes.filter((r) => r.status === "ready" && r.id !== skip).sort((a, b) => a.order - b.order);
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 @[42rem]:px-10">
@@ -37,6 +37,7 @@ export function CourseCards({ routes, starts = {}, skip, locale }: { routes: Rou
                   <span className="block text-2xl font-bold leading-snug group-hover:underline">
                     <NameRuby title={pickText(locale, route.nameJa, route.nameEn)} reading={route.nameKana} />
                   </span>
+                  {hooks[route.id] ? <span className="mt-1 block text-lg leading-relaxed">{hooks[route.id]}</span> : null}
                   {route.adminOnly ? <AdminOnlyBadge /> : null}
                   <WalkSize route={{ ...route, elevationGainM: null }} />
                   <span className="mt-2 flex items-start gap-1.5 text-lg leading-snug text-muted">

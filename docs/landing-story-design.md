@@ -132,7 +132,7 @@ On a desk (1024 px wide, 38rem tall) the scene and the chapters after it have th
 
 This section replaces the order above wherever the two differ. Built-in orders: `BUILTIN_ORDER` (`apps/web/src/lib/home-layout.ts`, repeated in the API's `site-settings/home-layout.ts`); a saved order in 管理 > ページ > ホーム still wins.
 
-- **First visit:** the photos and the line, two sentences on what the site is (`leadText`), the open courses as photo cards with distance, time and starting place, the notices, how it works in three steps, the story and the ridge, the film, the official links, before you go, start, the blog.
+- **First visit:** a photo that nearly fills the screen with the line running down it and one button to the courses; a few lines on why to come (`leadHeading`, `leadText`); five photos of places (`lib/home-places.ts`); the open courses as photo cards with the first sentence of their history, distance, time and starting place; the notices, how it works in three steps, the story and the ridge, the film, the official links, before you go, start, the blog.
 - **Returning visitor (signed in, or a guest with a stamp):** the photo of the next place, or of a course when none is under way; the way on and 行き方; the notices; that course's stamps; once a stamp is held, all 19 courses on one line; the story; the steps while there is no stamp; the other courses; before you go. The film and the official links are hidden until an admin shows them.
 - **Which course comes next:** one under way with a stamp still to collect, else the first with any. A closed place is not waited for (`courseToContinue`, `lib/home-next.ts`).
 - With the pinned scene switched on, the journey stays first, because it holds the photos.

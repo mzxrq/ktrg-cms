@@ -20,10 +20,11 @@ import { EnNoGyoja, SeamFade, StaffAndWaves, SutraScroll } from "@/components/la
 import { BackToTop } from "@/components/BackToTop";
 import { BlogCard } from "@/components/landing/BlogCard";
 import { TrailNotices } from "@/components/landing/TrailNotices";
+import { PlacePhotos } from "@/components/landing/PlacePhotos";
 import { WalkSteps } from "@/components/landing/WalkSteps";
 import { useHomeWords } from "@/components/landing/useHomeWords";
 import type { BannerSlide } from "@/lib/banners";
-import type { RouteSummary } from "@/lib/content";
+import type { RouteSummary, SpotListItem } from "@/lib/content";
 import type { HomeText } from "@/lib/home-text";
 import { HOME_NOTICES } from "@/lib/notice-link";
 import type { TrailNotice } from "@/lib/notices";
@@ -59,6 +60,8 @@ export function Landing({
   posts,
   showTourism,
   starts,
+  hooks,
+  places = [],
   hero,
   top,
   nextId,
@@ -81,6 +84,10 @@ export function Landing({
   showTourism: boolean;
   /** Where each course begins, for its card. */
   starts?: CourseStarts;
+  /** One sentence on each course, by its id, for its card. */
+  hooks?: Record<string, string | null>;
+  /** The places whose photos a first-time visitor sees under the opening words. */
+  places?: SpotListItem[];
   /** For a returning visitor: their next place in place of the banner photos (left out: the photos). */
   hero?: ReactNode;
   /** The course that hero is about, so the other courses' cards leave it out. */
@@ -189,7 +196,7 @@ export function Landing({
       <CourseMapSection
         ground={g}
         labels={{ courses: others ? t`ほかのコース` : w.routesHeading, map: w.mapHeading }}
-        line={<CourseCards routes={routes} starts={starts} skip={others ? nextId : undefined} locale={locale} />}
+        line={<CourseCards routes={routes} starts={starts} hooks={hooks} skip={others ? nextId : undefined} locale={locale} />}
         map={<LandingMap routes={routes} look={mapLook} />}
         decoration={seam ? <SeamFade from={drawn[drawn.length - 2] ?? null} to={g} /> : null}
       />
@@ -369,11 +376,18 @@ export function Landing({
     {top || still ? null : <ScrollProgress />}
     {still ? null : <ScrollCue />}
     <div data-landing-top="" className="grid grid-cols-1 gap-10 @[42rem]:grid-cols-2 @[42rem]:gap-x-8">
-      {/* The photos and line, then what the site is in two lines and the first courses; a returning visitor sees their next place. */}
+      {/* The photos and line, then a few lines on why to come, photos of places, and the courses; a returning visitor sees their next place. */}
       {ownHero ? (
         <div className={`${edge} -mb-10`}>
-          {hero ?? <LandingHero slides={slides} locale={locale} line={w.heroLine} bare />}
-          {audience === "first" ? <p className="mx-auto w-full max-w-5xl px-5 pt-6 text-xl font-bold leading-relaxed @[42rem]:px-10">{w.leadText}</p> : null}
+          {hero ?? <LandingHero slides={slides} locale={locale} line={w.heroLine} bare={audience === "member"} />}
+          {audience === "first" ? (
+            <Chapter ground="story-ground-surface" heading={<span className="whitespace-pre-line">{w.leadHeading}</span>} id="lead-title" wide={<PlacePhotos places={places} locale={locale} />}>
+              <p className="whitespace-pre-line text-xl leading-loose">{w.leadText}</p>
+              <Link href="/story" className="tap-target inline-flex items-center text-lg font-bold underline underline-offset-4">
+                <Trans>ストーリーを読む</Trans>
+              </Link>
+            </Chapter>
+          ) : null}
         </div>
       ) : null}
 

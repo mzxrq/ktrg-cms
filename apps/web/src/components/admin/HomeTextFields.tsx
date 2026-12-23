@@ -13,7 +13,7 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
   const { t } = useLingui();
   const text = parseHomeText(body);
   const groups: { name: string; slots: { slot: HomeSlot; label: string }[] }[] = [
-    { name: t`いちばん上`, slots: [{ slot: "heroLine", label: t`メイン画像上のキャッチコピー` }, { slot: "leadText", label: t`メイン画像の下の紹介文` }] },
+    { name: t`いちばん上`, slots: [{ slot: "heroLine", label: t`メイン画像上のキャッチコピー` }, { slot: "leadHeading", label: t`紹介文の見出し` }, { slot: "leadText", label: t`メイン画像の下の紹介文` }] },
     {
       name: t`歩き方`,
       slots: [

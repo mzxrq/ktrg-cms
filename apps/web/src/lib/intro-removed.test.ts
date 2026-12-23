@@ -58,7 +58,7 @@ test("the home page's logo bar is not shown just because the visitor scrolled", 
 // 2026-12-04 (user): the phone bar's small logo is hidden over the banner's big white one, and the quick access links go where asked.
 test("the home banner hides the bar's logo, and the page links the Japan Heritage portal", () => {
   const hero = readFileSync(join(src, "components", "landing", "LandingHero.tsx"), "utf8");
-  expect(hero).toMatch(/data-hero-logo=\{bare \? "" : undefined\}/);
+  expect(hero).toMatch(/data-hero-logo=""/);
   expect(readFileSync(join(src, "app", "globals.css"), "utf8")).toMatch(/body:has\(\[data-hero-logo\]\) \.site-header-bar a\[href="\/"\] \{\s*visibility: hidden;/);
   expect(readFileSync(join(src, "components", "landing", "Landing.tsx"), "utf8")).toContain("href={JAPAN_HERITAGE_URL}");
 });
@@ -66,9 +66,8 @@ test("the home banner hides the bar's logo, and the page links the Japan Heritag
 test("the short banner has no scroll cue and keeps its words clear of the language drop-down", () => {
   const hero = readFileSync(join(src, "components", "landing", "LandingHero.tsx"), "utf8");
   expect(hero).not.toMatch(/ScrollCue/);
-  expect(hero).toMatch(/bare \? "pb-4 pt-16 @\[42rem\]:pt-6"/);
-  expect(hero).toMatch(/\$\{bare \? "" : "tall:block/);
+  expect(hero).toMatch(/pb-4 pt-16 text-center @\[42rem\]:pt-6"/);
   // No greeting over the photos (2026-12-04, user), and the words stay inside the picture.
   expect(hero).not.toMatch(/title\?: ReactNode/);
-  expect(hero).toMatch(/relative overflow-hidden \$\{bare/);
+  expect(hero).toMatch(/relative overflow-hidden bg-surface \$\{bare/);
 });

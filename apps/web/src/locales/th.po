@@ -17,8 +17,8 @@ msgstr ""
 msgid "（{ageText}・{0} MB）"
 msgstr "({ageText} · {0} MB)"
 
-#: src/components/landing/Landing.tsx:223
-#: src/components/landing/Landing.tsx:257
+#: src/components/landing/Landing.tsx:230
+#: src/components/landing/Landing.tsx:264
 msgid "（公式サイト、新しいタブで開きます）"
 msgstr "(เว็บไซต์ทางการ เปิดในแท็บใหม่)"
 
@@ -51,7 +51,7 @@ msgstr ""
 
 #: src/app/(public)/routes/[id]/access/page.tsx:42
 #: src/components/AccessList.tsx:29
-#: src/components/landing/Landing.tsx:233
+#: src/components/landing/Landing.tsx:240
 #: src/components/navigation/NavFarCard.tsx:41
 msgid "（外部サイトを新しいタブで開きます）"
 msgstr "(เปิดเว็บไซต์ภายนอกในแท็บใหม่)"
@@ -583,7 +583,7 @@ msgid "{title}を読み込めませんでした。時間をおいてページを
 msgstr ""
 
 #: src/components/landing/Journey.tsx:75
-#: src/components/landing/Landing.tsx:314
+#: src/components/landing/Landing.tsx:321
 msgid "{TOTAL_MOUNDS}か所"
 msgstr "{TOTAL_MOUNDS} จุด"
 
@@ -733,7 +733,8 @@ msgid "「状況の補足」（日本語）を入力してください。「現�
 msgstr ""
 
 #: src/components/landing/useHomeWords.ts:9
-msgid "「祈り」を見つめる再発見の旅"
+msgid "「祈り」を見つめる\n"
+"再発見の旅"
 msgstr "การเดินทางแห่งศรัทธาและการค้นพบครั้งใหม่"
 
 #. placeholder {0}: p.line
@@ -761,7 +762,7 @@ msgstr ""
 msgid "<0/>から"
 msgstr ""
 
-#: src/components/landing/CourseCards.tsx:48
+#: src/components/landing/CourseCards.tsx:49
 msgid "<0/>から出発"
 msgstr "เริ่มที่ <0/>"
 
@@ -1381,7 +1382,7 @@ msgstr "หลังจากกรอกชื่อและข้อมูล
 msgid "お名前は未設定です"
 msgstr "ยังไม่ได้ตั้งชื่อ"
 
-#: src/components/landing/Landing.tsx:247
+#: src/components/landing/Landing.tsx:254
 msgid "お土産"
 msgstr "ของฝาก"
 
@@ -1509,7 +1510,7 @@ msgstr "ตัวอักษรหนาอ่านชัด"
 msgid "クリックでこの点を削除"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:246
+#: src/components/landing/Landing.tsx:253
 msgid "グルメ"
 msgstr "อาหาร"
 
@@ -1534,7 +1535,7 @@ msgstr "สะสมแสตมป์ครบตามขีดจำกัด
 #: src/components/admin/FuriganaOverview.tsx:143
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/Journey.tsx:73
-#: src/components/landing/Landing.tsx:312
+#: src/components/landing/Landing.tsx:319
 #: src/components/places/DirectoryView.tsx:81
 #: src/components/site-tabs.tsx:15
 msgid "コース"
@@ -1696,8 +1697,7 @@ msgstr ""
 msgid "コースを削除"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:146
-#: src/components/landing/LandingHero.tsx:76
+#: src/components/landing/Landing.tsx:153
 msgid "コースを探す"
 msgstr "ค้นหาเส้นทาง"
 
@@ -2408,7 +2408,7 @@ msgid "ご案内"
 msgstr "ข้อมูลทั่วไป"
 
 #: src/components/admin/HomeLayoutEditor.tsx:59
-#: src/components/landing/useHomeWords.ts:27
+#: src/components/landing/useHomeWords.ts:28
 msgid "さあ、始めましょう"
 msgstr ""
 
@@ -2714,7 +2714,7 @@ msgstr ""
 msgid "スタンプを獲得しました！"
 msgstr "ได้รับแสตมป์แล้ว!"
 
-#: src/components/landing/useHomeWords.ts:12
+#: src/components/landing/useHomeWords.ts:13
 msgid "スタンプを集める"
 msgstr "สะสมตราประทับ"
 
@@ -2789,7 +2789,7 @@ msgstr ""
 msgid "スタンプ獲得者数"
 msgstr ""
 
-#: src/components/landing/useHomeWords.ts:13
+#: src/components/landing/useHomeWords.ts:14
 msgid "スタンプ設置場所の近くでボタンを押すと、スタンプが記録されます。現在地はボタンを押したときに一度だけ確認し、保存しません。"
 msgstr "กดปุ่มเมื่ออยู่ใกล้จุดสะสมแสตมป์เพื่อบันทึกแสตมป์ ระบบจะตรวจสอบตำแหน่งปัจจุบันเพียงครั้งเดียวเมื่อกดปุ่มและจะไม่บันทึกไว้"
 
@@ -2802,7 +2802,8 @@ msgid "すでに非公開になっている経由地があります（{names}）
 msgstr ""
 
 #: src/components/landing/Journey.tsx:66
-#: src/components/landing/Landing.tsx:309
+#: src/components/landing/Landing.tsx:316
+#: src/components/landing/Landing.tsx:387
 msgid "ストーリーを読む"
 msgstr "อ่านเรื่องราว"
 
@@ -2955,7 +2956,7 @@ msgstr ""
 msgid "その他"
 msgstr ""
 
-#: src/components/landing/CourseCards.tsx:68
+#: src/components/landing/CourseCards.tsx:69
 msgid "その他のコースは準備中です。"
 msgstr "เส้นทางอื่นกำลังเตรียมการ"
 
@@ -3700,7 +3701,7 @@ msgstr "เพิ่มลงในหน้าจอโฮมได้"
 msgid "ほかにもあります。もう少し入れて絞ってください。"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:191
+#: src/components/landing/Landing.tsx:198
 msgid "ほかのコース"
 msgstr "เส้นทางอื่น"
 
@@ -3939,7 +3940,7 @@ msgstr ""
 msgid "よく見られたページ"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:395
+#: src/components/landing/Landing.tsx:409
 msgid "より引用しています。"
 msgstr "ได้รับการนำมาอ้างอิงในหน้านี้"
 
@@ -4027,7 +4028,7 @@ msgstr ""
 msgid "ラリーを検索"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:149
+#: src/components/landing/Landing.tsx:156
 #: src/components/RestoreStamps.tsx:44
 msgid "ラリーを見る"
 msgstr "ดูแรลลี่"
@@ -4232,8 +4233,7 @@ msgstr "ออกจากระบบ"
 #: src/components/auth/RegisterFlow.tsx:194
 #: src/components/blog/CommentSection.tsx:127
 #: src/components/GuestNag.tsx:88
-#: src/components/landing/Landing.tsx:155
-#: src/components/landing/LandingHero.tsx:82
+#: src/components/landing/Landing.tsx:162
 #: src/components/ProfileSettings.tsx:225
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
@@ -4495,7 +4495,7 @@ msgstr "ส่งทันที"
 msgid "今後はこの確認を表示しない"
 msgstr ""
 
-#: src/components/landing/useHomeWords.ts:14
+#: src/components/landing/useHomeWords.ts:15
 msgid "今歩けるコース"
 msgstr "เส้นทางที่เปิดให้เดิน"
 
@@ -4669,7 +4669,7 @@ msgstr "เกี่ยวกับระดับความเหนื่อ
 msgid "体力の目安と道の険しさについて"
 msgstr "เกี่ยวกับระดับความเหนื่อยและความยากของเส้นทาง"
 
-#: src/components/landing/Landing.tsx:248
+#: src/components/landing/Landing.tsx:255
 msgid "体験"
 msgstr "กิจกรรมสัมผัสประสบการณ์"
 
@@ -4952,11 +4952,11 @@ msgstr "แผนที่แสดงตำแหน่งของทั้ง
 
 #: src/components/landing/CourseTrail.tsx:18
 #: src/components/landing/Journey.tsx:73
-#: src/components/landing/Landing.tsx:312
+#: src/components/landing/Landing.tsx:319
 msgid "全{TOTAL_ROUTES}コース"
 msgstr "ทั้งหมด {TOTAL_ROUTES} เส้นทาง"
 
-#: src/components/landing/CourseCards.tsx:72
+#: src/components/landing/CourseCards.tsx:73
 msgid "全{TOTAL_ROUTES}コースを見る"
 msgstr "ดูทั้งหมด {TOTAL_ROUTES} เส้นทาง"
 
@@ -4965,7 +4965,7 @@ msgid "全{total}か所のスタンプを獲得しました"
 msgstr "สะสมแสตมป์ครบทั้ง {total} จุดแล้ว"
 
 #: src/app/(public)/sitemap/page.tsx:96
-#: src/components/landing/useHomeWords.ts:15
+#: src/components/landing/useHomeWords.ts:16
 #: src/components/map/MapScreen.tsx:283
 msgid "全体マップ"
 msgstr "แผนที่ภาพรวม"
@@ -4984,7 +4984,7 @@ msgstr "เต็มหน้าจอ"
 msgid "公式サイト"
 msgstr ""
 
-#: src/components/landing/useHomeWords.ts:20
+#: src/components/landing/useHomeWords.ts:21
 msgid "公式サイトで詳しく見る"
 msgstr "ดูเพิ่มเติมบนเว็บไซต์ทางการ"
 
@@ -5275,7 +5275,7 @@ msgstr ""
 msgid "写真とURL"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:391
+#: src/components/landing/Landing.tsx:405
 msgid "写真と文章の一部は、"
 msgstr "รูปภาพและเนื้อหาบางส่วนจาก"
 
@@ -5369,12 +5369,12 @@ msgstr ""
 
 #: src/components/admin/HomeLayoutEditor.tsx:63
 #: src/components/admin/HomeTextFields.tsx:50
-#: src/components/landing/useHomeWords.ts:22
+#: src/components/landing/useHomeWords.ts:23
 msgid "出かける前に"
 msgstr ""
 
 #: src/components/CheckOfficial.tsx:5
-#: src/components/landing/useHomeWords.ts:26
+#: src/components/landing/useHomeWords.ts:27
 msgid "出かける前に公式サイトで最新情報を確認してください。"
 msgstr "กรุณาตรวจสอบข้อมูลล่าสุดจากเว็บไซต์ทางการก่อนออกเดินทาง"
 
@@ -5719,7 +5719,7 @@ msgstr ""
 msgid "動画URLは https:// で始まるYouTube、またはアップロード済み動画（.mp4・.webm）のみ指定できます。"
 msgstr "URL วิดีโอต้องเป็นลิงก์ YouTube ที่ขึ้นต้นด้วย https:// หรือวิดีโอที่อัปโหลดไว้ (.mp4, .webm) เท่านั้น"
 
-#: src/components/landing/useHomeWords.ts:19
+#: src/components/landing/useHomeWords.ts:20
 msgid "動画で見る"
 msgstr "ชมวิดีโอ"
 
@@ -6054,7 +6054,7 @@ msgstr "แสดงสิ่งอำนวยความสะดวกใก
 msgid "和歌山県"
 msgstr ""
 
-#: src/components/landing/useHomeWords.ts:17
+#: src/components/landing/useHomeWords.ts:18
 msgid "和泉山脈から金剛山地へ。大阪・和歌山・奈良の境にのびるこの山並みは、古くから「葛城」と呼ばれ、神の宿る山として敬われてきました。山で心身を鍛える修験道を開いたと伝わる役行者が、初めて修行をしたのも、この山々だといわれています。"
 msgstr "จากเทือกเขาอิซุมิสู่ทิวเขาคองโก แนวเขาที่ทอดยาวตามพรมแดนโอซาก้า วากายามะ และนาราแห่งนี้ได้รับการขนานนามมาแต่โบราณว่า “คัตสึรางิ” และเป็นที่เคารพในฐานะขุนเขาศักดิ์สิทธิ์อันเป็นที่สถิตของเทพเจ้า เล่าขานกันว่า เอ็นโนะเกียวจะ ผู้ก่อตั้งวิถีชูเก็นโดซึ่งเป็นการฝึกฝนกายและใจท่ามกลางขุนเขา ก็ได้เริ่มต้นบำเพ็ญตบะเป็นครั้งแรก ณ เทือกเขาแห่งนี้"
 
@@ -6532,7 +6532,7 @@ msgstr "เปิดตามฤดูกาล"
 msgid "完了"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:249
+#: src/components/landing/Landing.tsx:256
 msgid "宿泊"
 msgstr "ที่พัก"
 
@@ -6623,11 +6623,11 @@ msgstr ""
 msgid "履歴を読み込めませんでした。"
 msgstr ""
 
-#: src/components/landing/useHomeWords.ts:23
+#: src/components/landing/useHomeWords.ts:24
 msgid "山道が含まれます。事前に天候を確認し、飲み物・軽食、歩きやすい靴を用意してください。"
 msgstr "เส้นทางมีช่วงเดินป่าและขึ้นเขา กรุณาตรวจสอบสภาพอากาศล่วงหน้า และเตรียมน้ำดื่ม อาหารว่าง รวมถึงรองเท้าที่เหมาะแก่การเดิน"
 
-#: src/components/landing/useHomeWords.ts:24
+#: src/components/landing/useHomeWords.ts:25
 msgid "山間部は電波がつながりにくい場合があります。"
 msgstr "บริเวณพื้นที่ภูเขาอาจมีสัญญาณโทรศัพท์อ่อนหรือไม่มีสัญญาณ"
 
@@ -6715,7 +6715,7 @@ msgstr ""
 msgid "影の色"
 msgstr ""
 
-#: src/components/landing/useHomeWords.ts:18
+#: src/components/landing/useHomeWords.ts:19
 msgid "役小角（役行者）"
 msgstr "เอ็นโนะโอซูนุ (เอ็นโนะเกียวจะ)"
 
@@ -7037,7 +7037,7 @@ msgstr "ย่อขนาดเฉพาะตัวอักษร ขนา�
 msgid "文字の大きさや画面の見え方を変更できます。"
 msgstr "ปรับขนาดตัวอักษรและรูปแบบการแสดงผลหน้าจอ"
 
-#: src/app/(public)/page.tsx:68
+#: src/app/(public)/page.tsx:72
 msgid "文字やボタンの大きさを変更できます。"
 msgstr "คุณสามารถปรับขนาดตัวอักษรและปุ่มได้"
 
@@ -7123,8 +7123,7 @@ msgstr ""
 #: src/components/admin/MonthlyReport.tsx:505
 #: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
-#: src/components/landing/Landing.tsx:143
-#: src/components/landing/LandingHero.tsx:73
+#: src/components/landing/Landing.tsx:150
 #: src/components/navigation/NavFarCard.tsx:118
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
@@ -7206,15 +7205,15 @@ msgstr "เฉพาะภาษาญี่ปุ่น"
 msgid "日本語字幕です。再アップロードすると上書きされます。動画ファイルを差し替えた場合は、字幕も再度アップロードしてください。"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:231
+#: src/components/landing/Landing.tsx:238
 msgid "日本遺産"
 msgstr "มรดกญี่ปุ่น (Japan Heritage)"
 
-#: src/components/landing/Landing.tsx:215
+#: src/components/landing/Landing.tsx:222
 msgid "日本遺産 葛城修験ストーリー"
 msgstr "เรื่องราวมรดกญี่ปุ่น คัตสึรางิชูเก็น"
 
-#: src/components/landing/Landing.tsx:205
+#: src/components/landing/Landing.tsx:212
 msgid "日本遺産「葛城修験」PR動画（180秒）"
 msgstr "วิดีโอประชาสัมพันธ์มรดกญี่ปุ่น “คัตสึรางิชูเก็น” (180 วินาที)"
 
@@ -7513,7 +7512,7 @@ msgstr ""
 msgid "構成内容を保存"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:217
+#: src/components/landing/Landing.tsx:224
 msgid "構成文化財"
 msgstr "มรดกทางวัฒนธรรมที่เกี่ยวข้อง"
 
@@ -7688,13 +7687,17 @@ msgstr "ออกเดินตามเส้นทางเพื่อสะ
 
 #: src/components/admin/HomeTextFields.tsx:18
 #: src/components/admin/HomeTextFields.tsx:61
-#: src/components/landing/useHomeWords.ts:11
+#: src/components/landing/useHomeWords.ts:12
 msgid "歩き方"
 msgstr "วิธีเดิน"
 
 #: src/components/admin/HomeLayoutEditor.tsx:53
 msgid "歩き方と葛城修験とは"
 msgstr ""
+
+#: src/components/landing/LandingHero.tsx:66
+msgid "歩けるコースを見る"
+msgstr "ดูเส้นทางที่เปิดให้เดิน"
 
 #: src/components/JourneyFacts.tsx:45
 msgid "歩行時間"
@@ -7772,11 +7775,41 @@ msgstr "จุดควรระวัง"
 msgid "海"
 msgstr "ทะเล"
 
+#: src/components/landing/useHomeWords.ts:10
+msgid "海から始まる、\n"
+"祈りの道"
+msgstr "เส้นทางแห่งการสวดภาวนาที่เริ่มต้นจากทะเล"
+
 #. placeholder {0}: ridge.courses
 #. placeholder {1}: ridge.topM
 #: src/components/landing/Journey.tsx:105
 msgid "海から山へ。{0}コースの標高をつないだ高低図です（最高地点：約{1}m）。"
 msgstr "จากท้องทะเลสู่ยอดเขา: กราฟความสูงต่อเนื่องทั้ง {0} เส้นทาง (จุดสูงสุดประมาณ {1} ม.)"
+
+#: src/components/landing/useHomeWords.ts:11
+msgid "海に浮かぶ友ヶ島から、\n"
+"奈良へ連なる山々まで。\n"
+"約{TRAIL_KM}kmの道が続きます。\n"
+"\n"
+"7世紀に役行者が\n"
+"開いたと伝わる道を、\n"
+"今も山伏が歩いています。\n"
+"\n"
+"海辺の岩屋、山あいの社、\n"
+"森に残る砲台。\n"
+"その先に何があるのか、\n"
+"ご自身の足でお確かめください。"
+msgstr "จากหมู่เกาะโทโมงาชิมะกลางทะเล\n"
+"สู่ขุนเขาแห่งนารา\n"
+"เส้นทางทอดยาวราว {TRAIL_KM} กม.\n"
+"\n"
+"เล่ากันว่าเอ็นโนะเกียวจะ\n"
+"เปิดเส้นทางนี้ในศตวรรษที่ 7\n"
+"และวันนี้ยามาบุชิก็ยังคงเดินอยู่\n"
+"\n"
+"ถ้ำริมทะเล ศาลเจ้ากลางเขา\n"
+"ป้อมปืนใหญ่ในป่า\n"
+"มาพิสูจน์ด้วยตัวคุณเองว่ามีอะไรรออยู่ข้างหน้า"
 
 #: src/app/(admin)/admin/page.tsx:38
 #: src/components/auth/authUi.tsx:52
@@ -8187,8 +8220,7 @@ msgid "登録ユーザー数は、アカウントを作成した参加者の数�
 msgstr ""
 
 #: src/components/auth/RegisterFlow.tsx:192
-#: src/components/landing/Landing.tsx:153
-#: src/components/landing/LandingHero.tsx:80
+#: src/components/landing/Landing.tsx:160
 msgid "登録済みの方は"
 msgstr "มีบัญชีอยู่แล้ว?"
 
@@ -8449,7 +8481,7 @@ msgid "約{n}m"
 msgstr "ประมาณ {n} ม."
 
 #: src/components/landing/Journey.tsx:74
-#: src/components/landing/Landing.tsx:313
+#: src/components/landing/Landing.tsx:320
 msgid "約{TRAIL_KM}km"
 msgstr "ประมาณ {TRAIL_KM} กม."
 
@@ -8469,6 +8501,10 @@ msgstr ""
 msgid "紹介をスキップ"
 msgstr "ข้ามคำแนะนำ"
 
+#: src/components/admin/HomeTextFields.tsx:16
+msgid "紹介文の見出し"
+msgstr ""
+
 #: src/components/navigation/NavigationHud.tsx:574
 msgid "終了"
 msgstr "จบ"
@@ -8479,7 +8515,7 @@ msgstr ""
 
 #: src/components/landing/DeskPanel.tsx:42
 #: src/components/landing/Journey.tsx:75
-#: src/components/landing/Landing.tsx:314
+#: src/components/landing/Landing.tsx:321
 #: src/components/PointKindName.tsx:9
 msgid "経塚"
 msgstr "เนินฝังพระสูตร"
@@ -8671,7 +8707,7 @@ msgstr "อ่านเพิ่มเติม"
 
 #: src/components/JourneyFacts.tsx:39
 #: src/components/landing/Journey.tsx:74
-#: src/components/landing/Landing.tsx:313
+#: src/components/landing/Landing.tsx:320
 msgid "総距離"
 msgstr "ระยะทางรวม"
 
@@ -8902,7 +8938,7 @@ msgstr ""
 
 #: src/app/layout.tsx:37
 #: src/components/admin/MonthlyReport.tsx:384
-#: src/components/landing/LandingHero.tsx:59
+#: src/components/landing/LandingHero.tsx:28
 msgid "葛城修験"
 msgstr "คัตสึรางิชูเก็น (Katsuragi Shugen)"
 
@@ -8919,7 +8955,7 @@ msgstr ""
 #: src/components/admin/HomeLayoutEditor.tsx:57
 #: src/components/admin/HomeTextFields.tsx:33
 #: src/components/admin/HomeTextFields.tsx:61
-#: src/components/landing/useHomeWords.ts:16
+#: src/components/landing/useHomeWords.ts:17
 msgid "葛城修験とは"
 msgstr ""
 
@@ -8931,7 +8967,7 @@ msgstr "อ่านบทความเกี่ยวกับคัตสึ
 msgid "葛城修験のコース情報や、現地の様子をお届けします。"
 msgstr "อัปเดตข้อมูลเส้นทางและบรรยากาศจากพื้นที่จริงของคัตสึรางิชูเก็น"
 
-#: src/components/landing/Landing.tsx:216
+#: src/components/landing/Landing.tsx:223
 msgid "葛城修験の基礎知識"
 msgstr "ความรู้พื้นฐานเกี่ยวกับคัตสึรางิชูเก็น"
 
@@ -8947,11 +8983,7 @@ msgstr "เรื่องราวของคัตสึรางิชูเ
 msgid "葛城修験の道のり"
 msgstr "เส้นทางแห่งคัตสึรางิชูเก็น"
 
-#: src/components/landing/useHomeWords.ts:10
-msgid "葛城修験の道をたどる、全{TOTAL_ROUTES}コースの案内です。地図と音声案内で歩き、スタンプを集められます。"
-msgstr "แนะนำ {TOTAL_ROUTES} เส้นทางตามรอยคัตสึรางิชูเก็น เดินด้วยแผนที่และเสียงนำทาง พร้อมสะสมตราประทับ"
-
-#: src/components/landing/Landing.tsx:393
+#: src/components/landing/Landing.tsx:407
 msgid "葛城修験日本遺産活用推進協議会の公式サイト"
 msgstr "เว็บไซต์ทางการของสภาส่งเสริมการใช้ประโยชน์มรดกญี่ปุ่นคัตสึรางิชูเก็น"
 
@@ -9036,7 +9068,7 @@ msgstr ""
 msgid "表示ラベル（英語・任意）"
 msgstr ""
 
-#: src/app/(public)/page.tsx:65
+#: src/app/(public)/page.tsx:69
 msgid "表示を見やすく設定しませんか？"
 msgstr "ปรับการแสดงผลให้อ่านง่ายขึ้นไหม?"
 
@@ -9147,7 +9179,7 @@ msgstr ""
 msgid "見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。"
 msgstr ""
 
-#: src/components/landing/Landing.tsx:245
+#: src/components/landing/Landing.tsx:252
 msgid "観光"
 msgstr "ท่องเที่ยว"
 
@@ -9157,7 +9189,7 @@ msgstr "เว็บไซต์ท่องเที่ยว"
 
 #: src/components/admin/HomeLayoutEditor.tsx:62
 #: src/components/admin/HomeTextFields.tsx:45
-#: src/components/landing/useHomeWords.ts:21
+#: src/components/landing/useHomeWords.ts:22
 msgid "観光情報"
 msgstr ""
 
@@ -9613,7 +9645,7 @@ msgstr ""
 msgid "通行止めなど、運営からのお知らせを確認できます。"
 msgstr "ตรวจสอบประกาศจากผู้ดูแล เช่น การปิดเส้นทาง"
 
-#: src/components/landing/useHomeWords.ts:25
+#: src/components/landing/useHomeWords.ts:26
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返してください。"
 msgstr "หากเส้นทางปิดหรือไม่สามารถผ่านได้ กรุณาอย่าฝืนเดินต่อและให้เดินย้อนกลับอย่างปลอดภัย"
 
