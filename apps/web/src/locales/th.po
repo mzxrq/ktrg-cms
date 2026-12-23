@@ -536,11 +536,11 @@ msgstr ""
 msgid "{row}行目を削除"
 msgstr ""
 
-#: src/components/StopList.tsx:185
+#: src/components/StopList.tsx:189
 msgid "{shownKm} km"
 msgstr "{shownKm} กม."
 
-#: src/components/StopList.tsx:183
+#: src/components/StopList.tsx:187
 msgid "{shownKm} km・徒歩約{minutes}分"
 msgstr "{shownKm} กม. · เดินประมาณ {minutes} นาที"
 
@@ -777,7 +777,7 @@ msgstr ""
 msgid "<0/>から"
 msgstr ""
 
-#: src/components/landing/CourseCards.tsx:51
+#: src/components/landing/CourseCards.tsx:59
 msgid "<0/>から出発"
 msgstr "เริ่มที่ <0/>"
 
@@ -1537,7 +1537,7 @@ msgstr "สะสมแสตมป์ครบตามขีดจำกัด
 
 #: src/app/(admin)/admin/routes/page.tsx:23
 #: src/app/(public)/blog/[id]/page.tsx:107
-#: src/app/(public)/routes/page.tsx:17
+#: src/app/(public)/routes/page.tsx:22
 #: src/app/(public)/sitemap/page.tsx:96
 #: src/components/admin/admin-menu.tsx:55
 #: src/components/admin/AdminCommandPalette.tsx:54
@@ -1573,7 +1573,7 @@ msgstr ""
 
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
-#: src/components/landing/CourseCards.tsx:34
+#: src/components/landing/CourseCards.tsx:36
 #: src/components/places/DirectoryView.tsx:129
 #: src/components/RouteView.tsx:195
 msgid "コース{0}"
@@ -1650,7 +1650,7 @@ msgstr "เรียงตามระยะใกล้จุดเริ่ม
 msgid "コースの動画"
 msgstr "วิดีโอแนะนำเส้นทาง"
 
-#: src/app/(public)/routes/page.tsx:54
+#: src/app/(public)/routes/page.tsx:64
 msgid "コースの案内は準備中です。"
 msgstr "ข้อมูลแนะนำเส้นทางกำลังอยู่ในระหว่างเตรียมการ"
 
@@ -1712,6 +1712,10 @@ msgstr ""
 msgid "コースを削除"
 msgstr ""
 
+#: src/app/(public)/routes/page.tsx:87
+msgid "コースを地図で見る"
+msgstr "ดูเส้นทางบนแผนที่"
+
 #: src/components/landing/Landing.tsx:153
 msgid "コースを探す"
 msgstr "ค้นหาเส้นทาง"
@@ -1754,11 +1758,12 @@ msgstr "เลือกเส้นทาง"
 #: src/app/(public)/grading/page.tsx:51
 #: src/app/(public)/routes/[id]/page.tsx:50
 #: src/app/(public)/routes/[id]/page.tsx:97
-#: src/app/(public)/routes/page.tsx:42
+#: src/app/(public)/routes/page.tsx:54
 #: src/app/(public)/sitemap/page.tsx:97
 #: src/components/admin/NewCourseSetup.tsx:40
 #: src/components/admin/RouteEditor.tsx:516
 #: src/components/admin/RouteEditor.tsx:521
+#: src/components/SiteHeader.tsx:101
 msgid "コース一覧"
 msgstr "เส้นทางทั้งหมด"
 
@@ -1867,7 +1872,7 @@ msgstr ""
 #: src/components/map/PageMap.tsx:17
 #: src/components/RouteJourney.tsx:39
 #: src/components/RouteJourney.tsx:115
-#: src/components/StopList.tsx:134
+#: src/components/StopList.tsx:139
 #: src/lib/course-map-route.ts:13
 msgid "ゴール"
 msgstr "เส้นชัย"
@@ -2170,7 +2175,11 @@ msgstr ""
 msgid "この単語はすでに登録されています。"
 msgstr ""
 
-#: src/app/(public)/routes/page.tsx:58
+#: src/app/(public)/routes/page.tsx:83
+msgid "この地域のコースは、すべて準備中です。"
+msgstr "เส้นทางทั้งหมดในพื้นที่นี้อยู่ระหว่างเตรียมการ"
+
+#: src/app/(public)/routes/page.tsx:68
 msgid "この地域のコースはまだありません。"
 msgstr "ยังไม่มีเส้นทางในพื้นที่นี้"
 
@@ -2563,7 +2572,7 @@ msgstr "เลื่อนลง"
 #: src/components/map/PageMap.tsx:17
 #: src/components/RouteJourney.tsx:36
 #: src/components/RouteJourney.tsx:111
-#: src/components/StopList.tsx:134
+#: src/components/StopList.tsx:139
 #: src/lib/course-map-route.ts:13
 msgid "スタート"
 msgstr "จุดเริ่มต้น"
@@ -2610,9 +2619,9 @@ msgstr "แสตมป์ {0} / {1}"
 msgid "スタンプ {spotCount}か所"
 msgstr "จุดสะสมแสตมป์ {spotCount} จุด"
 
+#: src/components/landing/CourseCards.tsx:27
 #: src/components/RoutePill.tsx:55
 #: src/components/RouteView.tsx:287
-#: src/components/TrailRibbon.tsx:80
 msgid "スタンプ {stampedCount} / {spotCount}"
 msgstr "แสตมป์ {stampedCount} / {spotCount}"
 
@@ -2633,7 +2642,7 @@ msgstr ""
 msgid "スタンプスポット"
 msgstr "จุดสะสมแสตมป์"
 
-#: src/components/TrailRibbon.tsx:80
+#: src/components/landing/CourseCards.tsx:27
 msgid "スタンプスポット {spotCount}か所"
 msgstr "จุดสะสมแสตมป์ {spotCount} จุด"
 
@@ -2816,7 +2825,7 @@ msgstr "ระบบสะสมแสตมป์ไม่พร้อมใช
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/MapScreen.tsx:565
 #: src/components/map/PageMap.tsx:17
-#: src/components/StopList.tsx:281
+#: src/components/StopList.tsx:285
 #: src/lib/course-map-route.ts:13
 msgid "スタンプ済み"
 msgstr "สะสมแสตมป์แล้ว"
@@ -2875,7 +2884,7 @@ msgstr "อ่านเรื่องราว"
 #: src/components/admin/list-parts.tsx:31
 #: src/components/admin/list-parts.tsx:47
 #: src/components/places/DirectoryView.tsx:67
-#: src/components/PrefectureFilter.tsx:43
+#: src/components/PrefectureFilter.tsx:45
 msgid "すべて"
 msgstr "ทั้งหมด"
 
@@ -2895,7 +2904,7 @@ msgstr "ดูเส้นทางและจุดสะสมแสตมป
 msgid "すべてのコースと場所の地図"
 msgstr ""
 
-#: src/app/(public)/routes/page.tsx:60
+#: src/app/(public)/routes/page.tsx:70
 msgid "すべてのコースを見る"
 msgstr "ดูเส้นทางทั้งหมด"
 
@@ -3036,7 +3045,7 @@ msgstr ""
 msgid "その他"
 msgstr ""
 
-#: src/components/landing/CourseCards.tsx:71
+#: src/components/landing/CourseCards.tsx:96
 msgid "その他のコースは準備中です。"
 msgstr "เส้นทางอื่นกำลังเตรียมการ"
 
@@ -3332,7 +3341,7 @@ msgstr "ชื่อพาสคีย์ (ชื่ออุปกรณ์)"
 msgid "パスキー認証がキャンセルされました。もう一度お試しください。"
 msgstr "การยืนยันด้วยพาสคีย์ถูกยกเลิก กรุณาลองใหม่อีกครั้ง"
 
-#: src/components/StopList.tsx:195
+#: src/components/StopList.tsx:199
 msgid "バスで約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยรถบัส"
 
@@ -3510,7 +3519,7 @@ msgstr "เฟดเท่านั้น"
 msgid "フェリー"
 msgstr "เรือเฟอร์รี่"
 
-#: src/components/StopList.tsx:193
+#: src/components/StopList.tsx:197
 msgid "フェリーで約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยเรือเฟอร์รี่"
 
@@ -4548,7 +4557,7 @@ msgstr ""
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr "ไม่สามารถเผยแพร่แรลลี่ที่ว่างเปล่า หรือลบรายการทั้งหมดออกจากแรลลี่ที่เผยแพร่อยู่ได้"
 
-#: src/components/StopList.tsx:199
+#: src/components/StopList.tsx:203
 msgid "乗り物で約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยยานพาหนะ"
 
@@ -4582,6 +4591,7 @@ msgstr "ส่งทันที"
 msgid "今後はこの確認を表示しない"
 msgstr ""
 
+#: src/app/(public)/routes/page.tsx:77
 #: src/components/landing/useHomeWords.ts:15
 msgid "今歩けるコース"
 msgstr "เส้นทางที่เปิดให้เดิน"
@@ -5044,7 +5054,7 @@ msgstr "แผนที่แสดงตำแหน่งของทั้ง
 msgid "全{TOTAL_ROUTES}コース"
 msgstr "ทั้งหมด {TOTAL_ROUTES} เส้นทาง"
 
-#: src/components/landing/CourseCards.tsx:75
+#: src/components/landing/CourseCards.tsx:100
 msgid "全{TOTAL_ROUTES}コースを見る"
 msgstr "ดูทั้งหมด {TOTAL_ROUTES} เส้นทาง"
 
@@ -5085,7 +5095,7 @@ msgstr ""
 msgid "公開サイトで見る"
 msgstr ""
 
-#: src/app/(public)/routes/page.tsx:55
+#: src/app/(public)/routes/page.tsx:65
 msgid "公開され次第、ここにコースが表示されます。"
 msgstr "เส้นทางจะแสดงที่นี่ทันทีที่เปิดให้ใช้งาน"
 
@@ -6860,11 +6870,11 @@ msgstr ""
 msgid "徒歩"
 msgstr "เดินเท้า"
 
-#: src/components/StopList.tsx:224
+#: src/components/StopList.tsx:228
 msgid "徒歩 {km} km・{time}"
 msgstr ""
 
-#: src/components/StopList.tsx:220
+#: src/components/StopList.tsx:224
 msgid "徒歩 {km} km・{time}・登り{climb}m"
 msgstr ""
 
@@ -7038,7 +7048,7 @@ msgid "折りたたむ"
 msgstr "ย่อเก็บ"
 
 #: src/components/RouteJourney.tsx:101
-#: src/components/StopList.tsx:134
+#: src/components/StopList.tsx:139
 msgid "折り返し"
 msgstr "จุดกลับตัว"
 
@@ -7958,9 +7968,12 @@ msgstr "ท่าเรือ / ท่าเรือเฟอร์รี่"
 #: src/components/BookmarkList.tsx:57
 #: src/components/RallyViews.tsx:181
 #: src/components/RoutePill.tsx:39
-#: src/components/TrailRibbon.tsx:70
 msgid "準備中"
 msgstr "เร็วๆ นี้"
+
+#: src/app/(public)/routes/page.tsx:93
+msgid "準備中のコース"
+msgstr "เส้นทางที่อยู่ระหว่างเตรียมการ"
 
 #: src/components/admin/RubyEditor.tsx:36
 msgid "漢字ごとの読み"
@@ -9099,10 +9112,6 @@ msgstr "อ่านประวัติศาสตร์และจุดน
 msgid "葛城修験の物語"
 msgstr "เรื่องราวของคัตสึรางิชูเก็น"
 
-#: src/components/SiteHeader.tsx:101
-msgid "葛城修験の道のり"
-msgstr "เส้นทางแห่งคัตสึรางิชูเก็น"
-
 #: src/components/landing/Landing.tsx:407
 msgid "葛城修験日本遺産活用推進協議会の公式サイト"
 msgstr "เว็บไซต์ทางการของสภาส่งเสริมการใช้ประโยชน์มรดกญี่ปุ่นคัตสึรางิชูเก็น"
@@ -10179,7 +10188,7 @@ msgstr "รถไฟ"
 msgid "電車・バスなどで向かう"
 msgstr "เดินทางด้วยรถไฟ รถบัส หรือขนส่งสาธารณะ"
 
-#: src/components/StopList.tsx:197
+#: src/components/StopList.tsx:201
 msgid "電車で約{minutes}分"
 msgstr "ประมาณ {minutes} นาทีโดยรถไฟ"
 

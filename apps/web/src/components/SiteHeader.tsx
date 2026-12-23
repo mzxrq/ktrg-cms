@@ -98,7 +98,7 @@ export function SiteHeader({
   const onMap = /^\/map\/?$/.test(pathname);
   // The lists that carry their title up in the bar beside the logo (the page itself has no heading on a phone).
   const barTitle = /^\/routes\/?$/.test(pathname)
-    ? t`葛城修験の道のり`
+    ? t`コース一覧`
     : /^\/rallies\/?$/.test(pathname)
       ? t`スタンプラリー`
       : /^\/bookmarks\/?$/.test(pathname)

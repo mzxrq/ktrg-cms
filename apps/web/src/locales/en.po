@@ -530,11 +530,11 @@ msgstr "Row {row} latitude"
 msgid "{row}行目を削除"
 msgstr "Delete row {row}"
 
-#: src/components/StopList.tsx:185
+#: src/components/StopList.tsx:189
 msgid "{shownKm} km"
 msgstr "{shownKm} km"
 
-#: src/components/StopList.tsx:183
+#: src/components/StopList.tsx:187
 msgid "{shownKm} km・徒歩約{minutes}分"
 msgstr "{shownKm} km · About {minutes} min walk"
 
@@ -771,7 +771,7 @@ msgstr "[Return] "
 msgid "<0/>から"
 msgstr "From <0/>"
 
-#: src/components/landing/CourseCards.tsx:51
+#: src/components/landing/CourseCards.tsx:59
 msgid "<0/>から出発"
 msgstr "Starts at <0/>"
 
@@ -1531,7 +1531,7 @@ msgstr "You've reached the stamp limit for guest mode. Sign up to keep collectin
 
 #: src/app/(admin)/admin/routes/page.tsx:23
 #: src/app/(public)/blog/[id]/page.tsx:107
-#: src/app/(public)/routes/page.tsx:17
+#: src/app/(public)/routes/page.tsx:22
 #: src/app/(public)/sitemap/page.tsx:96
 #: src/components/admin/admin-menu.tsx:55
 #: src/components/admin/AdminCommandPalette.tsx:54
@@ -1567,7 +1567,7 @@ msgstr "Courses (admin)"
 
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
-#: src/components/landing/CourseCards.tsx:34
+#: src/components/landing/CourseCards.tsx:36
 #: src/components/places/DirectoryView.tsx:129
 #: src/components/RouteView.tsx:195
 msgid "コース{0}"
@@ -1644,7 +1644,7 @@ msgstr "Nearest to course start (straight-line distance)"
 msgid "コースの動画"
 msgstr "Course video"
 
-#: src/app/(public)/routes/page.tsx:54
+#: src/app/(public)/routes/page.tsx:64
 msgid "コースの案内は準備中です。"
 msgstr "Course guides are coming soon."
 
@@ -1706,6 +1706,10 @@ msgstr "Created course"
 msgid "コースを削除"
 msgstr "Deleted course"
 
+#: src/app/(public)/routes/page.tsx:87
+msgid "コースを地図で見る"
+msgstr "See the courses on the map"
+
 #: src/components/landing/Landing.tsx:153
 msgid "コースを探す"
 msgstr "Explore Courses"
@@ -1748,11 +1752,12 @@ msgstr "Select a course"
 #: src/app/(public)/grading/page.tsx:51
 #: src/app/(public)/routes/[id]/page.tsx:50
 #: src/app/(public)/routes/[id]/page.tsx:97
-#: src/app/(public)/routes/page.tsx:42
+#: src/app/(public)/routes/page.tsx:54
 #: src/app/(public)/sitemap/page.tsx:97
 #: src/components/admin/NewCourseSetup.tsx:40
 #: src/components/admin/RouteEditor.tsx:516
 #: src/components/admin/RouteEditor.tsx:521
+#: src/components/SiteHeader.tsx:101
 msgid "コース一覧"
 msgstr "All courses"
 
@@ -1861,7 +1866,7 @@ msgstr "Guides you to the next stamp spot in course order. You can start partway
 #: src/components/map/PageMap.tsx:17
 #: src/components/RouteJourney.tsx:39
 #: src/components/RouteJourney.tsx:115
-#: src/components/StopList.tsx:134
+#: src/components/StopList.tsx:139
 #: src/lib/course-map-route.ts:13
 msgid "ゴール"
 msgstr "Goal"
@@ -2164,7 +2169,11 @@ msgstr "Fit to this leg"
 msgid "この単語はすでに登録されています。"
 msgstr "This word is already in the list."
 
-#: src/app/(public)/routes/page.tsx:58
+#: src/app/(public)/routes/page.tsx:83
+msgid "この地域のコースは、すべて準備中です。"
+msgstr "All courses in this area are still being prepared."
+
+#: src/app/(public)/routes/page.tsx:68
 msgid "この地域のコースはまだありません。"
 msgstr "There are no courses in this area yet."
 
@@ -2557,7 +2566,7 @@ msgstr "Scroll"
 #: src/components/map/PageMap.tsx:17
 #: src/components/RouteJourney.tsx:36
 #: src/components/RouteJourney.tsx:111
-#: src/components/StopList.tsx:134
+#: src/components/StopList.tsx:139
 #: src/lib/course-map-route.ts:13
 msgid "スタート"
 msgstr "Start"
@@ -2604,9 +2613,9 @@ msgstr "Stamps {0} / {1}"
 msgid "スタンプ {spotCount}か所"
 msgstr "{spotCount} places with stamps"
 
+#: src/components/landing/CourseCards.tsx:27
 #: src/components/RoutePill.tsx:55
 #: src/components/RouteView.tsx:287
-#: src/components/TrailRibbon.tsx:80
 msgid "スタンプ {stampedCount} / {spotCount}"
 msgstr "Stamps {stampedCount} / {spotCount}"
 
@@ -2627,7 +2636,7 @@ msgstr "Courses with the most stamps"
 msgid "スタンプスポット"
 msgstr "Stamp spots"
 
-#: src/components/TrailRibbon.tsx:80
+#: src/components/landing/CourseCards.tsx:27
 msgid "スタンプスポット {spotCount}か所"
 msgstr "{spotCount} stamp spots"
 
@@ -2810,7 +2819,7 @@ msgstr "Stamping is currently unavailable."
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/MapScreen.tsx:565
 #: src/components/map/PageMap.tsx:17
-#: src/components/StopList.tsx:281
+#: src/components/StopList.tsx:285
 #: src/lib/course-map-route.ts:13
 msgid "スタンプ済み"
 msgstr "Stamped"
@@ -2869,7 +2878,7 @@ msgstr "Read the story"
 #: src/components/admin/list-parts.tsx:31
 #: src/components/admin/list-parts.tsx:47
 #: src/components/places/DirectoryView.tsx:67
-#: src/components/PrefectureFilter.tsx:43
+#: src/components/PrefectureFilter.tsx:45
 msgid "すべて"
 msgstr "All"
 
@@ -2889,7 +2898,7 @@ msgstr "See every course and stamp spot on the map, and start navigation from he
 msgid "すべてのコースと場所の地図"
 msgstr "Map of every course and place"
 
-#: src/app/(public)/routes/page.tsx:60
+#: src/app/(public)/routes/page.tsx:70
 msgid "すべてのコースを見る"
 msgstr "See all courses"
 
@@ -3030,7 +3039,7 @@ msgstr "As is"
 msgid "その他"
 msgstr "Other"
 
-#: src/components/landing/CourseCards.tsx:71
+#: src/components/landing/CourseCards.tsx:96
 msgid "その他のコースは準備中です。"
 msgstr "The other courses are being prepared."
 
@@ -3326,7 +3335,7 @@ msgstr "Passkey name (device)"
 msgid "パスキー認証がキャンセルされました。もう一度お試しください。"
 msgstr "Passkey verification was canceled. Please try again."
 
-#: src/components/StopList.tsx:195
+#: src/components/StopList.tsx:199
 msgid "バスで約{minutes}分"
 msgstr "About {minutes} min by bus"
 
@@ -3504,7 +3513,7 @@ msgstr "Fade only"
 msgid "フェリー"
 msgstr "Ferry"
 
-#: src/components/StopList.tsx:193
+#: src/components/StopList.tsx:197
 msgid "フェリーで約{minutes}分"
 msgstr "About {minutes} min by ferry"
 
@@ -4542,7 +4551,7 @@ msgstr "Contents"
 msgid "中身が空のラリーは公開できません。公開中のスタンプラリーを空にすることもできません。"
 msgstr "Can't publish an empty rally, or remove all items from a published rally."
 
-#: src/components/StopList.tsx:199
+#: src/components/StopList.tsx:203
 msgid "乗り物で約{minutes}分"
 msgstr "About {minutes} min by vehicle"
 
@@ -4576,6 +4585,7 @@ msgstr "Send now"
 msgid "今後はこの確認を表示しない"
 msgstr "Do not show this again"
 
+#: src/app/(public)/routes/page.tsx:77
 #: src/components/landing/useHomeWords.ts:15
 msgid "今歩けるコース"
 msgstr "Courses open now"
@@ -5038,7 +5048,7 @@ msgstr "Map showing the locations of all {count} courses"
 msgid "全{TOTAL_ROUTES}コース"
 msgstr "{TOTAL_ROUTES} courses"
 
-#: src/components/landing/CourseCards.tsx:75
+#: src/components/landing/CourseCards.tsx:100
 msgid "全{TOTAL_ROUTES}コースを見る"
 msgstr "View all {TOTAL_ROUTES} courses"
 
@@ -5079,7 +5089,7 @@ msgstr "Publishing"
 msgid "公開サイトで見る"
 msgstr "View this page on the public site"
 
-#: src/app/(public)/routes/page.tsx:55
+#: src/app/(public)/routes/page.tsx:65
 msgid "公開され次第、ここにコースが表示されます。"
 msgstr "The courses will be displayed here as soon as they are published."
 
@@ -6854,11 +6864,11 @@ msgstr "Later"
 msgid "徒歩"
 msgstr "On foot"
 
-#: src/components/StopList.tsx:224
+#: src/components/StopList.tsx:228
 msgid "徒歩 {km} km・{time}"
 msgstr "Walk {km} km · {time}"
 
-#: src/components/StopList.tsx:220
+#: src/components/StopList.tsx:224
 msgid "徒歩 {km} km・{time}・登り{climb}m"
 msgstr "Walk {km} km · {time} · {climb} m climb"
 
@@ -7032,7 +7042,7 @@ msgid "折りたたむ"
 msgstr "Collapse"
 
 #: src/components/RouteJourney.tsx:101
-#: src/components/StopList.tsx:134
+#: src/components/StopList.tsx:139
 msgid "折り返し"
 msgstr "Turnaround"
 
@@ -7952,9 +7962,12 @@ msgstr "Port or ferry"
 #: src/components/BookmarkList.tsx:57
 #: src/components/RallyViews.tsx:181
 #: src/components/RoutePill.tsx:39
-#: src/components/TrailRibbon.tsx:70
 msgid "準備中"
 msgstr "Coming soon"
+
+#: src/app/(public)/routes/page.tsx:93
+msgid "準備中のコース"
+msgstr "Courses in preparation"
 
 #: src/components/admin/RubyEditor.tsx:36
 msgid "漢字ごとの読み"
@@ -9093,10 +9106,6 @@ msgstr "Read about the history and highlights of Katsuragi Shugen."
 msgid "葛城修験の物語"
 msgstr "The Story of Katsuragi Shugen"
 
-#: src/components/SiteHeader.tsx:101
-msgid "葛城修験の道のり"
-msgstr "The Journey of Katsuragi Shugen"
-
 #: src/components/landing/Landing.tsx:407
 msgid "葛城修験日本遺産活用推進協議会の公式サイト"
 msgstr "official site of the Katsuragi Shugen Japan Heritage Promotion Council"
@@ -10173,7 +10182,7 @@ msgstr "Train"
 msgid "電車・バスなどで向かう"
 msgstr "By train, bus, or transit"
 
-#: src/components/StopList.tsx:197
+#: src/components/StopList.tsx:201
 msgid "電車で約{minutes}分"
 msgstr "About {minutes} min by train"
 

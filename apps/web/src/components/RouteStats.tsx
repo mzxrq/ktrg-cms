@@ -129,7 +129,7 @@ export function RouteStats({ route, compact = false, icons = false, inline = fal
     // Distance and time: two columns of picture and number, so the pictures stand in one line. The two star meters are wider,
     // so they share a row of their own that wraps rather than run into each other (2026-11-16, user: the stars hid an icon).
     return (
-      <p className="grid grid-cols-[minmax(6.75rem,max-content)_max-content] justify-start gap-x-5 gap-y-1 text-base font-bold tabular-nums">
+      <p className="grid grid-cols-[minmax(6.75rem,max-content)_minmax(0,max-content)] justify-start gap-x-5 gap-y-1 text-base font-bold tabular-nums">
         {parts.map(cell)}
         {levels.length > 0 ? <span className="col-span-2 flex flex-wrap gap-x-5 gap-y-1">{levels.map(cell)}</span> : null}
       </p>

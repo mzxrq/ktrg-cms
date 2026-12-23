@@ -7,8 +7,13 @@ import { EmptyState } from "@/components/EmptyState";
 import { Notice } from "@/components/Notice";
 import { PrefectureFilter } from "@/components/PrefectureFilter";
 import { SignInPrompt } from "@/components/SignInPrompt";
-import { TrailRibbon } from "@/components/TrailRibbon";
-import { filterByPrefectures, listRoutes, parsePrefectures, prefecturesOf, prefectures } from "@/lib/content";
+import { SoonCourses } from "@/components/SoonCourses";
+import { buttonStyle } from "@/components/button";
+import { CourseCardList } from "@/components/landing/CourseCards";
+import { courseHook } from "@/lib/home-places";
+import { nodeState } from "@/lib/ribbon";
+import { journeyOf, trailStops } from "@/lib/route-stops";
+import { filterByPrefectures, getRoute, listRoutes, parsePrefectures, prefecturesOf, prefectures } from "@/lib/content";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 
@@ -17,8 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: i18n._(msg`コース`) };
 }
 
-// Route list (WBS 3.2.3): the 19 routes drawn as one trail. Content comes from the CMS
-// through listRoutes(); a signed-out visitor sees the same trail without any progress.
+const GROUP_TITLE = "border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent wide:text-2xl";
+
+// Route list (WBS 3.2.3): the courses that can be walked now as large cards, then the ones in preparation as short rows.
 export default async function RoutesPage({
   searchParams,
 }: {
@@ -28,8 +34,14 @@ export default async function RoutesPage({
   const [viewer, { pref }, all] = await Promise.all([getViewer(searchParams), searchParams, listRoutes()]);
   const active = parsePrefectures(pref);
 
-  // Routes that are ready come first, the coming-soon ones after; each keeps its own number (route.order), and the sort is stable.
-  const routes = [...filterByPrefectures(all, active)].sort((a, b) => Number(a.status === "soon") - Number(b.status === "soon"));
+  const routes = filterByPrefectures(all, active);
+  const isSoon = (r: (typeof all)[number]) => nodeState({ status: r.status, stamped: r.stampedCount, total: r.spotCount }) === "soon";
+  const open = routes.filter((r) => !isSoon(r));
+  const soon = routes.filter(isSoon);
+  // shortcut: one read per open course, as on the home page (two are open now), put both in the course list's answer when many open.
+  const details = (await Promise.all(open.map((r) => getRoute(r.id)))).filter((r) => r !== undefined);
+  const starts = Object.fromEntries(details.flatMap((r) => (journeyOf(trailStops(r))?.start ? [[r.id, journeyOf(trailStops(r))!.start]] : [])));
+  const hooks = Object.fromEntries(details.map((r) => [r.id, courseHook(r, i18n.locale)]));
   const available = prefectures.filter((p) => all.some((r) => prefecturesOf(r).includes(p)));
   const base = "/routes";
 
@@ -48,8 +60,6 @@ export default async function RoutesPage({
       </div>
       </div>
 
-      {viewer.signedIn ? null : <SignInPrompt compact />}
-
       {all.length === 0 ? (
         <EmptyState title={<Trans>コースの案内は準備中です。</Trans>}>
           <Trans>公開され次第、ここにコースが表示されます。</Trans>
@@ -61,7 +71,37 @@ export default async function RoutesPage({
           </Link>
         </EmptyState>
       ) : (
-        <TrailRibbon routes={routes} hrefFor={(route) => `${base}/${route.id}`} locale={i18n.locale} headings={false} />
+        <div className="@container flex flex-col gap-10 px-4">
+          <section className="flex flex-col gap-5">
+            <h2 className={GROUP_TITLE}>
+              <Trans>今歩けるコース</Trans>
+            </h2>
+            {open.length > 0 ? (
+              <CourseCardList routes={open} starts={starts} hooks={hooks} locale={i18n.locale} full />
+            ) : (
+              <p className="text-lg">
+                <Trans>この地域のコースは、すべて準備中です。</Trans>
+              </p>
+            )}
+            <Link href="/map" className={buttonStyle("secondary", "lg", "flex @[42rem]:self-start")}>
+              <Trans>コースを地図で見る</Trans>
+            </Link>
+          </section>
+          {soon.length > 0 ? (
+            <section className="flex flex-col gap-4">
+              <h2 className={GROUP_TITLE}>
+                <Trans>準備中のコース</Trans>
+              </h2>
+              <SoonCourses routes={soon} locale={i18n.locale} />
+            </section>
+          ) : null}
+        </div>
+      )}
+
+      {viewer.signedIn ? null : (
+        <div className="wide:max-w-2xl">
+          <SignInPrompt />
+        </div>
       )}
 
       <Notice>

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { completedCount, connectorStates, nodeState, progressShare } from "./ribbon";
+import { completedCount, nodeState, progressShare } from "./ribbon";
 import { downsample, elevationArea, fitPoints, linePath, normalizePoints } from "./sketch";
 import { resolveViewer, viewerFromMe } from "./viewer";
 
@@ -33,12 +33,7 @@ describe("progressShare", () => {
   });
 });
 
-describe("connectors and counts", () => {
-  test("a connector is done only after a completed stop", () => {
-    expect(connectorStates(["complete", "inProgress", "notStarted"])).toEqual(["open", "done", "open"]);
-    expect(connectorStates(["neutral", "neutral"])).toEqual(["open", "open"]);
-  });
-
+describe("counts", () => {
   test("completed count is null when signed out", () => {
     expect(completedCount(["complete", "inProgress", "complete"], true)).toBe(2);
     expect(completedCount(["neutral", "neutral"], false)).toBeNull();
