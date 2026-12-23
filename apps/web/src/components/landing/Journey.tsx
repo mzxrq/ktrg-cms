@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Trans } from "@lingui/react/macro";
-import { buttonStyle } from "@/components/button";
-import { Chapter } from "@/components/landing/Chapter";
-import { EnNoGyoja, SutraScroll, StaffAndWaves } from "@/components/landing/Decor";
+import { Chapter, type Ground } from "@/components/landing/Chapter";
+import { EnNoGyoja, StaffAndWaves } from "@/components/landing/Decor";
 import { DeskPanel } from "@/components/landing/DeskPanel";
 import { JourneyFlow } from "@/components/landing/JourneyFlow";
 import { JourneyScene } from "@/components/landing/JourneyScene";
 import { LandingHero } from "@/components/landing/LandingHero";
+import { WalkSteps } from "@/components/landing/WalkSteps";
 import { CreditBadge } from "@/components/PhotoCredit";
 import type { BannerSlide } from "@/lib/banners";
 import type { RouteSummary } from "@/lib/content";
@@ -21,8 +21,8 @@ import { RIDGE_HEIGHT, RIDGE_WIDTH, ridgePath } from "@/lib/ridge";
 
 /**
  * The landing for a first-time visitor, as three beats (docs/landing-journey-design.md, docs/landing-story-design.md): the sea
- * (the hero), the ridge (what Katsuragi Shugen is, the real line of the whole trail) and the seals (the stamp rally). The map,
- * the video, the courses and the start (さあ、はじめましょう) follow as chapters (Landing.tsx).
+ * (the hero), the ridge (what Katsuragi Shugen is, the real line of the whole trail) and how a visit goes (the steps). Scrolling
+ * with the page (`flow`, the default) the hero stands apart, above the courses, and the steps come first (2026-12-23).
  *
  * This is the complete page as plain stacked sections: the ridge is drawn, the seals are placed, every word and button is
  * there. It is what a visitor gets with no script, with calm on, or with reduced motion. JourneyScene (motion allowed) only
@@ -39,17 +39,25 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
   // The pinned scene shows them in its picture panel; the scrolling page beside the words of each beat.
   const photos = panelPhotos(routes, slides.find((s) => s.src)?.src ?? null, "/home/top_slider_img01.jpg", 2, chapterPhotos);
   const aside = (i: number) => (flow ? <BesidePhoto photo={photos[i]!} /> : undefined);
+  const steps = (ground: Ground) => <WalkSteps w={w} ground={ground} aside={aside(1)} />;
 
   return (
     <Scene seals={TOTAL_STAMPS}>
-      {/* For anyone who does not want the introduction: a real link, first in the tab order. */}
-      <a href="#start-title" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-40 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-lg focus:font-bold focus:text-ink focus:underline">
-        <Trans>紹介をスキップ</Trans>
-      </a>
+      {flow ? null : (
+        // For anyone who does not want the introduction: a real link, first in the tab order.
+        <a href="#start-title" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-40 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-lg focus:font-bold focus:text-ink focus:underline">
+          <Trans>紹介をスキップ</Trans>
+        </a>
+      )}
       <div data-journey-stage>
-        <div data-beat="0">
-          <LandingHero slides={slides} locale={locale} line={w.heroLine} bare />
-        </div>
+        {flow ? (
+          // Scrolling with the page, the photos stand above the courses (Landing.tsx) and this section begins with how a visit goes.
+          <div data-beat="2">{steps("story-ground-paper")}</div>
+        ) : (
+          <div data-beat="0">
+            <LandingHero slides={slides} locale={locale} line={w.heroLine} bare />
+          </div>
+        )}
 
         <div data-beat="1">
           <Chapter horizontal={flow} ground="story-ground-inverse" heading={w.storyHeading} id="story-title" decoration={<StaffAndWaves />} aside={aside(0)}>
@@ -101,15 +109,7 @@ export function Journey({ slides, routes, locale, w, chapterPhotos = [], flow = 
           ) : null}
         </figure>
 
-        <div data-beat="2">
-          <Chapter horizontal={flow} ground="story-ground-surface" heading={w.rallyHeading} id="rally-title" decoration={<SutraScroll />} aside={aside(1)} asideSide="left">
-            <p className="font-serif text-2xl font-bold leading-snug">{w.rallyLead}</p>
-            <p className="text-lg leading-9">{w.rallyText}</p>
-            <Link href="/rallies" className={buttonStyle("secondary", "lg", "flex w-full @[34rem]:w-fit")}>
-              <Trans>スタンプラリーを見る</Trans>
-            </Link>
-          </Chapter>
-        </div>
+        {flow ? null : <div data-beat="2">{steps("story-ground-surface")}</div>}
 
         {/* A desktop's picture panel and step marker (drawn only there, only while the pinned scene is live; see DeskPanel). */}
         {flow ? null : <DeskPanel photos={photos} />}

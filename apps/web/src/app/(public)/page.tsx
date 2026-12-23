@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import Link from "next/link";
-import { HomeProgress } from "@/components/landing/HomeProgress";
+import { HomeProgress, NextHero } from "@/components/landing/HomeProgress";
 import { Landing } from "@/components/landing/Landing";
 import { listBanners, slidesToShow } from "@/lib/banners";
 import { getRoute, listRoutes, sampleContentEnabled, type RouteSummary } from "@/lib/content";
@@ -17,8 +17,9 @@ import { homeIntroVideo } from "@/lib/video";
 import { getPrefs } from "@/lib/server-prefs";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
+import { courseAhead } from "@/lib/home-next";
 import { TOTAL_STAMPS } from "@/lib/rally";
-import { nodeState } from "@/lib/ribbon";
+import { journeyOf, trailStops } from "@/lib/route-stops";
 
 /** The course to offer next: one that is part-way, else the first one with a stamp still to collect. */
 function courseToContinue(routes: RouteSummary[]): RouteSummary | undefined {
@@ -26,17 +27,19 @@ function courseToContinue(routes: RouteSummary[]): RouteSummary | undefined {
   return ready.find((r) => (r.stampedCount ?? 0) > 0 && (r.stampedCount ?? 0) < r.spotCount) ?? ready.find((r) => (r.stampedCount ?? 0) < r.spotCount);
 }
 
-// The home page. Everyone sees the same sections (banners, notices, the courses, about, map, before you go); a signed-in
-// visitor gets a greeting, where to go on, and their progress in place of the sign-up hero.
+// The home page. A first visit opens on the courses; a returning visitor on their next place and their stamps.
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ as?: string }> }) {
   // The visitor and the page's data do not depend on each other: one round of requests.
   const i18n = await initLingui();
   const [viewer, all, notices, banners, posts, sections, text, chapterPhotos, mapLook, layout, pages] = await Promise.all([getViewer(searchParams), listRoutes(), listNotices(), listBanners(), listPosts(), getHomeSections(), homeTextFor(i18n.locale), homePhotosFor(i18n.locale), getMapSettings(), getHomeLayout(), customPages()]);
   const routes = all;
+  // shortcut: one read per open course for where it starts (two are open now), put the start in the course list's answer when many open.
+  const details = (await Promise.all(routes.filter((r) => r.status === "ready").map((r) => getRoute(r.id)))).filter((r) => r !== undefined);
+  const starts = Object.fromEntries(details.flatMap((r) => journeyOf(trailStops(r))?.start ? [[r.id, journeyOf(trailStops(r))!.start]] : []));
   const introVideo = homeIntroVideo();
   const slides = slidesToShow(banners, sampleContentEnabled());
-  const page = { locale: i18n.locale, routes, notices, introVideo, slides, posts, showTourism: sections.tourism, text, chapterPhotos, mapLook, links: postLinks(posts, pages) };
+  const page = { locale: i18n.locale, routes, starts, notices, introVideo, slides, posts, showTourism: sections.tourism, text, chapterPhotos, mapLook, links: postLinks(posts, pages) };
 
   const stamped = routes.reduce((n, r) => n + (r.stampedCount ?? 0), 0);
   // Someone with no account and no stamp yet gets the landing page for a first-time visitor; anyone with progress (a guest's
@@ -46,24 +49,20 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   const total = routes.reduce((n, r) => n + r.spotCount, 0) || TOTAL_STAMPS;
   const target = courseToContinue(routes);
-  const [prefs, found] = await Promise.all([getPrefs(), target ? getRoute(target.id) : undefined]);
+  const found = target && details.find((r) => r.id === target.id);
+  const ahead = found && courseAhead(found);
+  const prefs = await getPrefs();
 
-  const ready = routes.filter((r) => r.status === "ready");
-  const badges = ready.filter((r) => nodeState({ status: r.status, stamped: r.stampedCount, total: r.spotCount }) === "complete").length;
-
-  // Under the photos the first chapter reads as a sentence: the course to go on with, its next place,
-  // its seals, and the counts as plain links (docs/design-language.md, phase 2), then the chapters of the home page.
+  // Under the photo of the next place: the way on, the notices, this course's stamps, and where it lies among all the courses.
   const top = (
     <div className="flex flex-col gap-8">
       <HomeProgress
         locale={i18n.locale}
-        route={target}
-        spots={found?.spots ?? []}
+        route={found}
+        ahead={ahead}
+        routes={routes}
         stamped={stamped}
         total={total}
-        badges={badges}
-        readyCount={ready.length}
-        bookmarks={viewer.bookmarks.length}
         aside={notices.length > 0 ? <TrailNotices notices={notices} locale={i18n.locale} limit={HOME_NOTICES} className="" /> : undefined}
       />
       {prefs.setupDone ? null : (
@@ -82,5 +81,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   );
 
   // flow here only sets the chapter headings across on a desktop (there is no journey for a returning visitor).
-  return <Landing {...page} top={top} sections={sectionsFor(layout, "member", i18n.locale)} flow={!sections.pinnedJourney} />;
+  return <Landing {...page} hero={found ? <NextHero route={found} next={ahead?.next ?? null} first={stamped === 0} locale={i18n.locale} /> : undefined} top={top} nextId={target?.id} newcomer={stamped === 0} sections={sectionsFor(layout, "member", i18n.locale)} flow={!sections.pinnedJourney} />;
 }

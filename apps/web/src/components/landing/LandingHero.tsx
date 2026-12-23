@@ -26,6 +26,14 @@ const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unopti
 /** The logo in white: its colours are theme tokens, so they are set to white for this one. Not where the sidebar already shows it (2026-12-04, user). */
 const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-0 wide:hidden [--color-brand:#fff] [--color-ink:#fff] [filter:drop-shadow(0_1px_4px_rgb(0_0_0/0.6))]`} />;
 
+/** The language at the top left of the photo (the photo's progress dots are top right), as one drop-down rather than two buttons so it keeps clear of the
+ * line (2026-11-17). On a tablet it lines up with the メニュー button (same top and height). */
+export const HeroLanguage = () => (
+  <div className="absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11">
+    <LocaleSelect />
+  </div>
+);
+
 export function LandingHero({ slides, locale, line, children, bare = false }: { slides: BannerSlide[]; locale: string; line: string; children?: ReactNode; bare?: boolean }) {
   const photos: HeroSlide[] = slides.flatMap((s) => (s.src ? [{ src: s.src, alt: locale === "ja" ? s.altJa : s.altEn, credit: s.credit, unoptimized: true }] : []));
   return (
@@ -55,14 +63,7 @@ export function LandingHero({ slides, locale, line, children, bare = false }: { 
             </div>
           </div>
         </HeroSlides>
-        {/* The first screen has no language question any more: the language sits at the top left of the photo (the photo's progress
-            dots are top right), as one drop-down rather than two buttons so it keeps clear of the vertical line (2026-11-17). On a tablet
-            it lines up with the メニュー button (same top and height). */}
-        {bare ? (
-          <div className="absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11">
-            <LocaleSelect />
-          </div>
-        ) : null}
+        {bare ? <HeroLanguage /> : null}
       </div>
       {bare ? null : <div className="pattern-shippo">
       {children ? <div className="mx-auto max-w-6xl py-6 @[34rem]:px-6">{children}</div> : (

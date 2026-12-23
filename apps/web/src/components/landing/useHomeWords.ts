@@ -1,15 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
 import type { HomeSlot, HomeText } from "@/lib/home-text";
+import { TOTAL_ROUTES } from "@/lib/rally";
 
 /** The home page's words: the app's own, with what an editor wrote laid over them. The editor's screen reads the app's own from here too. */
 export function useHomeWords(own: HomeText = {}): Record<HomeSlot, string> {
   const { t } = useLingui();
   return {
     heroLine: t`「祈り」を見つめる再発見の旅`,
-    rallyHeading: t`スタンプラリー`,
-    rallyLead: t`歩いてスタンプを集めよう。`,
+    leadText: t`葛城修験の道をたどる、全${TOTAL_ROUTES}コースの案内です。地図と音声案内で歩き、スタンプを集められます。`,
+    rallyHeading: t`歩き方`,
+    rallyLead: t`スタンプを集める`,
     rallyText: t`スタンプ設置場所の近くでボタンを押すと、スタンプが記録されます。現在地はボタンを押したときに一度だけ確認し、保存しません。`,
-    routesHeading: t`コース案内`,
+    routesHeading: t`今歩けるコース`,
     mapHeading: t`全体マップ`,
     storyHeading: t`葛城修験とは`,
     storyText: t`和泉山脈から金剛山地へ。大阪・和歌山・奈良の境にのびるこの山並みは、古くから「葛城」と呼ばれ、神の宿る山として敬われてきました。山で心身を鍛える修験道を開いたと伝わる役行者が、初めて修行をしたのも、この山々だといわれています。`,

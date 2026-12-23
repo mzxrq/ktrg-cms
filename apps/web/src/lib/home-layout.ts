@@ -9,9 +9,11 @@ export const AUDIENCES: readonly Audience[] = ["first", "member"];
 
 /** Today's order of the page's own sections, by audience: what the page shows until an admin saves a layout. */
 export const BUILTIN_ORDER: Record<Audience, readonly string[]> = {
-  first: ["journey", "notices", "courses", "film", "start", "blog", "official", "tourism", "before"],
-  member: ["walk", "courses", "story", "film", "official", "tourism", "before"],
+  first: ["courses", "notices", "journey", "film", "official", "tourism", "before", "start", "blog"],
+  member: ["walk", "story", "courses", "film", "official", "tourism", "before"],
 };
+/** Left out of the page until an admin shows them: a returning visitor's page keeps to the walk (2026-12-23, user). */
+const HIDDEN_AT_FIRST: Record<Audience, readonly string[]> = { first: [], member: ["film", "official"] };
 /** Never hidden or left out (the server refuses it too). */
 export const LOCKED: Record<Audience, readonly string[]> = { first: ["notices", "before"], member: ["walk", "before"] };
 
@@ -22,7 +24,7 @@ type Builtin = Extract<HomeSection, { kind: "builtin" }>;
 const builtin = (id: string, hidden = false) => ({ kind: "builtin", id, hidden }) as Builtin;
 
 /** Today's page, as a list. */
-export const defaultSections = (audience: Audience): HomeSection[] => BUILTIN_ORDER[audience].map((id) => builtin(id));
+export const defaultSections = (audience: Audience): HomeSection[] => BUILTIN_ORDER[audience].map((id) => builtin(id, HIDDEN_AT_FIRST[audience].includes(id)));
 
 /**
  * The saved list for this audience and language, else Japanese's order of the page's own sections, else null. Sections an admin
@@ -36,7 +38,7 @@ function savedList(layout: HomeLayout | null, audience: Audience, locale: string
 /** What a visitor's page shows, in order: the saved list (hidden ones left out), or today's page when nothing is saved. */
 export function sectionsFor(layout: HomeLayout | null, audience: Audience, locale: string): HomeSection[] {
   const list = savedList(layout, audience, locale);
-  return list ? list.filter((s) => !s.hidden) : defaultSections(audience);
+  return (list ?? defaultSections(audience)).filter((s) => !s.hidden);
 }
 
 /**
