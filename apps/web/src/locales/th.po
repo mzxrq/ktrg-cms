@@ -1030,6 +1030,10 @@ msgstr "แตะปุ่มแชร์ (<0/>) ที่ด้านล่า�
 msgid "Safariの画面下部（または上部）にある共有ボタンをタップします。"
 msgstr "แตะปุ่มแชร์ที่ด้านล่าง (หรือด้านบน) ของหน้าจอ Safari"
 
+#: src/components/BackLink.tsx:51
+msgid "Shiftキーを押しながらクリックすると、上の階層のページに移動します。"
+msgstr "กด Shift ค้างไว้แล้วคลิกเพื่อไปยังหน้าหลักของหัวข้อนี้"
+
 #: src/components/auth/AboutYou.tsx:143
 msgid "SNS"
 msgstr "โซเชียลมีเดีย"
@@ -1077,7 +1081,7 @@ msgstr ""
 
 #: src/app/(public)/sitemap/page.tsx:126
 #: src/components/admin/AdminProfileMenu.tsx:144
-#: src/components/SiteHeader.tsx:361
+#: src/components/SiteHeader.tsx:362
 msgid "アカウント"
 msgstr "บัญชี"
 
@@ -1130,7 +1134,7 @@ msgstr "ต้องการสร้างบัญชีผู้ใช้ไ
 msgid "アカウント登録なしでもスタンプを獲得できます。"
 msgstr "คุณสามารถสะสมแสตมป์ได้โดยไม่ต้องสมัครสมาชิก"
 
-#: src/components/SiteHeader.tsx:372
+#: src/components/SiteHeader.tsx:373
 msgid "アカウント設定"
 msgstr "การตั้งค่าบัญชี"
 
@@ -1427,7 +1431,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:123
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:63
-#: src/components/SiteHeader.tsx:294
+#: src/components/SiteHeader.tsx:295
 msgid "ガイド"
 msgstr ""
 
@@ -1562,8 +1566,10 @@ msgstr ""
 msgid "コース（管理）"
 msgstr ""
 
+#. placeholder {0}: course.order
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
+#: src/app/(public)/spots/[id]/page.tsx:79
 #: src/components/landing/CourseCards.tsx:34
 #: src/components/places/DirectoryView.tsx:116
 msgid "コース{0}"
@@ -1602,7 +1608,7 @@ msgstr ""
 msgid "コースと地図"
 msgstr ""
 
-#: src/app/(public)/spots/[id]/page.tsx:71
+#: src/app/(public)/spots/[id]/page.tsx:74
 msgid "コースに戻る"
 msgstr "กลับไปยังเส้นทาง"
 
@@ -1896,7 +1902,7 @@ msgstr "บัญชีนี้ถูกจำกัดสิทธิ์ชั
 msgid "このアカウントへ送信する"
 msgstr "ส่งเข้าบัญชีนี้"
 
-#: src/components/SiteHeader.tsx:469
+#: src/components/SiteHeader.tsx:470
 msgid "このアプリについて"
 msgstr "เกี่ยวกับแอปนี้"
 
@@ -2503,7 +2509,7 @@ msgstr "ความสูงของแผงข้อมูล (ปรับ�
 #: src/app/(public)/status/page.tsx:10
 #: src/app/(public)/status/page.tsx:22
 #: src/components/SiteFooter.tsx:23
-#: src/components/SiteHeader.tsx:472
+#: src/components/SiteHeader.tsx:473
 msgid "システム状況"
 msgstr "สถานะระบบ"
 
@@ -2674,7 +2680,7 @@ msgstr "รับแสตมป์ได้ที่ {from}"
 #: src/app/(public)/sitemap/page.tsx:120
 #: src/components/pages/PageViews.tsx:33
 #: src/components/RallyViews.tsx:173
-#: src/components/SiteHeader.tsx:102
+#: src/components/SiteHeader.tsx:103
 msgid "スタンプラリー"
 msgstr "แรลลี่สะสมแสตมป์"
 
@@ -2864,7 +2870,7 @@ msgstr "คุณสะสมแสตมป์ครบทุกดวงแล
 #: src/app/(public)/sitemap/page.tsx:16
 #: src/app/(public)/sitemap/page.tsx:71
 #: src/components/SiteFooter.tsx:26
-#: src/components/SiteHeader.tsx:476
+#: src/components/SiteHeader.tsx:477
 msgid "すべてのページ"
 msgstr "หน้าทั้งหมด"
 
@@ -2967,7 +2973,7 @@ msgstr ""
 #: src/components/map/PlacesPanel.tsx:49
 #: src/components/navigation/NavMore.tsx:28
 #: src/components/PointKindName.tsx:22
-#: src/components/SiteHeader.tsx:416
+#: src/components/SiteHeader.tsx:417
 msgid "その他"
 msgstr ""
 
@@ -3069,7 +3075,7 @@ msgid "データを読み込めませんでした。時間をおいてページ�
 msgstr ""
 
 #: src/components/admin/AdminProfileMenu.tsx:163
-#: src/components/SiteHeader.tsx:441
+#: src/components/SiteHeader.tsx:442
 msgid "テーマ"
 msgstr ""
 
@@ -3369,7 +3375,7 @@ msgstr "หยุดอัปเดตตำแหน่งชั่วครา
 #: src/app/(public)/badges/page.tsx:41
 #: src/app/(public)/rallies/page.tsx:40
 #: src/app/(public)/sitemap/page.tsx:122
-#: src/components/SiteHeader.tsx:290
+#: src/components/SiteHeader.tsx:291
 msgid "バッジ"
 msgstr "เหรียญตรา"
 
@@ -3452,8 +3458,8 @@ msgstr "ประมาณ {minutes} นาทีโดยเรือเฟอ�
 #: src/app/(public)/bookmarks/page.tsx:12
 #: src/app/(public)/bookmarks/page.tsx:26
 #: src/app/(public)/sitemap/page.tsx:128
-#: src/components/SiteHeader.tsx:104
-#: src/components/SiteHeader.tsx:421
+#: src/components/SiteHeader.tsx:105
+#: src/components/SiteHeader.tsx:422
 msgid "ブックマーク"
 msgstr "บุ๊กมาร์ก"
 
@@ -3490,7 +3496,7 @@ msgstr "ส่วนท้ายหน้า"
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
 #: src/components/SiteFooter.tsx:32
-#: src/components/SiteHeader.tsx:474
+#: src/components/SiteHeader.tsx:475
 msgid "プライバシーポリシー"
 msgstr ""
 
@@ -3535,8 +3541,8 @@ msgstr ""
 #: src/components/admin/HomeLayoutEditor.tsx:60
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/BlogCard.tsx:43
-#: src/components/SiteHeader.tsx:106
-#: src/components/SiteHeader.tsx:426
+#: src/components/SiteHeader.tsx:107
+#: src/components/SiteHeader.tsx:427
 msgid "ブログ"
 msgstr "บล็อก"
 
@@ -3675,7 +3681,7 @@ msgstr ""
 #: src/components/pages/PageViews.tsx:151
 #: src/components/pages/PageViews.tsx:191
 #: src/components/site-tabs.tsx:13
-#: src/components/SiteHeader.tsx:252
+#: src/components/SiteHeader.tsx:253
 #: src/components/TabBar.tsx:153
 msgid "ホーム"
 msgstr ""
@@ -3831,7 +3837,7 @@ msgstr "เพิ่มอีเมล"
 msgid "メインの写真"
 msgstr ""
 
-#: src/components/SiteHeader.tsx:338
+#: src/components/SiteHeader.tsx:339
 #: src/components/TabBar.tsx:175
 msgid "メインメニュー"
 msgstr "เมนูหลัก"
@@ -3849,7 +3855,7 @@ msgid "メイン画像上のキャッチコピー"
 msgstr ""
 
 #: src/components/admin/AdminNav.tsx:70
-#: src/components/SiteHeader.tsx:323
+#: src/components/SiteHeader.tsx:324
 #: src/components/TabBar.tsx:221
 #: src/components/TabBar.tsx:240
 msgid "メニュー"
@@ -3939,7 +3945,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:136
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:20
-#: src/components/SiteHeader.tsx:471
+#: src/components/SiteHeader.tsx:472
 msgid "よくあるご質問"
 msgstr ""
 
@@ -3965,7 +3971,7 @@ msgstr "บอกข้อมูลเกี่ยวกับตัวคุณ
 
 #: src/app/(public)/sitemap/page.tsx:140
 #: src/components/SiteFooter.tsx:35
-#: src/components/SiteHeader.tsx:475
+#: src/components/SiteHeader.tsx:476
 msgid "ライセンス情報"
 msgstr "ข้อมูลสัญญาอนุญาต"
 
@@ -4223,7 +4229,7 @@ msgstr ""
 #: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
 #: src/components/settings/DeviceList.tsx:77
-#: src/components/SiteHeader.tsx:388
+#: src/components/SiteHeader.tsx:389
 msgid "ログアウト"
 msgstr ""
 
@@ -4231,11 +4237,11 @@ msgstr ""
 msgid "ログアウトしました。"
 msgstr "ออกจากระบบแล้ว"
 
-#: src/components/SiteHeader.tsx:181
+#: src/components/SiteHeader.tsx:182
 msgid "ログアウトしますか？"
 msgstr "ต้องการออกจากระบบหรือไม่?"
 
-#: src/components/SiteHeader.tsx:183
+#: src/components/SiteHeader.tsx:184
 msgid "ログアウトする"
 msgstr "ออกจากระบบ"
 
@@ -4252,7 +4258,7 @@ msgstr "ออกจากระบบ"
 #: src/components/ProfileSettings.tsx:225
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
-#: src/components/SiteHeader.tsx:403
+#: src/components/SiteHeader.tsx:404
 msgid "ログイン"
 msgstr "เข้าสู่ระบบ"
 
@@ -5513,7 +5519,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:138
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
-#: src/components/SiteHeader.tsx:473
+#: src/components/SiteHeader.tsx:474
 msgid "利用規約"
 msgstr ""
 
@@ -6718,7 +6724,7 @@ msgstr "ขยาย"
 #: src/app/(public)/sitemap/page.tsx:97
 #: src/components/admin/one-map/OneMap.tsx:302
 #: src/components/admin/one-map/OneMap.tsx:394
-#: src/components/SiteHeader.tsx:431
+#: src/components/SiteHeader.tsx:432
 msgid "店舗・施設"
 msgstr "ร้านค้าและสิ่งอำนวยความสะดวก"
 
@@ -6865,11 +6871,12 @@ msgstr ""
 #: src/components/admin/NewCourseSetup.tsx:84
 #: src/components/auth/RegisterFlow.tsx:131
 #: src/components/auth/RegisterFlow.tsx:152
+#: src/components/BackLink.tsx:55
 #: src/components/ConfirmDialog.tsx:112
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:283
 #: src/components/navigation/NavPrompts.tsx:147
-#: src/components/SiteHeader.tsx:241
+#: src/components/SiteHeader.tsx:242
 msgid "戻る"
 msgstr ""
 
@@ -7142,7 +7149,7 @@ msgstr ""
 #: src/components/navigation/NavFarCard.tsx:118
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
-#: src/components/SiteHeader.tsx:410
+#: src/components/SiteHeader.tsx:411
 msgid "新規登録"
 msgstr "สมัครสมาชิก"
 
@@ -8417,7 +8424,7 @@ msgstr ""
 msgid "管理メニュー"
 msgstr ""
 
-#: src/components/SiteHeader.tsx:378
+#: src/components/SiteHeader.tsx:379
 msgid "管理画面"
 msgstr "หน้าผู้ดูแลระบบ"
 
@@ -8994,7 +9001,7 @@ msgstr "อ่านประวัติศาสตร์และจุดน
 msgid "葛城修験の物語"
 msgstr "เรื่องราวของคัตสึรางิชูเก็น"
 
-#: src/components/SiteHeader.tsx:100
+#: src/components/SiteHeader.tsx:101
 msgid "葛城修験の道のり"
 msgstr "เส้นทางแห่งคัตสึรางิชูเก็น"
 
@@ -9048,7 +9055,7 @@ msgid "表示"
 msgstr ""
 
 #: src/components/admin/AdminProfileMenu.tsx:157
-#: src/components/SiteHeader.tsx:436
+#: src/components/SiteHeader.tsx:437
 msgid "表示・設定"
 msgstr ""
 
@@ -9109,7 +9116,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:131
 #: src/components/admin/AdminProfileMenu.tsx:151
 #: src/components/settings/WelcomeFlow.tsx:180
-#: src/components/SiteHeader.tsx:462
+#: src/components/SiteHeader.tsx:463
 msgid "表示設定"
 msgstr "การตั้งค่าการแสดงผล"
 
@@ -9222,7 +9229,7 @@ msgstr ""
 #: src/components/admin/AdminProfileMenu.tsx:159
 #: src/components/LocaleSwitcher.tsx:20
 #: src/components/LocaleSwitcher.tsx:55
-#: src/components/SiteHeader.tsx:448
+#: src/components/SiteHeader.tsx:449
 msgid "言語"
 msgstr ""
 
@@ -9614,7 +9621,7 @@ msgstr "แสตมป์ที่รอส่งจำนวน {count} รา
 msgid "送信待ちのスタンプが{pending}件あります。"
 msgstr "มีแสตมป์รอการอัปโหลด {pending} รายการ"
 
-#: src/components/SiteHeader.tsx:182
+#: src/components/SiteHeader.tsx:183
 msgid "送信待ちのスタンプが{waiting}件あります。ログアウトすると、再ログインするまで送信できません。このままログアウトしますか？"
 msgstr "คุณมีแสตมป์ที่รอส่งอยู่ {waiting} รายการ หากออกจากระบบจะไม่สามารถส่งข้อมูลได้จนกว่าจะเข้าสู่ระบบอีกครั้ง ต้องการออกจากระบบหรือไม่?"
 
@@ -9942,7 +9949,7 @@ msgstr ""
 #: src/components/ProfileSettings.tsx:281
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
-#: src/components/SiteHeader.tsx:331
+#: src/components/SiteHeader.tsx:332
 #: src/components/StampOutbox.tsx:163
 #: src/components/StampProgressPopup.tsx:61
 #: src/components/TabBar.tsx:226

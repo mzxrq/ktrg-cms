@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Trans } from "@lingui/react/macro";
+import Link from "next/link";
 import { BackLink } from "@/components/BackLink";
+import { ChevronIcon } from "@/components/icons";
+import { Localized } from "@/components/Localized";
 import { SpotSheet } from "@/components/SpotSheet";
 import type { StopPlace } from "@/components/SpotStats";
 import { getRoute, getSpot, listPlaces, listRoutes, pickText, toMapPlace } from "@/lib/content";
@@ -66,10 +69,17 @@ export default async function SpotPage({ params, searchParams }: Props) {
 
   return (
     <div className="page-narrow flex flex-col gap-6">
-      <div className="px-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 px-4">
         <BackLink href={`/routes/${spot.routeId}`}>
           <Trans>コースに戻る</Trans>
         </BackLink>
+        {/* The place's own course, always in sight: "back" may lead to the map or the home page. */}
+        {course ? (
+          <Link href={`/routes/${course.id}`} className="tap-target inline-flex items-center gap-1 text-lg font-bold underline underline-offset-4">
+            <Trans>コース{course.order}</Trans> <Localized value={pickText(i18n.locale, course.nameJa, course.nameEn)} />
+            <ChevronIcon />
+          </Link>
+        ) : null}
       </div>
       <SpotSheet place={place} stampMock={stampMock} stampProgress={stampProgress} nearby={near} nearest={nearest} spot={spot} locale={i18n.locale} loginHref={`${"/login"}?next=${encodeURIComponent(`/spots/${spot.id}`)}`} />
     </div>

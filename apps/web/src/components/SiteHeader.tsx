@@ -36,6 +36,7 @@ import { SampleNoticeButton } from "./SampleNotice";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { confirmDialog } from "@/components/ConfirmDialog";
 import { buttonStyle } from "@/components/button";
+import { goBack, markMoved } from "@/lib/back";
 import { useErrorMessages } from "./useErrorMessages";
 
 const barButton =
@@ -86,14 +87,14 @@ export function SiteHeader({
   // Signing out did not reach the server (no signal): the session is still valid, which on a shared phone matters.
   const [leaveFailed, setLeaveFailed] = useState<string | null>(null);
   const errorMessages = useErrorMessages();
-  // Whether this visit has moved between pages yet: then "back" is the browser's own, else it goes to the page's parent.
-  const moved = useRef(false);
+  // "Back" is the page before (lib/back.ts), else the page's parent.
   const first = useRef(pathname);
   useEffect(() => {
-    if (pathname !== first.current) moved.current = true;
+    if (pathname !== first.current) markMoved();
   }, [pathname]);
-  const goBack = () =>
-    moved.current ? router.back() : router.push(parentOf(pathname));
+  const onBack = () => {
+    if (!goBack()) router.push(parentOf(pathname));
+  };
   const onMap = /^\/map\/?$/.test(pathname);
   // The lists that carry their title up in the bar beside the logo (the page itself has no heading on a phone).
   const barTitle = /^\/routes\/?$/.test(pathname)
@@ -237,7 +238,7 @@ export function SiteHeader({
           ) : (
             <button
               type="button"
-              onClick={goBack}
+              onClick={onBack}
               aria-label={t`戻る`}
               className={`${barButton} min-w-12 justify-center justify-self-start`}
             >
