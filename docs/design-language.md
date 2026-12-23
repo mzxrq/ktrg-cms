@@ -94,8 +94,8 @@ lands on a colour under 4.5:1.
   (a sticky stage, never a takeover of the wheel or touch), the beats follow the visitor's finger, and the photos stop
   advancing once they scroll away. Reduced motion: the final scene at once and each beat fades in (opacity only).
 - **Gentle drift on decorations only (2026-11-12, asked for by the user: the grounds were too plain).** The landing chapters
-  carry our own line drawings tied to Katsuragi Shugen (`components/landing/Decor.tsx`): a sutra scroll 経巻 on the stamp
-  rally, the kuzu vine 葛 on the courses, a ringed staff 錫杖 over waves 青海波 on the story, and a soft fade where the Start
+  carry our own line drawings tied to Katsuragi Shugen (`components/landing/Decor.tsx`): a sutra scroll 経巻 on the walking
+  steps, the kuzu vine 葛 on the story page (it left the course cards on 2026-12-23: it ran through their arrows), a ringed staff 錫杖 over waves 青海波 on the story, and a soft fade where the Start
   chapter meets the ground above it. They are drawn in the chapter's text colour at low strength (never a hard-coded
   colour, never over the 7:1 of the words), hidden from screen readers, and move only by transform or clip: at most about
   a tenth of a screen, following the scroll (the scroll scene's `--journey`, or StoryMotion's `data-parallax` and

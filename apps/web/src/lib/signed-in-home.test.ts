@@ -17,10 +17,9 @@ test("the signed-in branch: your walk as the first chapter on a ground with the 
   expect(topBranch).toMatch(/data-ground[^>]*>\s*<SutraScroll \/>\s*\{top\}/);
 });
 
-test("the signed-in branch: courses with the kuzu vine, the map as its own chapter, the story with the staff, all seamed", () => {
-  // The courses and the map are one chapter with a switch (CourseMapSection), drawn with the vine and, here, the seam.
+test("the signed-in branch: the courses and the map, the story with the staff, all seamed", () => {
+  // The courses and the map are one chapter with a switch (CourseMapSection), drawn here with the seam.
   expect(topBranch).toMatch(/coursesAndMap\(audience === "member"\)/);
-  expect(landing).toMatch(/<KuzuVine \/>/);
   expect(topBranch).toMatch(/<StaffAndWaves \/>/);
   expect(topBranch.match(/<SeamFade /g)?.length).toBeGreaterThanOrEqual(1);
 });

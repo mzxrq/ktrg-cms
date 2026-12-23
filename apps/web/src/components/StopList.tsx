@@ -6,7 +6,7 @@ import type { RoutePoint, SpotListItem } from "@/lib/content";
 import { pickText } from "@/lib/pick-text";
 import { plainRich } from "@/lib/rich-text";
 import type { NodeState } from "@/lib/ribbon";
-import type { CourseLeg } from "@/lib/course-legs";
+import { shownMinutes, type CourseLeg } from "@/lib/course-legs";
 import type { WalkRow } from "@/lib/route-stops";
 import { ChevronIcon } from "./icons";
 import { useAboutTime } from "./JourneyFacts";
@@ -195,7 +195,7 @@ function TimedLeg({ leg, locale }: { leg: CourseLeg | null; locale: string }) {
   if (!leg) return null;
   const { walk, rides, notes } = leg;
   const km = walk ? Math.max(0.1, Math.round(walk.km * 10) / 10) : 0;
-  const time = walk ? about(Math.max(5, Math.round(walk.min / 5) * 5)) : "";
+  const time = walk ? about(shownMinutes(walk.min)) : "";
   const climb = walk ? Math.round(walk.climbM / 10) * 10 : 0;
   return (
     <div className="flex flex-col gap-1 py-1 text-lg text-muted tabular-nums" style={{ paddingLeft: COLUMN }}>

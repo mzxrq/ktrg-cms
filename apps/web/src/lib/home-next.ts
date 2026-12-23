@@ -21,3 +21,12 @@ export function courseAhead(route: RouteDetail): { start: TrailStop | undefined;
   const at = rows.findIndex((r) => r.stop.type === "stamp" && r.stop.spot.id === spot.id);
   return { start, slots, next: { spot, walk: courseLegs(rows, route.line, route.lineElevations, route.lineRides)[at]?.walk ?? null } };
 }
+
+/** The course to go on with: the first one under way with a stamp still to collect, else the first with any. A closed place is not waited for, so a course with only those left is done for now. */
+export function courseToContinue(routes: readonly RouteDetail[]): RouteDetail | undefined {
+  const left = [...routes]
+    .sort((a, b) => a.order - b.order)
+    .map((route) => ({ route, slots: courseAhead(route).slots }))
+    .filter(({ slots }) => slots.some((s) => s.number !== null && !s.spot.stamped && !offersNoStamp(s.spot.status)));
+  return (left.find(({ slots }) => slots.some((s) => s.spot.stamped)) ?? left[0])?.route;
+}

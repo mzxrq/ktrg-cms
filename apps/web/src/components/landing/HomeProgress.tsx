@@ -13,6 +13,7 @@ import { stopName } from "@/components/RouteJourney";
 import { WalkSize } from "@/components/RouteStats";
 import { Seal } from "@/components/Seal";
 import { pickText, type RouteDetail, type RouteSummary } from "@/lib/content";
+import { shownMinutes } from "@/lib/course-legs";
 import type { courseAhead, NextStop } from "@/lib/home-next";
 import { focusStyle } from "@/lib/photo-focus";
 import { offersNoStamp } from "@/lib/spot-status";
@@ -40,7 +41,7 @@ export function NextHero({ route, next, first, locale }: { route: RouteDetail; /
           next?.walk ? (
             <p className="mt-1 text-xl font-bold tabular-nums">
               <Trans>
-                前のスポットから{km}km・{about(next.walk.min)}
+                前のスポットから{km}km・{about(shownMinutes(next.walk.min))}
               </Trans>
             </p>
           ) : null
@@ -84,7 +85,15 @@ export function HomeProgress({ locale, route, ahead, routes, stamped, total, asi
             </Link>
           </div>
         ) : (
-          <h2 className="text-2xl font-bold leading-snug">{stamped > 0 && stamped >= total ? <Trans>すべてのスタンプを獲得しました！</Trans> : <Trans>まだスタンプはありません。</Trans>}</h2>
+          <div className="flex min-w-0 flex-col gap-3">
+            <h2 className="text-2xl font-bold leading-snug">{stamped === 0 ? <Trans>まだスタンプはありません。</Trans> : stamped >= total ? <Trans>すべてのスタンプを獲得しました！</Trans> : <Trans>現在獲得できるスタンプは、すべて獲得しました。</Trans>}</h2>
+            {stamped > 0 ? (
+              <Link href="/rallies" className={link}>
+                <Trans>スタンプ帳を見る</Trans>
+                <ChevronIcon />
+              </Link>
+            ) : null}
+          </div>
         )}
         {aside ? <div className="min-w-0">{aside}</div> : null}
       </div>

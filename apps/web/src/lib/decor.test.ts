@@ -22,7 +22,6 @@ test("the drawings stand behind the words in the chapters that were plain", () =
   const journey = read("components", "landing", "Journey.tsx");
   expect(journey).toMatch(/decoration=\{<StaffAndWaves\s*\/>\}/);
   expect(read("components", "landing", "WalkSteps.tsx")).toMatch(/decoration=\{<SutraScroll\s*\/>\}/);
-  expect(read("components", "landing", "Landing.tsx")).toMatch(/<KuzuVine\s*\/>/);
 });
 
 // The Start chapter's ground differs from the courses above it, and the edge between them was hard (real iPhone, 2026-11-12):

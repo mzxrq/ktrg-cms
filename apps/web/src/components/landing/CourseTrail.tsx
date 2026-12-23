@@ -33,7 +33,7 @@ export function CourseTrail({ routes, current }: { routes: RouteSummary[]; /** T
           return (
             <span key={route.id} className="absolute" style={{ left: `${(x / RIDGE_WIDTH) * 100}%`, top: `${(y / RIDGE_HEIGHT) * 100}%` }}>
               <span className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${state === "soon" ? "size-2 border border-line bg-paper" : walked ? "size-5 bg-brand-strong" : "size-5 border-3 border-brand-strong bg-paper"}`} />
-              {state === "soon" ? null : <span className="absolute top-3 -translate-x-1/2 whitespace-nowrap text-base font-bold tabular-nums">{route.order}</span>}
+              {state === "soon" ? null : <span className="absolute top-4 -translate-x-1/2 whitespace-nowrap text-base font-bold tabular-nums">{route.order}</span>}
             </span>
           );
         })}

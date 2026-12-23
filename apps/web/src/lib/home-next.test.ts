@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { RouteDetail } from "./content";
-import { courseAhead } from "./home-next";
+import { courseAhead, courseToContinue } from "./home-next";
 
 // Four stops 0.01 degrees of latitude (1.1 km) apart on a straight line; the third is closed.
 const at = (lat: number) => ({ lat, lng: 135, verified: true });
@@ -28,4 +28,11 @@ test("under way, the next place is the first without a stamp in course order, wi
 test("a closed place is passed over, and a finished course has no next place", () => {
   expect(courseAhead(course(["a", "b"])).next?.spot.id).toBe("d");
   expect(courseAhead(course(["a", "b", "d"])).next).toBeNull();
+});
+
+test("the course to go on with: one under way first, then the first with a stamp left; one with only a closed place left is done", () => {
+  const c = (id: string, order: number, stamped: string[]) => ({ ...course(stamped), id, order });
+  expect(courseToContinue([c("2", 2, ["a"]), c("1", 1, [])])?.id).toBe("2");
+  expect(courseToContinue([c("2", 2, ["a", "b", "d"]), c("1", 1, [])])?.id).toBe("1");
+  expect(courseToContinue([c("2", 2, ["a", "b", "d"])])).toBeUndefined();
 });

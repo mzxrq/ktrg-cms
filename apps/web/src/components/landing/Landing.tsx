@@ -16,7 +16,7 @@ import { Journey } from "@/components/landing/Journey";
 import { ScrollCue } from "@/components/landing/ScrollCue";
 import { Chapter, type Ground } from "@/components/landing/Chapter";
 import { StoryMotion } from "@/components/landing/StoryMotion";
-import { EnNoGyoja, KuzuVine, SeamFade, StaffAndWaves, SutraScroll } from "@/components/landing/Decor";
+import { EnNoGyoja, SeamFade, StaffAndWaves, SutraScroll } from "@/components/landing/Decor";
 import { BackToTop } from "@/components/BackToTop";
 import { BlogCard } from "@/components/landing/BlogCard";
 import { TrailNotices } from "@/components/landing/TrailNotices";
@@ -191,12 +191,7 @@ export function Landing({
         labels={{ courses: others ? t`ほかのコース` : w.routesHeading, map: w.mapHeading }}
         line={<CourseCards routes={routes} starts={starts} skip={others ? nextId : undefined} locale={locale} />}
         map={<LandingMap routes={routes} look={mapLook} />}
-        decoration={
-          <>
-            {seam ? <SeamFade from={drawn[drawn.length - 2] ?? null} to={g} /> : null}
-            <KuzuVine />
-          </>
-        }
+        decoration={seam ? <SeamFade from={drawn[drawn.length - 2] ?? null} to={g} /> : null}
       />
     );
   };

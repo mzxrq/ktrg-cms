@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HomeProgress, NextHero } from "@/components/landing/HomeProgress";
 import { Landing } from "@/components/landing/Landing";
 import { listBanners, slidesToShow } from "@/lib/banners";
-import { getRoute, listRoutes, sampleContentEnabled, type RouteSummary } from "@/lib/content";
+import { getRoute, listRoutes, sampleContentEnabled } from "@/lib/content";
 import { listNotices } from "@/lib/notices";
 import { HOME_NOTICES } from "@/lib/notice-link";
 import { TrailNotices } from "@/components/landing/TrailNotices";
@@ -17,15 +17,9 @@ import { homeIntroVideo } from "@/lib/video";
 import { getPrefs } from "@/lib/server-prefs";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
-import { courseAhead } from "@/lib/home-next";
+import { courseAhead, courseToContinue } from "@/lib/home-next";
 import { TOTAL_STAMPS } from "@/lib/rally";
 import { journeyOf, trailStops } from "@/lib/route-stops";
-
-/** The course to offer next: one that is part-way, else the first one with a stamp still to collect. */
-function courseToContinue(routes: RouteSummary[]): RouteSummary | undefined {
-  const ready = routes.filter((r) => r.status === "ready" && r.spotCount > 0).sort((a, b) => a.order - b.order);
-  return ready.find((r) => (r.stampedCount ?? 0) > 0 && (r.stampedCount ?? 0) < r.spotCount) ?? ready.find((r) => (r.stampedCount ?? 0) < r.spotCount);
-}
 
 // The home page. A first visit opens on the courses; a returning visitor on their next place and their stamps.
 
@@ -48,8 +42,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   if (!viewer.signedIn && stamped === 0) return <Landing {...page} sections={sectionsFor(layout, "first", i18n.locale)} flow={!sections.pinnedJourney} />;
 
   const total = routes.reduce((n, r) => n + r.spotCount, 0) || TOTAL_STAMPS;
-  const target = courseToContinue(routes);
-  const found = target && details.find((r) => r.id === target.id);
+  const found = courseToContinue(details);
   const ahead = found && courseAhead(found);
   const prefs = await getPrefs();
 
@@ -81,5 +74,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   );
 
   // flow here only sets the chapter headings across on a desktop (there is no journey for a returning visitor).
-  return <Landing {...page} hero={found ? <NextHero route={found} next={ahead?.next ?? null} first={stamped === 0} locale={i18n.locale} /> : undefined} top={top} nextId={target?.id} newcomer={stamped === 0} sections={sectionsFor(layout, "member", i18n.locale)} flow={!sections.pinnedJourney} />;
+  return <Landing {...page} hero={found ? <NextHero route={found} next={ahead?.next ?? null} first={stamped === 0} locale={i18n.locale} /> : undefined} top={top} nextId={found?.id} newcomer={stamped === 0} sections={sectionsFor(layout, "member", i18n.locale)} flow={!sections.pinnedJourney} />;
 }
