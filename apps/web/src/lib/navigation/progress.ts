@@ -13,8 +13,8 @@ export interface NavProgress {
   /** Metres to the target, the way the visitor is guided; null before a fix. */
   toNextM: number | null;
   toNextMin: number | null;
-  /** Metres along the course line to cover every place still to stamp, from where the visitor is on it; null when the
-   *  visitor is off the line, or a place left cannot be placed on it, so a wrong number is never shown. */
+  /** Metres along the course line to the last place still to stamp in the direction walked; null when the visitor is off
+   *  the line, or a place left cannot be placed on it, so a wrong number is never shown. */
   leftM: number | null;
   leftMin: number | null;
 }
@@ -37,13 +37,11 @@ export function courseProgress(model: NavModel, state: NavState, stamped: Readon
 
   let leftM: number | null = null;
   let leftMin: number | null = null;
-  if (state.alongM !== null && left.length > 0 && left.every((a): a is number => a !== null)) {
-    const lo = Math.min(...(left as number[]));
-    const hi = Math.max(...(left as number[]));
-    // From the visitor to the nearer end of what is left, then across it.
-    const [near, end] = Math.abs(state.alongM - lo) <= Math.abs(state.alongM - hi) ? [lo, hi] : [hi, lo];
-    leftM = hi - lo + Math.abs(state.alongM - near);
-    leftMin = between(state.alongM, near) + between(near, end);
+  if (state.alongM !== null && targetM !== null && left.length > 0 && left.every((a): a is number => a !== null)) {
+    // By way of the target to the last place still to stamp in the direction walked; what was left behind is not on the way.
+    const last = state.dir === 1 ? Math.max(targetM, ...left) : Math.min(targetM, ...left);
+    leftM = Math.abs(targetM - state.alongM) + Math.abs(last - targetM);
+    leftMin = between(state.alongM, targetM) + between(targetM, last);
   }
 
   return {

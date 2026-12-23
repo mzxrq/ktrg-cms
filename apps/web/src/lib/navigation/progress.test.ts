@@ -11,20 +11,24 @@ const model = (along: (number | null)[] = [0, 1000, 2500, 4000], closed = -1): N
   stopAlongM: along,
   farM: 5000,
 });
-const at = (alongM: number | null, distanceM: number | null = null) => ({ ...initialState(), alongM, distanceM });
+const at = (alongM: number | null, distanceM: number | null = null, targetId = "b", dir: 1 | -1 = 1) => ({ ...initialState(), alongM, distanceM, targetId, dir });
 
 describe("courseProgress", () => {
   test("counts stamped places and closed ones as done", () => {
     expect(courseProgress(model(undefined, 3), at(0), new Set(["a"]))).toMatchObject({ total: 4, done: 2 });
   });
 
-  test("distance left covers everything still to stamp, from the nearer end", () => {
-    // Left: b (1000) and d (4000); at 0 m the nearer end is b: 1000 to get there, 3000 across.
+  test("distance left runs to the last place in the direction walked, not back for what was left behind", () => {
+    // Left: b (1000) and d (4000); at 0 m: 1000 to b, then 3000 to d.
     expect(courseProgress(model(), at(0), new Set(["a", "c"])).leftM).toBe(4000);
-    // Standing at 3500 m: the nearer end is d (500), then back across 3000 to b.
-    expect(courseProgress(model(), at(3500), new Set(["a", "c"])).leftM).toBe(3500);
+    // Joined at 3500 m: d is the end of the walk, b is behind.
+    expect(courseProgress(model(), at(3500, null, "d"), new Set(["a", "c"])).leftM).toBe(500);
+    // Gone back for b: 2500 to it, then on to d.
+    expect(courseProgress(model(), at(3500), new Set(["a", "c"])).leftM).toBe(5500);
+    // Backwards from the goal, a is the end.
+    expect(courseProgress(model(), at(3500, null, "c", -1), new Set(["d"])).leftM).toBe(3500);
     // One place left: just the way to it.
-    expect(courseProgress(model(), at(500), new Set(["a", "b", "c"])).leftM).toBe(3500);
+    expect(courseProgress(model(), at(500, null, "d"), new Set(["a", "b", "c"])).leftM).toBe(3500);
   });
 
   test("time is the distance at 50 m a minute, rounded up, at least one minute", () => {
