@@ -10,7 +10,7 @@ import type { MapSettings } from "@/lib/map-settings";
 
 /**
  * The course page's three actions, one copy: on a phone a bar stuck above the tab bar (ナビ開始, オフライン, ブックマーク), from
- * @4xl a plain row under the numbers. Navigation starts inside the tap (NavigationStart, as on the map: an iPhone allows the
+ * the width with the sidebar a plain row under the numbers (a stuck bar ran over the sidebar, 2026-12-23). Navigation starts inside the tap (NavigationStart, as on the map: an iPhone allows the
  * voice and the compass question only then) and the map, which shows a running navigation, opens after it.
  */
 export function RouteActions({ route, settings }: { route: MapScreenRoute; settings: Pick<MapSettings, "base" | "terrain"> }) {
@@ -27,11 +27,11 @@ export function RouteActions({ route, settings }: { route: MapScreenRoute; setti
       data-fixed-bar={fixed ? "" : undefined}
       className={
         fixed
-          ? `${row} fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset)+var(--nav-toast,0px))] z-21 border-t border-line/30 bg-paper px-4 py-2 shadow-[0_1.5rem_0_var(--color-paper)] @4xl:static @4xl:mt-4 @4xl:shadow-none @4xl:border-0 @4xl:bg-transparent @4xl:p-0`
+          ? `${row} fixed inset-x-0 bottom-[calc(var(--tabbar-room)+var(--bar-inset)+var(--nav-toast,0px))] z-21 border-t border-line/30 bg-paper px-4 py-2 shadow-[0_1.5rem_0_var(--color-paper)] md:justify-center wide:static wide:mt-4 wide:justify-start wide:shadow-none wide:border-0 wide:bg-transparent wide:p-0`
           : `${row} mt-4`
       }
     >
-      <NavigationStart route={route} more={null} compact={buttonStyle("primary", "md", "inline-flex min-w-0 flex-[2] whitespace-nowrap [&_svg]:shrink-0")} onStarted={() => router.push(`/map?route=${encodeURIComponent(route.id)}`)} />
+      <NavigationStart route={route} more={null} compact={buttonStyle("primary", "md", "inline-flex min-w-0 flex-[2] whitespace-nowrap md:max-w-md [&_svg]:shrink-0")} onStarted={() => router.push(`/map?route=${encodeURIComponent(route.id)}`)} />
       <OfflinePack routeId={route.id} area={route.area} settings={settings} />
       <BookmarkButton id={route.id} compact />
     </div>

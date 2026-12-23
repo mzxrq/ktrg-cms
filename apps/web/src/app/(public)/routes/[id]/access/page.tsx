@@ -84,7 +84,7 @@ export default async function RouteAccessPage({ params }: Props) {
 
   return (
     <div className="wide:@container">
-      <div className="flex max-w-prose flex-col gap-10 px-4 has-[[data-fixed-bar]]:pb-20 @4xl:has-[[data-fixed-bar]]:pb-0">
+      <div className="flex max-w-prose flex-col gap-10 px-4 has-[[data-fixed-bar]]:pb-20 wide:has-[[data-fixed-bar]]:pb-0">
         <header className="flex flex-col gap-3">
           <BackLink href={`/routes/${route.id}`}>
             <Localized value={pickText(locale, route.nameJa, route.nameEn)} tag={false} />

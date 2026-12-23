@@ -189,11 +189,11 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
             <WalkSize route={route} />
             {journey ? <JourneySentence journey={journey} locale={locale} /> : null}
             {accessHref && journey ? (
-              <Link href={accessHref} className={buttonStyle("secondary", "md", "mt-5 flex w-full")}>
+              <Link href={accessHref} className={buttonStyle("secondary", "md", "mt-5 flex w-full wide:max-w-md")}>
                 <Trans>アクセス（電車・バス）</Trans>
               </Link>
             ) : null}
-            {/* The three actions: a bar above the tab bar on a phone, a row here from @4xl (RouteActions). */}
+            {/* The three actions: a bar above the tab bar on a phone, a row here beside the sidebar (RouteActions). */}
             {actions}
           </header>
 
