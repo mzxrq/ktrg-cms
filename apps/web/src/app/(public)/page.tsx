@@ -18,6 +18,7 @@ import { getPrefs } from "@/lib/server-prefs";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 import { courseAhead, courseToContinue } from "@/lib/home-next";
+import { getMyStamps } from "@/lib/my-stamps";
 import { TOTAL_STAMPS } from "@/lib/rally";
 import { journeyOf, trailStops } from "@/lib/route-stops";
 
@@ -39,7 +40,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   // Someone with no account and no stamp yet gets the landing page for a first-time visitor; anyone with progress (a guest's
   // stamps are kept in the browser) gets it shown.
   // The journey scrolls with the page unless an admin chose the older pinned scene (管理 > ページ > ホーム > 詳細設定).
-  if (!viewer.signedIn && stamped === 0) return <Landing {...page} sections={sectionsFor(layout, "first", i18n.locale)} flow={!sections.pinnedJourney} />;
+  // Their own stamps, not the courses' counts: the sample courses come with invented ones.
+  if (!viewer.signedIn && (await getMyStamps()).ids.size === 0) return <Landing {...page} sections={sectionsFor(layout, "first", i18n.locale)} flow={!sections.pinnedJourney} />;
 
   const total = routes.reduce((n, r) => n + r.spotCount, 0) || TOTAL_STAMPS;
   const found = courseToContinue(details);
