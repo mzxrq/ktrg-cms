@@ -408,7 +408,9 @@ export function Landing({
           </a>
           <Trans>より引用しています。</Trans>
         </p>
-        <LocaleSwitcher />
+        <div className="menu-locale">
+          <LocaleSwitcher />
+        </div>
         <BackToTop />
       </footer>
     </div>

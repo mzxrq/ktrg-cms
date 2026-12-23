@@ -34,6 +34,13 @@ import { isGuidanceOnly, journeyOf, roleLabel, stopRoles, trailStops, walkRows }
 import type { MapPlace } from "@/lib/places";
 import { parseVideoFile, parseVideoUrl } from "@/lib/video";
 
+/** From @4xl: the map's column, stuck to the top of the screen at the screen's height, with its right edge and its top at the
+ * screen's (the page's own padding is pulled back: 2rem above, and on the right the page's 2.5rem plus the space beside a
+ * centred page, max-w-6xl = 72rem in app/(public)/layout.tsx: change them together). */
+export const STUCK_MAP = "@4xl:flex @4xl:flex-col @4xl:sticky @4xl:top-0 @4xl:-mt-8 @4xl:-mr-[calc(max(0px,(100vw-var(--rail,0px)-72rem)/2)+2.5rem)] @4xl:h-svh";
+/** The two columns beside each other from @4xl: the words, then the map. */
+export const TWO_COLUMNS = "@4xl:grid @4xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @4xl:items-start @4xl:gap-x-6";
+
 /** Stops that have a position become map markers, numbered by their place in the list. */
 export function buildStops(
   route: RouteDetail,
@@ -148,17 +155,14 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
   // and the climb; access, the video and the story come after. The two wrappers are
   // `contents` there, so they take no space of their own.
   const SIDE = "contents @4xl:flex @4xl:min-w-0 @4xl:flex-col @4xl:gap-6";
-  // The map's column: on a phone it takes no space of its own (the map is one of the folds); from @4xl it is stuck to the
-  // top of the screen at the screen's height, with its right edge and its top at the screen's (the page's own padding is
-  // pulled back: 2rem above, and on the right the page's 2.5rem plus the space beside a centred page, max-w-6xl = 72rem
-  // in app/(public)/layout.tsx: change them together).
-  const MAP_COLUMN = "contents @4xl:flex @4xl:flex-col @4xl:sticky @4xl:top-0 @4xl:-mt-8 @4xl:-mr-[calc(max(0px,(100vw-var(--rail,0px)-72rem)/2)+2.5rem)] @4xl:h-svh";
+  // On a phone the map's column takes no space of its own (the map is one of the folds).
+  const MAP_COLUMN = `contents ${STUCK_MAP}`;
   // A container (and so two columns from @4xl) on a desktop only: a tablet page is full width now and reads like a phone
   // (2026-11-19: at 896 px the split opened early and the map column pushed the page sideways).
   return (
     // The room at the end for the stuck action bar is on the course page's wrapper, which also holds the rows after this.
     <div className="wide:@container flex flex-col gap-6">
-      <div className="flex flex-col gap-6 @4xl:grid @4xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @4xl:items-start @4xl:gap-x-6">
+      <div className={`flex flex-col gap-6 ${TWO_COLUMNS}`}>
         <div className={SIDE}>
           {back ? <div className="order-0 px-4 @4xl:order-none">{back}</div> : null}
           {/* The cover: in one column the photo runs edge to edge and fades into the page at the bottom, and the name sits on the

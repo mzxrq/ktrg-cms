@@ -4,9 +4,9 @@
 // Panels and cards keep their small corners.
 const KIND = {
   /** The brand red: a button that changes something (stamp, start navigation, send, save, sign in). */
-  action: "bg-brand text-on-brand",
+  action: "bg-brand text-on-brand not-disabled:hover:bg-brand-strong not-disabled:hover:text-on-brand-strong",
   /** Ink: the main way onward that only goes to another page or closes something. */
-  primary: "bg-ink text-paper",
+  primary: "bg-ink text-paper not-disabled:hover:bg-ink/85",
   secondary: "border border-ink bg-paper text-ink hover:bg-surface",
 } as const;
 const SIZE = {

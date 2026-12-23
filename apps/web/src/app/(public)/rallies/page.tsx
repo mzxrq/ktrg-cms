@@ -57,12 +57,12 @@ export default async function StampsPage({ searchParams }: { searchParams: Promi
           {viewer.signedIn ? null : <SignInPrompt compact />}
         </div>
         {featured ? <FeaturedRally rally={featured} locale={i18n.locale} account={viewer.signedIn} routes={routes} /> : null}
+        {rallies.length === 0 ? (
+          <EmptyState title={<Trans>スタンプラリーは準備中です。</Trans>}>
+            <Trans>公開され次第、ここにスタンプラリーが表示されます。</Trans>
+          </EmptyState>
+        ) : null}
       </div>
-      {rallies.length === 0 ? (
-        <EmptyState title={<Trans>スタンプラリーは準備中です。</Trans>}>
-          <Trans>公開され次第、ここにスタンプラリーが表示されます。</Trans>
-        </EmptyState>
-      ) : null}
 
       {others.length > 0 ? (
         <section className="flex flex-col gap-3 px-4">

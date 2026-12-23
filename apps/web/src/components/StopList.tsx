@@ -105,7 +105,7 @@ export function StopList({ rows, hrefFor, locale, legs }: { rows: WalkRow[]; hre
               {legs ? <TimedLeg leg={legs[index] ?? null} locale={locale} /> : <Leg km={legKm} spot={stop.type === "stamp" && before?.type === "stamp" ? stop.spot : null} />}
             </div>
             {/* Named by the place name alone: the whole card stays one big tap target, but a screen reader does not read the description as the link's name. */}
-            <Link href={hrefFor(item.id)} aria-labelledby={`${ids}-${index}`} className="tap-target group relative grid items-start" style={{ gridTemplateColumns: `${COLUMN} 1fr` }}>
+            <Link href={hrefFor(item.id)} data-stop={item.id} aria-labelledby={`${ids}-${index}`} className="tap-target group relative grid items-start" style={{ gridTemplateColumns: `${COLUMN} 1fr` }}>
               <span className="flex justify-center pt-3">{node}</span>
               <Card photo={photo} alt={name?.text ?? ""}>
                 {role ? (

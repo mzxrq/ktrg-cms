@@ -12,7 +12,7 @@ const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unopti
 
 /** The large opening photo and the one button on it, on a first visit and for a returning visitor (HomeProgress.tsx). */
 export const HERO_HEIGHT = "h-[min(86svh,48rem)] min-h-96";
-export const heroButton = "tap-target inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-on-night px-6 py-3 text-xl font-bold text-night";
+export const heroButton = "tap-target inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-on-night px-6 py-3 text-xl font-bold text-night hover:bg-on-night/85";
 
 /** Japanese set down the right side of that photo, apart from the button so it has the whole height. Its size follows the screen's height: nine characters always fit in one line. */
 export const DOWN_THE_PHOTO = "tall:absolute tall:right-6 tall:top-20 tall:text-[min(2.25rem,6.8svh)]! tall:tracking-[0.05em] tall:[writing-mode:vertical-rl] tall:@[42rem]:right-14 tall:@[42rem]:text-[min(3rem,6.8svh)]!";
@@ -23,7 +23,7 @@ const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-
 /** The language at the top left of the photo (the photo's progress dots are top right), as one drop-down rather than two buttons so it keeps clear of the
  * line (2026-11-17). On a tablet it lines up with the メニュー button (same top and height). */
 export const HeroLanguage = () => (
-  <div className="absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11">
+  <div className="menu-locale absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11">
     <LocaleSelect />
   </div>
 );

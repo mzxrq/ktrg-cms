@@ -20,12 +20,14 @@ export type CourseStarts = Record<string, TrailStop>;
 /** The courses that can be walked now, each with a large photo, its size and where it starts; `skip` leaves out the one shown above. */
 export function CourseCards({ routes, starts = {}, hooks = {}, skip, locale }: { routes: RouteSummary[]; starts?: CourseStarts; hooks?: Record<string, string | null>; skip?: string; locale: string }) {
   const ready = routes.filter((r) => r.status === "ready" && r.id !== skip).sort((a, b) => a.order - b.order);
+  // One course alone lies across the page, its photo beside its words, instead of leaving half the row empty.
+  const alone = ready.length === 1;
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 @[42rem]:px-10">
       <ul className="grid gap-8 @[42rem]:grid-cols-2">
         {ready.map((route) => (
-          <li key={route.id} className="grid border-b border-line pb-5">
-            <Link href={`/routes/${route.id}`} className="group flex flex-col gap-3 focus-visible:outline-offset-4">
+          <li key={route.id} className={`grid border-b border-line pb-5 ${alone ? "@[42rem]:col-span-2" : ""}`}>
+            <Link href={`/routes/${route.id}`} className={`group flex flex-col gap-3 focus-visible:outline-offset-4 ${alone ? "@[42rem]:grid @[42rem]:grid-cols-2 @[42rem]:items-center @[42rem]:gap-8" : ""}`}>
               <span className="relative block aspect-[16/9] overflow-hidden rounded-lg">
                 <RoutePhoto src={route.photoUrl} alt="" focus={route.photoFocus} />
                 <span className="absolute left-3 top-3 rounded-full bg-brand-strong px-3 py-1 text-base font-bold tabular-nums text-on-brand-strong">

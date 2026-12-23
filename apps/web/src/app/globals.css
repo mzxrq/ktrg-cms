@@ -494,6 +494,14 @@ rt {
 .map-marker[data-kind="next"] {
   z-index: 2;
 }
+/* The stop pointed at in the list beside the map. */
+.map-marker[data-pointed] {
+  z-index: 3;
+}
+.map-marker[data-pointed] .map-pin-svg {
+  transform: scale(1.5);
+  transform-origin: 50% 100%;
+}
 .map-marker[data-kind="next"] {
   /* The one to head for is bigger than the rest. */
   transform: scale(1.25);
@@ -718,7 +726,7 @@ html[data-size="xlarge"] {
   background-color: var(--color-on-night);
 }
 
-/* The language sits under the desktop sidebar's tabs, so the menu leaves it out, except while the sidebar is folded. */
+/* The language sits under the desktop sidebar's tabs, so the menu and the home page leave it out, except while the sidebar is folded. */
 @variant wide {
   body:has([data-rail="full"]) .menu-locale {
     display: none;

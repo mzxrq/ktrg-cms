@@ -78,3 +78,11 @@ Panning the trail sideways across the screen (considered, not chosen); a new map
 1. **The panel's photos are course photos**, not banner photos: the first two published courses that have a photo (published first, in course order), the first behind the story beat and the second behind the stamp rally beat, crossfading. With no course photo yet, the first banner photo, else `public/home/top_slider_img01.jpg`. The photo credit of the course is shown at the panel's corner.
 2. **Step marker words:** 海 / 稜線 / 経塚 and Sea / Ridge / Mounds.
 3. **About 300 svh** of scroll on desktop.
+
+## The rest of the site on a desktop (2026-12-23)
+
+- 行き方 has the course map and the climb beside the steps, stuck to the screen as on the course page (`STUCK_MAP`). A phone does not load it (`WideOnly`).
+- Pointing at a stop in a list, or reaching it with the keyboard, enlarges its pin on the map beside it (`data-stop` in StopList, `data-pointed` in TrailMap).
+- Buttons darken or fade a little under the mouse; `ButtonLink` is as wide as its words need.
+- The home page leaves out its language pickers while the sidebar shows one (`menu-locale`).
+- One course alone in 今歩けるコース / ほかのコース lies across the page.

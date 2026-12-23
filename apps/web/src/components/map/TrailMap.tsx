@@ -315,6 +315,20 @@ export function TrailMap({
     );
   }, [selected, mapGen, stops, visiblePlaces]);
 
+  // Pointing at a stop in the list beside the map (StopList's data-stop), or reaching it with the keyboard, marks its pin.
+  useEffect(() => {
+    const mark = (e: Event) => {
+      const id = e.target instanceof Element ? e.target.closest("[data-stop]")?.getAttribute("data-stop") : null;
+      buttonByKey.current.forEach((el, key) => el.toggleAttribute("data-pointed", !!id && key === `stop:${id}`));
+    };
+    document.addEventListener("pointerover", mark);
+    document.addEventListener("focusin", mark);
+    return () => {
+      document.removeEventListener("pointerover", mark);
+      document.removeEventListener("focusin", mark);
+    };
+  }, []);
+
   // Embedded: a finger scrolls the page. Expanded: the whole screen is the map, so one finger moves it.
   // Either way the map is resized and fitted again once the layout has settled.
   useEffect(() => {

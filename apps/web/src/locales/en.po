@@ -43,7 +43,7 @@ msgstr "Enter name"
 msgid "（名称未設定）"
 msgstr "(Untitled)"
 
-#: src/app/(public)/routes/[id]/access/page.tsx:42
+#: src/app/(public)/routes/[id]/access/page.tsx:46
 #: src/components/AccessList.tsx:29
 #: src/components/landing/Landing.tsx:240
 #: src/components/navigation/NavFarCard.tsx:41
@@ -673,7 +673,7 @@ msgstr "\"{name}\" is also used in other courses ({where}). Deleting it will rem
 msgid "「{name}」を元に戻します。"
 msgstr "Restore “{name}”?"
 
-#: src/components/map/TrailMap.tsx:471
+#: src/components/map/TrailMap.tsx:485
 msgid "「{stopName}」から近い順"
 msgstr "Nearest first, from \"{stopName}\""
 
@@ -752,11 +752,11 @@ msgstr "[Side trip] "
 msgid "【戻り】"
 msgstr "[Return] "
 
-#: src/app/(public)/routes/[id]/access/page.tsx:115
+#: src/app/(public)/routes/[id]/access/page.tsx:122
 msgid "<0/>から"
 msgstr "From <0/>"
 
-#: src/components/landing/CourseCards.tsx:49
+#: src/components/landing/CourseCards.tsx:51
 msgid "<0/>から出発"
 msgstr "Starts at <0/>"
 
@@ -764,7 +764,7 @@ msgstr "Starts at <0/>"
 msgid "<0/>から出発します。"
 msgstr "This course starts at <0/>."
 
-#: src/app/(public)/routes/[id]/access/page.tsx:98
+#: src/app/(public)/routes/[id]/access/page.tsx:105
 msgid "<0/>まで"
 msgstr "To <0/>"
 
@@ -841,8 +841,8 @@ msgstr "Choose whether the 3D tour pauses here to show an intro card. \"Auto\" p
 msgid "3D再生の設定"
 msgstr "3D Tour Settings"
 
-#: src/components/map/TrailMap.tsx:581
-#: src/components/map/TrailMap.tsx:582
+#: src/components/map/TrailMap.tsx:595
+#: src/components/map/TrailMap.tsx:596
 msgid "3D表示"
 msgstr "3D view"
 
@@ -933,7 +933,7 @@ msgstr "Google, LINE and Apple"
 msgid "Googleマップ"
 msgstr "Google Maps"
 
-#: src/app/(public)/routes/[id]/access/page.tsx:39
+#: src/app/(public)/routes/[id]/access/page.tsx:43
 msgid "Googleマップで経路を見る"
 msgstr "See the way in Google Maps"
 
@@ -1131,13 +1131,13 @@ msgstr "Account settings"
 #: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:54
 #: src/components/RallyBook.tsx:158
-#: src/components/RouteView.tsx:138
+#: src/components/RouteView.tsx:145
 msgid "アクセス"
 msgstr "Visits"
 
 #: src/components/admin/RouteEditor.tsx:297
 #: src/components/admin/useChecklistLabels.ts:18
-#: src/components/RouteView.tsx:271
+#: src/components/RouteView.tsx:275
 msgid "アクセス・交通"
 msgstr "Access & Transport"
 
@@ -1149,7 +1149,7 @@ msgstr "Additional access notes"
 msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 msgstr "Visits (the site's own counts and Google Analytics), registered users and stamps, month by month. Use \"Print / save as PDF\" to save it as a PDF."
 
-#: src/components/RouteView.tsx:193
+#: src/components/RouteView.tsx:197
 msgid "アクセス（電車・バス）"
 msgstr "Getting there (train and bus)"
 
@@ -1245,7 +1245,7 @@ msgstr "Set up later"
 
 #: src/components/admin/RouteEditor.tsx:305
 #: src/components/admin/RouteEditor.tsx:306
-#: src/components/RouteView.tsx:294
+#: src/components/RouteView.tsx:298
 msgid "アドバイス"
 msgstr "Advice"
 
@@ -1558,7 +1558,7 @@ msgstr "Courses (admin)"
 
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
-#: src/components/landing/CourseCards.tsx:32
+#: src/components/landing/CourseCards.tsx:34
 #: src/components/places/DirectoryView.tsx:116
 msgid "コース{0}"
 msgstr "Course {0}"
@@ -1621,11 +1621,11 @@ msgstr "All courses"
 msgid "コースの最初の経由地に近い順です。"
 msgstr "Nearest first from the course's first waypoint."
 
-#: src/components/map/TrailMap.tsx:472
+#: src/components/map/TrailMap.tsx:486
 msgid "コースの出発地点から近い順（直線距離）"
 msgstr "Nearest to course start (straight-line distance)"
 
-#: src/components/RouteView.tsx:256
+#: src/components/RouteView.tsx:260
 msgid "コースの動画"
 msgstr "Course video"
 
@@ -1840,6 +1840,7 @@ msgid "コース順に次のスタンプスポットまで案内します。途�
 msgstr "Guides you to the next stamp spot in course order. You can start partway along."
 
 #: src/app/(public)/map/page.tsx:27
+#: src/app/(public)/routes/[id]/access/page.tsx:89
 #: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:39
@@ -2182,9 +2183,9 @@ msgstr "Place after this many waypoints (0 = first)"
 msgid "この文章は、本番のサイトにすぐ反映されます。保存しますか？"
 msgstr "This text goes live at once. Save it?"
 
-#: src/components/RouteView.tsx:247
-#: src/components/RouteView.tsx:282
-#: src/components/RouteView.tsx:300
+#: src/components/RouteView.tsx:251
+#: src/components/RouteView.tsx:286
+#: src/components/RouteView.tsx:304
 msgid "この文章は日本語のみです。"
 msgstr "This text is only available in Japanese."
 
@@ -2237,7 +2238,7 @@ msgstr "Map preview cannot be displayed on this device."
 msgid "この端末では地図を表示できません。下の一覧からコースを選択できます。"
 msgstr "The map cannot be displayed on this device. You can select a course from the list below."
 
-#: src/components/map/TrailMap.tsx:478
+#: src/components/map/TrailMap.tsx:492
 msgid "この端末では地図を表示できません。下の一覧からスポットを選べます。"
 msgstr "Maps cannot be displayed on this device. You can browse spots from the list below."
 
@@ -2513,6 +2514,7 @@ msgid "スクロール"
 msgstr "Scroll"
 
 #: src/app/(public)/map/page.tsx:27
+#: src/app/(public)/routes/[id]/access/page.tsx:89
 #: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/RouteJourney.tsx:36
@@ -2565,7 +2567,7 @@ msgid "スタンプ {spotCount}か所"
 msgstr "{spotCount} places with stamps"
 
 #: src/components/RoutePill.tsx:55
-#: src/components/RouteView.tsx:227
+#: src/components/RouteView.tsx:231
 #: src/components/TrailRibbon.tsx:80
 msgid "スタンプ {stampedCount} / {spotCount}"
 msgstr "Stamps {stampedCount} / {spotCount}"
@@ -2674,7 +2676,7 @@ msgstr "Stamp Rally"
 msgid "スタンプラリーは、経塚をめぐる「経塚ラリー」とコースごとの「コースラリー」の2種類があります。同じスポットで獲得したスタンプは両方のラリーにカウントされます。"
 msgstr "There are two types of stamp rallies: the Sutra Mound Rally covering all sutra mounds, and Course Rallies for each individual course. Stamps collected at shared spots count toward both."
 
-#: src/app/(public)/rallies/page.tsx:62
+#: src/app/(public)/rallies/page.tsx:61
 msgid "スタンプラリーは準備中です。"
 msgstr "Stamp rallies are coming soon."
 
@@ -2758,6 +2760,7 @@ msgid "スタンプ機能は現在利用できません。"
 msgstr "Stamping is currently unavailable."
 
 #: src/app/(public)/map/page.tsx:27
+#: src/app/(public)/routes/[id]/access/page.tsx:89
 #: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/MapScreen.tsx:555
@@ -2902,10 +2905,10 @@ msgstr "Select all"
 msgid "すべて非公開にする"
 msgstr "Unpublish all"
 
-#: src/components/map/TrailMap.tsx:664
-#: src/components/map/TrailMap.tsx:671
-#: src/components/map/TrailMap.tsx:725
-#: src/components/map/TrailMap.tsx:728
+#: src/components/map/TrailMap.tsx:678
+#: src/components/map/TrailMap.tsx:685
+#: src/components/map/TrailMap.tsx:739
+#: src/components/map/TrailMap.tsx:742
 msgid "スポットを順に見る"
 msgstr "View stops in order"
 
@@ -2913,7 +2916,7 @@ msgstr "View stops in order"
 msgid "スポット一覧"
 msgstr "Spots on this rally"
 
-#: src/components/RouteView.tsx:216
+#: src/components/RouteView.tsx:220
 msgid "スポット情報は準備中です。"
 msgstr "Spot information is under preparation."
 
@@ -2962,7 +2965,7 @@ msgstr "As is"
 msgid "その他"
 msgstr "Other"
 
-#: src/components/landing/CourseCards.tsx:69
+#: src/components/landing/CourseCards.tsx:71
 msgid "その他のコースは準備中です。"
 msgstr "The other courses are being prepared."
 
@@ -4135,7 +4138,7 @@ msgstr "Find route"
 msgid "ルートを検索しています…"
 msgstr "Finding route…"
 
-#: src/components/map/TrailMap.tsx:497
+#: src/components/map/TrailMap.tsx:511
 msgid "ルート再生"
 msgstr "Preview route"
 
@@ -4558,7 +4561,7 @@ msgstr "Visitors using other languages (such as German) are shown the English te
 msgid "代替テキスト（スクリーンリーダーで読み上げられます）"
 msgstr "Alt text (read aloud by screen readers)"
 
-#: src/components/map/TrailMap.tsx:551
+#: src/components/map/TrailMap.tsx:565
 msgid "仮のコース・位置（未確認）"
 msgstr "Draft course and positions (unchecked)"
 
@@ -4850,7 +4853,7 @@ msgstr "Edit & approve"
 msgid "個人情報と位置情報の扱いについて説明しています。"
 msgstr "How we handle personal and location data."
 
-#: src/components/map/TrailMap.tsx:651
+#: src/components/map/TrailMap.tsx:665
 msgid "停止"
 msgstr "Stop"
 
@@ -4962,7 +4965,7 @@ msgstr "Map showing the locations of all {count} courses"
 msgid "全{TOTAL_ROUTES}コース"
 msgstr "{TOTAL_ROUTES} courses"
 
-#: src/components/landing/CourseCards.tsx:73
+#: src/components/landing/CourseCards.tsx:75
 msgid "全{TOTAL_ROUTES}コースを見る"
 msgstr "View all {TOTAL_ROUTES} courses"
 
@@ -4981,7 +4984,7 @@ msgstr "Overview Map"
 msgid "全体を表示"
 msgstr "Fit to route"
 
-#: src/components/map/TrailMap.tsx:591
+#: src/components/map/TrailMap.tsx:605
 msgid "全画面表示"
 msgstr "Full screen"
 
@@ -5007,11 +5010,11 @@ msgstr "View this page on the public site"
 msgid "公開され次第、ここにコースが表示されます。"
 msgstr "The courses will be displayed here as soon as they are published."
 
-#: src/app/(public)/rallies/page.tsx:63
+#: src/app/(public)/rallies/page.tsx:62
 msgid "公開され次第、ここにスタンプラリーが表示されます。"
 msgstr "Stamp rallies will appear here once published."
 
-#: src/components/RouteView.tsx:217
+#: src/components/RouteView.tsx:221
 msgid "公開され次第、ここにスポット一覧が表示されます。"
 msgstr "A list of spots will be displayed here as soon as they are published."
 
@@ -5387,7 +5390,7 @@ msgstr "Check the official website for the latest updates before heading out."
 #: src/components/admin/PlacePanel.tsx:162
 #: src/components/admin/RouteEditor.tsx:308
 #: src/components/admin/RouteEditor.tsx:309
-#: src/components/RouteView.tsx:309
+#: src/components/RouteView.tsx:313
 #: src/components/SpotText.tsx:51
 msgid "出典"
 msgstr "Sources"
@@ -5633,8 +5636,8 @@ msgstr "Request deletion"
 msgid "削除を申請すると、3日後にアカウントおよび獲得したスタンプなどの記録がすべて削除されます。"
 msgstr "Requesting deletion will permanently delete your account and all records, including collected stamps, in 3 days."
 
-#: src/components/map/TrailMap.tsx:665
-#: src/components/map/TrailMap.tsx:730
+#: src/components/map/TrailMap.tsx:679
+#: src/components/map/TrailMap.tsx:744
 #: src/components/RallyBook.tsx:181
 msgid "前のスポット"
 msgstr "Previous spot"
@@ -5713,7 +5716,7 @@ msgstr "No motion"
 #: src/components/admin/HomeTextFields.tsx:43
 #: src/components/admin/RouteEditor.tsx:264
 #: src/components/admin/useChecklistLabels.ts:20
-#: src/components/RouteView.tsx:137
+#: src/components/RouteView.tsx:144
 msgid "動画"
 msgstr "Video"
 
@@ -6038,7 +6041,7 @@ msgstr "Nearby places (parking, vending machines, toilets ...)"
 #: src/app/(public)/blog/[id]/page.tsx:201
 #: src/components/map/PlacesPanel.tsx:148
 #: src/components/map/PlacesPanel.tsx:149
-#: src/components/map/TrailMap.tsx:718
+#: src/components/map/TrailMap.tsx:732
 #: src/components/NearbyPlaces.tsx:25
 #: src/components/SpotSheet.tsx:119
 msgid "周辺の施設"
@@ -6145,10 +6148,10 @@ msgstr "Could not reach the place search service. Please try again later."
 
 #: src/app/(admin)/admin/map/page.tsx:26
 #: src/components/admin/admin-menu.tsx:54
-#: src/components/map/TrailMap.tsx:504
+#: src/components/map/TrailMap.tsx:518
 #: src/components/navigation/NavigationHud.tsx:570
-#: src/components/RouteView.tsx:133
-#: src/components/RouteView.tsx:322
+#: src/components/RouteView.tsx:140
+#: src/components/RouteView.tsx:326
 msgid "地図"
 msgstr "Map"
 
@@ -6321,7 +6324,7 @@ msgstr "Show map"
 #: src/components/admin/one-map/OneMapLoader.tsx:11
 #: src/components/map/MapScreenCanvas.tsx:696
 #: src/components/map/MapScreenCanvasLoader.tsx:12
-#: src/components/map/TrailMap.tsx:541
+#: src/components/map/TrailMap.tsx:555
 #: src/components/map/TrailMapLoader.tsx:12
 msgid "地図を読み込み中…"
 msgstr "Loading map…"
@@ -6367,8 +6370,8 @@ msgstr "Terrain strength"
 #: src/components/map/MapScreenCanvas.tsx:766
 #: src/components/map/MapScreenCanvas.tsx:787
 #: src/components/map/MapScreenCanvas.tsx:788
-#: src/components/map/TrailMap.tsx:567
-#: src/components/map/TrailMap.tsx:567
+#: src/components/map/TrailMap.tsx:581
+#: src/components/map/TrailMap.tsx:581
 msgid "地形の陰影"
 msgstr "Terrain shading"
 
@@ -6543,7 +6546,7 @@ msgid "宿泊"
 msgstr "Stay"
 
 #: src/components/admin/map-editor/PlaceList.tsx:133
-#: src/components/map/TrailMap.tsx:712
+#: src/components/map/TrailMap.tsx:726
 #: src/components/SideWord.tsx:17
 msgid "寄り道"
 msgstr "Side trip"
@@ -6733,7 +6736,7 @@ msgstr "Out and back"
 msgid "往復（同じルートを戻る）"
 msgstr "Out and back (same trail both ways)"
 
-#: src/app/(public)/routes/[id]/access/page.tsx:98
+#: src/app/(public)/routes/[id]/access/page.tsx:105
 msgid "往路"
 msgstr "Going"
 
@@ -6746,7 +6749,7 @@ msgstr "Behind"
 msgid "後ろへ"
 msgstr "Later"
 
-#: src/app/(public)/routes/[id]/access/page.tsx:111
+#: src/app/(public)/routes/[id]/access/page.tsx:118
 #: src/components/AccessList.tsx:9
 msgid "徒歩"
 msgstr "On foot"
@@ -6802,7 +6805,7 @@ msgstr "No new stamps to restore ({0} total)."
 msgid "復元中…"
 msgstr "Restoring…"
 
-#: src/app/(public)/routes/[id]/access/page.tsx:115
+#: src/app/(public)/routes/[id]/access/page.tsx:122
 msgid "復路"
 msgstr "Return"
 
@@ -6942,7 +6945,7 @@ msgstr "By {0}"
 #: src/components/admin/map-editor/MapEditor.tsx:1195
 #: src/components/admin/map-editor/MapEditor.tsx:1195
 #: src/components/map/MapScreenCanvas.tsx:776
-#: src/components/map/TrailMap.tsx:556
+#: src/components/map/TrailMap.tsx:570
 msgid "拡大"
 msgstr "Zoom in"
 
@@ -7562,7 +7565,7 @@ msgstr "Standard"
 
 #. placeholder {0}: flightAt.m
 #. placeholder {1}: flightAt.km
-#: src/components/map/TrailMap.tsx:633
+#: src/components/map/TrailMap.tsx:647
 msgid "標高 {0} m・{1} km"
 msgstr "Elev {0} m · {1} km"
 
@@ -7605,9 +7608,9 @@ msgid "次のコース"
 msgstr "Next course"
 
 #: src/components/landing/HomeProgress.tsx:47
-#: src/components/map/TrailMap.tsx:653
-#: src/components/map/TrailMap.tsx:673
-#: src/components/map/TrailMap.tsx:736
+#: src/components/map/TrailMap.tsx:667
+#: src/components/map/TrailMap.tsx:687
+#: src/components/map/TrailMap.tsx:750
 #: src/components/navigation/NavigationHud.tsx:400
 #: src/components/navigation/NavigationHud.tsx:443
 #: src/components/RallyBook.tsx:131
@@ -7713,7 +7716,7 @@ msgstr "Walking Time"
 msgid "歩行時間・距離・高低差から、必要な体力を星1（やさしい）～星5（とてもきつい）で表した目安です。"
 msgstr "Estimates the physical effort required based on walking time, distance, and elevation change, from 1 star (easy) to 5 stars (very strenuous)."
 
-#: src/components/RouteView.tsx:135
+#: src/components/RouteView.tsx:142
 msgid "歴史"
 msgstr "History"
 
@@ -7721,7 +7724,7 @@ msgstr "History"
 #: src/components/admin/RouteEditor.tsx:294
 #: src/components/admin/RouteEditor.tsx:295
 #: src/components/admin/useChecklistLabels.ts:17
-#: src/components/RouteView.tsx:241
+#: src/components/RouteView.tsx:245
 #: src/components/SpotText.tsx:35
 msgid "歴史・由来"
 msgstr "History & origins"
@@ -8034,7 +8037,7 @@ msgstr "Stamp cannot be collected here right now."
 msgid "現在地がコースからこの距離以上離れている場合、徒歩ではなく電車・バスでのアクセスを案内します（未入力時は 5 km）。"
 msgstr "When the visitor is farther than this distance from the course, navigation suggests train or bus access instead of walking (default: 5 km)."
 
-#: src/app/(public)/routes/[id]/access/page.tsx:100
+#: src/app/(public)/routes/[id]/access/page.tsx:107
 msgid "現在地からの経路と、電車・バスの時刻をGoogleマップで確認できます。"
 msgstr "Google Maps shows the way from where you are, with train and bus times."
 
@@ -8825,7 +8828,7 @@ msgstr "Height"
 #: src/components/admin/map-editor/MapEditor.tsx:1198
 #: src/components/admin/map-editor/MapEditor.tsx:1198
 #: src/components/map/MapScreenCanvas.tsx:776
-#: src/components/map/TrailMap.tsx:561
+#: src/components/map/TrailMap.tsx:575
 msgid "縮小"
 msgstr "Zoom out"
 
@@ -9001,8 +9004,8 @@ msgstr "Out"
 msgid "行きと同じ道を戻ります。"
 msgstr "You'll return along the same trail."
 
-#: src/app/(public)/routes/[id]/access/page.tsx:30
-#: src/app/(public)/routes/[id]/access/page.tsx:93
+#: src/app/(public)/routes/[id]/access/page.tsx:34
+#: src/app/(public)/routes/[id]/access/page.tsx:100
 msgid "行き方"
 msgstr "Getting there"
 
@@ -9610,7 +9613,7 @@ msgid "送信待ちのスタンプが{waiting}件あります。ログアウト�
 msgstr "You have {waiting, plural, one {# unsent stamp} other {# unsent stamps}}. Pending stamps won't be sent until you log back in. Log out anyway?"
 
 #. placeholder {0}: stations.join("・")
-#: src/app/(public)/routes/[id]/access/page.tsx:118
+#: src/app/(public)/routes/[id]/access/page.tsx:125
 msgid "途中で終了する場合は、{0}から電車を利用できます。"
 msgstr "To end the walk early, you can take a train from {0}."
 
@@ -9712,8 +9715,8 @@ msgstr "Last {0} days"
 msgid "道なりに進む"
 msgstr "Follow the path"
 
-#: src/components/RouteView.tsx:134
-#: src/components/RouteView.tsx:224
+#: src/components/RouteView.tsx:141
+#: src/components/RouteView.tsx:228
 msgid "道のり"
 msgstr "The walk"
 
@@ -9923,8 +9926,8 @@ msgstr "Friday"
 #: src/components/map/MapScreen.tsx:438
 #: src/components/map/PlacesPanel.tsx:219
 #: src/components/map/StopCard.tsx:51
-#: src/components/map/TrailMap.tsx:516
-#: src/components/map/TrailMap.tsx:603
+#: src/components/map/TrailMap.tsx:530
+#: src/components/map/TrailMap.tsx:617
 #: src/components/navigation/NavFarCard.tsx:56
 #: src/components/navigation/NavFarCard.tsx:137
 #: src/components/navigation/NavigationHud.tsx:313
@@ -9951,6 +9954,7 @@ msgid "閉店時間が開店時間より前になっている行があります�
 msgstr "Closing time is earlier than opening time on one or more rows. For overnight hours, split them across the current day and the next day."
 
 #: src/app/(public)/map/page.tsx:27
+#: src/app/(public)/routes/[id]/access/page.tsx:89
 #: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/navigation/NavTargetPicker.tsx:77
