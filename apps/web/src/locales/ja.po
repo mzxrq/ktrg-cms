@@ -5064,6 +5064,10 @@ msgstr "公開中のスタンプの経由地"
 msgid "公開中のスタンプの経由地なし（達成できません）"
 msgstr "公開中のスタンプの経由地なし（達成できません）"
 
+#: src/components/landing/HomeProgress.tsx:89
+msgid "公開中のスタンプをすべて獲得しました。"
+msgstr "公開中のスタンプをすべて獲得しました。"
+
 #: src/app/(admin)/admin/[list]/page.tsx:51
 msgid "公開中のふりがな"
 msgstr "公開中のふりがな"
@@ -8037,10 +8041,6 @@ msgstr "現在地を確認します"
 #: src/components/StampHere.tsx:242
 msgid "現在地を確認中…"
 msgstr "現在地を確認中…"
-
-#: src/components/landing/HomeProgress.tsx:89
-msgid "現在獲得できるスタンプは、すべて獲得しました。"
-msgstr "現在獲得できるスタンプは、すべて獲得しました。"
 
 #: src/components/settings/PasskeyManager.tsx:209
 msgid "現在登録されている唯一のログイン方法のため削除できません。先にメールアドレスを登録するか、別の端末のパスキーを追加してください。"

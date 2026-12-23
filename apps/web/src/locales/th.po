@@ -5070,6 +5070,10 @@ msgstr ""
 msgid "公開中のスタンプの経由地なし（達成できません）"
 msgstr ""
 
+#: src/components/landing/HomeProgress.tsx:89
+msgid "公開中のスタンプをすべて獲得しました。"
+msgstr "คุณได้ตราประทับที่สะสมได้ในขณะนี้ครบแล้ว"
+
 #: src/app/(admin)/admin/[list]/page.tsx:51
 msgid "公開中のふりがな"
 msgstr ""
@@ -8043,10 +8047,6 @@ msgstr "ตรวจสอบตำแหน่งปัจจุบันขอ
 #: src/components/StampHere.tsx:242
 msgid "現在地を確認中…"
 msgstr "กำลังตรวจสอบตำแหน่งปัจจุบัน…"
-
-#: src/components/landing/HomeProgress.tsx:89
-msgid "現在獲得できるスタンプは、すべて獲得しました。"
-msgstr "คุณได้ตราประทับที่สะสมได้ในขณะนี้ครบแล้ว"
 
 #: src/components/settings/PasskeyManager.tsx:209
 msgid "現在登録されている唯一のログイン方法のため削除できません。先にメールアドレスを登録するか、別の端末のパスキーを追加してください。"
