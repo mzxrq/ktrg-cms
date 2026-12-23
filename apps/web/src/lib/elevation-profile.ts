@@ -141,7 +141,14 @@ function nearestPoint(line: readonly LatLng[], p: LatLng, start: number): number
   return best;
 }
 
-/** Where each ride lies on the line, as point indices (rides taken in order along the line; one that does not fit is dropped). */
+/** The line comes this near to a port when it calls there. */
+const PORT_NEAR_M = 150;
+
+/**
+ * Where each ride lies on the line, as point indices (rides taken in order along the line; one that does not fit is dropped).
+ * A ferry counts again where the line later goes back between the same two ports: the way home of a round trip has no
+ * stop to type the ride on, and nobody walks the sea.
+ */
 export function rideIndexes(line: readonly LatLng[], rides: readonly RideSpan[]): { i0: number; i1: number; mode: RideSpan["mode"]; minutes?: number }[] {
   const out: { i0: number; i1: number; mode: RideSpan["mode"]; minutes?: number }[] = [];
   let from = 0;
@@ -152,7 +159,17 @@ export function rideIndexes(line: readonly LatLng[], rides: readonly RideSpan[])
     out.push({ i0, i1, mode: r.mode, minutes: r.minutes });
     from = i1;
   }
-  return out;
+  for (const r of out.filter((o) => o.mode === "ferry")) {
+    const offPort = (i: number, port: number) => distanceM(line[i]!, line[port]!);
+    const i1 = nearestPoint(line, line[r.i0]!, r.i1);
+    if (offPort(i1, r.i0) > PORT_NEAR_M) continue;
+    let i0 = i1 - 1;
+    while (i0 > r.i1 && offPort(i0, r.i1) > PORT_NEAR_M) i0--;
+    while (i0 > r.i1 && offPort(i0 - 1, r.i1) < offPort(i0, r.i1)) i0--;
+    if (i0 < r.i1 || out.some((o) => o.i0 < i1 && o.i1 > i0)) continue;
+    out.push({ i0, i1, mode: r.mode, minutes: r.minutes });
+  }
+  return out.sort((a, b) => a.i0 - b.i0);
 }
 
 /**
