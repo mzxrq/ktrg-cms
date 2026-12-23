@@ -19,6 +19,7 @@ export function ElevationProfile({
   routeLine,
   lineElevations,
   rides,
+  climbSaid,
 }: {
   elevations: readonly number[];
   distanceKm: number | null;
@@ -27,9 +28,11 @@ export function ElevationProfile({
   lineElevations?: readonly (number | null)[] | null;
   /** Stretches that are ridden (a ferry ...): the chart leaves them out. */
   rides?: readonly RideSpan[];
+  /** The course's own climb is said already (see ElevationChart). */
+  climbSaid?: boolean;
 }) {
   const { t, i18n } = useLingui();
-  if (routeLine && lineElevations && routeLine.length === lineElevations.length) return <ElevationChart line={routeLine} elevations={lineElevations} rides={rides} />;
+  if (routeLine && lineElevations && routeLine.length === lineElevations.length) return <ElevationChart line={routeLine} elevations={lineElevations} rides={rides} climbSaid={climbSaid} />;
   const area = elevationArea(elevations, W, H, PAD);
   if (!area) return null;
 

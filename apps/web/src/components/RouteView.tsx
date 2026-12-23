@@ -19,7 +19,9 @@ import { Notice } from "@/components/Notice";
 import { PlaceLine } from "@/components/PlaceLine";
 import { RichText } from "@/components/RichText";
 import { JourneySentence, RouteJourney } from "@/components/RouteJourney";
-import { RouteStats, WalkSize } from "@/components/RouteStats";
+import { PlacePhotos } from "@/components/landing/PlacePhotos";
+import { highlightsOf } from "@/lib/home-places";
+import { RouteStats, WalkFigures } from "@/components/RouteStats";
 import { StopList } from "@/components/StopList";
 import type { MapStop } from "@/components/map/TrailMap";
 import { TrailMapLoader } from "@/components/map/TrailMapLoader";
@@ -128,6 +130,7 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
   const { stampedCount, spotCount } = route;
   const history = pickText(locale, route.historyJa, route.historyEn);
   const access = pickText(locale, route.accessJa, route.accessEn);
+  const sights = highlightsOf(route);
   const advice = pickText(locale, route.adviceJa ?? null, route.adviceEn ?? null);
   const source = pickText(locale, route.sourceJa ?? null, route.sourceEn ?? null);
   // The places to visit are pins of their own; only the guiding points (turns, dangers) stay among the small place marks.
@@ -140,11 +143,11 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
   const accessHere = !(accessHref && journey) && (access !== null || journey !== null || route.accessPoints.length > 0);
   // The titles in the sticky bar: each opens its fold (an id on the section that holds it).
   const jumps = [
-    stops.length > 0 ? { id: "map", label: <Trans>地図</Trans> } : null,
-    trail.length > 0 ? { id: "walk", label: <Trans>道のり</Trans> } : null,
     history ? { id: "history", label: <Trans>歴史</Trans> } : null,
     // The video sits right under the history on the page, so its tab follows 歴史 (user, 2026-11-19).
     video || videoFile ? { id: "video", label: <Trans>動画</Trans> } : null,
+    stops.length > 0 ? { id: "map", label: <Trans>地図</Trans> } : null,
+    trail.length > 0 ? { id: "walk", label: <Trans>道のり</Trans> } : null,
     accessHere ? { id: "access", label: <Trans>アクセス</Trans> } : null,
   ].filter((j) => j !== null);
   const photoName = pickText(locale, route.photoNameJa ?? null, route.photoNameEn ?? null)?.text;
@@ -154,8 +157,8 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
   // columns: the photo, the name and the numbers, the story and the access on the left; the elevation, the video, the map
   // and the stops on the right. It follows the width of its own box (a container query), not the screen's, so the preview
   // beside the admin form stays one column. In one column the order is the one for deciding and walking (each part's
-  // `order-n`): the cover with the name and the numbers, the short description, the walk from start to goal, the map
-  // and the climb; access, the video and the story come after. The two wrappers are
+  // `order-n`): the cover with the name and the numbers, the short description, what there is to
+  // see, the story and the video (folded), the map and the climb, the walk from start to goal, then the rest. The two wrappers are
   // `contents` there, so they take no space of their own.
   const SIDE = "contents @4xl:flex @4xl:min-w-0 @4xl:flex-col @4xl:gap-6";
   // On a phone the map's column takes no space of its own (the map is one of the folds).
@@ -187,14 +190,23 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
                 <AdminOnlyBadge />
               </p>
             ) : null}
-            {route.prefecture || route.municipalities.length > 0 ? (
-              <p className="mt-2 text-lg text-muted">
-                <PlaceLine prefecture={route.prefecture} place={municipalityName(locale, route.municipalities)} locale={locale} />
-              </p>
-            ) : null}
+            <p className="mt-2 flex flex-wrap gap-x-3 text-lg text-muted">
+              <span className="font-bold text-ink">
+                <Trans>コース{route.order}</Trans>
+              </span>
+              {route.prefecture || route.municipalities.length > 0 ? (
+                <span>
+                  <PlaceLine prefecture={route.prefecture} place={municipalityName(locale, route.municipalities)} locale={locale} />
+                </span>
+              ) : null}
+            </p>
             {/* First what decides a visit: how big the walk is, from where to where, and how to get there (2026-12-23). */}
-            <WalkSize route={route} />
+            <WalkFigures route={route} />
             {journey ? <JourneySentence journey={journey} locale={locale} /> : null}
+            {/* Then how hard it is: the shape of the walk and its two levels (the figures are above). */}
+            <div className="mt-4 empty:hidden">
+              <RouteStats route={{ ...route, distanceKm: null, elevationGainM: null, expectedTimeMin: null }} icons tips walkStyle={journey?.style ?? null} />
+            </div>
             {accessHref && journey ? (
               <Link href={accessHref} className={buttonStyle("secondary", "md", "mt-5 flex w-full wide:max-w-md")}>
                 <Trans>アクセス（電車・バス）</Trans>
@@ -214,18 +226,59 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
                 <RichText text={description.text} lang={description.lang} />
               </ExpandableText>
             ) : null}
-            {/* The numbers are in the header already (WalkSize): here the shape of the walk and its two levels. */}
-            <RouteStats route={{ ...route, distanceKm: null, elevationGainM: null, expectedTimeMin: null }} icons tips walkStyle={journey?.style ?? null} />
           </section>
 
+          {sights.length > 0 ? (
+            <section className="order-5 flex flex-col gap-3 @4xl:order-none">
+              <h2 className="mx-4 border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">
+                <Trans>このコースの見どころ</Trans>
+              </h2>
+              {/* Its own container: the block lays itself out for this column, not for the whole page. */}
+              <div className="@container px-2">
+                <PlacePhotos places={sights} locale={locale} hrefFor={spotHref} />
+              </div>
+            </section>
+          ) : null}
+
+          {/* Why to walk it comes before the map and the long list; folds, shut at first (open from @4xl, see Fold). */}
+          {history ? (
+            <section id="history" className="order-6 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
+              <Fold title={<span className="border-l-4 border-brand pl-3 font-serif text-accent"><Trans>歴史・由来</Trans></span>}>
+                <ExpandableText text={history.text} className="max-w-prose whitespace-pre-line text-lg leading-8">
+                  <RichText text={history.text} lang={history.lang} />
+                </ExpandableText>
+                {history.fallback ? (
+                  <p className="mt-2 text-base text-muted">
+                    <Trans>この文章は日本語のみです。</Trans>
+                  </p>
+                ) : null}
+              </Fold>
+            </section>
+          ) : null}
+
+          {video || videoFile ? (
+            <section id="video" className="order-6 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
+              <Fold title={<span className="border-l-4 border-brand pl-3 font-serif text-accent"><Trans>コースの動画</Trans></span>}>
+                <div className="flex flex-col gap-3">
+                  {video ? (
+                    <IntroVideo video={video} title={pickText(locale, route.nameJa, route.nameEn)?.text ?? route.nameJa} />
+                  ) : videoFile ? (
+                    <FileVideoPlayer key={videoFile.src} video={videoFile} subtitles={englishVideo ? route.videoSubtitlesEn === true : route.videoSubtitles === true} language={englishVideo ? "en" : "ja"} version={route.updatedAt ?? null} title={pickText(locale, route.nameJa, route.nameEn)?.text ?? route.nameJa} />
+                  ) : null}
+                  {englishVideo ? null : <LastUpdated iso={route.videoUpdatedAt} locale={locale} />}
+                </div>
+              </Fold>
+            </section>
+          ) : null}
+
           {trail.length === 0 ? (
-            <div className="order-8 @4xl:order-none">
+            <div className="order-9 @4xl:order-none">
               <EmptyState title={<Trans>スポット情報は準備中です。</Trans>}>
                 <Trans>公開され次第、ここにスポット一覧が表示されます。</Trans>
               </EmptyState>
             </div>
           ) : (
-            <section id="walk" className="order-8 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
+            <section id="walk" className="order-9 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
               <Fold
                 open
                 title={<span className="border-l-4 border-brand pl-3 font-serif text-accent"><Trans>道のり</Trans></span>}
@@ -241,37 +294,6 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
               </Fold>
             </section>
           )}
-
-          {/* Below the walk the rest are folds, shut at first (open from @4xl, see Fold). */}
-          {history ? (
-            <section id="history" className="order-9 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
-              <Fold title={<span className="border-l-4 border-brand pl-3 font-serif text-accent"><Trans>歴史・由来</Trans></span>}>
-                <ExpandableText text={history.text} className="max-w-prose whitespace-pre-line text-lg leading-8">
-                  <RichText text={history.text} lang={history.lang} />
-                </ExpandableText>
-                {history.fallback ? (
-                  <p className="mt-2 text-base text-muted">
-                    <Trans>この文章は日本語のみです。</Trans>
-                  </p>
-                ) : null}
-              </Fold>
-            </section>
-          ) : null}
-
-          {video || videoFile ? (
-            <section id="video" className="order-10 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
-              <Fold title={<span className="border-l-4 border-brand pl-3 font-serif text-accent"><Trans>コースの動画</Trans></span>}>
-                <div className="flex flex-col gap-3">
-                  {video ? (
-                    <IntroVideo video={video} title={pickText(locale, route.nameJa, route.nameEn)?.text ?? route.nameJa} />
-                  ) : videoFile ? (
-                    <FileVideoPlayer key={videoFile.src} video={videoFile} subtitles={englishVideo ? route.videoSubtitlesEn === true : route.videoSubtitles === true} language={englishVideo ? "en" : "ja"} version={route.updatedAt ?? null} title={pickText(locale, route.nameJa, route.nameEn)?.text ?? route.nameJa} />
-                  ) : null}
-                  {englishVideo ? null : <LastUpdated iso={route.videoUpdatedAt} locale={locale} />}
-                </div>
-              </Fold>
-            </section>
-          ) : null}
 
           {accessHere ? (
             <section id="access" className="order-11 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none">
@@ -325,7 +347,7 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
         {stops.length > 0 || route.sketch?.elevations ? (
           <div className={MAP_COLUMN}>
             {stops.length > 0 ? (
-              <section id="map" className="order-6 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none @4xl:min-h-0 @4xl:flex-1 @4xl:px-0">
+              <section id="map" className="order-7 px-4 scroll-mt-[calc(5rem+var(--top-clear))] @4xl:order-none @4xl:min-h-0 @4xl:flex-1 @4xl:px-0">
                 <Fold open className="fold-bare" title={<span className="border-l-4 border-brand pl-3 font-serif text-accent"><Trans>地図</Trans></span>}>
                   <TrailMapLoader stops={stops} line={route.line} sideLines={route.sideLines?.map((s) => s.line)} places={mapPlaces} draft={draftPositions} settings={settings} placesFirst={placesFirst} lineElevations={route.lineElevations} />
                 </Fold>
@@ -333,8 +355,8 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
             ) : null}
             {/* The elevation profile sits right under the map: on a phone in the page's order, from @4xl under the sticky map. */}
             {route.sketch?.elevations ? (
-              <section className="order-7 px-4 @4xl:order-none @4xl:shrink-0 @4xl:px-0">
-                <ElevationProfile elevations={route.sketch.elevations} distanceKm={route.distanceKm} routeLine={route.line} lineElevations={route.lineElevations} rides={route.lineRides} />
+              <section className="order-8 px-4 @4xl:order-none @4xl:shrink-0 @4xl:px-0">
+                <ElevationProfile elevations={route.sketch.elevations} distanceKm={route.distanceKm} routeLine={route.line} lineElevations={route.lineElevations} rides={route.lineRides} climbSaid={route.elevationGainM !== null} />
               </section>
             ) : null}
           </div>

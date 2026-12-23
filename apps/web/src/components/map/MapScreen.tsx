@@ -633,7 +633,7 @@ function RoutePanel({
         <p className="rounded-lg bg-surface p-4 text-lg">{t`スタンプスポットは準備中です。`}</p>
       ) : null}
 
-      {route.elevations ? <ElevationProfile elevations={route.elevations} distanceKm={route.distanceKm} routeLine={fetched?.line} lineElevations={fetched?.elevations} rides={route.rides} /> : null}
+      {route.elevations ? <ElevationProfile elevations={route.elevations} distanceKm={route.distanceKm} routeLine={fetched?.line} lineElevations={fetched?.elevations} rides={route.rides} climbSaid={route.elevationGainM !== null} /> : null}
     </div>
   );
 }

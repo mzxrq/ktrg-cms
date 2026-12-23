@@ -22,7 +22,7 @@ import { offersNoStamp } from "@/lib/spot-status";
 // the list reads as the order of the walk. Every place has its own page. A stamp place's node shows its state (seal =
 // stamped, ring = not yet, plain ring when signed out, dashed ring = closed right now); a place without a stamp (a toilet,
 // a station ...) has a plain ring and is marked "no stamp". A side trip (寄り道) has no number, only a small dashed dot.
-// Each is a card: photo, name, its whole description and, when it is not open, the editor's note, so the walk reads on
+// Each is a card: a small photo beside the name, the start of its description and, when it is not open, the editor's note, so the walk reads on
 // this one page without opening each place (older visitors would rather scroll than tap in and back). The start and the goal carry a badge; a walk that comes
 // back to its start lists that place again at the end as the goal (both rows lead to its one page, with the same stamp).
 // Between two places on the way: how far it is along the line (or the boat or bus ride the editor gave).
@@ -57,20 +57,30 @@ function SideNode({ solid = false }: { solid?: boolean }) {
   );
 }
 
-function Card({ photo, alt, children }: { photo: string | null; alt: string; children: ReactNode }) {
+/** The photo beside the name, and what there is to say about the place under both. */
+function Card({ photo, below, children }: { photo: string | null; below: ReactNode; children: ReactNode }) {
+  const chevron = (
+    <span className="shrink-0 self-end text-muted">
+      <ChevronIcon />
+    </span>
+  );
   return (
     <span className="my-1.5 block overflow-hidden rounded-lg bg-surface group-hover:bg-[color-mix(in_srgb,var(--color-muted)_14%,var(--color-surface))]">
-      {photo ? (
-        <span className="relative block aspect-[16/9]">
-          <RoutePhoto src={photo} alt={alt} />
+      <span className="flex items-center gap-3 p-3">
+        {photo ? (
+          <span className="relative block size-20 shrink-0 self-start overflow-hidden rounded-lg">
+            <RoutePhoto src={photo} alt="" />
+          </span>
+        ) : null}
+        <span className="min-w-0 flex-1">{children}</span>
+        {below ? null : chevron}
+      </span>
+      {below ? (
+        <span className="flex gap-3 px-3 pb-3">
+          <span className="min-w-0 flex-1">{below}</span>
+          {chevron}
         </span>
       ) : null}
-      <span className="flex items-start justify-between gap-3 p-3">
-        <span className="min-w-0">{children}</span>
-        <span className="shrink-0 pt-1 text-muted">
-          <ChevronIcon />
-        </span>
-      </span>
     </span>
   );
 }
@@ -107,7 +117,23 @@ export function StopList({ rows, hrefFor, locale, legs }: { rows: WalkRow[]; hre
             {/* Named by the place name alone: the whole card stays one big tap target, but a screen reader does not read the description as the link's name. */}
             <Link href={hrefFor(item.id)} data-stop={item.id} aria-labelledby={`${ids}-${index}`} className="tap-target group relative grid items-start" style={{ gridTemplateColumns: `${COLUMN} 1fr` }}>
               <span className="flex justify-center pt-3">{node}</span>
-              <Card photo={photo} alt={name?.text ?? ""}>
+              <Card
+                photo={photo}
+                below={
+                  description?.text.trim() || (item.status ?? "open") !== "open" || (stop.type === "stamp" && stop.spot.stamped) ? (
+                    <>
+                      {stop.type === "stamp" ? <StampMeta spot={stop.spot} locale={locale} /> : <PointMeta point={stop.point} locale={locale} />}
+                      {description?.text.trim() ? (
+                        // A long description stops after two lines with "…": the whole card opens the stop's page, which has all of it
+                        // (2026-11-16, user: no "read more" words, the card itself invites the tap).
+                        <span className="line-clamp-2 whitespace-pre-line text-lg leading-7">
+                          <span lang={description.lang}>{plainRich(description.text)}</span>
+                        </span>
+                      ) : null}
+                    </>
+                  ) : null
+                }
+              >
                 {role ? (
                   <span className={`badge-ruri badge-small mb-1 ${ROLE_BADGE[role]}`}>
                     {role === "start" ? <Trans>スタート</Trans> : role === "goal" ? <Trans>ゴール</Trans> : <Trans>折り返し</Trans>}
@@ -134,14 +160,6 @@ export function StopList({ rows, hrefFor, locale, legs }: { rows: WalkRow[]; hre
                   </span>
                 ) : null}
                 {stop.type === "stamp" ? <StampElsewhere item={stop.spot} locale={locale} className="mt-1 block text-lg font-bold" /> : null}
-                {description && description.text.trim() ? (
-                  // A long description stops after three lines with "…": the whole card opens the stop's page, which has all of it
-                  // (2026-11-16, user: no "read more" words, the card itself invites the tap).
-                  <span className="mt-1 line-clamp-3 whitespace-pre-line text-lg leading-7">
-                    <span lang={description.lang}>{plainRich(description.text)}</span>
-                  </span>
-                ) : null}
-                {stop.type === "stamp" ? legs && stop.spot.status === "open" && !stop.spot.stamped ? null : <StampMeta spot={stop.spot} locale={locale} /> : <PointMeta point={stop.point} locale={locale} />}
               </Card>
             </Link>
           </li>
@@ -242,11 +260,11 @@ function PointMeta({ point, locale }: { point: RoutePoint; locale: string }) {
   const note = pickText(locale, point.statusNoteJa ?? null, point.statusNoteEn ?? null);
   return (
     <>
-      <span className="mt-1 flex text-lg">
+      <span className="mb-1 flex text-lg">
         <StatusWord status={status} />
       </span>
       {note && note.text.trim() ? (
-        <span lang={note.lang} className="mt-2 block rounded-xl bg-paper p-3 text-lg leading-7">
+        <span lang={note.lang} className="mb-2 block rounded-lg bg-paper p-3 text-lg leading-7">
           {note.text}
         </span>
       ) : null}
@@ -254,13 +272,14 @@ function PointMeta({ point, locale }: { point: RoutePoint; locale: string }) {
   );
 }
 
-/** The status and the stamp, and the editor's note when the place is not simply open. */
+/** The stamp once collected, and the status with the editor's note when the place is not simply open: said on every place, the one closed place was lost among them. */
 function StampMeta({ spot, locale }: { spot: SpotListItem; locale: string }) {
+  if (spot.status === "open" && spot.stamped !== true) return null;
   const note = spot.status === "open" ? null : pickText(locale, spot.statusNoteJa ?? null, spot.statusNoteEn ?? null);
   return (
     <>
-    <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-lg">
-      <StatusWord status={spot.status} />
+    <span className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-lg">
+      {spot.status === "open" ? null : <StatusWord status={spot.status} />}
       {spot.stamped === true ? (
         <span className="font-bold text-ink">
           <Trans>スタンプ済み</Trans>
@@ -268,7 +287,7 @@ function StampMeta({ spot, locale }: { spot: SpotListItem; locale: string }) {
       ) : null}
     </span>
     {note && note.text.trim() ? (
-      <span lang={note.lang} className="mt-2 block rounded-xl bg-paper p-3 text-lg leading-7">
+      <span lang={note.lang} className="mb-2 block rounded-lg bg-paper p-3 text-lg leading-7">
         {note.text}
       </span>
     ) : null}

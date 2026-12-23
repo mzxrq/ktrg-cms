@@ -147,7 +147,7 @@ export default async function RouteAccessPage({ params }: Props) {
               </div>
               {route.sketch?.elevations ? (
                 <div className="shrink-0">
-                  <ElevationProfile elevations={route.sketch.elevations} distanceKm={route.distanceKm} routeLine={route.line} lineElevations={route.lineElevations} rides={route.lineRides} />
+                  <ElevationProfile elevations={route.sketch.elevations} distanceKm={route.distanceKm} routeLine={route.line} lineElevations={route.lineElevations} rides={route.lineRides} climbSaid={route.elevationGainM !== null} />
                 </div>
               ) : null}
             </div>

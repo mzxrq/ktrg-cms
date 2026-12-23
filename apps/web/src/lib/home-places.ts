@@ -13,19 +13,29 @@ const PICKED: readonly string[] = [
 ];
 const TILES = 5;
 
-/** Open places with a photo: the picked ones first, then temples, viewpoints and mounds. Fewer than a full set gives none, so the collage never has holes. */
-export function placesToShow(routes: readonly RouteDetail[]): SpotListItem[] {
-  const all = routes.flatMap((r) => r.spots).filter((s) => s.photoUrl && s.status === "open");
+/** Open places with a photo: the picked ones first, then temples, viewpoints and mounds. */
+function bestPlaces(spots: readonly SpotListItem[]): SpotListItem[] {
+  const all = spots.filter((s) => s.photoUrl && s.status === "open");
   const picked = PICKED.flatMap((id) => all.find((s) => s.id === id) ?? []);
   const others = all.filter((s) => !picked.includes(s) && (s.kind === "temple" || s.kind === "view" || s.kind === "mound"));
-  const shown = [...picked, ...others].slice(0, TILES);
+  return [...picked, ...others];
+}
+
+/** The collage has a layout for five photos and for three; with fewer there is none, so it never has holes. */
+const fullSet = (spots: SpotListItem[]) => spots.slice(0, spots.length >= TILES ? TILES : spots.length >= 3 ? 3 : 0);
+
+/** Five places along the open courses, else none. */
+export function placesToShow(routes: readonly RouteDetail[]): SpotListItem[] {
+  const shown = bestPlaces(routes.flatMap((r) => r.spots)).slice(0, TILES);
   return shown.length === TILES ? shown : [];
 }
 
+/** What there is to see on one course (見どころ): five places, else three, else none. */
+export const highlightsOf = (route: Pick<RouteDetail, "spots">) => fullSet(bestPlaces(route.spots));
+
 /** The places of one course still to visit, in order, without `next` (it has the large photo): five, else three, else none. */
 export function placesAhead(slots: readonly { spot: SpotListItem }[], next: string | undefined): SpotListItem[] {
-  const left = slots.map((s) => s.spot).filter((s) => s.photoUrl && s.status === "open" && !s.stamped && s.id !== next && s.kind !== "station" && s.kind !== "bus_stop");
-  return left.slice(0, left.length >= TILES ? TILES : left.length >= 3 ? 3 : 0);
+  return fullSet(slots.map((s) => s.spot).filter((s) => s.photoUrl && s.status === "open" && !s.stamped && s.id !== next && s.kind !== "station" && s.kind !== "bus_stop"));
 }
 
 /** The first sentence of a text in the visitor's language; null when it has none in it. */
