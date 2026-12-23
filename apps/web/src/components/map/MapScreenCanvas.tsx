@@ -10,8 +10,8 @@ import { MinusIcon, MountainIcon, PlusIcon, RouteIcon, WarningIcon } from "@/com
 import { MapLayersSheet, VISITOR_BASES } from "./MapLayersSheet";
 import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, stampAreas, type LabelBox, type MapScreenPoint, type MapScreenRoute, } from "@/lib/map-screen";
 import { pinPhotoSrc } from "@/lib/pin-photo";
-import { defaultLayers, moundStops, offeredLayers, type MapLayer } from "@/lib/map-layers";
-import { groupOf } from "@/lib/places";
+import { firstLayers, moundStops, offeredLayers, type MapLayer } from "@/lib/map-layers";
+import { groupOf, type PlaceGroup } from "@/lib/places";
 import { PlaceGroupPicture } from "@/components/PlaceIcon";
 import { useGroupNames } from "./PlacesPanel";
 import { mapStyleSource } from "@/lib/large-map-style";
@@ -65,6 +65,7 @@ export function MapScreenCanvas({
   onSelectPlace,
   focusPlace = null,
   loosePoints = NO_POINTS,
+  asked = null,
   startCamera = null,
   coveredPx,
   coveredLeftPx = 0,
@@ -90,6 +91,8 @@ export function MapScreenCanvas({
   focusPlace?: MapScreenPoint | null;
   /** Places on no course: shown with the others while no course is open. */
   loosePoints?: MapScreenPoint[];
+  /** The kind of place the list of places opened the map for: on at first, and drawn at every zoom. */
+  asked?: PlaceGroup | "all" | null;
   /** The view to come back to; the course and stop it shows are then not framed again until they change. */
   startCamera?: MapCamera | null;
   /** How much of the map's bottom the sheet and the tab bar cover right now: what is framed stays clear of it. */
@@ -146,7 +149,7 @@ export function MapScreenCanvas({
   // the courses alone in Japanese, where the tags are narrow enough to show all together.
   const [revealed, setRevealed] = useState<string | null>(null);
   // What is switched on along the top: the courses, the sutra mounds, the kinds of places.
-  const [layers, setLayers] = useState<ReadonlySet<MapLayer>>(defaultLayers);
+  const [layers, setLayers] = useState<ReadonlySet<MapLayer>>(() => firstLayers(asked));
   const groupNames = useGroupNames();
   const toggleLayer = (layer: MapLayer) => {
     setRevealed(null);
@@ -642,7 +645,7 @@ export function MapScreenCanvas({
     }
 
     // Toilets, shops and the like, once zoomed in: on the course that is open, or else on every course in view.
-    if (map.getZoom() >= POINTS_ZOOM) {
+    if (asked || map.getZoom() >= POINTS_ZOOM) {
       const seen = map.getBounds();
       // An open course shows its own; the whole map shows every course's and those on no course. A place asked for in the
       // address stays on the map whatever is open.
@@ -673,7 +676,7 @@ export function MapScreenCanvas({
     return () => live.forEach((m) => m.remove());
     // `t` changes only with the language, which reloads the page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, mapGen, view, routes, routeId, autoId, stopId, layers, revealed, focusPlace, loosePoints]);
+  }, [ready, mapGen, view, routes, routeId, autoId, stopId, layers, revealed, focusPlace, loosePoints, asked]);
 
   const zoom = (delta: 1 | -1) => {
     const map = mapRef.current;

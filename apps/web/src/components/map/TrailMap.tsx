@@ -113,6 +113,7 @@ export function TrailMap({
   draft,
   settings,
   placesFirst,
+  placesOnly = false,
   lineElevations,
 }: {
   stops: MapStop[];
@@ -126,6 +127,8 @@ export function TrailMap({
   settings: MapSettings;
   /** The visitor's choice: show the nearby places from the start. */
   placesFirst: boolean;
+  /** The map beside the list of places (/places): no course, every place it is given, which the list itself filters. */
+  placesOnly?: boolean;
 }) {
   const { t, i18n } = useLingui();
   const sectionRef = useRef<HTMLElement>(null);
@@ -155,7 +158,7 @@ export function TrailMap({
   );
 
   const counts = useMemo(() => groupCounts(places), [places]);
-  const visiblePlaces = useMemo(() => places.filter((p) => active.has(groupOf(p.category))), [places, active]);
+  const visiblePlaces = useMemo(() => (placesOnly ? places : places.filter((p) => active.has(groupOf(p.category)))), [places, active, placesOnly]);
   const selectedStop = selected?.kind === "stop" ? stops.find((s) => s.id === selected.id) : undefined;
   const selectedPlace = selected?.kind === "place" ? places.find((p) => p.id === selected.id) : undefined;
   // Distances are measured from the chosen stop, or else from the start of the course.
@@ -185,7 +188,7 @@ export function TrailMap({
         map = new ml.Map({
           container: containerRef.current,
           style: mapStyleSource(settings, i18n.locale),
-          bounds: bounds ?? undefined,
+          bounds: bounds ?? boundsOf(places.map((p) => p.position)) ?? undefined,
           fitBoundsOptions: FIT,
           minZoom: zoomLimits.min,
           maxZoom: zoomLimits.max,
@@ -277,7 +280,11 @@ export function TrailMap({
         icon: place.icon,
         label: place.name,
         closed: place.status === "closed" || place.status === "gone",
-        onSelect: () => setSelected({ kind: "place", id: place.id }),
+        onSelect: () => {
+          setSelected({ kind: "place", id: place.id });
+          // Its card fills the lower half: the pin moves up, clear of it.
+          if (placesOnly) map.easeTo({ center: [place.position.lng, place.position.lat], offset: [0, -map.getContainer().clientHeight * 0.3], duration: motionLevel() === "full" ? 400 : 0 });
+        },
       });
       buttons.set(`place:${place.id}`, el);
       put(el, place.position);
@@ -306,7 +313,7 @@ export function TrailMap({
       live.forEach((m) => m.remove());
       buttons.clear();
     };
-  }, [mapGen, stops, visiblePlaces]);
+  }, [mapGen, stops, visiblePlaces, placesOnly]);
 
   // Mark the selected marker for screen readers and for the highlighted look.
   useEffect(() => {
@@ -315,11 +322,11 @@ export function TrailMap({
     );
   }, [selected, mapGen, stops, visiblePlaces]);
 
-  // Pointing at a stop in the list beside the map (StopList's data-stop), or reaching it with the keyboard, marks its pin.
+  // Pointing at a stop or place in the list beside the map (data-stop, data-place), or reaching it with the keyboard, marks its pin.
   useEffect(() => {
     const mark = (e: Event) => {
-      const id = e.target instanceof Element ? e.target.closest("[data-stop]")?.getAttribute("data-stop") : null;
-      buttonByKey.current.forEach((el, key) => el.toggleAttribute("data-pointed", !!id && key === `stop:${id}`));
+      const id = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-stop],[data-place]")?.dataset : null;
+      buttonByKey.current.forEach((el, key) => el.toggleAttribute("data-pointed", !!id && key === (id.stop ? `stop:${id.stop}` : `place:${id.place}`)));
     };
     document.addEventListener("pointerover", mark);
     document.addEventListener("focusin", mark);
@@ -484,7 +491,7 @@ export function TrailMap({
   const fromLabel = selectedStop
     ? t`「${stopName}」から近い順`
     : t`コースの出発地点から近い順（直線距離）`;
-  const anyPlaces = places.length > 0;
+  const anyPlaces = places.length > 0 && !placesOnly;
 
   if (failed) {
     return (
@@ -700,7 +707,7 @@ export function TrailMap({
             {selectedStop ? (
               stopCard(false)
             ) : selectedPlace ? (
-              <PlaceCard place={selectedPlace} meters={origin ? sortByDistance([selectedPlace], origin)[0]!.meters : null} onClose={() => setSelected(null)} />
+              <PlaceCard place={selectedPlace} meters={origin ? sortByDistance([selectedPlace], origin)[0]!.meters : null} href={placesOnly ? `/places/${selectedPlace.id}` : undefined} onClose={() => setSelected(null)} />
             ) : null}
           </div>
         ) : null}
@@ -726,7 +733,7 @@ export function TrailMap({
                 {t`寄り道`}
               </button>
             ) : null}
-            {sortedPlaces.length > 0 ? (
+            {sortedPlaces.length > 0 && !placesOnly ? (
               <button type="button" aria-expanded={listOpen} onClick={() => setListOpen((on) => !on)} className={expanded ? listLinkOverMap : listLink}>
                 <ListIcon />
                 {t`周辺の施設`}

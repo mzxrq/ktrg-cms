@@ -5,7 +5,7 @@ import { DraftPositionNote, NoStampChip, StampCard } from "@/components/StopPart
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { ChevronUpIcon, CloseIcon, ExternalIcon, StampIcon } from "@/components/icons";
+import { ChevronUpIcon, CloseIcon, ExternalIcon, ListIcon, StampIcon } from "@/components/icons";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { ElevationProfile } from "@/components/ElevationProfile";
 import { PlaceLine } from "@/components/PlaceLine";
@@ -29,6 +29,7 @@ import { SheetHero } from "./SheetHero";
 import { RoutePhoto } from "@/components/RoutePhoto";
 import { RoutePill } from "@/components/RoutePill";
 import { buttonStyle } from "@/components/button";
+import type { PlaceGroup } from "@/lib/places";
 import { NameRuby } from "@/components/Ruby";
 
 // The map tab (WBS 3.2.10): a map of the whole trail with a bottom sheet that never hides it. Nothing is
@@ -59,9 +60,12 @@ export function MapScreen({
   initialStopId = null,
   initialPlace = null,
   loosePoints = [],
+  asked = null,
 }: {
   /** Places of the directory on no course: on the map while no course is open. */
   loosePoints?: MapScreenPoint[];
+  /** The kind of place the list of places (/places) opened the map for. */
+  asked?: PlaceGroup | "all" | null;
   /** Open with this course (and stop) chosen, as when a place page links here with "show in the map". */
   initialRouteId?: string | null;
   initialStopId?: string | null;
@@ -81,7 +85,7 @@ export function MapScreen({
   const { toastPx: navToastPx, bannerPx: navBannerPx, setSheetUp } = nav;
   // Coming back from a course's page: the same course, stop, sheet and view as when the visitor left.
   const [returning] = useState(() =>
-    resumeFrom(mapMemory, { routeIds: routes.map((r) => r.id), wantedRouteId: initialRouteId, wantedStopId: initialStopId, wantedPlaceId: initialPlace?.id ?? null, navigating: nav.session !== null }),
+    asked ? null : resumeFrom(mapMemory, { routeIds: routes.map((r) => r.id), wantedRouteId: initialRouteId, wantedStopId: initialStopId, wantedPlaceId: initialPlace?.id ?? null, navigating: nav.session !== null }),
   );
   // Coming back to the map during a navigation opens its course again.
   const [routeId, setRouteId] = useState<string | null>(returning ? returning.routeId : (initialRouteId ?? nav.session?.routeId ?? null));
@@ -335,6 +339,10 @@ export function MapScreen({
 
   const homeBody = (
     <div className="flex flex-col gap-5 px-4 pb-4">
+      <Link href={asked && asked !== "all" ? `/places?group=${asked}` : "/places"} className={buttonStyle("secondary", "md", "flex wide:mt-2")}>
+        <ListIcon />
+        {t`店舗・施設を一覧で見る`}
+      </Link>
       <CourseList routes={routes} onChoose={chooseRoute} locale={locale} />
     </div>
   );
@@ -364,6 +372,7 @@ export function MapScreen({
         onSelectPlace={choosePlace}
         focusPlace={initialPlace}
         loosePoints={loosePoints}
+        asked={asked}
         startCamera={returning?.camera ?? null}
         coveredPx={wide ? 0 : snap === "hidden" && !navigating && (route || place) ? MINI_BAR_PX : sheetHeightPx(snap, available) + bottomPx}
         coveredLeftPx={panelPx}

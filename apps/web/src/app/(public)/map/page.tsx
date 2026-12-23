@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { msg } from "@lingui/core/macro";
 import { MapScreen } from "@/components/map/MapScreen";
 import { listPlaces, listRoutes } from "@/lib/content";
+import { askedGroup } from "@/lib/map-layers";
 import { mapRoutes, placePoint } from "@/lib/map-routes";
 import { getMapSettings } from "@/lib/site-settings";
 import { isStampMock } from "@/lib/stamp-flow";
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // The map tab (WBS 3.2.10): all 19 courses as areas, with a bottom sheet that keeps the map in view. Anyone can look
 // around; stamps and navigation are for accounts.
-export default async function MapPage({ searchParams }: { searchParams: Promise<{ as?: string; stamp?: string; route?: string; stop?: string; place?: string }> }) {
+export default async function MapPage({ searchParams }: { searchParams: Promise<{ as?: string; stamp?: string; route?: string; stop?: string; place?: string; group?: string }> }) {
   // Everything the page needs is asked at once (each is a trip to the API): none of them waits for another.
   const [i18n, viewer, params, settings, listed, places] = await Promise.all([initLingui(), getViewer(searchParams), searchParams, getMapSettings(), listRoutes(), listPlaces()]);
   const { stamp, route: wantedRoute, stop: wantedStop, place: wantedPlace } = params;
@@ -45,6 +46,7 @@ export default async function MapPage({ searchParams }: { searchParams: Promise<
       initialStopId={initialStop?.id ?? null}
       initialPlace={initialPlace}
       loosePoints={loosePoints}
+      asked={askedGroup(params.group)}
       routes={routes}
       settings={settings}
       locale={i18n.locale}

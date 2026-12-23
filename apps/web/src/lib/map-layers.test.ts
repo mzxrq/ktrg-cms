@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { defaultLayers, moundStops, offeredLayers } from "./map-layers";
+import { askedGroup, defaultLayers, firstLayers, moundStops, offeredLayers } from "./map-layers";
 import type { MapScreenRoute, MapScreenStop } from "./map-screen";
 
 const stop = (id: string, kind?: MapScreenStop["kind"]): MapScreenStop => ({
@@ -47,4 +47,11 @@ describe("offeredLayers", () => {
     expect(offeredLayers([withSide])).toEqual(["side"]);
     expect(defaultLayers.has("side")).toBe(false);
   });
+});
+
+test("the list of places opens the map with its own kind of place on, and nothing unknown is taken from the address", () => {
+  expect([...firstLayers(askedGroup("rest"))]).toEqual(["courses", "rest"]);
+  expect(firstLayers(askedGroup("all"))).toBe(defaultLayers);
+  expect(askedGroup("courses")).toBeNull();
+  expect(firstLayers(askedGroup(undefined))).toBe(defaultLayers);
 });

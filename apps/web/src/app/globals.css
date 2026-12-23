@@ -658,6 +658,12 @@ dialog::backdrop {
   outline-offset: 1px;
 }
 
+/* The place pointed at in the list beside the map. */
+.place-marker[data-pointed] {
+  z-index: 3;
+  scale: 1.8;
+}
+
 /* A plain card: no line, round corners (24px), light grey fill. */
 .frame {
   border-radius: 0.5rem;
