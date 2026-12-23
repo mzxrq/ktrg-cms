@@ -227,7 +227,7 @@ export function NavigationToast() {
     right: t`右折`,
     "sharp-right": t`大きく右`,
     "u-turn": t`Uターン`,
-    junction: t`分岐`,
+    junction: t`分岐点`,
     winding: t`連続カーブ`,
     danger: t`注意`,
   };

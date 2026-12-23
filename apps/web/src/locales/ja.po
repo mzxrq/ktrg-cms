@@ -5320,10 +5320,13 @@ msgstr "出発点"
 msgid "分"
 msgstr "分"
 
-#: src/components/navigation/NavigationHud.tsx:230
 #: src/components/PointKindName.tsx:11
 msgid "分岐"
 msgstr "分岐"
+
+#: src/components/navigation/NavigationHud.tsx:230
+msgid "分岐点"
+msgstr "分岐点"
 
 #: src/components/admin/map-editor/PlaceList.tsx:184
 msgid "分岐点からこの寄り道までのルート線を描画します（本線は維持されます）"
