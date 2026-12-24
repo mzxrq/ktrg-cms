@@ -31,3 +31,8 @@ test("the home page's blog block has no raised panel", () => {
   expect(card).not.toMatch(/rounded-3xl bg-surface p-5/);
   expect(card).toMatch(/<section id="blog" className="mx-auto w-full max-w-5xl scroll-mt-6 px-5/);
 });
+
+// 2026-12-24 (user's screenshot): the live site has no image resizer, so a photo in public/ must be asked for by its own address.
+test("photos are not sent through the image resizer", () => {
+  expect(readFileSync(join(import.meta.dir, "..", "..", "next.config.ts"), "utf8")).toMatch(/images: \{ unoptimized: true \}/);
+});

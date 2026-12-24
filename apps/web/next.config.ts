@@ -23,6 +23,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Live, vercel.json's services send /_next/image to the site's own not-found page, so every resized photo was broken
+  // (/story, 2026-12-24). Photos are served as they are: keep the files in public/ at 1600 px or less.
+  images: { unoptimized: true },
   experimental: {
     // Compiles the Lingui macros (Trans, msg, useLingui). The plugin version is
     // pinned exactly in package.json: it must match Next's SWC version.
