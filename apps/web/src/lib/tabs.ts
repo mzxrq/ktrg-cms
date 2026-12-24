@@ -6,3 +6,6 @@ export const isTabPage = (tabs: { path: string }[], pathname: string) => {
   const bare = (p: string) => p.replace(/\/$/, "");
   return tabs.some((tab) => bare(tab.path) === bare(pathname));
 };
+
+/** `?next=` for the login and register links: after signing in the visitor comes back to where they were (those pages excepted). */
+export const nextQuery = (pathname: string) => (/\/(login|register)(\/|$)/.test(pathname) ? "" : `?next=${encodeURIComponent(pathname)}`);

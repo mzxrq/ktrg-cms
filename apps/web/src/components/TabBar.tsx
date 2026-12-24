@@ -7,10 +7,13 @@ import { useLingui } from "@lingui/react/macro";
 import {
   CloseIcon,
   MenuIcon,
+  BookmarkIcon,
   PanelIcon,
+  UserIcon,
 } from "./icons";
-import { useSiteTabs } from "./site-tabs";
-import { isTabActive } from "@/lib/tabs";
+import { useMorePages, useSiteTabs } from "./site-tabs";
+import { isTabActive, nextQuery } from "@/lib/tabs";
+import { Avatar } from "./blog/Avatar";
 import { KatsuragiLogo } from "./KatsuragiLogo";
 import { LOW_QUERY, watchQuery } from "@/lib/screen";
 import { useMenu } from "./MenuProvider";
@@ -50,7 +53,9 @@ function subscribeFold(listener: () => void) {
 // the active tab as a filled pill. On a tablet (768-1023 px) only the menu is shown, as one dark button at the top right;
 // the tabs are inside the menu, which slides in from the left (2026-11-19, the user's reference: a tablet reads like a
 // phone page, with a menu button instead of a tab bar). From 1024 px it is a sidebar fixed to the far left: the logo (a
-// link home), the tabs centred, the menu as one more item, and at the bottom `footer` (the language picker).
+// link home), the tabs, a second group (the story, notices, blog, shops), and at the bottom who is signed in or ログイン, `footer`
+// (the language picker) and the menu (2026-12-24, drawn first). Where the second group does not fit (a low window, large
+// text) it is left to the menu, whose button is then lit on those pages.
 /** The panel's ground: a thin double frame set in from the edge with a faint 七宝 inside it only (the margin outside
  *  stays plain, 2026-11-19). Decoration only. `show` is the variant it appears at (the desktop sidebar); none = always (the
  *  menu drawer). Never pass a plain "block": it ties with "hidden", and Tailwind's order lets "hidden" win. */
@@ -66,7 +71,11 @@ export const panelGround = (show?: string) => (
   </span>
 );
 
-export function TabBar({ footer }: { footer?: ReactNode }) {
+/** The sidebar is a size container ("rail"): from this height all of it fits. Its rem follows the visitor's text size. */
+const TALL = "wide:[@container_rail_(min-height:48rem)]:block";
+const LIT_WHEN_LOW = "wide:[@container_rail_(max-height:47.99rem)]:bg-selected wide:[@container_rail_(max-height:47.99rem)]:text-on-selected";
+
+export function TabBar({ user, footer }: { /** Who is signed in; null when nobody is. */ user: { name: string | null; avatarUrl: string | null } | null; footer?: ReactNode }) {
   const { t } = useLingui();
   const pathname = usePathname() ?? "";
   const { open, setOpen, railButton } = useMenu();
@@ -132,30 +141,38 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
   useEffect(() => () => { delete document.documentElement.dataset.bars; }, [pathname]);
 
   const tabs = useSiteTabs();
+  const morePages = useMorePages();
+  const onMore = morePages.some(({ path }) => isTabActive(path, pathname));
+  const onSaved = isTabActive("/bookmarks", pathname);
+  // Pages the sidebar has no row for just now are found in the menu, so its button shows "you are here".
+  const menuLit = mini ? onMore || onSaved : onSaved && !user;
 
   // The label is capped at 4.5vw so "Courses" and スタンプ still fit a 320 px phone at the largest text size; at the normal size only screens under 356 px hit the cap.
   const item =
-    "flex min-h-[3.25rem] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[1.125rem] text-[min(1rem,4.5vw)] font-bold leading-tight [&_svg]:size-6 wide:min-h-14 md:flex-row md:justify-start md:gap-4 md:rounded-xl md:px-5 md:text-xl";
+    "flex min-h-[3.25rem] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[1.125rem] text-[min(1rem,4.5vw)] font-bold leading-tight [&_svg]:size-6 wide:min-h-12 md:flex-row md:justify-start md:gap-4 md:rounded-xl md:px-4 md:text-xl";
   // Folded, a tab is its icon over its word again, as on a phone.
   const miniItem = mini
-    ? ` wide:flex-col wide:justify-center wide:gap-0.5 wide:rounded-[1.125rem] wide:px-0 wide:text-sm ${low ? "wide:min-h-12" : ""}`
+    ? ` wide:flex-col wide:justify-center wide:gap-0.5 wide:rounded-[1.125rem] wide:px-0 wide:text-sm ${low ? "" : "wide:min-h-14"}`
     : "";
+  const lit = (on: boolean) => (on && !open ? "bg-selected text-on-selected" : "text-ink hover:bg-surface");
+  // The sidebar's own rows, a size under the tabs; not on a phone or a tablet.
+  const row = "hidden min-h-12 min-w-0 items-center gap-4 rounded-xl py-1 pl-4 pr-1 text-lg font-bold leading-tight wide:flex [&_svg]:size-6 [&_svg]:shrink-0";
 
   return (
     // Below 1024 px this wrapper adds nothing (the nav is placed by its own classes); from 1024 px it is the sidebar.
     <div
       data-rail={mini ? "mini" : "full"}
-      className={`print:hidden md:contents wide:sticky wide:top-0 wide:isolate wide:flex wide:h-dvh wide:shrink-0 wide:flex-col wide:self-start wide:overflow-y-auto wide:border-r wide:border-line/30 wide:bg-rail ${mini ? "wide:w-20" : "wide:w-64"}`}
+      className={`print:hidden md:contents wide:sticky wide:top-0 wide:isolate wide:flex wide:h-dvh wide:shrink-0 wide:flex-col wide:self-start wide:overflow-y-auto wide:[container:rail/size] wide:border-r wide:border-line/30 wide:bg-rail ${mini ? "wide:w-20" : "wide:w-64"}`}
     >
       {panelGround("wide:block")}
       <Link
         href="/"
         aria-label={t`ホーム`}
-        className={`hidden wide:block ${low ? "px-2 pt-2" : mini ? "px-2 pt-4" : "px-[29px] pb-2 pt-8"}`}
+        className={`hidden wide:block ${low ? "px-2 pt-2" : mini ? "px-2 pt-4" : "px-[29px] pb-1 pt-7"}`}
       >
         <KatsuragiLogo
           compact
-          className={`[--color-brand:var(--color-rail-mark)] [--color-ink:var(--color-on-rail)] ${mini ? "mx-auto h-8 w-auto" : "h-16 w-auto"}`}
+          className={`[--color-brand:var(--color-rail-mark)] [--color-ink:var(--color-on-rail)] ${mini ? "mx-auto h-8 w-auto" : "h-15 w-auto"}`}
         />
       </Link>
       {low ? null : (
@@ -174,10 +191,12 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
         ref={navRef}
         aria-label={t`メインメニュー`}
         data-tabbar
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line/30 bg-paper px-1 min-[400px]:px-3 pt-1.5 md:inset-x-auto md:bottom-auto md:right-3 md:top-[calc(0.25rem+var(--top-clear))] md:border-t-0 md:bg-transparent md:p-0 wide:static wide:flex wide:h-auto wide:w-full wide:flex-1 wide:flex-col wide:self-auto ${low ? "wide:pt-1" : "wide:pt-4"} ${mini ? "wide:px-2" : "wide:px-[29px]"}`}
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line/30 bg-paper px-1 min-[400px]:px-3 pt-1.5 md:inset-x-auto md:bottom-auto md:right-3 md:top-[calc(0.25rem+var(--top-clear))] md:border-t-0 md:bg-transparent md:p-0 wide:static wide:flex wide:h-auto wide:w-full wide:flex-1 wide:flex-col wide:self-auto ${low ? "wide:pt-1" : mini ? "wide:pb-5 wide:pt-4" : "wide:pb-[29px] wide:pt-2"} ${mini ? "wide:px-2" : "wide:px-[29px]"}`}
       >
         <ul
-          className={`mx-auto grid max-w-xl grid-cols-5 gap-0.5 min-[400px]:gap-1 md:flex wide:my-auto wide:w-full wide:max-w-none wide:flex-col ${low ? "wide:gap-0.5" : "wide:gap-2"}`}
+          // A link to the page we are already on does not change the path, so the menu is closed here (as in the menu itself).
+          onClick={(e) => e.target instanceof Element && e.target.closest("a") && setOpen(false)}
+          className={`mx-auto grid max-w-xl grid-cols-5 gap-0.5 min-[400px]:gap-1 md:flex wide:w-full wide:max-w-none wide:flex-1 wide:flex-col wide:gap-0.5 ${low ? "wide:justify-center" : ""}`}
         >
           {tabs.map(({ path, label, icon }) => {
             const active = isTabActive(path, pathname);
@@ -191,7 +210,7 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
                     if (open && active) e.preventDefault();
                     setOpen(false);
                   }}
-                  className={`${item}${miniItem} ${active && !open ? "bg-selected text-on-selected" : "text-ink hover:bg-surface"}`}
+                  className={`${item}${miniItem} ${lit(active)}`}
                 >
                   {icon}
                   {label}
@@ -199,6 +218,53 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
               </li>
             );
           })}
+          {mini
+            ? null
+            : morePages.map(({ path, label, icon }, i) => {
+                const active = isTabActive(path, pathname);
+                return (
+                  <li key={path} className={`hidden ${TALL} ${i === 0 ? "mt-2 border-t border-line/60 pt-2.5" : ""}`}>
+                    <Link href={path} prefetch={false} aria-current={active ? "page" : undefined} className={`${row} ${lit(active)}`}>
+                      {icon}
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+          {low ? null : user ? (
+            <li className="hidden wide:mt-auto wide:block wide:pt-2">
+              <Link
+                href="/profile"
+                prefetch={false}
+                aria-current={isTabActive("/profile", pathname) ? "page" : undefined}
+                className={`${row} ${mini ? "justify-center px-0!" : "gap-3 px-3!"} ${lit(isTabActive("/profile", pathname))}`}
+              >
+                <Avatar src={user.avatarUrl} name={user.name} size={32} />
+                <span className={mini ? "sr-only" : "min-w-0 truncate"}>{user.name ?? t`アカウント設定`}</span>
+                {user.name ? <span className="sr-only">{t`アカウント設定`}</span> : null}
+              </Link>
+            </li>
+          ) : (
+            <li className="hidden wide:mt-auto wide:block wide:pt-2">
+              <Link
+                href={`/login${nextQuery(pathname)}`}
+                prefetch={false}
+                className={mini ? `${item}${miniItem} ${lit(false)}` : `${row} justify-center gap-2.5! px-4! border border-ink bg-paper text-ink hover:bg-surface`}
+              >
+                <UserIcon />
+                {t`ログイン`}
+              </Link>
+            </li>
+          )}
+          {user && !mini ? (
+            <li className="hidden wide:block">
+              <Link href="/bookmarks" prefetch={false} aria-current={onSaved ? "page" : undefined} className={`${row} ${lit(onSaved)}`}>
+                <BookmarkIcon />
+                {t`ブックマーク`}
+              </Link>
+            </li>
+          ) : null}
+          {footer && !mini ? <li className="hidden py-1.5 wide:block">{footer}</li> : null}
           <li>
             <button
               ref={railButton}
@@ -207,10 +273,12 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
               aria-expanded={open}
               aria-controls="site-menu"
               // On a tablet it is the only button: a dark pill over the page, at the top right.
-              className={`${item}${miniItem} w-full md:min-h-11 md:border md:border-line md:bg-rail md:px-4 md:text-base md:shadow-[0_2px_10px_rgb(0_0_0/0.3)] wide:min-h-14 wide:border-0 wide:px-5 wide:text-xl wide:shadow-none ${
+              className={`${item}${miniItem} w-full md:min-h-11 md:border md:border-line md:bg-rail md:px-4 md:text-base md:shadow-[0_2px_10px_rgb(0_0_0/0.3)] wide:border-0 wide:shadow-none ${mini ? "wide:min-h-14 wide:px-0" : "wide:min-h-12 wide:px-4 wide:text-lg"} ${
                 open
                   ? "bg-ink text-paper md:text-ink wide:bg-ink wide:text-paper"
-                  : "text-ink hover:bg-surface wide:bg-transparent"
+                  : menuLit
+                    ? "text-ink hover:bg-surface wide:bg-selected wide:text-on-selected"
+                    : `text-ink hover:bg-surface wide:bg-transparent wide:hover:bg-surface ${onMore ? LIT_WHEN_LOW : ""}`
               }`}
             >
               {/* On a tablet, while the menu is open, this button is its close button (the drawer has none of its own there). */}
@@ -244,12 +312,6 @@ export function TabBar({ footer }: { footer?: ReactNode }) {
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
-      {/* Lined up with the tab pills (same side padding), clear of the frame at the bottom. */}
-      {footer && !mini ? (
-        <div className="hidden px-[29px] pb-[29px] pt-4 wide:block">
-          {footer}
-        </div>
-      ) : null}
     </div>
   );
 }

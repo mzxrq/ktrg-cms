@@ -50,11 +50,12 @@ export default async function PublicLayout({ children }: { children: ReactNode }
       <VisitBeacon />
       <StampFilters />
       <div className="mx-auto flex w-full max-w-5xl justify-center wide:mx-0 wide:max-w-none wide:justify-start wide:gap-0">
-        {/* Under the desktop sidebar's tabs only the language (easy to find on a computer, 2026-11-16); the other links are
-            in the page footer and the メニュー. */}
+        {/* The language stands in the desktop sidebar (easy to find on a computer, 2026-11-16); help and legal links are in the
+            page footer. */}
         <TabBar
+          user={viewer.signedIn ? { name: viewer.name, avatarUrl: viewer.avatarUrl ?? null } : null}
           footer={
-            <div className="[&_select]:w-full [&_select]:justify-between [&_select]:px-5 [&_select]:rounded-xl">
+            <div className="[&_select]:w-full [&_select]:justify-between [&_select]:px-4 [&_select]:rounded-xl">
               <LocaleSelect plain />
             </div>
           }

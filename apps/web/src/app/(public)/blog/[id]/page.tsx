@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
   const hasAbout = !!(route || spot || place);
 
   return (
-    <article className="flex max-w-3xl flex-col gap-9 wide:gap-8 xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1fr)_22.5rem] xl:grid-rows-[auto_1fr] xl:gap-x-16">
+    <article className="flex wide:max-w-3xl flex-col gap-9 wide:gap-8 xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1fr)_22.5rem] xl:grid-rows-[auto_1fr] xl:gap-x-16">
       <div className="flex min-w-0 flex-col gap-9 wide:gap-8">
         <header className="flex flex-col gap-3.5 px-4 wide:px-0">
           <BackLink href="/blog">
