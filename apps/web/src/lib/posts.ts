@@ -61,9 +61,3 @@ export interface PostComment {
 
 /** The approved comments under a post, oldest first. */
 export const listComments = (id: string): Promise<PostComment[]> => fetchPostComments(id);
-
-/** The posts before and after this one in the blog (newer, older), for the links at the end of a post. */
-export function neighbours(posts: readonly BlogPost[], id: string): { newer: BlogPost | null; older: BlogPost | null } {
-  const at = posts.findIndex((p) => p.id === id);
-  return at < 0 ? { newer: null, older: null } : { newer: posts[at - 1] ?? null, older: posts[at + 1] ?? null };
-}

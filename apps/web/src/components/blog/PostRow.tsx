@@ -6,50 +6,31 @@ import { pickText } from "@/lib/pick-text";
 import type { BlogPost } from "@/lib/posts";
 
 /**
- * A post as a news site lists it: the headline and its date (and writer) on the left, a small square photo on the right.
- * `lead` is the top story: the photo across the page, the headline large under it.
+ * A post in a list: its photo, and beside it the headline with the date and its first topic. `lead` is the newest post:
+ * the photo large (edge to edge on a phone), the headline under it.
  */
 export function PostRow({ post, locale, lead = false }: { post: BlogPost; locale: string; lead?: boolean }) {
   const title = pickText(locale, post.titleJa, post.titleEn);
-  const author = pickText(locale, post.authorNameJa, post.authorNameEn);
-  const meta = (
-    <span className="flex flex-wrap gap-x-3 text-base text-muted">
-      <time dateTime={post.publishedOn}>{formatDay(locale, post.publishedOn)}</time>
-      {author ? <Localized value={author} /> : null}
+  const topic = post.tags?.[0];
+  const words = (
+    <span className={`flex min-w-0 flex-1 flex-col gap-1.5 ${lead ? "px-4 wide:px-0" : ""}`}>
+      <span className={`font-bold text-ink group-hover:underline ${lead ? "text-balance text-2xl leading-snug wide:text-3xl" : "text-lg leading-normal"}`}>
+        <Localized value={title} />
+      </span>
+      <span className="flex flex-wrap gap-x-4 text-base text-muted">
+        <time dateTime={post.publishedOn}>{formatDay(locale, post.publishedOn)}</time>
+        {topic ? <Localized value={pickText(locale, topic.nameJa, topic.nameEn)} tag={false} /> : null}
+      </span>
     </span>
   );
-  if (lead) {
-    return (
-      <Link href={`/blog/${post.id}`} className="group flex flex-col gap-3 no-underline">
-        {post.coverPhotoUrl ? (
-          <span className="relative block aspect-[16/9] overflow-hidden wide:aspect-[21/9] wide:rounded-lg">
-            <RoutePhoto src={post.coverPhotoUrl} alt="" />
-          </span>
-        ) : null}
-        <span className="flex flex-col gap-1 px-4 wide:px-0">
-          <span className="text-2xl font-bold leading-snug text-ink group-hover:underline md:text-3xl">
-            <Localized value={title} />
-          </span>
-          {meta}
-        </span>
-      </Link>
-    );
-  }
   return (
-    // A capsule like the course list's: the words on the left, the photo fading in from the right.
-    <Link href={`/blog/${post.id}`} className="tap-target group relative block overflow-hidden rounded-lg bg-surface no-underline">
+    <Link href={`/blog/${post.id}`} className={`group flex no-underline ${lead ? "flex-col gap-3.5" : "tap-target gap-4 py-4"}`}>
       {post.coverPhotoUrl ? (
-        <span className="absolute inset-y-0 right-0 block w-2/5 overflow-hidden">
+        <span className={`relative block shrink-0 overflow-hidden ${lead ? "aspect-[3/2] wide:rounded-lg" : "aspect-[4/3] w-28 self-start rounded-md @sm:w-31 @lg:w-40"}`}>
           <RoutePhoto src={post.coverPhotoUrl} alt="" />
-          <span aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-surface from-20% to-transparent to-85%" />
         </span>
       ) : null}
-      <span className={`relative flex min-h-24 flex-col justify-center gap-1 py-3 pl-5 ${post.coverPhotoUrl ? "pr-[42%]" : "pr-5"}`}>
-        <span className="line-clamp-3 text-lg font-bold leading-snug text-ink group-hover:underline">
-          <Localized value={title} />
-        </span>
-        {meta}
-      </span>
+      {words}
     </Link>
   );
 }
