@@ -340,7 +340,7 @@ msgstr "บัญชีและข้อมูลทั้งหมดของ
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 msgstr "บัญชีและข้อมูลทั้งหมดของคุณจะถูกลบในวันที่ {due} (เวลาญี่ปุ่น) หากต้องการคัดค้าน กรุณาส่งเหตุผลด้านล่างเพื่อให้ผู้ดูแลระบบตรวจสอบ"
 
-#: src/components/auth/EmailCodeStep.tsx:56
+#: src/components/auth/EmailCodeStep.tsx:59
 msgid "{email} に6桁の認証コードを送信しました。"
 msgstr "เราได้ส่งรหัสยืนยัน 6 หลักไปยัง {email} แล้ว"
 
@@ -448,11 +448,11 @@ msgstr ""
 msgid "{name}（{where}）"
 msgstr ""
 
-#: src/components/auth/SsoButtons.tsx:147
+#: src/components/auth/SsoButtons.tsx:152
 msgid "{name}でログイン"
 msgstr "เข้าสู่ระบบด้วย {name}"
 
-#: src/components/auth/SsoButtons.tsx:147
+#: src/components/auth/SsoButtons.tsx:152
 msgid "{name}で登録"
 msgstr "สมัครสมาชิกด้วย {name}"
 
@@ -742,6 +742,10 @@ msgstr ""
 msgid "「経由地で構成」に変更します。選択した経由地のスタンプをすべて獲得すると達成になります。現在のコース設定は解除されるため、含める経由地を選択してください。"
 msgstr ""
 
+#: src/components/settings/WelcomeFlow.tsx:138
+msgid "「表示設定」でいつでも変更できます。"
+msgstr "เปลี่ยนได้ทุกเมื่อที่ “ตั้งค่าการแสดงผล”"
+
 #: src/components/admin/BlockEditor.tsx:621
 msgid "「追加」か、空の行で「/」を押すと、入れられるものの一覧が出ます。"
 msgstr ""
@@ -876,6 +880,15 @@ msgstr "50–59 ปี"
 msgid "60代"
 msgstr "60–69 ปี"
 
+#: src/components/auth/LoginFlow.tsx:141
+#: src/components/auth/RegisterFlow.tsx:141
+msgid "6桁の認証コードをメールでお送りします。"
+msgstr "เราจะส่งรหัสยืนยัน 6 หลักทางอีเมล"
+
+#: src/components/auth/EmailCodeStep.tsx:78
+msgid "6桁の認証コードを入力してください。"
+msgstr "กรุณากรอกรหัสยืนยัน 6 หลัก"
+
 #: src/components/auth/AboutYou.tsx:22
 msgid "70代"
 msgstr "70–79 ปี"
@@ -901,7 +914,6 @@ msgid "80代"
 msgstr "80–89 ปี"
 
 #: src/components/settings/PasswordMethod.tsx:86
-#: src/components/settings/WelcomeFlow.tsx:124
 msgid "8文字以上で入力してください（記号は不要です）。"
 msgstr "ความยาวอย่างน้อย 8 ตัวอักษร (ไม่จำเป็นต้องมีอักขระพิเศษ)"
 
@@ -1067,7 +1079,7 @@ msgstr "Yahoo! Maps"
 msgid "YouTube またはアップロード動画の https:// で始まるURLを入力してください。"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:114
+#: src/components/settings/PrefsForm.tsx:52
 msgid "あ"
 msgstr "ก"
 
@@ -1234,12 +1246,7 @@ msgstr "อีก {left} แห่งจะได้รับเหรียญ"
 msgid "あとで"
 msgstr "ไว้ทีหลัง"
 
-#: src/components/settings/WelcomeFlow.tsx:170
-msgid "あとで答える"
-msgstr "ตอบภายหลัง"
-
 #: src/components/admin/NewCourseSetup.tsx:90
-#: src/components/settings/PrefsForm.tsx:175
 msgid "あとで設定する"
 msgstr ""
 
@@ -1249,7 +1256,7 @@ msgstr ""
 msgid "アドバイス"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:133
+#: src/components/settings/PrefsForm.tsx:132
 msgid "アニメーション"
 msgstr "แอนิเมชัน"
 
@@ -1281,6 +1288,10 @@ msgstr ""
 #: src/components/admin/RouteTable.tsx:105
 msgid "あるとよい {0}"
 msgstr ""
+
+#: src/components/settings/WelcomeFlow.tsx:98
+msgid "アンケートのお願い"
+msgstr "แบบสอบถามสั้นๆ"
 
 #: src/components/admin/HomeLayoutEditor.tsx:54
 #: src/components/admin/HomeTextFields.tsx:16
@@ -1342,6 +1353,7 @@ msgstr "บันทึกไว้ออฟไลน์"
 msgid "オフライン保存 ({percent}%)"
 msgstr "บันทึกเพื่อใช้ออฟไลน์ ({percent}%)"
 
+#: src/components/auth/authUi.tsx:108
 #: src/components/ProfileSettings.tsx:152
 msgid "お住まい"
 msgstr "ถิ่นที่อยู่"
@@ -1350,10 +1362,9 @@ msgstr "ถิ่นที่อยู่"
 msgid "お住まいは未設定です"
 msgstr "ยังไม่ได้ระบุพื้นที่"
 
-#: src/components/auth/RegisterFlow.tsx:73
+#: src/components/auth/authUi.tsx:149
 #: src/components/ProfileSettings.tsx:151
 #: src/components/ProfileSettings.tsx:270
-#: src/components/settings/WelcomeFlow.tsx:154
 msgid "お名前"
 msgstr "ชื่อของคุณ"
 
@@ -1361,13 +1372,13 @@ msgstr "ชื่อของคุณ"
 msgid "お名前などの登録内容を確認・変更できます。"
 msgstr "ดูและแก้ไขชื่อที่แสดงรวมถึงข้อมูลโปรไฟล์"
 
-#: src/components/auth/RegisterFlow.tsx:182
-msgid "お名前などを入力後、認証コードをメールでお送りします。"
-msgstr "หลังจากกรอกชื่อและข้อมูลเบื้องต้นแล้ว เราจะส่งรหัสยืนยันให้ทางอีเมล"
-
 #: src/components/ProfileCard.tsx:42
 msgid "お名前は未設定です"
 msgstr "ยังไม่ได้ตั้งชื่อ"
+
+#: src/components/auth/authUi.tsx:162
+msgid "お名前を入力してください。"
+msgstr "กรุณากรอกชื่อ"
 
 #: src/components/pages/FaqView.tsx:58
 msgid "お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。"
@@ -1501,7 +1512,7 @@ msgstr "ยกเลิก"
 msgid "キャンプ場"
 msgstr "ลานกางเต็นท์"
 
-#: src/components/settings/PrefsForm.tsx:130
+#: src/components/settings/PrefsForm.tsx:129
 msgid "くっきり表示"
 msgstr "ตัวอักษรหนาอ่านชัด"
 
@@ -1609,7 +1620,7 @@ msgstr ""
 msgid "コースに戻る"
 msgstr "กลับไปยังเส้นทาง"
 
-#: src/app/(public)/grading/page.tsx:57
+#: src/app/(public)/grading/page.tsx:66
 msgid "コースの「体力の目安」と「道の険しさ」は、歩く前に難易度を把握するための目安で、どちらも星の数で表します。星が少ないほど歩きやすいコースです。あくまで簡易的な目安であり、公式の基準ではありません。天候や体調によって負担の感じ方は変わります。"
 msgstr "“ระดับความเหนื่อย” และ “ความยากของเส้นทาง” แสดงเป็นจำนวนดาวเพื่อช่วยให้คุณประเมินความท้าทายก่อนออกเดิน ยิ่งดาวน้อยยิ่งเดินง่าย ข้อมูลนี้เป็นเพียงเกณฑ์เบื้องต้น ไม่ใช่มาตรฐานทางการ และความเหนื่อยจริงอาจแตกต่างกันไปตามสภาพอากาศและร่างกายของคุณ"
 
@@ -1747,7 +1758,7 @@ msgstr "เลือกเส้นทางเพื่อแสดงแนว
 msgid "コースを選択"
 msgstr "เลือกเส้นทาง"
 
-#: src/app/(public)/grading/page.tsx:51
+#: src/app/(public)/grading/page.tsx:60
 #: src/app/(public)/routes/[id]/page.tsx:50
 #: src/app/(public)/routes/[id]/page.tsx:97
 #: src/app/(public)/routes/page.tsx:54
@@ -1816,7 +1827,7 @@ msgstr "นอกเส้นทาง · นำทางแนวตรง"
 msgid "コース外・迂回ルート"
 msgstr "นอกเส้นทาง · เส้นทางอ้อม"
 
-#: src/app/(public)/grading/page.tsx:73
+#: src/app/(public)/grading/page.tsx:48
 msgid "コース定数 ＝ 1.8 × 時間（h） ＋ 0.3 × 距離（km） ＋ 10 × 登り（km） ＋ 0.6 × 下り（km）"
 msgstr "ค่าคงที่ของเส้นทาง = 1.8 × เวลา (ชม.) + 0.3 × ระยะทาง (กม.) + 10 × ระยะไต่ขึ้น (กม.) + 0.6 × ระยะเดินลง (กม.)"
 
@@ -2238,7 +2249,7 @@ msgstr ""
 msgid "この期間の記録はありません。"
 msgstr ""
 
-#: src/app/(public)/grading/page.tsx:143
+#: src/app/(public)/grading/page.tsx:52
 msgid "この目安は、長野県の「信州 山のグレーディング」を参考にしています。"
 msgstr "เกณฑ์นี้อ้างอิงจากระบบจัดระดับความยากภูเขาชินชู (Shinshu Mountain Grading) ของจังหวัดนากาโนะ"
 
@@ -2288,7 +2299,7 @@ msgstr "คุณต้องการเก็บแสตมป์ชุดใ
 msgid "この端末に {0} 個、アカウントに {1} 個のスタンプがあります。"
 msgstr "บนอุปกรณ์นี้มี {0} แสตมป์ และในบัญชีมี {1} แสตมป์"
 
-#: src/components/settings/PrefsForm.tsx:60
+#: src/components/settings/PrefsForm.tsx:90
 msgid "この端末に保存しました。"
 msgstr "บันทึกการตั้งค่าบนอุปกรณ์นี้แล้ว"
 
@@ -2339,10 +2350,6 @@ msgstr ""
 #: src/app/(public)/blog/[id]/page.tsx:209
 msgid "この記事を共有する"
 msgstr "แชร์บทความนี้"
-
-#: src/components/settings/PrefsForm.tsx:167
-msgid "この設定で始める"
-msgstr "เริ่มต้นด้วยการตั้งค่านี้"
 
 #: src/components/admin/HomeLayoutEditor.tsx:83
 #: src/components/admin/HomeSectionsForm.tsx:26
@@ -2442,11 +2449,16 @@ msgstr "ใบรับรองการพิชิตครบ"
 msgid "コンプリート証を保存・共有"
 msgstr "บันทึกหรือแชร์ใบรับรอง"
 
+#: src/components/auth/RegisterFlow.tsx:114
+msgid "コンプリート証を発行できます"
+msgstr "ออกใบรับรองการพิชิตเส้นทางได้"
+
 #: src/components/PrivacyNote.tsx:13
 msgid "ご入力いただいた情報は、利用状況の把握のみに使用し、個人を特定できない形で集計します。詳しくは<0>プライバシーポリシー</0>をご覧ください。（回答は任意です）"
 msgstr "ข้อมูลที่คุณระบุจะใช้เพื่อทำความเข้าใจภาพรวมการใช้งานแอปเท่านั้น และจะถูกรวบรวมโดยไม่ระบุตัวตน ดูรายละเอียดได้ที่<0>นโยบายความเป็นส่วนตัว</0> (ไม่จำเป็นต้องตอบทุกข้อ)"
 
 #: src/components/ProfileSettings.tsx:155
+#: src/components/settings/WelcomeFlow.tsx:104
 msgid "ご利用のきっかけ"
 msgstr "คุณรู้จักเราได้อย่างไร"
 
@@ -2544,10 +2556,6 @@ msgstr "ความสูงของแผงข้อมูล (ปรับ�
 #: src/components/SiteHeader.tsx:476
 msgid "システム状況"
 msgstr "สถานะระบบ"
-
-#: src/components/settings/WelcomeFlow.tsx:113
-msgid "スキップ"
-msgstr "ข้าม"
 
 #: src/components/navigation/NavigationHud.tsx:386
 msgid "すぐ"
@@ -2823,7 +2831,7 @@ msgstr ""
 msgid "スタンプ獲得数は、登録ユーザーがラリーの場所でスタンプを押した数です（取り消したものは除きます）。1か所のスタンプは、その場所を含むすべてのラリーで数えます。"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:140
+#: src/components/settings/PrefsForm.tsx:139
 msgid "スタンプ獲得時に効果音を鳴らします（この端末のみ有効）。"
 msgstr "เล่นเสียงเมื่อได้รับแสตมป์ (มีผลเฉพาะบนอุปกรณ์นี้)"
 
@@ -3161,7 +3169,7 @@ msgstr "ห้องน้ำ"
 msgid "トイレ・休憩"
 msgstr "ห้องน้ำและจุดพัก"
 
-#: src/components/auth/authUi.tsx:75
+#: src/components/auth/authUi.tsx:183
 msgid "どちらからお越しですか？"
 msgstr "คุณเดินทางมาจากที่ใด?"
 
@@ -3253,9 +3261,9 @@ msgstr "หน้าจอจะเปิดค้างไว้ระหว่
 msgid "ナビ開始"
 msgstr "นำทาง"
 
-#: src/components/auth/RegisterFlow.tsx:82
-msgid "ニックネームでもかまいません。"
-msgstr "ใช้ชื่อเล่นได้"
+#: src/components/auth/authUi.tsx:162
+msgid "ニックネームでもかまいません。コメントを投稿すると公開されます。"
+msgstr "ใช้ชื่อเล่นได้ ชื่อจะแสดงต่อสาธารณะเมื่อคุณแสดงความคิดเห็น"
 
 #: src/components/admin/AdminItemForm.tsx:147
 msgid "はい"
@@ -3265,7 +3273,7 @@ msgstr ""
 msgid "はじめての方"
 msgstr ""
 
-#: src/components/auth/LoginFlow.tsx:153
+#: src/components/auth/LoginFlow.tsx:170
 msgid "はじめての方は"
 msgstr "สำหรับผู้ใช้งานครั้งแรก"
 
@@ -3286,18 +3294,6 @@ msgstr "พาสคีย์ {number}"
 #: src/components/auth/ReauthDialog.tsx:73
 msgid "パスキー（顔・指紋・画面ロック）で確認"
 msgstr "ยืนยันด้วยพาสคีย์ (ใบหน้า ลายนิ้วมือ หรือรหัสล็อกหน้าจอ)"
-
-#: src/components/auth/LoginFlow.tsx:149
-msgid "パスキー（顔・指紋）でログイン"
-msgstr "เข้าสู่ระบบด้วยพาสคีย์ (ใบหน้าหรือลายนิ้วมือ)"
-
-#: src/components/auth/RegisterFlow.tsx:189
-msgid "パスキー（顔・指紋）で登録"
-msgstr "สมัครสมาชิกด้วยพาสคีย์ (ใบหน้าหรือลายนิ้วมือ)"
-
-#: src/components/auth/RegisterFlow.tsx:149
-msgid "パスキー（顔・指紋）で登録する"
-msgstr "สมัครสมาชิกด้วยพาสคีย์"
 
 #: src/components/useErrorMessages.ts:29
 msgid "パスキーが設定されていません。メールの認証コードで確認してください。"
@@ -3331,19 +3327,15 @@ msgstr "ประมาณ {minutes} นาทีโดยรถบัส"
 msgid "バスで約{n}分"
 msgstr "ประมาณ {n} นาทีโดยรถบัส"
 
-#: src/components/auth/LoginFlow.tsx:125
+#: src/components/auth/LoginFlow.tsx:44
+#: src/components/auth/LoginFlow.tsx:144
 #: src/components/settings/PasswordMethod.tsx:68
-#: src/components/settings/WelcomeFlow.tsx:124
 msgid "パスワード"
 msgstr "รหัสผ่าน"
 
-#: src/components/auth/LoginFlow.tsx:144
+#: src/components/auth/LoginFlow.tsx:166
 msgid "パスワードでログイン"
 msgstr "เข้าสู่ระบบด้วยรหัสผ่าน"
-
-#: src/components/settings/WelcomeFlow.tsx:131
-msgid "パスワードなしで続ける"
-msgstr "ดำเนินการต่อโดยไม่ใช้รหัสผ่าน"
 
 #: src/components/auth/PasswordUndo.tsx:43
 msgid "パスワードの変更に心当たりがない場合は、下のボタンを押してください。パスワードを削除し、すべての端末からログアウトします。"
@@ -3371,9 +3363,12 @@ msgid "パスワードを保存し、確認メールを送信しました。"
 msgstr "บันทึกรหัสผ่านและส่งอีเมลยืนยันให้คุณแล้ว"
 
 #: src/components/settings/PasswordMethod.tsx:88
-#: src/components/settings/WelcomeFlow.tsx:128
 msgid "パスワードを保存する"
 msgstr "บันทึกรหัสผ่าน"
+
+#: src/components/auth/LoginFlow.tsx:147
+msgid "パスワードを入力してください。"
+msgstr "กรุณากรอกรหัสผ่าน"
 
 #: src/components/settings/PasswordMethod.tsx:102
 msgid "パスワードを削除"
@@ -3402,10 +3397,6 @@ msgstr "เปลี่ยนรหัสผ่าน"
 #: src/components/auth/PasswordInput.tsx:45
 msgid "パスワードを表示する"
 msgstr "แสดงรหัสผ่าน"
-
-#: src/components/settings/WelcomeFlow.tsx:122
-msgid "パスワードを設定しますか？"
-msgstr "ต้องการตั้งรหัสผ่านหรือไม่?"
 
 #: src/components/settings/PasswordMethod.tsx:70
 msgid "パスワードを設定するには、忘れた際の再設定用として先にメールアドレスを登録してください。"
@@ -3537,6 +3528,7 @@ msgstr "ส่วนท้ายหน้า"
 #: src/app/(public)/sitemap/page.tsx:134
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
+#: src/components/settings/WelcomeFlow.tsx:116
 #: src/components/SiteFooter.tsx:32
 #: src/components/SiteHeader.tsx:478
 msgid "プライバシーポリシー"
@@ -3562,7 +3554,7 @@ msgstr ""
 msgid "ふりがな（読み）"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:129
+#: src/components/settings/PrefsForm.tsx:128
 msgid "ふりがな表示"
 msgstr "แสดงคำอ่านฟูริงานะ (ภาษาญี่ปุ่น)"
 
@@ -3716,9 +3708,9 @@ msgid "ベースの地図"
 msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:22
-#: src/app/(public)/login/page.tsx:30
+#: src/app/(public)/login/page.tsx:31
 #: src/app/(public)/notices/page.tsx:23
-#: src/app/(public)/register/page.tsx:28
+#: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:86
 #: src/app/(public)/sitemap/page.tsx:87
 #: src/app/(public)/story/page.tsx:43
@@ -3795,7 +3787,7 @@ msgstr "ยังไม่มีแสตมป์"
 msgid "まだスタンプはありません。"
 msgstr "ยังไม่มีแสตมป์"
 
-#: src/components/auth/authUi.tsx:26
+#: src/components/auth/authUi.tsx:31
 msgid "または"
 msgstr "หรือ"
 
@@ -3825,8 +3817,11 @@ msgstr "เปิดแผนที่"
 msgid "マップ画面・コース詳細・トップページに表示される地図のスタイル設定です。変更するとすぐに利用者の画面へ反映されます。"
 msgstr ""
 
-#: src/components/auth/LoginFlow.tsx:112
-#: src/components/auth/RegisterFlow.tsx:170
+#: src/components/auth/LoginFlow.tsx:44
+msgid "メール"
+msgstr "อีเมล"
+
+#: src/components/auth/authUi.tsx:123
 #: src/components/settings/LoginMethods.tsx:29
 #: src/components/settings/LoginMethods.tsx:66
 msgid "メールアドレス"
@@ -3840,7 +3835,11 @@ msgstr "ไม่มีที่อยู่อีเมลลงทะเบี
 msgid "メールアドレスまたはパスワードが正しくありません。パスワード未設定の場合は、メールの認証コードでログインしてください。"
 msgstr "อีเมลหรือรหัสผ่านไม่ถูกต้อง หากคุณยังไม่ได้ตั้งรหัสผ่าน กรุณาเข้าสู่ระบบด้วยรหัสยืนยันทางอีเมล"
 
-#: src/components/auth/EmailCodeStep.tsx:85
+#: src/components/auth/authUi.tsx:137
+msgid "メールアドレスを入力してください。"
+msgstr "กรุณากรอกอีเมล"
+
+#: src/components/auth/EmailCodeStep.tsx:97
 msgid "メールアドレスを変更する"
 msgstr "เปลี่ยนที่อยู่อีเมล"
 
@@ -3852,15 +3851,15 @@ msgstr "เพิ่มที่อยู่อีเมลเพื่อให
 msgid "メールアドレスを追加する"
 msgstr "เพิ่มที่อยู่อีเมล"
 
+#: src/components/auth/EmailCodeStep.tsx:86
+msgid "メールが届かないときは"
+msgstr "หากไม่ได้รับอีเมล"
+
 #: src/components/auth/ReauthDialog.tsx:106
 msgid "メールに6桁の認証コードを送信しました。"
 msgstr "เราได้ส่งรหัสยืนยัน 6 หลักไปยังอีเมลของคุณแล้ว"
 
-#: src/components/auth/EmailCodeStep.tsx:57
-msgid "メールに届いた認証コードを確認し、この画面に入力してください。届かない場合は迷惑メールフォルダもご確認ください。"
-msgstr "กรุณาตรวจสอบรหัสยืนยันในอีเมลแล้วนำมากรอกในหน้านี้ หากไม่ได้รับอีเมล กรุณาตรวจสอบในโฟลเดอร์จดหมายขยะ (Spam)"
-
-#: src/components/auth/LoginFlow.tsx:144
+#: src/components/auth/LoginFlow.tsx:166
 msgid "メールの認証コードでログイン"
 msgstr "เข้าสู่ระบบด้วยรหัสยืนยันทางอีเมล"
 
@@ -4011,10 +4010,6 @@ msgstr ""
 #: src/components/landing/Landing.tsx:409
 msgid "より引用しています。"
 msgstr "ได้รับการนำมาอ้างอิงในหน้านี้"
-
-#: src/components/settings/WelcomeFlow.tsx:149
-msgid "よろしければアンケートにご協力ください（回答は任意です。あとから変更できます）。"
-msgstr "บอกข้อมูลเกี่ยวกับตัวคุณสักเล็กน้อย (ไม่จำเป็นต้องระบุ และสามารถแก้ไขได้ตลอดเวลา)"
 
 #: src/app/(public)/sitemap/page.tsx:135
 #: src/components/SiteFooter.tsx:35
@@ -4282,13 +4277,13 @@ msgstr "ต้องการออกจากระบบหรือไม่
 msgid "ログアウトする"
 msgstr "ออกจากระบบ"
 
-#: src/app/(public)/login/page.tsx:16
-#: src/app/(public)/login/page.tsx:33
+#: src/app/(public)/login/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:124
-#: src/components/auth/LoginFlow.tsx:97
-#: src/components/auth/LoginFlow.tsx:131
+#: src/components/auth/LoginFlow.tsx:112
+#: src/components/auth/LoginFlow.tsx:127
+#: src/components/auth/LoginFlow.tsx:152
 #: src/components/auth/PasswordUndo.tsx:35
-#: src/components/auth/RegisterFlow.tsx:194
+#: src/components/auth/RegisterFlow.tsx:150
 #: src/components/blog/CommentSection.tsx:127
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:162
@@ -4339,10 +4334,6 @@ msgstr "พบแสตมป์ที่เก็บไว้ก่อนเข
 #: src/components/ProfileSettings.tsx:228
 msgid "ログイン方法"
 msgstr "วิธีเข้าสู่ระบบ"
-
-#: src/components/auth/LoginFlow.tsx:127
-msgid "ログイン用の認証コードをメールでお送りします。"
-msgstr "เราจะส่งรหัสยืนยันสำหรับเข้าสู่ระบบให้ทางอีเมล"
 
 #: src/components/settings/PasskeyManager.tsx:212
 msgid "わかりました"
@@ -4712,7 +4703,8 @@ msgstr "ความเหนื่อย"
 msgid "体力の目安"
 msgstr ""
 
-#: src/app/(public)/grading/page.tsx:65
+#: src/app/(public)/grading/page.tsx:74
+#: src/app/(public)/grading/page.tsx:92
 msgid "体力の目安（体力度）"
 msgstr "ระดับความเหนื่อย (พละกำลังที่ใช้)"
 
@@ -4720,7 +4712,7 @@ msgstr "ระดับความเหนื่อย (พละกำลั�
 msgid "体力の目安とは"
 msgstr "เกี่ยวกับระดับความเหนื่อย"
 
-#: src/app/(public)/grading/page.tsx:54
+#: src/app/(public)/grading/page.tsx:63
 #: src/app/(public)/sitemap/page.tsx:100
 msgid "体力の目安と道の険しさについて"
 msgstr "เกี่ยวกับระดับความเหนื่อยและความยากของเส้นทาง"
@@ -4772,7 +4764,7 @@ msgstr ""
 msgid "例：金剛山の山頂"
 msgstr ""
 
-#: src/app/(public)/grading/page.tsx:79
+#: src/app/(public)/grading/page.tsx:108
 msgid "例えば、所要時間4時間・距離8km・登り500m・下り500mの場合、1.8×4 ＋ 0.3×8 ＋ 10×0.5 ＋ 0.6×0.5 ＝ 14.9 となり、星1つとなります。"
 msgstr "ตัวอย่างเช่น เส้นทางที่ใช้เวลา 4 ชั่วโมง ระยะทาง 8 กม. ไต่ขึ้น 500 ม. และเดินลง 500 ม. จะได้ 1.8×4 + 0.3×8 + 10×0.5 + 0.6×0.5 = 14.9 ซึ่งเท่ากับ 1 ดาว"
 
@@ -4801,7 +4793,7 @@ msgstr ""
 #: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
 #: src/components/ProfileSettings.tsx:217
-#: src/components/settings/PrefsForm.tsx:74
+#: src/components/settings/PrefsForm.tsx:96
 msgid "保存しました。"
 msgstr ""
 
@@ -4834,7 +4826,8 @@ msgstr ""
 #: src/components/admin/PageTextEditor.tsx:70
 #: src/components/admin/SiteSettingsForm.tsx:55
 #: src/components/settings/PasskeyManager.tsx:150
-#: src/components/settings/PrefsForm.tsx:181
+#: src/components/settings/PrefsForm.tsx:164
+#: src/components/settings/WelcomeFlow.tsx:142
 msgid "保存する"
 msgstr ""
 
@@ -5504,7 +5497,7 @@ msgstr ""
 msgid "列幅を変更"
 msgstr ""
 
-#: src/components/auth/SsoButtons.tsx:155
+#: src/components/auth/SsoButtons.tsx:161
 msgid "初めての方はそのままアカウントが作成されます。連携元から提供されたメールアドレスは、ログインできなくなった際の復旧にのみ使用します。詳しくは<0>プライバシーポリシー</0>をご覧ください。"
 msgstr "หากใช้งานเป็นครั้งแรก ระบบจะสร้างบัญชีให้โดยอัตโนมัติ อีเมลที่ได้รับจากผู้ให้บริการจะใช้เพื่อกู้คืนบัญชีเมื่อเข้าสู่ระบบไม่ได้เท่านั้น ดูรายละเอียดได้ที่<0>นโยบายความเป็นส่วนตัว</0>"
 
@@ -5532,7 +5525,7 @@ msgstr ""
 msgid "別のコメントを書く"
 msgstr "เขียนความคิดเห็นอื่นเพิ่ม"
 
-#: src/components/auth/RegisterFlow.tsx:145
+#: src/components/auth/RegisterFlow.tsx:99
 #: src/components/settings/PasskeyManager.tsx:194
 msgid "別のパスワード管理アプリに保存する場合は、次に表示される画面で選択してください。"
 msgstr "หากต้องการบันทึกพาสคีย์ไว้ในแอปจัดการรหัสผ่านอื่น กรุณาเลือกในหน้าต่างที่ปรากฏขึ้นถัดไป"
@@ -5744,6 +5737,10 @@ msgstr "บทความก่อนหน้า"
 msgid "前へ"
 msgstr "ก่อนหน้า"
 
+#: src/components/auth/LoginFlow.tsx:129
+msgid "前回は{lastWay}でログインしました。"
+msgstr "ครั้งก่อนคุณเข้าสู่ระบบด้วย {lastWay}"
+
 #: src/components/SpotSheet.tsx:137
 msgid "前後のスポット"
 msgstr "จุดก่อนหน้าและจุดถัดไป"
@@ -5763,7 +5760,7 @@ msgstr ""
 msgid "割合 (%)"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:139
+#: src/components/settings/PrefsForm.tsx:138
 msgid "効果音"
 msgstr "เสียงเอฟเฟกต์"
 
@@ -6110,14 +6107,14 @@ msgstr "สถานที่ใกล้เคียง"
 msgid "周辺の施設を地図に表示"
 msgstr "แสดงสถานที่ใกล้เคียงบนแผนที่"
 
-#: src/components/settings/PrefsForm.tsx:152
+#: src/components/settings/PrefsForm.tsx:151
 msgid "周辺施設を最初から表示"
 msgstr "แสดงสิ่งอำนวยความสะดวกใกล้เคียงเป็นค่าเริ่มต้น"
 
 #: src/app/(admin)/admin/page.tsx:35
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
-#: src/components/auth/authUi.tsx:49
+#: src/components/auth/authUi.tsx:54
 #: src/components/PrefectureName.tsx:9
 msgid "和歌山県"
 msgstr ""
@@ -6148,10 +6145,22 @@ msgstr ""
 msgid "回"
 msgstr ""
 
-#: src/components/auth/authUi.tsx:76
-#: src/components/auth/authUi.tsx:93
+#: src/components/settings/WelcomeFlow.tsx:109
+msgid "回答して始める"
+msgstr "ส่งคำตอบและเริ่มใช้งาน"
+
+#: src/components/settings/WelcomeFlow.tsx:112
+msgid "回答せずに始める"
+msgstr "เริ่มใช้งานโดยไม่ตอบ"
+
+#: src/components/auth/authUi.tsx:184
+#: src/components/auth/authUi.tsx:201
 msgid "回答は任意です。"
 msgstr "ไม่จำเป็นต้องระบุก็ได้"
+
+#: src/components/settings/WelcomeFlow.tsx:99
+msgid "回答は任意です。利用状況の把握のみに使用し、個人を特定できない形で集計します。"
+msgstr "จะตอบหรือไม่ก็ได้ เราใช้คำตอบเพื่อดูภาพรวมการใช้งานเท่านั้น โดยรวบรวมในรูปแบบที่ระบุตัวบุคคลไม่ได้"
 
 #: src/components/pages/GuideView.tsx:94
 #: src/components/pages/GuideView.tsx:167
@@ -6166,7 +6175,7 @@ msgstr ""
 msgid "国・都道府県・市区町村"
 msgstr ""
 
-#: src/components/auth/authUi.tsx:91
+#: src/components/auth/authUi.tsx:199
 msgid "国を選択してください"
 msgstr "เลือกประเทศของคุณ"
 
@@ -6290,7 +6299,7 @@ msgstr "วิธีใช้งานแผนที่"
 msgid "地図の種類"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:148
+#: src/components/settings/PrefsForm.tsx:147
 msgid "地図の表示"
 msgstr "การแสดงผลแผนที่"
 
@@ -6526,7 +6535,7 @@ msgstr ""
 msgid "外部サービスが開きます。共有されるのは目的地の位置のみで、現在地は送信されません。"
 msgstr "เปิดบริการภายนอก ระบบจะส่งเฉพาะพิกัดปลายทางเท่านั้น โดยไม่ส่งตำแหน่งปัจจุบันของคุณ"
 
-#: src/components/settings/PrefsForm.tsx:51
+#: src/components/settings/PrefsForm.tsx:32
 msgid "大きい"
 msgstr "ใหญ่"
 
@@ -6562,7 +6571,7 @@ msgstr "แอปนำทางและแรลลี่สะสมแสต
 #: src/app/(admin)/admin/page.tsx:34
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
-#: src/components/auth/authUi.tsx:48
+#: src/components/auth/authUi.tsx:53
 #: src/components/PrefectureName.tsx:7
 msgid "大阪府"
 msgstr ""
@@ -6578,7 +6587,7 @@ msgstr ""
 #: src/app/(admin)/admin/page.tsx:36
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
-#: src/components/auth/authUi.tsx:50
+#: src/components/auth/authUi.tsx:55
 #: src/components/PrefectureName.tsx:11
 msgid "奈良県"
 msgstr ""
@@ -6679,7 +6688,7 @@ msgstr ""
 msgid "導入文と利用手順"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:49
+#: src/components/settings/PrefsForm.tsx:30
 msgid "小さい"
 msgstr "เล็ก"
 
@@ -6767,6 +6776,7 @@ msgstr ""
 
 #: src/components/auth/AboutYou.tsx:97
 #: src/components/ProfileSettings.tsx:153
+#: src/components/settings/WelcomeFlow.tsx:102
 msgid "年代"
 msgstr "ช่วงอายุ"
 
@@ -6922,6 +6932,7 @@ msgstr ""
 #: src/components/admin/MonthlyReport.tsx:502
 #: src/components/auth/AboutYou.tsx:124
 #: src/components/ProfileSettings.tsx:154
+#: src/components/settings/WelcomeFlow.tsx:103
 msgid "性別"
 msgstr ""
 
@@ -6942,8 +6953,7 @@ msgid "戻り用の経由地を別に作成する必要はありません。利�
 msgstr ""
 
 #: src/components/admin/NewCourseSetup.tsx:84
-#: src/components/auth/RegisterFlow.tsx:131
-#: src/components/auth/RegisterFlow.tsx:152
+#: src/components/auth/RegisterFlow.tsx:107
 #: src/components/ConfirmDialog.tsx:112
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:288
@@ -7099,7 +7109,7 @@ msgstr "กรุณายืนยันตัวตนอีกครั้ง
 msgid "数値で入力してください"
 msgstr ""
 
-#: src/app/(public)/grading/page.tsx:112
+#: src/app/(public)/grading/page.tsx:129
 msgid "数字は目安です。星の数は、この計算結果をもとに当サイトの運営者がコースごとに算出しています。"
 msgstr "ตัวเลขนี้เป็นเพียงค่าประมาณ ผู้ดูแลเว็บไซต์คำนวณจำนวนดาวของแต่ละเส้นทางจากผลลัพธ์นี้"
 
@@ -7111,19 +7121,20 @@ msgstr ""
 msgid "整数で入力してください"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:52
+#: src/components/settings/PrefsForm.tsx:33
 msgid "文字とボタンが最も大きくなります。"
 msgstr "ตัวอักษรและปุ่มจะมีขนาดใหญ่ที่สุด"
 
-#: src/components/settings/PrefsForm.tsx:51
+#: src/components/settings/PrefsForm.tsx:32
 msgid "文字とボタンが少し大きくなります。"
 msgstr "ตัวอักษรและปุ่มจะมีขนาดใหญ่ขึ้นเล็กน้อย"
 
-#: src/components/settings/PrefsForm.tsx:101
+#: src/components/settings/PrefsForm.tsx:121
+#: src/components/settings/WelcomeFlow.tsx:136
 msgid "文字とボタンの大きさ"
 msgstr "ขนาดตัวอักษรและปุ่ม"
 
-#: src/components/settings/PrefsForm.tsx:49
+#: src/components/settings/PrefsForm.tsx:30
 msgid "文字のみ小さくなります。ボタンの大きさは標準のままです。"
 msgstr "ย่อขนาดเฉพาะตัวอักษร ขนาดปุ่มยังคงเป็นมาตรฐาน"
 
@@ -7134,10 +7145,6 @@ msgstr "ปรับขนาดตัวอักษรและรูปแบ
 #: src/app/(public)/page.tsx:73
 msgid "文字やボタンの大きさを変更できます。"
 msgstr "คุณสามารถปรับขนาดตัวอักษรและปุ่มได้"
-
-#: src/components/settings/WelcomeFlow.tsx:181
-msgid "文字やボタンの大きさを調整できます。選択するとすぐに反映されます。"
-msgstr "ปรับขนาดตัวอักษรและปุ่มให้เหมาะกับสายตาของคุณ การเปลี่ยนแปลงจะมีผลทันทีที่เลือก"
 
 #: src/components/admin/HomeLayoutEditor.tsx:65
 #: src/components/admin/HomeLayoutEditor.tsx:219
@@ -7211,11 +7218,11 @@ msgstr ""
 msgid "新規作成には名称（日本語）が必要です"
 msgstr ""
 
-#: src/app/(public)/register/page.tsx:15
-#: src/app/(public)/register/page.tsx:31
+#: src/app/(public)/register/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:125
 #: src/components/admin/MonthlyReport.tsx:505
-#: src/components/auth/LoginFlow.tsx:155
+#: src/components/auth/LoginFlow.tsx:172
+#: src/components/auth/RegisterFlow.tsx:118
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:150
 #: src/components/navigation/NavFarCard.tsx:118
@@ -7271,7 +7278,7 @@ msgstr ""
 msgid "日曜日"
 msgstr ""
 
-#: src/components/auth/authUi.tsx:51
+#: src/components/auth/authUi.tsx:56
 msgid "日本"
 msgstr "ญี่ปุ่น"
 
@@ -7279,7 +7286,7 @@ msgstr "ญี่ปุ่น"
 msgid "日本から"
 msgstr ""
 
-#: src/components/auth/authUi.tsx:78
+#: src/components/auth/authUi.tsx:186
 msgid "日本国内"
 msgstr "ในประเทศญี่ปุ่น"
 
@@ -7646,7 +7653,7 @@ msgstr ""
 #: src/components/admin/SiteSettingsForm.tsx:44
 #: src/components/map/MapLayersSheet.tsx:42
 #: src/components/MotionSelect.tsx:16
-#: src/components/settings/PrefsForm.tsx:50
+#: src/components/settings/PrefsForm.tsx:31
 msgid "標準"
 msgstr "มาตรฐาน"
 
@@ -7679,6 +7686,10 @@ msgstr ""
 #: src/components/admin/CourseAreaEditor.tsx:259
 msgid "横の長さ"
 msgstr ""
+
+#: src/components/auth/RegisterFlow.tsx:114
+msgid "機種変更後もスタンプを引き継げます"
+msgstr "เก็บแสตมป์ไว้ได้แม้เปลี่ยนโทรศัพท์"
 
 #: src/components/landing/HomeProgress.tsx:140
 #: src/components/StampGrid.tsx:29
@@ -7742,11 +7753,9 @@ msgstr ""
 #: src/app/(public)/blog/page.tsx:98
 #: src/components/admin/CommentInbox.tsx:213
 #: src/components/admin/NewCourseSetup.tsx:95
-#: src/components/auth/RegisterFlow.tsx:128
-#: src/components/auth/RegisterFlow.tsx:184
 #: src/components/map/MapHelp.tsx:74
 #: src/components/Pager.tsx:44
-#: src/components/settings/WelcomeFlow.tsx:167
+#: src/components/settings/WelcomeFlow.tsx:142
 msgid "次へ"
 msgstr "ถัดไป"
 
@@ -7906,8 +7915,8 @@ msgstr "จากหมู่เกาะโทโมงาชิมะกลา
 "มาพิสูจน์ด้วยตัวคุณเองว่ามีอะไรรออยู่ข้างหน้า"
 
 #: src/app/(admin)/admin/page.tsx:38
-#: src/components/auth/authUi.tsx:52
-#: src/components/auth/authUi.tsx:81
+#: src/components/auth/authUi.tsx:57
+#: src/components/auth/authUi.tsx:189
 msgid "海外"
 msgstr "ต่างประเทศ"
 
@@ -7987,7 +7996,7 @@ msgstr ""
 msgid "片道（別地点がゴール）"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:52
+#: src/components/settings/PrefsForm.tsx:33
 msgid "特大"
 msgstr "ใหญ่พิเศษ"
 
@@ -8279,16 +8288,15 @@ msgstr ""
 msgid "登り{up}m・下り{down}m"
 msgstr "ขึ้น {up} ม. · ลง {down} ม."
 
-#: src/components/settings/WelcomeFlow.tsx:148
-#: src/components/settings/WelcomeFlow.tsx:180
-msgid "登録ありがとうございます"
-msgstr "ขอบคุณที่สมัครสมาชิก"
+#: src/components/settings/WelcomeFlow.tsx:129
+msgid "登録が完了しました"
+msgstr "ลงทะเบียนเรียบร้อยแล้ว"
 
 #: src/components/admin/FuriganaWords.tsx:127
 msgid "登録された単語はまだありません。"
 msgstr ""
 
-#: src/components/auth/RegisterFlow.tsx:94
+#: src/components/auth/RegisterFlow.tsx:82
 msgid "登録する"
 msgstr "สมัครสมาชิก"
 
@@ -8312,11 +8320,15 @@ msgstr ""
 msgid "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 msgstr ""
 
+#: src/components/auth/RegisterFlow.tsx:114
+msgid "登録前に集めたスタンプも移せます"
+msgstr "ย้ายแสตมป์ที่สะสมไว้ก่อนลงทะเบียนได้"
+
 #: src/components/ProfileSettings.tsx:194
 msgid "登録情報"
 msgstr "ข้อมูลของคุณ"
 
-#: src/components/auth/RegisterFlow.tsx:192
+#: src/components/auth/RegisterFlow.tsx:148
 #: src/components/landing/Landing.tsx:160
 msgid "登録済みの方は"
 msgstr "มีบัญชีอยู่แล้ว?"
@@ -8358,6 +8370,7 @@ msgstr ""
 msgid "目標を設定・変更"
 msgstr ""
 
+#: src/app/(public)/grading/page.tsx:70
 #: src/components/pages/FaqView.tsx:28
 #: src/components/pages/GuideView.tsx:113
 msgid "目次"
@@ -9145,7 +9158,7 @@ msgstr ""
 msgid "表示する言語"
 msgstr ""
 
-#: src/components/settings/PrefsForm.tsx:127
+#: src/components/settings/PrefsForm.tsx:126
 msgid "表示と操作"
 msgstr "การแสดงผลและการควบคุม"
 
@@ -9186,7 +9199,7 @@ msgstr ""
 #: src/app/(public)/settings/page.tsx:24
 #: src/app/(public)/sitemap/page.tsx:126
 #: src/components/admin/AdminProfileMenu.tsx:151
-#: src/components/settings/WelcomeFlow.tsx:180
+#: src/components/settings/WelcomeFlow.tsx:132
 #: src/components/SiteHeader.tsx:466
 msgid "表示設定"
 msgstr "การตั้งค่าการแสดงผล"
@@ -9379,14 +9392,6 @@ msgstr ""
 msgid "設定すると、次回から顔認証や指紋認証（パスキー）を使って、メールの認証コードなしで素早くログインできます。"
 msgstr "ตั้งค่าพาสคีย์บนอุปกรณ์นี้เพื่อเข้าสู่ระบบอย่างรวดเร็วด้วยใบหน้า ลายนิ้วมือ หรือรหัสล็อกหน้าจอ โดยไม่ต้องรอรหัสทางอีเมล"
 
-#: src/components/settings/PrefsForm.tsx:177
-msgid "設定はあとから「メニュー」の「表示設定」で変更できます。"
-msgstr "คุณสามารถเปลี่ยนการตั้งค่าได้ทุกเมื่อที่ “เมนู” → “การตั้งค่าการแสดงผล”"
-
-#: src/components/settings/WelcomeFlow.tsx:123
-msgid "設定は任意です。設定しておくとメールの認証コードを待たずにログインできます。あとから「ログイン方法」で設定することも可能です。"
-msgstr "ไม่จำเป็นต้องตั้งก็ได้ การตั้งรหัสผ่านช่วยให้เข้าสู่ระบบได้โดยไม่ต้องรอรหัสทางอีเมล และสามารถมาตั้งภายหลังได้ที่เมนู “วิธีเข้าสู่ระบบ”"
-
 #: src/components/AnalyticsConsent.tsx:52
 msgid "許可しない"
 msgstr "ไม่อนุญาต"
@@ -9441,7 +9446,7 @@ msgstr "รายละเอียด"
 msgid "詳細設定"
 msgstr ""
 
-#: src/components/auth/EmailCodeStep.tsx:59
+#: src/components/auth/EmailCodeStep.tsx:61
 #: src/components/auth/ReauthDialog.tsx:115
 msgid "認証コード"
 msgstr "รหัสยืนยัน"
@@ -9450,16 +9455,21 @@ msgstr "รหัสยืนยัน"
 msgid "認証コードが正しくないか、有効期限が切れています。"
 msgstr "รหัสยืนยันไม่ถูกต้องหรือหมดอายุแล้ว"
 
-#: src/components/auth/EmailCodeStep.tsx:74
+#: src/components/auth/LoginFlow.tsx:108
+#: src/components/auth/RegisterFlow.tsx:78
+msgid "認証コードの入力"
+msgstr "กรอกรหัสยืนยัน"
+
+#: src/components/auth/EmailCodeStep.tsx:93
 msgid "認証コードを再送しました。届かない場合は1分ほど待ってからお試しください。"
 msgstr "ส่งรหัสยืนยันอีกครั้งแล้ว หากยังไม่ได้รับ กรุณารอประมาณ 1 นาทีแล้วลองใหม่"
 
-#: src/components/auth/EmailCodeStep.tsx:82
+#: src/components/auth/EmailCodeStep.tsx:89
 msgid "認証コードを再送する"
 msgstr "ส่งรหัสยืนยันอีกครั้ง"
 
-#: src/components/auth/LoginFlow.tsx:131
-#: src/components/auth/RegisterFlow.tsx:128
+#: src/components/auth/LoginFlow.tsx:152
+#: src/components/auth/RegisterFlow.tsx:144
 #: src/components/settings/LoginMethods.tsx:79
 msgid "認証コードを送信"
 msgstr "ส่งรหัสยืนยัน"
@@ -9642,6 +9652,10 @@ msgstr "กดรับแสตมป์ใกล้ฉัน"
 msgid "近くのトイレ"
 msgstr "ห้องน้ำที่ใกล้ที่สุด"
 
+#: src/components/auth/EmailCodeStep.tsx:87
+msgid "迷惑メールフォルダをご確認ください。"
+msgstr "กรุณาตรวจสอบโฟลเดอร์อีเมลขยะ"
+
 #: src/components/admin/BlockEditor.tsx:472
 #: src/components/admin/FuriganaWords.tsx:103
 #: src/components/admin/MunicipalitiesField.tsx:127
@@ -9772,10 +9786,6 @@ msgstr ""
 msgid "連携されていないアカウントで認証されました。連携済みのアカウントでお試しください。"
 msgstr "ยืนยันตัวตนด้วยบัญชีที่ยังไม่ได้เชื่อมต่อ กรุณาลองใหม่ด้วยบัญชีที่เชื่อมต่อไว้"
 
-#: src/components/settings/WelcomeFlow.tsx:156
-msgid "連携したサービスの表示名を入力しています。コメント投稿時に公開されますが、自由に変更できます。"
-msgstr "ระบบกรอกชื่อจากบัญชีที่คุณเชื่อมต่อไว้ให้แล้ว ชื่อนี้จะแสดงต่อสาธารณะเมื่อคุณแสดงความคิดเห็น และสามารถเปลี่ยนได้ทุกเมื่อ"
-
 #: src/components/settings/SsoMethods.tsx:80
 msgid "連携しました。次回からこのアカウントでもログインできます。"
 msgstr "เชื่อมต่อเรียบร้อยแล้ว ครั้งต่อไปสามารถใช้บัญชีนี้เข้าสู่ระบบได้เลย"
@@ -9819,7 +9829,8 @@ msgstr ""
 msgid "道の険しさ"
 msgstr "ความยากของทาง"
 
-#: src/app/(public)/grading/page.tsx:120
+#: src/app/(public)/grading/page.tsx:80
+#: src/app/(public)/grading/page.tsx:137
 msgid "道の険しさ（技術的難易度）"
 msgstr "ความยากของเส้นทาง (ความยากเชิงเทคนิค)"
 
@@ -9880,7 +9891,7 @@ msgstr ""
 msgid "選ばない（すべて同じ太さで表示）"
 msgstr ""
 
-#: src/components/auth/authUi.tsx:117
+#: src/components/auth/authUi.tsx:207
 msgid "選び直す"
 msgstr "เลือกใหม่"
 
@@ -9939,7 +9950,8 @@ msgid "選択した読みを承認（{0}件）"
 msgstr ""
 
 #: src/components/admin/map-editor/PlaceList.tsx:175
-#: src/components/auth/authUi.tsx:95
+#: src/components/auth/authUi.tsx:97
+#: src/components/auth/authUi.tsx:203
 msgid "選択してください"
 msgstr "กรุณาเลือก"
 
@@ -9980,7 +9992,7 @@ msgstr ""
 msgid "都道府県が未入力"
 msgstr ""
 
-#: src/components/auth/authUi.tsx:91
+#: src/components/auth/authUi.tsx:199
 msgid "都道府県を選択してください"
 msgstr "เลือกจังหวัดของคุณ"
 
@@ -10228,6 +10240,20 @@ msgstr ""
 msgid "順番を後ろへ"
 msgstr ""
 
+#: src/components/auth/LoginFlow.tsx:44
+msgid "顔・指紋"
+msgstr "ใบหน้าหรือลายนิ้วมือ"
+
+#: src/components/auth/LoginFlow.tsx:131
+msgid "顔・指紋でログイン"
+msgstr "เข้าสู่ระบบด้วยใบหน้า/ลายนิ้วมือ"
+
+#: src/components/auth/RegisterFlow.tsx:97
+#: src/components/auth/RegisterFlow.tsx:104
+#: src/components/auth/RegisterFlow.tsx:137
+msgid "顔・指紋で登録"
+msgstr "ลงทะเบียนด้วยใบหน้า/ลายนิ้วมือ"
+
 #: src/components/map/PlacesPanel.tsx:41
 msgid "飲食店"
 msgstr "ร้านอาหาร"
@@ -10254,6 +10280,6 @@ msgstr "ที่จอดรถ"
 msgid "高低差"
 msgstr "กราฟความสูง"
 
-#: src/app/(public)/grading/page.tsx:68
+#: src/app/(public)/grading/page.tsx:95
 msgid "鹿屋体育大学の山本正嘉教授らによる基準式を使用します。歩く時間、距離、登りと下りの高さから、「コース定数」という数字を出します。この数字が大きいほど体力を消耗します。"
 msgstr "คำนวณโดยใช้สูตรมาตรฐานของศาสตราจารย์มาซาโยชิ ยามาโมโตะ และคณะ จากสถาบันพลศึกษาแห่งชาติคาโนยะ โดยนำเวลาเดิน ระยะทาง และความสูงขาขึ้น-ขาลงมาคำนวณเป็น “ค่าคงที่ของเส้นทาง” ยิ่งตัวเลขสูง ยิ่งต้องใช้พละกำลังมาก"

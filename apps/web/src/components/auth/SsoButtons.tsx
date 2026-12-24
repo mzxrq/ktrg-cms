@@ -7,6 +7,7 @@ import { useBackToPage } from "@/components/useBackToPage";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ssoProviders, startSso, type SsoProvider } from "@/lib/auth-client";
 import type { AuthFailure } from "@/lib/auth-flow";
+import { rememberLogin } from "@/lib/last-login";
 import { AuthError } from "./authUi";
 
 /** Brand names, the same in every language. */
@@ -104,16 +105,18 @@ export function useSsoProviders(): SsoProvider[] {
 }
 
 /**
- * The sign-in group: `children` first (the face or fingerprint button), then Google, LINE or Apple when the site has them
- * set up, all one size. A provider also signs up on the first visit. `returnTo` is where the visitor lands afterwards;
+ * The sign-in group: LINE, Google and Apple when the site has them set up (`providers`, from the server), then `children`
+ * (the face or fingerprint button), all one size. A provider also signs up on the first visit. `returnTo` is where the visitor lands afterwards;
  * `initialError` is a problem the provider's trip came back with.
  */
 export function SsoButtons({
+  providers,
   returnTo,
   initialError = null,
   signUp = false,
   children,
 }: {
+  providers: readonly SsoProvider[];
   returnTo?: string;
   initialError?: AuthFailure | null;
   /** On the register page the buttons say 登録 (the trip is the same: a first visit makes the account). */
@@ -121,18 +124,21 @@ export function SsoButtons({
   children?: ReactNode;
 }) {
   const { t, i18n } = useLingui();
-  const providers = useSsoProviders();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AuthFailure | null>(initialError);
   // Back from the provider: the page returns as it left, still busy.
-  useBackToPage(() => setBusy(false));
+  useBackToPage(() => {
+    rememberLogin(null);
+    setBusy(false);
+  });
 
   async function go(provider: SsoProvider) {
     setBusy(true);
     setError(null);
     const result = await startSso(provider, "login", { returnTo, locale: accountLocale(i18n.locale) });
     // On success the page is leaving for the provider; stay busy so nobody presses twice.
-    if (!result.ok) {
+    if (result.ok) rememberLogin(provider);
+    else {
       setError(result.code);
       setBusy(false);
     }
@@ -140,7 +146,6 @@ export function SsoButtons({
 
   return (
     <div className="flex flex-col gap-3">
-      {children}
       {providers.map((p) => {
         const name = SSO_NAMES[p];
         // LINE's guidelines list only login wording (「LINEでログイン」), so LINE says ログイン on the register page too.
@@ -149,6 +154,7 @@ export function SsoButtons({
         if (p === "line") return <LineLoginButton key={p} label={label} onClick={() => void go(p)} disabled={busy} />;
         return <GroupButton key={p} icon={<SsoMark provider={p} />} label={label} onClick={() => void go(p)} disabled={busy} />;
       })}
+      {children}
       <AuthError code={error} />
       {providers.length > 0 ? (
         <p className="text-base leading-7">

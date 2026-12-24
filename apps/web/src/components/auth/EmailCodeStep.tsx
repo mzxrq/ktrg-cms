@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { requestEmailCode, type AuthResult } from "@/lib/auth-client";
 import type { AuthFailure } from "@/lib/auth-flow";
-import { AuthError, inputClass, primaryButton, secondaryButton } from "./authUi";
+import { AuthError, authLink, inputClass, primaryButton } from "./authUi";
 
 /**
  * The second half of signing in by email: the 6-digit number that was mailed. `onSubmit` runs the
@@ -28,10 +28,13 @@ export function EmailCodeStep({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AuthFailure | null>(null);
   const [resent, setResent] = useState(false);
+  const [short, setShort] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!/^[0-9]{6}$/.test(code) || busy) return;
+    if (busy) return;
+    setShort(code.length !== 6);
+    if (code.length !== 6) return;
     setBusy(true);
     setError(null);
     const result = await onSubmit(code);
@@ -53,35 +56,44 @@ export function EmailCodeStep({
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
-      <p className="text-lg">{t`${email} に6桁の認証コードを送信しました。`}</p>
-      <p className="text-lg">{t`メールに届いた認証コードを確認し、この画面に入力してください。届かない場合は迷惑メールフォルダもご確認ください。`}</p>
+      <p className="text-lg leading-8 break-words">{t`${email} に6桁の認証コードを送信しました。`}</p>
       <label className="flex flex-col gap-2 text-lg font-bold">
         {t`認証コード`}
         <input
           value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+          onChange={(e) => {
+            setShort(false);
+            setCode(e.target.value.replace(/\D/g, "").slice(0, 6));
+          }}
           inputMode="numeric"
           autoComplete="one-time-code"
           autoFocus
           maxLength={6}
-          placeholder="123456"
-          className={`${inputClass} text-center text-3xl tracking-[0.3em]`}
+          aria-invalid={short}
+          className={`${inputClass} min-h-17 text-center text-3xl font-bold tracking-[0.3em]`}
         />
       </label>
-      <AuthError code={error} />
-      {resent ? (
-        <p role="status" className="text-lg">
-          {t`認証コードを再送しました。届かない場合は1分ほど待ってからお試しください。`}
+      {short ? (
+        <p role="alert" className="text-lg font-bold text-danger">
+          {t`6桁の認証コードを入力してください。`}
         </p>
       ) : null}
-      <div className="flex flex-col gap-3">
-        <button type="submit" disabled={busy || code.length !== 6} className={primaryButton}>
-          {submitLabel}
-        </button>
-        <button type="button" onClick={resend} disabled={busy} className={secondaryButton}>
+      <AuthError code={error} />
+      <button type="submit" disabled={busy} className={primaryButton}>
+        {submitLabel}
+      </button>
+      <div className="flex flex-col items-start gap-1 rounded-lg bg-surface px-5 pb-3 pt-4">
+        <p className="font-serif text-xl font-bold text-accent">{t`メールが届かないときは`}</p>
+        <p className="text-lg leading-8">{t`迷惑メールフォルダをご確認ください。`}</p>
+        <button type="button" onClick={resend} disabled={busy} className={authLink}>
           {t`認証コードを再送する`}
         </button>
-        <button type="button" onClick={onBack} className={`${secondaryButton} border-line`}>
+        {resent ? (
+          <p role="status" className="text-lg">
+            {t`認証コードを再送しました。届かない場合は1分ほど待ってからお試しください。`}
+          </p>
+        ) : null}
+        <button type="button" onClick={onBack} className={authLink}>
           {t`メールアドレスを変更する`}
         </button>
       </div>

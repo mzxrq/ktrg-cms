@@ -26,7 +26,7 @@ const fail = (code: AuthFailure): AuthResult => ({ ok: false, code });
 const done: AuthResult = { ok: true };
 
 /** The API answered with an error: map its status and body. */
-function apiFailure(error: { status: unknown; value: unknown } | null): AuthFailure {
+export function apiFailure(error: { status: unknown; value: unknown } | null): AuthFailure {
   const status = typeof error?.status === "number" ? error.status : 0;
   return status === 0 ? "network" : failureFromApi(status, error?.value);
 }
