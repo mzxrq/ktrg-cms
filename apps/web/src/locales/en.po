@@ -585,7 +585,7 @@ msgstr "{TOTAL_MOUNDS} places"
 msgid "{total}件"
 msgstr "{total} items"
 
-#: src/components/landing/TrailNotices.tsx:56
+#: src/components/landing/TrailNotices.tsx:36
 msgid "{until}まで"
 msgstr "Until {until}"
 
@@ -1398,11 +1398,11 @@ msgstr "Shops and food"
 msgid "お探しのデータが見つかりませんでした。"
 msgstr "The requested item could not be found."
 
-#: src/app/(public)/notices/page.tsx:13
-#: src/app/(public)/notices/page.tsx:27
+#: src/app/(public)/notices/page.tsx:16
+#: src/app/(public)/notices/page.tsx:33
 #: src/app/(public)/sitemap/page.tsx:113
 #: src/components/admin/HomeLayoutEditor.tsx:55
-#: src/components/landing/TrailNotices.tsx:97
+#: src/components/landing/TrailNotices.tsx:159
 msgid "お知らせ"
 msgstr "Notices"
 
@@ -1410,7 +1410,7 @@ msgstr "Notices"
 msgid "お知らせと「出かける前に」は、非表示または削除できません。"
 msgstr "Trail notices and \"Before you go\" cannot be hidden or removed."
 
-#: src/app/(public)/notices/page.tsx:41
+#: src/app/(public)/notices/page.tsx:70
 msgid "お知らせをフィードで受け取る"
 msgstr "Follow the notices in a feed reader"
 
@@ -1570,6 +1570,7 @@ msgstr "Courses (admin)"
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
 #: src/components/landing/CourseCards.tsx:36
+#: src/components/landing/TrailNotices.tsx:68
 #: src/components/pages/GuideView.tsx:41
 #: src/components/places/DirectoryView.tsx:129
 #: src/components/RouteView.tsx:195
@@ -2929,7 +2930,7 @@ msgstr "Clear all"
 msgid "すべて曲線にする"
 msgstr "Smooth all"
 
-#: src/components/landing/TrailNotices.tsx:101
+#: src/components/landing/TrailNotices.tsx:163
 msgid "すべて見る"
 msgstr "See all"
 
@@ -3026,6 +3027,10 @@ msgstr "Other"
 #: src/app/(public)/rallies/[id]/page.tsx:198
 msgid "その他の{soon}か所は準備中です。"
 msgstr "The other {soon} are coming soon."
+
+#: src/app/(public)/notices/page.tsx:59
+msgid "その他のお知らせ"
+msgstr "Other notices"
 
 #: src/app/(public)/rallies/page.tsx:115
 #: src/components/landing/CourseCards.tsx:96
@@ -3703,7 +3708,7 @@ msgstr "Base map"
 
 #: src/app/(admin)/admin/pages/page.tsx:22
 #: src/app/(public)/login/page.tsx:31
-#: src/app/(public)/notices/page.tsx:23
+#: src/app/(public)/notices/page.tsx:30
 #: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:86
 #: src/app/(public)/sitemap/page.tsx:87
@@ -5437,8 +5442,8 @@ msgstr "Credit (photographer & license)"
 msgid "出典・クレジット表記"
 msgstr "Credit text"
 
-#. placeholder {0}: source?.text ?? n.sourceNameJa
-#: src/components/landing/TrailNotices.tsx:70
+#. placeholder {0}: source?.text ?? notice.sourceNameJa
+#: src/components/landing/TrailNotices.tsx:61
 msgid "出典：{0}"
 msgstr "Source: {0}"
 
@@ -8048,7 +8053,7 @@ msgstr "Elevation gain"
 msgid "獲得済み"
 msgstr "Collected"
 
-#: src/app/(public)/notices/page.tsx:34
+#: src/app/(public)/notices/page.tsx:43
 msgid "現在、お知らせはありません。"
 msgstr "No notices right now."
 
@@ -8432,11 +8437,11 @@ msgstr "No comments are waiting."
 msgid "確認待ちの読みはありません。"
 msgstr "No readings waiting."
 
-#: src/components/landing/TrailNotices.tsx:46
+#: src/components/landing/TrailNotices.tsx:26
 msgid "確認日：{checked}（{age}日前）"
 msgstr "Verified {checked} ({age}d ago)"
 
-#: src/components/landing/TrailNotices.tsx:46
+#: src/components/landing/TrailNotices.tsx:26
 msgid "確認日：{checked}（今日）"
 msgstr "Verified {checked} (Today)"
 
@@ -9417,7 +9422,7 @@ msgstr "No matching places found."
 msgid "詳しく見る"
 msgstr "See details"
 
-#: src/components/landing/TrailNotices.tsx:64
+#: src/components/landing/TrailNotices.tsx:55
 msgid "詳しく読む"
 msgstr "Read more"
 
@@ -9748,7 +9753,8 @@ msgid "通常は「7日後に削除」を使用します。本人にメールで
 msgstr "Use \"Delete in 7 days\" in standard cases. The user is notified by email and can submit an appeal, and you can cancel anytime during the 7-day period."
 
 #: src/components/admin/PlacePanel.tsx:82
-#: src/components/landing/TrailNotices.tsx:39
+#: src/components/landing/TrailNotices.tsx:83
+#: src/components/landing/TrailNotices.tsx:117
 msgid "通行止め"
 msgstr "Closed"
 
@@ -9760,7 +9766,7 @@ msgstr "Check updates from the organizers, such as trail closures."
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返してください。"
 msgstr "If a trail is closed or impassable, do not push forward—turn back safely."
 
-#: src/app/(public)/notices/page.tsx:35
+#: src/app/(public)/notices/page.tsx:44
 msgid "通行止めなどの情報がある場合は、ここに表示されます。"
 msgstr "Trail closures and other updates will appear here."
 

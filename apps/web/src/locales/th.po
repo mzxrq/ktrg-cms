@@ -591,7 +591,7 @@ msgstr "{TOTAL_MOUNDS} จุด"
 msgid "{total}件"
 msgstr ""
 
-#: src/components/landing/TrailNotices.tsx:56
+#: src/components/landing/TrailNotices.tsx:36
 msgid "{until}まで"
 msgstr "ถึง {until}"
 
@@ -1404,11 +1404,11 @@ msgstr "ร้านค้าและอาหาร"
 msgid "お探しのデータが見つかりませんでした。"
 msgstr "ไม่พบข้อมูลที่ต้องการ"
 
-#: src/app/(public)/notices/page.tsx:13
-#: src/app/(public)/notices/page.tsx:27
+#: src/app/(public)/notices/page.tsx:16
+#: src/app/(public)/notices/page.tsx:33
 #: src/app/(public)/sitemap/page.tsx:113
 #: src/components/admin/HomeLayoutEditor.tsx:55
-#: src/components/landing/TrailNotices.tsx:97
+#: src/components/landing/TrailNotices.tsx:159
 msgid "お知らせ"
 msgstr "ประกาศ"
 
@@ -1416,7 +1416,7 @@ msgstr "ประกาศ"
 msgid "お知らせと「出かける前に」は、非表示または削除できません。"
 msgstr "ไม่สามารถซ่อนหรือลบส่วนประกาศและ “ก่อนออกเดินทาง” ได้"
 
-#: src/app/(public)/notices/page.tsx:41
+#: src/app/(public)/notices/page.tsx:70
 msgid "お知らせをフィードで受け取る"
 msgstr "ติดตามประกาศผ่านฟีด (RSS)"
 
@@ -1576,6 +1576,7 @@ msgstr ""
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
 #: src/components/landing/CourseCards.tsx:36
+#: src/components/landing/TrailNotices.tsx:68
 #: src/components/pages/GuideView.tsx:41
 #: src/components/places/DirectoryView.tsx:129
 #: src/components/RouteView.tsx:195
@@ -2935,7 +2936,7 @@ msgstr ""
 msgid "すべて曲線にする"
 msgstr ""
 
-#: src/components/landing/TrailNotices.tsx:101
+#: src/components/landing/TrailNotices.tsx:163
 msgid "すべて見る"
 msgstr "ดูทั้งหมด"
 
@@ -3032,6 +3033,10 @@ msgstr ""
 #: src/app/(public)/rallies/[id]/page.tsx:198
 msgid "その他の{soon}か所は準備中です。"
 msgstr "อีก {soon} แห่งกำลังเตรียมการ"
+
+#: src/app/(public)/notices/page.tsx:59
+msgid "その他のお知らせ"
+msgstr "ประกาศอื่น ๆ"
 
 #: src/app/(public)/rallies/page.tsx:115
 #: src/components/landing/CourseCards.tsx:96
@@ -3709,7 +3714,7 @@ msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:22
 #: src/app/(public)/login/page.tsx:31
-#: src/app/(public)/notices/page.tsx:23
+#: src/app/(public)/notices/page.tsx:30
 #: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:86
 #: src/app/(public)/sitemap/page.tsx:87
@@ -5443,8 +5448,8 @@ msgstr ""
 msgid "出典・クレジット表記"
 msgstr ""
 
-#. placeholder {0}: source?.text ?? n.sourceNameJa
-#: src/components/landing/TrailNotices.tsx:70
+#. placeholder {0}: source?.text ?? notice.sourceNameJa
+#: src/components/landing/TrailNotices.tsx:61
 msgid "出典：{0}"
 msgstr "ที่มา: {0}"
 
@@ -8054,7 +8059,7 @@ msgstr ""
 msgid "獲得済み"
 msgstr "ได้รับแล้ว"
 
-#: src/app/(public)/notices/page.tsx:34
+#: src/app/(public)/notices/page.tsx:43
 msgid "現在、お知らせはありません。"
 msgstr "ขณะนี้ยังไม่มีประกาศ"
 
@@ -8438,11 +8443,11 @@ msgstr ""
 msgid "確認待ちの読みはありません。"
 msgstr ""
 
-#: src/components/landing/TrailNotices.tsx:46
+#: src/components/landing/TrailNotices.tsx:26
 msgid "確認日：{checked}（{age}日前）"
 msgstr "วันที่ตรวจสอบ: {checked} ({age} วันที่แล้ว)"
 
-#: src/components/landing/TrailNotices.tsx:46
+#: src/components/landing/TrailNotices.tsx:26
 msgid "確認日：{checked}（今日）"
 msgstr "วันที่ตรวจสอบ: {checked} (วันนี้)"
 
@@ -9423,7 +9428,7 @@ msgstr "ไม่พบร้านค้าหรือสิ่งอำนว
 msgid "詳しく見る"
 msgstr "ดูรายละเอียด"
 
-#: src/components/landing/TrailNotices.tsx:64
+#: src/components/landing/TrailNotices.tsx:55
 msgid "詳しく読む"
 msgstr "อ่านเพิ่มเติม"
 
@@ -9754,7 +9759,8 @@ msgid "通常は「7日後に削除」を使用します。本人にメールで
 msgstr ""
 
 #: src/components/admin/PlacePanel.tsx:82
-#: src/components/landing/TrailNotices.tsx:39
+#: src/components/landing/TrailNotices.tsx:83
+#: src/components/landing/TrailNotices.tsx:117
 msgid "通行止め"
 msgstr ""
 
@@ -9766,7 +9772,7 @@ msgstr "ตรวจสอบประกาศจากผู้ดูแล �
 msgid "通行止めなどで道が通れない場合は、無理をせず引き返してください。"
 msgstr "หากเส้นทางปิดหรือไม่สามารถผ่านได้ กรุณาอย่าฝืนเดินต่อและให้เดินย้อนกลับอย่างปลอดภัย"
 
-#: src/app/(public)/notices/page.tsx:35
+#: src/app/(public)/notices/page.tsx:44
 msgid "通行止めなどの情報がある場合は、ここに表示されます。"
 msgstr "หากมีข้อมูลการปิดเส้นทางหรืออัปเดตอื่นๆ จะแสดงที่นี่"
 
