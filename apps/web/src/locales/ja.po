@@ -486,15 +486,15 @@ msgid "{number}番 次のスタンプ"
 msgstr "{number}番 次のスタンプ"
 
 #: src/components/map/MapScreen.tsx:489
-#: src/components/map/MapScreenCanvas.tsx:593
+#: src/components/map/MapScreenCanvas.tsx:594
 msgid "{order}. {name}"
 msgstr "{order}. {name}"
 
-#: src/components/map/MapScreenCanvas.tsx:593
+#: src/components/map/MapScreenCanvas.tsx:594
 msgid "{order}. {name}（スタンプ済み）"
 msgstr "{order}. {name}（スタンプ済み）"
 
-#: src/components/map/MapScreenCanvas.tsx:593
+#: src/components/map/MapScreenCanvas.tsx:594
 msgid "{order}. {name}（準備中）"
 msgstr "{order}. {name}（準備中）"
 
@@ -1326,7 +1326,7 @@ msgstr "インターネットに接続されていません"
 msgid "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 
-#: src/components/map/MapLayersSheet.tsx:86
+#: src/components/map/MapLayersSheet.tsx:88
 msgid "おすすめ"
 msgstr "おすすめ"
 
@@ -2277,7 +2277,7 @@ msgstr "この端末では、30日間ログインしたままにする"
 msgid "この端末では地図のプレビューを表示できません。"
 msgstr "この端末では地図のプレビューを表示できません。"
 
-#: src/components/map/MapScreenCanvas.tsx:691
+#: src/components/map/MapScreenCanvas.tsx:692
 msgid "この端末では地図を表示できません。下の一覧からコースを選択できます。"
 msgstr "この端末では地図を表示できません。下の一覧からコースを選択できます。"
 
@@ -4283,8 +4283,8 @@ msgstr "ルート線未登録"
 msgid "ルート線未確認"
 msgstr "ルート線未確認"
 
-#: src/components/map/MapLayersSheet.tsx:52
-#: src/components/map/MapLayersSheet.tsx:53
+#: src/components/map/MapLayersSheet.tsx:54
+#: src/components/map/MapLayersSheet.tsx:55
 msgid "レイヤー"
 msgstr "レイヤー"
 
@@ -4648,7 +4648,7 @@ msgstr "代替テキスト（スクリーンリーダーで読み上げられま
 msgid "仮のコース・位置（未確認）"
 msgstr "仮のコース・位置（未確認）"
 
-#: src/components/map/MapScreenCanvas.tsx:758
+#: src/components/map/MapScreenCanvas.tsx:759
 msgid "仮の位置を表示中（目安）"
 msgstr "仮の位置を表示中（目安）"
 
@@ -5326,7 +5326,7 @@ msgstr "最高 {highest}m"
 #: src/components/admin/SiteSettingsForm.tsx:47
 #: src/components/admin/useChecklistLabels.ts:19
 #: src/components/landing/HeroSlides.tsx:68
-#: src/components/map/MapLayersSheet.tsx:40
+#: src/components/map/MapLayersSheet.tsx:42
 #: src/components/SpotGallery.tsx:16
 #: src/components/SpotSheet.tsx:126
 #: src/components/Zoomable.tsx:100
@@ -6314,7 +6314,7 @@ msgid "地図の使い方"
 msgstr "地図の使い方"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1187
-#: src/components/map/MapLayersSheet.tsx:66
+#: src/components/map/MapLayersSheet.tsx:68
 msgid "地図の種類"
 msgstr "地図の種類"
 
@@ -6322,7 +6322,7 @@ msgstr "地図の種類"
 msgid "地図の表示"
 msgstr "地図の表示"
 
-#: src/components/map/MapScreenCanvas.tsx:704
+#: src/components/map/MapScreenCanvas.tsx:705
 msgid "地図の表示切替"
 msgstr "地図の表示切替"
 
@@ -6340,7 +6340,7 @@ msgstr "地図の見た目（管理）"
 msgid "地図の見出し"
 msgstr "地図の見出し"
 
-#: src/components/map/MapLayersSheet.tsx:92
+#: src/components/map/MapLayersSheet.tsx:94
 msgid "地図の詳細"
 msgstr "地図の詳細"
 
@@ -6348,7 +6348,7 @@ msgstr "地図の詳細"
 msgid "地図プレビュー"
 msgstr "地図プレビュー"
 
-#: src/components/map/MapScreenCanvas.tsx:813
+#: src/components/map/MapScreenCanvas.tsx:815
 msgid "地図を2D表示にする（北が上）"
 msgstr "地図を2D表示にする（北が上）"
 
@@ -6397,7 +6397,7 @@ msgid "地図を保存中… {percent}%"
 msgstr "地図を保存中… {percent}%"
 
 #: src/components/map/MapHelp.tsx:35
-#: src/components/map/MapScreenCanvas.tsx:813
+#: src/components/map/MapScreenCanvas.tsx:815
 msgid "地図を傾ける"
 msgstr "地図を傾ける"
 
@@ -6421,7 +6421,7 @@ msgstr "地図を見る"
 #: src/components/admin/map-editor/MapEditor.tsx:1210
 #: src/components/admin/map-editor/MapEditorLoader.tsx:11
 #: src/components/admin/one-map/OneMapLoader.tsx:11
-#: src/components/map/MapScreenCanvas.tsx:700
+#: src/components/map/MapScreenCanvas.tsx:701
 #: src/components/map/MapScreenCanvasLoader.tsx:12
 #: src/components/map/TrailMap.tsx:565
 #: src/components/map/TrailMapLoader.tsx:12
@@ -6466,9 +6466,9 @@ msgstr "地形の濃さ"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1204
 #: src/components/admin/map-editor/MapEditor.tsx:1204
-#: src/components/map/MapScreenCanvas.tsx:770
-#: src/components/map/MapScreenCanvas.tsx:802
-#: src/components/map/MapScreenCanvas.tsx:803
+#: src/components/map/MapScreenCanvas.tsx:772
+#: src/components/map/MapScreenCanvas.tsx:804
+#: src/components/map/MapScreenCanvas.tsx:805
 #: src/components/map/TrailMap.tsx:591
 #: src/components/map/TrailMap.tsx:591
 msgid "地形の陰影"
@@ -6559,7 +6559,7 @@ msgid "大きい"
 msgstr "大きい"
 
 #: src/components/admin/SiteSettingsForm.tsx:48
-#: src/components/map/MapLayersSheet.tsx:40
+#: src/components/map/MapLayersSheet.tsx:42
 msgid "大きい文字"
 msgstr "大きい文字"
 
@@ -6658,8 +6658,8 @@ msgstr "寄り道（ルートから少し外れた任意の立ち寄り先）"
 msgid "寄り道におすすめ"
 msgstr "寄り道におすすめ"
 
-#: src/components/map/MapScreenCanvas.tsx:735
-#: src/components/map/MapScreenCanvas.tsx:772
+#: src/components/map/MapScreenCanvas.tsx:736
+#: src/components/map/MapScreenCanvas.tsx:774
 msgid "寄り道ルート"
 msgstr "寄り道ルート"
 
@@ -6823,8 +6823,9 @@ msgstr "店舗・施設に戻る"
 msgid "店舗・施設の詳細に戻る"
 msgstr "店舗・施設の詳細に戻る"
 
-#: src/components/map/MapScreenCanvas.tsx:779
-#: src/components/map/MapScreenCanvas.tsx:780
+#: src/components/map/MapLayersSheet.tsx:109
+#: src/components/map/MapScreenCanvas.tsx:781
+#: src/components/map/MapScreenCanvas.tsx:782
 msgid "店舗・施設を一覧で見る"
 msgstr "店舗・施設を一覧で見る"
 
@@ -7055,7 +7056,7 @@ msgstr "担当 {0}"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1195
 #: src/components/admin/map-editor/MapEditor.tsx:1195
-#: src/components/map/MapScreenCanvas.tsx:791
+#: src/components/map/MapScreenCanvas.tsx:793
 #: src/components/map/TrailMap.tsx:580
 msgid "拡大"
 msgstr "拡大"
@@ -7669,7 +7670,7 @@ msgstr "構成方法を変更しますか？"
 #: src/components/admin/AdminProfileMenu.tsx:173
 #: src/components/admin/map-editor/MapEditor.tsx:1190
 #: src/components/admin/SiteSettingsForm.tsx:44
-#: src/components/map/MapLayersSheet.tsx:40
+#: src/components/map/MapLayersSheet.tsx:42
 #: src/components/MotionSelect.tsx:16
 #: src/components/settings/PrefsForm.tsx:50
 msgid "標準"
@@ -7947,12 +7948,12 @@ msgstr "海岸線と境目だけの、いちばん静かな地図です。"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1190
 #: src/components/admin/SiteSettingsForm.tsx:45
-#: src/components/map/MapLayersSheet.tsx:40
+#: src/components/map/MapLayersSheet.tsx:42
 msgid "淡色"
 msgstr "淡色"
 
 #: src/components/admin/SiteSettingsForm.tsx:50
-#: src/components/map/MapLayersSheet.tsx:40
+#: src/components/map/MapLayersSheet.tsx:42
 msgid "淡色地図+陰影"
 msgstr "淡色地図+陰影"
 
@@ -8174,7 +8175,7 @@ msgstr "現在地の取得に時間がかかっています。空の開けた場
 msgid "現在地は{ageS}秒前の情報です。"
 msgstr "現在地は{ageS}秒前の情報です。"
 
-#: src/components/map/MapScreenCanvas.tsx:826
+#: src/components/map/MapScreenCanvas.tsx:828
 msgid "現在地を中心に表示（進行方向が上）"
 msgstr "現在地を中心に表示（進行方向が上）"
 
@@ -8647,7 +8648,7 @@ msgstr "終了日"
 msgid "経塚"
 msgstr "経塚"
 
-#: src/components/map/MapScreenCanvas.tsx:634
+#: src/components/map/MapScreenCanvas.tsx:635
 msgid "経塚 {name}"
 msgstr "経塚 {name}"
 
@@ -8949,7 +8950,7 @@ msgstr "縦の長さ"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1198
 #: src/components/admin/map-editor/MapEditor.tsx:1198
-#: src/components/map/MapScreenCanvas.tsx:791
+#: src/components/map/MapScreenCanvas.tsx:793
 #: src/components/map/TrailMap.tsx:585
 msgid "縮小"
 msgstr "縮小"
@@ -10049,7 +10050,7 @@ msgstr "金曜日"
 #: src/components/InstallNudge.tsx:109
 #: src/components/map/MapHelp.tsx:70
 #: src/components/map/MapHelp.tsx:74
-#: src/components/map/MapLayersSheet.tsx:68
+#: src/components/map/MapLayersSheet.tsx:70
 #: src/components/map/MapScreen.tsx:444
 #: src/components/map/MapScreen.tsx:444
 #: src/components/map/PlacesPanel.tsx:224

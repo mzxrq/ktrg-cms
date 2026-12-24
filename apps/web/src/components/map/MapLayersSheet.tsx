@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { CloseIcon, LayersIcon } from "@/components/icons";
+import { buttonStyle } from "@/components/button";
+import { CloseIcon, LayersIcon, ShopIcon } from "@/components/icons";
 import { gsiTileUrl } from "@/lib/map";
 import type { BaseLayer } from "@/lib/map-settings";
 
@@ -34,7 +36,7 @@ export interface LayerRow {
  * (the visitor's own choice, kept on this device) and what to draw on it (terrain, the place groups, side trips). A <dialog>,
  * so Esc and Android's back close it and the page behind is inert; it slides up from the bottom like the navigation's sheet.
  */
-export function MapLayersSheet({ base, adminBase, onBase, rows }: { base: BaseLayer; adminBase: BaseLayer; onBase: (b: BaseLayer) => void; rows: LayerRow[] }) {
+export function MapLayersSheet({ base, adminBase, onBase, rows, placesHref }: { base: BaseLayer; adminBase: BaseLayer; onBase: (b: BaseLayer) => void; rows: LayerRow[]; /** The list of shops and facilities, said in words here: on the map it is an icon alone. */ placesHref: string }) {
   const { t } = useLingui();
   const dialog = useRef<HTMLDialogElement>(null);
   const names: Record<(typeof VISITOR_BASES)[number], string> = { pale: t`淡色`, std: t`標準`, photo: t`写真`, large: t`大きい文字`, paleShade: t`淡色地図+陰影` };
@@ -101,6 +103,12 @@ export function MapLayersSheet({ base, adminBase, onBase, rows }: { base: BaseLa
               </li>
             ))}
           </ul>
+          <div className="mx-auto max-w-xl px-5 pt-4">
+            <Link href={placesHref} className={buttonStyle("secondary", "md", "flex")}>
+              <ShopIcon />
+              {t`店舗・施設を一覧で見る`}
+            </Link>
+          </div>
         </div>
       </dialog>
     </>

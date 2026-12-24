@@ -150,6 +150,7 @@ export function MapScreenCanvas({
   // the courses alone in Japanese, where the tags are narrow enough to show all together.
   const [revealed, setRevealed] = useState<string | null>(null);
   // What is switched on along the top: the courses, the sutra mounds, the kinds of places.
+  const placesHref = asked && asked !== "all" ? `/places?group=${asked}` : "/places";
   const [layers, setLayers] = useState<ReadonlySet<MapLayer>>(() => firstLayers(asked));
   const groupNames = useGroupNames();
   const toggleLayer = (layer: MapLayer) => {
@@ -766,6 +767,7 @@ export function MapScreenCanvas({
           base={settings.base}
           adminBase={adminSettings.base}
           onBase={chooseBase}
+          placesHref={placesHref}
           rows={[
             { key: "shade", on: shade, name: t`地形の陰影`, icon: <MountainIcon />, flip: () => setShade((on) => !on) },
             ...offeredLayers(routes)
@@ -775,7 +777,7 @@ export function MapScreenCanvas({
         {/* The list of shops and facilities: a small button here, so the panel is the courses' alone (2026-12-24, user). */}
         {routeId ? null : (
           <Link
-            href={asked && asked !== "all" ? `/places?group=${asked}` : "/places"}
+            href={placesHref}
             aria-label={t`店舗・施設を一覧で見る`}
             title={t`店舗・施設を一覧で見る`}
             className="tap-target inline-flex items-center justify-center rounded-full border border-ink bg-paper text-ink shadow-md hover:bg-surface wide:shadow-none"
