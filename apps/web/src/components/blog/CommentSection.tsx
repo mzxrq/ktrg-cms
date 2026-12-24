@@ -55,7 +55,7 @@ export function CommentSection({ postId, comments, signedIn, locale, loginHref }
 
   return (
     <section aria-labelledby="comments-title" className="flex flex-col gap-4">
-      <h2 id="comments-title" className="text-2xl font-bold">
+      <h2 id="comments-title" className="font-serif text-2xl font-bold leading-snug text-accent">
         {t`コメント`}
         {list.length > 0 ? <span className="ml-2 text-lg text-muted">{list.length}</span> : null}
       </h2>
@@ -121,12 +121,12 @@ export function CommentSection({ postId, comments, signedIn, locale, loginHref }
           ) : null}
         </form>
       ) : (
-        <p className="rounded-lg bg-surface p-4 text-lg leading-8">
-          {t`コメントを投稿するにはログインが必要です。`}{" "}
-          <Link href={loginHref} className="font-bold text-accent underline underline-offset-4">
+        <div className="flex flex-col gap-3.5">
+          <p className="text-lg leading-8">{t`コメントを投稿するにはログインが必要です。`}</p>
+          <Link href={loginHref} className={buttonStyle("secondary", "lg", "flex")}>
             {t`ログイン`}
           </Link>
-        </p>
+        </div>
       )}
     </section>
   );

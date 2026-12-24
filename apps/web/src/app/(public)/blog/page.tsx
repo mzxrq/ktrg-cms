@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { PostRow } from "@/components/blog/PostRow";
 import { initLingui } from "@/i18n/server";
 import { listPosts, tagsOf } from "@/lib/posts";
-import { TagTabs } from "@/components/blog/TagTabs";
+import { TagChips } from "@/components/blog/TagChips";
 import { ChevronIcon, ChevronLeftIcon } from "@/components/icons";
 import { buttonStyle } from "@/components/button";
 
@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Rows on a page after the top story. */
 const PER_PAGE = 15;
 
-// The blog, laid out like a news site: topics as tabs, the newest post as the top story (photo and headline), then the rest as
-// rows of headline and small photo, a few pages of them. The API sends only what a
+// The blog: topics as buttons, the newest post large, then the rest as rows of photo and headline, a few pages of them; on a
+// desktop the rows stand beside the newest post (2026-12-24, drawn first). The API sends only what a
 // visitor may read, so this page never decides about drafts or posts dated ahead.
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string; tag?: string }> }) {
   const i18n = await initLingui();
@@ -40,70 +40,84 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
     return p.size ? `/blog?${p}` : "/blog";
   };
   const pager = buttonStyle("secondary", "md", "inline-flex");
+  const lead = page === 1 ? feature : undefined;
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 pt-2">
-      <div className="flex flex-col gap-4 px-4 wide:px-0">
-        <div className="flex flex-col gap-1">
-          <h1 className="sr-only font-serif text-3xl font-bold text-accent wide:not-sr-only">
+    <div className="flex flex-col gap-6 pt-2 wide:pt-0">
+      <div className="flex flex-col gap-5 px-4 wide:px-0">
+        {/* On a phone the top bar carries the title. */}
+        <div className="sr-only wide:not-sr-only">
+          <h1 className="font-serif text-3xl font-bold text-accent wide:text-4xl">
             <Trans>ブログ</Trans>
           </h1>
-          <p className="max-w-prose text-lg leading-8 text-muted">
+        </div>
+        {posts.length > 0 ? (
+          <p className="max-w-prose text-lg leading-8">
             <Trans>葛城修験のコース情報や、現地の様子をお届けします。</Trans>
           </p>
-        </div>
+        ) : null}
+        <TagChips tags={tags} locale={i18n.locale} current={tag?.id} label={i18n._(msg`タグ`)} />
       </div>
 
-      {tags.length > 0 ? (
-        <div className="wide:px-0">
-          <TagTabs tags={tags} locale={i18n.locale} current={tag?.id} label={i18n._(msg`タグ`)} allLabel={i18n._(msg`すべて`)} />
-        </div>
-      ) : null}
-
       {posts.length === 0 ? (
-        <EmptyState title={<Trans>記事はまだありません。</Trans>}>
-          <Trans>記事が公開されると、ここに表示されます。</Trans>
-        </EmptyState>
+        <div className="flex max-w-xl flex-col gap-6 wide:-ml-4">
+          <EmptyState title={<Trans>記事はまだありません。</Trans>}>
+            <Trans>記事が公開されると、ここに表示されます。</Trans>
+          </EmptyState>
+          <div className="flex flex-col gap-3 px-4">
+            <Link href="/routes" className={buttonStyle("primary", "lg", "flex")}>
+              <Trans>コース一覧を見る</Trans>
+            </Link>
+            <Link href="/story" className={buttonStyle("secondary", "lg", "flex")}>
+              <Trans>葛城修験の物語を読む</Trans>
+            </Link>
+          </div>
+        </div>
       ) : (
-        <>
-          {page === 1 && feature ? <PostRow post={feature} locale={i18n.locale} lead /> : null}
+        <div className={lead && shown.length > 0 ? "flex max-w-3xl flex-col gap-6 xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:items-start xl:gap-14" : "flex max-w-3xl flex-col gap-6"}>
+          {lead ? (
+            <div className="xl:sticky xl:top-8">
+              <PostRow post={lead} locale={i18n.locale} lead />
+            </div>
+          ) : null}
 
           {shown.length > 0 ? (
-            <section aria-label={i18n._(msg`記事一覧`)} className="px-4 wide:px-0">
-              <ul className="list-in flex flex-col gap-3">
-                {shown.map((post) => (
-                  <li key={post.id}>
-                    <PostRow post={post} locale={i18n.locale} />
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <div className="@container flex flex-col gap-6 px-4 wide:px-0">
+              <section aria-label={i18n._(msg`記事一覧`)}>
+                <ul className="list-in divide-y divide-line/60 border-y border-line/60">
+                  {shown.map((post) => (
+                    <li key={post.id}>
+                      <PostRow post={post} locale={i18n.locale} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              {pages > 1 ? (
+                <nav aria-label={i18n._(msg`ページ移動`)} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                  {page > 1 ? (
+                    <Link href={href(page - 1)} className={pager}>
+                      <ChevronLeftIcon size={22} />
+                      <Trans>前へ</Trans>
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="text-lg tabular-nums">
+                    {page} / {pages}
+                  </span>
+                  {page < pages ? (
+                    <Link href={href(page + 1)} className={pager}>
+                      <Trans>次へ</Trans>
+                      <ChevronIcon size={22} />
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                </nav>
+              ) : null}
+            </div>
           ) : null}
-
-          {pages > 1 ? (
-            <nav aria-label={i18n._(msg`ページ移動`)} className="flex items-center justify-between gap-3 px-4 wide:px-0">
-              {page > 1 ? (
-                <Link href={href(page - 1)} className={pager}>
-                  <ChevronLeftIcon size={22} />
-                  <Trans>前へ</Trans>
-                </Link>
-              ) : (
-                <span />
-              )}
-              <span className="text-lg tabular-nums text-muted">
-                {page} / {pages}
-              </span>
-              {page < pages ? (
-                <Link href={href(page + 1)} className={pager}>
-                  <Trans>次へ</Trans>
-                  <ChevronIcon size={22} />
-                </Link>
-              ) : (
-                <span />
-              )}
-            </nav>
-          ) : null}
-        </>
+        </div>
       )}
     </div>
   );

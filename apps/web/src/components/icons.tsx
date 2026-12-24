@@ -341,14 +341,6 @@ export const BookmarkIcon = ({ filled = false }: { filled?: boolean }) => (
   </svg>
 );
 
-/** A speech bubble: comments. */
-export const CommentIcon = () => (
-  <Icon>
-    <path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
-    <path d="M8 10h8M8 13h5" />
-  </Icon>
-);
-
 /** A pencil: the writers. */
 export const PencilIcon = () => (
   <Icon>

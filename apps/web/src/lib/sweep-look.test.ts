@@ -26,9 +26,3 @@ test("large panels have small rounded-lg corners, not rounded-3xl", () => {
     expect(s).toMatch(/rounded-lg bg-surface/);
   }
 });
-
-test("blog older/newer cards are capsules", () => {
-  const s = read(...pub("blog/[id]/page.tsx"));
-  expect(s).not.toMatch(/rounded-2xl bg-surface p-4/);
-  expect(s.match(/rounded-lg bg-surface p-4/g)?.length).toBe(2);
-});

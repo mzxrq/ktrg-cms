@@ -7,14 +7,23 @@ import { join } from "node:path";
 const src = join(import.meta.dir, "..");
 const read = (...p: string[]) => readFileSync(join(src, ...p), "utf8");
 
-test("blog rows, bookmarks and empty states are capsules without strokes", () => {
-  expect(read("components", "blog", "PostRow.tsx")).toMatch(/rounded-lg bg-surface/);
+test("bookmarks and empty states are capsules without strokes", () => {
   expect(read("components", "BookmarkList.tsx")).toMatch(/rounded-lg bg-surface/);
   expect(read("components", "EmptyState.tsx")).not.toMatch(/border-2/);
 });
 
 test("the bookmarks heading is in the readable red, as on the course list", () => {
   expect(read("app", "(public)", "bookmarks", "page.tsx")).toMatch(/font-serif text-3xl font-bold text-accent/);
+});
+
+// 2026-12-24 (user approved the drawing): a post's headline stands beside a clear photo, never over a faded one, the topics wrap,
+// and who took the cover photo shows only in the large view.
+test("the blog: clear photos, topics in sight, and the photo credit in the large view", () => {
+  expect(read("components", "blog", "PostRow.tsx")).not.toMatch(/bg-linear|line-clamp/);
+  expect(read("components", "blog", "TagChips.tsx")).toMatch(/flex-wrap/);
+  const post = read("app", "(public)", "blog", "[id]", "page.tsx");
+  expect(post).toMatch(/<Zoomable photos=\{\[\{ src: post\.coverPhotoUrl[^\n]*credit: post\.coverCredit/);
+  expect(post).not.toMatch(/CreditCaption|CreditToggle/);
 });
 
 test("the home page's blog block has no raised panel", () => {

@@ -5,13 +5,13 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { BackLink } from "@/components/BackLink";
 import { buttonStyle } from "@/components/button";
 import { ChevronIcon } from "@/components/icons";
+import { CourseRow } from "@/components/LinkRow";
 import { KuzuVine, Waves } from "@/components/landing/Decor";
-import { WalkSize } from "@/components/RouteStats";
 import { RubyParts } from "@/components/Ruby";
 import { Zoomable, type ViewerPhoto } from "@/components/Zoomable";
 import { initLingui } from "@/i18n/server";
 import { fetchPublicSpot } from "@/lib/api-content";
-import { listRoutes, type RouteSummary } from "@/lib/content";
+import { listRoutes } from "@/lib/content";
 import { pickPair, pickText } from "@/lib/pick-text";
 import { TRAIL_KM } from "@/lib/rally";
 import { parseRuby } from "@/lib/ruby";
@@ -84,25 +84,6 @@ function ClosedCard({ note, from }: { note: ReturnType<typeof pickText>; from: s
         <ChevronIcon />
       </Link>
     </aside>
-  );
-}
-
-function CourseRow({ course, locale }: { course: RouteSummary; locale: string }) {
-  const name = pickText(locale, course.nameJa, course.nameEn);
-  return (
-    <Link href={`/routes/${course.id}`} className="flex min-h-18 items-center justify-between gap-3 border-y border-current py-2.5 text-inherit no-underline [&>svg]:shrink-0">
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <div className="flex flex-wrap text-lg [&>p]:mt-0 [&>p]:text-lg [&>p]:font-normal">
-          <Trans>コース{course.order}</Trans>
-          {course.distanceKm !== null ? "・" : null}
-          <WalkSize route={{ ...course, elevationGainM: null }} />
-        </div>
-        <strong lang={name?.lang} className="text-xl leading-snug">
-          {name?.text ?? course.nameJa}
-        </strong>
-      </div>
-      <ChevronIcon />
-    </Link>
   );
 }
 
