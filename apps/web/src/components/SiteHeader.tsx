@@ -251,8 +251,8 @@ export function SiteHeader({
               className={`rounded-lg p-1 ${onMap ? "justify-self-start" : ""}`}
             >
               {onMap ? (
-                // On the map, the site's icon (修 in the red circle) instead of the whole logo: more map (2026-12-04, user).
-                <Image src="/icon.svg" alt="" width={44} height={44} unoptimized draggable={false} className="pointer-events-none size-11 select-none drop-shadow-md" />
+                // On the map, the site's icon (役行者 in the red circle) instead of the whole logo: more map (2026-12-04, user).
+                <Image src="/icon-ennogyoja-192.png" alt="" width={44} height={44} unoptimized draggable={false} className="pointer-events-none size-11 select-none drop-shadow-md" />
               ) : (
                 <KatsuragiLogo compact className="h-9 w-auto" />
               )}
