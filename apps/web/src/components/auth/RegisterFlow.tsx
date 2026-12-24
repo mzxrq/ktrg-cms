@@ -5,97 +5,85 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { accountLocale } from "@/i18n/locales";
-import { KeyIcon } from "@/components/icons";
-import { requestEmailCode, signUpWithPasskey, verifyEmailCode, type SignupProfile } from "@/lib/auth-client";
-import { hasName, NAME_MAX, safeNextPath, type AuthFailure } from "@/lib/auth-flow";
-import { PrivacyNote } from "@/components/PrivacyNote";
-import { AuthError, inputClass, OrDivider, OriginPicker, primaryButton, secondaryButton, type OriginAnswer } from "./authUi";
+import { KeyIcon, TickIcon } from "@/components/icons";
+import { RoutePhoto } from "@/components/RoutePhoto";
+import { requestEmailCode, signUpWithPasskey, verifyEmailCode, type SignupProfile, type SsoProvider } from "@/lib/auth-client";
+import { hasName, safeNextPath, type AuthFailure } from "@/lib/auth-flow";
+import { rememberLogin, type LoginWay } from "@/lib/last-login";
+import { AuthError, authLink, authTitle, EmailField, isEmail, NameField, OrDivider, primaryButton, secondaryButton } from "./authUi";
 import { EmailCodeStep } from "./EmailCodeStep";
 import { GroupButton, SsoButtons } from "./SsoButtons";
 
-type Step = "start" | "details" | "name" | "origin" | "code";
-
-/** After the address, the email way asks one thing per screen; the mailed number is the last of these. */
-const EMAIL_STEPS = 3;
+/** One column of a form in the middle of the page (the steps after the first). */
+const column = "page-form flex w-full flex-col gap-5";
 
 /**
- * Register like logging in, nothing to look for: the email box first, then one group of the same-sized other ways (face
- * or fingerprint, Google, LINE). Email then goes one question at a time, for people who find a long form hard: a name,
- * where you come from, the mailed number. Face or fingerprint is one screen (a name and where you come from) and then the
- * scan. The account is only created at the end.
+ * Register in as few screens as each way allows: why to, then LINE or Google (one tap), face or fingerprint (a name first,
+ * which the scan needs) or email (the mailed number makes the account). The name and the size of the text are asked on the
+ * next page, /welcome, once the account is there.
  */
-export function RegisterFlow({ next, loginHref }: { next?: string; loginHref: string }) {
+export function RegisterFlow({ next, loginHref, providers, photoUrl }: { next?: string; loginHref: string; providers: readonly SsoProvider[]; photoUrl: string | null }) {
   const { t, i18n } = useLingui();
   const router = useRouter();
   const locale = accountLocale(i18n.locale);
-  const [step, setStep] = useState<Step>("start");
+  const [step, setStep] = useState<"start" | "name" | "code">("start");
   const [name, setName] = useState("");
-  const [origin, setOrigin] = useState<OriginAnswer>({ origin: null, place: null });
   const [email, setEmail] = useState("");
+  const [missing, setMissing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AuthFailure | null>(null);
 
-  const profile = (): SignupProfile => ({ displayName: name.trim(), origin: origin.origin, originPlace: origin.place, locale });
-  // A new account meets the set-up screen first (how big, how the map looks), then goes where it was going.
-  const finish = () => {
-    const after = safeNextPath(next, "/");
-    router.replace(`/welcome?next=${encodeURIComponent(after)}`);
+  const profile = (): SignupProfile => ({ displayName: name.trim(), origin: null, originPlace: null, locale });
+  const finish = (way: LoginWay) => {
+    rememberLogin(way);
+    router.replace(`/welcome?next=${encodeURIComponent(safeNextPath(next, "/"))}`);
     router.refresh();
   };
-  const go = (to: Step) => {
+  const go = (to: typeof step) => {
     setError(null);
+    setMissing(false);
     setStep(to);
+    window.scrollTo(0, 0);
   };
 
   async function submitPasskey(e: FormEvent) {
     e.preventDefault();
-    if (busy || !hasName(name)) return;
+    if (busy) return;
+    setMissing(!hasName(name));
+    if (!hasName(name)) return;
     setBusy(true);
     setError(null);
     const result = await signUpWithPasskey(profile());
-    if (result.ok) return finish();
+    if (result.ok) return finish("passkey");
     setError(result.code);
     setBusy(false);
   }
 
-  async function sendCode() {
-    if (busy || !hasName(name) || !email.includes("@")) return;
+  async function sendCode(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setMissing(!isEmail(email));
+    if (!isEmail(email)) return;
     setBusy(true);
     setError(null);
     const result = await requestEmailCode(email.trim(), locale);
     setBusy(false);
-    if (result.ok) setStep("code");
+    if (result.ok) go("code");
     else setError(result.code);
   }
 
-  const nameField = (
-    <label className="flex flex-col gap-2 text-lg font-bold">
-      {t`お名前`}
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        autoComplete="nickname"
-        autoFocus
-        maxLength={NAME_MAX}
-        className={inputClass}
-      />
-      <span className="text-base font-normal text-muted">{t`ニックネームでもかまいません。`}</span>
-    </label>
-  );
-  const stepCount = (n: number) => <p className="text-lg font-bold text-muted">{n} / {EMAIL_STEPS}</p>;
-
   if (step === "code") {
     return (
-      <div className="flex flex-col gap-6">
-        {stepCount(EMAIL_STEPS)}
+      <div className={column}>
+        <h1 className={authTitle}>{t`認証コードの入力`}</h1>
         <EmailCodeStep
           email={email.trim()}
           locale={locale}
           submitLabel={t`登録する`}
-          onBack={() => go("origin")}
+          onBack={() => go("start")}
           onSubmit={async (code) => {
             const result = await verifyEmailCode(email.trim(), code, profile());
-            if (result.ok) finish();
+            if (result.ok) finish("email");
             return result;
           }}
         />
@@ -103,50 +91,17 @@ export function RegisterFlow({ next, loginHref }: { next?: string; loginHref: st
     );
   }
 
-  if (step === "name" || step === "origin") {
-    const ready = step === "origin" || hasName(name);
-    const forward = (e: FormEvent) => {
-      e.preventDefault();
-      if (!ready) return;
-      if (step === "origin") void sendCode();
-      else go("origin");
-    };
+  if (step === "name") {
     return (
-      <form onSubmit={forward} className="flex flex-col gap-6" noValidate>
-        {stepCount(step === "name" ? 1 : 2)}
-        {step === "name" ? (
-          nameField
-        ) : (
-          <>
-            <OriginPicker value={origin} onChange={setOrigin} />
-            <PrivacyNote />
-          </>
-        )}
-        <AuthError code={error} />
-        <div className="flex flex-col gap-3">
-          <button type="submit" disabled={busy || !ready} className={primaryButton}>
-            {step === "origin" ? t`認証コードを送信` : t`次へ`}
-          </button>
-          <button type="button" onClick={() => go(step === "name" ? "start" : "name")} className={secondaryButton}>
-            {t`戻る`}
-          </button>
-        </div>
-      </form>
-    );
-  }
-
-  if (step === "details") {
-    return (
-      <form onSubmit={submitPasskey} className="flex flex-col gap-6" noValidate>
-        {nameField}
-        <OriginPicker value={origin} onChange={setOrigin} />
-        <PrivacyNote />
-        <AuthError code={error} />
+      <form onSubmit={submitPasskey} className={column} noValidate>
+        <h1 className={authTitle}>{t`顔・指紋で登録`}</h1>
+        <NameField value={name} onChange={setName} missing={missing} autoFocus />
         <p className="text-base text-muted">{t`別のパスワード管理アプリに保存する場合は、次に表示される画面で選択してください。`}</p>
+        <AuthError code={error} />
         <div className="flex flex-col gap-3">
-          <button type="submit" disabled={busy || !hasName(name)} className={primaryButton}>
+          <button type="submit" disabled={busy} className={primaryButton}>
             <KeyIcon />
-            {t`パスキー（顔・指紋）で登録する`}
+            {t`顔・指紋で登録`}
           </button>
           <button type="button" onClick={() => go("start")} className={secondaryButton}>
             {t`戻る`}
@@ -156,44 +111,46 @@ export function RegisterFlow({ next, loginHref }: { next?: string; loginHref: st
     );
   }
 
+  const reasons = [t`機種変更後もスタンプを引き継げます`, t`コンプリート証を発行できます`, t`登録前に集めたスタンプも移せます`];
   return (
-    <div className="flex flex-col gap-6">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (email.includes("@")) go("name");
-        }}
-        className="flex flex-col gap-4"
-        noValidate
-      >
-        <label className="flex flex-col gap-2 text-lg font-bold">
-          {t`メールアドレス`}
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-            inputMode="email"
-            maxLength={254}
-            placeholder="name@example.com"
-            className={inputClass}
-          />
-        </label>
-        <p className="-mt-2 text-base text-muted">{t`お名前などを入力後、認証コードをメールでお送りします。`}</p>
-        <button type="submit" disabled={!email.includes("@")} className={primaryButton}>
-          {t`次へ`}
-        </button>
-      </form>
-      <OrDivider />
-      <SsoButtons returnTo={safeNextPath(next, "/")} signUp>
-        <GroupButton icon={<KeyIcon />} label={t`パスキー（顔・指紋）で登録`} onClick={() => go("details")} />
-      </SsoButtons>
-      <p className="text-lg">
-        {t`登録済みの方は`}{" "}
-        <Link href={loginHref} className="tap-target inline-flex items-center font-bold text-accent underline underline-offset-4">
-          {t`ログイン`}
-        </Link>
-      </p>
+    <div className="mx-auto flex w-full max-w-[62.5rem] flex-col gap-6 desk:grid desk:grid-cols-[minmax(0,1fr)_27.5rem] desk:items-start desk:gap-16">
+      <div className="flex flex-col gap-5">
+        <h1 className={`${authTitle} desk:text-4xl`}>{t`新規登録`}</h1>
+        <ul className="flex flex-col gap-2.5">
+          {reasons.map((reason) => (
+            <li key={reason} className="flex gap-2.5 text-lg leading-7">
+              <span aria-hidden="true" className="shrink-0 pt-0.5 text-accent">
+                <TickIcon size={24} />
+              </span>
+              {reason}
+            </li>
+          ))}
+        </ul>
+        {photoUrl ? (
+          <div className="relative hidden aspect-[3/2] overflow-hidden rounded-lg desk:block">
+            <RoutePhoto src={photoUrl} alt="" />
+          </div>
+        ) : null}
+      </div>
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-6 desk:rounded-lg desk:bg-surface desk:p-8">
+        <SsoButtons providers={providers} returnTo={safeNextPath(next, "/")} signUp>
+          <GroupButton icon={<KeyIcon />} label={t`顔・指紋で登録`} onClick={() => go("name")} />
+        </SsoButtons>
+        <OrDivider />
+        <form onSubmit={sendCode} className="flex flex-col gap-4" noValidate>
+          <EmailField value={email} onChange={setEmail} autoComplete="email" hint={t`6桁の認証コードをメールでお送りします。`} missing={missing} />
+          <AuthError code={error} />
+          <button type="submit" disabled={busy} className={primaryButton}>
+            {t`認証コードを送信`}
+          </button>
+        </form>
+        <p className="flex flex-wrap items-center gap-x-2 border-t border-line/60 pt-3 text-lg">
+          {t`登録済みの方は`}
+          <Link href={loginHref} className={authLink}>
+            {t`ログイン`}
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

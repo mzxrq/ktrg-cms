@@ -501,6 +501,17 @@ describe("register with a name and origin", () => {
     expect(otpProfiles.get(id)).toEqual({ displayName: "Hana", origin: "wakayama", originPlace: null });
   });
 
+  // The register page mails the code first and asks for the name on the next screen (2026-12-24).
+  test("an empty name makes the account without one, in the visitor's language", async () => {
+    const { post, codes, users, otpProfiles } = setup();
+    await post("otp/request", { email: "later@example.com" });
+    const res = await post("otp/verify", { email: "later@example.com", code: codes.at(-1), profile: { displayName: "", locale: "en" } });
+    expect(res.status).toBe(200);
+    const user = users.get("later@example.com")!;
+    expect(user.locale).toBe("en");
+    expect(otpProfiles.get(user.id)!.displayName).toBeNull();
+  });
+
   test("a bad name is a 400 and does not use up the code", async () => {
     const { post, codes } = setup();
     await post("otp/request", { email: "n@example.com" });
