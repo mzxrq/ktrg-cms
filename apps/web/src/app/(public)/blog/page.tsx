@@ -74,7 +74,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           </div>
         </div>
       ) : (
-        <div className={lead && shown.length > 0 ? "flex max-w-3xl flex-col gap-6 xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:items-start xl:gap-14" : "flex max-w-3xl flex-col gap-6"}>
+        <div className={lead && shown.length > 0 ? "flex wide:max-w-3xl flex-col gap-6 xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:items-start xl:gap-14" : "flex wide:max-w-3xl flex-col gap-6"}>
           {lead ? (
             <div className="xl:sticky xl:top-8">
               <PostRow post={lead} locale={i18n.locale} lead />

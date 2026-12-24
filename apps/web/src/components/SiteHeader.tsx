@@ -15,14 +15,12 @@ import { logOut } from "@/lib/auth-client";
 import {
   BookmarkIcon,
   ChevronIcon,
-  DocumentIcon,
-  ShopIcon,
   ChevronLeftIcon,
   CloseIcon,
   GearIcon,
 } from "./icons";
-import { useSiteTabs } from "./site-tabs";
-import { isTabActive, isTabPage } from "@/lib/tabs";
+import { useMorePages, useSiteTabs } from "./site-tabs";
+import { isTabActive, isTabPage, nextQuery } from "@/lib/tabs";
 import { panelGround } from "./TabBar";
 import { WIDE_QUERY } from "@/lib/screen";
 import { ProfileCard, type ProfileCardProps } from "./ProfileCard";
@@ -82,6 +80,7 @@ export function SiteHeader({
   const router = useRouter();
   const pathname = usePathname() ?? "/";
   const tabs = useSiteTabs();
+  const morePages = useMorePages();
   const { open, setOpen, railButton } = useMenu();
   const [leaving, setLeaving] = useState(false);
   // Signing out did not reach the server (no signal): the session is still valid, which on a shared phone matters.
@@ -167,10 +166,7 @@ export function SiteHeader({
     return () => document.removeEventListener("keydown", onKey);
   }, [open, setOpen, railButton, panelRef]);
 
-  // After signing in the visitor comes back to where they were (login and register pages excepted).
-  const here = /\/(login|register)(\/|$)/.test(pathname)
-    ? ""
-    : `?next=${encodeURIComponent(pathname)}`;
+  const here = nextQuery(pathname);
   const loginHref = `/login${here}`;
   const registerHref = `/register${here}`;
 
@@ -419,20 +415,13 @@ export function SiteHeader({
 
               <MenuGroup title={t`その他`}>
                 <MenuLinks>
+                  {morePages.map(({ path, label, icon }) => (
+                    <MenuLink key={path} href={path} icon={icon} label={label} />
+                  ))}
                   <MenuLink
                     href="/bookmarks"
                     icon={<BookmarkIcon />}
                     label={t`ブックマーク`}
-                  />
-                  <MenuLink
-                    href="/blog"
-                    icon={<DocumentIcon />}
-                    label={t`ブログ`}
-                  />
-                  <MenuLink
-                    href="/places"
-                    icon={<ShopIcon />}
-                    label={t`店舗・施設`}
                   />
                 </MenuLinks>
               </MenuGroup>

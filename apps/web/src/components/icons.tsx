@@ -349,6 +349,14 @@ export const PencilIcon = () => (
   </Icon>
 );
 
+/** An open book: the story. */
+export const BookIcon = () => (
+  <Icon>
+    <path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5z" />
+    <path d="M12 6.5v14" />
+  </Icon>
+);
+
 /** A page with a headline and lines: blog posts. */
 export const ArticleIcon = () => (
   <Icon>
