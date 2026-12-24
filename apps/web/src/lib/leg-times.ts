@@ -1,5 +1,6 @@
 import { splitLine, type RideMode, type Stop } from "./admin/legs";
-import { climbM, elevationsOf, lengthKm, type LngLatEle } from "./admin/line";
+import { climbOn } from "./elevation-profile";
+import { lengthKm, type LngLatEle } from "./admin/line";
 import { estimateWalkMinutes } from "./admin/walk-time";
 
 // How long it takes to walk from one stop to the next, from the line between them (the rule is walk-time.ts's, the same
@@ -16,8 +17,7 @@ export interface LegTime {
 /** The time of one stretch of line; null when it has no length. */
 export function legTime(points: readonly LngLatEle[]): LegTime | null {
   const km = lengthKm(points);
-  const eles = elevationsOf([...points]);
-  const minutes = estimateWalkMinutes(km, eles ? climbM(eles) : null);
+  const minutes = estimateWalkMinutes(km, climbOn(points)?.climb ?? null);
   return minutes === null ? null : { km, minutes };
 }
 

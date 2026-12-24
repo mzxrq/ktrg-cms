@@ -6,20 +6,20 @@ import { HOME_PHOTO_SLOTS, parseHomeText, writeHomeText, type HomePhotoSlot, typ
 import { Field, Section, TextArea, TextInput } from "./fields";
 import { PhotoField } from "./PhotoField";
 
-const LONG: readonly HomeSlot[] = ["rallyText", "storyText"];
+const LONG: readonly HomeSlot[] = ["leadText", "rallyText", "storyText"];
 
 /** One language's boxes for the home page, in the page's own order. An empty box shows the app's words, given here as a hint. */
 export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "ja" | "en"; title: string; body: string; /** The app's own words in this language (null while they load). */ builtIn: Record<HomeSlot, string> | null; onBody: (body: string) => void }) {
   const { t } = useLingui();
   const text = parseHomeText(body);
   const groups: { name: string; slots: { slot: HomeSlot; label: string }[] }[] = [
-    { name: t`いちばん上`, slots: [{ slot: "heroLine", label: t`メイン画像上のキャッチコピー` }] },
+    { name: t`いちばん上`, slots: [{ slot: "heroLine", label: t`メイン画像上のキャッチコピー` }, { slot: "leadHeading", label: t`紹介文の見出し` }, { slot: "leadText", label: t`メイン画像の下の紹介文` }] },
     {
-      name: t`スタンプラリー`,
+      name: t`歩き方`,
       slots: [
         { slot: "rallyHeading", label: t`見出し` },
-        { slot: "rallyLead", label: t`メイン見出し` },
-        { slot: "rallyText", label: t`説明` },
+        { slot: "rallyLead", label: t`3番目の見出し` },
+        { slot: "rallyText", label: t`3番目の説明` },
       ],
     },
     {
@@ -58,7 +58,7 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
     },
   ];
   // Named after the chapters they show in (the old pinned scene's 稜線 / 経塚 steps meant nothing to an editor; 2026-12-10, user).
-  const photoLabel: Record<HomePhotoSlot, string> = { photoRidge: t`葛城修験とは`, photoRally: t`スタンプラリー` };
+  const photoLabel: Record<HomePhotoSlot, string> = { photoRidge: t`葛城修験とは`, photoRally: t`歩き方` };
   // The boxes start filled with the words the site shows now (the app's own where nothing was written), so an editor sees what each
   // box is and its original. What is typed is kept here as typed; the body stores only words that differ from the app's own, so
   // a box left as it was keeps following the app, and a cleared box shows the original again after a save.

@@ -221,6 +221,12 @@ export function buildProfile(line: readonly LatLng[], ele: readonly MaybeEle[], 
   };
 }
 
+/** The climb and descent of a line in whole metres, as its chart counts them: the site's one rule for both. Null without heights. */
+export function climbOn(points: readonly (readonly [lng: number, lat: number, ele?: number])[], rides: readonly RideSpan[] = []): { climb: number; descent: number } | null {
+  const p = buildProfile(points.map(([lng, lat]) => ({ lng, lat })), points.map((x) => x[2]), MAX_POINTS, rides);
+  return p && { climb: Math.round(p.gain), descent: Math.round(p.loss) };
+}
+
 /** The ride the point at `meters` along the line is on, if any (its ends count as walked). */
 export const rideAt = (rides: Profile["rides"], meters: number): RideSpan["mode"] | null => rides.find((r) => meters > r.from && meters < r.to)?.mode ?? null;
 

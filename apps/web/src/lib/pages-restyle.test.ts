@@ -7,16 +7,14 @@ import { join } from "node:path";
 const src = join(import.meta.dir, "..");
 const read = (...p: string[]) => readFileSync(join(src, ...p), "utf8");
 
-test("blog rows, bookmarks, rally cards and empty states are capsules without strokes", () => {
+test("blog rows, bookmarks and empty states are capsules without strokes", () => {
   expect(read("components", "blog", "PostRow.tsx")).toMatch(/rounded-lg bg-surface/);
   expect(read("components", "BookmarkList.tsx")).toMatch(/rounded-lg bg-surface/);
-  expect(read("components", "RallyViews.tsx")).toMatch(/relative rounded-lg bg-surface/);
-  expect(read("components", "RallyViews.tsx")).not.toMatch(/<li className="[^"]*border-dashed/); // the not-ready card has no dashed frame
   expect(read("components", "EmptyState.tsx")).not.toMatch(/border-2/);
 });
 
-test("the three headings are Mincho in the readable red, as on the course list", () => {
-  for (const f of [["app", "(public)", "rallies", "page.tsx"], ["app", "(public)", "bookmarks", "page.tsx"]]) expect(read(...f)).toMatch(/font-serif text-3xl font-bold text-accent/);
+test("the bookmarks heading is in the readable red, as on the course list", () => {
+  expect(read("app", "(public)", "bookmarks", "page.tsx")).toMatch(/font-serif text-3xl font-bold text-accent/);
 });
 
 test("the home page's blog block has no raised panel", () => {

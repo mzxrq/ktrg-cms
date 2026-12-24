@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { ClockIcon, FlagIcon, PinIcon, RouteIcon, RulerIcon, StampIcon } from "@/components/icons";
+import { ClockIcon, FlagIcon, PinIcon, RouteIcon, StampIcon } from "@/components/icons";
 import { PointKindName } from "@/components/PointKindName";
 import { StatusWord } from "@/components/StatusWord";
 import { SideWord } from "@/components/SideWord";
@@ -14,8 +14,8 @@ export interface StopPlace {
 }
 
 /**
- * A stop's facts in the course page's icon grid (RouteStats `icons`): what it is, its number on the course, the walk from
- * the stop before, the stamp, and its status. Anything not known is left out.
+ * A stop's facts in the course page's icon grid (RouteStats `icons`): what it is, the walk from the stop before and its
+ * status. Its number is under the name, the stamp has its own card. Anything not known is left out.
  */
 export function SpotStats({ spot, place }: { spot: SpotDetail; place?: StopPlace }) {
   const { t, i18n } = useLingui();
@@ -23,22 +23,13 @@ export function SpotStats({ spot, place }: { spot: SpotDetail; place?: StopPlace
   const stampable = spot.stampable !== false;
   const items: { label: string; icon: ReactNode; value: ReactNode }[] = [];
   if (spot.kind) items.push({ label: t`種類`, icon: <PinIcon />, value: <PointKindName kind={spot.kind} /> });
-  if (stampable && place) {
-    const { number, total } = place;
-    items.push({ label: t`順番`, icon: <RouteIcon />, value: t`${number} / ${total}か所` });
-  }
   if (place?.fromPrev) {
     const km = numbers.format(place.fromPrev.km);
     const minutes = place.fromPrev.minutes;
-    items.push({ label: t`前のスポットから`, icon: <RulerIcon />, value: t`${km}km` });
     // A ferry or a bus between two stops is not walking.
-    items.push({ label: place.fromPrev.mode ? t`移動時間` : t`徒歩時間`, icon: <ClockIcon />, value: t`約${minutes}分` });
+    items.push({ label: place.fromPrev.mode ? t`前のスポットから` : t`前のスポットから徒歩`, icon: <ClockIcon />, value: t`約${minutes}分（${km}km）` });
   }
-  items.push({
-    label: t`スタンプ`,
-    icon: <StampIcon />,
-    value: !stampable ? t`なし` : spot.stamped ? t`獲得済み` : t`あり`,
-  });
+  if (!stampable) items.push({ label: t`スタンプ`, icon: <StampIcon />, value: t`なし` });
   items.push({ label: t`状況`, icon: <FlagIcon />, value: <StatusWord status={spot.status} /> });
   if (spot.stopBy) items.push({ label: t`ルート区分`, icon: <RouteIcon />, value: <SideWord item={spot} locale={i18n.locale} /> });
 

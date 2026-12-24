@@ -5,6 +5,7 @@ import { ChevronIcon } from "@/components/icons";
 import { useCategoryNames } from "@/components/map/PlacesPanel";
 import { PlaceIcon } from "@/components/PlaceIcon";
 import type { PlaceCategory } from "@/lib/places";
+import { Hours } from "./Hours";
 
 /** A place as a post's text shows it: the words already in the visitor's language. */
 export interface InlinePlace {
@@ -27,7 +28,7 @@ export function PlaceInline({ place }: { place: InlinePlace }) {
           {place.name}
         </span>
         <span className="block text-base text-muted">{category[place.category]}</span>
-        {place.hours ? <span className="block text-base text-ink">{place.hours}</span> : null}
+        {place.hours ? <span className="block text-base text-ink"><Hours text={place.hours} /></span> : null}
       </span>
       <ChevronIcon />
     </Link>

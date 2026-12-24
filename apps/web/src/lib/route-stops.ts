@@ -37,6 +37,25 @@ function isSideTrip(stop: TrailStop) {
   return (stop.type === "stamp" ? stop.spot.stopBy : stop.point.stopBy) === true;
 }
 
+/**
+ * The stops before and after one on the walk; side trips are passed over. The minutes are known only between two stops that
+ * follow each other in the list (each stamp place says how long it takes from the stamp place before it).
+ */
+export function neighboursOf(trail: readonly TrailStop[], id: string) {
+  const idOf = (s: TrailStop) => (s.type === "stamp" ? s.spot.id : s.point.id);
+  const minutesTo = (s: TrailStop) => (s.type === "stamp" ? (s.spot.fromPrev?.minutes ?? null) : null);
+  const at = trail.findIndex((s) => idOf(s) === id);
+  if (at < 0) return { before: null, after: null, minutesBefore: null, minutesAfter: null };
+  const before = trail.slice(0, at).findLast((s) => !isSideTrip(s)) ?? null;
+  const after = trail.slice(at + 1).find((s) => !isSideTrip(s)) ?? null;
+  return {
+    before,
+    after,
+    minutesBefore: before?.type === "stamp" && before === trail[at - 1] ? minutesTo(trail[at]!) : null,
+    minutesAfter: after && trail[at]!.type === "stamp" && after === trail[at + 1] ? minutesTo(after) : null,
+  };
+}
+
 export interface Journey {
   start: TrailStop;
   /** null when the route has only one place to name. */

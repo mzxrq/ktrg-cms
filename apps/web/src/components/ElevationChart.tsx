@@ -18,7 +18,7 @@ const legend = `linear-gradient(to right, ${GRADIENT_STOPS.map((s, i) => `${s.co
  * the arrow keys) to read the elevation, distance and slope at that point. One gradient and two paths are drawn, whatever
  * the length of the route (at most 300 points), so it stays light. The colour is never the only cue: the slope is in words.
  */
-export function ElevationChart({ line, elevations, rides = [], onHover }: { line: readonly LatLng[]; elevations: readonly MaybeEle[]; rides?: readonly RideSpan[]; onHover?: (point: LatLng | null) => void }) {
+export function ElevationChart({ line, elevations, rides = [], climbSaid = false, onHover }: { /** The page already gives the course's climb: this one, worked out from the line, would be a second number for it. */ climbSaid?: boolean; line: readonly LatLng[]; elevations: readonly MaybeEle[]; rides?: readonly RideSpan[]; onHover?: (point: LatLng | null) => void }) {
   const { t, i18n } = useLingui();
   const gid = useId().replace(/:/g, "");
   const profile = useMemo(() => buildProfile(line, elevations, undefined, rides), [line, elevations, rides]);
@@ -81,7 +81,7 @@ export function ElevationChart({ line, elevations, rides = [], onHover }: { line
 
   return (
     <figure className="flex flex-col gap-3 rounded-lg bg-surface p-4">
-      <ElevationHeading highest={highest} lowest={lowest} up={up} down={down} />
+      <ElevationHeading highest={highest} lowest={lowest} up={climbSaid ? undefined : up} down={climbSaid ? undefined : down} />
       <div
         role="slider"
         tabIndex={0}

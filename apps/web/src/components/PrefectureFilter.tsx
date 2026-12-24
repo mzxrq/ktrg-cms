@@ -26,8 +26,8 @@ export function PrefectureFilter({
     return next.length > 0 ? `${base}?pref=${next.join(",")}` : base;
   };
 
-  // Tabs: the prefecture's mark and its name, a bar under the chosen one (no chips, no pills, no borders). Never squeezed: the
-  // row scrolls instead. (The raised pill is the list's own prefecture heading.)
+  // Tabs: the prefecture's mark and its name, a bar under the chosen one (no chips, no pills, no borders). On a phone the
+  // names alone, so that all four are in sight; with larger text the row scrolls rather than squeezes.
   const tab = (selected: boolean) =>
     `tap-target inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border-b-4 px-1 text-lg ${
       selected ? "border-brand font-bold text-ink" : "border-transparent text-muted hover:text-ink"
@@ -36,10 +36,12 @@ export function PrefectureFilter({
   return (
     <nav aria-label={t`地域で絞り込む`}>
       {/* One line. On a phone it scrolls sideways (the edges bleed to the screen's edge); from a tablet up it simply fits. */}
-      <ul className="flex flex-nowrap gap-5 overflow-x-auto px-4 [scrollbar-width:none] md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden">
+      <ul className="flex flex-nowrap gap-4 overflow-x-auto px-4 [scrollbar-width:none] md:flex-wrap md:gap-5 md:overflow-visible [&::-webkit-scrollbar]:hidden">
         <li>
           <Link href={base} aria-current={active.length === 0 ? "true" : undefined} className={tab(active.length === 0)}>
-            <PrefectureIcon value="all" />
+            <span className="hidden md:contents">
+              <PrefectureIcon value="all" />
+            </span>
             <Trans>すべて</Trans>
           </Link>
         </li>
@@ -50,7 +52,9 @@ export function PrefectureFilter({
               aria-current={active.includes(prefecture) ? "true" : undefined}
               className={tab(active.includes(prefecture))}
             >
-              <PrefectureIcon value={prefecture} />
+              <span className="hidden md:contents">
+                <PrefectureIcon value={prefecture} />
+              </span>
               <PrefectureName value={prefecture} />
             </Link>
           </li>

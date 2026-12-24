@@ -13,8 +13,8 @@ export const HOME_LANGS = ["ja", "en", "de", "fr", "th", "es"] as const;
 
 /** The page's own sections, by audience. The signed-in page's `walk` holds the notices beside the walker's progress. */
 export const BUILTIN_SECTIONS = {
-  first: ["journey", "notices", "courses", "film", "start", "blog", "official", "tourism", "before"],
-  member: ["walk", "courses", "story", "film", "official", "tourism", "before"],
+  first: ["courses", "notices", "journey", "film", "official", "tourism", "before", "start", "blog"],
+  member: ["walk", "story", "courses", "film", "official", "tourism", "before"],
 } as const satisfies Record<HomeAudience, readonly string[]>;
 const ALL_BUILTIN = ["journey", "notices", "courses", "film", "start", "blog", "official", "tourism", "before", "walk", "story"] as const;
 

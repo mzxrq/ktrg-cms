@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { IntroVideo } from "@/components/IntroVideo";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Notice } from "@/components/Notice";
@@ -9,20 +9,22 @@ import { CoverWatch } from "@/components/CoverWatch";
 import { LandingHero } from "@/components/landing/LandingHero";
 import { ScrollProgress } from "@/components/landing/ScrollProgress";
 import { LandingMap } from "@/components/landing/LandingMap";
-import { CourseLine } from "@/components/landing/CourseLine";
+import { CourseCards, type CourseStarts } from "@/components/landing/CourseCards";
 import { CourseMapSection } from "@/components/landing/CourseMapSection";
 import type { MapSettings } from "@/lib/map-settings";
 import { Journey } from "@/components/landing/Journey";
 import { ScrollCue } from "@/components/landing/ScrollCue";
 import { Chapter, type Ground } from "@/components/landing/Chapter";
 import { StoryMotion } from "@/components/landing/StoryMotion";
-import { EnNoGyoja, KuzuVine, SeamFade, StaffAndWaves, SutraScroll } from "@/components/landing/Decor";
+import { EnNoGyoja, SeamFade, StaffAndWaves, SutraScroll } from "@/components/landing/Decor";
 import { BackToTop } from "@/components/BackToTop";
 import { BlogCard } from "@/components/landing/BlogCard";
 import { TrailNotices } from "@/components/landing/TrailNotices";
+import { PlacePhotos } from "@/components/landing/PlacePhotos";
+import { WalkSteps } from "@/components/landing/WalkSteps";
 import { useHomeWords } from "@/components/landing/useHomeWords";
 import type { BannerSlide } from "@/lib/banners";
-import type { RouteSummary } from "@/lib/content";
+import type { RouteSummary, SpotListItem } from "@/lib/content";
 import type { HomeText } from "@/lib/home-text";
 import { HOME_NOTICES } from "@/lib/notice-link";
 import type { TrailNotice } from "@/lib/notices";
@@ -41,9 +43,9 @@ const JAPAN_HERITAGE_URL = "https://japan-heritage.bunka.go.jp/ja/stories/story0
 const OFFICIAL = "https://katsuragisyugen-nihonisan.com";
 
 /**
- * The home page, walk first. From the top: the banner photos with the logo and the line (or, for a signed-in visitor,
- * `top`: the greeting and where to go on), what the stamp rally is, the courses as wide rows with their photos, the map of every course,
- * the trail notices and the blog, a short word on what Katsuragi Shugen is, the intro video, a few links to the council's
+ * The home page, courses first (2026-12-23). From the top: the banner photos with the logo and the line (or, for a returning
+ * visitor, `hero` and `top`: where to go on), the courses with their photos, a switch to the map of every course,
+ * the trail notices, how a visit goes, a short word on what Katsuragi Shugen is, the intro video, a few links to the council's
  * own pages, the tourism cards (only when an admin turned them on), and what to know before leaving.
  *
  * No invented facts: the numbers come from `lib/rally` and the course names from the course list. The story's words
@@ -57,7 +59,13 @@ export function Landing({
   slides,
   posts,
   showTourism,
+  starts,
+  hooks,
+  places = [],
+  hero,
   top,
+  nextId,
+  newcomer = false,
   text,
   chapterPhotos,
   mapLook,
@@ -74,7 +82,19 @@ export function Landing({
   posts: BlogPost[];
   /** The tourism cards are shown only when an admin switched them on (管理 > ページ > ホーム). */
   showTourism: boolean;
-  /** For a signed-in visitor: shown under the hero (and the stamp rally's explanation is left out). */
+  /** Where each course begins, for its card. */
+  starts?: CourseStarts;
+  /** One sentence on each course, by its id, for its card. */
+  hooks?: Record<string, string | null>;
+  /** The places whose photos a first-time visitor sees under the opening words. */
+  places?: SpotListItem[];
+  /** For a returning visitor: their next place in place of the banner photos (left out: the photos). */
+  hero?: ReactNode;
+  /** The course that hero is about, so the other courses' cards leave it out. */
+  nextId?: string;
+  /** A returning visitor with no stamp yet: how a visit goes is shown before the courses. */
+  newcomer?: boolean;
+  /** For a signed-in visitor: shown under the hero. */
   top?: ReactNode;
   /** What an editor wrote in place of the app's words. */
   text?: HomeText;
@@ -91,6 +111,7 @@ export function Landing({
   /** The admin's preview: every chapter shown at once, no motion and no scroll line (it scrolls in a box, not the window). */
   still?: boolean;
 }) {
+  const { t } = useLingui();
   const w = useHomeWords(text);
   // Grounds for the chapters after the first ones: surface, paper, surface ... in page order. The journey ends on a surface
   // ground, so the first-time story starts on paper.
@@ -102,6 +123,9 @@ export function Landing({
     drawn.push(g);
     return g;
   };
+
+  const audience = top ? "member" : "first";
+  const shown = (sections ?? defaultSections(audience)).filter((x) => !x.hidden);
 
   // 7: the start. It reads the ground above it before taking its own (the order of the calls is the page's order).
   const startChapter = () => {
@@ -129,7 +153,7 @@ export function Landing({
                     <Trans>コースを探す</Trans>
                   </Link>
                   <Link href="/rallies" className={buttonStyle("secondary", "lg", "flex")}>
-                    <Trans>ラリーを見る</Trans>
+                    <Trans>スタンプラリーを見る</Trans>
                   </Link>
                 </div>
                 <p className="text-lg">
@@ -156,7 +180,7 @@ export function Landing({
   // ground, so this block keeps that same ground (no panel of its own) and, at its end, fades into the ground of the next chapter.
   const blogUnderMountains = () => {
     const base: Ground = drawn[drawn.length - 1] ?? "story-ground-paper";
-    const next = base === "story-ground-surface" ? "paper" : "surface"; // the chapter after alternates
+    const next = shown.at(-1)?.id === "blog" || base === "story-ground-surface" ? "paper" : "surface"; // the page's own paper at the end, else the chapter after (they alternate)
     return (
       <div data-ground className={`${base} relative isolate flex flex-col gap-10 pb-28`}>
         <BlogCard posts={posts} locale={locale} />
@@ -164,22 +188,17 @@ export function Landing({
       </div>
     );
   };
-  // The courses as a line diagram, with a switch to the map of every course (the GSI map for now; it may become a drawing later).
+  // The courses as cards, with a switch to the map of every course (the GSI map for now; it may become a drawing later).
+  const others = nextId !== undefined && routes.some((r) => r.status === "ready" && r.id !== nextId);
   const coursesAndMap = (seam: boolean) => {
     const g = ground();
     return (
       <CourseMapSection
         ground={g}
-        labels={{ courses: w.routesHeading, map: w.mapHeading }}
-        line={<CourseLine routes={routes} locale={locale} />}
+        labels={{ courses: others ? t`ほかのコース` : w.routesHeading, map: w.mapHeading }}
+        line={<CourseCards routes={routes} starts={starts} hooks={hooks} skip={others ? nextId : undefined} locale={locale} />}
         map={<LandingMap routes={routes} look={mapLook} />}
-        horizontal={flow}
-        decoration={
-          <>
-            {seam ? <SeamFade from={drawn[drawn.length - 2] ?? null} to={g} /> : null}
-            <KuzuVine />
-          </>
-        }
+        decoration={seam ? <SeamFade from={drawn[drawn.length - 2] ?? null} to={g} /> : null}
       />
     );
   };
@@ -266,7 +285,7 @@ export function Landing({
 
   // The signed-in page's first chapter: the walker's progress, with the blog under it and the notices beside it.
   const walkSection = () => (
-    <section key="walk" data-ground className={`${ground()} @container relative isolate overflow-hidden py-16 @[42rem]:py-24`}>
+    <section key="walk" data-ground className={`${ground()} @container relative isolate overflow-hidden pb-16 pt-6 @[42rem]:py-20`}>
       <SutraScroll />
       {top}
       {/* The blog right under the walk and the notices beside it (2026-12-04, user), not further down the page. */}
@@ -310,10 +329,14 @@ export function Landing({
 
   // The page's own sections by id; the order of the calls is the page's order (the grounds alternate by it). Today's order when
   // an admin saved none (lib/home-layout.ts).
-  const audience = top ? "member" : "first";
   const own: Record<string, () => ReactNode> = {
     notices: noticesChapter,
-    courses: () => coursesAndMap(audience === "member"),
+    courses: () => (
+      <>
+        {newcomer ? <WalkSteps w={w} ground={ground()} /> : null}
+        {coursesAndMap(audience === "member")}
+      </>
+    ),
     film: () => videoChapter(ground()),
     start: startChapter,
     blog: blogUnderMountains,
@@ -323,10 +346,13 @@ export function Landing({
     walk: walkSection,
     story: storyChapter,
   };
+  // The older pinned scene (詳細設定) opens with the photos itself, so it stays first whatever the order.
+  const ownHero = audience === "member" || flow;
+  const inOrder = ownHero ? shown : [...shown.filter((s) => s.id === "journey"), ...shown.filter((s) => s.id !== "journey")];
   // Consecutive sections share one wrapper, as the chapters always did; the journey stands alone, edge to edge like the hero.
   const edge = "@[42rem]:col-span-2 @[42rem]:mx-[calc((100%-100vw+var(--rail))/2)]";
   const groups: { journey: boolean; nodes: ReactNode[] }[] = [];
-  for (const s of (sections ?? defaultSections(audience)).filter((x) => !x.hidden)) {
+  for (const s of inOrder) {
     const journey = s.kind === "builtin" && s.id === "journey" && audience === "first";
     const node = journey ? (
       <Journey slides={slides} routes={routes} locale={locale} w={w} chapterPhotos={chapterPhotos} flow={flow} still={still} />
@@ -350,11 +376,18 @@ export function Landing({
     {top || still ? null : <ScrollProgress />}
     {still ? null : <ScrollCue />}
     <div data-landing-top="" className="grid grid-cols-1 gap-10 @[42rem]:grid-cols-2 @[42rem]:gap-x-8">
-      {/* The same photos and line for everyone; a signed-in visitor's walk is the first chapter below. The first-time visitor's
-          journey (the photos, what it is, the rally, where to start) is the first section of its list. */}
-      {top ? (
-        <div className={edge}>
-          <LandingHero slides={slides} locale={locale} line={w.heroLine} bare />
+      {/* The photos and line, then a few lines on why to come, photos of places, and the courses; a returning visitor sees their next place. */}
+      {ownHero ? (
+        <div className={`${edge} -mb-10`}>
+          {hero ?? <LandingHero slides={slides} locale={locale} line={w.heroLine} bare={audience === "member"} />}
+          {audience === "first" ? (
+            <Chapter ground="story-ground-surface" heading={<span className="whitespace-pre-line">{w.leadHeading}</span>} id="lead-title" wide={<PlacePhotos places={places} locale={locale} />}>
+              <p className="whitespace-pre-line text-xl leading-loose">{w.leadText}</p>
+              <Link href="/story" className="tap-target inline-flex items-center text-lg font-bold underline underline-offset-4">
+                <Trans>ストーリーを読む</Trans>
+              </Link>
+            </Chapter>
+          ) : null}
         </div>
       ) : null}
 
@@ -375,7 +408,9 @@ export function Landing({
           </a>
           <Trans>より引用しています。</Trans>
         </p>
-        <LocaleSwitcher />
+        <div className="menu-locale">
+          <LocaleSwitcher />
+        </div>
         <BackToTop />
       </footer>
     </div>

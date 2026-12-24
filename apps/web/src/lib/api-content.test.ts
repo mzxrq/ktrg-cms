@@ -1,4 +1,3 @@
-import { pickFeatured } from "./rally-model";
 import { afterEach, describe, expect, test } from "bun:test";
 import {
   areaFromBounds,
@@ -210,12 +209,6 @@ describe("ralliesFromApi", () => {
     const at = new Map([["s1", "2026-11-01T00:00:00Z"], ["s2", "2026-11-03T00:00:00Z"], ["elsewhere", "2026-11-09T00:00:00Z"]]);
     expect(ralliesFromApi([places, courses], new Set(["s1", "s2"]), at).map((r) => r.lastStampedAt)).toEqual(["2026-11-03T00:00:00Z", "2026-11-03T00:00:00Z"]);
     expect(ralliesFromApi([places], new Set(), new Map())[0]!.lastStampedAt).toBeNull();
-  });
-  test("the rally stamped in most recently is the one featured, not the mound rally", () => {
-    const other = { ...courses, id: "r-t", places: [], courses: [{ routeId: "c9", nameJa: "試し", nameEn: null, spots: [{ id: "t1", status: "open" as const, nameJa: "試し1", nameEn: null }] }] };
-    const list = ralliesFromApi([places, other], new Set(["t1"]), new Map([["t1", "2026-11-05T00:00:00Z"]]));
-    expect(pickFeatured(list)?.id).toBe("r-t");
-    expect(pickFeatured(ralliesFromApi([places, other], new Set(), new Map()))?.id).toBe("r-p"); // nothing stamped: the introduction
   });
   test("an information place offers no stamp and has no slot; a place on two courses of the rally is one slot", () => {
     const shared = { id: "s1", status: "open", nameJa: "一", nameEn: null };

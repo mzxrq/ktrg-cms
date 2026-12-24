@@ -1,5 +1,5 @@
-// The rally page's trail: the places in order, each stamped, next or still to do, and where the walker stands. Pure and
-// unit-tested; the page and (later) the book page read the same answer so they never disagree.
+// A rally's places in order, each stamped, next or still to do. Pure and unit-tested; the seals and the book page read the
+// same answer so they never disagree.
 
 export interface TrailPlace {
   id: string;
@@ -16,7 +16,7 @@ export interface TrailPlace {
 /** `closed` = not stamped but counts as done (the rally rule); never shown as stamped. */
 export type TrailState = "stamped" | "closed" | "next" | "todo" | "info";
 
-/** Stamped or closed: the walker has gone past it and it counts toward completion. */
+/** Stamped or closed: gone past. */
 export const isDone = (state: TrailState) => state === "stamped" || state === "closed";
 
 export interface TrailStop extends TrailPlace {
@@ -46,11 +46,4 @@ export function trailStops(places: readonly TrailPlace[], held: ReadonlySet<stri
     }
     return { ...p, number, state: "todo" };
   });
-}
-
-/** The index of the stop the walker stands at: the next one, else the last one stamped, else the first (0 for none). */
-export function walkerAt(stops: readonly TrailStop[]): number {
-  const next = stops.findIndex((s) => s.state === "next");
-  if (next >= 0) return next;
-  return Math.max(0, stops.findLastIndex((s) => isDone(s.state)));
 }

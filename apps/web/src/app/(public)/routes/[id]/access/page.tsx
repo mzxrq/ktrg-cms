@@ -13,7 +13,11 @@ import { Notice } from "@/components/Notice";
 import { RichText } from "@/components/RichText";
 import { RouteActions } from "@/components/RouteActions";
 import { stopName } from "@/components/RouteJourney";
+import { buildStops, STUCK_MAP, TWO_COLUMNS } from "@/components/RouteView";
 import { StopList } from "@/components/StopList";
+import { WideOnly } from "@/components/WideOnly";
+import { ElevationProfile } from "@/components/ElevationProfile";
+import { TrailMapLoader } from "@/components/map/TrailMapLoader";
 import { initLingui } from "@/i18n/server";
 import { getRoute, pickText } from "@/lib/content";
 import { courseLegs } from "@/lib/course-legs";
@@ -81,50 +85,74 @@ export default async function RouteAccessPage({ params }: Props) {
   // A station passed on the way is where a tired walker can stop.
   const stations = rows.filter((r) => r.role === null && r.atM !== null && r.stop.type === "stamp" && r.stop.spot.kind === "station").flatMap((r) => stopName(r.stop, locale)?.text ?? []);
   const mapRoute = await courseMapRoute(route.id, i18n);
+  const spotHref = (id: string) => `/spots/${id}`;
+  const stops = buildStops(route, locale, spotHref, { stamped: i18n._(msg`スタンプ済み`), closed: i18n._(msg`閉鎖中`), start: i18n._(msg`スタート`), goal: i18n._(msg`ゴール`) });
 
   return (
     <div className="wide:@container">
-      <div className="flex max-w-prose flex-col gap-10 px-4 has-[[data-fixed-bar]]:pb-20 wide:has-[[data-fixed-bar]]:pb-0">
-        <header className="flex flex-col gap-3">
-          <BackLink href={`/routes/${route.id}`}>
-            <Localized value={pickText(locale, route.nameJa, route.nameEn)} tag={false} />
-          </BackLink>
-          <h1 className="font-serif text-3xl font-bold leading-tight text-accent">
-            <Trans>行き方</Trans> <span aria-hidden="true">→</span> <Localized value={pickText(locale, route.nameJa, route.nameEn)} />
-          </h1>
-          {mapRoute ? <RouteActions route={mapRoute} settings={settings} /> : null}
-        </header>
+      <div className={TWO_COLUMNS}>
+        <div className="flex min-w-0 max-w-prose flex-col gap-10 px-4 has-[[data-fixed-bar]]:pb-20 wide:has-[[data-fixed-bar]]:pb-0">
+          <header className="flex flex-col gap-3">
+            <BackLink href={`/routes/${route.id}`}>
+              <Localized value={pickText(locale, route.nameJa, route.nameEn)} tag={false} />
+            </BackLink>
+            <h1 className="font-serif text-3xl font-bold leading-tight text-accent">
+              <Trans>行き方</Trans> <span aria-hidden="true">→</span> <Localized value={pickText(locale, route.nameJa, route.nameEn)} />
+            </h1>
+            {mapRoute ? <RouteActions route={mapRoute} settings={settings} /> : null}
+          </header>
 
-        <Part word={<Trans>往路</Trans>} title={<Trans><Localized value={stopName(journey.start, locale)} />まで</Trans>}>
-          <p className="text-lg leading-8">
-            <Trans>現在地からの経路と、電車・バスの時刻をGoogleマップで確認できます。</Trans>
-          </p>
-          <TransitButton stop={journey.start} end="destination" main />
-          {outward.length > 0 ? <AccessList points={outward} locale={locale} /> : null}
-          {access ? (
-            <div className="whitespace-pre-line text-lg leading-8">
-              <RichText text={access.text} lang={access.lang} />
-            </div>
-          ) : null}
-        </Part>
-
-        <Part word={<Trans>徒歩</Trans>} title={<Totals km={route.distanceKm} minutes={route.expectedTimeMin} />}>
-          <StopList rows={rows} hrefFor={(id) => `/spots/${id}`} locale={locale} legs={legs} />
-        </Part>
-
-        <Part word={<Trans>復路</Trans>} title={<Trans><Localized value={stopName(goal, locale)} />から</Trans>}>
-          {stations.length > 0 ? (
+          <Part word={<Trans>往路</Trans>} title={<Trans><Localized value={stopName(journey.start, locale)} />まで</Trans>}>
             <p className="text-lg leading-8">
-              <Trans>途中で終了する場合は、{stations.join("・")}から電車を利用できます。</Trans>
+              <Trans>現在地からの経路と、電車・バスの時刻をGoogleマップで確認できます。</Trans>
             </p>
-          ) : null}
-          <TransitButton stop={goal} end="origin" />
-          {homeward.length > 0 ? <AccessList points={homeward} locale={locale} /> : null}
-        </Part>
+            <TransitButton stop={journey.start} end="destination" main />
+            {outward.length > 0 ? <AccessList points={outward} locale={locale} /> : null}
+            {access ? (
+              <div className="whitespace-pre-line text-lg leading-8">
+                <RichText text={access.text} lang={access.lang} />
+                {access.fallback ? (
+                  <p className="mt-2 text-base text-muted">
+                    <Trans>この文章は日本語のみです。</Trans>
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+          </Part>
 
-        <Notice>
-          <CheckOfficial />
-        </Notice>
+          <Part word={<Trans>徒歩</Trans>} title={<Totals km={route.distanceKm} minutes={route.expectedTimeMin} />}>
+            <StopList rows={rows} hrefFor={spotHref} locale={locale} legs={legs} />
+          </Part>
+
+          <Part word={<Trans>復路</Trans>} title={<Trans><Localized value={stopName(goal, locale)} />から</Trans>}>
+            {stations.length > 0 ? (
+              <p className="text-lg leading-8">
+                <Trans>途中で終了する場合は、{stations.join("・")}から電車を利用できます。</Trans>
+              </p>
+            ) : null}
+            <TransitButton stop={goal} end="origin" />
+            {homeward.length > 0 ? <AccessList points={homeward} locale={locale} /> : null}
+          </Part>
+
+          <Notice>
+            <CheckOfficial />
+          </Notice>
+        </div>
+        {/* On a desktop the course map stays beside the steps, as on the course page; a phone has it on the course page only. */}
+        {stops.length > 0 ? (
+          <WideOnly>
+            <div className={`hidden ${STUCK_MAP}`}>
+              <div className="min-h-0 flex-1">
+                <TrailMapLoader stops={stops} line={route.line} sideLines={route.sideLines?.map((s) => s.line)} places={[]} draft={route.spots.some((s) => s.position && !s.position.verified)} settings={settings} placesFirst={false} lineElevations={route.lineElevations} />
+              </div>
+              {route.sketch?.elevations ? (
+                <div className="shrink-0">
+                  <ElevationProfile elevations={route.sketch.elevations} distanceKm={route.distanceKm} routeLine={route.line} lineElevations={route.lineElevations} rides={route.lineRides} climbSaid={route.elevationGainM !== null} />
+                </div>
+              ) : null}
+            </div>
+          </WideOnly>
+        ) : null}
       </div>
     </div>
   );

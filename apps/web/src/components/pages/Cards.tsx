@@ -20,9 +20,9 @@ export function StepCard({ n, title, heading: Heading = "h2", children }: { n: n
 }
 
 /** A question that opens to its answer (a native <details>, so it works with the keyboard and without scripts). */
-export function FaqCard({ question, open = false, children }: { question: string; open?: boolean; children: ReactNode }) {
+export function FaqCard({ question, children }: { question: string; children: ReactNode }) {
   return (
-    <details className="group rounded-lg bg-surface" open={open}>
+    <details className="group rounded-lg bg-surface">
       <summary className="tap-target flex cursor-pointer list-none items-center justify-between gap-3 p-5 text-xl font-bold leading-snug [&::-webkit-details-marker]:hidden">
         <span>{question}</span>
         <span className="shrink-0 transition-transform group-open:rotate-90">

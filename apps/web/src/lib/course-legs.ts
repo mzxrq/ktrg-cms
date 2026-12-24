@@ -13,6 +13,9 @@ export interface CourseLeg {
   notes: RoutePoint[];
 }
 
+/** A leg's minutes as shown: to the nearest five, never less than five. */
+export const shownMinutes = (min: number) => Math.max(5, Math.round(min / 5) * 5);
+
 /** A walk shorter than this beside a ride is the pier itself. */
 const MIN_WALK_M = 50;
 

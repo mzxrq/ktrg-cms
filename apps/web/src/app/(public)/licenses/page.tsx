@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Trans } from "@lingui/react/macro";
-import { BackLink } from "@/components/BackLink";
 import { initLingui } from "@/i18n/server";
 import { helpContent } from "@/lib/help-content";
 
@@ -17,9 +15,6 @@ export default async function LicensesPage() {
   return (
     <div className="page-narrow flex flex-col gap-6 pt-2">
       <div className="flex flex-col gap-6 px-4">
-        <BackLink href="/">
-          <Trans>ホーム</Trans>
-        </BackLink>
         <h1 className="font-serif text-3xl font-bold text-accent">{help.licensesTitle}</h1>
         <p className="text-lg">{help.licensesIntro}</p>
       </div>

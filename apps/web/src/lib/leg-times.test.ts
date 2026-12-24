@@ -29,6 +29,12 @@ describe("timesFromPrevious", () => {
     expect(times.get("b")!.minutes).toBeLessThan(times.get("c")!.minutes);
   });
 
+  test("the climb counts although the places themselves carry no height", () => {
+    const hill = Array.from({ length: 21 }, (_, i): LngLatEle => [135, 34 + i / 1000, i * 30]);
+    const minutes = (line: LngLatEle[]) => timesFromPrevious([at("a", 34), at("b", 34.02)], line).get("b")!.minutes;
+    expect(minutes(hill)).toBeGreaterThan(minutes(flat.slice(0, 3)));
+  });
+
   test("a side trip is skipped, and places that do not follow the line get no times", () => {
     expect([...timesFromPrevious([at("a", 34), at("side", 34.015, { stopBy: true }), at("b", 34.03)], flat).keys()]).toEqual(["b"]);
     expect(timesFromPrevious([at("a", 34), at("far", 35.5)], flat).size).toBe(0);

@@ -50,7 +50,7 @@ export function HomeLayoutEditor({ initial, version: readVersion, locale, text, 
   const change = (id: string, patch: Partial<HomeSection>) => set(list.map((s) => (s.id === id ? ({ ...s, ...patch } as HomeSection) : s)));
 
   const builtinNames: Record<string, string> = {
-    journey: t`いちばん上`,
+    journey: t`歩き方と葛城修験とは`,
     walk: t`いちばん上`,
     notices: t`お知らせ`,
     courses: t`コースと地図`,

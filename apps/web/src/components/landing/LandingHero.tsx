@@ -1,89 +1,81 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
 import { Trans } from "@lingui/react/macro";
 import { HeroSlides, type HeroSlide } from "@/components/landing/HeroSlides";
 import type { BannerSlide } from "@/lib/banners";
-import { buttonStyle } from "@/components/button";
+import { ChevronIcon } from "@/components/icons";
 import { KatsuragiLogo } from "@/components/KatsuragiLogo";
 import { LocaleSelect } from "@/components/LocaleSwitcher";
 
-// The first screen of the landing page: the admin's banner photos run from edge to edge of the page, with the line over them,
-// and under them the buttons. With no banner yet, one photo of the trail (public/home, from the Japan Heritage council, reused
-// with their permission: decisions log 2026-11-02) stands in. The words sit on a dark fade so they read on any photo; the
-// buttons are below the photos, on the page colour, so their contrast does not depend on a picture.
-
-const primary = buttonStyle("primary", "lg", "inline-flex");
-const secondary = buttonStyle("secondary", "lg", "inline-flex");
+// The first screen of the home page: the admin's banner photos from edge to edge with the line over them. With no banner yet, one
+// photo of the trail (public/home, from the Japan Heritage council, reused with their permission: decisions log 2026-11-02) stands in.
 
 const FALLBACK: HeroSlide = { src: "/home/top_slider_img01.jpg", alt: "", unoptimized: false };
 
-/**
- * No greeting over the photos any more, signed in or not (2026-12-04, user): the line only. `children` take the
- * buttons' place on the patterned band below (their progress, instead of signing up). `bare` leaves the band out: the
- * home page's banner (signed in, and the first beat of the journey, Journey.tsx) (no links under it any more).
- * Since 2026-12-04 (user) that banner is short: a third of a phone screen, the language on the photo.
- */
+/** The large opening photo and the one button on it, on a first visit and for a returning visitor (HomeProgress.tsx). */
+export const HERO_HEIGHT = "h-[min(86svh,48rem)] min-h-96";
+export const heroButton = "tap-target inline-flex w-fit items-center justify-center gap-2 rounded-xl bg-on-night px-6 py-3 text-xl font-bold text-night hover:bg-on-night/85";
+
+/** Japanese set down the right side of that photo, apart from the button so it has the whole height. Its size follows the screen's height: nine characters always fit in one line. */
+export const DOWN_THE_PHOTO = "tall:absolute tall:right-6 tall:top-20 tall:text-[min(2.25rem,6.8svh)]! tall:tracking-[0.05em] tall:[writing-mode:vertical-rl] tall:@[42rem]:right-14 tall:@[42rem]:text-[min(3rem,6.8svh)]!";
+
 /** The logo in white: its colours are theme tokens, so they are set to white for this one. Not where the sidebar already shows it (2026-12-04, user). */
 const logo = (size: string) => <KatsuragiLogo className={`${size} w-auto shrink-0 wide:hidden [--color-brand:#fff] [--color-ink:#fff] [filter:drop-shadow(0_1px_4px_rgb(0_0_0/0.6))]`} />;
 
-export function LandingHero({ slides, locale, line, children, bare = false }: { slides: BannerSlide[]; locale: string; line: string; children?: ReactNode; bare?: boolean }) {
-  const photos: HeroSlide[] = slides.flatMap((s) => (s.src ? [{ src: s.src, alt: locale === "ja" ? s.altJa : s.altEn, credit: s.credit, unoptimized: true }] : []));
+/** The language at the top left of the photo (the photo's progress dots are top right), as one drop-down rather than two buttons so it keeps clear of the
+ * line (2026-11-17). On a tablet it lines up with the メニュー button (same top and height). */
+export const HeroLanguage = () => (
+  <div className="menu-locale absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11">
+    <LocaleSelect />
+  </div>
+);
+
+/** What both openings share: the line, large and in the reading face. */
+const Line = ({ line, className = "" }: { line: string; className?: string }) => (
+  <h1 id="hero-title" className={`whitespace-pre-line font-serif text-3xl font-bold leading-snug text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] ${className}`}>
+    <span className="sr-only">
+      <Trans>葛城修験</Trans>{" "}
+    </span>
+    {line}
+  </h1>
+);
+
+/**
+ * `bare`: the short banner (a third of a phone screen) that opens the pinned scene and a returning visitor's page when no place is next.
+ * Otherwise a first visit's opening (2026-12-23, user: the page was too plain to draw anyone in): the photo nearly fills the
+ * screen and is left bright, the line runs down it, and the only button goes straight to the courses.
+ */
+export function LandingHero({ slides, locale, line, bare = false }: { slides: BannerSlide[]; locale: string; line: string; bare?: boolean }) {
+  const own: HeroSlide[] = slides.flatMap((s) => (s.src ? [{ src: s.src, alt: locale === "ja" ? s.altJa : s.altEn, credit: s.credit, unoptimized: true }] : []));
+  const photos = own.length > 0 ? own : [FALLBACK];
   return (
     // data-cover: like a course page's photo, the picture runs behind the status bar of the installed app (globals.css).
     // data-hero-logo: the phone's top bar hides its own small logo over this one (globals.css).
-    <section data-cover data-hero-logo={bare ? "" : undefined} aria-labelledby="hero-title" className="overflow-hidden bg-surface">
-      {/* The line and the logo sit in the middle of the photos. A first-time visitor gets a taller picture with the line set
-          vertically (the reading register); a low screen keeps it across, still centred. */}
-      <div className={`relative overflow-hidden ${bare ? "h-80 @[42rem]:h-[27rem]" : "h-80 tall:h-[min(78svh,44rem)] @[34rem]:h-96 @[42rem]:h-[30rem]"}`}>
-        <HeroSlides slides={photos.length > 0 ? photos : [FALLBACK]}>
-          <div className="absolute inset-0 bg-black/40" />
-          <div className={`absolute inset-0 mx-auto flex max-w-6xl flex-col items-center justify-center gap-5 px-12 py-6 ${bare ? "pb-4 pt-16 @[42rem]:pt-6" : ""} text-center`}>
-            {/* The line: set vertically on a tall screen, across and centred on a low one. overflow-hidden above keeps it inside the
-                picture (a long English line ran down over the links, 2026-12-04). */}
-            {/* The logo first and bigger (2026-11-18: too small under the line): the column already starts below the language menu
-                and the photo dots, so a phone keeps them apart. The vertical line gives up the logo's height. */}
-            {logo(bare ? "h-14 @[42rem]:h-24" : "h-20 @[42rem]:h-24")}
-            {/* From @[34rem] (a tablet or a desktop) the picture is only 24-30rem tall, too low for the line set down at that size
-                (it broke into scraps on a tablet, 2026-11-19), so there it runs across. */}
-            <div className={`flex flex-col items-center gap-2 ${bare ? "" : "tall:block tall:max-h-[calc(100%-9.5rem)] tall:tracking-[0.04em] tall:[writing-mode:vertical-rl] @[34rem]:flex! @[34rem]:max-h-none! @[34rem]:tracking-normal! @[34rem]:[writing-mode:horizontal-tb]!"}`}>
-              <h1 id="hero-title" className="font-serif text-3xl font-bold leading-snug text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] @[34rem]:text-4xl @[42rem]:text-5xl">
-                <span className="sr-only">
-                  <Trans>葛城修験</Trans>{" "}
-                </span>
-                {line}
-              </h1>
-            </div>
-          </div>
-        </HeroSlides>
-        {/* The first screen has no language question any more: the language sits at the top left of the photo (the photo's progress
-            dots are top right), as one drop-down rather than two buttons so it keeps clear of the vertical line (2026-11-17). On a tablet
-            it lines up with the メニュー button (same top and height). */}
+    <section data-cover data-hero-logo="" aria-labelledby="hero-title" className={`relative overflow-hidden bg-surface ${bare ? "h-80 @[42rem]:h-[27rem]" : HERO_HEIGHT}`}>
+      <HeroSlides slides={photos}>
         {bare ? (
-          <div className="absolute left-3 top-[calc(0.75rem+var(--top-clear))] z-10 md:top-[calc(0.25rem+var(--top-clear))] md:[&_select]:min-h-11">
-            <LocaleSelect />
-          </div>
-        ) : null}
-      </div>
-      {bare ? null : <div className="pattern-shippo">
-      {children ? <div className="mx-auto max-w-6xl py-6 @[34rem]:px-6">{children}</div> : (
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 py-6 text-center @[34rem]:px-10 @[42rem]:flex-row @[42rem]:justify-between @[42rem]:text-left">
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link href="/register" className={primary}>
-            <Trans>新規登録</Trans>
-          </Link>
-          <Link href="/routes" className={secondary}>
-            <Trans>コースを探す</Trans>
-          </Link>
-        </div>
-        <p className="text-lg opacity-80">
-          <Trans>登録済みの方は</Trans>{" "}
-          <Link href="/login" className="tap-target inline-flex items-center font-bold underline underline-offset-4">
-            <Trans>ログイン</Trans>
-          </Link>
-        </p>
-      </div>
-      )}
-      </div>}
+          <>
+            <div className="absolute inset-0 bg-black/40" />
+            {/* The logo first and bigger (2026-11-18: too small under the line): the column starts below the language menu and the photo dots. */}
+            <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col items-center justify-center gap-5 px-12 pb-4 pt-16 text-center @[42rem]:pt-6">
+              {logo("h-14 @[42rem]:h-24")}
+              <Line line={line} className="@[34rem]:text-4xl @[42rem]:text-5xl" />
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Dark only where words stand. */}
+            <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/40" />
+            <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col gap-5 px-6 pb-14 pt-20 @[42rem]:px-12 @[42rem]:pb-16">
+              {logo("h-16 self-start @[42rem]:h-24")}
+              <Line line={line} className={`text-4xl! @[42rem]:text-5xl! ${DOWN_THE_PHOTO}`} />
+              <a href="#routes-title" className={`pointer-events-auto mt-auto ${heroButton}`}>
+                <Trans>歩けるコースを見る</Trans>
+                <ChevronIcon />
+              </a>
+            </div>
+          </>
+        )}
+      </HeroSlides>
+      <HeroLanguage />
     </section>
   );
 }

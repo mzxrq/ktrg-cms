@@ -13,15 +13,15 @@ export type Ground = "story-ground-paper" | "story-ground-surface" | "story-grou
  * fills one side of the chapter edge to edge on a wide desk (from 1280 px), fading into the ground toward the words, so the
  * screen is not half empty; the words keep the rest and never stand on it. Phones and tablets never see it.
  */
-export function Chapter({ ground, heading, id, children, wide, decoration, horizontal, roomy, aside, asideSide = "right", className = "" }: { ground: Ground; heading: ReactNode; id: string; children: ReactNode; wide?: ReactNode; decoration?: ReactNode; aside?: ReactNode; /** Which side the photo fills; the chapters alternate. */ asideSide?: "left" | "right"; horizontal?: boolean; roomy?: boolean; /** Extra classes for the section (the story gives room above a longer seam fade). */ className?: string }) {
+export function Chapter({ ground, heading, id, children, wide, decoration, horizontal, roomy, aside, asideSide = "right", across = false, className = "" }: { /** The headline runs across the top on a phone too, in less room: for a section that is read as a list. */ across?: boolean; ground: Ground; heading: ReactNode; id: string; children: ReactNode; wide?: ReactNode; decoration?: ReactNode; aside?: ReactNode; /** Which side the photo fills; the chapters alternate. */ asideSide?: "left" | "right"; horizontal?: boolean; roomy?: boolean; /** Extra classes for the section (the story gives room above a longer seam fade). */ className?: string }) {
   const words = (
-    <div data-reveal className={`min-w-0 ${roomy ? "desk:max-w-5xl" : "max-w-[40em]"} space-y-6 tall:@[42rem]:flex tall:@[42rem]:flex-1 tall:@[42rem]:flex-col tall:@[42rem]:gap-6 tall:@[42rem]:space-y-0`}>
+    <div data-reveal className={`min-w-0 ${across ? "space-y-6" : "space-y-6 tall:@[42rem]:flex tall:@[42rem]:flex-1 tall:@[42rem]:flex-col tall:@[42rem]:gap-6 tall:@[42rem]:space-y-0"} ${roomy ? "desk:max-w-5xl" : "max-w-[40em]"}`}>
       {children}
     </div>
   );
   const left = asideSide === "left";
   return (
-    <section data-ground aria-labelledby={id} className={`${ground} @container ${decoration || aside ? "relative isolate overflow-hidden" : ""} ${aside ? (left ? "desk:xl:pl-[42%] desk:xl:pr-20" : "desk:xl:pr-[42%] desk:xl:pl-20") : ""} flex flex-col gap-10 py-20 @[42rem]:py-28 ${className}`}>
+    <section data-ground aria-labelledby={id} className={`${ground} @container ${decoration || aside ? "relative isolate overflow-hidden" : ""} ${aside ? (left ? "desk:xl:pl-[42%] desk:xl:pr-20" : "desk:xl:pr-[42%] desk:xl:pl-20") : ""} flex flex-col gap-10 ${across ? "py-12 @[42rem]:py-20" : "py-20 @[42rem]:py-28"} ${className}`}>
       {decoration}
       {aside ? (
         // Faded with a mask, not a colour laid over it, so the ground's own pattern shows through (the course pill's fade, RoutePill).
@@ -29,10 +29,10 @@ export function Chapter({ ground, heading, id, children, wide, decoration, horiz
           {aside}
         </div>
       ) : null}
-      <div className={`mx-auto flow-root w-full max-w-5xl px-5 @[42rem]:px-10 tall:@[42rem]:flex tall:@[42rem]:flex-row-reverse tall:@[42rem]:items-start tall:@[42rem]:gap-16 ${horizontal ? "desk:@[42rem]:flex-col! desk:@[42rem]:items-stretch! desk:@[42rem]:gap-8!" : ""}`}>
+      <div className={`mx-auto flow-root w-full max-w-5xl px-5 @[42rem]:px-10 ${across ? "" : "tall:@[42rem]:flex tall:@[42rem]:flex-row-reverse tall:@[42rem]:items-start tall:@[42rem]:gap-16"} ${horizontal ? "desk:@[42rem]:flex-col! desk:@[42rem]:items-stretch! desk:@[42rem]:gap-8!" : ""}`}>
         <h2
           id={id}
-          className={`mb-8 font-serif text-3xl font-bold leading-snug tracking-normal text-inherit tall:float-right tall:mb-4 tall:ml-5 tall:max-h-[22rem] tall:[writing-mode:vertical-rl] @[42rem]:text-4xl tall:@[42rem]:float-none tall:@[42rem]:m-0 ${horizontal ? "desk:float-none! desk:m-0! desk:max-h-none! desk:[writing-mode:horizontal-tb]! desk:text-5xl!" : ""}`}
+          className={`mb-8 font-serif text-3xl font-bold leading-snug tracking-normal text-inherit @[42rem]:text-4xl ${across ? "" : "tall:float-right tall:mb-4 tall:ml-5 tall:max-h-[22rem] tall:[writing-mode:vertical-rl] tall:@[42rem]:float-none tall:@[42rem]:m-0"} ${horizontal && !across ? "desk:float-none! desk:m-0! desk:max-h-none! desk:[writing-mode:horizontal-tb]! desk:text-5xl!" : ""}`}
         >
           {heading}
         </h2>

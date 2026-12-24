@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useLingui } from "@lingui/react/macro";
 import { buttonStyle } from "@/components/button";
-import { ChevronIcon } from "@/components/icons";
-import { PlaceIcon } from "@/components/PlaceIcon";
+import { ChevronIcon, MapIcon } from "@/components/icons";
+import { Hours } from "./Hours";
+import { PlaceThumb } from "./PlaceThumb";
 import { useCategoryNames, useGroupNames, useStatusNames } from "@/components/map/PlacesPanel";
 import { placeGroups, type PlaceCategory, type PlaceGroup, type PlaceStatus } from "@/lib/places";
 
@@ -18,6 +19,7 @@ export interface DirectoryRow {
   /** The course numbers it serves. */
   routes: number[];
   hours: string | null;
+  photoUrl: string | null;
 }
 
 const tab = (on: boolean) =>
@@ -41,6 +43,7 @@ export function DirectoryView({
   group,
   route,
   routes,
+  mapHref,
 }: {
   rows: DirectoryRow[];
   counts: Partial<Record<PlaceGroup, number>>;
@@ -48,6 +51,8 @@ export function DirectoryView({
   route?: number;
   /** Every course for the filter: number and name in the visitor's language. */
   routes: { order: number; name: string }[];
+  /** マップ with the same kind and course chosen; offered where the map is not beside the list. */
+  mapHref: string;
 }) {
   const { t, i18n } = useLingui();
   const groupNames = useGroupNames();
@@ -95,18 +100,26 @@ export function DirectoryView({
         </form>
       ) : null}
 
-      <p className="px-4 text-lg text-muted wide:px-0" aria-live="polite">
-        {t`${rows.length}件`}
-      </p>
+      <div className="flex min-h-12 items-center justify-between gap-3 px-4 wide:px-0">
+        <p className="text-lg text-muted" aria-live="polite">
+          {t`${rows.length}件`}
+        </p>
+        {rows.length > 0 ? (
+          <Link href={mapHref} className={buttonStyle("secondary", "md", "inline-flex @4xl:hidden")}>
+            <MapIcon />
+            {t`地図で見る`}
+          </Link>
+        ) : null}
+      </div>
 
       {rows.length === 0 ? (
         <p className="mx-4 rounded-lg bg-surface p-5 text-lg wide:mx-0">{t`該当する店舗・施設はありません。`}</p>
       ) : (
         <ul className="list-in mx-4 flex flex-col gap-3 wide:mx-0">
           {rows.map((p) => (
-            <li key={p.id} className="rounded-lg bg-surface">
-              <Link href={`/places/${p.id}`} className="tap-target flex items-center gap-3 rounded-lg px-4 py-3 no-underline">
-                <PlaceIcon category={p.category} icon={p.icon} />
+            <li key={p.id} data-place={p.id} className="rounded-lg bg-surface">
+              <Link href={`/places/${p.id}`} className="tap-target flex items-center gap-4 rounded-lg p-3 no-underline hover:bg-line/20">
+                <PlaceThumb place={p} />
                 <span className="min-w-0 flex-1">
                   <span lang={p.nameLang} className="block text-lg font-bold leading-snug">
                     {p.name}
@@ -116,7 +129,7 @@ export function DirectoryView({
                     {p.routes.length > 0 ? <span>{t`コース${p.routes.join(i18n.locale === "ja" ? "、" : ", ")}`}</span> : null}
                     {p.status === "closed" || p.status === "seasonal" ? <span className="font-bold text-ink">{statusNames[p.status]}</span> : null}
                   </span>
-                  {p.hours ? <span className="block text-base">{p.hours}</span> : null}
+                  {p.hours ? <span className="block text-base"><Hours text={p.hours} /></span> : null}
                 </span>
                 <ChevronIcon />
               </Link>

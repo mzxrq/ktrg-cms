@@ -36,6 +36,7 @@ import { SampleNoticeButton } from "./SampleNotice";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { confirmDialog } from "@/components/ConfirmDialog";
 import { buttonStyle } from "@/components/button";
+import { goBack, markMoved } from "@/lib/back";
 import { useErrorMessages } from "./useErrorMessages";
 
 const barButton =
@@ -49,7 +50,7 @@ const parentOf = (pathname: string) =>
       : "/routes"
     : pathname.startsWith("/spots/")
       ? "/map"
-      : "/";
+      : (/^\/(places|rallies|blog)(?=\/.)/.exec(pathname)?.[0] ?? "/");
 
 /**
  * The top bar: a back button on the left (where a thumb expects it), the logo in the middle and the data-notice
@@ -86,19 +87,20 @@ export function SiteHeader({
   // Signing out did not reach the server (no signal): the session is still valid, which on a shared phone matters.
   const [leaveFailed, setLeaveFailed] = useState<string | null>(null);
   const errorMessages = useErrorMessages();
-  // Whether this visit has moved between pages yet: then "back" is the browser's own, else it goes to the page's parent.
-  const moved = useRef(false);
+  // "Back" is the page before (lib/back.ts), else the page's parent.
   const first = useRef(pathname);
   useEffect(() => {
-    if (pathname !== first.current) moved.current = true;
+    if (pathname !== first.current) markMoved();
   }, [pathname]);
-  const goBack = () =>
-    moved.current ? router.back() : router.push(parentOf(pathname));
+  const onBack = () => {
+    if (!goBack()) router.push(parentOf(pathname));
+  };
   const onMap = /^\/map\/?$/.test(pathname);
+  const onBook = /^\/rallies\/?$/.test(pathname);
   // The lists that carry their title up in the bar beside the logo (the page itself has no heading on a phone).
   const barTitle = /^\/routes\/?$/.test(pathname)
-    ? t`葛城修験の道のり`
-    : /^\/rallies\/?$/.test(pathname)
+    ? t`コース一覧`
+    : onBook
       ? t`スタンプラリー`
       : /^\/bookmarks\/?$/.test(pathname)
         ? t`ブックマーク`
@@ -237,7 +239,7 @@ export function SiteHeader({
           ) : (
             <button
               type="button"
-              onClick={goBack}
+              onClick={onBack}
               aria-label={t`戻る`}
               className={`${barButton} min-w-12 justify-center justify-self-start`}
             >
@@ -276,19 +278,21 @@ export function SiteHeader({
           {/* On a tablet this corner is the menu button's (TabBar), so it stays empty. */}
           {/* On the map: as big as the map's round buttons under it, so they stand in one column. */}
           <span className={`justify-self-end md:invisible ${onMap ? "[&_button]:size-12" : ""}`}>
-            {open ? <LocaleSelect /> : sample ? <SampleNoticeButton /> : null}
+            {open ? (
+              <LocaleSelect />
+            ) : onBook ? (
+              <Link href="/guide" aria-label={t`ガイド`} className="inline-flex size-12 items-center justify-center rounded-full bg-surface text-xl font-bold text-accent">
+                ?
+              </Link>
+            ) : sample ? (
+              <SampleNoticeButton />
+            ) : null}
           </span>
         </div>
-        {/* The rally page's バッジ and ? on a tablet: in the bar, just left of the メニュー button and at its height (user, 2026-11-19).
-            Drawn by the bar itself, so they never depend on where the page's content is laid out. */}
-        {/^\/rallies\/?$/.test(pathname) ? (
-          <div className="absolute right-[11rem] top-1 hidden items-center gap-2 md:flex wide:hidden">
-            <Link
-              href="/badges"
-              className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-lg font-bold text-accent"
-            >
-              {t`バッジ`}
-            </Link>
+        {/* The stamp book's ? on a tablet: in the bar, just left of the メニュー button and at its height (user, 2026-11-19).
+            Drawn by the bar itself, so it never depends on where the page's content is laid out. */}
+        {onBook ? (
+          <div className="absolute right-[11.75rem] top-1 hidden items-center gap-2 md:flex wide:hidden">
             <Link
               href="/guide"
               aria-label={t`ガイド`}

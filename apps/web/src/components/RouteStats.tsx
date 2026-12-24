@@ -12,7 +12,7 @@ import type { WalkStyle } from "@/lib/walk-style";
 
 type Stats = Pick<RouteSummary, "distanceKm" | "elevationGainM" | "expectedTimeMin" | "difficulty" | "physicalLevel" | "technicalLevel">;
 
-/** The size of the walk in one line, for the top of the course page: 14.6km・約5時間25分・登り315m. */
+/** The size of the walk in one line, for the home page: 14.6km・約5時間25分・登り315m. */
 export function WalkSize({ route }: { route: Pick<Stats, "distanceKm" | "elevationGainM" | "expectedTimeMin"> }) {
   const { t, i18n } = useLingui();
   const about = useAboutTime();
@@ -29,6 +29,31 @@ export function WalkSize({ route }: { route: Pick<Stats, "distanceKm" | "elevati
         </span>
       ))}
     </p>
+  ) : null;
+}
+
+/** The size of the walk as large figures side by side, at the top of the course page. */
+export function WalkFigures({ route }: { route: Pick<Stats, "distanceKm" | "elevationGainM" | "expectedTimeMin"> }) {
+  const { t, i18n } = useLingui();
+  const numbers = new Intl.NumberFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { maximumFractionDigits: 1 });
+  const km = route.distanceKm === null ? null : numbers.format(route.distanceKm);
+  const meters = route.elevationGainM === null ? null : numbers.format(route.elevationGainM);
+  const { hours, minutes } = walkTime(route.expectedTimeMin ?? 0);
+  const time = route.expectedTimeMin === null ? null : hours > 0 && minutes > 0 ? t`${hours}時間${minutes}分` : hours > 0 ? t`${hours}時間` : t`${minutes}分`;
+  const figures = [
+    { label: t`距離`, value: km && t`${km}km` },
+    { label: t`時間`, value: time },
+    { label: t`登り`, value: meters && t`${meters}m` },
+  ].filter((f) => f.value);
+  return figures.length > 0 ? (
+    <dl className="my-4 flex flex-wrap gap-x-3 gap-y-2 @[28rem]:gap-x-5">
+      {figures.map(({ label, value }) => (
+        <div key={label} className="border-l-2 border-line pl-2.5 first:border-l-0 first:pl-0">
+          <dt className="text-base leading-tight text-muted">{label}</dt>
+          <dd className="whitespace-nowrap text-2xl font-bold leading-snug tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
   ) : null;
 }
 
@@ -104,7 +129,7 @@ export function RouteStats({ route, compact = false, icons = false, inline = fal
     // Distance and time: two columns of picture and number, so the pictures stand in one line. The two star meters are wider,
     // so they share a row of their own that wraps rather than run into each other (2026-11-16, user: the stars hid an icon).
     return (
-      <p className="grid grid-cols-[minmax(6.75rem,max-content)_max-content] justify-start gap-x-5 gap-y-1 text-base font-bold tabular-nums">
+      <p className="grid grid-cols-[minmax(6.75rem,max-content)_minmax(0,max-content)] justify-start gap-x-5 gap-y-1 text-base font-bold tabular-nums">
         {parts.map(cell)}
         {levels.length > 0 ? <span className="col-span-2 flex flex-wrap gap-x-5 gap-y-1">{levels.map(cell)}</span> : null}
       </p>

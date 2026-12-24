@@ -47,6 +47,9 @@ export interface Coord {
   lng: number;
 }
 
+/** Opening hours are typed by hand, a set of days on each line or parted by " | ". */
+export const hoursLines = (text: string): string[] => text.split(/\n| \| /).map((l) => l.trim()).filter(Boolean);
+
 /** A place as the map and its list use it: the text is already in the visitor's language. */
 export interface MapPlace {
   id: string;
@@ -106,6 +109,15 @@ export function groupCounts(places: readonly { category: PlaceCategory }[]): Par
     counts[g] = (counts[g] ?? 0) + 1;
   }
   return counts;
+}
+
+/** What a map on one stop's or place's own page starts on: the stop with the ones before and after it, a place with the stop nearest to it. */
+export function around(id: string, stops: readonly { id: string; position: Coord }[], places: readonly { id: string; position: Coord }[]): Coord[] {
+  const at = stops.findIndex((s) => s.id === id);
+  if (at >= 0) return stops.slice(Math.max(0, at - 1), at + 2).map((s) => s.position);
+  const place = places.find((p) => p.id === id);
+  if (!place) return stops.map((s) => s.position);
+  return [place.position, ...sortByDistance(stops, place.position).slice(0, 1).map((s) => s.position)];
 }
 
 /**

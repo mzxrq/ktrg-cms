@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { RoutePoint, SpotListItem } from "./content";
-import { journeyOf, roleLabel, stopRoles, trailStops, walkRows, type Journey, type TrailStop } from "./route-stops";
+import { journeyOf, neighboursOf, roleLabel, stopRoles, trailStops, walkRows, type Journey, type TrailStop } from "./route-stops";
 
 const spot = (id: string, over: Partial<SpotListItem> = {}): SpotListItem => ({
   id, nameJa: id, nameEn: null, status: "open", stamped: null, position: { lat: 34.3, lng: 135.1, verified: true }, ...over,
@@ -136,4 +136,20 @@ describe("walkRows", () => {
     const trail = trailStops({ spots: [spot("st", { position: at(34.3) }), spot("off", { position: { lat: 34.31, lng: 135.2, verified: true } })], points: [] });
     expect(walkRows(trail, journeyOf(trail, "one_way"), out).map((r) => r.legKm)).toEqual([null, null]);
   });
+});
+
+test("neighboursOf: the stops either side, side trips passed over, and minutes only between stamp places that follow each other", () => {
+  const took = (minutes: number) => ({ fromPrev: { km: 1, minutes } });
+  const trail = trailStops({
+    spots: [spot("a", { sortOrder: 1 }), spot("b", { sortOrder: 2, ...took(20) }), spot("side", { sortOrder: 3, stopBy: true }), spot("c", { sortOrder: 4, ...took(30) }), spot("d", { sortOrder: 6, ...took(40) })],
+    points: [point("wc", { sortOrder: 5 })],
+  });
+  const seen = (id: string) => {
+    const n = neighboursOf(trail, id);
+    return [n.before && ids([n.before])[0], n.minutesBefore, n.after && ids([n.after])[0], n.minutesAfter];
+  };
+  expect(seen("a")).toEqual([null, null, "b", 20]);
+  expect(seen("b")).toEqual(["a", 20, "c", null]);
+  expect(seen("d")).toEqual(["wc", null, null, null]);
+  expect(seen("gone")).toEqual([null, null, null, null]);
 });

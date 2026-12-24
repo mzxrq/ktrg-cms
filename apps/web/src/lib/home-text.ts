@@ -7,6 +7,8 @@ import type { PageText } from "./page-text";
 
 export const HOME_SLOTS = [
   "heroLine",
+  "leadHeading",
+  "leadText",
   "rallyHeading",
   "rallyLead",
   "rallyText",

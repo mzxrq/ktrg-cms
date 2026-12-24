@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { completedCount, connectorStates, nodeState, progressShare } from "./ribbon";
+import { completedCount, nodeState, progressShare } from "./ribbon";
 import { downsample, elevationArea, fitPoints, linePath, normalizePoints } from "./sketch";
 import { resolveViewer, viewerFromMe } from "./viewer";
 
@@ -33,12 +33,7 @@ describe("progressShare", () => {
   });
 });
 
-describe("connectors and counts", () => {
-  test("a connector is done only after a completed stop", () => {
-    expect(connectorStates(["complete", "inProgress", "notStarted"])).toEqual(["open", "done", "open"]);
-    expect(connectorStates(["neutral", "neutral"])).toEqual(["open", "open"]);
-  });
-
+describe("counts", () => {
   test("completed count is null when signed out", () => {
     expect(completedCount(["complete", "inProgress", "complete"], true)).toBe(2);
     expect(completedCount(["neutral", "neutral"], false)).toBeNull();
@@ -112,7 +107,8 @@ describe("viewerFromMe", () => {
     expect(viewerFromMe(200, { ok: true, me: { displayName: "Hana", origin: "nara" } }).origin).toBe("nara");
     expect(viewerFromMe(200, { ok: true, me: { displayName: "Hana", origin: "mars" } }).origin).toBeNull();
     const about = viewerFromMe(200, { ok: true, me: { publicId: "00048271", deletionDueAt: "2026-10-18T05:30:00.000Z", displayName: "Hana", ageRange: "60s", gender: "unspecified" } });
-    expect(about).toMatchObject({ publicId: "00048271", deletionDueAt: "2026-10-18T05:30:00.000Z", ageRange: "60s", gender: "unspecified" });
+    // "unspecified" is no longer a choice, so an earlier one reads as not answered.
+    expect(about).toMatchObject({ publicId: "00048271", deletionDueAt: "2026-10-18T05:30:00.000Z", ageRange: "60s", gender: null });
     expect(viewerFromMe(200, { ok: true, me: { displayName: "Hana", ageRange: "teens", gender: "robot" } })).toMatchObject({ ageRange: null, gender: null });
     // The account's saved choices come with it.
     const saved = { size: "large", placesOnMap: false, setupDone: true, furigana: false, contrast: false, calm: false, fade: false, updatedAt: 1760000000000 } as const;

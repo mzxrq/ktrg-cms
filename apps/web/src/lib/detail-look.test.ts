@@ -3,10 +3,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 // 2026-11-12 (user): the course page and the rally page in the new look, matching the stop page: Mincho titles in the
-// readable red, group titles with the brand bar, capsule panels. The rally page takes the course page's cover.
+// readable red, group titles with the brand bar, capsule panels.
 const src = join(import.meta.dir, "..");
 const read = (...p: string[]) => readFileSync(join(src, ...p), "utf8").replace(/\r\n/g, "\n");
-const GROUP_TITLE = "border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent";
 const rally = () => read("app", "(public)", "rallies", "[id]", "page.tsx");
 const routePage = () => read("app", "(public)", "routes", "[id]", "page.tsx");
 const view = () => read("components", "RouteView.tsx");
@@ -40,19 +39,19 @@ test("course page panels have small corners", () => {
   expect(routePage()).toMatch(/rounded-lg bg-surface p-4 no-underline/);
 });
 
-test("the rally page takes the course cover, Mincho title and group titles", () => {
+// 2026-12-24 (user): the rally page is a part of the stamp book, not a second course page.
+test("the rally page is the stamp book's: its headings and paper, no cover and no distance or time", () => {
   const r = rally();
-  expect(r).toMatch(/<CoverPhoto photo=\{photo\} flat \/>/);
-  expect(r).toMatch(/<h1 className="font-serif text-3xl font-bold leading-snug text-accent wide:text-4xl">/);
-  expect(r).not.toMatch(/SectionBanner|rounded-3xl|className="frame/);
-  const h2s = [...r.matchAll(/<h2 className="([^"]*)"/g)].map((m) => m[1]);
-  expect(h2s.length).toBe(2);
-  for (const c of h2s) expect(c).toBe(GROUP_TITLE);
-  expect(r).toMatch(/pattern-shippo order-4 mx-4 flex flex-col items-center gap-3 rounded-lg bg-surface p-6/);
+  expect(r).toContain('<h1 className="font-serif text-3xl font-bold leading-snug text-accent">');
+  for (const h2 of r.matchAll(/<h2 className=(\S+)>/g)) expect(h2[1]).toBe("{bookHeading}");
+  expect(r).toContain("${bookPaper} flex flex-col items-center");
+  expect(r).not.toMatch(/CoverPhoto|distanceKm|expectedTimeMin|RallyTrail/);
 });
 
-test("stamping and status pieces stay on the rally page", () => {
+test("stamping stays on the rally page, and every seal opens its place in the book", () => {
   const r = rally();
-  expect(r).toContain("<RallyNearbyStamp places={detail.places} held={held} locale={i18n.locale} rallyName={name} quiet={stamped === 0} />");
-  expect(r).toContain("<StampGrid total={rally.total} stamped={stampedNumbers(rally)} showNext={rally.stamped !== null} />");
+  expect(r).toContain("<RallyNearbyStamp places={detail.places} held={held} locale={i18n.locale} rallyName={name} />");
+  expect(r).toContain("<RallyBook pages={pages}>");
+  expect(read("components", "StampGrid.tsx")).toContain("data-stop={s.id}");
+  expect(read("components", "StampBook.tsx")).toContain("data-stop={p.id}");
 });

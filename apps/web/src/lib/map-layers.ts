@@ -1,5 +1,5 @@
 import type { MapScreenRoute, MapScreenStop } from "./map-screen";
-import { groupOf, type PlaceGroup } from "./places";
+import { groupOf, placeGroups, type PlaceGroup } from "./places";
 
 // What the map tab can show, as buttons along its top: the courses, the sutra mounds, and the groups of places
 // (toilets, shops ...). Pure functions, so they are tested without a map.
@@ -11,6 +11,12 @@ export const pillGroups = ["rest", "shops", "vending", "transport"] as const sat
 
 /** At first the map looks as it always did: the courses, and the places along a course once it is zoomed in. */
 export const defaultLayers: ReadonlySet<MapLayer> = new Set<MapLayer>(["courses", ...pillGroups, "other"]);
+
+/** The kinds of place an address may ask for (/map?group=, from the list of places); null when it asks for none. */
+export const askedGroup = (value: string | undefined): PlaceGroup | "all" | null => (value === "all" ? "all" : (placeGroups.find((g) => g === value) ?? null));
+
+/** What is on at first: only the kind of place that was asked for, beside the courses, or everything. */
+export const firstLayers = (asked: PlaceGroup | "all" | null): ReadonlySet<MapLayer> => (asked && asked !== "all" ? new Set<MapLayer>(["courses", asked]) : defaultLayers);
 
 /** Every sutra mound that has a position visitors may see, with the course it is on. */
 export function moundStops(routes: readonly MapScreenRoute[]): { route: MapScreenRoute; stop: MapScreenStop }[] {

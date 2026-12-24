@@ -9,9 +9,9 @@ const src = join(import.meta.dir, "..");
 const read = (...p: string[]) => readFileSync(join(src, ...p), "utf8").replace(/\r\n/g, "\n");
 
 test("home capsules draw the course name with its typed reading", () => {
-  const landing = read("components", "landing", "CourseLine.tsx");
+  const landing = read("components", "landing", "CourseCards.tsx");
   expect(landing).toMatch(/import \{ NameRuby \} from "@\/components\/Ruby";/);
-  expect(landing).toMatch(/name=\{<NameRuby title=\{pickText\(locale, route\.nameJa, route\.nameEn\)\} reading=\{route\.nameKana\} \/>\}/);
+  expect(landing).toMatch(/<NameRuby title=\{pickText\(locale, route\.nameJa, route\.nameEn\)\} reading=\{route\.nameKana\} \/>/);
 });
 
 test("the map list carries the reading from the page to its rows", () => {

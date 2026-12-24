@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { TickIcon, WarningIcon } from "@/components/icons";
+import { Hours } from "@/components/places/Hours";
 import { Pager } from "@/components/Pager";
 import { PlaceGroupPicture, PlaceIcon } from "@/components/PlaceIcon";
 import { RichText } from "@/components/RichText";
@@ -191,10 +193,13 @@ function PlaceRow({ term, children }: { term: string; children: React.ReactNode 
 export function PlaceCard({
   place,
   meters,
+  href,
   onClose,
 }: {
   place: MapPlace;
   meters: number | null;
+  /** Its own page, where the map is not on it already. */
+  href?: string;
   onClose: () => void;
 }) {
   const { t, i18n } = useLingui();
@@ -241,7 +246,7 @@ export function PlaceCard({
               </a>
             </PlaceRow>
           ) : null}
-          {place.hours ? <PlaceRow term={t`時間`}>{place.hours}</PlaceRow> : null}
+          {place.hours ? <PlaceRow term={t`時間`}><Hours text={place.hours} /></PlaceRow> : null}
           {place.closedDays ? <PlaceRow term={t`休み`}>{place.closedDays}</PlaceRow> : null}
         </dl>
       ) : null}
@@ -249,6 +254,11 @@ export function PlaceCard({
         <div className="whitespace-pre-line text-lg leading-8">
           <RichText text={place.description} />
         </div>
+      ) : null}
+      {href ? (
+        <Link href={href} className={buttonStyle("primary", "md", "flex")}>
+          {t`詳しく見る`}
+        </Link>
       ) : null}
       {place.lastVerified ? (
         <p className="text-base text-muted">{t`確認日：${checkedOn}`}</p>

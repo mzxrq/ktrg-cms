@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: Props) {
         .slice(0, NEARBY_MAX)
         .map(({ p, meters }) => {
           const name = pickText(locale, p.nameJa, p.nameEn);
-          return { id: p.id, name: name?.text ?? p.nameJa, nameLang: name?.lang ?? "ja", category: p.category, icon: p.icon ?? null, meters };
+          return { id: p.id, name: name?.text ?? p.nameJa, nameLang: name?.lang ?? "ja", category: p.category, icon: p.icon ?? null, photoUrl: p.photoUrl ?? null, meters };
         })
     : [];
   const hours = place ? pickText(locale, place.hoursJa ?? "", place.hoursEn) : null;

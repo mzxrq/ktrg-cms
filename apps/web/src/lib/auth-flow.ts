@@ -13,6 +13,8 @@ export type AgeRange = (typeof ageRanges)[number] | "70plus";
 /** The gender answers; "unspecified" ("I'd rather not say") is an answer, so the visitor can stay anonymous. Keys match `user_gender`. */
 export const genders = ["female", "male", "other", "unspecified"] as const;
 export type Gender = (typeof genders)[number];
+/** What can be chosen (2026-12-23, user: no 答えたくない; leaving it blank says the same). Earlier "unspecified" answers stay in the database and the reports. */
+export const genderChoices = genders.filter((g) => g !== "unspecified");
 
 /** How they found the rally, asked after registering; the keys match the API's `user_found_via`. */
 export const foundVias = ["qr_or_sign", "tourism_site", "sns", "search", "friend", "other"] as const;
