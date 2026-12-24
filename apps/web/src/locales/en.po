@@ -239,8 +239,10 @@ msgstr "{0} hidden."
 msgid "{0}個のスタンプをアカウントに引き継ぎました。"
 msgstr "Transferred {0} stamps to your account."
 
+#. placeholder {0}: "120m"
 #. placeholder {0}: meters(turn.inM)
 #: src/components/navigation/NavigationHud.tsx:386
+#: src/components/pages/GuideView.tsx:55
 msgid "{0}先"
 msgstr "In {0}"
 
@@ -1142,6 +1144,7 @@ msgstr "Additional access notes"
 msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 msgstr "Visits (the site's own counts and Google Analytics), registered users and stamps, month by month. Use \"Print / save as PDF\" to save it as a PDF."
 
+#: src/components/pages/GuideView.tsx:48
 #: src/components/RouteView.tsx:212
 msgid "アクセス（電車・バス）"
 msgstr "Getting there (train and bus)"
@@ -1311,6 +1314,7 @@ msgid "オフ（標準）の場合は通常のスクロール表示になりま�
 msgstr "When off (default), the page scrolls normally."
 
 #: src/components/OfflinePack.tsx:88
+#: src/components/pages/GuideView.tsx:49
 msgid "オフライン"
 msgstr "Offline"
 
@@ -1539,9 +1543,11 @@ msgstr "Course: {name}"
 msgid "コース（管理）"
 msgstr "Courses (admin)"
 
+#. placeholder {0}: course.order
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
 #: src/components/landing/CourseCards.tsx:36
+#: src/components/pages/GuideView.tsx:41
 #: src/components/places/DirectoryView.tsx:129
 #: src/components/RouteView.tsx:195
 msgid "コース{0}"
@@ -2687,7 +2693,7 @@ msgstr "Get the stamp at {from}"
 #: src/app/(public)/rallies/page.tsx:65
 #: src/app/(public)/sitemap/page.tsx:116
 #: src/app/(public)/sitemap/page.tsx:117
-#: src/components/pages/PageViews.tsx:33
+#: src/components/pages/GuideView.tsx:104
 #: src/components/SiteHeader.tsx:104
 msgid "スタンプラリー"
 msgstr "Stamp Rally"
@@ -2732,6 +2738,7 @@ msgstr "Restore stamps"
 msgid "スタンプを押してから48時間以上経過しているため、受け付けられませんでした。"
 msgstr "This stamp couldn't be accepted because more than 48 hours have passed since it was collected."
 
+#: src/components/pages/GuideView.tsx:62
 #: src/components/StampHere.tsx:232
 #: src/components/StampHere.tsx:247
 msgid "スタンプを押す"
@@ -3224,6 +3231,7 @@ msgid "ナビ中は画面が消えません。上の太陽ボタンで切り替�
 msgstr "Your screen stays on during navigation. Toggle this with the sun button at the top. Because this uses more battery, keep an eye on your charge on longer courses."
 
 #: src/components/navigation/NavigationHud.tsx:161
+#: src/components/pages/GuideView.tsx:59
 msgid "ナビ開始"
 msgstr "Navigate"
 
@@ -3697,7 +3705,7 @@ msgstr "Base map"
 #: src/app/(public)/sitemap/page.tsx:87
 #: src/app/(public)/story/page.tsx:43
 #: src/components/admin/PageTextEditor.tsx:63
-#: src/components/pages/PageViews.tsx:182
+#: src/components/pages/PageViews.tsx:148
 #: src/components/site-tabs.tsx:13
 #: src/components/SiteHeader.tsx:254
 #: src/components/TabBar.tsx:153
@@ -3965,6 +3973,10 @@ msgstr "Comfortable"
 #: src/components/SiteHeader.tsx:475
 msgid "よくあるご質問"
 msgstr "FAQ"
+
+#: src/components/pages/GuideView.tsx:189
+msgid "よくあるご質問をすべて見る"
+msgstr "See all questions"
 
 #: src/app/(public)/sitemap/page.tsx:131
 msgid "よくある質問と回答をまとめています。"
@@ -5229,7 +5241,7 @@ msgstr "Latest stamp"
 msgid "最終利用：{0}"
 msgstr "Last used: {0}"
 
-#: src/components/pages/PageViews.tsx:149
+#: src/components/pages/PageViews.tsx:115
 msgid "最終更新"
 msgstr "Last updated"
 
@@ -6123,6 +6135,11 @@ msgstr "views"
 msgid "回答は任意です。"
 msgstr "Optional—feel free to skip."
 
+#: src/components/pages/GuideView.tsx:94
+#: src/components/pages/GuideView.tsx:167
+msgid "困ったときは"
+msgstr "If something goes wrong"
+
 #: src/app/(admin)/admin/visits/page.tsx:116
 msgid "国"
 msgstr "Country"
@@ -6689,6 +6706,7 @@ msgid "左後ろ"
 msgstr "Back left"
 
 #: src/components/navigation/NavigationHud.tsx:256
+#: src/components/pages/GuideView.tsx:56
 msgid "左折"
 msgstr "Left"
 
@@ -7183,6 +7201,7 @@ msgstr "A Japanese name is required to create a new entry"
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:150
 #: src/components/navigation/NavFarCard.tsx:118
+#: src/components/pages/GuideView.tsx:30
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
 #: src/components/SiteHeader.tsx:414
@@ -8320,6 +8339,10 @@ msgstr "Save goals"
 #: src/app/(admin)/admin/page.tsx:128
 msgid "目標を設定・変更"
 msgstr "Set or edit goals"
+
+#: src/components/pages/GuideView.tsx:113
+msgid "目次"
+msgstr "On this page"
 
 #: src/components/navigation/NavTargetPicker.tsx:45
 msgid "目的地を変更"

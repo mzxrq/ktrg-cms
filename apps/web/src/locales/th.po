@@ -245,8 +245,10 @@ msgstr ""
 msgid "{0}個のスタンプをアカウントに引き継ぎました。"
 msgstr "โอนย้ายแสตมป์ {0} ดวงเข้าสู่บัญชีของคุณแล้ว"
 
+#. placeholder {0}: "120m"
 #. placeholder {0}: meters(turn.inM)
 #: src/components/navigation/NavigationHud.tsx:386
+#: src/components/pages/GuideView.tsx:55
 msgid "{0}先"
 msgstr ""
 
@@ -1148,6 +1150,7 @@ msgstr ""
 msgid "アクセス（サイト独自の集計とGoogle アナリティクス）と、登録ユーザー・スタンプの数を月ごとにまとめます。「印刷・PDFで保存」で、PDFとして保存できます。"
 msgstr ""
 
+#: src/components/pages/GuideView.tsx:48
 #: src/components/RouteView.tsx:212
 msgid "アクセス（電車・バス）"
 msgstr ""
@@ -1317,6 +1320,7 @@ msgid "オフ（標準）の場合は通常のスクロール表示になりま�
 msgstr ""
 
 #: src/components/OfflinePack.tsx:88
+#: src/components/pages/GuideView.tsx:49
 msgid "オフライン"
 msgstr "ออฟไลน์"
 
@@ -1545,9 +1549,11 @@ msgstr ""
 msgid "コース（管理）"
 msgstr ""
 
+#. placeholder {0}: course.order
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
 #. placeholder {0}: route.order
 #: src/components/landing/CourseCards.tsx:36
+#: src/components/pages/GuideView.tsx:41
 #: src/components/places/DirectoryView.tsx:129
 #: src/components/RouteView.tsx:195
 msgid "コース{0}"
@@ -2693,7 +2699,7 @@ msgstr "รับแสตมป์ได้ที่ {from}"
 #: src/app/(public)/rallies/page.tsx:65
 #: src/app/(public)/sitemap/page.tsx:116
 #: src/app/(public)/sitemap/page.tsx:117
-#: src/components/pages/PageViews.tsx:33
+#: src/components/pages/GuideView.tsx:104
 #: src/components/SiteHeader.tsx:104
 msgid "スタンプラリー"
 msgstr "แรลลี่สะสมแสตมป์"
@@ -2738,6 +2744,7 @@ msgstr "กู้คืนแสตมป์"
 msgid "スタンプを押してから48時間以上経過しているため、受け付けられませんでした。"
 msgstr "ไม่สามารถบันทึกแสตมป์นี้ได้เนื่องจากผ่านไปเกิน 48 ชั่วโมงนับจากเวลาที่เก็บแสตมป์"
 
+#: src/components/pages/GuideView.tsx:62
 #: src/components/StampHere.tsx:232
 #: src/components/StampHere.tsx:247
 msgid "スタンプを押す"
@@ -3230,6 +3237,7 @@ msgid "ナビ中は画面が消えません。上の太陽ボタンで切り替�
 msgstr "หน้าจอจะเปิดค้างไว้ระหว่างนำทาง สามารถสลับเปิด/ปิดได้ที่ปุ่มรูปดวงอาทิตย์ด้านบน เนื่องจากใช้แบตเตอรี่มากขึ้น กรุณาระวังระดับแบตเตอรี่เมื่อเดินเส้นทางไกล"
 
 #: src/components/navigation/NavigationHud.tsx:161
+#: src/components/pages/GuideView.tsx:59
 msgid "ナビ開始"
 msgstr "นำทาง"
 
@@ -3703,7 +3711,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:87
 #: src/app/(public)/story/page.tsx:43
 #: src/components/admin/PageTextEditor.tsx:63
-#: src/components/pages/PageViews.tsx:182
+#: src/components/pages/PageViews.tsx:148
 #: src/components/site-tabs.tsx:13
 #: src/components/SiteHeader.tsx:254
 #: src/components/TabBar.tsx:153
@@ -3971,6 +3979,10 @@ msgstr ""
 #: src/components/SiteHeader.tsx:475
 msgid "よくあるご質問"
 msgstr ""
+
+#: src/components/pages/GuideView.tsx:189
+msgid "よくあるご質問をすべて見る"
+msgstr "ดูคำถามทั้งหมด"
 
 #: src/app/(public)/sitemap/page.tsx:131
 msgid "よくある質問と回答をまとめています。"
@@ -5235,7 +5247,7 @@ msgstr "ตราประทับล่าสุด"
 msgid "最終利用：{0}"
 msgstr "ใช้งานล่าสุด: {0}"
 
-#: src/components/pages/PageViews.tsx:149
+#: src/components/pages/PageViews.tsx:115
 msgid "最終更新"
 msgstr "อัปเดตล่าสุด"
 
@@ -6129,6 +6141,11 @@ msgstr ""
 msgid "回答は任意です。"
 msgstr "ไม่จำเป็นต้องระบุก็ได้"
 
+#: src/components/pages/GuideView.tsx:94
+#: src/components/pages/GuideView.tsx:167
+msgid "困ったときは"
+msgstr "เมื่อพบปัญหา"
+
 #: src/app/(admin)/admin/visits/page.tsx:116
 msgid "国"
 msgstr ""
@@ -6695,6 +6712,7 @@ msgid "左後ろ"
 msgstr "เยื้องหลังซ้าย"
 
 #: src/components/navigation/NavigationHud.tsx:256
+#: src/components/pages/GuideView.tsx:56
 msgid "左折"
 msgstr "เลี้ยวซ้าย"
 
@@ -7189,6 +7207,7 @@ msgstr ""
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:150
 #: src/components/navigation/NavFarCard.tsx:118
+#: src/components/pages/GuideView.tsx:30
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
 #: src/components/SiteHeader.tsx:414
@@ -8326,6 +8345,10 @@ msgstr ""
 #: src/app/(admin)/admin/page.tsx:128
 msgid "目標を設定・変更"
 msgstr ""
+
+#: src/components/pages/GuideView.tsx:113
+msgid "目次"
+msgstr "สารบัญ"
 
 #: src/components/navigation/NavTargetPicker.tsx:45
 msgid "目的地を変更"

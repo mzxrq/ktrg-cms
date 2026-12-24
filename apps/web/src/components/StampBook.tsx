@@ -23,7 +23,7 @@ const NOT_EARNED = "/stamps/stamp-not-earned.svg";
 
 /** The mounds' own seal (public/stamps). */
 // eslint-disable-next-line @next/next/no-img-element -- fixed artwork from /public
-const MoundSeal = ({ held, className }: { held: boolean; className: string }) => <img src={held ? EARNED : NOT_EARNED} alt="" className={`${held ? "-rotate-3" : ""} ${className}`} />;
+export const MoundSeal = ({ held, className }: { held: boolean; className: string }) => <img src={held ? EARNED : NOT_EARNED} alt="" className={`${held ? "-rotate-3" : ""} ${className}`} />;
 
 /** A sheet of the book: paper with the sheets under it showing at its foot. */
 const paper = "rounded-lg border border-line bg-paper shadow-[0_2px_0_var(--color-surface),0_4px_0_-1px_var(--color-line),0_10px_24px_rgb(0_0_0/0.12)]";
@@ -347,4 +347,4 @@ export function RecentStamps({ stamps, locale }: { stamps: readonly { place: Spo
   );
 }
 
-export { heading as bookHeading, paper as bookPaper };
+export { down as bookDown, heading as bookHeading, paper as bookPaper };

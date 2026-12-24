@@ -57,7 +57,7 @@ const SIGNS = {
 type Sign = TurnKind | null | "stamp";
 
 /** The sign of an instruction, in the colour of its words: a line on the paper, with no box behind it. */
-function TurnSign({ sign, size }: { sign: Sign; size: string }) {
+export function TurnSign({ sign, size }: { sign: Sign; size: string }) {
   const shape = sign === null ? "ahead" : sign === "stamp" ? "stamp" : sign === "u-turn" ? "back" : sign.startsWith("slight") ? "slight" : sign.startsWith("sharp") ? "sharp" : "turn";
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={`${size} shrink-0`} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
