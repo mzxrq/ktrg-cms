@@ -4,6 +4,7 @@ import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { CheckOfficial } from "@/components/CheckOfficial";
 import { EmptyState } from "@/components/EmptyState";
+import { StoryMotion } from "@/components/landing/StoryMotion";
 import { Localized } from "@/components/Localized";
 import { Notice } from "@/components/Notice";
 import { SignInPrompt } from "@/components/SignInPrompt";
@@ -70,7 +71,7 @@ export default async function StampBookPage({ searchParams }: { searchParams: Pr
         </div>
       </div>
 
-      <div className="@container px-4">
+      <StoryMotion className="@container px-4">
         <div className="flex flex-col gap-10 @4xl:grid @4xl:grid-cols-[23rem_minmax(0,1fr)] @4xl:grid-rows-[auto_1fr] @4xl:gap-x-14">
           <div className="mx-auto flex w-full max-w-md flex-col gap-7 @4xl:max-w-none">
             {latest ? (
@@ -130,7 +131,7 @@ export default async function StampBookPage({ searchParams }: { searchParams: Pr
             </div>
           ) : null}
         </div>
-      </div>
+      </StoryMotion>
 
       <Notice>
         <CheckOfficial />

@@ -45,7 +45,7 @@ export function BookPage({ spot, at, mound, courseJa, order, locale }: { spot: S
           <span className={`${down} text-lg text-muted`}>{mound ? `葛城二十八宿　第${kanjiNumber(mound.number)}番` : courseJa}</span>
           <span className={`${down} max-h-full font-serif font-bold leading-tight text-ink ${title.length <= 8 ? "text-4xl" : title.length <= 11 ? "text-3xl" : "text-2xl"}`}>{title}</span>
         </span>
-        <span aria-hidden="true" className="flex min-w-0 max-w-[13rem] flex-1 items-center px-1">
+        <span data-stamp="" aria-hidden="true" className="flex min-w-0 max-w-[13rem] flex-1 items-center px-1">
           {spot.stampImageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- an admin-chosen picture from the photo host, shown as it is
             <img src={spot.stampImageUrl} alt="" className="aspect-square w-full object-contain" />
@@ -164,7 +164,7 @@ export function MoundPages({ mounds, name, href }: { mounds: readonly Mound[]; n
         {mounds.map(({ number, chapter, state, id }) => {
           const seal = (
             <>
-              <span aria-hidden="true" className="grid size-[4.75rem] place-items-center">
+              <span data-stamp={state === "held" ? "" : undefined} aria-hidden="true" className="grid size-[4.75rem] place-items-center">
                 {state === "soon" ? <span className={`${blank} size-[3.75rem]`} /> : <MoundSeal held={state === "held"} className="size-full" />}
               </span>
               <span className={`text-center text-base leading-snug text-balance ${id ? "font-bold" : "text-muted"}`}>

@@ -3,12 +3,15 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { STORY_COURSES, STORY_PHOTOS, STORY_SECTIONS } from "./story-text";
 
-// 2026-12-24 (user approved the drawing): /story shows its words at once, in chapters with the team's photos.
+// 2026-12-24 (user): /story is told in chapters with the team's photos, and moves as it is read.
 const page = readFileSync(join(import.meta.dir, "..", "app", "(public)", "story", "page.tsx"), "utf8");
 
-test("the story keeps its own grounds and drawings, and hides no words until they are scrolled to", () => {
+test("the story keeps its own grounds and drawings, and moves through StoryMotion, which gives everything back when it cannot run", () => {
   for (const kept of ["story-ground-sea", "<KuzuVine", "<Waves", "outro-mountains"]) expect(page).toContain(kept);
-  expect(page).not.toMatch(/<StoryMotion|<ScrollProgress|data-reveal|data-ground/);
+  expect(page).toMatch(/<StoryMotion/);
+  // The words are their own ground: started from the chapter's top, they would be over before a phone reached them.
+  expect(page).toMatch(/<div data-ground /);
+  expect(page).not.toMatch(/<section[^>]*data-ground/);
   expect(page).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgb\(/);
 });
 
@@ -30,4 +33,18 @@ test("every word still comes from lib/story-text.ts and the credit line stays", 
   expect(page).toContain("STORY_SECTIONS");
   expect(page).toContain("STORY_SOURCE_URL");
   expect(page).toMatch(/<h1\b/);
+});
+
+test("everything StoryMotion brings in is hidden beforehand by the same marks, and shown without a script and on paper", () => {
+  const read = (...p: string[]) => readFileSync(join(import.meta.dir, "..", ...p), "utf8");
+  const motion = read("components", "landing", "StoryMotion.tsx");
+  const css = read("app", "globals.css");
+  const noscript = /<noscript>[\s\S]*<\/noscript>/.exec(motion)![0];
+  const print = css.slice(css.indexOf("The landing and /story reveal"));
+  for (const mark of ["[data-open]", "[data-stamp]", "[data-draw]"]) {
+    expect(motion).toContain(`"${mark}": {`);
+    expect(/\.story-pending :is\(([^{]*)\{/.exec(css)![1]).toContain(mark);
+    expect(noscript).toContain(mark);
+    expect(print.slice(0, 600)).toContain(mark);
+  }
 });

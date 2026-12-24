@@ -50,7 +50,7 @@ export function ElevationProfile({
     <figure className="flex flex-col gap-3 rounded-lg bg-surface p-4">
       <ElevationHeading highest={highest} lowest={lowest} />
       <div role="img" aria-label={t`標高グラフ（${lowest}m～${highest}m）`}>
-        <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-32 w-full">
+        <svg data-draw="" aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-32 w-full">
           <line x1={PAD} x2={W - PAD} y1={PAD} y2={PAD} className="stroke-line" strokeWidth="1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
           <line x1={PAD} x2={W - PAD} y1={H - PAD} y2={H - PAD} className="stroke-line" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           <path d={area} className="fill-moss/25" />

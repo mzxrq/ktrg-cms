@@ -4,6 +4,7 @@ import { buttonStyle } from "@/components/button";
 import { CheckOfficial } from "@/components/CheckOfficial";
 import { Trans } from "@lingui/react/macro";
 import { ElevationProfile } from "@/components/ElevationProfile";
+import { StoryMotion } from "@/components/landing/StoryMotion";
 import { EmptyState } from "@/components/EmptyState";
 import { ExpandableText } from "@/components/ExpandableText";
 import { Fold } from "@/components/Fold";
@@ -356,7 +357,9 @@ export function RouteView({ route, locale, places, settings, placesFirst, labels
             {/* The elevation profile sits right under the map: on a phone in the page's order, from @4xl under the sticky map. */}
             {route.sketch?.elevations ? (
               <section className="order-8 px-4 @4xl:order-none @4xl:shrink-0 @4xl:px-0">
-                <ElevationProfile elevations={route.sketch.elevations} distanceKm={route.distanceKm} routeLine={route.line} lineElevations={route.lineElevations} rides={route.lineRides} climbSaid={route.elevationGainM !== null} />
+                <StoryMotion>
+                  <ElevationProfile elevations={route.sketch.elevations} distanceKm={route.distanceKm} routeLine={route.line} lineElevations={route.lineElevations} rides={route.lineRides} climbSaid={route.elevationGainM !== null} />
+                </StoryMotion>
               </section>
             ) : null}
           </div>

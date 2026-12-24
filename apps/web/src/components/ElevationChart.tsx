@@ -99,7 +99,7 @@ export function ElevationChart({ line, elevations, rides = [], climbSaid = false
         style={{ touchAction: "pan-y" }}
         className="relative h-32 w-full cursor-crosshair rounded-lg outline-offset-4"
       >
-        <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+        <svg data-draw="" aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
           <defs>
             <linearGradient id={`g${gid}`} gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">
               {stops.map((s, i) => (

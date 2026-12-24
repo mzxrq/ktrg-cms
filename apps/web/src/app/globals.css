@@ -1331,7 +1331,7 @@ body.map-expanded :is([data-tabbar], [data-menu-fab], [data-scroll-top], [data-i
 @media print {
   /* The landing and /story reveal their words as they scroll in (StoryMotion, JourneyFlow): on paper nothing scrolls, so
      every part prints as it ends up on screen. !important: the motion sets these inline. */
-  :is([data-reveal] > *, [data-ground] h2, [data-beat], [data-seal]) {
+  :is([data-reveal] > *, [data-ground] h2, [data-beat], [data-seal], [data-stamp], [data-draw], [data-open]) {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
@@ -1346,7 +1346,7 @@ body.map-expanded :is([data-tabbar], [data-menu-fab], [data-scroll-top], [data-i
     min-height: 0 !important;
     position: static !important;
   }
-  svg:has([data-ridge]), [data-grow] {
+  svg:has([data-ridge]), [data-grow], [data-open], [data-draw] {
     clip-path: none !important;
   }
   .trail-map .maplibregl-canvas {
@@ -1757,7 +1757,7 @@ body.map-nav-mode .map-layer-pills {
    words wait out of sight so they never show and then jump. StoryMotion removes .story-pending as it takes over, or at
    once when it will not animate; <noscript> and a failed load give them back too. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-calm]) .story-pending :is([data-reveal] > *, [data-ground] h2):not([data-journey] *) {
+  html:not([data-calm]) .story-pending :is([data-reveal] > *, [data-ground] h2, [data-open], [data-stamp], [data-draw], [data-grow]):not([data-journey] *) {
     opacity: 0;
   }
 }
