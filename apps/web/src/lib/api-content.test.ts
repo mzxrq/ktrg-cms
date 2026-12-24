@@ -49,11 +49,12 @@ describe("area from the line's box", () => {
 });
 
 describe("sketch", () => {
-  test("north stays up, the box is 0..1 and elevations ride along only when every point has one", () => {
+  test("north stays up, the box is 0..1 and elevations ride along when two points have one, a ferry's gap filled", () => {
     const s = sketchFromPoints([[135, 34, 10], [135, 34.01, 50]])!;
     expect(s.points[0]![1]).toBeGreaterThan(s.points[1]![1]); // the northern point has the smaller y
     expect(s.elevations).toEqual([10, 50]);
     expect(sketchFromPoints([[135, 34, 10], [135, 34.01]])!.elevations).toBeUndefined();
+    expect(sketchFromPoints([[135, 34, 10], [135, 34.01], [135, 34.02, 30]])!.elevations).toEqual([10, 20, 30]);
     expect(sketchFromPoints([[135, 34]])).toBeNull();
   });
   test("at most 40 points", () => {

@@ -1,4 +1,5 @@
 import type { RouteArea } from "./map-screen";
+import { fillGaps } from "./elevation-profile";
 import { downsample, normalizePoints, type Sketch } from "./sketch";
 
 // Pure helpers that turn a route's line into what the screens draw: the rectangle on the overview map and the
@@ -74,7 +75,8 @@ export function areaFromBounds(b: { west: number; south: number; east: number; n
   return { lat, lng, widthM, heightM, verified: true };
 }
 
-/** A line as a 0..1 silhouette (north up); elevations ride along when the line has them. */
+/** A line as a 0..1 silhouette (north up); elevations ride along when two or more points have one. A stretch without (a ferry
+ * over the sea) is filled from its two ends, as the chart itself does: one gap must not take the whole profile away. */
 export function sketchFromPoints(points: readonly Point[], max = 40): Sketch | null {
   if (points.length < 2) return null;
   const kept = downsample(points, max);
@@ -82,6 +84,6 @@ export function sketchFromPoints(points: readonly Point[], max = 40): Sketch | n
   const k = Math.cos((midLat * Math.PI) / 180);
   const sketch: Sketch = { points: normalizePoints(kept.map((p) => [p[0] * k, -p[1]] as [number, number])) };
   const eles = kept.map((p) => p[2]);
-  if (eles.every((e): e is number => typeof e === "number")) sketch.elevations = eles;
+  if (eles.filter((e) => typeof e === "number").length >= 2) sketch.elevations = fillGaps(eles)!;
   return sketch;
 }

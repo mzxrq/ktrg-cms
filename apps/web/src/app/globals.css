@@ -737,7 +737,7 @@ html[data-size="xlarge"] {
   background-color: var(--color-on-night);
 }
 
-/* The language sits under the desktop sidebar's tabs, so the menu and the home page leave it out, except while the sidebar is folded. */
+/* The language sits under the desktop sidebar's tabs, so the menu and the home page's foot leave it out (its banner keeps one), except while the sidebar is folded. */
 @variant wide {
   body:has([data-rail="full"]) .menu-locale {
     display: none;
