@@ -334,7 +334,7 @@ msgstr "Your account and all records will be deleted on {due} (JST). You can can
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 msgstr "Your account and all records will be deleted on {due} (JST). If you wish to appeal, please submit your reason below for an administrator to review."
 
-#: src/components/auth/EmailCodeStep.tsx:56
+#: src/components/auth/EmailCodeStep.tsx:59
 msgid "{email} に6桁の認証コードを送信しました。"
 msgstr "We sent a 6-digit verification code to {email}."
 
@@ -442,11 +442,11 @@ msgstr "{name} opening time (period {0})"
 msgid "{name}（{where}）"
 msgstr "{name} ({where})"
 
-#: src/components/auth/SsoButtons.tsx:147
+#: src/components/auth/SsoButtons.tsx:152
 msgid "{name}でログイン"
 msgstr "Log in with {name}"
 
-#: src/components/auth/SsoButtons.tsx:147
+#: src/components/auth/SsoButtons.tsx:152
 msgid "{name}で登録"
 msgstr "Sign up with {name}"
 
@@ -736,6 +736,10 @@ msgstr "Row {0} of the “経由地” sheet"
 msgid "「経由地で構成」に変更します。選択した経由地のスタンプをすべて獲得すると達成になります。現在のコース設定は解除されるため、含める経由地を選択してください。"
 msgstr "Switch to \"Build from waypoints\" (completed when all selected waypoints are stamped). Current courses will be cleared—select the waypoints to include."
 
+#: src/components/settings/WelcomeFlow.tsx:138
+msgid "「表示設定」でいつでも変更できます。"
+msgstr "You can change this any time in \"Display settings\"."
+
 #: src/components/admin/BlockEditor.tsx:621
 msgid "「追加」か、空の行で「/」を押すと、入れられるものの一覧が出ます。"
 msgstr "Press Add, or type / on an empty line, to see what you can insert."
@@ -870,6 +874,15 @@ msgstr "50s"
 msgid "60代"
 msgstr "60s"
 
+#: src/components/auth/LoginFlow.tsx:141
+#: src/components/auth/RegisterFlow.tsx:141
+msgid "6桁の認証コードをメールでお送りします。"
+msgstr "We will email you a 6-digit code."
+
+#: src/components/auth/EmailCodeStep.tsx:78
+msgid "6桁の認証コードを入力してください。"
+msgstr "Enter the 6-digit code."
+
 #: src/components/auth/AboutYou.tsx:22
 msgid "70代"
 msgstr "70s"
@@ -895,7 +908,6 @@ msgid "80代"
 msgstr "80s"
 
 #: src/components/settings/PasswordMethod.tsx:86
-#: src/components/settings/WelcomeFlow.tsx:124
 msgid "8文字以上で入力してください（記号は不要です）。"
 msgstr "Use at least 8 characters (symbols are optional)."
 
@@ -1061,7 +1073,7 @@ msgstr "Yahoo! Maps"
 msgid "YouTube またはアップロード動画の https:// で始まるURLを入力してください。"
 msgstr "Enter a valid https:// URL for a YouTube or uploaded video."
 
-#: src/components/settings/PrefsForm.tsx:114
+#: src/components/settings/PrefsForm.tsx:52
 msgid "あ"
 msgstr "A"
 
@@ -1228,12 +1240,7 @@ msgstr "{left} more to earn the badge"
 msgid "あとで"
 msgstr "Later"
 
-#: src/components/settings/WelcomeFlow.tsx:170
-msgid "あとで答える"
-msgstr "Answer later"
-
 #: src/components/admin/NewCourseSetup.tsx:90
-#: src/components/settings/PrefsForm.tsx:175
 msgid "あとで設定する"
 msgstr "Set up later"
 
@@ -1243,7 +1250,7 @@ msgstr "Set up later"
 msgid "アドバイス"
 msgstr "Advice"
 
-#: src/components/settings/PrefsForm.tsx:133
+#: src/components/settings/PrefsForm.tsx:132
 msgid "アニメーション"
 msgstr "Animation"
 
@@ -1275,6 +1282,10 @@ msgstr "Edit the text of built-in pages here. Leave a page blank to show the def
 #: src/components/admin/RouteTable.tsx:105
 msgid "あるとよい {0}"
 msgstr "Nice to have: {0}"
+
+#: src/components/settings/WelcomeFlow.tsx:98
+msgid "アンケートのお願い"
+msgstr "A few questions"
 
 #: src/components/admin/HomeLayoutEditor.tsx:54
 #: src/components/admin/HomeTextFields.tsx:16
@@ -1336,6 +1347,7 @@ msgstr "Save offline"
 msgid "オフライン保存 ({percent}%)"
 msgstr "Save for offline use ({percent}%)"
 
+#: src/components/auth/authUi.tsx:108
 #: src/components/ProfileSettings.tsx:152
 msgid "お住まい"
 msgstr "Where from"
@@ -1344,10 +1356,9 @@ msgstr "Where from"
 msgid "お住まいは未設定です"
 msgstr "Region not set"
 
-#: src/components/auth/RegisterFlow.tsx:73
+#: src/components/auth/authUi.tsx:149
 #: src/components/ProfileSettings.tsx:151
 #: src/components/ProfileSettings.tsx:270
-#: src/components/settings/WelcomeFlow.tsx:154
 msgid "お名前"
 msgstr "Your name"
 
@@ -1355,13 +1366,13 @@ msgstr "Your name"
 msgid "お名前などの登録内容を確認・変更できます。"
 msgstr "View and update your display name and profile details."
 
-#: src/components/auth/RegisterFlow.tsx:182
-msgid "お名前などを入力後、認証コードをメールでお送りします。"
-msgstr "After entering your name and optional details, we'll email you a verification code."
-
 #: src/components/ProfileCard.tsx:42
 msgid "お名前は未設定です"
 msgstr "No name set"
+
+#: src/components/auth/authUi.tsx:162
+msgid "お名前を入力してください。"
+msgstr "Enter your name."
 
 #: src/components/pages/FaqView.tsx:58
 msgid "お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。"
@@ -1495,7 +1506,7 @@ msgstr "Cancel"
 msgid "キャンプ場"
 msgstr "Campsite"
 
-#: src/components/settings/PrefsForm.tsx:130
+#: src/components/settings/PrefsForm.tsx:129
 msgid "くっきり表示"
 msgstr "Bold display"
 
@@ -1603,7 +1614,7 @@ msgstr "Courses and map"
 msgid "コースに戻る"
 msgstr "Back to Courses"
 
-#: src/app/(public)/grading/page.tsx:57
+#: src/app/(public)/grading/page.tsx:66
 msgid "コースの「体力の目安」と「道の険しさ」は、歩く前に難易度を把握するための目安で、どちらも星の数で表します。星が少ないほど歩きやすいコースです。あくまで簡易的な目安であり、公式の基準ではありません。天候や体調によって負担の感じ方は変わります。"
 msgstr "Each course's Estimated Effort and Trail Difficulty are rated with stars to help you gauge how challenging a trail is before setting out. Fewer stars indicate an easier walk. These ratings are general guidelines rather than official standards, and how demanding a course feels can vary with the weather and your physical condition."
 
@@ -1741,7 +1752,7 @@ msgstr "Select a course to display its trail and stamp spots."
 msgid "コースを選択"
 msgstr "Select a course"
 
-#: src/app/(public)/grading/page.tsx:51
+#: src/app/(public)/grading/page.tsx:60
 #: src/app/(public)/routes/[id]/page.tsx:50
 #: src/app/(public)/routes/[id]/page.tsx:97
 #: src/app/(public)/routes/page.tsx:54
@@ -1810,7 +1821,7 @@ msgstr "Off course · Direct"
 msgid "コース外・迂回ルート"
 msgstr "Off course · Detour"
 
-#: src/app/(public)/grading/page.tsx:73
+#: src/app/(public)/grading/page.tsx:48
 msgid "コース定数 ＝ 1.8 × 時間（h） ＋ 0.3 × 距離（km） ＋ 10 × 登り（km） ＋ 0.6 × 下り（km）"
 msgstr "Score = 1.8 × hours + 0.3 × distance (km) + 10 × climb (km) + 0.6 × descent (km)"
 
@@ -2232,7 +2243,7 @@ msgstr "No stamps recorded during this period."
 msgid "この期間の記録はありません。"
 msgstr "No records for this period."
 
-#: src/app/(public)/grading/page.tsx:143
+#: src/app/(public)/grading/page.tsx:52
 msgid "この目安は、長野県の「信州 山のグレーディング」を参考にしています。"
 msgstr "These guidelines are based on Nagano Prefecture's Shinshu Mountain Grading system."
 
@@ -2282,7 +2293,7 @@ msgstr "Which stamps would you like to keep: this device's or your account's?"
 msgid "この端末に {0} 個、アカウントに {1} 個のスタンプがあります。"
 msgstr "This device has {0} stamps and the account has {1}."
 
-#: src/components/settings/PrefsForm.tsx:60
+#: src/components/settings/PrefsForm.tsx:90
 msgid "この端末に保存しました。"
 msgstr "Saved on this device."
 
@@ -2333,10 +2344,6 @@ msgstr "Waypoint unpublished."
 #: src/app/(public)/blog/[id]/page.tsx:209
 msgid "この記事を共有する"
 msgstr "Share this post"
-
-#: src/components/settings/PrefsForm.tsx:167
-msgid "この設定で始める"
-msgstr "Start with these settings"
 
 #: src/components/admin/HomeLayoutEditor.tsx:83
 #: src/components/admin/HomeSectionsForm.tsx:26
@@ -2436,11 +2443,16 @@ msgstr "Certificate of completion"
 msgid "コンプリート証を保存・共有"
 msgstr "Save or share your certificate"
 
+#: src/components/auth/RegisterFlow.tsx:114
+msgid "コンプリート証を発行できます"
+msgstr "Get completion certificates"
+
 #: src/components/PrivacyNote.tsx:13
 msgid "ご入力いただいた情報は、利用状況の把握のみに使用し、個人を特定できない形で集計します。詳しくは<0>プライバシーポリシー</0>をご覧ください。（回答は任意です）"
 msgstr "The information you provide is used only to understand app usage and is aggregated anonymously. See our <0>Privacy Policy</0> for details. (Answers are optional)"
 
 #: src/components/ProfileSettings.tsx:155
+#: src/components/settings/WelcomeFlow.tsx:104
 msgid "ご利用のきっかけ"
 msgstr "How you found us"
 
@@ -2538,10 +2550,6 @@ msgstr "Sheet height (use up and down arrow keys to adjust)"
 #: src/components/SiteHeader.tsx:476
 msgid "システム状況"
 msgstr "System Status"
-
-#: src/components/settings/WelcomeFlow.tsx:113
-msgid "スキップ"
-msgstr "Skip"
 
 #: src/components/navigation/NavigationHud.tsx:386
 msgid "すぐ"
@@ -2817,7 +2825,7 @@ msgstr "Stamps collected"
 msgid "スタンプ獲得数は、登録ユーザーがラリーの場所でスタンプを押した数です（取り消したものは除きます）。1か所のスタンプは、その場所を含むすべてのラリーで数えます。"
 msgstr "Stamps are the stamps registered users collected at the rally's places (revoked stamps excluded). A place's stamp counts in every rally that includes the place."
 
-#: src/components/settings/PrefsForm.tsx:140
+#: src/components/settings/PrefsForm.tsx:139
 msgid "スタンプ獲得時に効果音を鳴らします（この端末のみ有効）。"
 msgstr "Play a sound when collecting a stamp (saved on this device only)."
 
@@ -3155,7 +3163,7 @@ msgstr "Toilet"
 msgid "トイレ・休憩"
 msgstr "Toilets and rest"
 
-#: src/components/auth/authUi.tsx:75
+#: src/components/auth/authUi.tsx:183
 msgid "どちらからお越しですか？"
 msgstr "Where are you visiting from?"
 
@@ -3247,9 +3255,9 @@ msgstr "Your screen stays on during navigation. Toggle this with the sun button 
 msgid "ナビ開始"
 msgstr "Navigate"
 
-#: src/components/auth/RegisterFlow.tsx:82
-msgid "ニックネームでもかまいません。"
-msgstr "A nickname is fine."
+#: src/components/auth/authUi.tsx:162
+msgid "ニックネームでもかまいません。コメントを投稿すると公開されます。"
+msgstr "A nickname is fine. It is shown publicly if you post a comment."
 
 #: src/components/admin/AdminItemForm.tsx:147
 msgid "はい"
@@ -3259,7 +3267,7 @@ msgstr "Yes"
 msgid "はじめての方"
 msgstr "First visit"
 
-#: src/components/auth/LoginFlow.tsx:153
+#: src/components/auth/LoginFlow.tsx:170
 msgid "はじめての方は"
 msgstr "First time here?"
 
@@ -3280,18 +3288,6 @@ msgstr "Passkey {number}"
 #: src/components/auth/ReauthDialog.tsx:73
 msgid "パスキー（顔・指紋・画面ロック）で確認"
 msgstr "Verify with passkey (face, fingerprint, or screen lock)"
-
-#: src/components/auth/LoginFlow.tsx:149
-msgid "パスキー（顔・指紋）でログイン"
-msgstr "Log in with a passkey (face or fingerprint)"
-
-#: src/components/auth/RegisterFlow.tsx:189
-msgid "パスキー（顔・指紋）で登録"
-msgstr "Sign up with a passkey (face or fingerprint)"
-
-#: src/components/auth/RegisterFlow.tsx:149
-msgid "パスキー（顔・指紋）で登録する"
-msgstr "Sign up with passkey"
 
 #: src/components/useErrorMessages.ts:29
 msgid "パスキーが設定されていません。メールの認証コードで確認してください。"
@@ -3325,19 +3321,15 @@ msgstr "About {minutes} min by bus"
 msgid "バスで約{n}分"
 msgstr "About {n} min by bus"
 
-#: src/components/auth/LoginFlow.tsx:125
+#: src/components/auth/LoginFlow.tsx:44
+#: src/components/auth/LoginFlow.tsx:144
 #: src/components/settings/PasswordMethod.tsx:68
-#: src/components/settings/WelcomeFlow.tsx:124
 msgid "パスワード"
 msgstr "Password"
 
-#: src/components/auth/LoginFlow.tsx:144
+#: src/components/auth/LoginFlow.tsx:166
 msgid "パスワードでログイン"
 msgstr "Log in with a password"
-
-#: src/components/settings/WelcomeFlow.tsx:131
-msgid "パスワードなしで続ける"
-msgstr "Continue without a password"
 
 #: src/components/auth/PasswordUndo.tsx:43
 msgid "パスワードの変更に心当たりがない場合は、下のボタンを押してください。パスワードを削除し、すべての端末からログアウトします。"
@@ -3365,9 +3357,12 @@ msgid "パスワードを保存し、確認メールを送信しました。"
 msgstr "Password saved. We've sent you a confirmation email."
 
 #: src/components/settings/PasswordMethod.tsx:88
-#: src/components/settings/WelcomeFlow.tsx:128
 msgid "パスワードを保存する"
 msgstr "Save password"
+
+#: src/components/auth/LoginFlow.tsx:147
+msgid "パスワードを入力してください。"
+msgstr "Enter your password."
 
 #: src/components/settings/PasswordMethod.tsx:102
 msgid "パスワードを削除"
@@ -3396,10 +3391,6 @@ msgstr "Change password"
 #: src/components/auth/PasswordInput.tsx:45
 msgid "パスワードを表示する"
 msgstr "Show password"
-
-#: src/components/settings/WelcomeFlow.tsx:122
-msgid "パスワードを設定しますか？"
-msgstr "Set a password?"
 
 #: src/components/settings/PasswordMethod.tsx:70
 msgid "パスワードを設定するには、忘れた際の再設定用として先にメールアドレスを登録してください。"
@@ -3531,6 +3522,7 @@ msgstr "Footer"
 #: src/app/(public)/sitemap/page.tsx:134
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
+#: src/components/settings/WelcomeFlow.tsx:116
 #: src/components/SiteFooter.tsx:32
 #: src/components/SiteHeader.tsx:478
 msgid "プライバシーポリシー"
@@ -3556,7 +3548,7 @@ msgstr "Visits by browser"
 msgid "ふりがな（読み）"
 msgstr "Reading (furigana)"
 
-#: src/components/settings/PrefsForm.tsx:129
+#: src/components/settings/PrefsForm.tsx:128
 msgid "ふりがな表示"
 msgstr "Furigana"
 
@@ -3710,9 +3702,9 @@ msgid "ベースの地図"
 msgstr "Base map"
 
 #: src/app/(admin)/admin/pages/page.tsx:22
-#: src/app/(public)/login/page.tsx:30
+#: src/app/(public)/login/page.tsx:31
 #: src/app/(public)/notices/page.tsx:23
-#: src/app/(public)/register/page.tsx:28
+#: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:86
 #: src/app/(public)/sitemap/page.tsx:87
 #: src/app/(public)/story/page.tsx:43
@@ -3789,7 +3781,7 @@ msgstr "No stamps yet."
 msgid "まだスタンプはありません。"
 msgstr "No stamps yet."
 
-#: src/components/auth/authUi.tsx:26
+#: src/components/auth/authUi.tsx:31
 msgid "または"
 msgstr "or"
 
@@ -3819,8 +3811,11 @@ msgstr "Open Map"
 msgid "マップ画面・コース詳細・トップページに表示される地図のスタイル設定です。変更するとすぐに利用者の画面へ反映されます。"
 msgstr "Controls map appearance on the Map page, course pages, and home page. Changes take effect immediately for all visitors."
 
-#: src/components/auth/LoginFlow.tsx:112
-#: src/components/auth/RegisterFlow.tsx:170
+#: src/components/auth/LoginFlow.tsx:44
+msgid "メール"
+msgstr "email"
+
+#: src/components/auth/authUi.tsx:123
 #: src/components/settings/LoginMethods.tsx:29
 #: src/components/settings/LoginMethods.tsx:66
 msgid "メールアドレス"
@@ -3834,7 +3829,11 @@ msgstr "No email address is registered for this account. Please verify with your
 msgid "メールアドレスまたはパスワードが正しくありません。パスワード未設定の場合は、メールの認証コードでログインしてください。"
 msgstr "Incorrect email address or password. If you haven't set a password, please log in with an email verification code."
 
-#: src/components/auth/EmailCodeStep.tsx:85
+#: src/components/auth/authUi.tsx:137
+msgid "メールアドレスを入力してください。"
+msgstr "Enter your email address."
+
+#: src/components/auth/EmailCodeStep.tsx:97
 msgid "メールアドレスを変更する"
 msgstr "Change email address"
 
@@ -3846,15 +3845,15 @@ msgstr "Add an email address so you can still log in with a verification code if
 msgid "メールアドレスを追加する"
 msgstr "Add an email address"
 
+#: src/components/auth/EmailCodeStep.tsx:86
+msgid "メールが届かないときは"
+msgstr "No email?"
+
 #: src/components/auth/ReauthDialog.tsx:106
 msgid "メールに6桁の認証コードを送信しました。"
 msgstr "We sent a 6-digit verification code to your email."
 
-#: src/components/auth/EmailCodeStep.tsx:57
-msgid "メールに届いた認証コードを確認し、この画面に入力してください。届かない場合は迷惑メールフォルダもご確認ください。"
-msgstr "Check your email for the code and enter it below. If it doesn't arrive, please check your spam or junk folder."
-
-#: src/components/auth/LoginFlow.tsx:144
+#: src/components/auth/LoginFlow.tsx:166
 msgid "メールの認証コードでログイン"
 msgstr "Log in with an email verification code"
 
@@ -4005,10 +4004,6 @@ msgstr "Most viewed pages"
 #: src/components/landing/Landing.tsx:409
 msgid "より引用しています。"
 msgstr "."
-
-#: src/components/settings/WelcomeFlow.tsx:149
-msgid "よろしければアンケートにご協力ください（回答は任意です。あとから変更できます）。"
-msgstr "Tell us a bit about yourself (optional—you can update this anytime)."
 
 #: src/app/(public)/sitemap/page.tsx:135
 #: src/components/SiteFooter.tsx:35
@@ -4276,13 +4271,13 @@ msgstr "Log out?"
 msgid "ログアウトする"
 msgstr "Log out"
 
-#: src/app/(public)/login/page.tsx:16
-#: src/app/(public)/login/page.tsx:33
+#: src/app/(public)/login/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:124
-#: src/components/auth/LoginFlow.tsx:97
-#: src/components/auth/LoginFlow.tsx:131
+#: src/components/auth/LoginFlow.tsx:112
+#: src/components/auth/LoginFlow.tsx:127
+#: src/components/auth/LoginFlow.tsx:152
 #: src/components/auth/PasswordUndo.tsx:35
-#: src/components/auth/RegisterFlow.tsx:194
+#: src/components/auth/RegisterFlow.tsx:150
 #: src/components/blog/CommentSection.tsx:127
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:162
@@ -4333,10 +4328,6 @@ msgstr "Stamps collected before logging in"
 #: src/components/ProfileSettings.tsx:228
 msgid "ログイン方法"
 msgstr "Sign-in Methods"
-
-#: src/components/auth/LoginFlow.tsx:127
-msgid "ログイン用の認証コードをメールでお送りします。"
-msgstr "We'll email you a verification code to log in."
 
 #: src/components/settings/PasskeyManager.tsx:212
 msgid "わかりました"
@@ -4706,7 +4697,8 @@ msgstr "Effort"
 msgid "体力の目安"
 msgstr "Effort"
 
-#: src/app/(public)/grading/page.tsx:65
+#: src/app/(public)/grading/page.tsx:74
+#: src/app/(public)/grading/page.tsx:92
 msgid "体力の目安（体力度）"
 msgstr "Estimated Effort (Effort)"
 
@@ -4714,7 +4706,7 @@ msgstr "Estimated Effort (Effort)"
 msgid "体力の目安とは"
 msgstr "About the effort stars"
 
-#: src/app/(public)/grading/page.tsx:54
+#: src/app/(public)/grading/page.tsx:63
 #: src/app/(public)/sitemap/page.tsx:100
 msgid "体力の目安と道の険しさについて"
 msgstr "About the effort and trail difficulty ratings"
@@ -4766,7 +4758,7 @@ msgstr "e.g. 臥薪嘗胆"
 msgid "例：金剛山の山頂"
 msgstr "e.g., Summit of Mt. Kongo"
 
-#: src/app/(public)/grading/page.tsx:79
+#: src/app/(public)/grading/page.tsx:108
 msgid "例えば、所要時間4時間・距離8km・登り500m・下り500mの場合、1.8×4 ＋ 0.3×8 ＋ 10×0.5 ＋ 0.6×0.5 ＝ 14.9 となり、星1つとなります。"
 msgstr "For example, for a 4-hour, 8 km course with 500 m of ascent and 500 m of descent, the score is 1.8 × 4 + 0.3 × 8 + 10 × 0.5 + 0.6 × 0.5 = 14.9, which equals 1 star."
 
@@ -4795,7 +4787,7 @@ msgstr "Save and next"
 #: src/components/admin/RallyEditor.tsx:82
 #: src/components/admin/useRouteDraft.ts:292
 #: src/components/ProfileSettings.tsx:217
-#: src/components/settings/PrefsForm.tsx:74
+#: src/components/settings/PrefsForm.tsx:96
 msgid "保存しました。"
 msgstr "Saved."
 
@@ -4828,7 +4820,8 @@ msgstr "Saved. No more places waiting to be checked."
 #: src/components/admin/PageTextEditor.tsx:70
 #: src/components/admin/SiteSettingsForm.tsx:55
 #: src/components/settings/PasskeyManager.tsx:150
-#: src/components/settings/PrefsForm.tsx:181
+#: src/components/settings/PrefsForm.tsx:164
+#: src/components/settings/WelcomeFlow.tsx:142
 msgid "保存する"
 msgstr "Save"
 
@@ -5498,7 +5491,7 @@ msgstr "Add column"
 msgid "列幅を変更"
 msgstr "Resize column"
 
-#: src/components/auth/SsoButtons.tsx:155
+#: src/components/auth/SsoButtons.tsx:161
 msgid "初めての方はそのままアカウントが作成されます。連携元から提供されたメールアドレスは、ログインできなくなった際の復旧にのみ使用します。詳しくは<0>プライバシーポリシー</0>をご覧ください。"
 msgstr "If this is your first time, an account will be created automatically. Any email address shared by the provider is used solely for account recovery. See our <0>Privacy Policy</0> for details."
 
@@ -5526,7 +5519,7 @@ msgstr "Restore defaults"
 msgid "別のコメントを書く"
 msgstr "Write another comment"
 
-#: src/components/auth/RegisterFlow.tsx:145
+#: src/components/auth/RegisterFlow.tsx:99
 #: src/components/settings/PasskeyManager.tsx:194
 msgid "別のパスワード管理アプリに保存する場合は、次に表示される画面で選択してください。"
 msgstr "To save your passkey in another password manager, select it in the prompt that appears."
@@ -5738,6 +5731,10 @@ msgstr "Previous post"
 msgid "前へ"
 msgstr "Earlier"
 
+#: src/components/auth/LoginFlow.tsx:129
+msgid "前回は{lastWay}でログインしました。"
+msgstr "Last time you logged in with {lastWay}."
+
 #: src/components/SpotSheet.tsx:137
 msgid "前後のスポット"
 msgstr "Spots before and after"
@@ -5757,7 +5754,7 @@ msgstr "vs. day before"
 msgid "割合 (%)"
 msgstr "Share (%)"
 
-#: src/components/settings/PrefsForm.tsx:139
+#: src/components/settings/PrefsForm.tsx:138
 msgid "効果音"
 msgstr "Sound effects"
 
@@ -6104,14 +6101,14 @@ msgstr "Nearby places"
 msgid "周辺の施設を地図に表示"
 msgstr "Show nearby facilities on map"
 
-#: src/components/settings/PrefsForm.tsx:152
+#: src/components/settings/PrefsForm.tsx:151
 msgid "周辺施設を最初から表示"
 msgstr "Show nearby facilities by default"
 
 #: src/app/(admin)/admin/page.tsx:35
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
-#: src/components/auth/authUi.tsx:49
+#: src/components/auth/authUi.tsx:54
 #: src/components/PrefectureName.tsx:9
 msgid "和歌山県"
 msgstr "Wakayama"
@@ -6142,10 +6139,22 @@ msgstr "Corner coordinates (latitude & longitude)"
 msgid "回"
 msgstr "views"
 
-#: src/components/auth/authUi.tsx:76
-#: src/components/auth/authUi.tsx:93
+#: src/components/settings/WelcomeFlow.tsx:109
+msgid "回答して始める"
+msgstr "Send answers and start"
+
+#: src/components/settings/WelcomeFlow.tsx:112
+msgid "回答せずに始める"
+msgstr "Start without answering"
+
+#: src/components/auth/authUi.tsx:184
+#: src/components/auth/authUi.tsx:201
 msgid "回答は任意です。"
 msgstr "Optional—feel free to skip."
+
+#: src/components/settings/WelcomeFlow.tsx:99
+msgid "回答は任意です。利用状況の把握のみに使用し、個人を特定できない形で集計します。"
+msgstr "Answering is optional. We use the answers only to see who uses this site, counted in a way that cannot identify you."
 
 #: src/components/pages/GuideView.tsx:94
 #: src/components/pages/GuideView.tsx:167
@@ -6160,7 +6169,7 @@ msgstr "Country"
 msgid "国・都道府県・市区町村"
 msgstr "Country / region / city"
 
-#: src/components/auth/authUi.tsx:91
+#: src/components/auth/authUi.tsx:199
 msgid "国を選択してください"
 msgstr "Choose your country"
 
@@ -6284,7 +6293,7 @@ msgstr "How to use the map"
 msgid "地図の種類"
 msgstr "Map style"
 
-#: src/components/settings/PrefsForm.tsx:148
+#: src/components/settings/PrefsForm.tsx:147
 msgid "地図の表示"
 msgstr "Map Display"
 
@@ -6520,7 +6529,7 @@ msgstr "Remove"
 msgid "外部サービスが開きます。共有されるのは目的地の位置のみで、現在地は送信されません。"
 msgstr "Opens an external service. Only the destination's location is shared—your current location is not sent."
 
-#: src/components/settings/PrefsForm.tsx:51
+#: src/components/settings/PrefsForm.tsx:32
 msgid "大きい"
 msgstr "Large"
 
@@ -6556,7 +6565,7 @@ msgstr "Trail guide and stamp rally app for the Japan Heritage Katsuragi Shugen 
 #: src/app/(admin)/admin/page.tsx:34
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
-#: src/components/auth/authUi.tsx:48
+#: src/components/auth/authUi.tsx:53
 #: src/components/PrefectureName.tsx:7
 msgid "大阪府"
 msgstr "Osaka"
@@ -6572,7 +6581,7 @@ msgstr "Bold"
 #: src/app/(admin)/admin/page.tsx:36
 #: src/components/admin/MunicipalitiesField.tsx:38
 #: src/components/admin/RouteTable.tsx:44
-#: src/components/auth/authUi.tsx:50
+#: src/components/auth/authUi.tsx:55
 #: src/components/PrefectureName.tsx:11
 msgid "奈良県"
 msgstr "Nara"
@@ -6673,7 +6682,7 @@ msgstr "Custom stamp image"
 msgid "導入文と利用手順"
 msgstr "Introductory text and step-by-step instructions"
 
-#: src/components/settings/PrefsForm.tsx:49
+#: src/components/settings/PrefsForm.tsx:30
 msgid "小さい"
 msgstr "Small"
 
@@ -6761,6 +6770,7 @@ msgstr "Year"
 
 #: src/components/auth/AboutYou.tsx:97
 #: src/components/ProfileSettings.tsx:153
+#: src/components/settings/WelcomeFlow.tsx:102
 msgid "年代"
 msgstr "Age"
 
@@ -6916,6 +6926,7 @@ msgstr "Steep climbs and descents, and some places that are hard to follow. Some
 #: src/components/admin/MonthlyReport.tsx:502
 #: src/components/auth/AboutYou.tsx:124
 #: src/components/ProfileSettings.tsx:154
+#: src/components/settings/WelcomeFlow.tsx:103
 msgid "性別"
 msgstr "Gender"
 
@@ -6936,8 +6947,7 @@ msgid "戻り用の経由地を別に作成する必要はありません。利�
 msgstr "No need to add a separate return waypoint. Visitors will see this spot as both the start and the goal."
 
 #: src/components/admin/NewCourseSetup.tsx:84
-#: src/components/auth/RegisterFlow.tsx:131
-#: src/components/auth/RegisterFlow.tsx:152
+#: src/components/auth/RegisterFlow.tsx:107
 #: src/components/ConfirmDialog.tsx:112
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:288
@@ -7093,7 +7103,7 @@ msgstr "Please verify your identity again to continue."
 msgid "数値で入力してください"
 msgstr "Enter a number"
 
-#: src/app/(public)/grading/page.tsx:112
+#: src/app/(public)/grading/page.tsx:129
 msgid "数字は目安です。星の数は、この計算結果をもとに当サイトの運営者がコースごとに算出しています。"
 msgstr "These figures are rough estimates. Star ratings are calculated for each course by the site operator based on these results."
 
@@ -7105,19 +7115,20 @@ msgstr "A well-kept path that is hard to lose, where a fall is unlikely to cause
 msgid "整数で入力してください"
 msgstr "Enter a whole number"
 
-#: src/components/settings/PrefsForm.tsx:52
+#: src/components/settings/PrefsForm.tsx:33
 msgid "文字とボタンが最も大きくなります。"
 msgstr "Text and buttons are set to the largest size."
 
-#: src/components/settings/PrefsForm.tsx:51
+#: src/components/settings/PrefsForm.tsx:32
 msgid "文字とボタンが少し大きくなります。"
 msgstr "Text and buttons become slightly larger."
 
-#: src/components/settings/PrefsForm.tsx:101
+#: src/components/settings/PrefsForm.tsx:121
+#: src/components/settings/WelcomeFlow.tsx:136
 msgid "文字とボタンの大きさ"
 msgstr "Size of text and buttons"
 
-#: src/components/settings/PrefsForm.tsx:49
+#: src/components/settings/PrefsForm.tsx:30
 msgid "文字のみ小さくなります。ボタンの大きさは標準のままです。"
 msgstr "Only text becomes smaller. Buttons stay standard size."
 
@@ -7128,10 +7139,6 @@ msgstr "Change the text size and how the screen looks."
 #: src/app/(public)/page.tsx:73
 msgid "文字やボタンの大きさを変更できます。"
 msgstr "You can change the text and button size."
-
-#: src/components/settings/WelcomeFlow.tsx:181
-msgid "文字やボタンの大きさを調整できます。選択するとすぐに反映されます。"
-msgstr "Adjust text and button sizes to suit your eyes. Changes apply right away."
 
 #: src/components/admin/HomeLayoutEditor.tsx:65
 #: src/components/admin/HomeLayoutEditor.tsx:219
@@ -7205,11 +7212,11 @@ msgstr "New and returning users"
 msgid "新規作成には名称（日本語）が必要です"
 msgstr "A Japanese name is required to create a new entry"
 
-#: src/app/(public)/register/page.tsx:15
-#: src/app/(public)/register/page.tsx:31
+#: src/app/(public)/register/page.tsx:17
 #: src/app/(public)/sitemap/page.tsx:125
 #: src/components/admin/MonthlyReport.tsx:505
-#: src/components/auth/LoginFlow.tsx:155
+#: src/components/auth/LoginFlow.tsx:172
+#: src/components/auth/RegisterFlow.tsx:118
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:150
 #: src/components/navigation/NavFarCard.tsx:118
@@ -7265,7 +7272,7 @@ msgstr "New and returning users per day"
 msgid "日曜日"
 msgstr "Sunday"
 
-#: src/components/auth/authUi.tsx:51
+#: src/components/auth/authUi.tsx:56
 msgid "日本"
 msgstr "Japan"
 
@@ -7273,7 +7280,7 @@ msgstr "Japan"
 msgid "日本から"
 msgstr "From Japan"
 
-#: src/components/auth/authUi.tsx:78
+#: src/components/auth/authUi.tsx:186
 msgid "日本国内"
 msgstr "Within Japan"
 
@@ -7640,7 +7647,7 @@ msgstr "Change rally structure?"
 #: src/components/admin/SiteSettingsForm.tsx:44
 #: src/components/map/MapLayersSheet.tsx:42
 #: src/components/MotionSelect.tsx:16
-#: src/components/settings/PrefsForm.tsx:50
+#: src/components/settings/PrefsForm.tsx:31
 msgid "標準"
 msgstr "Standard"
 
@@ -7673,6 +7680,10 @@ msgstr "Fetching elevation…"
 #: src/components/admin/CourseAreaEditor.tsx:259
 msgid "横の長さ"
 msgstr "Width"
+
+#: src/components/auth/RegisterFlow.tsx:114
+msgid "機種変更後もスタンプを引き継げます"
+msgstr "Keep your stamps when you change phones"
 
 #: src/components/landing/HomeProgress.tsx:140
 #: src/components/StampGrid.tsx:29
@@ -7736,11 +7747,9 @@ msgstr "Next, in {0}: {1}"
 #: src/app/(public)/blog/page.tsx:98
 #: src/components/admin/CommentInbox.tsx:213
 #: src/components/admin/NewCourseSetup.tsx:95
-#: src/components/auth/RegisterFlow.tsx:128
-#: src/components/auth/RegisterFlow.tsx:184
 #: src/components/map/MapHelp.tsx:74
 #: src/components/Pager.tsx:44
-#: src/components/settings/WelcomeFlow.tsx:167
+#: src/components/settings/WelcomeFlow.tsx:142
 msgid "次へ"
 msgstr "Next"
 
@@ -7900,8 +7909,8 @@ msgstr "From the islands of Tomogashima\n"
 "Come and see what lies ahead."
 
 #: src/app/(admin)/admin/page.tsx:38
-#: src/components/auth/authUi.tsx:52
-#: src/components/auth/authUi.tsx:81
+#: src/components/auth/authUi.tsx:57
+#: src/components/auth/authUi.tsx:189
 msgid "海外"
 msgstr "Overseas"
 
@@ -7981,7 +7990,7 @@ msgstr "Add points"
 msgid "片道（別地点がゴール）"
 msgstr "One-way (ends at a different spot)"
 
-#: src/components/settings/PrefsForm.tsx:52
+#: src/components/settings/PrefsForm.tsx:33
 msgid "特大"
 msgstr "Extra large"
 
@@ -8273,16 +8282,15 @@ msgstr "{climb} m climb"
 msgid "登り{up}m・下り{down}m"
 msgstr "Up {up}m・Down {down}m"
 
-#: src/components/settings/WelcomeFlow.tsx:148
-#: src/components/settings/WelcomeFlow.tsx:180
-msgid "登録ありがとうございます"
-msgstr "Thank you for registering"
+#: src/components/settings/WelcomeFlow.tsx:129
+msgid "登録が完了しました"
+msgstr "You are registered"
 
 #: src/components/admin/FuriganaWords.tsx:127
 msgid "登録された単語はまだありません。"
 msgstr "No words registered yet."
 
-#: src/components/auth/RegisterFlow.tsx:94
+#: src/components/auth/RegisterFlow.tsx:82
 msgid "登録する"
 msgstr "Register"
 
@@ -8306,11 +8314,15 @@ msgstr "Registered users"
 msgid "登録ユーザー数は、アカウントを作成した参加者の数です。登録しなくても閲覧できますが、スタンプを集めるには登録が必要です。"
 msgstr "Registered users are participants who made an account. The site can be read without one, but collecting stamps needs one."
 
+#: src/components/auth/RegisterFlow.tsx:114
+msgid "登録前に集めたスタンプも移せます"
+msgstr "Bring along stamps you already have"
+
 #: src/components/ProfileSettings.tsx:194
 msgid "登録情報"
 msgstr "Your details"
 
-#: src/components/auth/RegisterFlow.tsx:192
+#: src/components/auth/RegisterFlow.tsx:148
 #: src/components/landing/Landing.tsx:160
 msgid "登録済みの方は"
 msgstr "Already registered?"
@@ -8352,6 +8364,7 @@ msgstr "Save goals"
 msgid "目標を設定・変更"
 msgstr "Set or edit goals"
 
+#: src/app/(public)/grading/page.tsx:70
 #: src/components/pages/FaqView.tsx:28
 #: src/components/pages/GuideView.tsx:113
 msgid "目次"
@@ -9139,7 +9152,7 @@ msgstr "Featured photo"
 msgid "表示する言語"
 msgstr "Language"
 
-#: src/components/settings/PrefsForm.tsx:127
+#: src/components/settings/PrefsForm.tsx:126
 msgid "表示と操作"
 msgstr "Display & Controls"
 
@@ -9180,7 +9193,7 @@ msgstr "View controls"
 #: src/app/(public)/settings/page.tsx:24
 #: src/app/(public)/sitemap/page.tsx:126
 #: src/components/admin/AdminProfileMenu.tsx:151
-#: src/components/settings/WelcomeFlow.tsx:180
+#: src/components/settings/WelcomeFlow.tsx:132
 #: src/components/SiteHeader.tsx:466
 msgid "表示設定"
 msgstr "Display settings"
@@ -9373,14 +9386,6 @@ msgstr "Displayed in place of the default red seal. A square image with a transp
 msgid "設定すると、次回から顔認証や指紋認証（パスキー）を使って、メールの認証コードなしで素早くログインできます。"
 msgstr "Set up a passkey on this device to log in quickly with Face ID, fingerprint, or screen lock—without waiting for an email code."
 
-#: src/components/settings/PrefsForm.tsx:177
-msgid "設定はあとから「メニュー」の「表示設定」で変更できます。"
-msgstr "You can change these anytime in Menu → Display Settings."
-
-#: src/components/settings/WelcomeFlow.tsx:123
-msgid "設定は任意です。設定しておくとメールの認証コードを待たずにログインできます。あとから「ログイン方法」で設定することも可能です。"
-msgstr "This is optional—setting one lets you log in without waiting for an email code. You can also set one anytime under Login methods."
-
 #: src/components/AnalyticsConsent.tsx:52
 msgid "許可しない"
 msgstr "Don't allow"
@@ -9435,7 +9440,7 @@ msgstr "Details"
 msgid "詳細設定"
 msgstr "Advanced settings"
 
-#: src/components/auth/EmailCodeStep.tsx:59
+#: src/components/auth/EmailCodeStep.tsx:61
 #: src/components/auth/ReauthDialog.tsx:115
 msgid "認証コード"
 msgstr "Verification code"
@@ -9444,16 +9449,21 @@ msgstr "Verification code"
 msgid "認証コードが正しくないか、有効期限が切れています。"
 msgstr "The verification code is invalid or has expired."
 
-#: src/components/auth/EmailCodeStep.tsx:74
+#: src/components/auth/LoginFlow.tsx:108
+#: src/components/auth/RegisterFlow.tsx:78
+msgid "認証コードの入力"
+msgstr "Enter the code"
+
+#: src/components/auth/EmailCodeStep.tsx:93
 msgid "認証コードを再送しました。届かない場合は1分ほど待ってからお試しください。"
 msgstr "Code resent. If it doesn't arrive, please wait about a minute and try again."
 
-#: src/components/auth/EmailCodeStep.tsx:82
+#: src/components/auth/EmailCodeStep.tsx:89
 msgid "認証コードを再送する"
 msgstr "Resend verification code"
 
-#: src/components/auth/LoginFlow.tsx:131
-#: src/components/auth/RegisterFlow.tsx:128
+#: src/components/auth/LoginFlow.tsx:152
+#: src/components/auth/RegisterFlow.tsx:144
 #: src/components/settings/LoginMethods.tsx:79
 msgid "認証コードを送信"
 msgstr "Send verification code"
@@ -9636,6 +9646,10 @@ msgstr "Stamp the place near me"
 msgid "近くのトイレ"
 msgstr "Nearest toilet"
 
+#: src/components/auth/EmailCodeStep.tsx:87
+msgid "迷惑メールフォルダをご確認ください。"
+msgstr "Please check your spam folder."
+
 #: src/components/admin/BlockEditor.tsx:472
 #: src/components/admin/FuriganaWords.tsx:103
 #: src/components/admin/MunicipalitiesField.tsx:127
@@ -9766,10 +9780,6 @@ msgstr "Pass through"
 msgid "連携されていないアカウントで認証されました。連携済みのアカウントでお試しください。"
 msgstr "Verified with an unlinked account. Please try again with your linked account."
 
-#: src/components/settings/WelcomeFlow.tsx:156
-msgid "連携したサービスの表示名を入力しています。コメント投稿時に公開されますが、自由に変更できます。"
-msgstr "Pre-filled from your connected account. This name appears publicly when you post comments, and you can change it anytime."
-
 #: src/components/settings/SsoMethods.tsx:80
 msgid "連携しました。次回からこのアカウントでもログインできます。"
 msgstr "Connected. You can now use this account to log in."
@@ -9813,7 +9823,8 @@ msgstr "Select manually based on trail conditions."
 msgid "道の険しさ"
 msgstr "Trail difficulty"
 
-#: src/app/(public)/grading/page.tsx:120
+#: src/app/(public)/grading/page.tsx:80
+#: src/app/(public)/grading/page.tsx:137
 msgid "道の険しさ（技術的難易度）"
 msgstr "Trail Difficulty (Technical Difficulty)"
 
@@ -9874,7 +9885,7 @@ msgstr "Not set"
 msgid "選ばない（すべて同じ太さで表示）"
 msgstr "None (every course drawn the same)"
 
-#: src/components/auth/authUi.tsx:117
+#: src/components/auth/authUi.tsx:207
 msgid "選び直す"
 msgstr "Change selection"
 
@@ -9933,7 +9944,8 @@ msgid "選択した読みを承認（{0}件）"
 msgstr "Approve selected ({0})"
 
 #: src/components/admin/map-editor/PlaceList.tsx:175
-#: src/components/auth/authUi.tsx:95
+#: src/components/auth/authUi.tsx:97
+#: src/components/auth/authUi.tsx:203
 msgid "選択してください"
 msgstr "Select"
 
@@ -9974,7 +9986,7 @@ msgstr "Prefecture"
 msgid "都道府県が未入力"
 msgstr "Prefecture not set"
 
-#: src/components/auth/authUi.tsx:91
+#: src/components/auth/authUi.tsx:199
 msgid "都道府県を選択してください"
 msgstr "Choose your prefecture"
 
@@ -10222,6 +10234,20 @@ msgstr "Move earlier"
 msgid "順番を後ろへ"
 msgstr "Move later"
 
+#: src/components/auth/LoginFlow.tsx:44
+msgid "顔・指紋"
+msgstr "face or fingerprint"
+
+#: src/components/auth/LoginFlow.tsx:131
+msgid "顔・指紋でログイン"
+msgstr "Face or fingerprint"
+
+#: src/components/auth/RegisterFlow.tsx:97
+#: src/components/auth/RegisterFlow.tsx:104
+#: src/components/auth/RegisterFlow.tsx:137
+msgid "顔・指紋で登録"
+msgstr "Face or fingerprint"
+
 #: src/components/map/PlacesPanel.tsx:41
 msgid "飲食店"
 msgstr "Restaurant"
@@ -10248,6 +10274,6 @@ msgstr "Parking"
 msgid "高低差"
 msgstr "Elevation Profile"
 
-#: src/app/(public)/grading/page.tsx:68
+#: src/app/(public)/grading/page.tsx:95
 msgid "鹿屋体育大学の山本正嘉教授らによる基準式を使用します。歩く時間、距離、登りと下りの高さから、「コース定数」という数字を出します。この数字が大きいほど体力を消耗します。"
 msgstr "We use the standard formula developed by Professor Masayoshi Yamamoto and his colleagues at the National Institute of Fitness and Sports in Kanoya. Using walking time, distance, and total ascent and descent, we calculate a figure called the \"Course Constant.\" The higher this number, the more physically demanding the course is."

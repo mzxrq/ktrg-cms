@@ -6,6 +6,7 @@ import { BackLink } from "@/components/BackLink";
 import { LoginFlow } from "@/components/auth/LoginFlow";
 import { isServerCode } from "@/lib/api-error";
 import { safeNextPath } from "@/lib/auth-flow";
+import { ssoProvidersOnServer } from "@/lib/sso-server";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LoginPage({ searchParams }: Props) {
   await initLingui();
-  const [params, viewer] = await Promise.all([searchParams, getViewer(searchParams)]);
+  const [params, viewer, providers] = await Promise.all([searchParams, getViewer(searchParams), ssoProvidersOnServer()]);
   const home = "/";
   const next = safeNextPath(params.next, home);
   // Already signed in: nothing to do here.
@@ -29,17 +30,13 @@ export default async function LoginPage({ searchParams }: Props) {
       <BackLink href={home}>
         <Trans>ホーム</Trans>
       </BackLink>
-      <h1 className="font-serif text-3xl font-bold text-accent">
-        <Trans>ログイン</Trans>
-      </h1>
-      <div className="frame pattern-shippo p-5">
-        <LoginFlow
-          next={next}
-          registerHref={`/register?next=${encodeURIComponent(next)}`}
-          // Google, LINE or Apple came back with a problem (auth/sso-routes.ts in the API).
-          ssoError={isServerCode(params.sso_error) ? params.sso_error : null}
-        />
-      </div>
+      <LoginFlow
+        next={next}
+        registerHref={`/register?next=${encodeURIComponent(next)}`}
+        providers={providers}
+        // Google, LINE or Apple came back with a problem (auth/sso-routes.ts in the API).
+        ssoError={isServerCode(params.sso_error) ? params.sso_error : null}
+      />
     </div>
   );
 }

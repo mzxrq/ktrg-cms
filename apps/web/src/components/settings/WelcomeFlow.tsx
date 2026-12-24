@@ -1,185 +1,158 @@
 "use client";
 
-import { SsoReturnError } from "@/components/auth/SsoReturnError";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { AgeRangePicker, FoundViaPicker, GenderPicker } from "@/components/auth/AboutYou";
-import { AuthError, inputClass, primaryButton, secondaryButton } from "@/components/auth/authUi";
-import { PasswordInput } from "@/components/auth/PasswordInput";
-import { useReauth } from "@/components/auth/ReauthDialog";
-import { PrefsForm } from "@/components/settings/PrefsForm";
-import { PrivacyNote } from "@/components/PrivacyNote";
+import { useAgeRangeNames, useFoundViaNames, useGenderNames } from "@/components/auth/AboutYou";
+import { AuthError, authLink, authTitle, NameField, PlaceSelect, primaryButton, secondaryButton, SelectField } from "@/components/auth/authUi";
+import { SizePicker, useShownPrefs } from "@/components/settings/PrefsForm";
 import { TickIcon } from "@/components/icons";
-import { buttonStyle } from "@/components/button";
 import { api } from "@/lib/api";
-import { setPassword } from "@/lib/auth-client";
+import { apiFailure, type AuthResult } from "@/lib/auth-client";
+import { ageRanges, foundVias, genderChoices, hasName, type AgeRange, type AuthFailure, type FoundVia, type Gender } from "@/lib/auth-flow";
+import { originOfPlace } from "@/lib/origin-places";
 import { persistPrefs } from "@/lib/prefs-client";
-import { defaultPrefs } from "@/lib/prefs";
-import type { AgeRange, AuthFailure, FoundVia, Gender } from "@/lib/auth-flow";
 import type { Prefs } from "@/lib/prefs";
 
+type Answers = { place: string; ageRange: AgeRange | ""; gender: Gender | ""; foundVia: FoundVia | "" };
+
 /**
- * The first screens after registering. An account with an email is first offered a password, which it can skip. Then a few optional questions about the person (age band and gender,
- * all optional), then how big things should be and how the map shows places.
- * People use this app over many outings, so it is worth asking once; nothing here is required, and it can
- * all be changed later (profile on the stamp page, 見やすさの設定 in the menu).
+ * The first screens after registering: the name (as LINE or Google gave it, or empty) with the size of the text, then four
+ * optional questions on one screen. The account exists already, so leaving here loses nothing; all of it can be changed
+ * later in プロフィール and 表示設定. Someone without an account comes here from the home page for the size alone.
  */
-export function WelcomeFlow({
-  initial,
-  signedIn,
-  next,
-  askAbout,
-  askPassword,
-  name = null,
-}: {
-  initial: Prefs;
-  signedIn: boolean;
-  next: string;
-  /** False when both questions were already answered. */
-  askAbout: boolean;
-  /** Offer a password first: a new visitor's account with an email. Staff cannot have one. */
-  askPassword: boolean;
-  /** The name Google or LINE gave the new account: shown so the person sees it (comments show it) and can change it. */
-  name?: string | null;
-}) {
+export function WelcomeFlow({ initial, signedIn, next, askAbout, name }: { initial: Prefs; signedIn: boolean; next: string; /** False when the questions were already answered. */ askAbout: boolean; name: string | null }) {
   const { t } = useLingui();
   const router = useRouter();
-  const [step, setStep] = useState<"password" | "about" | "prefs">(askPassword ? "password" : askAbout ? "about" : "prefs");
-  // The steps this visitor goes through, for the "n / N" at the top.
-  const steps = [...(askPassword ? ["password"] : []), ...(askAbout ? ["about"] : []), "prefs"];
-  const [password, setTypedPassword] = useState("");
-  const { guard, dialog } = useReauth();
-  const [ageRange, setAgeRange] = useState<AgeRange | null>(null);
-  const [gender, setGender] = useState<Gender | null>(null);
-  const [foundVia, setFoundVia] = useState<FoundVia | null>(null);
+  const [step, setStep] = useState<"name" | "survey">("name");
+  const [prefs, setPrefs] = useState(initial);
   const [typedName, setTypedName] = useState(name ?? "");
+  const [missing, setMissing] = useState(false);
+  const [answers, setAnswers] = useState<Answers>({ place: "", ageRange: "", gender: "", foundVia: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AuthFailure | null>(null);
+  const ageNames = useAgeRangeNames();
+  const genderNames = useGenderNames();
+  const foundViaNames = useFoundViaNames();
+  useShownPrefs(prefs);
 
-  async function saveAbout() {
-    if (busy) return;
-    // Only what was chosen is sent: an unanswered question stays unanswered.
-    const nameChange = name !== null && typedName.trim() !== name ? { displayName: typedName.trim() || null } : {};
-    const body = { ...nameChange, ...(ageRange ? { ageRange } : {}), ...(gender ? { gender } : {}), ...(foundVia ? { foundVia } : {}) };
-    if (signedIn && Object.keys(body).length > 0) {
-      setBusy(true);
-      setError(null);
-      try {
-        const res = await api.me.patch(body);
-        if (res.error) {
-          setError("network");
-          setBusy(false);
-          return;
-        }
-      } catch {
-        setError("network");
-        setBusy(false);
-        return;
-      }
-      setBusy(false);
-    }
-    setStep("prefs");
-  }
-
-  async function savePassword(e: FormEvent) {
-    e.preventDefault();
-    if (busy || !password) return;
-    setBusy(true);
-    setError(null);
-    const res = await guard(() => setPassword(password));
-    setBusy(false);
-    if (res.ok) setStep("about");
-    else setError(res.code === "cancelled" ? null : res.code);
-  }
-
-  // スキップ at the top of every step, so nobody has to scroll to find the way past it. On the last step it is
-  // 「あとで決める」: the usual sizes, and on to where the visitor was going.
-  async function skip() {
-    setError(null);
-    if (step === "password") return setStep(askAbout ? "about" : "prefs");
-    if (step === "about") return setStep("prefs");
-    setBusy(true);
-    await persistPrefs({ ...defaultPrefs, setupDone: true }, signedIn);
+  const leave = () => {
     router.replace(next);
     router.refresh();
-  }
-  const top = (
-    <div className="flex items-center justify-between gap-3">
-      <p className="text-lg font-bold text-muted tabular-nums">
-        {steps.indexOf(step) + 1} / {steps.length}
-      </p>
-      <button type="button" disabled={busy} onClick={() => void skip()} className={buttonStyle("secondary", "md", "inline-flex")}>
-        {t`スキップ`}
-      </button>
-    </div>
-  );
+  };
 
-  if (step === "password") {
+  async function patch(body: Parameters<typeof api.me.patch>[0]): Promise<AuthResult> {
+    try {
+      const res = await api.me.patch(body);
+      return res.error ? { ok: false, code: apiFailure(res.error) } : { ok: true };
+    } catch {
+      return { ok: false, code: "network" };
+    }
+  }
+
+  async function saveName(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setMissing(signedIn && !hasName(typedName));
+    if (signedIn && !hasName(typedName)) return;
+    setBusy(true);
+    setError(null);
+    if (signedIn && typedName.trim() !== name) {
+      const saved = await patch({ displayName: typedName.trim() });
+      if (!saved.ok) {
+        setError(saved.code);
+        return setBusy(false);
+      }
+    }
+    // The phone's copy is saved even when the account cannot be reached; it syncs later.
+    await persistPrefs(prefs, signedIn);
+    if (!askAbout) return leave();
+    setBusy(false);
+    setStep("survey");
+    window.scrollTo(0, 0);
+  }
+
+  async function saveAnswers(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    const { place, ageRange, gender, foundVia } = answers;
+    // Only what was chosen is sent: an unanswered question stays unanswered.
+    const body = { ...(place ? { origin: originOfPlace(place), originPlace: place } : {}), ...(ageRange ? { ageRange } : {}), ...(gender ? { gender } : {}), ...(foundVia ? { foundVia } : {}) };
+    if (Object.keys(body).length > 0) {
+      setBusy(true);
+      setError(null);
+      const saved = await patch(body);
+      if (!saved.ok) {
+        setError(saved.code);
+        return setBusy(false);
+      }
+    }
+    leave();
+  }
+
+  if (step === "survey") {
+    const answer = <K extends keyof Answers>(key: K) => (value: string) => setAnswers({ ...answers, [key]: value as Answers[K] });
     return (
-      <form onSubmit={savePassword} className="flex flex-col gap-6" noValidate>
-        {top}
-        <h1 className="font-serif text-3xl font-bold">{t`パスワードを設定しますか？`}</h1>
-        <p className="text-lg">{t`設定は任意です。設定しておくとメールの認証コードを待たずにログインできます。あとから「ログイン方法」で設定することも可能です。`}</p>
-        <PasswordInput label={t`パスワード`} value={password} onChange={setTypedPassword} autoComplete="new-password" hint={t`8文字以上で入力してください（記号は不要です）。`} />
+      <form onSubmit={saveAnswers} className="flex flex-col gap-6" noValidate>
+        <h1 className={authTitle}>{t`アンケートのお願い`}</h1>
+        <p className="text-lg leading-8">{t`回答は任意です。利用状況の把握のみに使用し、個人を特定できない形で集計します。`}</p>
+        <div className="flex flex-col gap-5">
+          <PlaceSelect value={answers.place} onChange={answer("place")} />
+          <Choice label={t`年代`} keys={ageRanges} names={ageNames} value={answers.ageRange} onChange={answer("ageRange")} />
+          <Choice label={t`性別`} keys={genderChoices} names={genderNames} value={answers.gender} onChange={answer("gender")} />
+          <Choice label={t`ご利用のきっかけ`} keys={foundVias} names={foundViaNames} value={answers.foundVia} onChange={answer("foundVia")} />
+        </div>
         <AuthError code={error} />
         <div className="flex flex-col gap-3">
-          <button type="submit" disabled={busy || !password} className={primaryButton}>
-            {t`パスワードを保存する`}
+          <button type="submit" disabled={busy} className={primaryButton}>
+            {t`回答して始める`}
           </button>
-          <button type="button" disabled={busy} onClick={() => { setError(null); setStep("about"); }} className={secondaryButton}>
-            {t`パスワードなしで続ける`}
+          <button type="button" disabled={busy} onClick={leave} className={secondaryButton}>
+            {t`回答せずに始める`}
           </button>
         </div>
-        <SsoReturnError />
-        {dialog}
+        <Link href="/privacy" className={authLink}>
+          {t`プライバシーポリシー`}
+        </Link>
       </form>
     );
   }
 
-  if (step === "about") {
-    return (
-      <div className="flex flex-col gap-6">
-        {top}
-        <div className="pattern-shippo flex flex-col items-center gap-3 rounded-lg bg-surface px-5 py-7 text-center">
-          <span aria-hidden="true" className="grid size-20 place-items-center rounded-full bg-brand text-on-brand shadow-md">
-            <TickIcon size={44} />
-          </span>
-          <h1 className="font-serif text-3xl font-bold leading-snug text-accent">{t`登録ありがとうございます`}</h1>
-          <p className="max-w-prose text-lg leading-8">{t`よろしければアンケートにご協力ください（回答は任意です。あとから変更できます）。`}</p>
-        </div>
-        <div className="flex flex-col gap-6">
-          {name !== null ? (
-            <label className="flex flex-col gap-2 text-lg font-bold">
-              {t`お名前`}
-              <input value={typedName} onChange={(e) => setTypedName(e.target.value)} maxLength={40} autoComplete="nickname" className={inputClass} />
-              <span className="font-normal">{t`連携したサービスの表示名を入力しています。コメント投稿時に公開されますが、自由に変更できます。`}</span>
-            </label>
-          ) : null}
-          <AgeRangePicker value={ageRange} onChange={setAgeRange} />
-          <GenderPicker value={gender} onChange={setGender} />
-          <FoundViaPicker value={foundVia} onChange={setFoundVia} />
-        </div>
-        <PrivacyNote />
-        <AuthError code={error} />
-        <div className="flex flex-col gap-3">
-          <button type="button" disabled={busy} onClick={saveAbout} className={primaryButton}>
-            {t`次へ`}
-          </button>
-          <button type="button" disabled={busy} onClick={() => setStep("prefs")} className={secondaryButton}>
-            {t`あとで答える`}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex flex-col gap-6">
-      {top}
-      <h1 className="font-serif text-3xl font-bold text-accent">{askAbout ? t`表示設定` : t`登録ありがとうございます`}</h1>
-      <p className="text-lg">{t`文字やボタンの大きさを調整できます。選択するとすぐに反映されます。`}</p>
-      <PrefsForm initial={initial} signedIn={signedIn} mode="setup" next={next} />
-    </div>
+    <form onSubmit={saveName} className="flex flex-col gap-7" noValidate>
+      {signedIn && askAbout ? (
+        <div className="flex flex-col gap-3.5">
+          <span aria-hidden="true" className="grid size-15 place-items-center rounded-full bg-brand text-on-brand">
+            <TickIcon size={36} />
+          </span>
+          <h1 className={authTitle}>{t`登録が完了しました`}</h1>
+        </div>
+      ) : (
+        <h1 className={authTitle}>{t`表示設定`}</h1>
+      )}
+      {signedIn ? <NameField value={typedName} onChange={setTypedName} missing={missing} /> : null}
+      <fieldset>
+        <legend className="mb-3 text-lg font-bold">{t`文字とボタンの大きさ`}</legend>
+        <SizePicker prefs={prefs} onChange={setPrefs} />
+        <p className="mt-1 text-base text-muted">{t`「表示設定」でいつでも変更できます。`}</p>
+      </fieldset>
+      <AuthError code={error} />
+      <button type="submit" disabled={busy} className={primaryButton}>
+        {askAbout ? t`次へ` : t`保存する`}
+      </button>
+    </form>
+  );
+}
+
+function Choice<K extends string>({ label, keys, names, value, onChange }: { label: string; keys: readonly K[]; names: Record<K, string>; value: string; onChange: (value: string) => void }) {
+  return (
+    <SelectField label={label} value={value} onChange={onChange}>
+      {keys.map((key) => (
+        <option key={key} value={key}>
+          {names[key]}
+        </option>
+      ))}
+    </SelectField>
   );
 }

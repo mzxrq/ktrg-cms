@@ -23,7 +23,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <h1 className="font-serif text-3xl font-bold text-accent">
         <Trans>表示設定</Trans>
       </h1>
-      <PrefsForm initial={prefs} signedIn={viewer.signedIn} mode="settings" next="/" />
+      <PrefsForm initial={prefs} signedIn={viewer.signedIn} />
       <AnalyticsConsentSwitch />
     </div>
   );
