@@ -7815,7 +7815,7 @@ msgstr "歩き方"
 msgid "歩き方と葛城修験とは"
 msgstr "歩き方と葛城修験とは"
 
-#: src/components/landing/LandingHero.tsx:71
+#: src/components/landing/LandingHero.tsx:72
 msgid "歩けるコースを見る"
 msgstr "歩けるコースを見る"
 
@@ -9065,7 +9065,7 @@ msgstr "英語版動画URL（YouTube またはアップロード動画）"
 
 #: src/app/layout.tsx:37
 #: src/components/admin/MonthlyReport.tsx:384
-#: src/components/landing/LandingHero.tsx:35
+#: src/components/landing/LandingHero.tsx:36
 msgid "葛城修験"
 msgstr "葛城修験"
 

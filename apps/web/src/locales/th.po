@@ -7820,7 +7820,7 @@ msgstr "วิธีเดิน"
 msgid "歩き方と葛城修験とは"
 msgstr ""
 
-#: src/components/landing/LandingHero.tsx:71
+#: src/components/landing/LandingHero.tsx:72
 msgid "歩けるコースを見る"
 msgstr "ดูเส้นทางที่เปิดให้เดิน"
 
@@ -9068,7 +9068,7 @@ msgstr ""
 
 #: src/app/layout.tsx:37
 #: src/components/admin/MonthlyReport.tsx:384
-#: src/components/landing/LandingHero.tsx:35
+#: src/components/landing/LandingHero.tsx:36
 msgid "葛城修験"
 msgstr "คัตสึรางิชูเก็น (Katsuragi Shugen)"
 

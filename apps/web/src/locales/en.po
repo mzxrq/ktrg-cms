@@ -7814,7 +7814,7 @@ msgstr "How it works"
 msgid "歩き方と葛城修験とは"
 msgstr "How it works, and about Katsuragi Shugen"
 
-#: src/components/landing/LandingHero.tsx:71
+#: src/components/landing/LandingHero.tsx:72
 msgid "歩けるコースを見る"
 msgstr "See open courses"
 
@@ -9062,7 +9062,7 @@ msgstr "English video URL (YouTube or uploaded video)"
 
 #: src/app/layout.tsx:37
 #: src/components/admin/MonthlyReport.tsx:384
-#: src/components/landing/LandingHero.tsx:35
+#: src/components/landing/LandingHero.tsx:36
 msgid "葛城修験"
 msgstr "Katsuragi Shugen | Ancient Mountain Trails & Stamp Rally"
 
