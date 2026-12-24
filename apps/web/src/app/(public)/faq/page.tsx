@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FaqView } from "@/components/pages/PageViews";
+import { FaqView } from "@/components/pages/FaqView";
 import { initLingui } from "@/i18n/server";
 import { helpFor } from "@/lib/page-text-server";
 

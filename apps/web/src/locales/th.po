@@ -1369,6 +1369,14 @@ msgstr "หลังจากกรอกชื่อและข้อมูล
 msgid "お名前は未設定です"
 msgstr "ยังไม่ได้ตั้งชื่อ"
 
+#: src/components/pages/FaqView.tsx:58
+msgid "お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。"
+msgstr "โปรดติดต่อเรา (แบบฟอร์มเป็นภาษาญี่ปุ่น) หากคุณมีบัญชี กรุณาแจ้ง ID ในโปรไฟล์ (ตัวเลข 8 หลัก) เพื่อความรวดเร็ว"
+
+#: src/components/pages/FaqView.tsx:61
+msgid "お問い合わせフォーム"
+msgstr "แบบฟอร์มติดต่อ"
+
 #: src/components/landing/Landing.tsx:254
 msgid "お土産"
 msgstr "ของฝาก"
@@ -1417,6 +1425,10 @@ msgstr ""
 #: src/components/SiteHeader.tsx:298
 msgid "ガイド"
 msgstr ""
+
+#: src/components/pages/FaqView.tsx:65
+msgid "ガイドを見る"
+msgstr "ดูคู่มือ"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1114
 msgid "ガイド点"
@@ -3711,7 +3723,7 @@ msgstr ""
 #: src/app/(public)/sitemap/page.tsx:87
 #: src/app/(public)/story/page.tsx:43
 #: src/components/admin/PageTextEditor.tsx:63
-#: src/components/pages/PageViews.tsx:148
+#: src/components/pages/PageViews.tsx:126
 #: src/components/site-tabs.tsx:13
 #: src/components/SiteHeader.tsx:254
 #: src/components/TabBar.tsx:153
@@ -3980,7 +3992,7 @@ msgstr ""
 msgid "よくあるご質問"
 msgstr ""
 
-#: src/components/pages/GuideView.tsx:189
+#: src/components/pages/GuideView.tsx:173
 msgid "よくあるご質問をすべて見る"
 msgstr "ดูคำถามทั้งหมด"
 
@@ -5247,7 +5259,7 @@ msgstr "ตราประทับล่าสุด"
 msgid "最終利用：{0}"
 msgstr "ใช้งานล่าสุด: {0}"
 
-#: src/components/pages/PageViews.tsx:115
+#: src/components/pages/PageViews.tsx:93
 msgid "最終更新"
 msgstr "อัปเดตล่าสุด"
 
@@ -8346,6 +8358,7 @@ msgstr ""
 msgid "目標を設定・変更"
 msgstr ""
 
+#: src/components/pages/FaqView.tsx:28
 #: src/components/pages/GuideView.tsx:113
 msgid "目次"
 msgstr "สารบัญ"
@@ -9276,6 +9289,10 @@ msgstr ""
 #: src/components/admin/HomeSectionsForm.tsx:58
 msgid "観光情報（観光・グルメ・お土産・体験・宿泊）を表示する"
 msgstr ""
+
+#: src/components/pages/FaqView.tsx:55
+msgid "解決しないときは"
+msgstr "หากยังแก้ปัญหาไม่ได้"
 
 #: src/components/admin/DirectoryPicker.tsx:148
 #: src/components/admin/HomeLayoutEditor.tsx:255

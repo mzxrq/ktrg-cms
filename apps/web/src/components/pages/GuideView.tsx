@@ -10,6 +10,7 @@ import { RoutePhoto } from "@/components/RoutePhoto";
 import { bookDown, bookHeading, bookPaper, MoundSeal } from "@/components/StampBook";
 import type { Help, Step } from "@/lib/help-content";
 import { parseRich } from "@/lib/rich-text";
+import { FaqRows, textLink } from "./FaqRows";
 import { Body } from "./PageViews";
 
 export interface GuideCourse {
@@ -19,7 +20,6 @@ export interface GuideCourse {
 }
 
 const partId = (i: number) => `part-${i + 1}`;
-const textLink = "tap-target inline-flex w-fit items-center gap-1 text-lg font-bold text-accent underline underline-offset-4";
 
 /** The app's own button, sign or stamp page as a picture: the real words and look, so it is known again when met. Not pressable. */
 function Picture({ step, course, signedIn }: { step: Step; course: GuideCourse | undefined; signedIn: boolean }) {
@@ -166,23 +166,7 @@ export function GuideView({ help, course, signedIn }: { help: Help; course?: Gui
                 <h2 className={bookHeading}>
                   <Trans>困ったときは</Trans>
                 </h2>
-                <ul className="divide-y divide-line/60 border-y border-line/60">
-                  {problems.map((f) => (
-                    <li key={f.question}>
-                      <details className="group">
-                        <summary className="tap-target flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-xl font-bold leading-snug [&::-webkit-details-marker]:hidden">
-                          {f.question}
-                          <span className="shrink-0 rotate-90 transition-transform group-open:-rotate-90">
-                            <ChevronIcon />
-                          </span>
-                        </summary>
-                        <div className="whitespace-pre-line pb-5 text-lg leading-8">
-                          <Body text={f.answer} />
-                        </div>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
+                <FaqRows faqs={problems} />
               </>
             ) : null}
             <Link href="/faq" className={textLink}>

@@ -1,12 +1,10 @@
 import { useId } from "react";
 import { Trans } from "@lingui/react/macro";
 import { BackLink } from "@/components/BackLink";
-import { FaqCard } from "@/components/pages/Cards";
 import { Notice } from "@/components/Notice";
 import { RichBody } from "@/components/RichBody";
 import type { InlinePlace } from "@/components/places/PlaceInline";
 import { SectionBanner } from "@/components/SectionBanner";
-import type { Help } from "@/lib/help-content";
 import type { Terms } from "@/lib/page-content";
 import type { PageDoc } from "@/lib/page-text";
 import type { Policy } from "@/lib/privacy-content";
@@ -18,26 +16,6 @@ import { termsContent } from "@/lib/terms-content";
 export function Body({ text, places }: { text: string; places?: Record<string, InlinePlace> }) {
   const id = useId();
   return <RichBody text={text} anchor={id} places={places} />;
-}
-
-/** Frequently asked questions: each question opens to its answer (a native <details>, so it works with the keyboard and without scripts). `open` shows every answer, for the preview. */
-export function FaqView({ help, open = false }: { help: Help; open?: boolean }) {
-  return (
-    <div className="page-narrow flex flex-col gap-6 pt-2">
-      <div className="flex flex-col gap-6 px-4">
-        <h1 className="font-serif text-3xl font-bold text-accent">{help.faqTitle}</h1>
-      </div>
-      <ul className="mx-4 flex flex-col gap-3">
-        {help.faqs.map((faq, i) => (
-          <li key={i}>
-            <FaqCard question={faq.question} open={open}>
-              <Body text={faq.answer} />
-            </FaqCard>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
 }
 
 const Paragraph = Body;

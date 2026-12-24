@@ -9,10 +9,16 @@ const src = join(import.meta.dir, "..");
 const read = (...p: string[]) => readFileSync(join(src, ...p), "utf8").replace(/\r\n/g, "\n");
 
 test("guide and FAQ titles are Mincho in the readable red", () => {
-  const views = read("components", "pages", "PageViews.tsx");
-  const faq = views.slice(views.indexOf("export function FaqView"), views.indexOf("const Paragraph"));
-  expect(faq).toMatch(/<h1 className="font-serif text-3xl font-bold text-accent">/);
-  expect(read("components", "pages", "GuideView.tsx")).toMatch(/<h1 className="font-serif text-4xl font-bold leading-snug text-accent">/);
+  for (const view of ["GuideView.tsx", "FaqView.tsx"]) expect(read("components", "pages", view)).toMatch(/<h1 className="font-serif text-4xl font-bold leading-snug text-accent">/);
+});
+
+// 2026-12-24 (user): questions by situation, each answer with the way to the page it speaks of.
+test("the built-in FAQ has the same groups, questions and links in both languages; an editor's is one plain list", () => {
+  const shape = (l: string) => helpContent(l).faqs.map((f) => [!!f.group, !!f.onGuide, f.link?.href]);
+  expect(shape("en")).toEqual(shape("ja"));
+  expect(helpContent("ja").faqs.filter((f) => f.group)).toHaveLength(3);
+  const own = helpWith("ja", null, { title: "質問", doc: { lead: [], sections: [{ heading: "問", paragraphs: ["答"] }], note: [] } });
+  expect(own.faqs).toEqual([{ question: "問", answer: "答" }]);
 });
 
 // 2026-12-24 (user): the guide follows the day of a walk, with the problems met on the trail at its end.

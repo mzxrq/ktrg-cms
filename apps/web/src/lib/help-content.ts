@@ -16,8 +16,11 @@ export interface Step {
 export interface Faq {
   question: string;
   answer: string;
+  /** The group that begins with this question. As in Step, only the built-in questions have it, `onGuide` and `link`. */
+  group?: string;
   /** A problem met on the trail: shown on the guide too. */
   onGuide?: true;
+  link?: { href: string; label: string };
 }
 export interface Credit {
   name: string;
@@ -52,40 +55,57 @@ const ja: Help = {
   faqTitle: "よくあるご質問",
   faqs: [
     {
-      question: "集めたスタンプが消えました",
-      answer:
-        "スタンプは、アカウントに保存されています。ログインの方法を変えると、別のアカウントになっていることがあります（メールで登録した方と、顔・指紋だけで登録した方は、別のアカウントです）。前と同じ方法でログインしてみてください。それでも見つからないときは、「スタンプ」のページに出ているID（8けたの数字）を、問い合わせ先にお伝えください。問い合わせ先は、公開までにここに書きます。",
-    },
-    {
-      question: "ログインしていないとき、スタンプが残らないことがあります",
-      answer:
-        "登録しないで押したスタンプは、お使いのブラウザにだけ残ります。次のときは、記録が消えます。LINEやInstagramなど、ほかのアプリの中で開いたとき。プライベートモード（シークレットモード）で開いたとき。ブラウザのデータ（クッキー）を消したとき。QRコードを標準のカメラアプリで読み取り、アプリの中のブラウザで開いたとき。SafariかChromeで、同じブラウザを使い続けてください。登録しておくと、記録はアカウントに残り、別のスマートフォンでも見られます。",
-    },
-    {
+      group: "歩いているとき",
       question: "位置情報を許可できません",
       onGuide: true,
       answer:
         "スマートフォンの設定で、お使いのブラウザの位置情報を「許可」にしてから、もう一度お試しください。位置情報は、現在地の表示、ナビの案内、スタンプの獲得に使用します。",
-    },
-    {
+    },    {
       question: "スタンプが押せません",
       onGuide: true,
       answer:
         "スポットに近づき、空の開けた場所でもう一度お試しください。木や建物に囲まれた場所では、現在地がずれることがあります。通行止めなどで閉鎖中のスポットでは押せません。別の場所で獲得できる場合は、スポットのページでご案内しています。",
-    },
-    {
-      question: "スタンプは、何日かに分けて集められますか",
-      answer: "はい。集めたスタンプは、アカウントに保存されます。何回かに分けて、ゆっくり集められます。",
-    },
-    {
+    },    {
       question: "山の中で電波がつながりません",
       onGuide: true,
       answer:
         "電波が届かない場所でもスタンプは押せます。スタンプは端末に保存され、通信が回復すると自動で送信されます。押してから48時間を過ぎると受け付けられないため、下山後にこのサイトを開いてご確認ください。地図は、出発前にコースのページの「オフライン」から保存しておくと、電波がなくても表示できます。",
+    },    {
+      group: "スタンプの記録",
+      question: "集めたスタンプが見当たりません",
+      answer:
+        "登録したときと同じ方法でログインしているかご確認ください。別の方法で登録すると、別のアカウントになる場合があります。\n\n登録せずに集めたスタンプは、そのとき使ったブラウザにのみ保存されています。同じ端末の同じブラウザで開いてください。",
+      link: { href: "/profile", label: "プロフィールを開く" },
     },
     {
-      question: "アカウントを消したいです",
-      answer: "「スタンプ」のページで、プロフィールの「編集」を押すと、「アカウントを削除する」があります。押してから3日のあいだは、取り消せます。3日をすぎると、アカウントと記録がすべて消えます。",
+      question: "登録なしでも集められますか",
+      answer:
+        "はい、集められます。ただし、スタンプはお使いのブラウザにのみ保存されます。LINEやInstagramなどのアプリ内で開いた場合や、プライベートモードでは保存されないため、SafariまたはChromeで開いてください。",
+    },
+    {
+      question: "機種変更後も引き継げますか",
+      answer:
+        "アカウントを登録すると、新しい端末でログインするだけで引き継げます。登録前に集めたスタンプも、アカウントに移せます。",
+      link: { href: "/register", label: "新規登録" },
+    },
+    {
+      question: "何日かに分けて集められますか",
+      answer:
+        "はい。獲得したスタンプは残るため、何回かに分けて集められます。続きは「スタンプ」のページで確認できます。",
+      link: { href: "/rallies", label: "スタンプを見る" },
+    },
+    {
+      group: "設定とアカウント",
+      question: "文字を大きくできますか",
+      answer:
+        "「メニュー」の「表示設定」で、文字とボタンの大きさを変更できます。",
+      link: { href: "/settings", label: "表示設定を開く" },
+    },
+    {
+      question: "アカウントを削除したい",
+      answer:
+        "「プロフィール」の「アカウントを削除する」から手続きできます。3日以内であれば取り消せます。3日を過ぎると、アカウントとすべての記録が削除され、元に戻せません。",
+      link: { href: "/profile", label: "プロフィールを開く" },
     },
   ],
   licensesTitle: "ライセンス情報",
@@ -126,40 +146,57 @@ const en: Help = {
   faqTitle: "FAQ",
   faqs: [
     {
-      question: "My stamps are gone",
-      answer:
-        "Stamps are saved on your account. If you signed in a different way, it may be a different account (someone who registered with email and someone who registered with only a face or fingerprint have separate accounts). Try signing in the same way as before. If you still cannot find them, tell the contact point the ID (8 digits) shown on the Stamps page. The contact point will be written here before the app is published.",
-    },
-    {
-      question: "My stamps are not kept when I am not signed in",
-      answer:
-        "Stamps you collect without signing up are kept only in your browser. They are lost when you open the page inside another app (LINE, Instagram and so on), when you use private (incognito) mode, when you clear the browser's data (cookies), or when you scan the QR code with the camera app and it opens in the app's own browser. Keep using Safari or Chrome, the same one each time. If you sign up, your stamps stay on your account and you can see them on another phone too.",
-    },
-    {
+      group: "On the trail",
       question: "I cannot allow location",
       onGuide: true,
       answer:
         "In your phone's settings, set location to \"Allow\" for your browser, then try again. Your location is used to show where you are, to guide you and to collect stamps.",
-    },
-    {
+    },    {
       question: "I cannot collect the stamp",
       onGuide: true,
       answer:
         "Go closer to the spot and try again under open sky. Among trees and buildings your position can be off. A spot that is closed gives no stamp; if you can get it at another place, the spot's page says where.",
-    },
-    {
-      question: "Can I collect stamps over several days?",
-      answer: "Yes. Your stamps are saved on your account, so you can collect them slowly, over as many outings as you like.",
-    },
-    {
+    },    {
       question: "There is no signal in the mountains",
       onGuide: true,
       answer:
         "You can collect stamps without a signal. They are kept on your phone and sent automatically once you are back online. They are not accepted more than 48 hours after you collect them, so open this site when you are down from the mountain. The map also works without a signal if you save it before you go, with \"Offline\" on the course page.",
+    },    {
+      group: "Your stamps",
+      question: "I cannot find my stamps",
+      answer:
+        "Check that you are signed in the same way as when you registered. Registering another way can create a separate account.\n\nStamps collected without an account are kept only in the browser you used then. Open this site in the same browser on the same device.",
+      link: { href: "/profile", label: "Open your profile" },
+    },
+    {
+      question: "Can I collect stamps without an account?",
+      answer:
+        "Yes. They are kept only in your browser, though. Nothing is kept when the page is opened inside an app such as LINE or Instagram, or in private mode, so please use Safari or Chrome.",
+    },
+    {
+      question: "Can I keep my stamps when I change phones?",
+      answer:
+        "Yes, with an account: just sign in on the new phone. Stamps collected before you registered can be moved to your account too.",
+      link: { href: "/register", label: "Register" },
+    },
+    {
+      question: "Can I collect stamps over several days?",
+      answer:
+        "Yes. The stamps you have collected stay, so you can come back as often as you like. The Stamps page shows where you left off.",
+      link: { href: "/rallies", label: "See your stamps" },
+    },
+    {
+      group: "Settings and account",
+      question: "Can I make the text larger?",
+      answer:
+        "Yes. Open the menu and choose \"Display settings\" to change the size of the text and buttons.",
+      link: { href: "/settings", label: "Open settings" },
     },
     {
       question: "I want to delete my account",
-      answer: "On the Stamps page, press \"Edit\" on your profile and you will find \"Delete account\". You can cancel for 3 days after pressing it. After 3 days your account and all your records are erased.",
+      answer:
+        "On your profile, choose \"Delete account\". You can cancel within 3 days. After that, your account and all your records are erased for good.",
+      link: { href: "/profile", label: "Open your profile" },
     },
   ],
   licensesTitle: "Licenses",
