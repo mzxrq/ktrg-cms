@@ -485,16 +485,16 @@ msgstr "#{number} Not yet collected"
 msgid "{number}番 次のスタンプ"
 msgstr "#{number} Next stamp"
 
-#: src/components/map/MapScreen.tsx:493
-#: src/components/map/MapScreenCanvas.tsx:592
+#: src/components/map/MapScreen.tsx:489
+#: src/components/map/MapScreenCanvas.tsx:593
 msgid "{order}. {name}"
 msgstr "{order}. {name}"
 
-#: src/components/map/MapScreenCanvas.tsx:592
+#: src/components/map/MapScreenCanvas.tsx:593
 msgid "{order}. {name}（スタンプ済み）"
 msgstr "{order}. {name} (Stamped)"
 
-#: src/components/map/MapScreenCanvas.tsx:592
+#: src/components/map/MapScreenCanvas.tsx:593
 msgid "{order}. {name}（準備中）"
 msgstr "{order}. {name} (coming soon)"
 
@@ -538,7 +538,7 @@ msgstr "{shownKm} km"
 msgid "{shownKm} km・徒歩約{minutes}分"
 msgstr "{shownKm} km · About {minutes} min walk"
 
-#: src/components/map/MapScreen.tsx:620
+#: src/components/map/MapScreen.tsx:616
 msgid "{spotCount}個"
 msgstr "{spotCount} available"
 
@@ -1745,7 +1745,7 @@ msgstr "Choose a course"
 msgid "コースを選ぶと、ルートとスタンプスポットが表示されます。"
 msgstr "Select a course to display its trail and stamp spots."
 
-#: src/components/map/MapScreen.tsx:489
+#: src/components/map/MapScreen.tsx:485
 msgid "コースを選択"
 msgstr "Select a course"
 
@@ -1770,7 +1770,7 @@ msgstr "Back to all courses"
 msgid "コース一覧の見出し"
 msgstr "Courses heading"
 
-#: src/components/map/MapScreen.tsx:409
+#: src/components/map/MapScreen.tsx:405
 msgid "コース一覧を見る"
 msgstr "Courses"
 
@@ -1831,7 +1831,7 @@ msgstr "Score = 1.8 × hours + 0.3 × distance (km) + 10 × climb (km) + 0.6 × 
 msgid "コース形式"
 msgstr "Course type"
 
-#: src/components/map/MapScreen.tsx:409
+#: src/components/map/MapScreen.tsx:405
 msgid "コース情報を見る"
 msgstr "Show course info"
 
@@ -1969,7 +1969,7 @@ msgid "このコースは公開されています。"
 msgstr "This course is published."
 
 #: src/app/(public)/routes/[id]/page.tsx:71
-#: src/components/map/MapScreen.tsx:617
+#: src/components/map/MapScreen.tsx:613
 msgid "このコースは準備中です。"
 msgstr "This course is coming soon."
 
@@ -2276,7 +2276,7 @@ msgstr "Keep me signed in on this device for 30 days"
 msgid "この端末では地図のプレビューを表示できません。"
 msgstr "Map preview cannot be displayed on this device."
 
-#: src/components/map/MapScreenCanvas.tsx:690
+#: src/components/map/MapScreenCanvas.tsx:691
 msgid "この端末では地図を表示できません。下の一覧からコースを選択できます。"
 msgstr "The map cannot be displayed on this device. You can select a course from the list below."
 
@@ -2593,8 +2593,8 @@ msgstr "Your comment will be published after staff review."
 #: src/components/admin/PlaceTable.tsx:146
 #: src/components/JourneyFacts.tsx:34
 #: src/components/landing/HomeProgress.tsx:122
-#: src/components/map/MapScreen.tsx:473
-#: src/components/map/MapScreen.tsx:620
+#: src/components/map/MapScreen.tsx:469
+#: src/components/map/MapScreen.tsx:616
 #: src/components/site-tabs.tsx:16
 #: src/components/SpotStats.tsx:32
 msgid "スタンプ"
@@ -2631,7 +2631,7 @@ msgstr "Stamp and status settings"
 msgid "スタンプが多いコース"
 msgstr "Courses with the most stamps"
 
-#: src/components/map/MapScreen.tsx:547
+#: src/components/map/MapScreen.tsx:543
 #: src/components/StopParts.tsx:46
 msgid "スタンプスポット"
 msgstr "Stamp spots"
@@ -2656,7 +2656,7 @@ msgstr "Tap near a stamp spot."
 msgid "スタンプスポットの近くにいるか確認するため、端末の現在地を1度だけ取得します。"
 msgstr "We check your device's location once to verify that you are near a stamp spot."
 
-#: src/components/map/MapScreen.tsx:633
+#: src/components/map/MapScreen.tsx:629
 msgid "スタンプスポットは準備中です。"
 msgstr "This stamp spot is coming soon."
 
@@ -2817,7 +2817,7 @@ msgstr "Stamping is currently unavailable."
 #: src/app/(public)/routes/[id]/access/page.tsx:89
 #: src/app/(public)/routes/[id]/page.tsx:105
 #: src/components/admin/LivePreview.tsx:38
-#: src/components/map/MapScreen.tsx:565
+#: src/components/map/MapScreen.tsx:561
 #: src/components/map/PageMap.tsx:17
 #: src/components/StopList.tsx:285
 #: src/lib/course-map-route.ts:13
@@ -2946,7 +2946,7 @@ msgid "すべて見る"
 msgstr "See all"
 
 #. placeholder {0}: route.spots.length
-#: src/components/map/MapScreen.tsx:590
+#: src/components/map/MapScreen.tsx:586
 msgid "すべて見る（{0}か所）"
 msgstr "See all ({0} places)"
 
@@ -2983,7 +2983,7 @@ msgstr "Spot information is under preparation."
 msgid "スポット詳細ページの閲覧回数です（スタンプ獲得の有無にかかわらず集計されます）。"
 msgstr "Views of each spot's detail page (counted whether or not a stamp was collected)."
 
-#: src/components/map/MapScreen.tsx:721
+#: src/components/map/MapScreen.tsx:717
 msgid "スポット詳細を見る"
 msgstr "View spot details"
 
@@ -3339,7 +3339,7 @@ msgstr "Passkey verification was canceled. Please try again."
 msgid "バスで約{minutes}分"
 msgstr "About {minutes} min by bus"
 
-#: src/components/map/MapScreen.tsx:544
+#: src/components/map/MapScreen.tsx:540
 msgid "バスで約{n}分"
 msgstr "About {n} min by bus"
 
@@ -4559,7 +4559,7 @@ msgstr "About {minutes} min by vehicle"
 msgid "交通手段"
 msgstr "Transport type"
 
-#: src/components/map/MapScreen.tsx:544
+#: src/components/map/MapScreen.tsx:540
 msgid "交通機関で約{n}分"
 msgstr "~{n} min by transit"
 
@@ -4647,7 +4647,7 @@ msgstr "Alt text (read aloud by screen readers)"
 msgid "仮のコース・位置（未確認）"
 msgstr "Draft course and positions (unchecked)"
 
-#: src/components/map/MapScreenCanvas.tsx:757
+#: src/components/map/MapScreenCanvas.tsx:758
 msgid "仮の位置を表示中（目安）"
 msgstr "Approximate location (unverified)"
 
@@ -6321,7 +6321,7 @@ msgstr "Map style"
 msgid "地図の表示"
 msgstr "Map Display"
 
-#: src/components/map/MapScreenCanvas.tsx:703
+#: src/components/map/MapScreenCanvas.tsx:704
 msgid "地図の表示切替"
 msgstr "Map layers"
 
@@ -6347,7 +6347,7 @@ msgstr "Map details"
 msgid "地図プレビュー"
 msgstr "Map preview"
 
-#: src/components/map/MapScreenCanvas.tsx:801
+#: src/components/map/MapScreenCanvas.tsx:813
 msgid "地図を2D表示にする（北が上）"
 msgstr "Switch to 2D view (north up)"
 
@@ -6396,7 +6396,7 @@ msgid "地図を保存中… {percent}%"
 msgstr "Saving map... {percent}%"
 
 #: src/components/map/MapHelp.tsx:35
-#: src/components/map/MapScreenCanvas.tsx:801
+#: src/components/map/MapScreenCanvas.tsx:813
 msgid "地図を傾ける"
 msgstr "Tilt the map"
 
@@ -6420,7 +6420,7 @@ msgstr "Show map"
 #: src/components/admin/map-editor/MapEditor.tsx:1210
 #: src/components/admin/map-editor/MapEditorLoader.tsx:11
 #: src/components/admin/one-map/OneMapLoader.tsx:11
-#: src/components/map/MapScreenCanvas.tsx:699
+#: src/components/map/MapScreenCanvas.tsx:700
 #: src/components/map/MapScreenCanvasLoader.tsx:12
 #: src/components/map/TrailMap.tsx:565
 #: src/components/map/TrailMapLoader.tsx:12
@@ -6431,7 +6431,7 @@ msgstr "Loading map…"
 msgid "地図上で遥拝場所となる経由地のピンをクリックしてください"
 msgstr "Click the waypoint pin on the map where this spot is worshipped from"
 
-#: src/components/map/MapScreen.tsx:594
+#: src/components/map/MapScreen.tsx:590
 msgid "地図上のスポット表示は準備中です。"
 msgstr "Map pins for this course are coming soon."
 
@@ -6465,9 +6465,9 @@ msgstr "Terrain strength"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1204
 #: src/components/admin/map-editor/MapEditor.tsx:1204
-#: src/components/map/MapScreenCanvas.tsx:769
-#: src/components/map/MapScreenCanvas.tsx:790
-#: src/components/map/MapScreenCanvas.tsx:791
+#: src/components/map/MapScreenCanvas.tsx:770
+#: src/components/map/MapScreenCanvas.tsx:802
+#: src/components/map/MapScreenCanvas.tsx:803
 #: src/components/map/TrailMap.tsx:591
 #: src/components/map/TrailMap.tsx:591
 msgid "地形の陰影"
@@ -6657,8 +6657,8 @@ msgstr "Side trip (optional stop slightly off the main route)"
 msgid "寄り道におすすめ"
 msgstr "Recommended side trip"
 
-#: src/components/map/MapScreenCanvas.tsx:734
-#: src/components/map/MapScreenCanvas.tsx:771
+#: src/components/map/MapScreenCanvas.tsx:735
+#: src/components/map/MapScreenCanvas.tsx:772
 msgid "寄り道ルート"
 msgstr "Side trips"
 
@@ -6822,7 +6822,8 @@ msgstr "Back to shops and facilities"
 msgid "店舗・施設の詳細に戻る"
 msgstr "Back to the shop or facility"
 
-#: src/components/map/MapScreen.tsx:345
+#: src/components/map/MapScreenCanvas.tsx:779
+#: src/components/map/MapScreenCanvas.tsx:780
 msgid "店舗・施設を一覧で見る"
 msgstr "See the list of shops and facilities"
 
@@ -6897,7 +6898,7 @@ msgid "徒歩案内の距離上限"
 msgstr "Transit guidance threshold"
 
 #. placeholder {0}: leg.minutes
-#: src/components/map/MapScreen.tsx:566
+#: src/components/map/MapScreen.tsx:562
 msgid "徒歩約{0}分"
 msgstr "About {0} min walk"
 
@@ -6992,7 +6993,7 @@ msgstr "Select return destination"
 msgid "所要時間（分）"
 msgstr "Duration (min)"
 
-#: src/components/map/MapScreen.tsx:593
+#: src/components/map/MapScreen.tsx:589
 msgid "所要時間は前のスポットからの目安です（休憩を含みません）。実際と異なる場合があります。"
 msgstr "Estimated walking times from the previous spot (excluding breaks). Actual times may vary."
 
@@ -7034,7 +7035,7 @@ msgid "折りたたみ質問（FAQ）"
 msgstr "Collapsible FAQ item"
 
 #: src/components/admin/AdminFrame.tsx:163
-#: src/components/map/MapScreen.tsx:590
+#: src/components/map/MapScreen.tsx:586
 #: src/components/map/MapSheet.tsx:172
 #: src/components/map/MapSheet.tsx:173
 #: src/components/TabBar.tsx:167
@@ -7053,7 +7054,7 @@ msgstr "By {0}"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1195
 #: src/components/admin/map-editor/MapEditor.tsx:1195
-#: src/components/map/MapScreenCanvas.tsx:779
+#: src/components/map/MapScreenCanvas.tsx:791
 #: src/components/map/TrailMap.tsx:580
 msgid "拡大"
 msgstr "Zoom in"
@@ -7351,7 +7352,7 @@ msgstr "{stars, plural, one {# star} other {# stars}} ({n})"
 msgid "時刻表"
 msgstr "Timetable"
 
-#: src/components/map/MapScreen.tsx:650
+#: src/components/map/MapScreen.tsx:646
 #: src/components/map/PlacesPanel.tsx:249
 #: src/components/RouteStats.tsx:45
 #: src/components/RouteStats.tsx:87
@@ -8170,7 +8171,7 @@ msgstr "Location request timed out. Please try again in an open area."
 msgid "現在地は{ageS}秒前の情報です。"
 msgstr "Location last updated {ageS}s ago."
 
-#: src/components/map/MapScreenCanvas.tsx:814
+#: src/components/map/MapScreenCanvas.tsx:826
 msgid "現在地を中心に表示（進行方向が上）"
 msgstr "Center on my location (heading up)"
 
@@ -8643,7 +8644,7 @@ msgstr "End date"
 msgid "経塚"
 msgstr "Sutra mounds"
 
-#: src/components/map/MapScreenCanvas.tsx:633
+#: src/components/map/MapScreenCanvas.tsx:634
 msgid "経塚 {name}"
 msgstr "Sutra mound {name}"
 
@@ -8945,7 +8946,7 @@ msgstr "Height"
 
 #: src/components/admin/map-editor/MapEditor.tsx:1198
 #: src/components/admin/map-editor/MapEditor.tsx:1198
-#: src/components/map/MapScreenCanvas.tsx:779
+#: src/components/map/MapScreenCanvas.tsx:791
 #: src/components/map/TrailMap.tsx:585
 msgid "縮小"
 msgstr "Zoom out"
@@ -9009,7 +9010,7 @@ msgstr "Vending machines"
 msgid "船"
 msgstr "Ferry"
 
-#: src/components/map/MapScreen.tsx:544
+#: src/components/map/MapScreen.tsx:540
 msgid "船で約{n}分"
 msgstr "About {n} min by boat"
 
@@ -9442,8 +9443,8 @@ msgid "該当する店舗・施設はありません。"
 msgstr "No matching places found."
 
 #: src/components/InfoTip.tsx:42
-#: src/components/map/MapScreen.tsx:612
-#: src/components/map/MapScreen.tsx:661
+#: src/components/map/MapScreen.tsx:608
+#: src/components/map/MapScreen.tsx:657
 #: src/components/map/PlacesPanel.tsx:260
 msgid "詳しく見る"
 msgstr "See details"
@@ -9453,7 +9454,7 @@ msgid "詳しく読む"
 msgstr "Read more"
 
 #: src/components/admin/AdminItemForm.tsx:317
-#: src/components/map/MapScreen.tsx:478
+#: src/components/map/MapScreen.tsx:474
 msgid "詳細"
 msgstr "Details"
 
@@ -9462,7 +9463,7 @@ msgstr "Details"
 msgid "詳細を見る"
 msgstr "View details"
 
-#: src/components/map/MapScreen.tsx:439
+#: src/components/map/MapScreen.tsx:435
 #: src/components/map/MapSheet.tsx:147
 msgid "詳細情報"
 msgstr "Details"
@@ -10046,8 +10047,8 @@ msgstr "Friday"
 #: src/components/map/MapHelp.tsx:70
 #: src/components/map/MapHelp.tsx:74
 #: src/components/map/MapLayersSheet.tsx:68
-#: src/components/map/MapScreen.tsx:448
-#: src/components/map/MapScreen.tsx:448
+#: src/components/map/MapScreen.tsx:444
+#: src/components/map/MapScreen.tsx:444
 #: src/components/map/PlacesPanel.tsx:224
 #: src/components/map/StopCard.tsx:51
 #: src/components/map/TrailMap.tsx:540
@@ -10186,7 +10187,7 @@ msgstr "By train, bus, or transit"
 msgid "電車で約{minutes}分"
 msgstr "About {minutes} min by train"
 
-#: src/components/map/MapScreen.tsx:544
+#: src/components/map/MapScreen.tsx:540
 msgid "電車で約{n}分"
 msgstr "About {n} min by train"
 

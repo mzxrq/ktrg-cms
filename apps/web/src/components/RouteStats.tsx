@@ -48,7 +48,7 @@ export function WalkFigures({ route }: { route: Pick<Stats, "distanceKm" | "elev
   return figures.length > 0 ? (
     <dl className="my-4 flex flex-wrap gap-x-3 gap-y-2 @[28rem]:gap-x-5">
       {figures.map(({ label, value }) => (
-        <div key={label} className="border-l-2 border-line pl-2.5">
+        <div key={label} className="border-l-2 border-line pl-2.5 first:border-l-0 first:pl-0">
           <dt className="text-base leading-tight text-muted">{label}</dt>
           <dd className="whitespace-nowrap text-2xl font-bold leading-snug tabular-nums">{value}</dd>
         </div>

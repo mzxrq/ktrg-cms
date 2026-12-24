@@ -6,7 +6,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { GeoJSONSource, Map as MapLibreMap, Marker } from "maplibre-gl";
-import { MinusIcon, MountainIcon, PlusIcon, RouteIcon, WarningIcon } from "@/components/icons";
+import Link from "next/link";
+import { MinusIcon, MountainIcon, PlusIcon, RouteIcon, ShopIcon, WarningIcon } from "@/components/icons";
 import { MapLayersSheet, VISITOR_BASES } from "./MapLayersSheet";
 import { areaCollection, fenceData, type Fence, courseDotState, COURSE_DOT_PX, framePoints, namesThatFit, revealedRouteId, spreadLabels, stampAreas, type LabelBox, type MapScreenPoint, type MapScreenRoute, } from "@/lib/map-screen";
 import { pinPhotoSrc } from "@/lib/pin-photo";
@@ -771,6 +772,17 @@ export function MapScreenCanvas({
               .map((layer) => ({ key: layer, on: layers.has(layer), name: layer === "side" ? t`寄り道ルート` : groupNames[layer], icon: layer === "side" ? <RouteIcon /> : <PlaceGroupPicture group={layer} size={28} />, flip: () => toggleLayer(layer) })),
           ]}
         />
+        {/* The list of shops and facilities: a small button here, so the panel is the courses' alone (2026-12-24, user). */}
+        {routeId ? null : (
+          <Link
+            href={asked && asked !== "all" ? `/places?group=${asked}` : "/places"}
+            aria-label={t`店舗・施設を一覧で見る`}
+            title={t`店舗・施設を一覧で見る`}
+            className="tap-target inline-flex items-center justify-center rounded-full border border-ink bg-paper text-ink shadow-md hover:bg-surface wide:shadow-none"
+          >
+            <ShopIcon />
+          </Link>
+        )}
         {(["in", "out"] as const).map((sign) => (
           <button
             key={sign}

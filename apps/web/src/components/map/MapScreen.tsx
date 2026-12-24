@@ -5,7 +5,7 @@ import { DraftPositionNote, NoStampChip, StampCard } from "@/components/StopPart
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, } from "react";
 import { useLingui } from "@lingui/react/macro";
-import { ChevronUpIcon, CloseIcon, ExternalIcon, ListIcon, StampIcon } from "@/components/icons";
+import { ChevronUpIcon, CloseIcon, ExternalIcon, StampIcon } from "@/components/icons";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { ElevationProfile } from "@/components/ElevationProfile";
 import { PlaceLine } from "@/components/PlaceLine";
@@ -339,11 +339,7 @@ export function MapScreen({
   const hasDetail = route !== null || place !== null;
 
   const homeBody = (
-    <div className="flex flex-col gap-5 px-4 pb-4">
-      <Link href={asked && asked !== "all" ? `/places?group=${asked}` : "/places"} className={buttonStyle("secondary", "md", "flex wide:mt-2")}>
-        <ListIcon />
-        {t`店舗・施設を一覧で見る`}
-      </Link>
+    <div className="px-4 pb-4 wide:pt-2">
       <CourseList routes={routes} onChoose={chooseRoute} locale={locale} />
     </div>
   );
