@@ -45,7 +45,7 @@ const MOTIFS = [
 ];
 
 /** `number` is left out for a sample seal (the legend): the first motif and no number plate. */
-export function Seal({ state, number, rough = false, className = "" }: { state: StampState; number?: number; rough?: boolean; className?: string }) {
+export function Seal({ state, number, rough = false, plate = true, className = "" }: { state: StampState; number?: number; rough?: boolean; /** Off where the seal is too small to read its number. */ plate?: boolean; className?: string }) {
   const n = number ?? 1;
   const motif = MOTIFS[(n - 1) % MOTIFS.length];
   const stamped = state === "stamped";
@@ -72,7 +72,7 @@ export function Seal({ state, number, rough = false, className = "" }: { state: 
         {motif}
       </g>
       {/* The number on its own plate: white with the seal's red when pressed, so it reads at any size. */}
-      {number === undefined ? null : (
+      {number === undefined || !plate ? null : (
         <>
       <rect x="33" y="66" width="34" height="19" rx="9.5" className={stamped ? "fill-on-shu" : "fill-paper stroke-muted"} strokeWidth={stamped ? 0 : 1.5} opacity={state === "empty" ? 0.7 : 1} />
       <text x="50" y="80.5" textAnchor="middle" fontWeight="700" fontSize="15" className={`font-serif ${stamped ? "fill-shu" : state === "next" ? "fill-accent" : "fill-muted"}`} style={{ fontVariantNumeric: "tabular-nums" }}>

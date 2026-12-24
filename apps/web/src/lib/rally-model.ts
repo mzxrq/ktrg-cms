@@ -31,40 +31,8 @@ export interface RallyItem {
   slots: RallySlot[];
 }
 
-/**
- * What a stamp seal says besides its number, for the sutra mound rally only (other rallies show just the number).
- * A mound's name is "place・chapter" (友ヶ島・序品): the place can be long, so the seal shows only the chapter, the
- * part after the last "・". It is always the Japanese chapter, in every language: the romanised chapter names
- * (Gohyakudeshijukihon, Yakuoubosatsuhonjihon ...) are long single words that do not fit a seal, while the kanji
- * are short and are the real inscription. The English name stays in the rally list. A name with no separator
- * is shown as it is.
- */
-export function sealName(nameJa: string): string {
-  const parts = nameJa.split("・");
-  return (parts[parts.length - 1] as string).trim() || nameJa;
-}
-
 /** A rally with no places yet (a course whose spots are not published) is shown as 準備中. */
 export const isSoon = (rally: RallyItem) => rally.total === 0;
-
-/**
- * The rally to show first: the one the visitor stamped in most recently. If they have not stamped
- * anywhere, the mound rally (the main one); with nothing at all, null. Rallies with no places yet
- * are never featured.
- */
-export function pickFeatured(rallies: readonly RallyItem[]): RallyItem | null {
-  const ready = rallies.filter((r) => !isSoon(r));
-  const stamped = ready.filter((r) => r.lastStampedAt !== null);
-  if (stamped.length > 0) {
-    return stamped.reduce((best, r) => (Date.parse(r.lastStampedAt!) > Date.parse(best.lastStampedAt!) ? r : best));
-  }
-  return ready.find((r) => r.kind === "mounds") ?? ready[0] ?? null;
-}
-
-/** Every rally except the featured one: the mound rally first, then the courses in trail order. */
-export function otherRallies(rallies: readonly RallyItem[], featured: RallyItem | null): RallyItem[] {
-  return rallies.filter((r) => r.id !== featured?.id).sort((a, b) => a.order - b.order);
-}
 
 /** The first place not yet stamped, or undefined when all are (or the visitor is signed out). */
 export function nextSlot(rally: RallyItem): RallySlot | undefined {

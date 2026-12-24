@@ -72,7 +72,6 @@ Do the shared pieces first: they appear on every page, so every later page alrea
 | Stop | `/spots/<id>` | `SpotSheet` (13), `SpotStats` (14), `StampHere` (19), `SpotGallery`, `NearbyPlaces` |
 | Shops and facilities | `/places`, `/places/<id>` | `app/(public)/places`, `components/places/*`, `PlaceFacts`, `PlaceDialog` |
 | Rallies | `/rallies`, `/rallies/<id>` | `RallyViews` (21), `RallyBook` (12), `RallyNearbyStamp` (16), `RallyTrail`, `StampGrid`, `StampLegend`, `StampOutbox` (11), `StampProgressPopup`, `CertificateButton` |
-| Badges | `/badges` | `app/(public)/badges` |
 | Blog and pages | `/blog`, `/p/<slug>` | `app/(public)/blog`, `components/blog/*` |
 | Notices, status | `/notices`, `/status` | `app/(public)/notices`, `StatusChecks` |
 | Grading, guide, FAQ | `/grading`, `/guide`, `/faq` | `app/(public)/grading`, `guide`, `faq` |

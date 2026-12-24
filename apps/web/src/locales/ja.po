@@ -332,11 +332,6 @@ msgstr "{due}（日本時間）に、アカウントおよびすべての記録�
 msgid "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 msgstr "{due}（日本時間）に、アカウントおよびすべての記録が削除されます。異議がある場合は理由を送信してください。管理者が確認します。"
 
-#. placeholder {0}: routes.length
-#: src/app/(public)/badges/page.tsx:49
-msgid "{earned} / {0} コース"
-msgstr "{earned} / {0} コース"
-
 #: src/components/auth/EmailCodeStep.tsx:56
 msgid "{email} に6桁の認証コードを送信しました。"
 msgstr "{email} に6桁の認証コードを送信しました。"
@@ -473,15 +468,15 @@ msgstr "{name}まで"
 msgid "{name}を空にして初期テキストに戻す"
 msgstr "{name}を空にして初期テキストに戻す"
 
-#: src/components/StampGrid.tsx:52
+#: src/components/StampGrid.tsx:26
 msgid "{number}番 スタンプ済み"
 msgstr "{number}番 スタンプ済み"
 
-#: src/components/StampGrid.tsx:55
+#: src/components/StampGrid.tsx:29
 msgid "{number}番 未獲得"
 msgstr "{number}番 未獲得"
 
-#: src/components/StampGrid.tsx:54
+#: src/components/StampGrid.tsx:28
 msgid "{number}番 次のスタンプ"
 msgstr "{number}番 次のスタンプ"
 
@@ -1089,9 +1084,9 @@ msgstr "あ"
 msgid "アウトドア"
 msgstr "アウトドア"
 
-#: src/app/(public)/sitemap/page.tsx:122
+#: src/app/(public)/sitemap/page.tsx:121
 #: src/components/admin/AdminProfileMenu.tsx:144
-#: src/components/SiteHeader.tsx:362
+#: src/components/SiteHeader.tsx:365
 msgid "アカウント"
 msgstr "アカウント"
 
@@ -1115,7 +1110,7 @@ msgstr "アカウントの削除を予定しています"
 msgid "アカウントを作成した参加者"
 msgstr "アカウントを作成した参加者"
 
-#: src/app/(public)/sitemap/page.tsx:126
+#: src/app/(public)/sitemap/page.tsx:125
 msgid "アカウントを作成できます。"
 msgstr "アカウントを作成できます。"
 
@@ -1139,7 +1134,7 @@ msgstr "アカウントを登録しませんか？"
 msgid "アカウント登録なしでもスタンプを獲得できます。"
 msgstr "アカウント登録なしでもスタンプを獲得できます。"
 
-#: src/components/SiteHeader.tsx:373
+#: src/components/SiteHeader.tsx:376
 msgid "アカウント設定"
 msgstr "アカウント設定"
 
@@ -1233,16 +1228,14 @@ msgstr "アップロード済みの写真から選ぶ"
 msgid "アップロード済みの写真です。選んで「この写真を使う」を押すと、その写真のリンクが入ります。"
 msgstr "アップロード済みの写真です。選んで「この写真を使う」を押すと、その写真のリンクが入ります。"
 
-#. placeholder {0}: near.left
 #. placeholder {0}: rally.total - stamped
-#: src/app/(public)/badges/page.tsx:69
 #: src/app/(public)/rallies/[id]/page.tsx:147
 msgid "あと{0}か所"
 msgstr "あと{0}か所"
 
-#: src/components/RallyViews.tsx:105
-msgid "あと{remaining}か所"
-msgstr "あと{remaining}か所"
+#: src/components/StampBook.tsx:223
+msgid "あと{left}か所"
+msgstr "あと{left}か所"
 
 #: src/components/InstallNudge.tsx:100
 #: src/components/InstallNudge.tsx:101
@@ -1268,15 +1261,15 @@ msgstr "アドバイス"
 msgid "アニメーション"
 msgstr "アニメーション"
 
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:132
 msgid "アプリが正常に動いているかを確認できます。"
 msgstr "アプリが正常に動いているかを確認できます。"
 
-#: src/app/(public)/sitemap/page.tsx:136
+#: src/app/(public)/sitemap/page.tsx:135
 msgid "アプリで使っているソフトウェアと地図のライセンスです。"
 msgstr "アプリで使っているソフトウェアと地図のライセンスです。"
 
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:133
 msgid "アプリをご利用いただく際の規約です。"
 msgstr "アプリをご利用いただく際の規約です。"
 
@@ -1330,10 +1323,6 @@ msgstr "エラーが発生しました。しばらく時間をおいてから再
 msgid "おすすめ"
 msgstr "おすすめ"
 
-#: src/components/RallyViews.tsx:73
-msgid "おすすめのスタンプラリー"
-msgstr "おすすめのスタンプラリー"
-
 #: src/components/admin/HomeSectionsForm.tsx:69
 msgid "オフ（標準）の場合は通常のスクロール表示になります。"
 msgstr "オフ（標準）の場合は通常のスクロール表示になります。"
@@ -1375,7 +1364,7 @@ msgstr "お住まいは未設定です"
 msgid "お名前"
 msgstr "お名前"
 
-#: src/app/(public)/sitemap/page.tsx:123
+#: src/app/(public)/sitemap/page.tsx:122
 msgid "お名前などの登録内容を確認・変更できます。"
 msgstr "お名前などの登録内容を確認・変更できます。"
 
@@ -1428,10 +1417,11 @@ msgid "カードを削除"
 msgstr "カードを削除"
 
 #: src/app/(admin)/admin/pages/page.tsx:24
-#: src/app/(public)/rallies/page.tsx:44
-#: src/app/(public)/sitemap/page.tsx:119
+#: src/app/(public)/rallies/page.tsx:67
+#: src/app/(public)/sitemap/page.tsx:118
 #: src/components/admin/PageTextEditor.tsx:63
-#: src/components/SiteHeader.tsx:295
+#: src/components/SiteHeader.tsx:284
+#: src/components/SiteHeader.tsx:298
 msgid "ガイド"
 msgstr "ガイド"
 
@@ -1578,10 +1568,6 @@ msgstr "コース{0}"
 msgid "コース{courseOrder}"
 msgstr "コース{courseOrder}"
 
-#: src/components/RallyViews.tsx:173
-msgid "コース{order}"
-msgstr "コース{order}"
-
 #: src/components/admin/RallyMemberPicker.tsx:55
 msgid "コースがまだありません。"
 msgstr "コースがまだありません。"
@@ -1593,10 +1579,6 @@ msgstr "コースがまだ登録されていません。「新しいコース」
 #: src/components/navigation/NavigationHud.tsx:311
 msgid "コースから外れています"
 msgstr "コースから外れています"
-
-#: src/app/(public)/badges/page.tsx:77
-msgid "コースが公開されると、ここにバッジが表示されます。"
-msgstr "コースが公開されると、ここにバッジが表示されます。"
 
 #: src/components/admin/RallyCreate.tsx:76
 msgid "コースで構成"
@@ -1619,6 +1601,10 @@ msgstr "コースに戻る"
 #: src/app/(public)/grading/page.tsx:57
 msgid "コースの「体力の目安」と「道の険しさ」は、歩く前に難易度を把握するための目安で、どちらも星の数で表します。星が少ないほど歩きやすいコースです。あくまで簡易的な目安であり、公式の基準ではありません。天候や体調によって負担の感じ方は変わります。"
 msgstr "コースの「体力の目安」と「道の険しさ」は、歩く前に難易度を把握するための目安で、どちらも星の数で表します。星が少ないほど歩きやすいコースです。あくまで簡易的な目安であり、公式の基準ではありません。天候や体調によって負担の感じ方は変わります。"
+
+#: src/app/(public)/rallies/page.tsx:107
+msgid "コースのスタンプ"
+msgstr "コースのスタンプ"
 
 #: src/components/admin/one-map/OneMap.tsx:267
 msgid "コースのページを開く"
@@ -1725,7 +1711,6 @@ msgstr "コースを編集"
 
 #: src/components/landing/HomeProgress.tsx:73
 #: src/components/map/MapHelp.tsx:13
-#: src/components/RallyViews.tsx:251
 msgid "コースを見る"
 msgstr "コースを見る"
 
@@ -1758,7 +1743,7 @@ msgstr "コースを選択"
 #: src/components/admin/NewCourseSetup.tsx:40
 #: src/components/admin/RouteEditor.tsx:516
 #: src/components/admin/RouteEditor.tsx:521
-#: src/components/SiteHeader.tsx:101
+#: src/components/SiteHeader.tsx:102
 msgid "コース一覧"
 msgstr "コース一覧"
 
@@ -1779,7 +1764,7 @@ msgstr "コース一覧を見る"
 msgid "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
 msgstr "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
 
-#: src/app/(public)/badges/page.tsx:44
+#: src/app/(public)/rallies/page.tsx:110
 msgid "コース内のすべてのスポットでスタンプを集めると、そのコースのバッジを獲得できます。"
 msgstr "コース内のすべてのスポットでスタンプを集めると、そのコースのバッジを獲得できます。"
 
@@ -1818,10 +1803,6 @@ msgstr "コース外・直線案内"
 #: src/components/navigation/NavigationHud.tsx:394
 msgid "コース外・迂回ルート"
 msgstr "コース外・迂回ルート"
-
-#: src/app/(public)/sitemap/page.tsx:118
-msgid "コース完歩で獲得できるバッジを確認できます。"
-msgstr "コース完歩で獲得できるバッジを確認できます。"
 
 #: src/app/(public)/grading/page.tsx:73
 msgid "コース定数 ＝ 1.8 × 時間（h） ＋ 0.3 × 距離（km） ＋ 10 × 登り（km） ＋ 0.6 × 下り（km）"
@@ -1912,7 +1893,7 @@ msgstr "このアカウントは現在制限されています。スタンプの
 msgid "このアカウントへ送信する"
 msgstr "このアカウントへ送信する"
 
-#: src/components/SiteHeader.tsx:470
+#: src/components/SiteHeader.tsx:473
 msgid "このアプリについて"
 msgstr "このアプリについて"
 
@@ -2424,6 +2405,10 @@ msgstr "コメントを検索"
 msgid "コメントを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr "コメントを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 
+#: src/components/StampBook.tsx:104
+msgid "これまでに <0>{count}</0> 個のスタンプ"
+msgstr "これまでに <0>{count}</0> 個のスタンプ"
+
 #: src/components/admin/SiteSettingsForm.tsx:133
 msgid "コントラスト"
 msgstr "コントラスト"
@@ -2457,7 +2442,7 @@ msgstr "ご利用のきっかけ"
 msgid "ご本人確認"
 msgstr "ご本人確認"
 
-#: src/app/(public)/sitemap/page.tsx:131
+#: src/app/(public)/sitemap/page.tsx:130
 msgid "ご案内"
 msgstr "ご案内"
 
@@ -2540,11 +2525,11 @@ msgstr "シート（CSV）から取り込む"
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr "シートの高さ（上下の矢印キーで調整できます）"
 
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:132
 #: src/app/(public)/status/page.tsx:9
 #: src/app/(public)/status/page.tsx:18
 #: src/components/SiteFooter.tsx:23
-#: src/components/SiteHeader.tsx:473
+#: src/components/SiteHeader.tsx:476
 msgid "システム状況"
 msgstr "システム状況"
 
@@ -2641,10 +2626,6 @@ msgstr "スタンプスポット"
 msgid "スタンプスポット {spotCount}か所"
 msgstr "スタンプスポット {spotCount}か所"
 
-#: src/components/RallyViews.tsx:269
-msgid "スタンプスポットの付近でボタンを押すと、スタンプを獲得できます。現在地はボタンを押したときに1回だけ確認し、位置情報は保存されません。"
-msgstr "スタンプスポットの付近でボタンを押すと、スタンプを獲得できます。現在地はボタンを押したときに1回だけ確認し、位置情報は保存されません。"
-
 #: src/components/StampHere.tsx:261
 msgid "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
 msgstr "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
@@ -2660,6 +2641,10 @@ msgstr "スタンプスポットの近くにいるか確認するため、端末
 #: src/components/map/MapScreen.tsx:629
 msgid "スタンプスポットは準備中です。"
 msgstr "スタンプスポットは準備中です。"
+
+#: src/components/StampBook.tsx:69
+msgid "スタンプスポットを訪れる"
+msgstr "スタンプスポットを訪れる"
 
 #: src/components/StopParts.tsx:12
 msgid "スタンプなし"
@@ -2695,8 +2680,6 @@ msgid "スタンプの記録を引き継ぐには、スマートフォンでも�
 msgstr "スタンプの記録を引き継ぐには、スマートフォンでも同じアカウントでログインしてください。"
 
 #: src/app/(public)/rallies/[id]/page.tsx:146
-#: src/components/RallyViews.tsx:108
-#: src/components/RallyViews.tsx:199
 msgid "スタンプの進捗"
 msgstr "スタンプの進捗"
 
@@ -2704,7 +2687,7 @@ msgstr "スタンプの進捗"
 msgid "スタンプの進捗、次のスポット、最新のお知らせをまとめて確認できます。"
 msgstr "スタンプの進捗、次のスポット、最新のお知らせをまとめて確認できます。"
 
-#: src/app/(public)/sitemap/page.tsx:119
+#: src/app/(public)/sitemap/page.tsx:118
 msgid "スタンプの集め方と、アプリの使い方を説明しています。"
 msgstr "スタンプの集め方と、アプリの使い方を説明しています。"
 
@@ -2716,15 +2699,13 @@ msgstr "スタンプは{from}でも獲得できます"
 msgid "スタンプは{from}で獲得できます"
 msgstr "スタンプは{from}で獲得できます"
 
-#: src/app/(public)/badges/page.tsx:38
 #: src/app/(public)/rallies/[id]/page.tsx:99
-#: src/app/(public)/rallies/page.tsx:21
-#: src/app/(public)/rallies/page.tsx:37
+#: src/app/(public)/rallies/page.tsx:24
+#: src/app/(public)/rallies/page.tsx:65
 #: src/app/(public)/sitemap/page.tsx:116
 #: src/app/(public)/sitemap/page.tsx:117
 #: src/components/pages/PageViews.tsx:33
-#: src/components/RallyViews.tsx:173
-#: src/components/SiteHeader.tsx:103
+#: src/components/SiteHeader.tsx:104
 msgid "スタンプラリー"
 msgstr "スタンプラリー"
 
@@ -2732,11 +2713,7 @@ msgstr "スタンプラリー"
 msgid "スタンプラリーに戻る"
 msgstr "スタンプラリーに戻る"
 
-#: src/components/RallyViews.tsx:272
-msgid "スタンプラリーは、経塚をめぐる「経塚ラリー」とコースごとの「コースラリー」の2種類があります。同じスポットで獲得したスタンプは両方のラリーにカウントされます。"
-msgstr "スタンプラリーは、経塚をめぐる「経塚ラリー」とコースごとの「コースラリー」の2種類があります。同じスポットで獲得したスタンプは両方のラリーにカウントされます。"
-
-#: src/app/(public)/rallies/page.tsx:61
+#: src/app/(public)/rallies/page.tsx:121
 msgid "スタンプラリーは準備中です。"
 msgstr "スタンプラリーは準備中です。"
 
@@ -2748,7 +2725,7 @@ msgstr "スタンプラリーは準備中です。"
 msgid "スタンプラリーを見る"
 msgstr "スタンプラリーを見る"
 
-#: src/app/(public)/rallies/page.tsx:70
+#: src/app/(public)/rallies/page.tsx:99
 msgid "スタンプラリー一覧"
 msgstr "スタンプラリー一覧"
 
@@ -2911,10 +2888,14 @@ msgstr "すべてのコースを距離・所要時間・難易度で比較でき
 msgid "すべてのスタンプを獲得しました！"
 msgstr "すべてのスタンプを獲得しました！"
 
+#: src/components/StampBook.tsx:279
+msgid "すべてのスタンプを見る"
+msgstr "すべてのスタンプを見る"
+
 #: src/app/(public)/sitemap/page.tsx:15
 #: src/app/(public)/sitemap/page.tsx:67
 #: src/components/SiteFooter.tsx:26
-#: src/components/SiteHeader.tsx:477
+#: src/components/SiteHeader.tsx:480
 msgid "すべてのページ"
 msgstr "すべてのページ"
 
@@ -2937,10 +2918,6 @@ msgstr "すべて外す"
 #: src/components/admin/map-editor/MapEditor.tsx:1161
 msgid "すべて曲線にする"
 msgstr "すべて曲線にする"
-
-#: src/components/RallyViews.tsx:105
-msgid "すべて獲得しました！"
-msgstr "すべて獲得しました！"
 
 #: src/components/landing/TrailNotices.tsx:101
 msgid "すべて見る"
@@ -3036,10 +3013,11 @@ msgstr "そのまま"
 #: src/components/map/PlacesPanel.tsx:51
 #: src/components/navigation/NavMore.tsx:28
 #: src/components/PointKindName.tsx:22
-#: src/components/SiteHeader.tsx:417
+#: src/components/SiteHeader.tsx:420
 msgid "その他"
 msgstr "その他"
 
+#: src/app/(public)/rallies/page.tsx:115
 #: src/components/landing/CourseCards.tsx:96
 msgid "その他のコースは準備中です。"
 msgstr "その他のコースは準備中です。"
@@ -3142,7 +3120,7 @@ msgid "データを読み込めませんでした。時間をおいてページ�
 msgstr "データを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 
 #: src/components/admin/AdminProfileMenu.tsx:163
-#: src/components/SiteHeader.tsx:442
+#: src/components/SiteHeader.tsx:445
 msgid "テーマ"
 msgstr "テーマ"
 
@@ -3316,7 +3294,7 @@ msgstr "パスキー（顔・指紋）で登録する"
 msgid "パスキーが設定されていません。メールの認証コードで確認してください。"
 msgstr "パスキーが設定されていません。メールの認証コードで確認してください。"
 
-#: src/app/(public)/sitemap/page.tsx:128
+#: src/app/(public)/sitemap/page.tsx:127
 msgid "パスキーなどのログイン方法を管理できます。"
 msgstr "パスキーなどのログイン方法を管理できます。"
 
@@ -3438,18 +3416,6 @@ msgstr "パソコン幅"
 msgid "バックグラウンド中は位置情報の取得を一時停止しています。"
 msgstr "バックグラウンド中は位置情報の取得を一時停止しています。"
 
-#: src/app/(public)/badges/page.tsx:16
-#: src/app/(public)/badges/page.tsx:41
-#: src/app/(public)/rallies/page.tsx:40
-#: src/app/(public)/sitemap/page.tsx:118
-#: src/components/SiteHeader.tsx:291
-msgid "バッジ"
-msgstr "バッジ"
-
-#: src/app/(public)/badges/page.tsx:76
-msgid "バッジは準備中です。"
-msgstr "バッジは準備中です。"
-
 #: src/components/admin/BannerOrder.tsx:85
 msgid "バナーがまだ登録されていません。「新しいバナー」から作成してください。"
 msgstr "バナーがまだ登録されていません。「新しいバナー」から作成してください。"
@@ -3520,13 +3486,13 @@ msgstr "フェリーで約{minutes}分"
 
 #: src/app/(public)/bookmarks/page.tsx:11
 #: src/app/(public)/bookmarks/page.tsx:20
-#: src/app/(public)/sitemap/page.tsx:124
-#: src/components/SiteHeader.tsx:105
-#: src/components/SiteHeader.tsx:422
+#: src/app/(public)/sitemap/page.tsx:123
+#: src/components/SiteHeader.tsx:106
+#: src/components/SiteHeader.tsx:425
 msgid "ブックマーク"
 msgstr "ブックマーク"
 
-#: src/app/(public)/sitemap/page.tsx:124
+#: src/app/(public)/sitemap/page.tsx:123
 msgid "ブックマークしたコースやスポットをまとめて確認できます。"
 msgstr "ブックマークしたコースやスポットをまとめて確認できます。"
 
@@ -3559,11 +3525,11 @@ msgid "フッター"
 msgstr "フッター"
 
 #: src/app/(admin)/admin/pages/page.tsx:26
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:134
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
 #: src/components/SiteFooter.tsx:32
-#: src/components/SiteHeader.tsx:475
+#: src/components/SiteHeader.tsx:478
 msgid "プライバシーポリシー"
 msgstr "プライバシーポリシー"
 
@@ -3608,8 +3574,8 @@ msgstr "プレビュー（利用者に見える動画）"
 #: src/components/admin/HomeLayoutEditor.tsx:60
 #: src/components/BookmarkList.tsx:55
 #: src/components/landing/BlogCard.tsx:43
-#: src/components/SiteHeader.tsx:107
-#: src/components/SiteHeader.tsx:427
+#: src/components/SiteHeader.tsx:108
+#: src/components/SiteHeader.tsx:430
 msgid "ブログ"
 msgstr "ブログ"
 
@@ -3637,7 +3603,7 @@ msgstr "ブログ一覧"
 #: src/app/(public)/profile/page.tsx:26
 #: src/app/(public)/settings/devices/page.tsx:23
 #: src/app/(public)/settings/passkeys/page.tsx:23
-#: src/app/(public)/sitemap/page.tsx:123
+#: src/app/(public)/sitemap/page.tsx:122
 #: src/components/ProfileCard.tsx:39
 msgid "プロフィール"
 msgstr "プロフィール"
@@ -3750,7 +3716,7 @@ msgstr "ベースの地図"
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:182
 #: src/components/site-tabs.tsx:13
-#: src/components/SiteHeader.tsx:253
+#: src/components/SiteHeader.tsx:254
 #: src/components/TabBar.tsx:153
 msgid "ホーム"
 msgstr "ホーム"
@@ -3818,7 +3784,6 @@ msgstr "まだスタンプがありません。"
 
 #: src/app/(public)/rallies/[id]/page.tsx:147
 #: src/components/landing/HomeProgress.tsx:97
-#: src/components/RallyViews.tsx:105
 msgid "まだスタンプはありません。"
 msgstr "まだスタンプはありません。"
 
@@ -3911,7 +3876,7 @@ msgstr "メールを追加する"
 msgid "メインの写真"
 msgstr "メインの写真"
 
-#: src/components/SiteHeader.tsx:339
+#: src/components/SiteHeader.tsx:342
 #: src/components/TabBar.tsx:175
 msgid "メインメニュー"
 msgstr "メインメニュー"
@@ -3929,7 +3894,7 @@ msgid "メイン画像上のキャッチコピー"
 msgstr "メイン画像上のキャッチコピー"
 
 #: src/components/admin/AdminNav.tsx:70
-#: src/components/SiteHeader.tsx:324
+#: src/components/SiteHeader.tsx:327
 #: src/components/TabBar.tsx:221
 #: src/components/TabBar.tsx:240
 msgid "メニュー"
@@ -3959,10 +3924,6 @@ msgstr "メニューを開く"
 #: src/components/admin/AdminFrame.tsx:196
 msgid "メニューを隠す"
 msgstr "メニューを隠す"
-
-#: src/app/(public)/badges/page.tsx:63
-msgid "もうすぐ獲得できるバッジ"
-msgstr "もうすぐ獲得できるバッジ"
 
 #: src/components/admin/PublishedEditDialog.tsx:53
 msgid "もう一度公開するときは、「経由地」タブで「公開する」を押してください。"
@@ -4016,14 +3977,14 @@ msgid "ゆったり"
 msgstr "ゆったり"
 
 #: src/app/(admin)/admin/pages/page.tsx:23
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:131
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:20
-#: src/components/SiteHeader.tsx:472
+#: src/components/SiteHeader.tsx:475
 msgid "よくあるご質問"
 msgstr "よくあるご質問"
 
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:131
 msgid "よくある質問と回答をまとめています。"
 msgstr "よくある質問と回答をまとめています。"
 
@@ -4043,9 +4004,9 @@ msgstr "より引用しています。"
 msgid "よろしければアンケートにご協力ください（回答は任意です。あとから変更できます）。"
 msgstr "よろしければアンケートにご協力ください（回答は任意です。あとから変更できます）。"
 
-#: src/app/(public)/sitemap/page.tsx:136
+#: src/app/(public)/sitemap/page.tsx:135
 #: src/components/SiteFooter.tsx:35
-#: src/components/SiteHeader.tsx:476
+#: src/components/SiteHeader.tsx:479
 msgid "ライセンス情報"
 msgstr "ライセンス情報"
 
@@ -4105,12 +4066,6 @@ msgstr "ラリーの編集（管理）"
 #: src/components/BackLink.tsx:42
 msgid "ラリーの詳細に戻る"
 msgstr "ラリーの詳細に戻る"
-
-#: src/components/RallyViews.tsx:84
-#: src/components/RallyViews.tsx:133
-#: src/components/RallyViews.tsx:235
-msgid "ラリーの詳細を見る"
-msgstr "ラリーの詳細を見る"
 
 #: src/app/(admin)/admin/rallies/page.tsx:23
 msgid "ラリーはコース単位または経由地単位で作成できます。名称を選択すると、名称・公開状態・構成内容を編集できます。"
@@ -4299,7 +4254,7 @@ msgstr "レポートを読み込めませんでした。リンクの有効期限
 #: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
 #: src/components/settings/DeviceList.tsx:77
-#: src/components/SiteHeader.tsx:389
+#: src/components/SiteHeader.tsx:392
 msgid "ログアウト"
 msgstr "ログアウト"
 
@@ -4307,17 +4262,17 @@ msgstr "ログアウト"
 msgid "ログアウトしました。"
 msgstr "ログアウトしました。"
 
-#: src/components/SiteHeader.tsx:182
+#: src/components/SiteHeader.tsx:183
 msgid "ログアウトしますか？"
 msgstr "ログアウトしますか？"
 
-#: src/components/SiteHeader.tsx:184
+#: src/components/SiteHeader.tsx:185
 msgid "ログアウトする"
 msgstr "ログアウトする"
 
 #: src/app/(public)/login/page.tsx:16
 #: src/app/(public)/login/page.tsx:33
-#: src/app/(public)/sitemap/page.tsx:125
+#: src/app/(public)/sitemap/page.tsx:124
 #: src/components/auth/LoginFlow.tsx:97
 #: src/components/auth/LoginFlow.tsx:131
 #: src/components/auth/PasswordUndo.tsx:35
@@ -4328,7 +4283,7 @@ msgstr "ログアウトする"
 #: src/components/ProfileSettings.tsx:224
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
-#: src/components/SiteHeader.tsx:404
+#: src/components/SiteHeader.tsx:407
 msgid "ログイン"
 msgstr "ログイン"
 
@@ -4368,7 +4323,7 @@ msgstr "ログイン前に押したスタンプがあります"
 
 #: src/app/(public)/settings/passkeys/page.tsx:12
 #: src/app/(public)/settings/passkeys/page.tsx:26
-#: src/app/(public)/sitemap/page.tsx:128
+#: src/app/(public)/sitemap/page.tsx:127
 #: src/components/ProfileSettings.tsx:228
 msgid "ログイン方法"
 msgstr "ログイン方法"
@@ -4933,7 +4888,7 @@ msgstr "修正"
 msgid "修正して承認"
 msgstr "修正して承認"
 
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:134
 msgid "個人情報と位置情報の扱いについて説明しています。"
 msgstr "個人情報と位置情報の扱いについて説明しています。"
 
@@ -5094,7 +5049,7 @@ msgstr "公開サイトで見る"
 msgid "公開され次第、ここにコースが表示されます。"
 msgstr "公開され次第、ここにコースが表示されます。"
 
-#: src/app/(public)/rallies/page.tsx:62
+#: src/app/(public)/rallies/page.tsx:122
 msgid "公開され次第、ここにスタンプラリーが表示されます。"
 msgstr "公開され次第、ここにスタンプラリーが表示されます。"
 
@@ -5263,10 +5218,6 @@ msgstr "最初のコース"
 msgid "最初のスタンプを集めてみましょう。スポットは全{total}か所です。"
 msgstr "最初のスタンプを集めてみましょう。スポットは全{total}か所です。"
 
-#: src/components/RallyViews.tsx:94
-msgid "最初のラリー"
-msgstr "最初のラリー"
-
 #: src/components/admin/NewCourseSetup.tsx:32
 msgid "最初の経由地"
 msgstr "最初の経由地"
@@ -5292,9 +5243,9 @@ msgstr "最寄りアクセス"
 msgid "最小"
 msgstr "最小"
 
-#: src/components/RallyViews.tsx:97
-msgid "最終スタンプ：{when}"
-msgstr "最終スタンプ：{when}"
+#: src/components/StampBook.tsx:38
+msgid "最新のスタンプ"
+msgstr "最新のスタンプ"
 
 #. placeholder {0}: formatUpdated(locale, d.lastSeenAt)
 #: src/components/settings/DeviceList.tsx:73
@@ -5308,6 +5259,10 @@ msgstr "最終更新"
 #: src/components/LastUpdated.tsx:9
 msgid "最終更新：{day}"
 msgstr "最終更新：{day}"
+
+#: src/components/StampBook.tsx:273
+msgid "最近のスタンプ"
+msgstr "最近のスタンプ"
 
 #: src/components/admin/RecentActivity.tsx:24
 msgid "最近の変更"
@@ -5588,10 +5543,10 @@ msgid "利用者向けの地図（マップ画面・コース詳細ページ）�
 msgstr "利用者向けの地図（マップ画面・コース詳細ページ）の表示スタイルです。管理画面の編集用マップは視認性のため常に「標準」で表示されます。"
 
 #: src/app/(admin)/admin/pages/page.tsx:25
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:133
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
-#: src/components/SiteHeader.tsx:474
+#: src/components/SiteHeader.tsx:477
 msgid "利用規約"
 msgstr "利用規約"
 
@@ -6269,6 +6224,10 @@ msgstr "地図から選択"
 msgid "地図ツール"
 msgstr "地図ツール"
 
+#: src/components/StampBook.tsx:91
+msgid "地図でスポットを探す"
+msgstr "地図でスポットを探す"
+
 #: src/components/admin/AccessPointsEditor.tsx:98
 msgid "地図で位置を見る（新しいタブ）"
 msgstr "地図で位置を見る（新しいタブ）"
@@ -6811,7 +6770,7 @@ msgstr "広げる"
 #: src/app/(public)/sitemap/page.tsx:93
 #: src/components/admin/one-map/OneMap.tsx:302
 #: src/components/admin/one-map/OneMap.tsx:394
-#: src/components/SiteHeader.tsx:432
+#: src/components/SiteHeader.tsx:435
 msgid "店舗・施設"
 msgstr "店舗・施設"
 
@@ -6975,7 +6934,7 @@ msgstr "戻り用の経由地を別に作成する必要はありません。利
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:288
 #: src/components/navigation/NavPrompts.tsx:147
-#: src/components/SiteHeader.tsx:242
+#: src/components/SiteHeader.tsx:243
 msgid "戻る"
 msgstr "戻る"
 
@@ -7154,7 +7113,7 @@ msgstr "文字とボタンの大きさ"
 msgid "文字のみ小さくなります。ボタンの大きさは標準のままです。"
 msgstr "文字のみ小さくなります。ボタンの大きさは標準のままです。"
 
-#: src/app/(public)/sitemap/page.tsx:127
+#: src/app/(public)/sitemap/page.tsx:126
 msgid "文字の大きさや画面の見え方を変更できます。"
 msgstr "文字の大きさや画面の見え方を変更できます。"
 
@@ -7240,7 +7199,7 @@ msgstr "新規作成には名称（日本語）が必要です"
 
 #: src/app/(public)/register/page.tsx:15
 #: src/app/(public)/register/page.tsx:31
-#: src/app/(public)/sitemap/page.tsx:126
+#: src/app/(public)/sitemap/page.tsx:125
 #: src/components/admin/MonthlyReport.tsx:505
 #: src/components/auth/LoginFlow.tsx:155
 #: src/components/GuestNag.tsx:85
@@ -7248,7 +7207,7 @@ msgstr "新規作成には名称（日本語）が必要です"
 #: src/components/navigation/NavFarCard.tsx:118
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
-#: src/components/SiteHeader.tsx:411
+#: src/components/SiteHeader.tsx:414
 msgid "新規登録"
 msgstr "新規登録"
 
@@ -7495,7 +7454,7 @@ msgstr "未完了の項目"
 #: src/components/map/MapHelp.tsx:21
 #: src/components/RallyBook.tsx:133
 #: src/components/RallyTrail.tsx:39
-#: src/components/RallyViews.tsx:159
+#: src/components/StampBook.tsx:128
 #: src/components/StampLegend.tsx:10
 msgid "未獲得"
 msgstr "未獲得"
@@ -7708,10 +7667,7 @@ msgstr "横の長さ"
 
 #: src/components/landing/HomeProgress.tsx:140
 #: src/components/RallyTrail.tsx:39
-#: src/components/RallyViews.tsx:112
-#: src/components/StampGrid.tsx:77
-#: src/components/StampGrid.tsx:99
-#: src/components/StampGrid.tsx:109
+#: src/components/StampGrid.tsx:33
 #: src/components/StampLegend.tsx:11
 msgid "次"
 msgstr "次"
@@ -7728,6 +7684,7 @@ msgstr "次のコース"
 #: src/components/navigation/NavigationHud.tsx:457
 #: src/components/RallyBook.tsx:131
 #: src/components/RallyBook.tsx:189
+#: src/components/StampBook.tsx:112
 #: src/components/StopNeighbours.tsx:14
 msgid "次のスポット"
 msgstr "次のスポット"
@@ -7804,9 +7761,9 @@ msgstr "次まで 登り{up}m"
 msgid "正常に稼働中"
 msgstr "正常に稼働中"
 
-#: src/components/RallyViews.tsx:266
-msgid "歩いてスタンプを集めましょう"
-msgstr "歩いてスタンプを集めましょう"
+#: src/components/StampBook.tsx:78
+msgid "歩いて訪れた場所のスタンプが、あなたの納経帳に残ります。"
+msgstr "歩いて訪れた場所のスタンプが、あなたの納経帳に残ります。"
 
 #: src/components/admin/HomeTextFields.tsx:18
 #: src/components/admin/HomeTextFields.tsx:61
@@ -7879,6 +7836,10 @@ msgstr "水曜日"
 #: src/app/(admin)/admin/pages/page.tsx:26
 msgid "法的文書（管理者のみ編集可能）。"
 msgstr "法的文書（管理者のみ編集可能）。"
+
+#: src/components/StampBook.tsx:149
+msgid "法華経二十八品を一品ずつ納めたと伝わる、28の経塚をめぐります。"
+msgstr "法華経二十八品を一品ずつ納めたと伝わる、28の経塚をめぐります。"
 
 #: src/components/admin/BlockEditor.tsx:299
 msgid "注の文がありません"
@@ -7965,8 +7926,8 @@ msgstr "港・フェリー乗り場"
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
-#: src/components/RallyViews.tsx:181
 #: src/components/RoutePill.tsx:39
+#: src/components/StampBook.tsx:128
 msgid "準備中"
 msgstr "準備中"
 
@@ -8067,18 +8028,14 @@ msgstr "獲得日時：{when}"
 msgid "獲得標高（登り）"
 msgstr "獲得標高（登り）"
 
-#: src/app/(public)/badges/page.tsx:91
 #: src/components/map/MapHelp.tsx:23
 #: src/components/RallyBook.tsx:128
 #: src/components/RallyTrail.tsx:39
-#: src/components/RallyViews.tsx:159
+#: src/components/StampBook.tsx:128
+#: src/components/StampBook.tsx:223
 #: src/components/StampLegend.tsx:9
 msgid "獲得済み"
 msgstr "獲得済み"
-
-#: src/app/(public)/badges/page.tsx:53
-msgid "獲得済みバッジ数"
-msgstr "獲得済みバッジ数"
 
 #: src/app/(public)/notices/page.tsx:34
 msgid "現在、お知らせはありません。"
@@ -8356,7 +8313,7 @@ msgstr "登録情報"
 msgid "登録済みの方は"
 msgstr "登録済みの方は"
 
-#: src/app/(public)/sitemap/page.tsx:125
+#: src/app/(public)/sitemap/page.tsx:124
 msgid "登録済みの方はこちらからログインできます。"
 msgstr "登録済みの方はこちらからログインできます。"
 
@@ -8526,7 +8483,7 @@ msgstr "箇条書き"
 msgid "管理メニュー"
 msgstr "管理メニュー"
 
-#: src/components/SiteHeader.tsx:379
+#: src/components/SiteHeader.tsx:382
 msgid "管理画面"
 msgstr "管理画面"
 
@@ -8613,9 +8570,9 @@ msgstr "約{n}m"
 msgid "約{TRAIL_KM}km"
 msgstr "約{TRAIL_KM}km"
 
-#: src/components/RallyViews.tsx:215
-msgid "納経帳"
-msgstr "納経帳"
+#: src/components/StampBook.tsx:69
+msgid "納経帳に印が残る"
+msgstr "納経帳に印が残る"
 
 #: src/components/admin/DirectoryPicker.tsx:138
 msgid "紐づけられた施設はまだありません。"
@@ -8655,10 +8612,6 @@ msgstr "経塚 {name}"
 #: src/components/admin/MonthlyReport.tsx:513
 msgid "経塚スタンプラリー"
 msgstr "経塚スタンプラリー"
-
-#: src/components/RallyViews.tsx:173
-msgid "経塚ラリー"
-msgstr "経塚ラリー"
 
 #: src/components/admin/AccessPointsEditor.tsx:78
 #: src/components/admin/CourseAreaEditor.tsx:282
@@ -9165,7 +9118,7 @@ msgid "表示"
 msgstr "表示"
 
 #: src/components/admin/AdminProfileMenu.tsx:157
-#: src/components/SiteHeader.tsx:437
+#: src/components/SiteHeader.tsx:440
 msgid "表示・設定"
 msgstr "表示・設定"
 
@@ -9223,10 +9176,10 @@ msgstr "表示操作"
 
 #: src/app/(public)/settings/page.tsx:12
 #: src/app/(public)/settings/page.tsx:24
-#: src/app/(public)/sitemap/page.tsx:127
+#: src/app/(public)/sitemap/page.tsx:126
 #: src/components/admin/AdminProfileMenu.tsx:151
 #: src/components/settings/WelcomeFlow.tsx:180
-#: src/components/SiteHeader.tsx:463
+#: src/components/SiteHeader.tsx:466
 msgid "表示設定"
 msgstr "表示設定"
 
@@ -9339,7 +9292,7 @@ msgstr "解除"
 #: src/components/admin/AdminProfileMenu.tsx:159
 #: src/components/LocaleSwitcher.tsx:20
 #: src/components/LocaleSwitcher.tsx:55
-#: src/components/SiteHeader.tsx:449
+#: src/components/SiteHeader.tsx:452
 msgid "言語"
 msgstr "言語"
 
@@ -9651,6 +9604,10 @@ msgstr "辞書の読み（確認待ち）"
 msgid "辞書の読みが{n}件追加されました。確認してください。"
 msgstr "辞書の読みが{n}件追加されました。確認してください。"
 
+#: src/components/StampBook.tsx:69
+msgid "近くで「スタンプを押す」をタップ"
+msgstr "近くで「スタンプを押す」をタップ"
+
 #: src/components/NearestPlaces.tsx:52
 msgid "近くに{category}はありません。"
 msgstr "近くに{category}はありません。"
@@ -9733,7 +9690,7 @@ msgstr "送信待ちのスタンプ{count}件は受け付けられませんで�
 msgid "送信待ちのスタンプが{pending}件あります。"
 msgstr "送信待ちのスタンプが{pending}件あります。"
 
-#: src/components/SiteHeader.tsx:183
+#: src/components/SiteHeader.tsx:184
 msgid "送信待ちのスタンプが{waiting}件あります。ログアウトすると、再ログインするまで送信できません。このままログアウトしますか？"
 msgstr "送信待ちのスタンプが{waiting}件あります。ログアウトすると、再ログインするまで送信できません。このままログアウトしますか？"
 
@@ -9818,10 +9775,6 @@ msgstr "連携する"
 #: src/components/navigation/NavigationHud.tsx:263
 msgid "連続カーブ"
 msgstr "連続カーブ"
-
-#: src/components/RallyViews.tsx:94
-msgid "進行中のラリー"
-msgstr "進行中のラリー"
 
 #: src/components/navigation/NavigationHud.tsx:381
 msgid "進行方向が逆です"
@@ -10066,7 +10019,7 @@ msgstr "金曜日"
 #: src/components/ProfileSettings.tsx:286
 #: src/components/RallyBook.tsx:187
 #: src/components/SampleNotice.tsx:65
-#: src/components/SiteHeader.tsx:332
+#: src/components/SiteHeader.tsx:335
 #: src/components/StampOutbox.tsx:163
 #: src/components/StampProgressPopup.tsx:61
 #: src/components/TabBar.tsx:226
@@ -10089,6 +10042,7 @@ msgstr "閉店時間が開店時間より前になっている行があります
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/PageMap.tsx:17
 #: src/components/navigation/NavTargetPicker.tsx:77
+#: src/components/StampBook.tsx:128
 #: src/components/StatusWord.tsx:13
 #: src/lib/course-map-route.ts:13
 msgid "閉鎖中"

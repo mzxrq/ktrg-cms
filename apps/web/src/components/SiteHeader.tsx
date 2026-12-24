@@ -96,10 +96,11 @@ export function SiteHeader({
     if (!goBack()) router.push(parentOf(pathname));
   };
   const onMap = /^\/map\/?$/.test(pathname);
+  const onBook = /^\/rallies\/?$/.test(pathname);
   // The lists that carry their title up in the bar beside the logo (the page itself has no heading on a phone).
   const barTitle = /^\/routes\/?$/.test(pathname)
     ? t`コース一覧`
-    : /^\/rallies\/?$/.test(pathname)
+    : onBook
       ? t`スタンプラリー`
       : /^\/bookmarks\/?$/.test(pathname)
         ? t`ブックマーク`
@@ -277,19 +278,21 @@ export function SiteHeader({
           {/* On a tablet this corner is the menu button's (TabBar), so it stays empty. */}
           {/* On the map: as big as the map's round buttons under it, so they stand in one column. */}
           <span className={`justify-self-end md:invisible ${onMap ? "[&_button]:size-12" : ""}`}>
-            {open ? <LocaleSelect /> : sample ? <SampleNoticeButton /> : null}
+            {open ? (
+              <LocaleSelect />
+            ) : onBook ? (
+              <Link href="/guide" aria-label={t`ガイド`} className="inline-flex size-12 items-center justify-center rounded-full bg-surface text-xl font-bold text-accent">
+                ?
+              </Link>
+            ) : sample ? (
+              <SampleNoticeButton />
+            ) : null}
           </span>
         </div>
-        {/* The rally page's バッジ and ? on a tablet: in the bar, just left of the メニュー button and at its height (user, 2026-11-19).
-            Drawn by the bar itself, so they never depend on where the page's content is laid out. */}
-        {/^\/rallies\/?$/.test(pathname) ? (
-          <div className="absolute right-[11rem] top-1 hidden items-center gap-2 md:flex wide:hidden">
-            <Link
-              href="/badges"
-              className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-lg font-bold text-accent"
-            >
-              {t`バッジ`}
-            </Link>
+        {/* The stamp book's ? on a tablet: in the bar, just left of the メニュー button and at its height (user, 2026-11-19).
+            Drawn by the bar itself, so it never depends on where the page's content is laid out. */}
+        {onBook ? (
+          <div className="absolute right-[11.75rem] top-1 hidden items-center gap-2 md:flex wide:hidden">
             <Link
               href="/guide"
               aria-label={t`ガイド`}
