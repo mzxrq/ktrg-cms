@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { BookmarkList } from "@/components/BookmarkList";
 import { listRallies, listRoutes } from "@/lib/content";
 import { listPosts } from "@/lib/posts";
+import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,15 +12,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: i18n._(msg`ブックマーク`) };
 }
 
-// Saved routes live on the device (lib/bookmarks.ts), so the page itself is the same for everyone and the list fills in in the browser.
+// The saved ids are on the account or on the device (lib/bookmarks.ts), so the list is put together in the browser.
 export default async function BookmarksPage() {
   const i18n = await initLingui();
+  const [viewer, routes, rallies, posts] = await Promise.all([getViewer(), listRoutes(), listRallies(), listPosts()]);
   return (
-    <div className="flex flex-col gap-6 pt-2 wide:pt-0">
-      <h1 className="sr-only px-4 font-serif text-3xl font-bold text-accent wide:not-sr-only wide:text-4xl">
-        <Trans>ブックマーク</Trans>
-      </h1>
-      <BookmarkList locale={i18n.locale} routes={await listRoutes()} rallies={await listRallies()} posts={await listPosts()} />
+    <div className="flex flex-col gap-8 pt-2 wide:pt-0">
+      {/* On a phone the top bar carries the title. */}
+      <div className="sr-only wide:not-sr-only">
+        <h1 className="font-serif text-3xl font-bold text-accent wide:px-4 wide:text-4xl">
+          <Trans>ブックマーク</Trans>
+        </h1>
+      </div>
+      <BookmarkList locale={i18n.locale} signedIn={viewer.signedIn} routes={routes} rallies={rallies} posts={posts} />
     </div>
   );
 }

@@ -33,7 +33,7 @@ const subscribe = (fn: () => void) => {
   };
 };
 
-const Context = createContext<{ list: string[]; toggle: (id: string) => void }>({ list: [], toggle: () => {} });
+const Context = createContext<{ list: string[]; toggle: (id: string) => void; set: (ids: string[]) => void }>({ list: [], toggle: () => {}, set: () => {} });
 
 export function BookmarkProvider({ signedIn, ids, children }: { signedIn: boolean; ids: string[]; children: ReactNode }) {
   const router = useRouter();
@@ -55,12 +55,12 @@ export function BookmarkProvider({ signedIn, ids, children }: { signedIn: boolea
     [router],
   );
 
-  const toggle = (id: string) => {
-    const next = toggleBookmark(list, id);
+  const set = (next: string[]) => {
     if (!signedIn) return write(next);
     setPending({ base: ids, value: next });
     void save(next);
   };
+  const toggle = (id: string) => set(toggleBookmark(list, id));
 
   // Signed in with bookmarks still on the device: move them to the account, once.
   const held = signedIn ? raw : null;
@@ -78,7 +78,7 @@ export function BookmarkProvider({ signedIn, ids, children }: { signedIn: boolea
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per arrival of device bookmarks
   }, [held]);
 
-  return <Context.Provider value={{ list, toggle }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ list, toggle, set }}>{children}</Context.Provider>;
 }
 
 export const useBookmarks = () => useContext(Context);

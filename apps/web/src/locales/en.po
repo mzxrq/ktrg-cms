@@ -136,11 +136,6 @@ msgstr "Added {0} waypoints. You can edit their names and types in the \"Waypoin
 msgid "{0}さんのコメントを選ぶ"
 msgstr "Select the comment by {0}"
 
-#. placeholder {0}: b.name
-#: src/components/BookmarkList.tsx:61
-msgid "{0}のブックマークを解除"
-msgstr "Remove bookmark for {0}"
-
 #. placeholder {0}: LOCALE_NAMES[l]
 #: src/components/admin/fields.tsx:153
 msgid "{0}を削除"
@@ -563,6 +558,10 @@ msgstr "{title}: trash"
 msgid "{title}のゴミ箱（管理）"
 msgstr "{title}: trash (admin)"
 
+#: src/components/BookmarkList.tsx:64
+msgid "{title}のブックマークを解除"
+msgstr "Remove bookmark for {title}"
+
 #: src/app/(admin)/admin/[list]/[id]/page.tsx:16
 msgid "{title}の編集（管理）"
 msgstr "Edit {title} (Admin)"
@@ -672,6 +671,10 @@ msgstr "Restore “{name}”?"
 #: src/components/map/TrailMap.tsx:495
 msgid "「{stopName}」から近い順"
 msgstr "Nearest first, from \"{stopName}\""
+
+#: src/components/BookmarkList.tsx:74
+msgid "「{title}」のブックマークを解除しました。"
+msgstr "Removed the bookmark for “{title}”."
 
 #. placeholder {0}: p.line
 #: src/components/admin/RouteImport.tsx:75
@@ -1537,7 +1540,7 @@ msgstr "You've reached the stamp limit for guest mode. Sign up to keep collectin
 #: src/components/admin/admin-menu.tsx:55
 #: src/components/admin/AdminCommandPalette.tsx:54
 #: src/components/admin/FuriganaOverview.tsx:143
-#: src/components/BookmarkList.tsx:55
+#: src/components/BookmarkList.tsx:142
 #: src/components/landing/Journey.tsx:73
 #: src/components/landing/Landing.tsx:319
 #: src/components/places/DirectoryView.tsx:86
@@ -1568,7 +1571,9 @@ msgstr "Courses (admin)"
 
 #. placeholder {0}: course.order
 #. placeholder {0}: p.routes.join(i18n.locale === "ja" ? "、" : ", ")
-#. placeholder {0}: route.order
+#. placeholder {0}: r.order
+#: src/components/BookmarkList.tsx:153
+#: src/components/BookmarkList.tsx:175
 #: src/components/landing/CourseCards.tsx:36
 #: src/components/landing/TrailNotices.tsx:68
 #: src/components/pages/GuideView.tsx:41
@@ -1698,9 +1703,9 @@ msgstr "{0} to course"
 msgid "コースまで {0}（{1}）"
 msgstr "{0} to course ({1})"
 
-#: src/components/BookmarkList.tsx:45
-msgid "コースやラリー、ブログ記事のブックマークボタンを押すとここに保存されます。ログイン中はアカウントに保存されます。"
-msgstr "Tap the bookmark button on any course, rally, or blog post to save it here. When logged in, bookmarks are saved to your account."
+#: src/components/BookmarkList.tsx:122
+msgid "コースやラリー、ブログ記事にあるこのボタンを押すと、ここに保存されます。"
+msgstr "Tap this button on any course, rally, or blog post to save it here."
 
 #: src/components/admin/RouteHistory.tsx:21
 msgid "コースを作成"
@@ -1774,6 +1779,7 @@ msgstr "Back to all courses"
 msgid "コース一覧の見出し"
 msgstr "Courses heading"
 
+#: src/components/BookmarkList.tsx:131
 #: src/components/map/MapScreen.tsx:405
 msgid "コース一覧を見る"
 msgstr "Courses"
@@ -2600,11 +2606,8 @@ msgstr "Your comment will be published after staff review."
 msgid "スタンプ"
 msgstr "Stamps"
 
-#. placeholder {0}: b.stamped
 #. placeholder {0}: progress.done
-#. placeholder {1}: b.total
 #. placeholder {1}: progress.total
-#: src/components/BookmarkList.tsx:57
 #: src/components/navigation/NavigationHud.tsx:442
 msgid "スタンプ {0} / {1}"
 msgstr "Stamps {0} / {1}"
@@ -2612,6 +2615,11 @@ msgstr "Stamps {0} / {1}"
 #: src/components/RoutePill.tsx:55
 msgid "スタンプ {spotCount}か所"
 msgstr "{spotCount} places with stamps"
+
+#: src/components/BookmarkList.tsx:99
+#: src/components/BookmarkList.tsx:102
+msgid "スタンプ {stamped} / {total}"
+msgstr "Stamps {stamped} / {total}"
 
 #: src/components/landing/CourseCards.tsx:27
 #: src/components/RoutePill.tsx:55
@@ -2714,6 +2722,7 @@ msgstr "Get the stamp at {from}"
 #: src/app/(public)/rallies/page.tsx:65
 #: src/app/(public)/sitemap/page.tsx:116
 #: src/app/(public)/sitemap/page.tsx:117
+#: src/components/BookmarkList.tsx:186
 #: src/components/pages/GuideView.tsx:104
 #: src/components/SiteHeader.tsx:104
 msgid "スタンプラリー"
@@ -3483,8 +3492,8 @@ msgstr "Ferry"
 msgid "フェリーで約{minutes}分"
 msgstr "About {minutes} min by ferry"
 
-#: src/app/(public)/bookmarks/page.tsx:11
-#: src/app/(public)/bookmarks/page.tsx:20
+#: src/app/(public)/bookmarks/page.tsx:12
+#: src/app/(public)/bookmarks/page.tsx:24
 #: src/app/(public)/sitemap/page.tsx:123
 #: src/components/SiteHeader.tsx:106
 #: src/components/SiteHeader.tsx:425
@@ -3500,6 +3509,7 @@ msgid "ブックマークしました"
 msgstr "Bookmarked"
 
 #: src/components/BookmarkButton.tsx:30
+#: src/components/BookmarkList.tsx:127
 msgid "ブックマークする"
 msgstr "Bookmark"
 
@@ -3507,9 +3517,17 @@ msgstr "Bookmark"
 msgid "ブックマークに戻る"
 msgstr "Back to bookmarks"
 
-#: src/components/BookmarkList.tsx:44
+#: src/components/BookmarkList.tsx:206
+msgid "ブックマークは、お使いのブラウザにのみ保存されています。アカウントを登録すると、機種変更後も引き継げます。"
+msgstr "Your bookmarks are saved only in this browser. Register an account to keep them when you change phones."
+
+#: src/components/BookmarkList.tsx:119
 msgid "ブックマークはまだありません。"
 msgstr "No bookmarks yet."
+
+#: src/components/BookmarkList.tsx:68
+msgid "ブックマークを解除"
+msgstr "Remove bookmark"
 
 #: src/components/BookmarkButton.tsx:33
 msgid "ブックマークを解除しました"
@@ -3572,7 +3590,7 @@ msgstr "Preview (the video visitors see)"
 #: src/app/(public)/blog/page.tsx:49
 #: src/app/(public)/sitemap/page.tsx:111
 #: src/components/admin/HomeLayoutEditor.tsx:60
-#: src/components/BookmarkList.tsx:55
+#: src/components/BookmarkList.tsx:194
 #: src/components/landing/BlogCard.tsx:43
 #: src/components/SiteHeader.tsx:108
 #: src/components/SiteHeader.tsx:430
@@ -4024,7 +4042,6 @@ msgstr "Light"
 #: src/app/(admin)/admin/rallies/page.tsx:23
 #: src/components/admin/admin-menu.tsx:56
 #: src/components/admin/MonthlyReport.tsx:526
-#: src/components/BookmarkList.tsx:55
 msgid "ラリー"
 msgstr "Rallies"
 
@@ -4284,6 +4301,7 @@ msgstr "Log out"
 #: src/components/auth/PasswordUndo.tsx:35
 #: src/components/auth/RegisterFlow.tsx:150
 #: src/components/blog/CommentSection.tsx:127
+#: src/components/BookmarkList.tsx:214
 #: src/components/GuestNag.tsx:88
 #: src/components/landing/Landing.tsx:162
 #: src/components/ProfileSettings.tsx:224
@@ -4927,6 +4945,7 @@ msgstr "Restore it?"
 #: src/components/admin/LargeStyleUpload.tsx:55
 #: src/components/admin/map-editor/MapEditor.tsx:1177
 #: src/components/admin/map-editor/MapEditor.tsx:1177
+#: src/components/BookmarkList.tsx:77
 msgid "元に戻す"
 msgstr "Undo"
 
@@ -7222,6 +7241,7 @@ msgstr "A Japanese name is required to create a new entry"
 #: src/components/admin/MonthlyReport.tsx:505
 #: src/components/auth/LoginFlow.tsx:172
 #: src/components/auth/RegisterFlow.tsx:118
+#: src/components/BookmarkList.tsx:209
 #: src/components/GuestNag.tsx:85
 #: src/components/landing/Landing.tsx:150
 #: src/components/navigation/NavFarCard.tsx:118
@@ -7941,7 +7961,7 @@ msgstr "Port or ferry"
 #: src/app/(public)/rallies/[id]/page.tsx:125
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
-#: src/components/BookmarkList.tsx:57
+#: src/components/BookmarkList.tsx:110
 #: src/components/RoutePill.tsx:39
 #: src/components/StampBook.tsx:132
 msgid "準備中"
@@ -8328,6 +8348,7 @@ msgid "登録情報"
 msgstr "Your details"
 
 #: src/components/auth/RegisterFlow.tsx:148
+#: src/components/BookmarkList.tsx:212
 #: src/components/landing/Landing.tsx:160
 msgid "登録済みの方は"
 msgstr "Already registered?"
