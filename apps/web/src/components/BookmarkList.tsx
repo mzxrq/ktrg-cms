@@ -20,7 +20,7 @@ type Post = { id: string; titleJa: string; titleEn: string | null; publishedOn: 
 
 // The same as StampBook's heading, which a browser component may not import (it reaches lib/content).
 const HEADING = "font-serif text-2xl font-bold leading-snug text-accent";
-const ROWS = "border-t border-line/60";
+const ROWS = "list-in border-t border-line/60";
 
 /**
  * The saved courses as photo cards, then the rallies and blog posts as rows. A removed one leaves a note in its place with a
@@ -142,7 +142,7 @@ export function BookmarkList({ locale, signedIn, routes, rallies, posts }: { loc
             <Trans>コース</Trans>
           </h2>
           {open.length > 0 ? (
-            <ul className="grid gap-6 *:my-0 @[42rem]:grid-cols-2">
+            <ul className="list-in grid gap-6 *:my-0 @[42rem]:grid-cols-2">
               {open.map((r) =>
                 entry(r.id, name(r.nameJa, r.nameEn), (off) => (
                   <li key={r.id} className="flex min-w-0 flex-col self-start overflow-hidden rounded-lg border border-line/60">

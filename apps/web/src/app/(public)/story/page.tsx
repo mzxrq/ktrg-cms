@@ -7,6 +7,7 @@ import { buttonStyle } from "@/components/button";
 import { ChevronIcon } from "@/components/icons";
 import { CourseRow } from "@/components/LinkRow";
 import { KuzuVine, Waves } from "@/components/landing/Decor";
+import { StoryMotion } from "@/components/landing/StoryMotion";
 import { RubyParts } from "@/components/Ruby";
 import { Zoomable, type ViewerPhoto } from "@/components/Zoomable";
 import { initLingui } from "@/i18n/server";
@@ -25,7 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Our own telling of the story (lib/story-text.ts): four chapters, each on its own ground with photos of the places it names.
-// The words stand still and show at once: no reveal on scroll here (2026-12-24, user approved the drawing).
+// The words rise in, the photos open and drift a little, and the vine grows (StoryMotion; 2026-12-24, the user missed the motion).
+// The words and each photo arrive on their own: on a phone the words start a screen below their chapter's top.
 const GROUNDS = ["story-ground-paper", "story-ground-sea", "story-ground-surface", "story-ground-paper"];
 const SEA = 1;
 
@@ -43,9 +45,11 @@ function StoryPhoto({ photos, index }: { photos: ViewerPhoto[]; index: number })
   const photo = photos[index]!;
   return (
     <figure className="flex flex-col gap-2">
-      <div className="relative aspect-[3/2] overflow-hidden bg-surface @4xl:aspect-[4/3] @4xl:rounded-lg">
+      <div data-open className="relative aspect-[3/2] overflow-hidden bg-surface @4xl:aspect-[4/3] @4xl:rounded-lg">
         <Zoomable photos={photos} index={index}>
-          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 28rem, 100vw" className="object-cover" />
+          <span data-drift className="absolute inset-0">
+            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 28rem, 100vw" className="object-cover" />
+          </span>
         </Zoomable>
       </div>
       {/* Who took it is in the large view only (user, 2026-12-24). */}
@@ -114,7 +118,7 @@ export default async function StoryPage() {
   const photos: ViewerPhoto[] = STORY_PHOTOS.map((p) => ({ src: p.src, alt: pickPair(p.caption, locale), caption: pickPair(p.caption, locale), credit: p.credit }));
   const inner = "mx-auto w-full max-w-6xl";
   return (
-    <div className="@container">
+    <StoryMotion className="@container">
       <div className="@[42rem]:mx-[calc((100%-100vw+var(--rail))/2)]">
         {/* data-landing-top: the layout drops its desktop top padding, so the coloured header starts at the top edge (2026-12-04). */}
         {/* -mt-3: on a phone the bar leaves a 12 px strip of page colour under it; the ground now starts right at the bar. */}
@@ -147,11 +151,11 @@ export default async function StoryPage() {
                 <div className={photoLeft ? "@4xl:col-start-1" : "@4xl:col-start-2"}>
                   <StoryPhoto photos={photos} index={first!} />
                 </div>
-                <div className={`flex flex-col gap-5 px-4 @4xl:row-span-2 @4xl:row-start-1 @4xl:px-0 tall:@4xl:flex-row-reverse tall:@4xl:justify-end tall:@4xl:gap-10 ${photoLeft ? "@4xl:col-start-2" : "@4xl:col-start-1"}`}>
+                <div data-ground className={`flex flex-col gap-5 px-4 @4xl:row-span-2 @4xl:row-start-1 @4xl:px-0 tall:@4xl:flex-row-reverse tall:@4xl:justify-end tall:@4xl:gap-10 ${photoLeft ? "@4xl:col-start-2" : "@4xl:col-start-1"}`}>
                   <h2 id={`story-${i}`} className={`font-serif text-3xl font-bold leading-snug @4xl:text-4xl tall:@4xl:max-h-[32rem] tall:@4xl:shrink-0 tall:@4xl:[writing-mode:vertical-rl] ${i === SEA ? "text-inherit" : "text-accent"}`}>
                     {phrases(pickPair(section.heading, locale))}
                   </h2>
-                  <div className="flex min-w-0 max-w-[40em] flex-1 flex-col gap-5">
+                  <div data-reveal className="flex min-w-0 max-w-[40em] flex-1 flex-col gap-5">
                     {section.paragraphs.map((p) => {
                       const text = storyParagraph(p, locale, TRAIL_KM);
                       return (
@@ -191,6 +195,6 @@ export default async function StoryPage() {
           </div>
         </div>
       </div>
-    </div>
+    </StoryMotion>
   );
 }

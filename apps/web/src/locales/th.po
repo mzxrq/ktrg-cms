@@ -343,7 +343,7 @@ msgstr "เราได้ส่งรหัสยืนยัน 6 หลัก
 msgid "{from}から遥拝"
 msgstr "สักการะระยะไกลจาก{from}"
 
-#: src/app/(public)/story/page.tsx:79
+#: src/app/(public)/story/page.tsx:83
 msgid "{from}から遥拝できます。"
 msgstr "สามารถสักการะจากระยะไกลได้ที่ {from}"
 
@@ -1153,13 +1153,13 @@ msgstr "การตั้งค่าบัญชี"
 #: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:54
 #: src/components/RallyBook.tsx:152
-#: src/components/RouteView.tsx:151
+#: src/components/RouteView.tsx:152
 msgid "アクセス"
 msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:297
 #: src/components/admin/useChecklistLabels.ts:18
-#: src/components/RouteView.tsx:300
+#: src/components/RouteView.tsx:301
 msgid "アクセス・交通"
 msgstr ""
 
@@ -1172,7 +1172,7 @@ msgid "アクセス（サイト独自の集計とGoogle アナリティクス）
 msgstr ""
 
 #: src/components/pages/GuideView.tsx:48
-#: src/components/RouteView.tsx:212
+#: src/components/RouteView.tsx:213
 msgid "アクセス（電車・バス）"
 msgstr ""
 
@@ -1261,7 +1261,7 @@ msgstr ""
 
 #: src/components/admin/RouteEditor.tsx:305
 #: src/components/admin/RouteEditor.tsx:306
-#: src/components/RouteView.tsx:323
+#: src/components/RouteView.tsx:324
 msgid "アドバイス"
 msgstr ""
 
@@ -1439,7 +1439,7 @@ msgid "カードを削除"
 msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:24
-#: src/app/(public)/rallies/page.tsx:67
+#: src/app/(public)/rallies/page.tsx:68
 #: src/app/(public)/sitemap/page.tsx:118
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteHeader.tsx:280
@@ -1591,7 +1591,7 @@ msgstr ""
 #: src/components/LinkRow.tsx:32
 #: src/components/pages/GuideView.tsx:41
 #: src/components/places/DirectoryView.tsx:129
-#: src/components/RouteView.tsx:195
+#: src/components/RouteView.tsx:196
 msgid "コース{0}"
 msgstr "เส้นทาง {0}"
 
@@ -1637,7 +1637,7 @@ msgstr "กลับไปยังเส้นทาง"
 msgid "コースの「体力の目安」と「道の険しさ」は、歩く前に難易度を把握するための目安で、どちらも星の数で表します。星が少ないほど歩きやすいコースです。あくまで簡易的な目安であり、公式の基準ではありません。天候や体調によって負担の感じ方は変わります。"
 msgstr "“ระดับความเหนื่อย” และ “ความยากของเส้นทาง” แสดงเป็นจำนวนดาวเพื่อช่วยให้คุณประเมินความท้าทายก่อนออกเดิน ยิ่งดาวน้อยยิ่งเดินง่าย ข้อมูลนี้เป็นเพียงเกณฑ์เบื้องต้น ไม่ใช่มาตรฐานทางการ และความเหนื่อยจริงอาจแตกต่างกันไปตามสภาพอากาศและร่างกายของคุณ"
 
-#: src/app/(public)/rallies/page.tsx:107
+#: src/app/(public)/rallies/page.tsx:108
 msgid "コースのスタンプ"
 msgstr "ตราประทับตามเส้นทาง"
 
@@ -1662,7 +1662,7 @@ msgstr ""
 msgid "コースの出発地点から近い順（直線距離）"
 msgstr "เรียงตามระยะใกล้จุดเริ่มต้นเส้นทาง (ระยะเส้นตรง)"
 
-#: src/components/RouteView.tsx:261
+#: src/components/RouteView.tsx:262
 msgid "コースの動画"
 msgstr "วิดีโอแนะนำเส้นทาง"
 
@@ -1793,7 +1793,7 @@ msgid "コース一覧の見出し"
 msgstr ""
 
 #: src/app/(public)/blog/page.tsx:69
-#: src/app/(public)/story/page.tsx:183
+#: src/app/(public)/story/page.tsx:187
 #: src/components/BookmarkList.tsx:131
 #: src/components/map/MapScreen.tsx:405
 msgid "コース一覧を見る"
@@ -1803,7 +1803,7 @@ msgstr "ดูเส้นทางทั้งหมด"
 msgid "コース上では電波が届かない場所があります。出発前に保存しておくと、オフラインでもこのコースの地図を表示できます（数MB）。"
 msgstr "บางช่วงของเส้นทางอาจไม่มีสัญญาณโทรศัพท์ บันทึกแผนที่เส้นทางนี้ไว้ก่อนออกเดินทางเพื่อเปิดดูแบบออฟไลน์ได้ (ขนาดไม่กี่ MB)"
 
-#: src/app/(public)/rallies/page.tsx:110
+#: src/app/(public)/rallies/page.tsx:111
 msgid "コース内のすべてのスポットでスタンプを集めると、そのコースのバッジを獲得できます。"
 msgstr "สะสมแสตมป์ครบทุกจุดในเส้นทางเพื่อรับเหรียญตราประจำเส้นทางนั้น"
 
@@ -1981,7 +1981,7 @@ msgstr "สลับมานำทางเส้นทางนี้"
 msgid "このコースの経由地をすべて"
 msgstr ""
 
-#: src/components/RouteView.tsx:234
+#: src/components/RouteView.tsx:235
 msgid "このコースの見どころ"
 msgstr "จุดน่าสนใจของเส้นทางนี้"
 
@@ -2246,9 +2246,9 @@ msgid "この文章は、本番のサイトにすぐ反映されます。保存�
 msgstr ""
 
 #: src/app/(public)/routes/[id]/access/page.tsx:116
-#: src/components/RouteView.tsx:252
-#: src/components/RouteView.tsx:311
-#: src/components/RouteView.tsx:329
+#: src/components/RouteView.tsx:253
+#: src/components/RouteView.tsx:312
+#: src/components/RouteView.tsx:330
 msgid "この文章は日本語のみです。"
 msgstr "เนื้อหานี้มีเฉพาะภาษาญี่ปุ่นเท่านั้น"
 
@@ -2637,7 +2637,7 @@ msgstr "แสตมป์ {stamped} / {total}"
 
 #: src/components/landing/CourseCards.tsx:27
 #: src/components/RoutePill.tsx:55
-#: src/components/RouteView.tsx:287
+#: src/components/RouteView.tsx:288
 msgid "スタンプ {stampedCount} / {spotCount}"
 msgstr "แสตมป์ {stampedCount} / {spotCount}"
 
@@ -2732,8 +2732,8 @@ msgid "スタンプは{from}で獲得できます"
 msgstr "รับแสตมป์ได้ที่ {from}"
 
 #: src/app/(public)/rallies/[id]/page.tsx:109
-#: src/app/(public)/rallies/page.tsx:24
-#: src/app/(public)/rallies/page.tsx:65
+#: src/app/(public)/rallies/page.tsx:25
+#: src/app/(public)/rallies/page.tsx:66
 #: src/app/(public)/sitemap/page.tsx:116
 #: src/app/(public)/sitemap/page.tsx:117
 #: src/components/BookmarkList.tsx:186
@@ -2746,7 +2746,7 @@ msgstr "แรลลี่สะสมแสตมป์"
 msgid "スタンプラリーに戻る"
 msgstr "กลับไปที่แสตมป์แรลลี่"
 
-#: src/app/(public)/rallies/page.tsx:121
+#: src/app/(public)/rallies/page.tsx:122
 msgid "スタンプラリーは準備中です。"
 msgstr "แรลลี่สะสมแสตมป์กำลังอยู่ในระหว่างเตรียมการ"
 
@@ -2758,7 +2758,7 @@ msgstr "แรลลี่สะสมแสตมป์กำลังอยู
 msgid "スタンプラリーを見る"
 msgstr "ดูแรลลี่สะสมแสตมป์"
 
-#: src/app/(public)/rallies/page.tsx:99
+#: src/app/(public)/rallies/page.tsx:100
 msgid "スタンプラリー一覧"
 msgstr "แรลลี่สะสมแสตมป์ทั้งหมด"
 
@@ -2983,7 +2983,7 @@ msgstr "กลับไปที่จุดนี้"
 msgid "スポットを順に見る"
 msgstr "ดูจุดแวะตามลำดับ"
 
-#: src/components/RouteView.tsx:276
+#: src/components/RouteView.tsx:277
 msgid "スポット情報は準備中です。"
 msgstr "ข้อมูลจุดแวะกำลังอยู่ในระหว่างเตรียมการ"
 
@@ -3055,7 +3055,7 @@ msgstr "อีก {soon} แห่งกำลังเตรียมการ"
 msgid "その他のお知らせ"
 msgstr "ประกาศอื่น ๆ"
 
-#: src/app/(public)/rallies/page.tsx:115
+#: src/app/(public)/rallies/page.tsx:116
 #: src/components/landing/CourseCards.tsx:96
 msgid "その他のコースは準備中です。"
 msgstr "เส้นทางอื่นกำลังเตรียมการ"
@@ -3744,7 +3744,7 @@ msgstr ""
 #: src/app/(public)/register/page.tsx:31
 #: src/app/(public)/sitemap/page.tsx:86
 #: src/app/(public)/sitemap/page.tsx:87
-#: src/app/(public)/story/page.tsx:129
+#: src/app/(public)/story/page.tsx:133
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:126
 #: src/components/site-tabs.tsx:13
@@ -5082,11 +5082,11 @@ msgstr ""
 msgid "公開され次第、ここにコースが表示されます。"
 msgstr "เส้นทางจะแสดงที่นี่ทันทีที่เปิดให้ใช้งาน"
 
-#: src/app/(public)/rallies/page.tsx:122
+#: src/app/(public)/rallies/page.tsx:123
 msgid "公開され次第、ここにスタンプラリーが表示されます。"
 msgstr "แรลลี่สะสมแสตมป์จะแสดงที่นี่เมื่อเปิดให้ใช้งาน"
 
-#: src/components/RouteView.tsx:277
+#: src/components/RouteView.tsx:278
 msgid "公開され次第、ここにスポット一覧が表示されます。"
 msgstr "รายการจุดแวะจะแสดงที่นี่ทันทีที่เผยแพร่"
 
@@ -5462,7 +5462,7 @@ msgstr "กรุณาตรวจสอบข้อมูลล่าสุด
 #: src/components/admin/PlacePanel.tsx:162
 #: src/components/admin/RouteEditor.tsx:308
 #: src/components/admin/RouteEditor.tsx:309
-#: src/components/RouteView.tsx:338
+#: src/components/RouteView.tsx:339
 #: src/components/SpotText.tsx:51
 msgid "出典"
 msgstr ""
@@ -5797,7 +5797,7 @@ msgstr ""
 #: src/components/admin/HomeTextFields.tsx:43
 #: src/components/admin/RouteEditor.tsx:264
 #: src/components/admin/useChecklistLabels.ts:20
-#: src/components/RouteView.tsx:148
+#: src/components/RouteView.tsx:149
 msgid "動画"
 msgstr ""
 
@@ -6249,8 +6249,8 @@ msgstr ""
 #: src/components/admin/admin-menu.tsx:54
 #: src/components/map/TrailMap.tsx:528
 #: src/components/navigation/NavigationHud.tsx:584
-#: src/components/RouteView.tsx:149
-#: src/components/RouteView.tsx:351
+#: src/components/RouteView.tsx:150
+#: src/components/RouteView.tsx:352
 msgid "地図"
 msgstr ""
 
@@ -7828,7 +7828,7 @@ msgstr "ดูเส้นทางที่เปิดให้เดิน"
 msgid "歩行時間・距離・高低差から、必要な体力を星1（やさしい）～星5（とてもきつい）で表した目安です。"
 msgstr "ประเมินพละกำลังที่ต้องใช้จากเวลาเดิน ระยะทาง และความต่างระดับความสูง แสดงตั้งแต่ 1 ดาว (ง่าย) ถึง 5 ดาว (หนักมาก)"
 
-#: src/components/RouteView.tsx:146
+#: src/components/RouteView.tsx:147
 msgid "歴史"
 msgstr "ประวัติศาสตร์"
 
@@ -7836,7 +7836,7 @@ msgstr "ประวัติศาสตร์"
 #: src/components/admin/RouteEditor.tsx:294
 #: src/components/admin/RouteEditor.tsx:295
 #: src/components/admin/useChecklistLabels.ts:17
-#: src/components/RouteView.tsx:246
+#: src/components/RouteView.tsx:247
 #: src/components/SpotText.tsx:35
 msgid "歴史・由来"
 msgstr ""
@@ -8394,7 +8394,7 @@ msgid "目標を設定・変更"
 msgstr ""
 
 #: src/app/(public)/grading/page.tsx:70
-#: src/app/(public)/story/page.tsx:93
+#: src/app/(public)/story/page.tsx:97
 #: src/components/pages/FaqView.tsx:28
 #: src/components/pages/GuideView.tsx:113
 msgid "目次"
@@ -9118,11 +9118,11 @@ msgstr "อ่านเรื่องราวของคัตสึราง
 msgid "葛城修験日本遺産活用推進協議会の公式サイト"
 msgstr "เว็บไซต์ทางการของสภาส่งเสริมการใช้ประโยชน์มรดกญี่ปุ่นคัตสึรางิชูเก็น"
 
-#: src/app/(public)/story/page.tsx:70
+#: src/app/(public)/story/page.tsx:74
 msgid "葛城第1経塚は現在閉鎖中です"
 msgstr "เนินฝังพระสูตรที่ 1 ปิดชั่วคราว"
 
-#: src/app/(public)/story/page.tsx:83
+#: src/app/(public)/story/page.tsx:87
 msgid "葛城第1経塚を見る"
 msgstr "ดูเนินฝังพระสูตรที่ 1"
 
@@ -9853,8 +9853,8 @@ msgstr ""
 msgid "道なりに進む"
 msgstr ""
 
-#: src/components/RouteView.tsx:150
-#: src/components/RouteView.tsx:284
+#: src/components/RouteView.tsx:151
+#: src/components/RouteView.tsx:285
 msgid "道のり"
 msgstr "เส้นทางเดิน"
 
