@@ -26,3 +26,8 @@ export function toggleBookmark(list: readonly string[], id: string): string[] {
 export function mergeBookmarks(account: readonly string[], device: readonly string[]): string[] {
   return [...new Set([...device, ...account])];
 }
+
+/** What the bookmarks page shows: the saved ids, with the ones removed during this visit still in their places (`before` is the order at the last removal), so each can be put back. */
+export function withRemoved(list: readonly string[], before: readonly string[]): string[] {
+  return [...list.filter((id) => !before.includes(id)), ...before];
+}

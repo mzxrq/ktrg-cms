@@ -102,6 +102,24 @@ export const STORY_SECTIONS: StorySection[] = [
   },
 ];
 
+/**
+ * The story's photos, by chapter (the first chapter ends on a sutra mound as well): the team's own, copied from the course
+ * and spot pages at 1600 px so each always fits its caption. `credit` shows only in the large view (user, 2026-12-24).
+ */
+export const STORY_PHOTOS: { src: string; chapter: number; caption: Pair; credit: string }[] = [
+  { src: "/story/kisshosoji.jpg", chapter: 0, caption: { ja: "吉祥草寺（奈良県御所市）", en: "Kisshōsō-ji Temple (Gose, Nara)" }, credit: "Kenji Uenaka" },
+  { src: "/story/kyozuka-22.jpg", chapter: 0, caption: { ja: "葛城第二十二経塚", en: "The 22nd sutra mound" }, credit: "Kenji Uenaka" },
+  { src: "/story/tomogashima.jpg", chapter: 1, caption: { ja: "友ヶ島と地ノ島", en: "Tomogashima and Jinoshima islands" }, credit: "Chaiyapat" },
+  { src: "/story/gyojado.jpg", chapter: 2, caption: { ja: "阿字ヶ峰行者堂（和歌山市加太）", en: "Ajigamine Gyōja-dō Hall (Kada, Wakayama)" }, credit: "Chaiyapat" },
+  { src: "/story/kuhonji.jpg", chapter: 3, caption: { ja: "九品寺の境内（奈良県御所市）", en: "The grounds of Kuhon-ji Temple (Gose, Nara)" }, credit: "Kenji Uenaka" },
+];
+
+/** The course a chapter leads on to, by its number. */
+export const STORY_COURSES: Record<number, number> = { 1: 1, 3: 16 };
+
+/** 葛城第1経塚 on the live site: the sea chapter tells how to walk there, so it says when the way is closed. */
+export const FIRST_MOUND_ID = "135e6ddd-4af5-41ef-8c63-0d1f577cc379";
+
 /** One paragraph in a language, with the trail length filled in. */
 export function storyParagraph(p: Pair, locale: string, km: number): string {
   return pickPair(p, locale).replaceAll("{km}", String(km));
