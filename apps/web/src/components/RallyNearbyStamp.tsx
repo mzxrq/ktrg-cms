@@ -29,7 +29,7 @@ type Phase =
  * opening the place first. One tap reads ONE position, picks the nearest place they do not hold yet, and asks the server
  * for that stamp: the server still decides (distance, accuracy, closed). The position is used once and never kept.
  */
-export function RallyNearbyStamp({ places, held, locale, rallyName, quiet = false }: { places: RallyPlace[]; held: string[]; locale: string; rallyName: string; quiet?: boolean }) {
+export function RallyNearbyStamp({ places, held, locale, rallyName }: { places: RallyPlace[]; held: string[]; locale: string; rallyName: string }) {
   const { t, i18n } = useLingui();
   const router = useRouter();
   const messages = useStampMessages();
@@ -91,11 +91,10 @@ export function RallyNearbyStamp({ places, held, locale, rallyName, quiet = fals
         disabled={busy}
         onClick={() => void press()}
         aria-live="polite"
-        className={`tap-target flex min-h-12 w-full items-center justify-center rounded-full px-6 text-xl font-bold disabled:opacity-60 ${quiet ? "border border-ink bg-paper text-ink hover:bg-surface" : "bg-ink text-paper"}`}
+        className={buttonStyle("action", "lg", "flex w-full")}
       >
         {phase.name === "working" ? (phase.what === "locating" ? t`現在地を取得中…` : t`送信中…`) : t`近くのスタンプを押す`}
       </button>
-      <p className="text-base text-muted">{t`スタンプスポットの近くで押してください。`}</p>
       <dialog
         ref={dialog}
         aria-labelledby="rally-explain-title"

@@ -55,5 +55,8 @@ export function kanjiDate(iso: string): string {
   return `${kanjiNumber(month!)}月${kanjiNumber(day!)}日`;
 }
 
+/** The place in the brackets at a mound's end, without its chapter: 葛城第1経塚 （友ヶ島・序品） is at 友ヶ島. */
+export const whereOf = (name: string, chapter: string): string => (/[（(]([^（(]*)[)）]\s*$/.exec(name)?.[1] ?? "").split("・").filter((x) => x !== chapter).join("・");
+
 /** A place's name without the note in brackets at its end: 九品寺(御所市) is 九品寺 on a page of the book. */
 export const nameOnly = (name: string): string => name.replace(/[\s　]*[（(][^（(]*[)）]\s*$/, "") || name;

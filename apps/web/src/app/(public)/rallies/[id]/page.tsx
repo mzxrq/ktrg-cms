@@ -6,25 +6,25 @@ import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { BackLink } from "@/components/BackLink";
 import { CertificateButton } from "@/components/CertificateButton";
-import { CoverPhoto } from "@/components/CoverPhoto";
-import { LastUpdated } from "@/components/LastUpdated";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { RallyNearbyStamp } from "@/components/RallyNearbyStamp";
 import { Bar } from "@/components/RallyViews";
 import { RallyBook } from "@/components/RallyBook";
 import { stampStatusSource } from "@/lib/stamp-point";
 import { BOOK_SIDE_ID } from "@/lib/rally-book";
-import { RallyTrail } from "@/components/RallyTrail";
 import { Medal } from "@/components/Medal";
+import { ChevronIcon } from "@/components/icons";
+import { Localized } from "@/components/Localized";
+import { RoutePhoto } from "@/components/RoutePhoto";
+import { bookHeading, bookPaper, MoundSheets } from "@/components/StampBook";
 import { StampGrid } from "@/components/StampGrid";
-import { StampLegend } from "@/components/StampLegend";
-import { fetchPublicPlaces, fetchPublicRally } from "@/lib/api-content";
-import { listRallies, listRoutes, pickText } from "@/lib/content";
-import { journeyFacts } from "@/lib/rally-journey";
+import { TOTAL_MOUNDS } from "@/lib/rally";
+import { boundMounds, moundRallyOf } from "@/lib/stamp-book";
+import { fetchPublicPlaces, fetchPublicRallies, fetchPublicRally } from "@/lib/api-content";
+import { getRoute, listRallies, listRoutes, pickText } from "@/lib/content";
 import { bookPages } from "@/lib/rally-book";
-import { JourneyFacts } from "@/components/JourneyFacts";
 import { getMyStamps } from "@/lib/my-stamps";
-import { isSoon, nextSlot, stampedNumbers } from "@/lib/rally-model";
+import { isSoon } from "@/lib/rally-model";
 import { getViewer } from "@/lib/viewer";
 import { initLingui } from "@/i18n/server";
 import { buttonStyle } from "@/components/button";
@@ -38,18 +38,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: rally ? pickText(i18n.locale, rally.nameJa, rally.nameEn)?.text : undefined };
 }
 
-// One rally on its own page: its photo, how far along the visitor is, the stamps still to unlock, the places in order,
-// and the three things to do (bookmark it, head for the next place on the map, stamp the place they are standing at).
+// One rally of the stamp book: how far along the visitor is, the next place, and the stamps themselves, each opening its
+// place. The distance and time are the course page's (2026-12-24, user).
 export default async function RallyPage({ params, searchParams }: Props) {
   const i18n = await initLingui();
   const { id } = await params;
-  const [viewer, detail, rallies, mine, routes, directory] = await Promise.all([getViewer(searchParams), fetchPublicRally(id), listRallies(), getMyStamps(), listRoutes(), fetchPublicPlaces()]);
+  const [viewer, detail, published, rallies, mine, routes, directory] = await Promise.all([getViewer(searchParams), fetchPublicRally(id), fetchPublicRallies(), listRallies(), getMyStamps(), listRoutes(), fetchPublicPlaces()]);
   const rally = rallies.find((r) => r.id === id);
   if (!detail || !rally) notFound();
 
   const name = pickText(i18n.locale, rally.nameJa, rally.nameEn)?.text ?? rally.nameJa;
-  const stamped = rally.stamped ?? 0;
-  const done = rally.total > 0 && stamped === rally.total;
   const held = [...mine.ids];
   const finishedAt = mine.completed.get(id) ?? null;
   const heldSet = new Set(held);
@@ -79,112 +77,131 @@ export default async function RallyPage({ params, searchParams }: Props) {
     routes: detail.routes ?? [],
     toilets: (directory ?? []).filter((d) => d.category === "toilet"),
   });
-  // Where "start now" leads: the next place not yet stamped (the first one when nothing is), opened on the map.
-  const next = nextSlot(rally);
-  const start = detail.places.find((p) => p.id === next?.id) ?? detail.places.find((p) => !heldSet.has(p.id));
-  const startHref = start ? `/map?route=${encodeURIComponent(start.routeId)}&stop=${encodeURIComponent(start.id)}` : "/map";
+  // The mounds count to 28 whatever is published, as in the stamp book; any other rally to its own places.
+  const moundRally = moundRallyOf((published ?? []).filter((r) => r.id === id));
+  const isMounds = moundRally !== undefined;
+  const mounds = moundRally ? boundMounds(moundRally, mine.ids, new Set()) : [];
+  const total = isMounds ? TOTAL_MOUNDS : rally.total;
+  const stamped = isMounds ? mounds.filter((m) => m.state === "held").length : (rally.stamped ?? 0);
+  const soon = mounds.filter((m) => m.state === "soon").length;
+  const left = total - stamped;
+  const done = total > 0 && left === 0;
+  // A closed mound names the waypoint its stamp is at: only its course knows that name.
+  const away = isMounds ? await Promise.all([...new Set(detail.places.filter((p) => p.stampFrom).map((p) => p.routeId))].map((r) => getRoute(r))) : [];
+  const spots = new Map(away.flatMap((r) => r?.spots ?? []).map((s) => [s.id, s]));
+  // A rally of one course is that course's badge.
+  const course = detail.kind === "course" && detail.courses.length === 1 ? routes.find((r) => r.id === detail.courses[0]!.routeId) : undefined;
+  const order = course?.order;
+  const next = done ? undefined : pages.find((p) => p.state === "next");
   const canStampHere = !done && detail.places.some((p) => p.lat !== null && !offersNoStamp(p.status) && !heldSet.has(p.id));
-  const button = buttonStyle("primary", "lg", "flex w-full");
-  const quietButton = buttonStyle("secondary", "lg", "flex w-full");
-  const photo = detail.photoUrl ? { src: detail.photoUrl, alt: name, credit: detail.photoCredit ?? null } : null;
-  // One main button at a time: the way to the first place until something is stamped, then the stamp button for the place you are at.
+  const medal = { number: order ?? total, showNumber: order !== undefined, done, stamped, total };
+  const count = (big: string) => (
+    <p className="text-xl tabular-nums text-muted">
+      <strong className={`${big} leading-none text-accent`}>{stamped}</strong> / {total}
+    </p>
+  );
 
   return (
-    // A phone: one column in this order (back, photo, name, progress, buttons, stamps, places). From a wide screen: the words on the
-    // left and the stamp faces in a column of their own on the right (as the course page keeps its map), which stays in view.
-    <div className="flex flex-col gap-6 pt-2 wide:grid wide:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] wide:items-start wide:gap-x-8 wide:pt-0">
-      <div className="contents wide:flex wide:min-w-0 wide:flex-col wide:gap-6">
-      <div className="order-1 px-4 wide:order-none">
+    <RallyBook pages={pages}>
+      {/* A phone: one column. A wide screen: how far along on the left, staying in view, where a place opens too; the stamps on the right. */}
+      <div className="flex flex-col gap-4 px-4 pt-2 wide:pt-0">
         <BackLink href="/rallies">
           <Trans>スタンプラリー</Trans>
         </BackLink>
-      </div>
+        <div className="flex flex-col gap-7 wide:grid wide:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] wide:items-start wide:gap-x-10">
+          <div className="flex min-w-0 flex-col gap-7 wide:sticky wide:top-4 wide:has-[#rally-book-side:not(:empty)]:max-h-[calc(100dvh-2rem)] wide:has-[#rally-book-side:not(:empty)]:overflow-y-auto">
+            <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <div>
+                {order !== undefined ? (
+                  <p className="text-lg font-bold text-muted">
+                    <Trans>コース{order}</Trans>
+                  </p>
+                ) : null}
+                <h1 className="font-serif text-3xl font-bold leading-snug text-accent">{name}</h1>
+              </div>
+              {isMounds && !done ? count("text-4xl") : null}
+              {isSoon(rally) ? (
+                <p className="w-full text-xl font-bold text-muted">
+                  <Trans>準備中</Trans>
+                </p>
+              ) : isMounds && !done ? (
+                <div className="w-full pt-1">
+                  <Bar stamped={stamped} total={total} label={i18n._(msg`スタンプの進捗`)} />
+                </div>
+              ) : null}
+            </header>
 
-      {/* The course page's cover: the photo runs to the edge and fades into the page, and the name sits on the fade. */}
-      {photo ? (
-        <div className="order-2 wide:order-none">
-          <CoverPhoto photo={photo} flat />
-        </div>
-      ) : null}
-      <header className={`relative order-3 flex flex-col gap-4 px-4 wide:order-none ${photo ? "-mt-20" : ""}`}>
-        <h1 className="font-serif text-3xl font-bold leading-snug text-accent wide:text-4xl">{name}</h1>
-        {isSoon(rally) ? (
-          <p className="inline-block w-fit rounded-lg border-2 border-dashed border-line px-3 text-xl font-bold text-muted">
-            <Trans>準備中</Trans>
-          </p>
-        ) : null}
-      </header>
+            {done ? (
+              <section className={`${bookPaper} flex flex-col items-center gap-3 px-5 py-7 text-center`}>
+                <Medal {...medal} className="h-44 w-auto" />
+                <p className="font-serif text-3xl font-bold text-accent">
+                  <Trans>コンプリート！</Trans>
+                </p>
+                <p className="text-lg font-bold text-balance">
+                  <Trans>全{total}か所のスタンプを獲得しました。</Trans>
+                </p>
+                {finishedAt ? (
+                  <p className="text-lg text-muted">
+                    <Trans>達成日</Trans> <time dateTime={finishedAt}>{new Intl.DateTimeFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { dateStyle: "long", timeZone: SITE.timeZone }).format(new Date(finishedAt))}</time>
+                  </p>
+                ) : null}
+                {viewer.signedIn ? <CertificateButton title={name} total={total} locale={i18n.locale} /> : null}
+              </section>
+            ) : isMounds || isSoon(rally) ? null : (
+              <section className="flex items-center gap-5">
+                <Medal {...medal} className="h-32 w-auto shrink-0" />
+                <div className="flex flex-col gap-1">
+                  {count("text-6xl")}
+                  <p className="text-xl font-bold">{course ? <Trans>あと{left}か所でバッジ獲得</Trans> : <Trans>あと{left}か所</Trans>}</p>
+                </div>
+              </section>
+            )}
 
-      {done ? (
-        // A finished rally: the closed medal, in place of the count and the bar.
-        <section className="pattern-shippo order-4 mx-4 flex flex-col items-center gap-3 rounded-lg bg-surface p-6 text-center wide:order-none">
-          <Medal number={rally.total} done stamped={rally.total} total={rally.total} className="h-44 w-auto" />
-          <p className="font-serif text-3xl font-bold text-accent">
-            <Trans>コンプリート！</Trans>
-          </p>
-          <p className="text-xl font-bold">
-            <Trans>全{rally.total}か所のスタンプを獲得しました。</Trans>
-          </p>
-          {finishedAt ? (
-            <p className="text-lg text-muted">
-              <Trans>達成日</Trans> <time dateTime={finishedAt}>{new Intl.DateTimeFormat(i18n.locale === "ja" ? "ja-JP" : "en-US", { dateStyle: "long", timeZone: SITE.timeZone }).format(new Date(finishedAt))}</time>
-            </p>
+            <section className="flex flex-col gap-3">
+              {canStampHere ? <RallyNearbyStamp places={detail.places} held={held} locale={i18n.locale} rallyName={name} /> : null}
+              <div className="flex items-center gap-3">
+                <Link
+                  href={course ? `/routes/${course.id}` : next ? `/map?route=${encodeURIComponent(next.routeId)}&stop=${encodeURIComponent(next.id)}` : "/map"}
+                  className={buttonStyle("secondary", "lg", "flex flex-1")}
+                >
+                  {course ? <Trans>コースを見る</Trans> : <Trans>地図で見る</Trans>}
+                </Link>
+                <BookmarkButton id={rally.id} compact noteAtEnd />
+              </div>
+            </section>
+
+            <div id={BOOK_SIDE_ID} className="peer hidden empty:hidden wide:block" />
+            {next && !isMounds ? (
+              <section className="flex flex-col gap-3 wide:peer-[:not(:empty)]:hidden">
+                <h2 className={bookHeading}>
+                  <Trans>次のスポット</Trans>
+                </h2>
+                <Link href={`/spots/${next.id}`} data-stop={next.id} className="flex flex-col gap-2.5 no-underline">
+                  <span className="relative block aspect-[3/2] overflow-hidden rounded-lg">
+                    <RoutePhoto src={next.photoUrl} alt="" />
+                  </span>
+                  <span className="flex items-center justify-between gap-3 text-xl font-bold">
+                    <Localized value={pickText(i18n.locale, next.nameJa, next.nameEn)} tag={false} />
+                    <ChevronIcon />
+                  </span>
+                </Link>
+              </section>
+            ) : null}
+          </div>
+
+          {pages.length > 0 ? (
+            <section className="@container flex min-w-0 flex-col gap-4">
+              <h2 className={bookHeading}>{isMounds ? <Trans>公開中の経塚</Trans> : <Trans>スタンプ</Trans>}</h2>
+              {isMounds ? <MoundSheets pages={pages} spots={spots} locale={i18n.locale} /> : <StampGrid stops={pages} locale={i18n.locale} />}
+              {soon > 0 ? (
+                <p className="text-lg text-muted">
+                  <Trans>その他の{soon}か所は準備中です。</Trans>
+                </p>
+              ) : null}
+            </section>
           ) : null}
-          {viewer.signedIn ? <CertificateButton title={name} total={rally.total} locale={i18n.locale} /> : null}
-        </section>
-      ) : stamped === 0 && rally.total > 0 ? (
-        // Not started: how big the walk is and an invitation, not "0 / N".
-        <section className="pattern-shippo order-4 mx-4 rounded-lg bg-surface p-4 wide:order-none">
-          <JourneyFacts facts={journeyFacts(rally, routes)} />
-        </section>
-      ) : (
-        <section className="order-4 mx-4 flex flex-col gap-3 rounded-lg bg-surface p-4 wide:order-none">
-          <p className="text-6xl font-bold leading-none tabular-nums text-accent">
-            {stamped}
-            <span className="ml-2 text-3xl text-muted">/ {rally.total}</span>
-          </p>
-          <Bar stamped={stamped} total={rally.total} label={i18n._(msg`スタンプの進捗`)} />
-          <p className="text-xl font-bold">{stamped === 0 ? <Trans>まだスタンプはありません。</Trans> : <Trans>あと{rally.total - stamped}か所</Trans>}</p>
-          <LastUpdated iso={detail.updatedAt} locale={i18n.locale} />
-        </section>
-      )}
-
-      {!isSoon(rally) ? (
-        <section className="order-5 mx-4 flex flex-col gap-3 wide:order-none">
-          <Link href={startHref} className={stamped === 0 ? button : quietButton}>
-            {stamped === 0 ? <Trans>今すぐ始める</Trans> : <Trans>続きから始める</Trans>}
-          </Link>
-          {canStampHere ? <RallyNearbyStamp places={detail.places} held={held} locale={i18n.locale} rallyName={name} quiet={stamped === 0} /> : null}
-          <BookmarkButton id={rally.id} wide />
-        </section>
-      ) : null}
-
-      {rally.total > 0 ? (
-        <section className="order-7 flex flex-col gap-3 px-4 wide:order-none">
-          <h2 className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">
-            <Trans>スポット一覧</Trans>
-          </h2>
-          <RallyBook pages={pages}>
-            <RallyTrail places={pages} held={heldSet} locale={i18n.locale} />
-          </RallyBook>
-        </section>
-      ) : null}
+        </div>
       </div>
-
-      {/* The stamp faces: on a phone they come after the buttons, on a wide screen they stand in the right column. */}
-      {/* On a wide screen the column also holds the place page that is open (RallyBook), so it scrolls within the screen's height. */}
-      <div className="order-6 wide:sticky wide:top-4 wide:order-none wide:flex wide:max-h-[calc(100dvh-2rem)] wide:flex-col wide:gap-4 wide:overflow-y-auto">
-      {rally.total > 0 ? (
-        <section className="flex flex-col gap-3 px-4 wide:rounded-lg wide:bg-surface wide:p-6">
-          <h2 className="border-l-4 border-brand pl-3 font-serif text-xl font-bold text-accent">
-            <Trans>スタンプ</Trans>
-          </h2>
-          <StampLegend />
-          <StampGrid total={rally.total} stamped={stampedNumbers(rally)} showNext={rally.stamped !== null} />
-        </section>
-      ) : null}
-      <div id={BOOK_SIDE_ID} className="hidden empty:hidden wide:block" />
-      </div>
-    </div>
+    </RallyBook>
   );
 }

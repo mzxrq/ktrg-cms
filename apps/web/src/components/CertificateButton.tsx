@@ -1,6 +1,7 @@
 "use client";
 
 import { useLingui } from "@lingui/react/macro";
+import { buttonStyle } from "./button";
 
 // A finished rally as a picture to keep or share. Drawn in the browser with the phone's own fonts, so nothing is uploaded.
 function draw(canvas: HTMLCanvasElement, lines: { heading: string; title: string; done: string; date: string }) {
@@ -58,7 +59,7 @@ export function CertificateButton({ title, total, locale }: { title: string; tot
     URL.revokeObjectURL(a.href);
   };
   return (
-    <button type="button" onClick={make} className="tap-target mt-4 rounded-full bg-shu px-5 py-2 text-lg font-bold text-on-shu">
+    <button type="button" onClick={make} className={buttonStyle("action", "lg", "mt-2 flex w-full")}>
       {t`コンプリート証を保存・共有`}
     </button>
   );

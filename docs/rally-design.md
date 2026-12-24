@@ -1,5 +1,9 @@
 # Rally redesign (2026-11-16)
 
+**Replaced on 2026-12-24 (user):** `/rallies` and `/rallies/[id]` are the visitor's stamp book. The first-time card with its three facts and the
+trail with the walker are gone (distance and time are the course page's); the seals or mound pages now open the book page. What is
+below is history, except the book page and its data, which stay.
+
 Why: the rally page was a list of places with a status, and a visitor who had not started saw "0 / N, no stamps yet". Neither
 invites anyone to walk. Goal: a page that explains the whole walk at a glance, and a first card that makes the first step feel small.
 

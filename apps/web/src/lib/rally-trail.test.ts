@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { trailStops, walkerAt, type TrailPlace } from "./rally-trail";
+import { trailStops, type TrailPlace } from "./rally-trail";
 
 const place = (id: string, status: TrailPlace["status"] = "open"): TrailPlace => ({ id, status, nameJa: id, nameEn: null, photoUrl: null, descriptionJa: null, descriptionEn: null });
 
@@ -23,10 +23,9 @@ describe("trailStops", () => {
     expect(stops.map((s) => [s.number, s.state])).toEqual([[1, "stamped"], [null, "info"], [2, "next"]]);
   });
 
-  test("a closed place counts as done, so the walker moves past it, but it is never called stamped", () => {
+  test("a closed place is passed over, but it is never called stamped", () => {
     const stops = trailStops([place("a", "closed"), place("b")], new Set());
     expect(stops.map((s) => s.state)).toEqual(["closed", "next"]);
-    expect(walkerAt(trailStops([place("a"), place("b", "closed")], new Set(["a"])))).toBe(1);
   });
 
   test("a closed place stamped before it closed stays stamped", () => {
@@ -35,18 +34,5 @@ describe("trailStops", () => {
 
   test("everything stamped: no next", () => {
     expect(trailStops([place("a"), place("b")], new Set(["a", "b"])).map((s) => s.state)).toEqual(["stamped", "stamped"]);
-  });
-});
-
-describe("walkerAt", () => {
-  test("stands at the next place; at the last stamped one when all are done; at the first when there are none", () => {
-    const part = trailStops([place("a"), place("b"), place("c")], new Set(["a"]));
-    expect(walkerAt(part)).toBe(1);
-    expect(walkerAt(trailStops([place("a"), place("b")], new Set(["a", "b"])))).toBe(1);
-    expect(walkerAt([])).toBe(0);
-  });
-
-  test("an info place is never where the walker stands", () => {
-    expect(walkerAt(trailStops([place("a"), place("i", "info")], new Set(["a"])))).toBe(0);
   });
 });

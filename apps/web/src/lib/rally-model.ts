@@ -33,14 +33,3 @@ export interface RallyItem {
 
 /** A rally with no places yet (a course whose spots are not published) is shown as 準備中. */
 export const isSoon = (rally: RallyItem) => rally.total === 0;
-
-/** The first place not yet stamped, or undefined when all are (or the visitor is signed out). */
-export function nextSlot(rally: RallyItem): RallySlot | undefined {
-  if (rally.stamped === null) return undefined;
-  return rally.slots.find((s) => s.stamped === false);
-}
-
-/** The stamped place numbers, for the stamp grid. */
-export function stampedNumbers(rally: RallyItem): Set<number> {
-  return new Set(rally.slots.filter((s) => s.stamped === true).map((s) => s.number));
-}

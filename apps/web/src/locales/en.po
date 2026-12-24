@@ -468,18 +468,6 @@ msgstr "To {name}"
 msgid "{name}を空にして初期テキストに戻す"
 msgstr "Clear {name} and restore default text"
 
-#: src/components/StampGrid.tsx:26
-msgid "{number}番 スタンプ済み"
-msgstr "No. {number}, stamped"
-
-#: src/components/StampGrid.tsx:29
-msgid "{number}番 未獲得"
-msgstr "#{number} Not yet collected"
-
-#: src/components/StampGrid.tsx:28
-msgid "{number}番 次のスタンプ"
-msgstr "#{number} Next stamp"
-
 #: src/components/map/MapScreen.tsx:489
 #: src/components/map/MapScreenCanvas.tsx:594
 msgid "{order}. {name}"
@@ -591,10 +579,6 @@ msgstr "Could not load {title}. Please wait a moment and reload the page."
 msgid "{TOTAL_MOUNDS}か所"
 msgstr "{TOTAL_MOUNDS} places"
 
-#: src/components/JourneyFacts.tsx:33
-msgid "{total}か所"
-msgstr "{total} places"
-
 #: src/components/admin/AdminListTable.tsx:330
 msgid "{total}件"
 msgstr "{total} items"
@@ -614,12 +598,12 @@ msgid "{v}m"
 msgstr "{v} m"
 
 #. placeholder {0}: phase.place
-#: src/components/RallyNearbyStamp.tsx:121
+#: src/components/RallyNearbyStamp.tsx:120
 msgid "「{0}」のスタンプは獲得済みです。"
 msgstr "You already have the stamp for \"{0}\"."
 
 #. placeholder {0}: phase.place
-#: src/components/RallyNearbyStamp.tsx:121
+#: src/components/RallyNearbyStamp.tsx:120
 msgid "「{0}」のスタンプを獲得しました！"
 msgstr "Stamp collected for \"{0}\"!"
 
@@ -1139,7 +1123,7 @@ msgstr "Account settings"
 
 #: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:54
-#: src/components/RallyBook.tsx:158
+#: src/components/RallyBook.tsx:152
 #: src/components/RouteView.tsx:151
 msgid "アクセス"
 msgstr "Visits"
@@ -1227,14 +1211,14 @@ msgstr "Choose from uploaded photos"
 msgid "アップロード済みの写真です。選んで「この写真を使う」を押すと、その写真のリンクが入ります。"
 msgstr "These are the photos already uploaded. Choose one and press \"Use this photo\" to fill in its link."
 
-#. placeholder {0}: rally.total - stamped
-#: src/app/(public)/rallies/[id]/page.tsx:147
-msgid "あと{0}か所"
-msgstr "{0} to go"
-
-#: src/components/StampBook.tsx:223
+#: src/app/(public)/rallies/[id]/page.tsx:155
+#: src/components/StampBook.tsx:282
 msgid "あと{left}か所"
 msgstr "{left} to go"
+
+#: src/app/(public)/rallies/[id]/page.tsx:155
+msgid "あと{left}か所でバッジ獲得"
+msgstr "{left} more to earn the badge"
 
 #: src/components/InstallNudge.tsx:100
 #: src/components/InstallNudge.tsx:101
@@ -1486,7 +1470,7 @@ msgstr "Cafe"
 
 #: src/components/OfflinePack.tsx:105
 #: src/components/ProfileSettings.tsx:306
-#: src/components/RallyNearbyStamp.tsx:114
+#: src/components/RallyNearbyStamp.tsx:113
 #: src/components/StampHere.tsx:268
 msgid "キャンセル"
 msgstr "Cancel"
@@ -1566,6 +1550,10 @@ msgstr "Course {0}"
 #: src/components/SpotSheet.tsx:85
 msgid "コース{courseOrder}"
 msgstr "Course {courseOrder}"
+
+#: src/app/(public)/rallies/[id]/page.tsx:117
+msgid "コース{order}"
+msgstr "Course {order}"
 
 #: src/components/admin/RallyMemberPicker.tsx:55
 msgid "コースがまだありません。"
@@ -1708,6 +1696,7 @@ msgstr "Search courses"
 msgid "コースを編集"
 msgstr "Edited course"
 
+#: src/app/(public)/rallies/[id]/page.tsx:167
 #: src/components/landing/HomeProgress.tsx:73
 #: src/components/map/MapHelp.tsx:13
 msgid "コースを見る"
@@ -2404,7 +2393,7 @@ msgstr "Search comments"
 msgid "コメントを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr "Could not load comments. Please wait a moment and reload the page."
 
-#: src/components/StampBook.tsx:104
+#: src/components/StampBook.tsx:108
 msgid "これまでに <0>{count}</0> 個のスタンプ"
 msgstr "Stamps so far: <0>{count}</0>"
 
@@ -2416,16 +2405,16 @@ msgstr "Contrast"
 msgid "コンビニ・商店"
 msgstr "Convenience store / local shop"
 
-#: src/app/(public)/rallies/[id]/page.tsx:123
+#: src/app/(public)/rallies/[id]/page.tsx:138
 #: src/components/StampProgressPopup.tsx:50
 msgid "コンプリート！"
 msgstr "Rally complete!"
 
-#: src/components/CertificateButton.tsx:41
+#: src/components/CertificateButton.tsx:42
 msgid "コンプリート証"
 msgstr "Certificate of completion"
 
-#: src/components/CertificateButton.tsx:62
+#: src/components/CertificateButton.tsx:63
 msgid "コンプリート証を保存・共有"
 msgstr "Save or share your certificate"
 
@@ -2573,10 +2562,9 @@ msgid "スタッフの確認後、公開されます。"
 msgstr "Your comment will be published after staff review."
 
 #: src/app/(admin)/admin/page.tsx:78
-#: src/app/(public)/rallies/[id]/page.tsx:180
+#: src/app/(public)/rallies/[id]/page.tsx:194
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:146
-#: src/components/JourneyFacts.tsx:34
 #: src/components/landing/HomeProgress.tsx:122
 #: src/components/map/MapScreen.tsx:469
 #: src/components/map/MapScreen.tsx:616
@@ -2629,11 +2617,7 @@ msgstr "{spotCount} stamp spots"
 msgid "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
 msgstr "We'll check your device's location once to verify that you're near this stamp spot."
 
-#: src/components/RallyNearbyStamp.tsx:98
-msgid "スタンプスポットの近くで押してください。"
-msgstr "Tap near a stamp spot."
-
-#: src/components/RallyNearbyStamp.tsx:108
+#: src/components/RallyNearbyStamp.tsx:107
 msgid "スタンプスポットの近くにいるか確認するため、端末の現在地を1度だけ取得します。"
 msgstr "We check your device's location once to verify that you are near a stamp spot."
 
@@ -2641,7 +2625,7 @@ msgstr "We check your device's location once to verify that you are near a stamp
 msgid "スタンプスポットは準備中です。"
 msgstr "This stamp spot is coming soon."
 
-#: src/components/StampBook.tsx:69
+#: src/components/StampBook.tsx:73
 msgid "スタンプスポットを訪れる"
 msgstr "Visit a stamp spot"
 
@@ -2678,7 +2662,7 @@ msgstr "{0} stamp waypoints"
 msgid "スタンプの記録を引き継ぐには、スマートフォンでも同じアカウントでログインしてください。"
 msgstr "To keep your stamps, log in to the same account on your phone."
 
-#: src/app/(public)/rallies/[id]/page.tsx:146
+#: src/app/(public)/rallies/[id]/page.tsx:129
 msgid "スタンプの進捗"
 msgstr "Stamp progress"
 
@@ -2698,7 +2682,7 @@ msgstr "You can also get the stamp at {from}"
 msgid "スタンプは{from}で獲得できます"
 msgstr "Get the stamp at {from}"
 
-#: src/app/(public)/rallies/[id]/page.tsx:99
+#: src/app/(public)/rallies/[id]/page.tsx:109
 #: src/app/(public)/rallies/page.tsx:24
 #: src/app/(public)/rallies/page.tsx:65
 #: src/app/(public)/sitemap/page.tsx:116
@@ -2887,7 +2871,7 @@ msgstr "Compare all courses by distance, walking time, and difficulty."
 msgid "すべてのスタンプを獲得しました！"
 msgstr "You've collected every stamp!"
 
-#: src/components/StampBook.tsx:279
+#: src/components/StampBook.tsx:338
 msgid "すべてのスタンプを見る"
 msgstr "See all your stamps"
 
@@ -2947,10 +2931,6 @@ msgstr "Back to the spot"
 #: src/components/map/TrailMap.tsx:752
 msgid "スポットを順に見る"
 msgstr "View stops in order"
-
-#: src/app/(public)/rallies/[id]/page.tsx:165
-msgid "スポット一覧"
-msgstr "Spots on this rally"
 
 #: src/components/RouteView.tsx:276
 msgid "スポット情報は準備中です。"
@@ -3015,6 +2995,10 @@ msgstr "As is"
 #: src/components/SiteHeader.tsx:420
 msgid "その他"
 msgstr "Other"
+
+#: src/app/(public)/rallies/[id]/page.tsx:198
+msgid "その他の{soon}か所は準備中です。"
+msgstr "The other {soon} are coming soon."
 
 #: src/app/(public)/rallies/page.tsx:115
 #: src/components/landing/CourseCards.tsx:96
@@ -3781,7 +3765,6 @@ msgstr "None yet."
 msgid "まだスタンプがありません。"
 msgstr "No stamps yet."
 
-#: src/app/(public)/rallies/[id]/page.tsx:147
 #: src/components/landing/HomeProgress.tsx:97
 msgid "まだスタンプはありません。"
 msgstr "No stamps yet."
@@ -4528,10 +4511,6 @@ msgstr "Users"
 msgid "今すぐ削除する"
 msgstr "Delete now"
 
-#: src/app/(public)/rallies/[id]/page.tsx:155
-msgid "今すぐ始める"
-msgstr "Start now"
-
 #: src/components/StampOutbox.tsx:180
 msgid "今すぐ送信"
 msgstr "Send now"
@@ -4988,11 +4967,6 @@ msgstr "Please check your input and try again."
 msgid "入力済みのファイル（.xlsx）"
 msgstr "Completed template file (.xlsx)"
 
-#. placeholder {0}: rally.total
-#: src/app/(public)/rallies/[id]/page.tsx:126
-msgid "全{0}か所のスタンプを獲得しました。"
-msgstr "All {0} stamps collected."
-
 #: src/components/landing/LandingMap.tsx:58
 msgid "全{count}コースの位置を示した地図"
 msgstr "Map showing the locations of all {count} courses"
@@ -5007,9 +4981,13 @@ msgstr "{TOTAL_ROUTES} courses"
 msgid "全{TOTAL_ROUTES}コースを見る"
 msgstr "View all {TOTAL_ROUTES} courses"
 
-#: src/components/CertificateButton.tsx:43
+#: src/components/CertificateButton.tsx:44
 msgid "全{total}か所のスタンプを獲得しました"
 msgstr "All {total} stamps collected"
+
+#: src/app/(public)/rallies/[id]/page.tsx:141
+msgid "全{total}か所のスタンプを獲得しました。"
+msgstr "All {total} stamps collected."
 
 #: src/app/(public)/sitemap/page.tsx:92
 #: src/components/landing/useHomeWords.ts:16
@@ -5129,6 +5107,10 @@ msgstr "Published readings"
 msgid "公開中のラリーは空にできません。1つ以上選択してください。"
 msgstr "A published rally cannot be empty. Select at least one item."
 
+#: src/app/(public)/rallies/[id]/page.tsx:194
+msgid "公開中の経塚"
+msgstr "Mounds published so far"
+
 #: src/components/admin/RouteTable.tsx:173
 #: src/components/admin/RouteTable.tsx:242
 msgid "公開中の経由地"
@@ -5213,10 +5195,6 @@ msgstr "Lowest {lowest}m"
 msgid "最初のコース"
 msgstr "Your first course"
 
-#: src/components/JourneyFacts.tsx:57
-msgid "最初のスタンプを集めてみましょう。スポットは全{total}か所です。"
-msgstr "Let's collect your first stamp. There are {total} spots in this rally."
-
 #: src/components/admin/NewCourseSetup.tsx:32
 msgid "最初の経由地"
 msgstr "First waypoint"
@@ -5242,7 +5220,7 @@ msgstr "Nearest Access"
 msgid "最小"
 msgstr "Minimized"
 
-#: src/components/StampBook.tsx:38
+#: src/components/StampBook.tsx:42
 msgid "最新のスタンプ"
 msgstr "Latest stamp"
 
@@ -5259,7 +5237,7 @@ msgstr "Last updated"
 msgid "最終更新：{day}"
 msgstr "Last updated: {day}"
 
-#: src/components/StampBook.tsx:273
+#: src/components/StampBook.tsx:332
 msgid "最近のスタンプ"
 msgstr "Recent stamps"
 
@@ -5676,7 +5654,7 @@ msgstr "Requesting deletion will permanently delete your account and all records
 
 #: src/components/map/TrailMap.tsx:689
 #: src/components/map/TrailMap.tsx:754
-#: src/components/RallyBook.tsx:181
+#: src/components/RallyBook.tsx:175
 #: src/components/StopNeighbours.tsx:13
 msgid "前のスポット"
 msgstr "Previous spot"
@@ -6223,7 +6201,7 @@ msgstr "Pick on map"
 msgid "地図ツール"
 msgstr "Map tools"
 
-#: src/components/StampBook.tsx:91
+#: src/components/StampBook.tsx:95
 msgid "地図でスポットを探す"
 msgstr "Find a spot on the map"
 
@@ -6240,6 +6218,7 @@ msgid "地図で表示"
 msgstr "Show on map"
 
 #: src/app/(public)/blog/[id]/page.tsx:190
+#: src/app/(public)/rallies/[id]/page.tsx:167
 #: src/components/PlaceDialog.tsx:30
 #: src/components/places/DirectoryView.tsx:110
 #: src/components/places/PlaceSummary.tsx:63
@@ -7451,10 +7430,10 @@ msgid "未完了の項目"
 msgstr "Missing items"
 
 #: src/components/map/MapHelp.tsx:21
-#: src/components/RallyBook.tsx:133
-#: src/components/RallyTrail.tsx:39
-#: src/components/StampBook.tsx:128
-#: src/components/StampLegend.tsx:10
+#: src/components/RallyBook.tsx:127
+#: src/components/StampBook.tsx:132
+#: src/components/StampBook.tsx:234
+#: src/components/StampGrid.tsx:33
 msgid "未獲得"
 msgstr "Not yet"
 
@@ -7665,9 +7644,7 @@ msgid "横の長さ"
 msgstr "Width"
 
 #: src/components/landing/HomeProgress.tsx:140
-#: src/components/RallyTrail.tsx:39
-#: src/components/StampGrid.tsx:33
-#: src/components/StampLegend.tsx:11
+#: src/components/StampGrid.tsx:29
 msgid "次"
 msgstr "Next"
 
@@ -7675,15 +7652,16 @@ msgstr "Next"
 msgid "次のコース"
 msgstr "Next course"
 
+#: src/app/(public)/rallies/[id]/page.tsx:177
 #: src/components/landing/HomeProgress.tsx:47
 #: src/components/map/TrailMap.tsx:677
 #: src/components/map/TrailMap.tsx:697
 #: src/components/map/TrailMap.tsx:760
 #: src/components/navigation/NavigationHud.tsx:414
 #: src/components/navigation/NavigationHud.tsx:457
-#: src/components/RallyBook.tsx:131
-#: src/components/RallyBook.tsx:189
-#: src/components/StampBook.tsx:112
+#: src/components/RallyBook.tsx:125
+#: src/components/RallyBook.tsx:183
+#: src/components/StampBook.tsx:116
 #: src/components/StopNeighbours.tsx:14
 msgid "次のスポット"
 msgstr "Next spot"
@@ -7692,7 +7670,7 @@ msgstr "Next spot"
 msgid "次のスポットへ進みますか？"
 msgstr "Continue to the next spot?"
 
-#: src/components/RallyBook.tsx:147
+#: src/components/RallyBook.tsx:141
 msgid "次のスポットまで"
 msgstr "To next spot"
 
@@ -7760,7 +7738,7 @@ msgstr "Next: {up} m up"
 msgid "正常に稼働中"
 msgstr "Operational"
 
-#: src/components/StampBook.tsx:78
+#: src/components/StampBook.tsx:82
 msgid "歩いて訪れた場所のスタンプが、あなたの納経帳に残ります。"
 msgstr "Every place you walk to leaves its seal in your stamp book."
 
@@ -7777,10 +7755,6 @@ msgstr "How it works, and about Katsuragi Shugen"
 #: src/components/landing/LandingHero.tsx:71
 msgid "歩けるコースを見る"
 msgstr "See open courses"
-
-#: src/components/JourneyFacts.tsx:45
-msgid "歩行時間"
-msgstr "Walking Time"
 
 #: src/components/RouteStats.tsx:101
 msgid "歩行時間・距離・高低差から、必要な体力を星1（やさしい）～星5（とてもきつい）で表した目安です。"
@@ -7836,7 +7810,7 @@ msgstr "Wednesday"
 msgid "法的文書（管理者のみ編集可能）。"
 msgstr "Legal document (editable by admins only)."
 
-#: src/components/StampBook.tsx:149
+#: src/components/StampBook.tsx:153
 msgid "法華経二十八品を一品ずつ納めたと伝わる、28の経塚をめぐります。"
 msgstr "Visit the 28 sutra mounds, each said to hold one chapter of the Lotus Sutra."
 
@@ -7919,12 +7893,12 @@ msgstr "Pale + shading"
 msgid "港・フェリー乗り場"
 msgstr "Port or ferry"
 
-#: src/app/(public)/rallies/[id]/page.tsx:113
+#: src/app/(public)/rallies/[id]/page.tsx:125
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
 #: src/components/RoutePill.tsx:39
-#: src/components/StampBook.tsx:128
+#: src/components/StampBook.tsx:132
 msgid "準備中"
 msgstr "Coming soon"
 
@@ -8017,7 +7991,7 @@ msgstr "Your collected stamps will be kept."
 msgid "獲得可能（ナビの目的地）"
 msgstr "Available now (Navigation destination)"
 
-#: src/components/RallyBook.tsx:126
+#: src/components/RallyBook.tsx:120
 msgid "獲得日時：{when}"
 msgstr "Collected: {when}"
 
@@ -8026,11 +8000,11 @@ msgid "獲得標高（登り）"
 msgstr "Elevation gain"
 
 #: src/components/map/MapHelp.tsx:23
-#: src/components/RallyBook.tsx:128
-#: src/components/RallyTrail.tsx:39
-#: src/components/StampBook.tsx:128
-#: src/components/StampBook.tsx:223
-#: src/components/StampLegend.tsx:9
+#: src/components/RallyBook.tsx:122
+#: src/components/StampBook.tsx:132
+#: src/components/StampBook.tsx:231
+#: src/components/StampBook.tsx:282
+#: src/components/StampGrid.tsx:33
 msgid "獲得済み"
 msgstr "Collected"
 
@@ -8148,12 +8122,12 @@ msgstr "Couldn't get your location. Please try again in an open area."
 msgid "現在地を取得中…"
 msgstr "Getting your location..."
 
-#: src/components/RallyNearbyStamp.tsx:111
+#: src/components/RallyNearbyStamp.tsx:110
 #: src/components/StampHere.tsx:265
 msgid "現在地を確認してスタンプを押す"
 msgstr "Check location & collect stamp"
 
-#: src/components/RallyNearbyStamp.tsx:106
+#: src/components/RallyNearbyStamp.tsx:105
 #: src/components/StampHere.tsx:259
 msgid "現在地を確認します"
 msgstr "Check your location"
@@ -8534,15 +8508,15 @@ msgstr "About {amount} km"
 msgid "約{amount}m"
 msgstr "About {amount} m"
 
-#: src/components/JourneyFacts.tsx:10
+#: src/components/JourneyFacts.tsx:9
 msgid "約{h}時間"
 msgstr "About {h} h"
 
-#: src/components/JourneyFacts.tsx:10
+#: src/components/JourneyFacts.tsx:9
 msgid "約{h}時間{m}分"
 msgstr "About {h} h {m} min"
 
-#: src/components/JourneyFacts.tsx:10
+#: src/components/JourneyFacts.tsx:9
 msgid "約{m}分"
 msgstr "About {m} min"
 
@@ -8567,7 +8541,7 @@ msgstr "about {n} m"
 msgid "約{TRAIL_KM}km"
 msgstr "About {TRAIL_KM} km"
 
-#: src/components/StampBook.tsx:69
+#: src/components/StampBook.tsx:73
 msgid "納経帳に印が残る"
 msgstr "The seal stays in your stamp book"
 
@@ -8775,10 +8749,6 @@ msgstr "Filters"
 msgid "絞り込む"
 msgstr "Filter"
 
-#: src/app/(public)/rallies/[id]/page.tsx:155
-msgid "続きから始める"
-msgstr "Continue"
-
 #: src/components/landing/HomeProgress.tsx:73
 msgid "続きのコースを開く"
 msgstr "Open your course"
@@ -8787,7 +8757,6 @@ msgstr "Open your course"
 msgid "続きを読む"
 msgstr "Read more"
 
-#: src/components/JourneyFacts.tsx:39
 #: src/components/landing/Journey.tsx:74
 #: src/components/landing/Landing.tsx:320
 msgid "総距離"
@@ -9413,7 +9382,7 @@ msgid "詳細"
 msgstr "Details"
 
 #: src/components/map/StopCard.tsx:111
-#: src/components/RallyBook.tsx:176
+#: src/components/RallyBook.tsx:170
 msgid "詳細を見る"
 msgstr "View details"
 
@@ -9601,7 +9570,7 @@ msgstr "Dictionary readings (waiting for approval)"
 msgid "辞書の読みが{n}件追加されました。確認してください。"
 msgstr "Added {n} new dictionary readings for review."
 
-#: src/components/StampBook.tsx:69
+#: src/components/StampBook.tsx:73
 msgid "近くで「スタンプを押す」をタップ"
 msgstr "Nearby, tap “Stamp here”"
 
@@ -9611,7 +9580,7 @@ msgstr "No {category} nearby."
 
 #. placeholder {0}: phase.place
 #. placeholder {1}: away(phase.distanceM)
-#: src/components/RallyNearbyStamp.tsx:133
+#: src/components/RallyNearbyStamp.tsx:132
 msgid "近くにスタンプスポットがありません。最寄りの「{0}」で、{1}です。"
 msgstr "No stamp spots nearby. The nearest spot is \"{0}\" ({1} away)."
 
@@ -9623,7 +9592,7 @@ msgstr "Related courses & spots"
 msgid "近くのスタンプを押す"
 msgstr "Stamp the place near me"
 
-#: src/components/RallyBook.tsx:167
+#: src/components/RallyBook.tsx:161
 msgid "近くのトイレ"
 msgstr "Nearest toilet"
 
@@ -9840,7 +9809,7 @@ msgstr "{0} finished"
 msgid "達成した人の記録は残ります。スタンプは変わりません。"
 msgstr "The records of people who finished stay. Stamps do not change."
 
-#: src/app/(public)/rallies/[id]/page.tsx:130
+#: src/app/(public)/rallies/[id]/page.tsx:145
 msgid "達成日"
 msgstr "Completed on"
 
@@ -10014,7 +9983,7 @@ msgstr "Friday"
 #: src/components/navigation/NavTargetPicker.tsx:91
 #: src/components/navigation/PhoneHandoff.tsx:30
 #: src/components/ProfileSettings.tsx:286
-#: src/components/RallyBook.tsx:187
+#: src/components/RallyBook.tsx:181
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:335
 #: src/components/StampOutbox.tsx:163
@@ -10039,7 +10008,8 @@ msgstr "Closing time is earlier than opening time on one or more rows. For overn
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/PageMap.tsx:17
 #: src/components/navigation/NavTargetPicker.tsx:77
-#: src/components/StampBook.tsx:128
+#: src/components/StampBook.tsx:132
+#: src/components/StampGrid.tsx:31
 #: src/components/StatusWord.tsx:13
 #: src/lib/course-map-route.ts:13
 msgid "閉鎖中"
@@ -10108,7 +10078,7 @@ msgid "難易度の自由記述（任意）"
 msgstr "Difficulty note (optional)"
 
 #. placeholder {0}: phase.place
-#: src/components/RallyNearbyStamp.tsx:128
+#: src/components/RallyNearbyStamp.tsx:127
 msgid "電波が不安定なため、「{0}」のスタンプは後ほど送信します。送信時に受け付けられない場合があります。"
 msgstr "Weak or no signal—your stamp for \"{0}\" is queued to send later. It may not be accepted once submitted."
 

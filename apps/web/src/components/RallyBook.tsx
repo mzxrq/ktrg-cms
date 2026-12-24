@@ -25,17 +25,15 @@ const isWide = () => window.matchMedia(WIDE_QUERY).matches;
 
 
 /**
- * The trail (its children) with a book page for each place. On a wide screen the page opens in the right column under the
- * stamps instead of over the trail (2026-11-16, user: the page has two columns, so no pop-up there). Pressing a place's card opens its page over the trail; the
- * arrows turn to the next and previous place; closing returns to the trail. Without scripts a card is still a link to the
- * place's own page, where the stamp is pressed. The rising and fading comes from the shared dialog motion.
+ * The rally page (its children) with a book page for each place: any link marked `data-stop` opens that place's page over the
+ * rally, or on a wide screen in its left column (BOOK_SIDE_ID; no pop-up there, 2026-11-16, user). The arrows turn to the next
+ * and previous place; closing returns. Without scripts the link still leads to the place's own page, where the stamp is pressed.
  */
 export function RallyBook({ pages, children }: { pages: readonly BookPage[]; children: ReactNode }) {
   const { t, i18n } = useLingui();
   const locale = i18n.locale;
   const distance = useDistanceText();
   const ref = useRef<HTMLDialogElement>(null);
-  const root = useRef<HTMLDivElement>(null);
   const article = useRef<HTMLElement>(null);
   const was = useRef<number | null>(null);
   const dir = useRef<1 | -1>(1);
@@ -47,18 +45,22 @@ export function RallyBook({ pages, children }: { pages: readonly BookPage[]; chi
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (page && !wide && !d.open) d.showModal();
+    if (page && !wide && !d.open) {
+      d.showModal();
+      heading.current?.focus(); // the browser would focus the first link, far down a long text, and open the page there
+      d.scrollTo(0, 0);
+    }
     if ((!page || wide) && d.open) d.close();
   }, [page, wide]);
 
-  // In the column the page opens beside the trail: bring it into view and move the focus to its name.
+  // In the column the page opens beside the stamps: bring it into view and move the focus to its name.
   useEffect(() => {
     if (!wide || index === null) return;
     heading.current?.focus({ preventScroll: true });
     document.getElementById(BOOK_SIDE_ID)?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [wide, index]);
 
-  // A turn of the page, and the trail's walker following the page that is open (home again when the book closes).
+  // A turn of the page.
   useLayoutEffect(() => {
     const before = was.current;
     was.current = index;
@@ -67,15 +69,7 @@ export function RallyBook({ pages, children }: { pages: readonly BookPage[]; chi
       document.getElementById(BOOK_SIDE_ID)?.scrollTo(0, 0);
       if (article.current) turnIn(article.current, dir.current);
     }
-    const walker = root.current?.querySelector<SVGElement>("[data-trail-walker]");
-    const home = walker?.closest("li")?.querySelector("[data-marker]");
-    const id = index === null ? null : pages[index]?.id;
-    const target = id ? root.current?.querySelector(`a[data-stop="${CSS.escape(id)}"]`)?.closest("li")?.querySelector("[data-marker]") : home;
-    if (walker && home && target) {
-      const dy = target.getBoundingClientRect().top - home.getBoundingClientRect().top;
-      moveTo(walker, { y: dy }, walkSeconds(dy));
-    }
-  }, [index, pages]);
+  }, [index]);
 
   const open = (e: MouseEvent) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab keeps the link
@@ -84,7 +78,7 @@ export function RallyBook({ pages, children }: { pages: readonly BookPage[]; chi
     const at = pages.findIndex((p) => p.id === link.dataset.stop);
     if (at < 0) return;
     e.preventDefault();
-    e.stopPropagation(); // the card is a next/link: it must not navigate as well
+    e.stopPropagation(); // it is a next/link: it must not navigate as well
     setIndex(at);
   };
   const turn = (by: number) => {
@@ -197,8 +191,8 @@ export function RallyBook({ pages, children }: { pages: readonly BookPage[]; chi
 
   return (
     <>
-      {side && content ? createPortal(<section aria-label={name?.text} className="overflow-hidden rounded-lg border-2 border-ink bg-paper">{content}</section>, side) : null}
-      <div ref={root} onClickCapture={open}>
+      {side && content ? createPortal(<section aria-label={name?.text} className="overflow-clip rounded-lg border-2 border-ink bg-paper">{content}</section>, side) : null}
+      <div onClickCapture={open}>
         {children}
       </div>
       <dialog

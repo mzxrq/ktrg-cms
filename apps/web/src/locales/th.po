@@ -474,18 +474,6 @@ msgstr ""
 msgid "{name}を空にして初期テキストに戻す"
 msgstr ""
 
-#: src/components/StampGrid.tsx:26
-msgid "{number}番 スタンプ済み"
-msgstr "ลำดับที่ {number} สะสมแสตมป์แล้ว"
-
-#: src/components/StampGrid.tsx:29
-msgid "{number}番 未獲得"
-msgstr "ลำดับที่ {number} ยังไม่ได้สะสม"
-
-#: src/components/StampGrid.tsx:28
-msgid "{number}番 次のスタンプ"
-msgstr "ลำดับที่ {number} แสตมป์ถัดไป"
-
 #: src/components/map/MapScreen.tsx:489
 #: src/components/map/MapScreenCanvas.tsx:594
 msgid "{order}. {name}"
@@ -597,10 +585,6 @@ msgstr ""
 msgid "{TOTAL_MOUNDS}か所"
 msgstr "{TOTAL_MOUNDS} จุด"
 
-#: src/components/JourneyFacts.tsx:33
-msgid "{total}か所"
-msgstr "{total} จุด"
-
 #: src/components/admin/AdminListTable.tsx:330
 msgid "{total}件"
 msgstr ""
@@ -620,12 +604,12 @@ msgid "{v}m"
 msgstr "{v} ม."
 
 #. placeholder {0}: phase.place
-#: src/components/RallyNearbyStamp.tsx:121
+#: src/components/RallyNearbyStamp.tsx:120
 msgid "「{0}」のスタンプは獲得済みです。"
 msgstr "คุณได้รับแสตมป์ของ “{0}” ไปแล้ว"
 
 #. placeholder {0}: phase.place
-#: src/components/RallyNearbyStamp.tsx:121
+#: src/components/RallyNearbyStamp.tsx:120
 msgid "「{0}」のスタンプを獲得しました！"
 msgstr "ได้รับแสตมป์ของ “{0}” แล้ว!"
 
@@ -1145,7 +1129,7 @@ msgstr "การตั้งค่าบัญชี"
 
 #: src/app/(admin)/admin/page.tsx:68
 #: src/components/navigation/NavFarCard.tsx:54
-#: src/components/RallyBook.tsx:158
+#: src/components/RallyBook.tsx:152
 #: src/components/RouteView.tsx:151
 msgid "アクセス"
 msgstr ""
@@ -1233,14 +1217,14 @@ msgstr ""
 msgid "アップロード済みの写真です。選んで「この写真を使う」を押すと、その写真のリンクが入ります。"
 msgstr ""
 
-#. placeholder {0}: rally.total - stamped
-#: src/app/(public)/rallies/[id]/page.tsx:147
-msgid "あと{0}か所"
-msgstr "อีก {0} จุด"
-
-#: src/components/StampBook.tsx:223
+#: src/app/(public)/rallies/[id]/page.tsx:155
+#: src/components/StampBook.tsx:282
 msgid "あと{left}か所"
 msgstr "เหลืออีก {left} แห่ง"
+
+#: src/app/(public)/rallies/[id]/page.tsx:155
+msgid "あと{left}か所でバッジ獲得"
+msgstr "อีก {left} แห่งจะได้รับเหรียญ"
 
 #: src/components/InstallNudge.tsx:100
 #: src/components/InstallNudge.tsx:101
@@ -1492,7 +1476,7 @@ msgstr "คาเฟ่ / ร้านกาแฟ"
 
 #: src/components/OfflinePack.tsx:105
 #: src/components/ProfileSettings.tsx:306
-#: src/components/RallyNearbyStamp.tsx:114
+#: src/components/RallyNearbyStamp.tsx:113
 #: src/components/StampHere.tsx:268
 msgid "キャンセル"
 msgstr "ยกเลิก"
@@ -1572,6 +1556,10 @@ msgstr "เส้นทาง {0}"
 #: src/components/SpotSheet.tsx:85
 msgid "コース{courseOrder}"
 msgstr "เส้นทาง {courseOrder}"
+
+#: src/app/(public)/rallies/[id]/page.tsx:117
+msgid "コース{order}"
+msgstr "เส้นทาง {order}"
 
 #: src/components/admin/RallyMemberPicker.tsx:55
 msgid "コースがまだありません。"
@@ -1714,6 +1702,7 @@ msgstr ""
 msgid "コースを編集"
 msgstr ""
 
+#: src/app/(public)/rallies/[id]/page.tsx:167
 #: src/components/landing/HomeProgress.tsx:73
 #: src/components/map/MapHelp.tsx:13
 msgid "コースを見る"
@@ -2410,7 +2399,7 @@ msgstr ""
 msgid "コメントを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 msgstr ""
 
-#: src/components/StampBook.tsx:104
+#: src/components/StampBook.tsx:108
 msgid "これまでに <0>{count}</0> 個のスタンプ"
 msgstr "ตราประทับที่ได้แล้ว <0>{count}</0>"
 
@@ -2422,16 +2411,16 @@ msgstr ""
 msgid "コンビニ・商店"
 msgstr "ร้านสะดวกซื้อ / ร้านค้าท้องถิ่น"
 
-#: src/app/(public)/rallies/[id]/page.tsx:123
+#: src/app/(public)/rallies/[id]/page.tsx:138
 #: src/components/StampProgressPopup.tsx:50
 msgid "コンプリート！"
 msgstr "พิชิตครบแล้ว!"
 
-#: src/components/CertificateButton.tsx:41
+#: src/components/CertificateButton.tsx:42
 msgid "コンプリート証"
 msgstr "ใบรับรองการพิชิตครบ"
 
-#: src/components/CertificateButton.tsx:62
+#: src/components/CertificateButton.tsx:63
 msgid "コンプリート証を保存・共有"
 msgstr "บันทึกหรือแชร์ใบรับรอง"
 
@@ -2579,10 +2568,9 @@ msgid "スタッフの確認後、公開されます。"
 msgstr "ความคิดเห็นของคุณจะแสดงผลหลังจากทีมงานตรวจสอบแล้ว"
 
 #: src/app/(admin)/admin/page.tsx:78
-#: src/app/(public)/rallies/[id]/page.tsx:180
+#: src/app/(public)/rallies/[id]/page.tsx:194
 #: src/components/admin/map-editor/PlaceList.tsx:132
 #: src/components/admin/PlaceTable.tsx:146
-#: src/components/JourneyFacts.tsx:34
 #: src/components/landing/HomeProgress.tsx:122
 #: src/components/map/MapScreen.tsx:469
 #: src/components/map/MapScreen.tsx:616
@@ -2635,11 +2623,7 @@ msgstr "จุดสะสมแสตมป์ {spotCount} จุด"
 msgid "スタンプスポットの付近にいるか確認するため、現在地を1回だけ取得します。"
 msgstr "เราจะตรวจสอบตำแหน่งอุปกรณ์ของคุณเพียง 1 ครั้งเพื่อยืนยันว่าคุณอยู่ใกล้จุดสะสมแสตมป์นี้"
 
-#: src/components/RallyNearbyStamp.tsx:98
-msgid "スタンプスポットの近くで押してください。"
-msgstr "กรุณากดเมื่ออยู่ใกล้จุดสะสมแสตมป์"
-
-#: src/components/RallyNearbyStamp.tsx:108
+#: src/components/RallyNearbyStamp.tsx:107
 msgid "スタンプスポットの近くにいるか確認するため、端末の現在地を1度だけ取得します。"
 msgstr "เราจะตรวจสอบตำแหน่งของอุปกรณ์เพียง 1 ครั้งเพื่อยืนยันว่าคุณอยู่ใกล้จุดสะสมแสตมป์"
 
@@ -2647,7 +2631,7 @@ msgstr "เราจะตรวจสอบตำแหน่งของอุ
 msgid "スタンプスポットは準備中です。"
 msgstr "จุดสะสมแสตมป์นี้กำลังอยู่ในระหว่างเตรียมการ"
 
-#: src/components/StampBook.tsx:69
+#: src/components/StampBook.tsx:73
 msgid "スタンプスポットを訪れる"
 msgstr "ไปยังจุดประทับตรา"
 
@@ -2684,7 +2668,7 @@ msgstr ""
 msgid "スタンプの記録を引き継ぐには、スマートフォンでも同じアカウントでログインしてください。"
 msgstr "หากต้องการใช้ตราประทับเดิม โปรดเข้าสู่ระบบด้วยบัญชีเดียวกันบนโทรศัพท์"
 
-#: src/app/(public)/rallies/[id]/page.tsx:146
+#: src/app/(public)/rallies/[id]/page.tsx:129
 msgid "スタンプの進捗"
 msgstr "ความคืบหน้าการสะสมแสตมป์"
 
@@ -2704,7 +2688,7 @@ msgstr "สามารถรับแสตมป์ได้ที่ {from} �
 msgid "スタンプは{from}で獲得できます"
 msgstr "รับแสตมป์ได้ที่ {from}"
 
-#: src/app/(public)/rallies/[id]/page.tsx:99
+#: src/app/(public)/rallies/[id]/page.tsx:109
 #: src/app/(public)/rallies/page.tsx:24
 #: src/app/(public)/rallies/page.tsx:65
 #: src/app/(public)/sitemap/page.tsx:116
@@ -2893,7 +2877,7 @@ msgstr "เปรียบเทียบทุกเส้นทางตาม
 msgid "すべてのスタンプを獲得しました！"
 msgstr "คุณสะสมแสตมป์ครบทุกดวงแล้ว!"
 
-#: src/components/StampBook.tsx:279
+#: src/components/StampBook.tsx:338
 msgid "すべてのスタンプを見る"
 msgstr "ดูตราประทับทั้งหมด"
 
@@ -2953,10 +2937,6 @@ msgstr "กลับไปที่จุดนี้"
 #: src/components/map/TrailMap.tsx:752
 msgid "スポットを順に見る"
 msgstr "ดูจุดแวะตามลำดับ"
-
-#: src/app/(public)/rallies/[id]/page.tsx:165
-msgid "スポット一覧"
-msgstr "รายการจุดแวะ"
 
 #: src/components/RouteView.tsx:276
 msgid "スポット情報は準備中です。"
@@ -3021,6 +3001,10 @@ msgstr ""
 #: src/components/SiteHeader.tsx:420
 msgid "その他"
 msgstr ""
+
+#: src/app/(public)/rallies/[id]/page.tsx:198
+msgid "その他の{soon}か所は準備中です。"
+msgstr "อีก {soon} แห่งกำลังเตรียมการ"
 
 #: src/app/(public)/rallies/page.tsx:115
 #: src/components/landing/CourseCards.tsx:96
@@ -3787,7 +3771,6 @@ msgstr ""
 msgid "まだスタンプがありません。"
 msgstr "ยังไม่มีแสตมป์"
 
-#: src/app/(public)/rallies/[id]/page.tsx:147
 #: src/components/landing/HomeProgress.tsx:97
 msgid "まだスタンプはありません。"
 msgstr "ยังไม่มีแสตมป์"
@@ -4534,10 +4517,6 @@ msgstr ""
 msgid "今すぐ削除する"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:155
-msgid "今すぐ始める"
-msgstr "เริ่มเลย"
-
 #: src/components/StampOutbox.tsx:180
 msgid "今すぐ送信"
 msgstr "ส่งทันที"
@@ -4994,11 +4973,6 @@ msgstr "ข้อมูลที่กรอกไม่ถูกต้อง �
 msgid "入力済みのファイル（.xlsx）"
 msgstr ""
 
-#. placeholder {0}: rally.total
-#: src/app/(public)/rallies/[id]/page.tsx:126
-msgid "全{0}か所のスタンプを獲得しました。"
-msgstr "สะสมแสตมป์ครบทั้ง {0} จุดแล้ว"
-
 #: src/components/landing/LandingMap.tsx:58
 msgid "全{count}コースの位置を示した地図"
 msgstr "แผนที่แสดงตำแหน่งของทั้ง {count} เส้นทาง"
@@ -5013,8 +4987,12 @@ msgstr "ทั้งหมด {TOTAL_ROUTES} เส้นทาง"
 msgid "全{TOTAL_ROUTES}コースを見る"
 msgstr "ดูทั้งหมด {TOTAL_ROUTES} เส้นทาง"
 
-#: src/components/CertificateButton.tsx:43
+#: src/components/CertificateButton.tsx:44
 msgid "全{total}か所のスタンプを獲得しました"
+msgstr "สะสมแสตมป์ครบทั้ง {total} จุดแล้ว"
+
+#: src/app/(public)/rallies/[id]/page.tsx:141
+msgid "全{total}か所のスタンプを獲得しました。"
 msgstr "สะสมแสตมป์ครบทั้ง {total} จุดแล้ว"
 
 #: src/app/(public)/sitemap/page.tsx:92
@@ -5135,6 +5113,10 @@ msgstr ""
 msgid "公開中のラリーは空にできません。1つ以上選択してください。"
 msgstr ""
 
+#: src/app/(public)/rallies/[id]/page.tsx:194
+msgid "公開中の経塚"
+msgstr "เนินพระสูตรที่เผยแพร่แล้ว"
+
 #: src/components/admin/RouteTable.tsx:173
 #: src/components/admin/RouteTable.tsx:242
 msgid "公開中の経由地"
@@ -5219,10 +5201,6 @@ msgstr "ต่ำสุด {lowest} ม."
 msgid "最初のコース"
 msgstr "เส้นทางแรก"
 
-#: src/components/JourneyFacts.tsx:57
-msgid "最初のスタンプを集めてみましょう。スポットは全{total}か所です。"
-msgstr "มาเริ่มสะสมแสตมป์ดวงแรกกันเลย แรลลี่นี้มีทั้งหมด {total} จุด"
-
 #: src/components/admin/NewCourseSetup.tsx:32
 msgid "最初の経由地"
 msgstr ""
@@ -5248,7 +5226,7 @@ msgstr "จุดเดินทางที่ใกล้ที่สุด"
 msgid "最小"
 msgstr "ย่อเล็กสุด"
 
-#: src/components/StampBook.tsx:38
+#: src/components/StampBook.tsx:42
 msgid "最新のスタンプ"
 msgstr "ตราประทับล่าสุด"
 
@@ -5265,7 +5243,7 @@ msgstr "อัปเดตล่าสุด"
 msgid "最終更新：{day}"
 msgstr "อัปเดตล่าสุด: {day}"
 
-#: src/components/StampBook.tsx:273
+#: src/components/StampBook.tsx:332
 msgid "最近のスタンプ"
 msgstr "ตราประทับล่าสุดของคุณ"
 
@@ -5682,7 +5660,7 @@ msgstr "เมื่อส่งคำขอลบ บัญชีและข�
 
 #: src/components/map/TrailMap.tsx:689
 #: src/components/map/TrailMap.tsx:754
-#: src/components/RallyBook.tsx:181
+#: src/components/RallyBook.tsx:175
 #: src/components/StopNeighbours.tsx:13
 msgid "前のスポット"
 msgstr "จุดแวะก่อนหน้า"
@@ -6229,7 +6207,7 @@ msgstr ""
 msgid "地図ツール"
 msgstr ""
 
-#: src/components/StampBook.tsx:91
+#: src/components/StampBook.tsx:95
 msgid "地図でスポットを探す"
 msgstr "ค้นหาจุดบนแผนที่"
 
@@ -6246,6 +6224,7 @@ msgid "地図で表示"
 msgstr ""
 
 #: src/app/(public)/blog/[id]/page.tsx:190
+#: src/app/(public)/rallies/[id]/page.tsx:167
 #: src/components/PlaceDialog.tsx:30
 #: src/components/places/DirectoryView.tsx:110
 #: src/components/places/PlaceSummary.tsx:63
@@ -7457,10 +7436,10 @@ msgid "未完了の項目"
 msgstr ""
 
 #: src/components/map/MapHelp.tsx:21
-#: src/components/RallyBook.tsx:133
-#: src/components/RallyTrail.tsx:39
-#: src/components/StampBook.tsx:128
-#: src/components/StampLegend.tsx:10
+#: src/components/RallyBook.tsx:127
+#: src/components/StampBook.tsx:132
+#: src/components/StampBook.tsx:234
+#: src/components/StampGrid.tsx:33
 msgid "未獲得"
 msgstr "ยังไม่ได้สะสม"
 
@@ -7671,9 +7650,7 @@ msgid "横の長さ"
 msgstr ""
 
 #: src/components/landing/HomeProgress.tsx:140
-#: src/components/RallyTrail.tsx:39
-#: src/components/StampGrid.tsx:33
-#: src/components/StampLegend.tsx:11
+#: src/components/StampGrid.tsx:29
 msgid "次"
 msgstr "ถัดไป"
 
@@ -7681,15 +7658,16 @@ msgstr "ถัดไป"
 msgid "次のコース"
 msgstr "เส้นทางถัดไป"
 
+#: src/app/(public)/rallies/[id]/page.tsx:177
 #: src/components/landing/HomeProgress.tsx:47
 #: src/components/map/TrailMap.tsx:677
 #: src/components/map/TrailMap.tsx:697
 #: src/components/map/TrailMap.tsx:760
 #: src/components/navigation/NavigationHud.tsx:414
 #: src/components/navigation/NavigationHud.tsx:457
-#: src/components/RallyBook.tsx:131
-#: src/components/RallyBook.tsx:189
-#: src/components/StampBook.tsx:112
+#: src/components/RallyBook.tsx:125
+#: src/components/RallyBook.tsx:183
+#: src/components/StampBook.tsx:116
 #: src/components/StopNeighbours.tsx:14
 msgid "次のスポット"
 msgstr "จุดแวะถัดไป"
@@ -7698,7 +7676,7 @@ msgstr "จุดแวะถัดไป"
 msgid "次のスポットへ進みますか？"
 msgstr "ต้องการมุ่งหน้าไปยังจุดแวะถัดไปหรือไม่?"
 
-#: src/components/RallyBook.tsx:147
+#: src/components/RallyBook.tsx:141
 msgid "次のスポットまで"
 msgstr "ไปยังจุดถัดไป"
 
@@ -7766,7 +7744,7 @@ msgstr "ถึงจุดถัดไป: ขึ้น {up} ม."
 msgid "正常に稼働中"
 msgstr "ทำงานปกติ"
 
-#: src/components/StampBook.tsx:78
+#: src/components/StampBook.tsx:82
 msgid "歩いて訪れた場所のスタンプが、あなたの納経帳に残ります。"
 msgstr "ทุกสถานที่ที่คุณเดินไปถึงจะมีตราอยู่ในสมุดของคุณ"
 
@@ -7783,10 +7761,6 @@ msgstr ""
 #: src/components/landing/LandingHero.tsx:71
 msgid "歩けるコースを見る"
 msgstr "ดูเส้นทางที่เปิดให้เดิน"
-
-#: src/components/JourneyFacts.tsx:45
-msgid "歩行時間"
-msgstr "เวลาเดิน"
 
 #: src/components/RouteStats.tsx:101
 msgid "歩行時間・距離・高低差から、必要な体力を星1（やさしい）～星5（とてもきつい）で表した目安です。"
@@ -7842,7 +7816,7 @@ msgstr ""
 msgid "法的文書（管理者のみ編集可能）。"
 msgstr ""
 
-#: src/components/StampBook.tsx:149
+#: src/components/StampBook.tsx:153
 msgid "法華経二十八品を一品ずつ納めたと伝わる、28の経塚をめぐります。"
 msgstr "เยือนเนินพระสูตร 28 แห่ง ซึ่งเชื่อกันว่าแต่ละแห่งบรรจุพระสูตรดอกบัวหนึ่งบท"
 
@@ -7925,12 +7899,12 @@ msgstr ""
 msgid "港・フェリー乗り場"
 msgstr "ท่าเรือ / ท่าเรือเฟอร์รี่"
 
-#: src/app/(public)/rallies/[id]/page.tsx:113
+#: src/app/(public)/rallies/[id]/page.tsx:125
 #: src/components/admin/one-map/OneMap.tsx:362
 #: src/components/admin/RouteTable.tsx:43
 #: src/components/BookmarkList.tsx:57
 #: src/components/RoutePill.tsx:39
-#: src/components/StampBook.tsx:128
+#: src/components/StampBook.tsx:132
 msgid "準備中"
 msgstr "เร็วๆ นี้"
 
@@ -8023,7 +7997,7 @@ msgstr "แสตมป์ที่คุณสะสมไว้จะยัง
 msgid "獲得可能（ナビの目的地）"
 msgstr "รับแสตมป์ได้ (จุดหมายของการนำทาง)"
 
-#: src/components/RallyBook.tsx:126
+#: src/components/RallyBook.tsx:120
 msgid "獲得日時：{when}"
 msgstr "วันที่ได้รับ: {when}"
 
@@ -8032,11 +8006,11 @@ msgid "獲得標高（登り）"
 msgstr ""
 
 #: src/components/map/MapHelp.tsx:23
-#: src/components/RallyBook.tsx:128
-#: src/components/RallyTrail.tsx:39
-#: src/components/StampBook.tsx:128
-#: src/components/StampBook.tsx:223
-#: src/components/StampLegend.tsx:9
+#: src/components/RallyBook.tsx:122
+#: src/components/StampBook.tsx:132
+#: src/components/StampBook.tsx:231
+#: src/components/StampBook.tsx:282
+#: src/components/StampGrid.tsx:33
 msgid "獲得済み"
 msgstr "ได้รับแล้ว"
 
@@ -8154,12 +8128,12 @@ msgstr "ไม่สามารถระบุตำแหน่งปัจจ
 msgid "現在地を取得中…"
 msgstr "กำลังระบุตำแหน่งปัจจุบัน…"
 
-#: src/components/RallyNearbyStamp.tsx:111
+#: src/components/RallyNearbyStamp.tsx:110
 #: src/components/StampHere.tsx:265
 msgid "現在地を確認してスタンプを押す"
 msgstr "ตรวจสอบตำแหน่งและรับแสตมป์"
 
-#: src/components/RallyNearbyStamp.tsx:106
+#: src/components/RallyNearbyStamp.tsx:105
 #: src/components/StampHere.tsx:259
 msgid "現在地を確認します"
 msgstr "ตรวจสอบตำแหน่งปัจจุบันของคุณ"
@@ -8540,15 +8514,15 @@ msgstr "ประมาณ {amount} กม."
 msgid "約{amount}m"
 msgstr "ประมาณ {amount} ม."
 
-#: src/components/JourneyFacts.tsx:10
+#: src/components/JourneyFacts.tsx:9
 msgid "約{h}時間"
 msgstr "ประมาณ {h} ชม."
 
-#: src/components/JourneyFacts.tsx:10
+#: src/components/JourneyFacts.tsx:9
 msgid "約{h}時間{m}分"
 msgstr "ประมาณ {h} ชม. {m} นาที"
 
-#: src/components/JourneyFacts.tsx:10
+#: src/components/JourneyFacts.tsx:9
 msgid "約{m}分"
 msgstr "ประมาณ {m} นาที"
 
@@ -8573,7 +8547,7 @@ msgstr "ประมาณ {n} ม."
 msgid "約{TRAIL_KM}km"
 msgstr "ประมาณ {TRAIL_KM} กม."
 
-#: src/components/StampBook.tsx:69
+#: src/components/StampBook.tsx:73
 msgid "納経帳に印が残る"
 msgstr "ตราจะอยู่ในสมุดของคุณ"
 
@@ -8781,10 +8755,6 @@ msgstr ""
 msgid "絞り込む"
 msgstr "กรองข้อมูล"
 
-#: src/app/(public)/rallies/[id]/page.tsx:155
-msgid "続きから始める"
-msgstr "ดำเนินการต่อ"
-
 #: src/components/landing/HomeProgress.tsx:73
 msgid "続きのコースを開く"
 msgstr "เปิดเส้นทางที่เดินค้างไว้"
@@ -8793,7 +8763,6 @@ msgstr "เปิดเส้นทางที่เดินค้างไว
 msgid "続きを読む"
 msgstr "อ่านเพิ่มเติม"
 
-#: src/components/JourneyFacts.tsx:39
 #: src/components/landing/Journey.tsx:74
 #: src/components/landing/Landing.tsx:320
 msgid "総距離"
@@ -9419,7 +9388,7 @@ msgid "詳細"
 msgstr ""
 
 #: src/components/map/StopCard.tsx:111
-#: src/components/RallyBook.tsx:176
+#: src/components/RallyBook.tsx:170
 msgid "詳細を見る"
 msgstr "ดูรายละเอียด"
 
@@ -9607,7 +9576,7 @@ msgstr ""
 msgid "辞書の読みが{n}件追加されました。確認してください。"
 msgstr ""
 
-#: src/components/StampBook.tsx:69
+#: src/components/StampBook.tsx:73
 msgid "近くで「スタンプを押す」をタップ"
 msgstr "เมื่ออยู่ใกล้ แตะ “ประทับตรา”"
 
@@ -9617,7 +9586,7 @@ msgstr "ไม่มี{category}ในบริเวณใกล้เคี�
 
 #. placeholder {0}: phase.place
 #. placeholder {1}: away(phase.distanceM)
-#: src/components/RallyNearbyStamp.tsx:133
+#: src/components/RallyNearbyStamp.tsx:132
 msgid "近くにスタンプスポットがありません。最寄りの「{0}」で、{1}です。"
 msgstr "ไม่มีจุดสะสมแสตมป์ในบริเวณใกล้เคียง จุดที่ใกล้ที่สุดคือ “{0}” (ห่างออกไป {1})"
 
@@ -9629,7 +9598,7 @@ msgstr "เส้นทางและจุดแวะใกล้เคีย
 msgid "近くのスタンプを押す"
 msgstr "กดรับแสตมป์ใกล้ฉัน"
 
-#: src/components/RallyBook.tsx:167
+#: src/components/RallyBook.tsx:161
 msgid "近くのトイレ"
 msgstr "ห้องน้ำที่ใกล้ที่สุด"
 
@@ -9846,7 +9815,7 @@ msgstr ""
 msgid "達成した人の記録は残ります。スタンプは変わりません。"
 msgstr ""
 
-#: src/app/(public)/rallies/[id]/page.tsx:130
+#: src/app/(public)/rallies/[id]/page.tsx:145
 msgid "達成日"
 msgstr "วันที่ทำสำเร็จ"
 
@@ -10020,7 +9989,7 @@ msgstr ""
 #: src/components/navigation/NavTargetPicker.tsx:91
 #: src/components/navigation/PhoneHandoff.tsx:30
 #: src/components/ProfileSettings.tsx:286
-#: src/components/RallyBook.tsx:187
+#: src/components/RallyBook.tsx:181
 #: src/components/SampleNotice.tsx:65
 #: src/components/SiteHeader.tsx:335
 #: src/components/StampOutbox.tsx:163
@@ -10045,7 +10014,8 @@ msgstr ""
 #: src/components/admin/LivePreview.tsx:38
 #: src/components/map/PageMap.tsx:17
 #: src/components/navigation/NavTargetPicker.tsx:77
-#: src/components/StampBook.tsx:128
+#: src/components/StampBook.tsx:132
+#: src/components/StampGrid.tsx:31
 #: src/components/StatusWord.tsx:13
 #: src/lib/course-map-route.ts:13
 msgid "閉鎖中"
@@ -10114,7 +10084,7 @@ msgid "難易度の自由記述（任意）"
 msgstr ""
 
 #. placeholder {0}: phase.place
-#: src/components/RallyNearbyStamp.tsx:128
+#: src/components/RallyNearbyStamp.tsx:127
 msgid "電波が不安定なため、「{0}」のスタンプは後ほど送信します。送信時に受け付けられない場合があります。"
 msgstr "สัญญาณไม่เสถียร แสตมป์ของ “{0}” จะถูกส่งในภายหลัง ทั้งนี้อาจไม่ได้รับการอนุมัติเมื่อส่งข้อมูลจริง"
 

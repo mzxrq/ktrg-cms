@@ -7,9 +7,12 @@ import { Localized } from "@/components/Localized";
 import { Medal } from "@/components/Medal";
 import { RoutePhoto } from "@/components/RoutePhoto";
 import { Seal } from "@/components/Seal";
+import { StampElsewhere } from "@/components/SideWord";
+import { StatusWord } from "@/components/StatusWord";
 import { pickText, type SpotListItem } from "@/lib/content";
 import { TOTAL_MOUNDS } from "@/lib/rally";
-import { kanjiDate, kanjiNumber, nameOnly, type Mound } from "@/lib/stamp-book";
+import type { BookPage as PlacePage } from "@/lib/rally-book";
+import { CHAPTERS, kanjiDate, kanjiNumber, nameOnly, whereOf, type Mound } from "@/lib/stamp-book";
 
 // The visitor's stamp book (納経帳), /rallies: what they have collected and what is left. The courses' own figures (distance,
 // time) stay on /routes (2026-12-24, user: the two pages had become the same).
@@ -23,7 +26,8 @@ const NOT_EARNED = "/stamps/stamp-not-earned.svg";
 const MoundSeal = ({ held, className }: { held: boolean; className: string }) => <img src={held ? EARNED : NOT_EARNED} alt="" className={`${held ? "-rotate-3" : ""} ${className}`} />;
 
 /** A sheet of the book: paper with the sheets under it showing at its foot. */
-const sheet = "flex flex-row-reverse justify-between rounded-lg border border-line bg-paper px-5 py-7 shadow-[0_2px_0_var(--color-surface),0_4px_0_-1px_var(--color-line),0_10px_24px_rgb(0_0_0/0.12)]";
+const paper = "rounded-lg border border-line bg-paper shadow-[0_2px_0_var(--color-surface),0_4px_0_-1px_var(--color-line),0_10px_24px_rgb(0_0_0/0.12)]";
+const sheet = `flex flex-row-reverse justify-between px-5 py-7 ${paper}`;
 const down = "[text-orientation:upright] [writing-mode:vertical-rl]";
 
 const dayOf = (iso: string, locale: string) => new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-US", { month: "long", day: "numeric", timeZone: "Asia/Tokyo" }).format(new Date(iso));
@@ -188,6 +192,61 @@ export function MoundPages({ mounds, name, href }: { mounds: readonly Mound[]; n
   );
 }
 
+/** The mounds published so far, each a page of the book: photo, seal, number and chapter, and for a closed one why, and where its stamp is. */
+export function MoundSheets({ pages, spots, locale }: { pages: readonly PlacePage[]; /** The same places as their course has them: they name the waypoint. */ spots: ReadonlyMap<string, SpotListItem>; locale: string }) {
+  const { t } = useLingui();
+  return (
+    <ul className="grid grid-cols-1 gap-6 @[44rem]:grid-cols-2">
+      {pages.map((p) => {
+        const chapter = CHAPTERS[(p.slot ?? 0) - 1] ?? "";
+        const name = pickText(locale, p.nameJa, p.nameEn);
+        const label = name?.text ?? p.nameJa;
+        const where = whereOf(label, chapter);
+        const held = p.state === "stamped";
+        const note = held ? null : pickText(locale, p.statusNoteJa, p.statusNoteEn);
+        const spot = spots.get(p.id);
+        return (
+          <li key={p.id} className="max-w-md">
+            <Link href={`/spots/${p.id}`} data-stop={p.id} className={`${paper} flex h-full flex-row-reverse gap-3.5 px-4 py-5 no-underline`}>
+              <span lang="ja" aria-hidden="true" className="flex min-h-68 shrink-0 flex-row-reverse gap-1.5">
+                <span className={`${down} text-base text-muted`}>第{kanjiNumber(p.slot ?? 0)}番</span>
+                <span className={`${down} font-serif text-3xl font-bold leading-tight`}>{chapter}</span>
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-2.5">
+                <span className="relative block pb-10">
+                  <span className="relative block aspect-[3/2] overflow-hidden rounded">
+                    <RoutePhoto src={p.photoUrl} alt="" />
+                  </span>
+                  <span className={`absolute inset-x-0 bottom-0 mx-auto size-26 ${held ? "" : "rounded-full bg-paper"}`}>
+                    <MoundSeal held={held} className="size-full" />
+                  </span>
+                </span>
+                <span lang={name?.lang} className="text-lg font-bold leading-snug wrap-break-word">
+                  {nameOnly(label)}
+                  {where ? <span className="block text-base font-normal text-muted">{where}</span> : null}
+                </span>
+                <span className="flex flex-col gap-1 text-base text-balance">
+                  {held ? (
+                    <span className="font-bold text-moss">
+                      {t`獲得済み`} {p.stampedAt ? dayOf(p.stampedAt, locale) : null}
+                    </span>
+                  ) : p.status === "open" ? (
+                    <span className="text-muted">{t`未獲得`}</span>
+                  ) : (
+                    <StatusWord status={p.status} />
+                  )}
+                  {note ? <span lang={note.lang}>{note.text}</span> : null}
+                  {spot && !held ? <StampElsewhere item={spot} locale={locale} className="font-bold" /> : null}
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export interface BookRow {
   id: string;
   href: string;
@@ -288,4 +347,4 @@ export function RecentStamps({ stamps, locale }: { stamps: readonly { place: Spo
   );
 }
 
-export { heading as bookHeading };
+export { heading as bookHeading, paper as bookPaper };
