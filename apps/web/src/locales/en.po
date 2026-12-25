@@ -2136,7 +2136,7 @@ msgstr "This link cannot be used"
 msgid "このリンクは無効です（期限切れ、または使用済み）。認証コードでログインし、ログイン方法を確認してください。"
 msgstr "This link is no longer valid (expired or already used). Sign in with a verification code to check your sign-in methods."
 
-#: src/components/ShareButtons.tsx:57
+#: src/components/ShareButtons.tsx:53
 msgid "このリンクをコピーしてください"
 msgstr "Copy this link"
 
@@ -2376,7 +2376,7 @@ msgid "この説明は日本語のみです。"
 msgstr "This description is in Japanese only."
 
 #: src/components/BrowserWarning.tsx:39
-#: src/components/ShareButtons.tsx:53
+#: src/components/ShareButtons.tsx:49
 msgid "コピーしました"
 msgstr "Copied"
 
@@ -4149,7 +4149,7 @@ msgstr "Link (optional)"
 msgid "リンクで追加"
 msgstr "Add by link"
 
-#: src/components/ShareButtons.tsx:53
+#: src/components/ShareButtons.tsx:49
 msgid "リンクをコピー"
 msgstr "Copy link"
 
@@ -5202,11 +5202,11 @@ msgstr "Pre-Publish Checklist"
 msgid "公開前の経由地も、ここには表示されます。"
 msgstr "Waypoints that are not published yet are shown here too."
 
-#: src/components/ShareButtons.tsx:40
+#: src/components/ShareButtons.tsx:39
 msgid "共有"
 msgstr "Share"
 
-#: src/components/ShareButtons.tsx:43
+#: src/components/ShareButtons.tsx:42
 msgid "共有する"
 msgstr "Share"
 

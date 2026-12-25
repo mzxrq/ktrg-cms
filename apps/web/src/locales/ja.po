@@ -2137,7 +2137,7 @@ msgstr "このリンクは使えません"
 msgid "このリンクは無効です（期限切れ、または使用済み）。認証コードでログインし、ログイン方法を確認してください。"
 msgstr "このリンクは無効です（期限切れ、または使用済み）。認証コードでログインし、ログイン方法を確認してください。"
 
-#: src/components/ShareButtons.tsx:57
+#: src/components/ShareButtons.tsx:53
 msgid "このリンクをコピーしてください"
 msgstr "このリンクをコピーしてください"
 
@@ -2377,7 +2377,7 @@ msgid "この説明は日本語のみです。"
 msgstr "この説明は日本語のみです。"
 
 #: src/components/BrowserWarning.tsx:39
-#: src/components/ShareButtons.tsx:53
+#: src/components/ShareButtons.tsx:49
 msgid "コピーしました"
 msgstr "コピーしました"
 
@@ -4150,7 +4150,7 @@ msgstr "リンク（任意）"
 msgid "リンクで追加"
 msgstr "リンクで追加"
 
-#: src/components/ShareButtons.tsx:53
+#: src/components/ShareButtons.tsx:49
 msgid "リンクをコピー"
 msgstr "リンクをコピー"
 
@@ -5203,11 +5203,11 @@ msgstr "公開前チェック"
 msgid "公開前の経由地も、ここには表示されます。"
 msgstr "公開前の経由地も、ここには表示されます。"
 
-#: src/components/ShareButtons.tsx:40
+#: src/components/ShareButtons.tsx:39
 msgid "共有"
 msgstr "共有"
 
-#: src/components/ShareButtons.tsx:43
+#: src/components/ShareButtons.tsx:42
 msgid "共有する"
 msgstr "共有する"
 

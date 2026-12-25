@@ -2142,7 +2142,7 @@ msgstr ""
 msgid "このリンクは無効です（期限切れ、または使用済み）。認証コードでログインし、ログイン方法を確認してください。"
 msgstr "ลิงก์นี้ใช้งานไม่ได้แล้ว (หมดอายุหรือถูกใช้งานไปแล้ว) กรุณาเข้าสู่ระบบด้วยรหัสยืนยันเพื่อตรวจสอบวิธีเข้าสู่ระบบของคุณ"
 
-#: src/components/ShareButtons.tsx:57
+#: src/components/ShareButtons.tsx:53
 msgid "このリンクをコピーしてください"
 msgstr "คัดลอกลิงก์นี้"
 
@@ -2382,7 +2382,7 @@ msgid "この説明は日本語のみです。"
 msgstr "คำอธิบายนี้มีเฉพาะภาษาญี่ปุ่นเท่านั้น"
 
 #: src/components/BrowserWarning.tsx:39
-#: src/components/ShareButtons.tsx:53
+#: src/components/ShareButtons.tsx:49
 msgid "コピーしました"
 msgstr "คัดลอกแล้ว"
 
@@ -4155,7 +4155,7 @@ msgstr ""
 msgid "リンクで追加"
 msgstr ""
 
-#: src/components/ShareButtons.tsx:53
+#: src/components/ShareButtons.tsx:49
 msgid "リンクをコピー"
 msgstr "คัดลอกลิงก์"
 
@@ -5208,11 +5208,11 @@ msgstr ""
 msgid "公開前の経由地も、ここには表示されます。"
 msgstr ""
 
-#: src/components/ShareButtons.tsx:40
+#: src/components/ShareButtons.tsx:39
 msgid "共有"
 msgstr "แชร์"
 
-#: src/components/ShareButtons.tsx:43
+#: src/components/ShareButtons.tsx:42
 msgid "共有する"
 msgstr "แชร์"
 
