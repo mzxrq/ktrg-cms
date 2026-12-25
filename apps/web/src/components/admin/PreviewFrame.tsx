@@ -37,7 +37,7 @@ export function PreviewFrame({ locale: adminLocale, canWiden = true, sideBySide 
         {extra}
         {canWiden ? (
           <button type="button" aria-pressed={wide} onClick={() => setWide(!wide)} className={`rounded-full bg-surface px-3 py-2.5 text-sm font-bold aria-pressed:bg-selected aria-pressed:text-on-selected ${sideBySide ? "2xl:hidden" : ""}`}>
-            {t`パソコン幅`}
+            {t`PC幅`}
           </button>
         ) : null}
       </div>

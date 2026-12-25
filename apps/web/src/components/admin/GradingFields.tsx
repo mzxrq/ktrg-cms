@@ -54,7 +54,7 @@ export function GradingFields({
         hint={
           suggestion
             ? t`目安：コース定数 ${constant} → ${starText(physicalStars(level))}（${level}）`
-            : t`距離と時間を入れると、目安が出ます`
+            : t`距離と時間を入力すると、目安が表示されます`
         }
       >
         <div className="flex flex-wrap items-center gap-3">

@@ -51,7 +51,7 @@ export function HomeLayoutEditor({ initial, version: readVersion, locale, text, 
 
   const builtinNames: Record<string, string> = {
     journey: t`歩き方と葛城修験とは`,
-    walk: t`いちばん上`,
+    walk: t`最上部`,
     notices: t`お知らせ`,
     courses: t`コースと地図`,
     story: t`葛城修験とは`,
@@ -80,7 +80,7 @@ export function HomeLayoutEditor({ initial, version: readVersion, locale, text, 
   }
 
   async function save() {
-    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この設定は、本番のサイトにすぐ反映されます。保存しますか？`, yes: t`保存する` }))) return;
+    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この設定は本番サイトに即時反映されます。保存しますか？`, yes: t`保存する` }))) return;
     setBusy(true);
     showToast(null);
     try {

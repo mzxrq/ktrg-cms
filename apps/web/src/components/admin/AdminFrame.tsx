@@ -159,9 +159,9 @@ export function SidebarToggle() {
   }, [open]);
   const title = t`サイドバーの表示`;
   const modes: { mode: RailMode; label: string }[] = [
-    { mode: "expanded", label: t`開いたまま` },
+    { mode: "expanded", label: t`常に開く` },
     { mode: "collapsed", label: t`折りたたむ` },
-    { mode: "hover", label: t`マウスを乗せると開く` },
+    { mode: "hover", label: t`マウスを重ねたときに開く` },
   ];
   const row = "flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-left text-base hover:bg-surface";
   return (

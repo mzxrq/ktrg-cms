@@ -41,13 +41,13 @@ export function PagePreview({ text, locale, home, layout }: { text: PageText; lo
   const buttons = (
     <>
       <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)} className={pill}>
-        {t`パソコン幅`}
+        {t`PC幅`}
       </button>
       <button type="button" aria-pressed={phone} onClick={() => setPhone(true)} className={pill}>
         {t`スマホ幅`}
       </button>
       <button type="button" aria-pressed={calm} onClick={() => setCalm(!calm)} className={pill}>
-        {t`動きなし`}
+        {t`アニメーションなし`}
       </button>
     </>
   );

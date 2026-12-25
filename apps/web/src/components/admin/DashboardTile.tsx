@@ -39,12 +39,12 @@ export async function DashboardTile({ title, total, goal, added, addedLabel, dai
       </p>
       {daily && daily.length > 1 ? (
         <>
-          <svg role="img" aria-label={i18n._(msg`日ごとの数の推移`)} viewBox="0 0 200 40" className="h-12 w-full text-brand" preserveAspectRatio="none">
+          <svg role="img" aria-label={i18n._(msg`日別件数の推移`)} viewBox="0 0 200 40" className="h-12 w-full text-brand" preserveAspectRatio="none">
             <polyline points={sparkPoints(daily.map((d) => d.n), 200, 40)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           </svg>
           <details className="text-base">
             <summary className="tap-target flex w-fit cursor-pointer items-center font-bold text-accent">
-              <Trans>日ごとの数</Trans>
+              <Trans>日別の件数</Trans>
             </summary>
             <table className="mt-1 w-full text-left">
               <tbody>

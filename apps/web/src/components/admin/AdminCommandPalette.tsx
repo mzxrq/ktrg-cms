@@ -104,13 +104,13 @@ export function AdminCommandPalette({ lists, metas, isAdmin }: { lists: { key: s
 
   return (
     <>
-      <button ref={opener} type="button" onClick={() => setOpen(true)} aria-label={t`ページを探す`} data-tip={t`ページを探す（Ctrl+K）`} data-tip-side="right" className="flex size-10 items-center justify-center rounded-md text-muted hover:bg-lift hover:text-ink [&_svg]:size-5">
+      <button ref={opener} type="button" onClick={() => setOpen(true)} aria-label={t`ページを検索`} data-tip={t`ページを検索（Ctrl+K）`} data-tip-side="right" className="flex size-10 items-center justify-center rounded-md text-muted hover:bg-lift hover:text-ink [&_svg]:size-5">
         <SearchIcon />
       </button>
       {open
         ? createPortal(
             <div className="fixed inset-0 z-[70] flex items-start justify-center bg-black/40 p-4 pt-[12vh]" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-              <div role="dialog" aria-modal="true" aria-label={t`ページを探す`} className="flex max-h-[70vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-line bg-lift shadow-xl">
+              <div role="dialog" aria-modal="true" aria-label={t`ページを検索`} className="flex max-h-[70vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-line bg-lift shadow-xl">
                 <div className="flex items-center gap-2 border-b border-line px-3 text-muted [&_svg]:size-5">
                   <SearchIcon />
                   <input
@@ -119,8 +119,8 @@ export function AdminCommandPalette({ lists, metas, isAdmin }: { lists: { key: s
                     aria-expanded="true"
                     aria-controls={listId}
                     aria-activedescendant={found[chosen] ? `${listId}-${found[chosen].key}` : undefined}
-                    aria-label={t`ページを探す`}
-                    placeholder={t`ページの名前を入力`}
+                    aria-label={t`ページを検索`}
+                    placeholder={t`ページ名を入力`}
                     value={query}
                     onChange={(e) => {
                       setQuery(e.target.value);
@@ -132,7 +132,7 @@ export function AdminCommandPalette({ lists, metas, isAdmin }: { lists: { key: s
                   <kbd className="rounded border border-line px-1.5 font-mono text-sm">Esc</kbd>
                 </div>
                 <ul id={listId} role="listbox" aria-label={t`ページ`} className="overflow-y-auto p-1.5">
-                  {found.length === 0 && !searching ? <li className="px-3 py-2 text-base text-muted">{t`見つかりません`}</li> : null}
+                  {found.length === 0 && !searching ? <li className="px-3 py-2 text-base text-muted">{t`該当するページはありません`}</li> : null}
                   {found.map((i, n) => (
                     <li
                       key={i.key}

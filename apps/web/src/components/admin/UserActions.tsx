@@ -76,10 +76,10 @@ export function UserActions({ item, locale, onItem }: { item: ListItem; locale: 
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            <Field label={t`理由（管理者だけに見えます）`} htmlFor="restrict-reason" required>
+            <Field label={t`理由（管理者のみに表示）`} htmlFor="restrict-reason" required>
               <TextInput id="restrict-reason" value={reason} onChange={setReason} maxLength={200} />
             </Field>
-            <Field label={t`いつまで（空なら、解除するまで）`} htmlFor="restrict-until">
+            <Field label={t`期限（空欄の場合は解除するまで）`} htmlFor="restrict-until">
               <input id="restrict-until" type="date" value={until} onChange={(e) => setUntil(e.target.value)} className={`${inputClass} max-w-60`} />
             </Field>
             <button
@@ -111,7 +111,7 @@ export function UserActions({ item, locale, onItem }: { item: ListItem; locale: 
         ) : (
           <div className="flex flex-col gap-3">
             <p className="text-base text-muted">{t`通常は「7日後に削除」を使用します。本人にメールで通知され、猶予期間中は異議申し立てや削除の取り消しが可能です。`}</p>
-            <button type="button" disabled={busy} onClick={() => void run(() => listRequest<{ item?: ListItem }>("POST", `users/${id}/deletion-request`), t`7日後の削除を予約し、本人に知らせました。`)} className="tap-target w-fit rounded-full border-2 border-danger px-6 text-lg font-bold text-danger disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => void run(() => listRequest<{ item?: ListItem }>("POST", `users/${id}/deletion-request`), t`7日後の削除を予約し、本人に通知しました。`)} className="tap-target w-fit rounded-full border-2 border-danger px-6 text-lg font-bold text-danger disabled:opacity-50">
               {t`7日後に削除する`}
             </button>
           </div>
