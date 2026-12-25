@@ -178,7 +178,11 @@ export function TabBar({ user, footer }: { /** Who is signed in; null when nobod
       {low ? null : (
         <button
           type="button"
-          onClick={() => setFolded(!mini)}
+          onClick={() => {
+            // An open menu was placed and filled for the sidebar as it was.
+            setOpen(false);
+            setFolded(!mini);
+          }}
           aria-expanded={!mini}
           aria-label={mini ? t`メニューを開く` : t`メニューを折りたたむ`}
           title={mini ? t`開く` : t`折りたたむ`}

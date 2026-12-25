@@ -80,7 +80,6 @@ export function SiteHeader({
   const router = useRouter();
   const pathname = usePathname() ?? "/";
   const tabs = useSiteTabs();
-  const morePages = useMorePages();
   const { open, setOpen, railButton } = useMenu();
   const [leaving, setLeaving] = useState(false);
   // Signing out did not reach the server (no signal): the session is still valid, which on a shared phone matters.
@@ -413,18 +412,7 @@ export function SiteHeader({
                 )}
               </MenuGroup>
 
-              <MenuGroup title={t`その他`}>
-                <MenuLinks>
-                  {morePages.map(({ path, label, icon }) => (
-                    <MenuLink key={path} href={path} icon={icon} label={label} />
-                  ))}
-                  <MenuLink
-                    href="/bookmarks"
-                    icon={<BookmarkIcon />}
-                    label={t`ブックマーク`}
-                  />
-                </MenuLinks>
-              </MenuGroup>
+              <MorePages />
 
               <MenuGroup title={t`表示・設定`}>
                 <div className="flex flex-col gap-2">
@@ -481,6 +469,27 @@ export function SiteHeader({
         </div>
       ) : null}
     </header>
+  );
+}
+
+/** Whether the desktop sidebar has a row for this page on screen: it leaves some out when folded, low or signed out. */
+const inSidebar = (path: string) => !!document.querySelector(`[data-rail] a[href="${path}"]`)?.getClientRects().length;
+
+/** その他: the pages the sidebar is not already showing. Looked up once, as the menu opens (it only mounts in the browser, and a resize closes it). */
+function MorePages() {
+  const { t } = useLingui();
+  const pages = [...useMorePages(), { path: "/bookmarks", label: t`ブックマーク`, icon: <BookmarkIcon /> }];
+  const [shown] = useState(() => new Set(pages.map((p) => p.path).filter(inSidebar)));
+  const left = pages.filter((p) => !shown.has(p.path));
+  if (left.length === 0) return null;
+  return (
+    <MenuGroup title={t`その他`}>
+      <MenuLinks>
+        {left.map(({ path, label, icon }) => (
+          <MenuLink key={path} href={path} icon={icon} label={label} />
+        ))}
+      </MenuLinks>
+    </MenuGroup>
   );
 }
 

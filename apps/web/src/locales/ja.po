@@ -1091,7 +1091,7 @@ msgstr "アウトドア"
 
 #: src/app/(public)/sitemap/page.tsx:121
 #: src/components/admin/AdminProfileMenu.tsx:144
-#: src/components/SiteHeader.tsx:361
+#: src/components/SiteHeader.tsx:360
 msgid "アカウント"
 msgstr "アカウント"
 
@@ -1139,9 +1139,9 @@ msgstr "アカウントを登録しませんか？"
 msgid "アカウント登録なしでもスタンプを獲得できます。"
 msgstr "アカウント登録なしでもスタンプを獲得できます。"
 
-#: src/components/SiteHeader.tsx:372
-#: src/components/TabBar.tsx:243
-#: src/components/TabBar.tsx:244
+#: src/components/SiteHeader.tsx:371
+#: src/components/TabBar.tsx:247
+#: src/components/TabBar.tsx:248
 msgid "アカウント設定"
 msgstr "アカウント設定"
 
@@ -1437,8 +1437,8 @@ msgstr "カードを削除"
 #: src/app/(public)/rallies/page.tsx:68
 #: src/app/(public)/sitemap/page.tsx:118
 #: src/components/admin/PageTextEditor.tsx:63
-#: src/components/SiteHeader.tsx:280
-#: src/components/SiteHeader.tsx:294
+#: src/components/SiteHeader.tsx:279
+#: src/components/SiteHeader.tsx:293
 msgid "ガイド"
 msgstr "ガイド"
 
@@ -1774,7 +1774,7 @@ msgstr "コースを選択"
 #: src/components/admin/NewCourseSetup.tsx:40
 #: src/components/admin/RouteEditor.tsx:516
 #: src/components/admin/RouteEditor.tsx:521
-#: src/components/SiteHeader.tsx:101
+#: src/components/SiteHeader.tsx:100
 msgid "コース一覧"
 msgstr "コース一覧"
 
@@ -1927,7 +1927,7 @@ msgstr "このアカウントは現在制限されています。スタンプの
 msgid "このアカウントへ送信する"
 msgstr "このアカウントへ送信する"
 
-#: src/components/SiteHeader.tsx:462
+#: src/components/SiteHeader.tsx:450
 msgid "このアプリについて"
 msgstr "このアプリについて"
 
@@ -2563,7 +2563,7 @@ msgstr "シートの高さ（上下の矢印キーで調整できます）"
 #: src/app/(public)/status/page.tsx:9
 #: src/app/(public)/status/page.tsx:18
 #: src/components/SiteFooter.tsx:23
-#: src/components/SiteHeader.tsx:465
+#: src/components/SiteHeader.tsx:453
 msgid "システム状況"
 msgstr "システム状況"
 
@@ -2733,7 +2733,7 @@ msgstr "スタンプは{from}で獲得できます"
 #: src/app/(public)/sitemap/page.tsx:117
 #: src/components/BookmarkList.tsx:186
 #: src/components/pages/GuideView.tsx:104
-#: src/components/SiteHeader.tsx:103
+#: src/components/SiteHeader.tsx:102
 msgid "スタンプラリー"
 msgstr "スタンプラリー"
 
@@ -2924,7 +2924,7 @@ msgstr "すべてのスタンプを見る"
 #: src/app/(public)/sitemap/page.tsx:15
 #: src/app/(public)/sitemap/page.tsx:67
 #: src/components/SiteFooter.tsx:26
-#: src/components/SiteHeader.tsx:469
+#: src/components/SiteHeader.tsx:457
 msgid "すべてのページ"
 msgstr "すべてのページ"
 
@@ -3038,7 +3038,7 @@ msgstr "そのまま"
 #: src/components/map/PlacesPanel.tsx:51
 #: src/components/navigation/NavMore.tsx:28
 #: src/components/PointKindName.tsx:22
-#: src/components/SiteHeader.tsx:416
+#: src/components/SiteHeader.tsx:486
 msgid "その他"
 msgstr "その他"
 
@@ -3152,7 +3152,7 @@ msgid "データを読み込めませんでした。時間をおいてページ�
 msgstr "データを読み込めませんでした。時間をおいてページを再読み込みしてください。"
 
 #: src/components/admin/AdminProfileMenu.tsx:163
-#: src/components/SiteHeader.tsx:434
+#: src/components/SiteHeader.tsx:422
 msgid "テーマ"
 msgstr "テーマ"
 
@@ -3503,9 +3503,9 @@ msgstr "フェリーで約{minutes}分"
 #: src/app/(public)/bookmarks/page.tsx:12
 #: src/app/(public)/bookmarks/page.tsx:24
 #: src/app/(public)/sitemap/page.tsx:123
-#: src/components/SiteHeader.tsx:105
-#: src/components/SiteHeader.tsx:424
-#: src/components/TabBar.tsx:263
+#: src/components/SiteHeader.tsx:104
+#: src/components/SiteHeader.tsx:481
+#: src/components/TabBar.tsx:267
 msgid "ブックマーク"
 msgstr "ブックマーク"
 
@@ -3556,7 +3556,7 @@ msgstr "フッター"
 #: src/components/AnalyticsConsent.tsx:43
 #: src/components/settings/WelcomeFlow.tsx:116
 #: src/components/SiteFooter.tsx:32
-#: src/components/SiteHeader.tsx:467
+#: src/components/SiteHeader.tsx:455
 msgid "プライバシーポリシー"
 msgstr "プライバシーポリシー"
 
@@ -3602,7 +3602,7 @@ msgstr "プレビュー（利用者に見える動画）"
 #: src/components/BookmarkList.tsx:194
 #: src/components/landing/BlogCard.tsx:43
 #: src/components/site-tabs.tsx:26
-#: src/components/SiteHeader.tsx:107
+#: src/components/SiteHeader.tsx:106
 msgid "ブログ"
 msgstr "ブログ"
 
@@ -3743,7 +3743,7 @@ msgstr "ベースの地図"
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/pages/PageViews.tsx:126
 #: src/components/site-tabs.tsx:13
-#: src/components/SiteHeader.tsx:250
+#: src/components/SiteHeader.tsx:249
 #: src/components/TabBar.tsx:170
 msgid "ホーム"
 msgstr "ホーム"
@@ -3909,8 +3909,8 @@ msgstr "メールを追加する"
 msgid "メインの写真"
 msgstr "メインの写真"
 
-#: src/components/SiteHeader.tsx:338
-#: src/components/TabBar.tsx:192
+#: src/components/SiteHeader.tsx:337
+#: src/components/TabBar.tsx:196
 msgid "メインメニュー"
 msgstr "メインメニュー"
 
@@ -3927,9 +3927,9 @@ msgid "メイン画像上のキャッチコピー"
 msgstr "メイン画像上のキャッチコピー"
 
 #: src/components/admin/AdminNav.tsx:70
-#: src/components/SiteHeader.tsx:323
-#: src/components/TabBar.tsx:289
-#: src/components/TabBar.tsx:308
+#: src/components/SiteHeader.tsx:322
+#: src/components/TabBar.tsx:293
+#: src/components/TabBar.tsx:312
 msgid "メニュー"
 msgstr "メニュー"
 
@@ -3938,7 +3938,7 @@ msgstr "メニュー"
 msgid "メニューを下にスクロールして、「ホーム画面に追加」をタップします。"
 msgstr "メニューを下にスクロールして、「ホーム画面に追加」をタップします。"
 
-#: src/components/TabBar.tsx:183
+#: src/components/TabBar.tsx:187
 msgid "メニューを折りたたむ"
 msgstr "メニューを折りたたむ"
 
@@ -3950,7 +3950,7 @@ msgstr "メニューを表示"
 msgid "メニューを閉じる"
 msgstr "メニューを閉じる"
 
-#: src/components/TabBar.tsx:183
+#: src/components/TabBar.tsx:187
 msgid "メニューを開く"
 msgstr "メニューを開く"
 
@@ -4013,7 +4013,7 @@ msgstr "ゆったり"
 #: src/app/(public)/sitemap/page.tsx:131
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:20
-#: src/components/SiteHeader.tsx:464
+#: src/components/SiteHeader.tsx:452
 msgid "よくあるご質問"
 msgstr "よくあるご質問"
 
@@ -4039,7 +4039,7 @@ msgstr "より引用しています。"
 
 #: src/app/(public)/sitemap/page.tsx:135
 #: src/components/SiteFooter.tsx:35
-#: src/components/SiteHeader.tsx:468
+#: src/components/SiteHeader.tsx:456
 msgid "ライセンス情報"
 msgstr "ライセンス情報"
 
@@ -4286,7 +4286,7 @@ msgstr "レポートを読み込めませんでした。リンクの有効期限
 #: src/components/admin/AdminProfileMenu.tsx:179
 #: src/components/settings/DeviceList.tsx:55
 #: src/components/settings/DeviceList.tsx:77
-#: src/components/SiteHeader.tsx:388
+#: src/components/SiteHeader.tsx:387
 msgid "ログアウト"
 msgstr "ログアウト"
 
@@ -4294,11 +4294,11 @@ msgstr "ログアウト"
 msgid "ログアウトしました。"
 msgstr "ログアウトしました。"
 
-#: src/components/SiteHeader.tsx:179
+#: src/components/SiteHeader.tsx:178
 msgid "ログアウトしますか？"
 msgstr "ログアウトしますか？"
 
-#: src/components/SiteHeader.tsx:181
+#: src/components/SiteHeader.tsx:180
 msgid "ログアウトする"
 msgstr "ログアウトする"
 
@@ -4316,8 +4316,8 @@ msgstr "ログアウトする"
 #: src/components/ProfileSettings.tsx:224
 #: src/components/SignInPrompt.tsx:26
 #: src/components/SignInPrompt.tsx:57
-#: src/components/SiteHeader.tsx:403
-#: src/components/TabBar.tsx:255
+#: src/components/SiteHeader.tsx:402
+#: src/components/TabBar.tsx:259
 msgid "ログイン"
 msgstr "ログイン"
 
@@ -5574,7 +5574,7 @@ msgstr "利用者向けの地図（マップ画面・コース詳細ページ）
 #: src/app/(public)/sitemap/page.tsx:133
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
-#: src/components/SiteHeader.tsx:466
+#: src/components/SiteHeader.tsx:454
 msgid "利用規約"
 msgstr "利用規約"
 
@@ -6978,7 +6978,7 @@ msgstr "戻り用の経由地を別に作成する必要はありません。利
 #: src/components/map/MapHelp.tsx:66
 #: src/components/map/MapScreen.tsx:288
 #: src/components/navigation/NavPrompts.tsx:147
-#: src/components/SiteHeader.tsx:239
+#: src/components/SiteHeader.tsx:238
 msgid "戻る"
 msgstr "戻る"
 
@@ -7043,7 +7043,7 @@ msgstr "折りたたみ質問（FAQ）"
 #: src/components/map/MapScreen.tsx:586
 #: src/components/map/MapSheet.tsx:172
 #: src/components/map/MapSheet.tsx:173
-#: src/components/TabBar.tsx:184
+#: src/components/TabBar.tsx:188
 msgid "折りたたむ"
 msgstr "折りたたむ"
 
@@ -7250,7 +7250,7 @@ msgstr "新規作成には名称（日本語）が必要です"
 #: src/components/pages/GuideView.tsx:30
 #: src/components/SignInPrompt.tsx:23
 #: src/components/SignInPrompt.tsx:51
-#: src/components/SiteHeader.tsx:410
+#: src/components/SiteHeader.tsx:409
 msgid "新規登録"
 msgstr "新規登録"
 
@@ -8530,7 +8530,7 @@ msgstr "箇条書き"
 msgid "管理メニュー"
 msgstr "管理メニュー"
 
-#: src/components/SiteHeader.tsx:378
+#: src/components/SiteHeader.tsx:377
 msgid "管理画面"
 msgstr "管理画面"
 
@@ -9173,7 +9173,7 @@ msgid "表示"
 msgstr "表示"
 
 #: src/components/admin/AdminProfileMenu.tsx:157
-#: src/components/SiteHeader.tsx:429
+#: src/components/SiteHeader.tsx:417
 msgid "表示・設定"
 msgstr "表示・設定"
 
@@ -9234,7 +9234,7 @@ msgstr "表示操作"
 #: src/app/(public)/sitemap/page.tsx:126
 #: src/components/admin/AdminProfileMenu.tsx:151
 #: src/components/settings/WelcomeFlow.tsx:132
-#: src/components/SiteHeader.tsx:455
+#: src/components/SiteHeader.tsx:443
 msgid "表示設定"
 msgstr "表示設定"
 
@@ -9351,7 +9351,7 @@ msgstr "解除"
 #: src/components/admin/AdminProfileMenu.tsx:159
 #: src/components/LocaleSwitcher.tsx:20
 #: src/components/LocaleSwitcher.tsx:55
-#: src/components/SiteHeader.tsx:441
+#: src/components/SiteHeader.tsx:429
 msgid "言語"
 msgstr "言語"
 
@@ -9750,7 +9750,7 @@ msgstr "送信待ちのスタンプ{count}件は受け付けられませんで�
 msgid "送信待ちのスタンプが{pending}件あります。"
 msgstr "送信待ちのスタンプが{pending}件あります。"
 
-#: src/components/SiteHeader.tsx:180
+#: src/components/SiteHeader.tsx:179
 msgid "送信待ちのスタンプが{waiting}件あります。ログアウトすると、再ログインするまで送信できません。このままログアウトしますか？"
 msgstr "送信待ちのスタンプが{waiting}件あります。ログアウトすると、再ログインするまで送信できません。このままログアウトしますか？"
 
@@ -10078,11 +10078,11 @@ msgstr "金曜日"
 #: src/components/ProfileSettings.tsx:286
 #: src/components/RallyBook.tsx:181
 #: src/components/SampleNotice.tsx:65
-#: src/components/SiteHeader.tsx:331
+#: src/components/SiteHeader.tsx:330
 #: src/components/StampOutbox.tsx:163
 #: src/components/StampProgressPopup.tsx:61
-#: src/components/TabBar.tsx:294
-#: src/components/TabBar.tsx:308
+#: src/components/TabBar.tsx:298
+#: src/components/TabBar.tsx:312
 #: src/components/Zoomable.tsx:118
 msgid "閉じる"
 msgstr "閉じる"
@@ -10122,7 +10122,7 @@ msgstr "開いたまま"
 
 #: src/components/map/MapSheet.tsx:172
 #: src/components/map/MapSheet.tsx:173
-#: src/components/TabBar.tsx:184
+#: src/components/TabBar.tsx:188
 msgid "開く"
 msgstr "開く"
 
