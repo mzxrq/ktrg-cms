@@ -86,6 +86,9 @@ export const ERROR_CODES = {
   cannot_manage_admin: "409: an admin account cannot be restricted or deleted; change its role first",
   cannot_change_own_role: "409: an admin cannot change their own role (so the last admin cannot lock everyone out)",
 
+  // --- Contact form ------------------------------------------------------------------------
+  contact_unavailable: "503: the message could not be mailed (CONTACT_EMAIL is not set, or the mail server refused it)",
+
   // --- Home page layout (admin) ------------------------------------------------------------
   home_section_locked: "400: the trail notices and what to know before leaving cannot be hidden or left out of the home page",
 

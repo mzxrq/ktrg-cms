@@ -77,6 +77,8 @@ export function useErrorMessages(): Record<ErrorKey, string> {
     no_admin_deletion: t`管理者によって予約された削除はありません。`,
     account_restricted: t`このアカウントは現在制限されています。スタンプの取得やコメントの投稿はできません。`,
     invalid_source_url: t`出典URLは https:// で始まる形式で入力してください。`,
+    // Contact form
+    contact_unavailable: t`送信できませんでした。しばらく時間をおいてから再度お試しください。`,
     // Admin: photo uploads
     invalid_file: t`アップロードできるのは4MB以下のJPEG・PNG・WebP画像、または200MB以下のMP4・WebMのみです。`,
     uploads_unavailable: t`画像を保存できませんでした。しばらく時間をおいてから再度お試しください。`,

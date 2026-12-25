@@ -68,6 +68,7 @@ const SERVER_CODES: Record<ErrorCode, true> = {
   invalid_rally_members: true,
   invalid_file: true,
   uploads_unavailable: true,
+  contact_unavailable: true,
   routing_unavailable: true,
   routing_no_route: true,
   routing_failed: true,

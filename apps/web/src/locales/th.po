@@ -92,6 +92,11 @@ msgstr "{0} / {1} จุด"
 msgid "{0} から来た道を戻ります"
 msgstr ""
 
+#. placeholder {0}: email.trim()
+#: src/components/ContactForm.tsx:47
+msgid "{0} 宛てに、担当者よりメールでご連絡いたします。"
+msgstr ""
+
 #. placeholder {0}: regionName(data.visits.topRegion.country, data.visits.topRegion.region, i18n.locale)
 #. placeholder {1}: countryName(data.visits.topRegion.country, i18n.locale)
 #: src/app/(admin)/admin/page.tsx:71
@@ -1216,7 +1221,7 @@ msgstr ""
 msgid "アップロードしたファイルを解除し、初期設定に戻します。よろしいですか？"
 msgstr ""
 
-#: src/components/useErrorMessages.ts:81
+#: src/components/useErrorMessages.ts:83
 msgid "アップロードできるのは4MB以下のJPEG・PNG・WebP画像、または200MB以下のMP4・WebMのみです。"
 msgstr "อัปโหลดได้เฉพาะไฟล์ภาพ JPEG, PNG, WebP ขนาดไม่เกิน 4 MB หรือวิดีโอ MP4, WebM ขนาดไม่เกิน 200 MB เท่านั้น"
 
@@ -1275,15 +1280,15 @@ msgstr "แอนิเมชัน"
 msgid "アニメーションなし"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:133
 msgid "アプリが正常に動いているかを確認できます。"
 msgstr "ตรวจสอบว่าแอปทำงานได้ตามปกติหรือไม่"
 
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:136
 msgid "アプリで使っているソフトウェアと地図のライセンスです。"
 msgstr "สัญญาอนุญาตของซอฟต์แวร์และแผนที่ที่ใช้ในแอปนี้"
 
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:134
 msgid "アプリをご利用いただく際の規約です。"
 msgstr "ข้อกำหนดและเงื่อนไขในการใช้งานแอป"
 
@@ -1307,7 +1312,7 @@ msgstr "แบบสอบถามสั้นๆ"
 msgid "インターネットに接続されていません"
 msgstr "ไม่มีการเชื่อมต่ออินเทอร์เน็ต"
 
-#: src/components/useErrorMessages.ts:91
+#: src/components/useErrorMessages.ts:93
 msgid "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr "เกิดข้อผิดพลาด กรุณารอสักครู่แล้วลองใหม่อีกครั้ง"
 
@@ -1357,6 +1362,10 @@ msgstr "ยังไม่ได้ระบุพื้นที่"
 msgid "お名前"
 msgstr "ชื่อของคุณ"
 
+#: src/components/ContactForm.tsx:62
+msgid "お名前（任意）"
+msgstr ""
+
 #: src/app/(public)/sitemap/page.tsx:122
 msgid "お名前などの登録内容を確認・変更できます。"
 msgstr "ดูและแก้ไขชื่อที่แสดงรวมถึงข้อมูลโปรไฟล์"
@@ -1369,13 +1378,31 @@ msgstr "ยังไม่ได้ตั้งชื่อ"
 msgid "お名前を入力してください。"
 msgstr "กรุณากรอกชื่อ"
 
-#: src/components/pages/FaqView.tsx:58
-msgid "お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。"
-msgstr "โปรดติดต่อเรา (แบบฟอร์มเป็นภาษาญี่ปุ่น) หากคุณมีบัญชี กรุณาแจ้ง ID ในโปรไฟล์ (ตัวเลข 8 หลัก) เพื่อความรวดเร็ว"
+#: src/app/(public)/contact/page.tsx:10
+#: src/app/(public)/contact/page.tsx:19
+#: src/app/(public)/sitemap/page.tsx:132
+msgid "お問い合わせ"
+msgstr ""
 
-#: src/components/pages/FaqView.tsx:61
+#: src/components/pages/FaqView.tsx:55
+msgid "お問い合わせください。ログインしてから送信すると、プロフィールのIDも一緒に届きます。"
+msgstr ""
+
+#: src/components/pages/FaqView.tsx:58
 msgid "お問い合わせフォーム"
 msgstr "แบบฟอร์มติดต่อ"
+
+#: src/components/ContactForm.tsx:45
+msgid "お問い合わせを送信しました"
+msgstr ""
+
+#: src/components/ContactForm.tsx:68
+msgid "お問い合わせ内容"
+msgstr ""
+
+#: src/components/ContactForm.tsx:80
+msgid "お問い合わせ内容を入力してください。"
+msgstr ""
 
 #: src/components/landing/Landing.tsx:254
 msgid "お土産"
@@ -1427,7 +1454,7 @@ msgstr ""
 msgid "ガイド"
 msgstr ""
 
-#: src/components/pages/FaqView.tsx:65
+#: src/components/pages/FaqView.tsx:62
 msgid "ガイドを見る"
 msgstr "ดูคู่มือ"
 
@@ -1908,6 +1935,10 @@ msgstr "บัญชีนี้ถูกจำกัดสิทธิ์ชั
 msgid "このアカウントへ送信する"
 msgstr "ส่งเข้าบัญชีนี้"
 
+#: src/components/ContactForm.tsx:65
+msgid "このアドレスに回答をお送りします。"
+msgstr ""
+
 #: src/components/SiteHeader.tsx:450
 msgid "このアプリについて"
 msgstr "เกี่ยวกับแอปนี้"
@@ -2257,7 +2288,7 @@ msgstr "อุปกรณ์หรือเบราว์เซอร์นี
 msgid "この端末・ブラウザはパスキーに対応していません。"
 msgstr "อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับพาสคีย์"
 
-#: src/components/useErrorMessages.ts:88
+#: src/components/useErrorMessages.ts:90
 msgid "この端末・ブラウザはパスキーに対応していません。メールでログインしてください。"
 msgstr "อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับพาสคีย์ กรุณาเข้าสู่ระบบด้วยอีเมล"
 
@@ -2461,6 +2492,10 @@ msgstr "ยืนยันตัวตนของคุณ"
 msgid "ご案内"
 msgstr "ข้อมูลทั่วไป"
 
+#: src/app/(public)/sitemap/page.tsx:132
+msgid "ご質問やお気づきの点をお送りいただけます。"
+msgstr ""
+
 #: src/components/admin/HomeLayoutEditor.tsx:59
 #: src/components/landing/useHomeWords.ts:28
 msgid "さあ、始めましょう"
@@ -2540,7 +2575,7 @@ msgstr ""
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr "ความสูงของแผงข้อมูล (ปรับได้ด้วยปุ่มลูกศรขึ้นและลง)"
 
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:133
 #: src/app/(public)/status/page.tsx:9
 #: src/app/(public)/status/page.tsx:18
 #: src/components/SiteFooter.tsx:23
@@ -3303,7 +3338,7 @@ msgstr "เพิ่มพาสคีย์"
 msgid "パスキー名（端末名）"
 msgstr "ชื่อพาสคีย์ (ชื่ออุปกรณ์)"
 
-#: src/components/useErrorMessages.ts:89
+#: src/components/useErrorMessages.ts:91
 msgid "パスキー認証がキャンセルされました。もう一度お試しください。"
 msgstr "การยืนยันด้วยพาสคีย์ถูกยกเลิก กรุณาลองใหม่อีกครั้ง"
 
@@ -3518,7 +3553,7 @@ msgid "フッター"
 msgstr "ส่วนท้ายหน้า"
 
 #: src/app/(admin)/admin/pages/page.tsx:26
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:135
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
 #: src/components/settings/WelcomeFlow.tsx:116
@@ -3613,6 +3648,11 @@ msgstr ""
 #: src/components/BackLink.tsx:46
 msgid "プロフィールに戻る"
 msgstr "กลับไปที่โปรไฟล์"
+
+#. placeholder {0}: formatPublicId(publicId)
+#: src/components/ContactForm.tsx:83
+msgid "プロフィールのID（{0}）も一緒に送信されます。"
+msgstr ""
 
 #: src/components/ProfilePhoto.tsx:39
 msgid "プロフィール写真"
@@ -4004,7 +4044,7 @@ msgstr ""
 msgid "より引用しています。"
 msgstr "ได้รับการนำมาอ้างอิงในหน้านี้"
 
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:136
 #: src/components/SiteFooter.tsx:35
 #: src/components/SiteHeader.tsx:456
 msgid "ライセンス情報"
@@ -4149,7 +4189,7 @@ msgstr ""
 msgid "ルートと標高を読み込む"
 msgstr ""
 
-#: src/components/useErrorMessages.ts:84
+#: src/components/useErrorMessages.ts:86
 msgid "ルートに沿わせる機能は現在利用できません。管理者にルート案内サービスの設定を依頼してください（手動での描画は可能です）。"
 msgstr "ฟีเจอร์ดึงเส้นเข้ากับทางเดินไม่พร้อมใช้งานในขณะนี้ กรุณาแจ้งผู้ดูแลระบบให้ตั้งค่าบริการคำนวณเส้นทาง (ยังสามารถวาดเส้นด้วยตนเองได้)"
 
@@ -4157,7 +4197,7 @@ msgstr "ฟีเจอร์ดึงเส้นเข้ากับทาง
 msgid "ルートの標高から自動計算されます（ここでは編集できません）。"
 msgstr ""
 
-#: src/components/useErrorMessages.ts:86
+#: src/components/useErrorMessages.ts:88
 msgid "ルートを取得できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr "ไม่สามารถดึงข้อมูลเส้นทางได้ กรุณารอสักครู่แล้วลองใหม่อีกครั้ง"
 
@@ -4887,7 +4927,7 @@ msgstr ""
 msgid "修正して承認"
 msgstr ""
 
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:135
 msgid "個人情報と位置情報の扱いについて説明しています。"
 msgstr "คำอธิบายเกี่ยวกับการจัดการข้อมูลส่วนบุคคลและข้อมูลตำแหน่งที่ตั้ง"
 
@@ -5547,7 +5587,7 @@ msgid "利用者向けの地図（マップ画面・コース詳細ページ）�
 msgstr ""
 
 #: src/app/(admin)/admin/pages/page.tsx:25
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:134
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
 #: src/components/SiteHeader.tsx:454
@@ -6071,7 +6111,7 @@ msgstr ""
 msgid "周回コースの場合、同じ位置にスタンプなしの終点を追加します。"
 msgstr ""
 
-#: src/components/useErrorMessages.ts:85
+#: src/components/useErrorMessages.ts:87
 msgid "周辺に歩ける道が見つかりませんでした。ポイントを道の近くに配置してお試しください。"
 msgstr "ไม่พบทางเดินเท้าในบริเวณใกล้เคียง กรุณาวางจุดให้ใกล้กับทางเดินมากขึ้นแล้วลองใหม่"
 
@@ -8238,7 +8278,7 @@ msgstr ""
 msgid "画像URLは https:// で始まるもののみ指定できます。"
 msgstr "URL รูปภาพต้องขึ้นต้นด้วย https:// เท่านั้น"
 
-#: src/components/useErrorMessages.ts:82
+#: src/components/useErrorMessages.ts:84
 msgid "画像を保存できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr "ไม่สามารถบันทึกรูปภาพได้ กรุณารอสักครู่แล้วลองใหม่อีกครั้ง"
 
@@ -8380,7 +8420,7 @@ msgstr ""
 
 #: src/app/(public)/grading/page.tsx:70
 #: src/app/(public)/story/page.tsx:97
-#: src/components/pages/FaqView.tsx:28
+#: src/components/pages/FaqView.tsx:25
 #: src/components/pages/GuideView.tsx:113
 msgid "目次"
 msgstr "สารบัญ"
@@ -9313,7 +9353,7 @@ msgstr ""
 msgid "観光情報（観光・グルメ・お土産・体験・宿泊）を表示する"
 msgstr ""
 
-#: src/components/pages/FaqView.tsx:55
+#: src/components/pages/FaqView.tsx:52
 msgid "解決しないときは"
 msgstr "หากยังแก้ปัญหาไม่ได้"
 
@@ -9713,7 +9753,16 @@ msgstr ""
 msgid "送信"
 msgstr "ส่ง"
 
+#: src/components/ContactForm.tsx:86
+msgid "送信する"
+msgstr ""
+
+#: src/components/useErrorMessages.ts:81
+msgid "送信できませんでした。しばらく時間をおいてから再度お試しください。"
+msgstr ""
+
 #: src/components/blog/CommentSection.tsx:113
+#: src/components/ContactForm.tsx:86
 #: src/components/RallyNearbyStamp.tsx:96
 msgid "送信中…"
 msgstr "กำลังส่ง…"
@@ -9743,7 +9792,7 @@ msgstr ""
 msgid "通り抜け"
 msgstr "เดินจากจุดหนึ่งไปอีกจุดหนึ่ง"
 
-#: src/components/useErrorMessages.ts:90
+#: src/components/useErrorMessages.ts:92
 msgid "通信エラーが発生しました。もう一度お試しください。"
 msgstr "เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้งในจุดที่มีสัญญาณ"
 

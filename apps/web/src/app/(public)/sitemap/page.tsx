@@ -129,6 +129,7 @@ export default async function SitemapPage({ searchParams }: { searchParams: Prom
 
       <Group title={<Trans>ご案内</Trans>}>
         {row("/faq", <Trans>よくあるご質問</Trans>, <Trans>よくある質問と回答をまとめています。</Trans>)}
+        {row("/contact", <Trans>お問い合わせ</Trans>, <Trans>ご質問やお気づきの点をお送りいただけます。</Trans>)}
         {row("/status", <Trans>システム状況</Trans>, <Trans>アプリが正常に動いているかを確認できます。</Trans>)}
         {row("/terms", <Trans>利用規約</Trans>, <Trans>アプリをご利用いただく際の規約です。</Trans>)}
         {row("/privacy", <Trans>プライバシーポリシー</Trans>, <Trans>個人情報と位置情報の扱いについて説明しています。</Trans>)}

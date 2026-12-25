@@ -3,6 +3,8 @@ import type { Env } from "../parse-env";
 
 export interface MailMessage {
   to: string;
+  /** Where "reply" goes, when not to MAIL_FROM. */
+  replyTo?: string;
   subject: string;
   text: string;
   html?: string;

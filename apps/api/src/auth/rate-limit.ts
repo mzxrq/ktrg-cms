@@ -82,6 +82,9 @@ export const AUTH_LIMITS = {
   // nobody is behind an address and one could otherwise take much of the shared allowance.
   navigationPathGuestIp: { name: "navigation-path-guest-ip", limit: 20, windowMs: 15 * MINUTE },
   navigationPathGuestDaily: { name: "navigation-path-guest-daily", limit: 100, windowMs: 24 * 60 * MINUTE },
+  // The contact form. The cap for everyone together keeps a flood out of the staff inbox and leaves the mail allowance to the login codes.
+  contactIp: { name: "contact-ip", limit: 5, windowMs: 15 * MINUTE },
+  contactAllDaily: { name: "contact-all-daily", limit: 100, windowMs: 24 * 60 * MINUTE },
   // Keyed by user id: writing blog comments. A few a quarter hour is a reader; more is a script.
   commentUser: { name: "comment-user", limit: 5, windowMs: 15 * MINUTE },
   // Keyed by user id: an admin saving routes and places. Generous, because the editor saves often.

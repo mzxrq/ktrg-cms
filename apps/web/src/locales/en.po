@@ -86,6 +86,11 @@ msgstr "{0} of {1}"
 msgid "{0} から来た道を戻ります"
 msgstr "Returns along the same route from {0}"
 
+#. placeholder {0}: email.trim()
+#: src/components/ContactForm.tsx:47
+msgid "{0} 宛てに、担当者よりメールでご連絡いたします。"
+msgstr "Our staff will reply by email to {0}."
+
 #. placeholder {0}: regionName(data.visits.topRegion.country, data.visits.topRegion.region, i18n.locale)
 #. placeholder {1}: countryName(data.visits.topRegion.country, i18n.locale)
 #: src/app/(admin)/admin/page.tsx:71
@@ -1210,7 +1215,7 @@ msgstr "Only visitors who agreed to analytics are counted, so these are lower th
 msgid "アップロードしたファイルを解除し、初期設定に戻します。よろしいですか？"
 msgstr "Remove the uploaded style file and restore the default settings?"
 
-#: src/components/useErrorMessages.ts:81
+#: src/components/useErrorMessages.ts:83
 msgid "アップロードできるのは4MB以下のJPEG・PNG・WebP画像、または200MB以下のMP4・WebMのみです。"
 msgstr "Only JPEG, PNG, or WebP images up to 4MB, or MP4/WebM videos up to 200MB can be uploaded."
 
@@ -1269,15 +1274,15 @@ msgstr "Animation"
 msgid "アニメーションなし"
 msgstr "No motion"
 
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:133
 msgid "アプリが正常に動いているかを確認できます。"
 msgstr "Check whether the app is working normally."
 
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:136
 msgid "アプリで使っているソフトウェアと地図のライセンスです。"
 msgstr "Licenses for the software and maps used in this app."
 
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:134
 msgid "アプリをご利用いただく際の規約です。"
 msgstr "Terms and conditions for using the app."
 
@@ -1301,7 +1306,7 @@ msgstr "A few questions"
 msgid "インターネットに接続されていません"
 msgstr "You're offline."
 
-#: src/components/useErrorMessages.ts:91
+#: src/components/useErrorMessages.ts:93
 msgid "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr "An error has occurred. Please wait a moment and try again."
 
@@ -1351,6 +1356,10 @@ msgstr "Region not set"
 msgid "お名前"
 msgstr "Your name"
 
+#: src/components/ContactForm.tsx:62
+msgid "お名前（任意）"
+msgstr "Name (optional)"
+
 #: src/app/(public)/sitemap/page.tsx:122
 msgid "お名前などの登録内容を確認・変更できます。"
 msgstr "View and update your display name and profile details."
@@ -1363,13 +1372,31 @@ msgstr "No name set"
 msgid "お名前を入力してください。"
 msgstr "Enter your name."
 
-#: src/components/pages/FaqView.tsx:58
-msgid "お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。"
-msgstr "Please contact us (the form is in Japanese). If you have an account, tell us the ID on your profile (8 digits) so we can help you faster."
+#: src/app/(public)/contact/page.tsx:10
+#: src/app/(public)/contact/page.tsx:19
+#: src/app/(public)/sitemap/page.tsx:132
+msgid "お問い合わせ"
+msgstr "Contact us"
 
-#: src/components/pages/FaqView.tsx:61
+#: src/components/pages/FaqView.tsx:55
+msgid "お問い合わせください。ログインしてから送信すると、プロフィールのIDも一緒に届きます。"
+msgstr "Please contact us. If you log in first, your profile ID is sent along with your message."
+
+#: src/components/pages/FaqView.tsx:58
 msgid "お問い合わせフォーム"
 msgstr "Contact form"
+
+#: src/components/ContactForm.tsx:45
+msgid "お問い合わせを送信しました"
+msgstr "Your message has been sent"
+
+#: src/components/ContactForm.tsx:68
+msgid "お問い合わせ内容"
+msgstr "Message"
+
+#: src/components/ContactForm.tsx:80
+msgid "お問い合わせ内容を入力してください。"
+msgstr "Please enter your message."
 
 #: src/components/landing/Landing.tsx:254
 msgid "お土産"
@@ -1421,7 +1448,7 @@ msgstr "Remove card"
 msgid "ガイド"
 msgstr "Guides"
 
-#: src/components/pages/FaqView.tsx:65
+#: src/components/pages/FaqView.tsx:62
 msgid "ガイドを見る"
 msgstr "See the guide"
 
@@ -1902,6 +1929,10 @@ msgstr "This account is currently restricted. You can't collect stamps or post c
 msgid "このアカウントへ送信する"
 msgstr "Send to this account"
 
+#: src/components/ContactForm.tsx:65
+msgid "このアドレスに回答をお送りします。"
+msgstr "We will reply to this address."
+
 #: src/components/SiteHeader.tsx:450
 msgid "このアプリについて"
 msgstr "About this app"
@@ -2251,7 +2282,7 @@ msgstr "Location services aren't supported on this device or browser."
 msgid "この端末・ブラウザはパスキーに対応していません。"
 msgstr "Passkeys are not supported on this device or browser."
 
-#: src/components/useErrorMessages.ts:88
+#: src/components/useErrorMessages.ts:90
 msgid "この端末・ブラウザはパスキーに対応していません。メールでログインしてください。"
 msgstr "Passkeys aren't supported on this device or browser. Please log in with email."
 
@@ -2455,6 +2486,10 @@ msgstr "Verify your identity"
 msgid "ご案内"
 msgstr "Information"
 
+#: src/app/(public)/sitemap/page.tsx:132
+msgid "ご質問やお気づきの点をお送りいただけます。"
+msgstr "Send us a question or tell us about a problem."
+
 #: src/components/admin/HomeLayoutEditor.tsx:59
 #: src/components/landing/useHomeWords.ts:28
 msgid "さあ、始めましょう"
@@ -2534,7 +2569,7 @@ msgstr "Import from a sheet (CSV)"
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr "Sheet height (use up and down arrow keys to adjust)"
 
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:133
 #: src/app/(public)/status/page.tsx:9
 #: src/app/(public)/status/page.tsx:18
 #: src/components/SiteFooter.tsx:23
@@ -3297,7 +3332,7 @@ msgstr "Add a passkey"
 msgid "パスキー名（端末名）"
 msgstr "Passkey name (device)"
 
-#: src/components/useErrorMessages.ts:89
+#: src/components/useErrorMessages.ts:91
 msgid "パスキー認証がキャンセルされました。もう一度お試しください。"
 msgstr "Passkey verification was canceled. Please try again."
 
@@ -3512,7 +3547,7 @@ msgid "フッター"
 msgstr "Footer"
 
 #: src/app/(admin)/admin/pages/page.tsx:26
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:135
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
 #: src/components/settings/WelcomeFlow.tsx:116
@@ -3607,6 +3642,11 @@ msgstr "Profile (name and photo)"
 #: src/components/BackLink.tsx:46
 msgid "プロフィールに戻る"
 msgstr "Back to your profile"
+
+#. placeholder {0}: formatPublicId(publicId)
+#: src/components/ContactForm.tsx:83
+msgid "プロフィールのID（{0}）も一緒に送信されます。"
+msgstr "Your profile ID ({0}) will be sent too."
 
 #: src/components/ProfilePhoto.tsx:39
 msgid "プロフィール写真"
@@ -3998,7 +4038,7 @@ msgstr "Most viewed pages"
 msgid "より引用しています。"
 msgstr "."
 
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:136
 #: src/components/SiteFooter.tsx:35
 #: src/components/SiteHeader.tsx:456
 msgid "ライセンス情報"
@@ -4143,7 +4183,7 @@ msgstr "No route found. Your guide points have been kept."
 msgid "ルートと標高を読み込む"
 msgstr "Import route & elevation"
 
-#: src/components/useErrorMessages.ts:84
+#: src/components/useErrorMessages.ts:86
 msgid "ルートに沿わせる機能は現在利用できません。管理者にルート案内サービスの設定を依頼してください（手動での描画は可能です）。"
 msgstr "Snap-to-trail is currently unavailable. Ask an administrator to configure the routing service (you can still draw lines manually)."
 
@@ -4151,7 +4191,7 @@ msgstr "Snap-to-trail is currently unavailable. Ask an administrator to configur
 msgid "ルートの標高から自動計算されます（ここでは編集できません）。"
 msgstr "Calculated automatically from route elevation (read-only here)."
 
-#: src/components/useErrorMessages.ts:86
+#: src/components/useErrorMessages.ts:88
 msgid "ルートを取得できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr "Couldn't fetch the route. Please wait a moment and try again."
 
@@ -4881,7 +4921,7 @@ msgstr "Edit"
 msgid "修正して承認"
 msgstr "Edit & approve"
 
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:135
 msgid "個人情報と位置情報の扱いについて説明しています。"
 msgstr "How we handle personal and location data."
 
@@ -5541,7 +5581,7 @@ msgid "利用者向けの地図（マップ画面・コース詳細ページ）�
 msgstr "Controls map style on public pages (Map screen and course pages). Admin editor maps always use \"Standard\" for clarity."
 
 #: src/app/(admin)/admin/pages/page.tsx:25
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:134
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
 #: src/components/SiteHeader.tsx:454
@@ -6065,7 +6105,7 @@ msgstr "Loop (returns to the start)"
 msgid "周回コースの場合、同じ位置にスタンプなしの終点を追加します。"
 msgstr "For loop courses, adds an unstamped finish point at this same location."
 
-#: src/components/useErrorMessages.ts:85
+#: src/components/useErrorMessages.ts:87
 msgid "周辺に歩ける道が見つかりませんでした。ポイントを道の近くに配置してお試しください。"
 msgstr "No walkable trail found nearby. Try placing points closer to a path."
 
@@ -8232,7 +8272,7 @@ msgstr "Towns and villages"
 msgid "画像URLは https:// で始まるもののみ指定できます。"
 msgstr "Photo URL must start with https://"
 
-#: src/components/useErrorMessages.ts:82
+#: src/components/useErrorMessages.ts:84
 msgid "画像を保存できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr "Couldn't save the photo. Please wait a moment and try again."
 
@@ -8374,7 +8414,7 @@ msgstr "Set or edit goals"
 
 #: src/app/(public)/grading/page.tsx:70
 #: src/app/(public)/story/page.tsx:97
-#: src/components/pages/FaqView.tsx:28
+#: src/components/pages/FaqView.tsx:25
 #: src/components/pages/GuideView.tsx:113
 msgid "目次"
 msgstr "On this page"
@@ -9307,7 +9347,7 @@ msgstr "Tourism information"
 msgid "観光情報（観光・グルメ・お土産・体験・宿泊）を表示する"
 msgstr "Show the tourism information (sightseeing, gourmet, souvenirs, experiences, stay)"
 
-#: src/components/pages/FaqView.tsx:55
+#: src/components/pages/FaqView.tsx:52
 msgid "解決しないときは"
 msgstr "Still need help?"
 
@@ -9707,7 +9747,16 @@ msgstr "Recommended"
 msgid "送信"
 msgstr "Submit"
 
+#: src/components/ContactForm.tsx:86
+msgid "送信する"
+msgstr "Send"
+
+#: src/components/useErrorMessages.ts:81
+msgid "送信できませんでした。しばらく時間をおいてから再度お試しください。"
+msgstr "Your message could not be sent. Please try again later."
+
 #: src/components/blog/CommentSection.tsx:113
+#: src/components/ContactForm.tsx:86
 #: src/components/RallyNearbyStamp.tsx:96
 msgid "送信中…"
 msgstr "Posting…"
@@ -9737,7 +9786,7 @@ msgstr "To end the walk early, you can take a train from {0}."
 msgid "通り抜け"
 msgstr "Point to point"
 
-#: src/components/useErrorMessages.ts:90
+#: src/components/useErrorMessages.ts:92
 msgid "通信エラーが発生しました。もう一度お試しください。"
 msgstr "Connection error. Please try again where you have a signal."
 

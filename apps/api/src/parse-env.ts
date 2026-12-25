@@ -28,6 +28,8 @@ const EnvSchema = Type.Object({
   // First admin: comma-separated emails promoted to admin when they log in
   // with an email code. Promote-only: removing an address later does not demote anyone.
   ADMIN_EMAILS: Type.Optional(Type.String()),
+  // Where the contact form's messages are mailed. Unset: the form says it could not send.
+  CONTACT_EMAIL: Type.Optional(Type.String({ pattern: "^[^\\s@,]+@[^\\s@,]+\\.[^\\s@,]+$" })),
   // Sign in with Google, LINE or Apple (auth/sso.ts). Each provider is on when all of its settings are set, and off (no
   // button) otherwise. Callbacks: <APP_ORIGIN>/api/v1/auth/sso/<google|line|apple>/callback, registered with each provider.
   GOOGLE_CLIENT_ID: Type.Optional(Type.String({ minLength: 1 })),

@@ -62,6 +62,7 @@ import { reportMailRoutes } from "./reports/report-mail-routes";
 import { createDrizzleReportStore } from "./reports/report-store";
 import { createDrizzleReportMailStore } from "./reports/report-mail-store";
 import { createDrizzleVisitStore } from "./visits/visit-store";
+import { contactRoutes } from "./contact/contact";
 import { visitRoutes } from "./visits/visits";
 import { createDrizzleSiteSettingsStore } from "./site-settings/site-settings-store";
 import { createDrizzlePlaceStore } from "./places/place-store";
@@ -124,6 +125,7 @@ function getServices(): Services {
       },
       audit: createDrizzleAuditWriter(db),
       mailer: createMailer(env),
+      contactEmail: env.CONTACT_EMAIL,
       routing: createRoutingService({ apiKey: env.ORS_API_KEY }),
       ga4: ((g) => (g ? createGa4Client(g) : undefined))(ga4SettingsFrom(env)),
       photoHosts: withWikimedia(photoHostsFor({ photoHosts: env.PHOTO_HOSTS, r2PublicUrl: env.R2_PUBLIC_URL, production: env.NODE_ENV === "production" })),
@@ -236,6 +238,7 @@ export function createApp(
     .use(placeImportRoutes(getServices, opts))
     .use(publicPlaceRoutes(() => getServices().places))
     .use(visitRoutes(getServices, opts))
+    .use(contactRoutes(getServices, opts))
     .use(dashboardRoutes(getServices, opts))
     .use(reportRoutes(getServices, opts))
     .use(siteSettingsRoutes(getServices, opts))

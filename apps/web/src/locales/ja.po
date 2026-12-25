@@ -86,6 +86,11 @@ msgstr "{0} / {1}か所"
 msgid "{0} から来た道を戻ります"
 msgstr "{0} から来た道を戻ります"
 
+#. placeholder {0}: email.trim()
+#: src/components/ContactForm.tsx:47
+msgid "{0} 宛てに、担当者よりメールでご連絡いたします。"
+msgstr "{0} 宛てに、担当者よりメールでご連絡いたします。"
+
 #. placeholder {0}: regionName(data.visits.topRegion.country, data.visits.topRegion.region, i18n.locale)
 #. placeholder {1}: countryName(data.visits.topRegion.country, i18n.locale)
 #: src/app/(admin)/admin/page.tsx:71
@@ -1211,7 +1216,7 @@ msgstr "アクセス解析に同意した方のみの集計です。上のペー
 msgid "アップロードしたファイルを解除し、初期設定に戻します。よろしいですか？"
 msgstr "アップロードしたファイルを解除し、初期設定に戻します。よろしいですか？"
 
-#: src/components/useErrorMessages.ts:81
+#: src/components/useErrorMessages.ts:83
 msgid "アップロードできるのは4MB以下のJPEG・PNG・WebP画像、または200MB以下のMP4・WebMのみです。"
 msgstr "アップロードできるのは4MB以下のJPEG・PNG・WebP画像、または200MB以下のMP4・WebMのみです。"
 
@@ -1270,15 +1275,15 @@ msgstr "アニメーション"
 msgid "アニメーションなし"
 msgstr "アニメーションなし"
 
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:133
 msgid "アプリが正常に動いているかを確認できます。"
 msgstr "アプリが正常に動いているかを確認できます。"
 
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:136
 msgid "アプリで使っているソフトウェアと地図のライセンスです。"
 msgstr "アプリで使っているソフトウェアと地図のライセンスです。"
 
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:134
 msgid "アプリをご利用いただく際の規約です。"
 msgstr "アプリをご利用いただく際の規約です。"
 
@@ -1302,7 +1307,7 @@ msgstr "アンケートのお願い"
 msgid "インターネットに接続されていません"
 msgstr "インターネットに接続されていません"
 
-#: src/components/useErrorMessages.ts:91
+#: src/components/useErrorMessages.ts:93
 msgid "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 msgstr "エラーが発生しました。しばらく時間をおいてから再度お試しください。"
 
@@ -1352,6 +1357,10 @@ msgstr "お住まいは未設定です"
 msgid "お名前"
 msgstr "お名前"
 
+#: src/components/ContactForm.tsx:62
+msgid "お名前（任意）"
+msgstr "お名前（任意）"
+
 #: src/app/(public)/sitemap/page.tsx:122
 msgid "お名前などの登録内容を確認・変更できます。"
 msgstr "お名前などの登録内容を確認・変更できます。"
@@ -1364,13 +1373,31 @@ msgstr "お名前は未設定です"
 msgid "お名前を入力してください。"
 msgstr "お名前を入力してください。"
 
-#: src/components/pages/FaqView.tsx:58
-msgid "お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。"
-msgstr "お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。"
+#: src/app/(public)/contact/page.tsx:10
+#: src/app/(public)/contact/page.tsx:19
+#: src/app/(public)/sitemap/page.tsx:132
+msgid "お問い合わせ"
+msgstr "お問い合わせ"
 
-#: src/components/pages/FaqView.tsx:61
+#: src/components/pages/FaqView.tsx:55
+msgid "お問い合わせください。ログインしてから送信すると、プロフィールのIDも一緒に届きます。"
+msgstr "お問い合わせください。ログインしてから送信すると、プロフィールのIDも一緒に届きます。"
+
+#: src/components/pages/FaqView.tsx:58
 msgid "お問い合わせフォーム"
 msgstr "お問い合わせフォーム"
+
+#: src/components/ContactForm.tsx:45
+msgid "お問い合わせを送信しました"
+msgstr "お問い合わせを送信しました"
+
+#: src/components/ContactForm.tsx:68
+msgid "お問い合わせ内容"
+msgstr "お問い合わせ内容"
+
+#: src/components/ContactForm.tsx:80
+msgid "お問い合わせ内容を入力してください。"
+msgstr "お問い合わせ内容を入力してください。"
 
 #: src/components/landing/Landing.tsx:254
 msgid "お土産"
@@ -1422,7 +1449,7 @@ msgstr "カードを削除"
 msgid "ガイド"
 msgstr "ガイド"
 
-#: src/components/pages/FaqView.tsx:65
+#: src/components/pages/FaqView.tsx:62
 msgid "ガイドを見る"
 msgstr "ガイドを見る"
 
@@ -1903,6 +1930,10 @@ msgstr "このアカウントは現在制限されています。スタンプの
 msgid "このアカウントへ送信する"
 msgstr "このアカウントへ送信する"
 
+#: src/components/ContactForm.tsx:65
+msgid "このアドレスに回答をお送りします。"
+msgstr "このアドレスに回答をお送りします。"
+
 #: src/components/SiteHeader.tsx:450
 msgid "このアプリについて"
 msgstr "このアプリについて"
@@ -2252,7 +2283,7 @@ msgstr "この端末・ブラウザでは位置情報を利用できません。
 msgid "この端末・ブラウザはパスキーに対応していません。"
 msgstr "この端末・ブラウザはパスキーに対応していません。"
 
-#: src/components/useErrorMessages.ts:88
+#: src/components/useErrorMessages.ts:90
 msgid "この端末・ブラウザはパスキーに対応していません。メールでログインしてください。"
 msgstr "この端末・ブラウザはパスキーに対応していません。メールでログインしてください。"
 
@@ -2456,6 +2487,10 @@ msgstr "ご本人確認"
 msgid "ご案内"
 msgstr "ご案内"
 
+#: src/app/(public)/sitemap/page.tsx:132
+msgid "ご質問やお気づきの点をお送りいただけます。"
+msgstr "ご質問やお気づきの点をお送りいただけます。"
+
 #: src/components/admin/HomeLayoutEditor.tsx:59
 #: src/components/landing/useHomeWords.ts:28
 msgid "さあ、始めましょう"
@@ -2535,7 +2570,7 @@ msgstr "シート（CSV）から取り込む"
 msgid "シートの高さ（上下の矢印キーで調整できます）"
 msgstr "シートの高さ（上下の矢印キーで調整できます）"
 
-#: src/app/(public)/sitemap/page.tsx:132
+#: src/app/(public)/sitemap/page.tsx:133
 #: src/app/(public)/status/page.tsx:9
 #: src/app/(public)/status/page.tsx:18
 #: src/components/SiteFooter.tsx:23
@@ -3298,7 +3333,7 @@ msgstr "パスキーを追加する"
 msgid "パスキー名（端末名）"
 msgstr "パスキー名（端末名）"
 
-#: src/components/useErrorMessages.ts:89
+#: src/components/useErrorMessages.ts:91
 msgid "パスキー認証がキャンセルされました。もう一度お試しください。"
 msgstr "パスキー認証がキャンセルされました。もう一度お試しください。"
 
@@ -3513,7 +3548,7 @@ msgid "フッター"
 msgstr "フッター"
 
 #: src/app/(admin)/admin/pages/page.tsx:26
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:135
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/AnalyticsConsent.tsx:43
 #: src/components/settings/WelcomeFlow.tsx:116
@@ -3608,6 +3643,11 @@ msgstr "プロフィール（名前・写真）"
 #: src/components/BackLink.tsx:46
 msgid "プロフィールに戻る"
 msgstr "プロフィールに戻る"
+
+#. placeholder {0}: formatPublicId(publicId)
+#: src/components/ContactForm.tsx:83
+msgid "プロフィールのID（{0}）も一緒に送信されます。"
+msgstr "プロフィールのID（{0}）も一緒に送信されます。"
 
 #: src/components/ProfilePhoto.tsx:39
 msgid "プロフィール写真"
@@ -3999,7 +4039,7 @@ msgstr "よく見られたページ"
 msgid "より引用しています。"
 msgstr "より引用しています。"
 
-#: src/app/(public)/sitemap/page.tsx:135
+#: src/app/(public)/sitemap/page.tsx:136
 #: src/components/SiteFooter.tsx:35
 #: src/components/SiteHeader.tsx:456
 msgid "ライセンス情報"
@@ -4144,7 +4184,7 @@ msgstr "ルートが見つかりませんでした。ガイド点はそのまま
 msgid "ルートと標高を読み込む"
 msgstr "ルートと標高を読み込む"
 
-#: src/components/useErrorMessages.ts:84
+#: src/components/useErrorMessages.ts:86
 msgid "ルートに沿わせる機能は現在利用できません。管理者にルート案内サービスの設定を依頼してください（手動での描画は可能です）。"
 msgstr "ルートに沿わせる機能は現在利用できません。管理者にルート案内サービスの設定を依頼してください（手動での描画は可能です）。"
 
@@ -4152,7 +4192,7 @@ msgstr "ルートに沿わせる機能は現在利用できません。管理者
 msgid "ルートの標高から自動計算されます（ここでは編集できません）。"
 msgstr "ルートの標高から自動計算されます（ここでは編集できません）。"
 
-#: src/components/useErrorMessages.ts:86
+#: src/components/useErrorMessages.ts:88
 msgid "ルートを取得できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr "ルートを取得できませんでした。しばらく時間をおいてから再度お試しください。"
 
@@ -4882,7 +4922,7 @@ msgstr "修正"
 msgid "修正して承認"
 msgstr "修正して承認"
 
-#: src/app/(public)/sitemap/page.tsx:134
+#: src/app/(public)/sitemap/page.tsx:135
 msgid "個人情報と位置情報の扱いについて説明しています。"
 msgstr "個人情報と位置情報の扱いについて説明しています。"
 
@@ -5542,7 +5582,7 @@ msgid "利用者向けの地図（マップ画面・コース詳細ページ）�
 msgstr "利用者向けの地図（マップ画面・コース詳細ページ）の表示スタイルです。管理画面の編集用マップは視認性のため常に「標準」で表示されます。"
 
 #: src/app/(admin)/admin/pages/page.tsx:25
-#: src/app/(public)/sitemap/page.tsx:133
+#: src/app/(public)/sitemap/page.tsx:134
 #: src/components/admin/PageTextEditor.tsx:63
 #: src/components/SiteFooter.tsx:29
 #: src/components/SiteHeader.tsx:454
@@ -6066,7 +6106,7 @@ msgstr "周回（出発地点に戻る）"
 msgid "周回コースの場合、同じ位置にスタンプなしの終点を追加します。"
 msgstr "周回コースの場合、同じ位置にスタンプなしの終点を追加します。"
 
-#: src/components/useErrorMessages.ts:85
+#: src/components/useErrorMessages.ts:87
 msgid "周辺に歩ける道が見つかりませんでした。ポイントを道の近くに配置してお試しください。"
 msgstr "周辺に歩ける道が見つかりませんでした。ポイントを道の近くに配置してお試しください。"
 
@@ -8235,7 +8275,7 @@ msgstr "町・村"
 msgid "画像URLは https:// で始まるもののみ指定できます。"
 msgstr "画像URLは https:// で始まるもののみ指定できます。"
 
-#: src/components/useErrorMessages.ts:82
+#: src/components/useErrorMessages.ts:84
 msgid "画像を保存できませんでした。しばらく時間をおいてから再度お試しください。"
 msgstr "画像を保存できませんでした。しばらく時間をおいてから再度お試しください。"
 
@@ -8377,7 +8417,7 @@ msgstr "目標を設定・変更"
 
 #: src/app/(public)/grading/page.tsx:70
 #: src/app/(public)/story/page.tsx:97
-#: src/components/pages/FaqView.tsx:28
+#: src/components/pages/FaqView.tsx:25
 #: src/components/pages/GuideView.tsx:113
 msgid "目次"
 msgstr "目次"
@@ -9310,7 +9350,7 @@ msgstr "観光情報"
 msgid "観光情報（観光・グルメ・お土産・体験・宿泊）を表示する"
 msgstr "観光情報（観光・グルメ・お土産・体験・宿泊）を表示する"
 
-#: src/components/pages/FaqView.tsx:55
+#: src/components/pages/FaqView.tsx:52
 msgid "解決しないときは"
 msgstr "解決しないときは"
 
@@ -9710,7 +9750,16 @@ msgstr "追加推奨"
 msgid "送信"
 msgstr "送信"
 
+#: src/components/ContactForm.tsx:86
+msgid "送信する"
+msgstr "送信する"
+
+#: src/components/useErrorMessages.ts:81
+msgid "送信できませんでした。しばらく時間をおいてから再度お試しください。"
+msgstr "送信できませんでした。しばらく時間をおいてから再度お試しください。"
+
 #: src/components/blog/CommentSection.tsx:113
+#: src/components/ContactForm.tsx:86
 #: src/components/RallyNearbyStamp.tsx:96
 msgid "送信中…"
 msgstr "送信中…"
@@ -9740,7 +9789,7 @@ msgstr "途中で終了する場合は、{0}から電車を利用できます。
 msgid "通り抜け"
 msgstr "通り抜け"
 
-#: src/components/useErrorMessages.ts:90
+#: src/components/useErrorMessages.ts:92
 msgid "通信エラーが発生しました。もう一度お試しください。"
 msgstr "通信エラーが発生しました。もう一度お試しください。"
 

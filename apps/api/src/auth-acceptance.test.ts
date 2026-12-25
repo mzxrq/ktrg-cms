@@ -374,7 +374,7 @@ describe("user B cannot touch user A", () => {
     "GET /api/v1/settings/large-style",
     "GET /api/v1/pages/:key",
     // One page view, counted by approximate region only (see visits/visits.test.ts).
-    "POST /api/v1/visits",
+    "POST /api/v1/visits", "POST /api/v1/contact",
     "GET /api/v1/subtitles",
     "POST /api/v1/auth/otp/request",
     "POST /api/v1/auth/otp/verify",

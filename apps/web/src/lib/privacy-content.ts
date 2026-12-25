@@ -55,6 +55,7 @@ const ja: Policy = {
         },
         { term: "言語・表示設定", text: "ご希望の表示状態を保つために保存します。" },
         { term: "スタンプの獲得履歴", text: "どのスポットで、いつ、どの方法でスタンプを獲得したかを保存し、スタンプ帳や達成状況の表示に使用します。" },
+        { term: "お問い合わせ内容", text: "お問い合わせフォームに入力されたお名前、メールアドレス、内容と、ログイン中の方はプロフィールのIDを、担当者へメールで送信します。回答のために使用し、アプリ内には保存しません。" },
       ],
     },
     {
@@ -162,6 +163,7 @@ const en: Policy = {
         },
         { term: "Language and display settings", text: "Saved so the app remembers your display preferences." },
         { term: "Stamp history", text: "Records which spots you stamped, when, and how, so we can display your stamp book and progress." },
+        { term: "Contact form messages", text: "The name, email address and message you enter, plus your profile ID if you are logged in, are emailed to our staff. We use them to answer you and do not store them in the app." },
       ],
     },
     {

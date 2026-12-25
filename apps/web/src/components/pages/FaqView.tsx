@@ -6,9 +6,6 @@ import { bookHeading } from "@/components/StampBook";
 import type { Faq, Help } from "@/lib/help-content";
 import { FaqRows, textLink } from "./FaqRows";
 
-/** The same form as in the privacy policy (lib/privacy-content.ts). */
-const CONTACT_FORM = "https://ndr.co.jp/contact/";
-
 const groupId = (i: number) => `group-${i + 1}`;
 
 /** Frequently asked questions by situation, the ones met on the trail first, then where to ask. An editor's own FAQ has no groups: one plain list. */
@@ -55,11 +52,11 @@ export function FaqView({ help }: { help: Help }) {
             <Trans>解決しないときは</Trans>
           </h2>
           <p className="text-lg leading-8">
-            <Trans>お問い合わせください。アカウントをお持ちの方は、プロフィールのID（8桁の数字）をお知らせいただくとスムーズです。</Trans>
+            <Trans>お問い合わせください。ログインしてから送信すると、プロフィールのIDも一緒に届きます。</Trans>
           </p>
-          <a href={CONTACT_FORM} target="_blank" rel="noopener noreferrer" className={buttonStyle("secondary", "lg", "flex w-full")}>
+          <Link href="/contact" className={buttonStyle("secondary", "lg", "flex w-full")}>
             <Trans>お問い合わせフォーム</Trans>
-          </a>
+          </Link>
         </section>
         <Link href="/guide" className={textLink}>
           <Trans>ガイドを見る</Trans>
