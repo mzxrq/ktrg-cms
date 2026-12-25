@@ -48,7 +48,7 @@ export function DuplicateFinder({ meta, locale, choices, onChanged }: { meta: Li
   return (
     <section aria-label={t`重複スポットを検索`} className="rounded-2xl bg-surface p-5">
       <div className="flex flex-col gap-3">
-        <p className="text-base text-muted">{t`同じ名前で、位置が近い（150m以内、または位置が未入力）場所を、グループにして出します。各グループの先頭が、いちばん情報がそろっている場所です（残すのにおすすめ）。`}</p>
+        <p className="text-base text-muted">{t`名称が同じで位置が近い場所（150m以内、または位置未入力）をグループごとに表示します。各グループの先頭は、最も情報が揃っている場所です（残すことを推奨）。`}</p>
         <button type="button" disabled={busy} onClick={() => void find()} className="tap-target w-fit rounded-full bg-ink px-5 text-lg font-bold text-paper disabled:opacity-50">
           {busy && groups === null ? t`検索中…` : t`検索`}
         </button>
@@ -72,7 +72,7 @@ export function DuplicateFinder({ meta, locale, choices, onChanged }: { meta: Li
                 return (
                   <li key={p.id} className="flex items-start gap-3 py-2">
                     <div className="min-w-0 flex-1">
-                      {i === 0 ? <span className="mr-2 rounded-full bg-ink px-2 py-0.5 text-sm font-bold text-paper">{t`残すのにおすすめ`}</span> : null}
+                      {i === 0 ? <span className="mr-2 rounded-full bg-ink px-2 py-0.5 text-sm font-bold text-paper">{t`残すことを推奨`}</span> : null}
                       {href ? (
                         <Link href={href} target="_blank" className="text-lg font-bold text-accent underline underline-offset-4">
                           {itemName(meta, p, locale)}

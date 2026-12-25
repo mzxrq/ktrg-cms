@@ -23,7 +23,7 @@ export function HomeSectionsForm({ initial, version: readVersion }: { initial: {
   useUnsavedGuard(dirty);
 
   async function save() {
-    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この設定は、本番のサイトにすぐ反映されます。保存しますか？`, yes: t`保存する` }))) return;
+    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この設定は本番サイトに即時反映されます。保存しますか？`, yes: t`保存する` }))) return;
     setBusy(true);
     showToast(null);
     try {
@@ -56,7 +56,7 @@ export function HomeSectionsForm({ initial, version: readVersion }: { initial: {
         <input type="checkbox" checked={s.tourism} onChange={(e) => { showToast(null); setS({ ...s, tourism: e.target.checked }); }} className="mt-1.5 size-6 accent-[var(--color-brand)]" />
         <span>
           <span className="block font-bold">{t`観光情報（観光・グルメ・お土産・体験・宿泊）を表示する`}</span>
-          <span className="block text-base text-muted">{t`リンク先のページが用意できてから、オンにしてください。オフの間は、ホームページに出ません。`}</span>
+          <span className="block text-base text-muted">{t`リンク先のページを準備してからオンにしてください。オフの間、ホームページには表示されません。`}</span>
         </span>
       </label>
       {/* The older pinned journey, kept as a way back (2026-11-18). Folded: most admins never need it. Open when it is on. */}

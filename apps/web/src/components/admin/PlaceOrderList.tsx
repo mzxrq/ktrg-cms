@@ -60,7 +60,7 @@ export function PlaceOrderList({ places, selectedKey, isDirty, hasProblem, onSel
               <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-bold text-muted">
                 {i + 1}
               </span>
-              <span className={`min-w-0 flex-1 break-words text-base ${selected ? "font-bold" : ""} ${hasProblem(p.key) ? "text-danger" : ""}`}>{p.nameJa || t`（名前がありません）`}</span>
+              <span className={`min-w-0 flex-1 break-words text-base ${selected ? "font-bold" : ""} ${hasProblem(p.key) ? "text-danger" : ""}`}>{p.nameJa || t`（名称未設定）`}</span>
               {isDirty(p.key) ? (
                 <span className="flex shrink-0 items-center">
                   <span aria-hidden="true" className="size-2 rounded-full bg-brand" />

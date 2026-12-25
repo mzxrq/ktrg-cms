@@ -110,7 +110,7 @@ export function RouteImport({ routes, onImported }: { routes: AdminRoute[]; onIm
     setPreview(null);
     if (!sheet) return;
     const rows = await readSheets(sheet).catch(() => null);
-    if (!rows) return setNotice(t`このファイルは読み取れませんでした。「ひな形」から作ったファイル（.xlsx）を選んでください。`);
+    if (!rows) return setNotice(t`このファイルは読み取れませんでした。「ひな形」から作成したファイル（.xlsx）を選択してください。`);
     const r = readRouteRows(rows.routes);
     const p = readPlaceRows(rows.places);
     setPreview({ routes: r.rows, places: p.rows, problems: [...r.problems, ...p.problems], photoNames: photoNamesIn(r.rows, p.rows) });
@@ -168,7 +168,7 @@ export function RouteImport({ routes, onImported }: { routes: AdminRoute[]; onIm
             />
           </label>
           <label className="flex flex-col gap-1 text-base font-bold">
-            {t`写真（シートに書いたファイル名と同じ名前のもの。まとめて選べます）`}
+            {t`写真（シートに記入したファイル名と同じ名前のもの・複数選択可）`}
             <input
               type="file"
               multiple

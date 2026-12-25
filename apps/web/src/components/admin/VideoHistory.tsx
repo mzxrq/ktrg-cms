@@ -27,12 +27,12 @@ export function VideoHistory({ routeId, onPick }: { routeId: string; onPick: (ur
     <details onToggle={(e) => e.currentTarget.open && void load()}>
       <summary className="tap-target inline-flex cursor-pointer items-center gap-2 text-base font-bold underline underline-offset-4">
         <ClockIcon />
-        {t`前の動画のリンク`}
+        {t`以前の動画リンク`}
       </summary>
       <div className="ml-3 mt-1 border-l-2 border-line pl-4">
         {failed ? <p role="alert" className="text-base font-bold text-danger">{t`読み込めませんでした。`}</p> : null}
         {urls === null && !failed ? <p className="text-base text-muted">{t`読み込み中…`}</p> : null}
-        {urls?.length === 0 ? <p className="text-base text-muted">{t`前のリンクは、まだありません。`}</p> : null}
+        {urls?.length === 0 ? <p className="text-base text-muted">{t`以前のリンクはありません。`}</p> : null}
         {urls && urls.length > 0 ? (
           <ul className="flex flex-col gap-2">
             {urls.map((url) => (

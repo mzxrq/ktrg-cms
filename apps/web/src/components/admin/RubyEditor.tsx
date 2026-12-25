@@ -29,7 +29,7 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
   const row = (cell: (i: number) => ReactNode, gap: (i: number) => ReactNode = () => null) =>
     parts.flatMap((_, i) => [<Fragment key={`c${i}`}>{cell(i)}</Fragment>, i < parts.length - 1 ? <Fragment key={`g${i}`}>{gap(i) ?? <span />}</Fragment> : null]);
 
-  if (name.trim() === "" || !hasKanjiRun) return <p className="text-base text-muted">{t`漢字を入れると、ここで漢字ごとに読みを入れられます。`}</p>;
+  if (name.trim() === "" || !hasKanjiRun) return <p className="text-base text-muted">{t`漢字を入力すると、漢字ごとに読みを設定できます。`}</p>;
   return (
     <div className="flex flex-col gap-2">
       {/* The name in one row, a reading box under each run of kanji with a join button between two neighbouring boxes and a split button beside a box of several kanji. */}
@@ -46,7 +46,7 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
               <span className="inline-flex items-center gap-1">
                 <input id={`ruby-${i}`} type="text" value={parts[i]!.reading ?? ""} onChange={(e) => patch(i, e.target.value)} maxLength={40} placeholder={t`読み`} lang="ja" size={Math.max(4, [...parts[i]!.text].length * 3)} className={box} />
                 {[...parts[i]!.text].length > 1 ? (
-                  <button type="button" onClick={() => split(i)} className={link} aria-label={t`1文字ずつ、別の読みを入れます`} data-tip={t`1文字ずつ、別の読みを入れます`}>
+                  <button type="button" onClick={() => split(i)} className={link} aria-label={t`1文字ずつ読みを設定します`} data-tip={t`1文字ずつ読みを設定します`}>
                     <ScissorsIcon />
                   </button>
                 ) : null}
@@ -56,7 +56,7 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
             ),
           (i) =>
             joinable(i) ? (
-              <button type="button" onClick={() => join(i)} className={link} aria-label={t`となりの漢字と、ひとつの読みにします`} data-tip={t`となりの漢字と、ひとつの読みにします`}>
+              <button type="button" onClick={() => join(i)} className={link} aria-label={t`隣の漢字とまとめて1つの読みを設定します`} data-tip={t`隣の漢字とまとめて1つの読みを設定します`}>
                 <LinkIcon />
               </button>
             ) : null,
@@ -67,7 +67,7 @@ export function RubyEditor({ name, value, onChange }: { name: string; value: str
           <span className="shrink-0 [&_svg]:size-5">
             <LinkIcon />
           </span>
-          {t`となりの漢字と、ひとつの読みにします（例：粉 ＋ 河 → こかわ）。`}
+          {t`隣の漢字とまとめて1つの読みを設定します（例：粉 ＋ 河 → こかわ）。`}
         </p>
       ) : null}
       {legacy ? (

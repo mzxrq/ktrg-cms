@@ -41,9 +41,9 @@ export function PhotoListEditor({ stored, onChange, name, lat, lng, intro }: { s
       // Without a position the place is looked up by its name alone, and only the best match is offered.
       const hits = await findPlacePhotos({ name, lat: lat ?? 0, lng: lng ?? 0, uncertain: lat === null || lng === null }, { limit: 6 });
       setFound(hits);
-      if (hits.length === 0) setNote(t`使える写真は見つかりませんでした。`);
+      if (hits.length === 0) setNote(t`利用できる写真は見つかりませんでした。`);
     } catch {
-      setNote(t`写真を探すサービスにつながりませんでした。しばらくしてから、もう一度お試しください。`);
+      setNote(t`写真検索サービスに接続できませんでした。しばらくしてからもう一度お試しください。`);
     }
     setSearching(false);
   }
@@ -69,7 +69,7 @@ export function PhotoListEditor({ stored, onChange, name, lat, lng, intro }: { s
                   </a>
                 ) : null}
                 <label htmlFor={`${groupName}-name-${i}`} className="text-base text-muted">
-                  {t`名前（写っているもの）`}
+                  {t`名称（被写体）`}
                 </label>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <TextInput id={`${groupName}-name-${i}`} value={p.nameJa ?? ""} onChange={(v) => set(patchPhoto(photos, i, { nameJa: v }))} maxLength={200} placeholder={t`例：本殿`} />
@@ -116,7 +116,7 @@ export function PhotoListEditor({ stored, onChange, name, lat, lng, intro }: { s
           {t`リンクで追加`}
         </button>
         <button type="button" disabled={full || searching || name.trim() === ""} onClick={search} className={smallButton}>
-          {searching ? t`探しています…` : t`WikipediaやWikimedia Commonsから探す`}
+          {searching ? t`検索中…` : t`Wikipedia・Wikimedia Commonsで検索`}
         </button>
       </div>
       <PhotoUpload

@@ -14,7 +14,7 @@ export function PhotoSlot({ url, className = "" }: { url: string; className?: st
         // eslint-disable-next-line @next/next/no-img-element -- an editor's preview of an address typed by hand; any host
         <img src={url.trim()} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
       ) : (
-        <span>{url.trim() === "" ? t`写真はまだありません` : t`このリンクは使えません`}</span>
+        <span>{url.trim() === "" ? t`写真はまだありません` : t`このリンクは使用できません`}</span>
       )}
     </div>
   );

@@ -249,7 +249,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
         <label htmlFor="one-map-course" className="flex flex-1 flex-col gap-1 text-lg font-bold">
           {t`コースを選ぶ`}
           <select id="one-map-course" value={chosen ?? ""} onChange={(e) => choose(e.target.value || null)} className={inputClass}>
-            <option value="">{t`選ばない（すべて同じ太さで表示）`}</option>
+            <option value="">{t`選択なし（すべて同じ太さで表示）`}</option>
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.bounds ? c.nameJa : t`${c.nameJa}（ルート線未登録）`}
@@ -280,8 +280,8 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
         <div ref={container} className="h-[34rem] overflow-hidden rounded-2xl bg-surface" role="region" aria-label={t`すべてのコースと場所の地図`} />
         <div className="pointer-events-none absolute left-3 top-3 flex max-w-[calc(100%-5rem)] flex-col gap-2" aria-live="polite">
           {loading ? <p className="rounded-full bg-paper px-4 py-1 text-base font-bold shadow">{t`読み込み中…`}</p> : null}
-          {overview?.tooMany ? <p className="rounded-lg border-l-4 border-caution bg-paper px-4 py-2 text-base font-bold shadow">{t`この範囲には多すぎて、すべては表示できません。地図を拡大してください。`}</p> : null}
-          {empty && !loading ? <p className="rounded-lg bg-paper px-4 py-2 text-base shadow">{t`この範囲には、コースも経由地も場所もありません。`}</p> : null}
+          {overview?.tooMany ? <p className="rounded-lg border-l-4 border-caution bg-paper px-4 py-2 text-base font-bold shadow">{t`件数が多いため、一部のみ表示しています。地図を拡大してください。`}</p> : null}
+          {empty && !loading ? <p className="rounded-lg bg-paper px-4 py-2 text-base shadow">{t`この範囲にコース・経由地・場所はありません。`}</p> : null}
         </div>
       </div>
       {error ? (
@@ -292,7 +292,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
       <Legend />
 
       {spot || place || ownPicked ? (
-        <section aria-label={t`選んだもの`} className="flex flex-col gap-2 rounded-lg border-l-4 border-brand bg-surface p-4">
+        <section aria-label={t`選択中の項目`} className="flex flex-col gap-2 rounded-lg border-l-4 border-brand bg-surface p-4">
           {place ? (
             <>
               <p className="flex flex-wrap items-center gap-2 text-xl font-bold">
@@ -317,7 +317,7 @@ export function OneMap({ courses, initialChosen, locale }: { courses: CourseChoi
                 </Link>
                 {spot && spot.routeId !== chosen ? (
                   <button type="button" onClick={() => choose(spot.routeId)} className="tap-target rounded-full border border-line px-5 text-lg font-bold">
-                    {t`このコースを選ぶ`}
+                    {t`このコースを選択`}
                   </button>
                 ) : null}
               </div>
@@ -379,7 +379,7 @@ function Legend() {
     <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base">
       <li className="flex items-center gap-2">
         <span aria-hidden className="inline-block h-1.5 w-6 rounded-full" style={{ background: C.chosen }} />
-        {t`選んだコース`}
+        {t`選択中のコース`}
       </li>
       <li className="flex items-center gap-2">
         <span aria-hidden className="inline-block h-1 w-6 rounded-full opacity-60" style={{ background: C.course }} />

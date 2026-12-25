@@ -130,9 +130,9 @@ export function RallyList({ initial, locale }: { initial: AdminRally[]; locale: 
                   <SortHeader label={t`順`} sortKey="order" sort={sort} onSort={onSort} />
                   <SortHeader label={t`名前`} sortKey="name" sort={sort} onSort={onSort} />
                   <SortHeader label={t`種類`} sortKey="kind" sort={sort} onSort={onSort} filter={<HeaderFilter label={t`種類`} options={kindOptions} value={kind} onChange={pickKind} />} />
-                  <SortHeader label={t`中身`} sortKey="members" sort={sort} onSort={onSort} />
+                  <SortHeader label={t`構成`} sortKey="members" sort={sort} onSort={onSort} />
                   <SortHeader label={t`状態`} sortKey="state" sort={sort} onSort={onSort} filter={<HeaderFilter label={t`状態`} options={stateOptions} value={published} onChange={pickState} />} />
-                  <SortHeader label={t`達成した人`} sortKey="completions" sort={sort} onSort={onSort} />
+                  <SortHeader label={t`達成者`} sortKey="completions" sort={sort} onSort={onSort} />
                   <SortHeader label={t`更新`} sortKey="updated" sort={sort} onSort={onSort} />
                   <th scope="col" className="w-40 p-3">
                     <span className="sr-only">{t`並べ替え`}</span>
@@ -176,7 +176,7 @@ export function RallyList({ initial, locale }: { initial: AdminRally[]; locale: 
                   {stateChip(r)}
                   <Chip>{kindLabel(r)}</Chip>
                   <span className="text-base">{memberLabel(r)}</span>
-                  <span className="text-base">{t`達成した人 ${r.completionCount}`}</span>
+                  <span className="text-base">{t`達成者 ${r.completionCount}人`}</span>
                 </div>
                 {mover(r)}
               </li>

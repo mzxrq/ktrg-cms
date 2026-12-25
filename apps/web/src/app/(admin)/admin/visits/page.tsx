@@ -80,7 +80,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
             <input type="date" name="to" defaultValue={data?.to ?? ""} className="tap-target rounded-full border border-line bg-paper px-3 text-lg font-normal" />
           </label>
           <label className="flex min-w-48 flex-1 flex-col gap-1 text-base font-bold">
-            <Trans>ページ（例：/routes や /rallies。空なら全部）</Trans>
+            <Trans>ページ（例：/routes、/rallies。空欄の場合はすべて）</Trans>
             <input type="text" name="path" defaultValue={q.path ?? ""} placeholder="/routes" maxLength={200} className="tap-target rounded-full border border-line bg-paper px-3 text-lg font-normal" />
           </label>
           <button type="submit" className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper">
@@ -108,8 +108,8 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
             <Kpi label={i18n._(msg`日本から`)} value={`${sharePercent(japan, data.total)}%`} note={unit(japan)} />
           </div>
 
-          <Block title={i18n._(msg`日ごとのアクセス`)}>
-            <DailyChart days={days} label={i18n._(msg`日ごとのアクセス`)} locale={i18n.locale} unit={unit} dayBefore={i18n._(msg`前日比`)} />
+          <Block title={i18n._(msg`日別アクセス`)}>
+            <DailyChart days={days} label={i18n._(msg`日別アクセス`)} locale={i18n.locale} unit={unit} dayBefore={i18n._(msg`前日比`)} />
           </Block>
 
           <div className="grid gap-6 lg:grid-cols-2">

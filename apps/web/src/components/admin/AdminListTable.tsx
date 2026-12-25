@@ -379,7 +379,7 @@ export function AdminListTable({
                 <tr>
                   {canDelete ? (
                     <th scope="col" className="w-12 p-3">
-                      <input type="checkbox" aria-label={t`このページをすべて選ぶ`} checked={allTicked} onChange={tickAll} className="mt-3 size-5" />
+                      <input type="checkbox" aria-label={t`このページをすべて選択`} checked={allTicked} onChange={tickAll} className="mt-3 size-5" />
                     </th>
                   ) : null}
                   <SortHeader label={nameLabel} sortKey="name" sort={sort} onSort={(key) => setSort(nextSort(sort, key))} />
@@ -403,7 +403,7 @@ export function AdminListTable({
                     <tr key={item.id} className="align-top hover:bg-surface/60">
                       {canDelete ? (
                         <td className="p-3">
-                          <input type="checkbox" aria-label={t`${name(item)}を選ぶ`} checked={ticked.has(item.id)} onChange={() => toggle(item.id)} className="size-5" />
+                          <input type="checkbox" aria-label={t`${name(item)}を選択`} checked={ticked.has(item.id)} onChange={() => toggle(item.id)} className="size-5" />
                         </td>
                       ) : null}
                       <td className="max-w-80 p-3">
@@ -458,7 +458,7 @@ export function AdminListTable({
             {canDelete ? (
               <label className="tap-target flex items-center gap-2 text-base font-bold">
                 <input type="checkbox" checked={allTicked} onChange={tickAll} className="size-5" />
-                {t`このページをすべて選ぶ`}
+                {t`このページをすべて選択`}
               </label>
             ) : null}
           </div>
@@ -468,7 +468,7 @@ export function AdminListTable({
               const href = itemHref(config, item);
               return (
                 <li key={item.id} className="flex items-start gap-3 p-3">
-                  {canDelete ? <input type="checkbox" aria-label={t`${name(item)}を選ぶ`} checked={ticked.has(item.id)} onChange={() => toggle(item.id)} className="mt-2 size-5 shrink-0" /> : null}
+                  {canDelete ? <input type="checkbox" aria-label={t`${name(item)}を選択`} checked={ticked.has(item.id)} onChange={() => toggle(item.id)} className="mt-2 size-5 shrink-0" /> : null}
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
                     <div>
                       {href ? (
