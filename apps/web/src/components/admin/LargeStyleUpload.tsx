@@ -62,10 +62,10 @@ export function LargeStyleUpload({ draft, onDraft }: { draft: Entry[] | null; on
         onDraft(null);
         showToast({ kind: "ok", text: entries ? t`反映しました。数分以内に利用者の地図へ適用されます。` : t`初期設定に戻しました。` });
       } else {
-        showToast({ kind: "error", text: t`保存できませんでした。ファイルの中身か、電波を確かめてください。` });
+        showToast({ kind: "error", text: t`保存できませんでした。ファイルの内容と通信環境を確認してください。` });
       }
     } catch {
-      showToast({ kind: "error", text: t`保存できませんでした。ファイルの中身か、電波を確かめてください。` });
+      showToast({ kind: "error", text: t`保存できませんでした。ファイルの内容と通信環境を確認してください。` });
     }
     setBusy(false);
   }
@@ -82,7 +82,7 @@ export function LargeStyleUpload({ draft, onDraft }: { draft: Entry[] | null; on
           const file = e.target.files?.[0];
           e.target.value = ""; // the same file, fixed, can be chosen again after a refusal
           void pick(file);
-        }} className="text-lg" aria-label={t`スタイルファイルを選ぶ`} />
+        }} className="text-lg" aria-label={t`スタイルファイルを選択`} />
       <div className="flex flex-wrap gap-3">
         <button type="button" disabled={busy || !draft} onClick={() => draft && void send(draft)} className={`${button} bg-ink text-paper`}>
           {t`反映する`}

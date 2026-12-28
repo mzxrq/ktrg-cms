@@ -67,7 +67,7 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
   ];
 
   async function save() {
-    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この文章は、本番のサイトにすぐ反映されます。保存しますか？`, yes: t`保存する` }))) return;
+    if (!(await confirmDialog({ title: t`サイトに反映しますか？`, body: t`この文章は本番サイトに即時反映されます。保存しますか？`, yes: t`保存する` }))) return;
     setBusy(true);
     showToast(null);
     try {
@@ -109,8 +109,8 @@ export function PageTextEditor({ pageKey, saved, version: readVersion, builtIn, 
       <div className="rounded-2xl bg-surface p-4 text-base leading-7">
         <p className="font-bold">{t`書き方`}</p>
         <ul className="list-disc pl-6">
-          <li>{t`見出しは、よくあるご質問では質問、ガイドでは手順の名前になります。その下に、本文を書きます。`}</li>
-          {pageKey === "guide" ? <li>{t`線から下は、いちばん下の注意書きになります。`}</li> : null}
+          <li>{t`見出しは「よくあるご質問」では質問、「ガイド」では手順名として表示されます。見出しの下に本文を入力してください。`}</li>
+          {pageKey === "guide" ? <li>{t`区切り線より下は、ページ最下部の注意書きとして表示されます。`}</li> : null}
           {pageKey === "terms" || pageKey === "privacy" ? <li>{t`編集して保存すると、草案の注記や更新日の自動表示は非表示になります。日付などは本文内に記載してください。`}</li> : null}
           <li>{t`タイトルと本文の両方を空にして保存すると、初期テキストに戻ります。`}</li>
         </ul>

@@ -163,9 +163,9 @@ export function NearbyPlacesManager({ routeId, from }: { routeId: string; from: 
                 </option>
               ))}
             </select>
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`名前で絞る`} aria-label={t`名前で絞る`} className="h-11 min-h-0 min-w-0 flex-1 rounded-full border border-line bg-paper px-3 text-sm" />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`名前で絞り込む`} aria-label={t`名前で絞り込む`} className="h-11 min-h-0 min-w-0 flex-1 rounded-full border border-line bg-paper px-3 text-sm" />
           </div>
-          <p className="text-sm text-muted">{from ? t`コースの最初の経由地に近い順です。` : t`経由地を置くと、近い順に並びます。`}</p>
+          <p className="text-sm text-muted">{from ? t`コースの最初の経由地に近い順です。` : t`経由地を設定すると、近い順に表示されます。`}</p>
           {all && rows.length === 0 ? <p className="text-base">{t`該当する場所はありません。`}</p> : null}
           <ul className="flex max-h-80 flex-col gap-1 overflow-auto">
             {rows.map((p) => (

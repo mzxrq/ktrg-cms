@@ -46,7 +46,7 @@ export function PhotoFocusPicker({ url, focus, onChange }: { url: string; focus:
           />
         </button>
         <div className="flex flex-col gap-2" aria-hidden="true">
-          <p className="text-base font-bold">{t`切り取られたときの見え方`}</p>
+          <p className="text-base font-bold">{t`トリミング時の表示`}</p>
           <div className="flex items-start gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
             <img src={src} alt="" referrerPolicy="no-referrer" className="aspect-video w-48 rounded-lg object-cover" style={focusStyle(at)} />

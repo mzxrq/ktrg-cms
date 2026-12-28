@@ -117,7 +117,7 @@ export function CommentInbox({ initial, locale }: { initial: CommentPage; locale
       >
         <input type="search" value={words} onChange={(e) => setWords(e.target.value)} aria-label={t`コメントを検索`} placeholder={t`コメントを検索`} className="tap-target min-w-0 flex-1 rounded-full border border-line bg-paper px-4 text-lg" />
         <button type="submit" disabled={busy} className="tap-target rounded-full bg-ink px-5 text-lg font-bold text-paper">
-          {t`探す`}
+          {t`検索`}
         </button>
       </form>
 
@@ -125,7 +125,7 @@ export function CommentInbox({ initial, locale }: { initial: CommentPage; locale
       <div className="flex min-h-12 flex-wrap items-center gap-3">
         <label className="tap-target inline-flex items-center gap-2 text-base">
           <input type="checkbox" className="size-5" checked={allTicked} disabled={data.items.length === 0} onChange={() => setTicked(allTicked ? new Set() : new Set(data.items.map((c) => c.id)))} />
-          {t`すべて選ぶ`}
+          {t`すべて選択`}
         </label>
         {picked.length > 0 ? (
           <>

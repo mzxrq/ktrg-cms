@@ -127,7 +127,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
             <h2 id="photo-library-title" className="text-xl font-bold">
               {t`写真ライブラリ`}
             </h2>
-            <p className="text-base text-muted">{t`アップロード済みの写真です。選んで「この写真を使う」を押すと、その写真のリンクが入ります。`}</p>
+            <p className="text-base text-muted">{t`アップロード済みの写真です。写真を選択して「この写真を使用」を押すと設定されます。`}</p>
           </div>
           <button type="button" onClick={() => ref.current?.close()} className="tap-target shrink-0 whitespace-nowrap rounded-full border border-line px-5 text-lg font-bold">
             {t`閉じる`}
@@ -267,7 +267,7 @@ function PhotoLibraryDialog({ onClose, onPick }: { onClose: () => void; onPick: 
           onClick={() => chosen && onPick(chosen)}
           className="tap-target rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-40"
         >
-          {t`この写真を使う`}
+          {t`この写真を使用`}
         </button>
       </div>
     </dialog>
@@ -309,7 +309,7 @@ function PhotoDetailsForm({ photo, onSaved }: { photo: LibraryPhoto; onSaved: (d
         {t`この写真の情報`}
       </h3>
       <label htmlFor="photo-details-name" className="text-base text-muted">
-        {t`名前（写っているもの）`}
+        {t`名称（被写体）`}
       </label>
       <div className="flex flex-col gap-2">
         <TextInput id="photo-details-name" value={form.nameJa} onChange={edit("nameJa")} maxLength={200} placeholder={t`例：本殿`} />

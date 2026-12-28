@@ -43,16 +43,16 @@ export function RallyMemberPicker({
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={disabled} onClick={() => onChange(tickAll(selected, allIds, true))} className="tap-target rounded-full border border-line px-4 text-base font-bold disabled:opacity-40">
-          {t`すべて選ぶ`}
+          {t`すべて選択`}
         </button>
         <button type="button" disabled={disabled || selected.length === 0} onClick={() => onChange([])} className="tap-target rounded-full border border-line px-4 text-base font-bold disabled:opacity-40">
           {t`すべて外す`}
         </button>
-        <p className="tap-target flex items-center text-lg font-bold">{t`選んだ数：${selected.length} / ${allIds.length}`}</p>
+        <p className="tap-target flex items-center text-lg font-bold">{t`選択数：${selected.length} / ${allIds.length}`}</p>
       </div>
 
       {candidates.items.length === 0 ? (
-        <p className="text-lg">{candidates.kind === "places" ? t`スタンプを押せる経由地がまだありません。コースの画面で経由地を作ってください。` : t`コースがまだありません。`}</p>
+        <p className="text-lg">{candidates.kind === "places" ? t`スタンプ対象の経由地がまだありません。コース編集画面で経由地を作成してください。` : t`コースがまだありません。`}</p>
       ) : candidates.kind === "places" ? (
         <div className="flex flex-col gap-3">
           {groupBy(candidates.items, (p) => p.routeId).map((group) => {

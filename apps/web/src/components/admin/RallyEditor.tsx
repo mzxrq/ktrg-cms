@@ -105,7 +105,7 @@ export function RallyEditor({
   async function changeKind() {
     const to = cands.other.kind;
     const unfinished = saved.completionCount > 0 ? t`達成した ${saved.completionCount} 人の記録は残ります。` : "";
-    if (!(await confirmDialog({ title: t`構成方法を変更しますか？`, body: t`構成方法を変更します。現在の内容は解除され、選択した項目に置き換わります。${unfinished}よろしいですか？`, yes: t`変える` }))) return;
+    if (!(await confirmDialog({ title: t`構成方法を変更しますか？`, body: t`構成方法を変更します。現在の内容は解除され、選択した項目に置き換わります。${unfinished}よろしいですか？`, yes: t`変更` }))) return;
     start();
     const res = await outcome(one().kind.put({ updatedAt: saved.updatedAt, kind: to, ...(to === "places" ? { spotIds: newIds } : { routeIds: newIds }) }));
     if (finish(asResult(res), t`構成方法を変更しました。`)) {
@@ -147,7 +147,7 @@ export function RallyEditor({
       <p className="text-lg text-muted">
         {saved.kind === "places" ? t`経由地構成のラリー：選択した経由地のスタンプをすべて獲得すると達成。` : t`コース構成のラリー：選択したコースをすべて完了すると達成。`}
         {" ・ "}
-        {t`達成した人 ${saved.completionCount}`}
+        {t`達成者 ${saved.completionCount}人`}
       </p>
       {namesChanged || membersChanged ? <p className="text-base text-muted">{t`未保存の変更があります。先に保存してから公開状態を切り替えてください。`}</p> : null}
 
@@ -155,7 +155,7 @@ export function RallyEditor({
       <Section title={t`名前`}>
         <MultilingualField
           id="rally-name"
-          label={t`ラリーの名前`}
+          label={t`ラリー名`}
           field="name"
           ja={names.nameJa}
           en={names.nameEn}
@@ -173,7 +173,7 @@ export function RallyEditor({
         </div>
       </Section>
 
-      <Section title={saved.kind === "places" ? t`ラリーに入る経由地` : t`ラリーに入るコース`}>
+      <Section title={saved.kind === "places" ? t`ラリーに含まれる経由地` : t`ラリーに含まれるコース`}>
         <RallyMemberPicker
           candidates={cands.mine}
           selected={ids}
@@ -187,7 +187,7 @@ export function RallyEditor({
         <button type="button" onClick={saveMembers} disabled={busy || !membersChanged} className="tap-target w-fit rounded-full bg-ink px-6 text-lg font-bold text-paper disabled:opacity-50">
           {t`構成内容を保存`}
         </button>
-        <p className="text-base text-muted">{t`下書きの経由地は、公開されるまで数に入りません。スタンプの記録は変わりません。`}</p>
+        <p className="text-base text-muted">{t`下書きの経由地は、公開されるまで集計に含まれません。スタンプの記録への影響はありません。`}</p>
       </Section>
 
       <Section title={t`構成方法`}>
@@ -225,7 +225,7 @@ export function RallyEditor({
       </Section>
 
       <Section title={t`削除`}>
-        <p className="text-base">{t`ラリーを削除しても、スタンプやコースの達成は消えません。このラリーの達成記録だけが消えます。`}</p>
+        <p className="text-base">{t`ラリーを削除しても、スタンプとコースの達成記録は残ります。削除されるのはこのラリーの達成記録のみです。`}</p>
         <button type="button" onClick={remove} disabled={busy} className="tap-target w-fit rounded-full border-2 border-danger px-6 text-lg font-bold text-danger disabled:opacity-50">
           {t`このラリーを削除`}
         </button>

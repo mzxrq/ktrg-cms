@@ -80,7 +80,7 @@ const ja: Help = {
     {
       question: "登録なしでも集められますか",
       answer:
-        "はい、集められます。ただし、スタンプはお使いのブラウザにのみ保存されます。LINEやInstagramなどのアプリ内で開いた場合や、プライベートモードでは保存されないため、SafariまたはChromeで開いてください。",
+        "はい、集められます。ただし、スタンプはお使いのブラウザにのみ保存されます。アプリ内ブラウザやプライベートモードでは保存されないため、SafariまたはChromeで開いてください。",
     },
     {
       question: "機種変更後も引き継げますか",
@@ -171,7 +171,7 @@ const en: Help = {
     {
       question: "Can I collect stamps without an account?",
       answer:
-        "Yes. They are kept only in your browser, though. Nothing is kept when the page is opened inside an app such as LINE or Instagram, or in private mode, so please use Safari or Chrome.",
+        "Yes. They are kept only in your browser, though. Nothing is kept in an in-app browser (a page opened inside another app) or in private mode, so please use Safari or Chrome.",
     },
     {
       question: "Can I keep my stamps when I change phones?",

@@ -105,7 +105,7 @@ export function FuriganaWords({ initial }: { initial: ListPage }) {
         </div>
         <label className="tap-target inline-flex w-fit items-center gap-2 text-lg">
           <input type="checkbox" className={tick} checked={add.always} onChange={(e) => setAdd({ ...add, always: e.target.checked })} />
-          {t`いつも表示する（とても難しい字や四字熟語に）`}
+          {t`常に表示する（難読漢字・四字熟語向け）`}
         </label>
       </form>
 
@@ -154,7 +154,7 @@ export function FuriganaWords({ initial }: { initial: ListPage }) {
                 </form>
                 <label className="tap-target inline-flex items-center gap-2 text-base">
                   <input type="checkbox" className={tick} checked={row.always} disabled={busy} onChange={(e) => void save(row, { always: e.target.checked })} />
-                  {t`いつも表示`}
+                  {t`常に表示`}
                 </label>
                 <button type="button" disabled={busy} onClick={() => void remove(row)} className={buttonStyle("secondary", "sm", "inline-flex")}>
                   {t`削除`}

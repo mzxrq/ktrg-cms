@@ -30,7 +30,7 @@ export function StaffCheck() {
         <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="size-6 shrink-0" />
         {t`この端末では、30日間ログインしたままにする`}
       </label>
-      <p className="text-base text-muted">{t`自分だけが使う端末のときに選んでください。`}</p>
+      <p className="text-base text-muted">{t`自分専用の端末でのみ選択してください。`}</p>
     </main>
   );
 }

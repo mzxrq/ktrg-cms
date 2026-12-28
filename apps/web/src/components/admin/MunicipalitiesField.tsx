@@ -64,7 +64,7 @@ export function MunicipalitiesField({
         required
         status={value.length === 0 ? t`未選択` : undefined}
         htmlFor={id}
-        hint={t`通る順に並べます。市・町・村は一覧から選びます。一覧にない地名は、下に入力して追加します（8つまで）。`}
+        hint={t`通過する順に並べてください。市町村は一覧から選択し、一覧にない地名は下の欄に入力して追加します（最大8件）。`}
       >
         <ol className="flex flex-col gap-2">
           {value.map((city, i) => {
