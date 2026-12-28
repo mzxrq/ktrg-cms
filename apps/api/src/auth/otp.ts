@@ -5,6 +5,11 @@ export const OTP_TTL_MS = 10 * 60 * 1000;
 export const OTP_COOLDOWN_MS = 60 * 1000;
 /** Guesses allowed per code (the correct guess counts too). */
 export const OTP_MAX_ATTEMPTS = 5;
+/**
+ * Codes an editor's or admin's address can be sent in 24 hours, from everywhere together. The request limits count per network,
+ * so many networks could otherwise ask for a new code (5 more guesses) every minute. Staff who are held back use a passkey.
+ */
+export const OTP_STAFF_DAY_MAX = 30;
 
 /** Emails are compared case-insensitively; store and hash the lowercase form. */
 export function normalizeEmail(email: string): string {

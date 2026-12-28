@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Mailer, MailMessage } from "../lib/mailer";
-import { OTP_COOLDOWN_MS, OTP_MAX_ATTEMPTS, OTP_TTL_MS, hashOtpCode } from "./otp";
+import { OTP_COOLDOWN_MS, OTP_MAX_ATTEMPTS, OTP_STAFF_DAY_MAX, OTP_TTL_MS, hashOtpCode } from "./otp";
 import { createMemoryOtpStore } from "./otp-memory-store";
 import { createOtpService } from "./otp-service";
 
@@ -18,7 +18,7 @@ function setup(opts: { mailFails?: boolean } = {}) {
       sent.push(m);
     },
   };
-  const service = createOtpService({ store, mailer, secret, now: () => clock, log: (m) => logs.push(m) });
+  const service = createOtpService({ store, mailer, secret, adminEmails: new Set(["listed@example.com"]), now: () => clock, log: (m) => logs.push(m) });
   const lastCode = () => sent.at(-1)!.text.match(/\d{6}/)![0];
   const wrongCode = () => (lastCode() === "000000" ? "111111" : "000000");
   return {
@@ -62,6 +62,24 @@ describe("otp request", () => {
     await Promise.all([service.request("a@example.com"), service.request("a@example.com"), service.request("A@example.com")]);
     expect(rows).toHaveLength(1);
     expect(sent).toHaveLength(1);
+  });
+
+  test("staff addresses get a limited number of codes a day, participants do not", async () => {
+    const { service, users, sent, advance } = setup();
+    users.set("editor@example.com", { id: "e", email: "editor@example.com", role: "editor", locale: "ja" });
+    users.set("walker@example.com", { id: "w", email: "walker@example.com", role: "participant", locale: "ja" });
+    const to = (email: string) => sent.filter((m) => m.to === email).length;
+    for (let i = 0; i < OTP_STAFF_DAY_MAX + 10; i++) {
+      for (const who of ["editor", "listed", "walker"]) await service.request(`${who}@example.com`);
+      await service.request("editor@example.com"); // refused by the cooldown: does not use up the day
+      advance(OTP_COOLDOWN_MS + 1000);
+    }
+    expect(to("editor@example.com")).toBe(OTP_STAFF_DAY_MAX);
+    expect(to("listed@example.com")).toBe(OTP_STAFF_DAY_MAX);
+    expect(to("walker@example.com")).toBe(OTP_STAFF_DAY_MAX + 10);
+    advance(24 * 60 * 60 * 1000);
+    await service.request("editor@example.com");
+    expect(to("editor@example.com")).toBe(OTP_STAFF_DAY_MAX + 1);
   });
 
   test("a request after the cooldown issues a new code", async () => {
