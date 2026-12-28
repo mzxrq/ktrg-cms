@@ -80,7 +80,7 @@ export function PositionMap({ lat, lng, onChange }: { lat: number | null; lng: n
       ) : (
         <div ref={container} role="application" aria-label={t`位置の地図`} className="h-72 w-full overflow-hidden rounded-xl border border-line" />
       )}
-      <p className="text-base text-muted">{t`地図をクリックするか、ピンを動かすと、緯度・経度が入ります。`}</p>
+      <p className="text-base text-muted">{t`地図をクリックするかピンを移動すると、緯度・経度が自動入力されます。`}</p>
       {lat !== null && lng !== null ? (
         <a href={`https://www.google.com/maps?q=${lat},${lng}`} target="_blank" rel="noreferrer" className="w-fit text-base font-bold text-accent underline underline-offset-4">
           {t`Google マップで開く`}

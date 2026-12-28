@@ -121,7 +121,7 @@ export function FuriganaOverview() {
     setProgress(null);
     if (!r.ok) return showToast({ kind: "error", text: messages[r.key] });
     const n = r.data.added;
-    showToast({ kind: "ok", text: n > 0 ? t`辞書の読みが${n}件追加されました。確認してください。` : t`新しい言葉はありませんでした。` });
+    showToast({ kind: "ok", text: n > 0 ? t`辞書の読みが${n}件追加されました。確認してください。` : t`新しい単語はありませんでした。` });
     await load();
   }
 
@@ -195,7 +195,7 @@ export function FuriganaOverview() {
                   checked={picked.size === pending.length}
                   onChange={() => setPicked(picked.size === pending.length ? new Set() : new Set(pending.map((p) => p.id)))}
                 />
-                {t`すべて選ぶ`}
+                {t`すべて選択`}
               </label>
               <button type="button" disabled={busy || picked.size === 0} onClick={() => void approve([...picked])} className={buttonStyle("action", "md", "inline-flex")}>
                 {t`選択した読みを承認（${picked.size}件）`}

@@ -295,8 +295,8 @@ export function BlockEditor({ id, lang, label, value, onChange, look, notes = fa
         ...(short ? { heading: false, bulletList: false, listItem: false, listKeymap: false, horizontalRule: false } : ({ heading: { levels: [2, 3] } } as const)),
       }),
       ...(short ? [] : [Photo.configure({ allowBase64: false })]),
-      ...(look ? [pageCards(look, t`ここはページに表示されません`)] : []),
-      ...(notes ? [footnotes(t`本文で使われていません`, t`注の文がありません`)] : []),
+      ...(look ? [pageCards(look, t`この部分はページに表示されません`)] : []),
+      ...(notes ? [footnotes(t`本文で使用されていません`, t`脚注の本文がありません`)] : []),
       ...(cards ? [CardTitle, Card, cardMarks(t`タイトルを入力`), Place, TableKit.configure({ table: { resizable: false } })] : []),
     ],
     content: bodyToDoc(value, mode),
@@ -356,7 +356,7 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
     { kind: "h3", name: t`小見出し` },
     { kind: "list", name: t`箇条書き` },
     { kind: "photo", name: t`写真` },
-    { kind: "rule", name: closingNote ? t`線（ここから下は注意書き）` : t`区切りの線` },
+    { kind: "rule", name: closingNote ? t`区切り線（以下は注意書き）` : t`区切り線` },
     ...(cards
       ? ([
           { kind: "card", name: t`カード` },
@@ -543,7 +543,7 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
 
         {panel?.kind === "place" ? (
           <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3 shadow-lg">
-            <p className="text-base font-bold">{t`記事に入れる場所`}</p>
+            <p className="text-base font-bold">{t`記事に掲載する場所`}</p>
             <RelationPicker
               id={`${id}-place`}
               to="directory"
@@ -551,7 +551,7 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
               value=""
               choices={[]}
               max={0}
-              noneLabel={t`場所の一覧から、名前で探してください。公開中の場所だけがページに出ます。`}
+              noneLabel={t`場所の一覧から名前で検索してください。ページに表示されるのは公開中の場所のみです。`}
               onChange={(placeId) => {
                 if (placeId) place(editor, { type: "placeBlock", attrs: { id: placeId } }, (start) => editor.commands.setNodeSelection(start));
                 setPanel(null);
@@ -581,7 +581,7 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
                     className={`${inputClass} min-w-0 flex-1 basis-60`}
                   />
                   <button type="button" onClick={() => applyLink(panel.href)} className={`${BUTTON} ${ACTIVE}`}>
-                    {t`入れる`}
+                    {t`挿入`}
                   </button>
                   {state.link ? (
                     <button
@@ -618,12 +618,12 @@ function Blocks({ editor, id, closingNote, notes, short, cards }: { editor: Edit
       </div>
 
       <EditorContent editor={editor} />
-      {short ? null : <p className="text-base text-muted">{t`「追加」か、空の行で「/」を押すと、入れられるものの一覧が出ます。`}</p>}
+      {short ? null : <p className="text-base text-muted">{t`「追加」を押すか、空の行で「/」を入力すると、追加できる項目の一覧が表示されます。`}</p>}
 
       {menuOpen && at ? (
         <>
           {plusAt ? <div className="fixed inset-0 z-30" onClick={() => setPlusAt(null)} /> : null}
-          <ul role="menu" aria-label={t`追加するもの`} style={{ left: at.x, ...(at.y + 340 > room ? { bottom: room - at.y + 44 } : { top: at.y }) }} className="fixed z-40 flex w-64 flex-col gap-1 rounded-xl border border-line bg-paper p-2 shadow-xl">
+          <ul role="menu" aria-label={t`追加する項目`} style={{ left: at.x, ...(at.y + 340 > room ? { bottom: room - at.y + 44 } : { top: at.y }) }} className="fixed z-40 flex w-64 flex-col gap-1 rounded-xl border border-line bg-paper p-2 shadow-xl">
             {shownItems.map((item, i) => (
               <li key={item.kind} role="none">
                 <button

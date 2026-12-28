@@ -41,11 +41,11 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
   };
 
   const baseNames: Record<BaseLayer, { name: string; hint: string }> = {
-    std: { name: t`標準`, hint: t`道や建物、記号が細かく描かれた、いちばん詳しい地図です。` },
-    pale: { name: t`淡色`, hint: t`色がおだやかで、道と名前が見やすい地図です。` },
-    blank: { name: t`白地図`, hint: t`海岸線と境目だけの、いちばん静かな地図です。` },
-    photo: { name: t`写真`, hint: t`空から撮った写真の地図です。` },
-    large: { name: t`大きい文字`, hint: t`地名や記号が大きく、はっきり読める地図です。色の濃さとコントラストの調整は効きません。電波がないときは、名前が出ないことがあります。` },
+    std: { name: t`標準`, hint: t`道路・建物・記号まで描かれた、最も詳しい地図です。` },
+    pale: { name: t`淡色`, hint: t`淡い配色で、道路と地名が見やすい地図です。` },
+    blank: { name: t`白地図`, hint: t`海岸線と境界線のみの、最もシンプルな地図です。` },
+    photo: { name: t`写真`, hint: t`航空写真の地図です。` },
+    large: { name: t`大きい文字`, hint: t`地名や記号を大きく表示する地図です。色の濃さとコントラストは調整できません。電波が届かない場所では、地名が表示されないことがあります。` },
     // No hint yet (2026-12-01, user).
     paleShade: { name: t`淡色地図+陰影`, hint: "" },
   };
@@ -105,7 +105,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
         </fieldset>
 
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-1 text-lg font-bold">{t`「地形」ボタンで重ねるもの`}</legend>
+          <legend className="mb-1 text-lg font-bold">{t`「地形」ボタンで重ねる表示`}</legend>
           <div className="flex flex-wrap gap-2">
             {terrainLayers.map((v) => (
               <button key={v} type="button" aria-pressed={s.terrain === v} onClick={() => set({ terrain: v })} className={`${choice(s.terrain === v)} py-2`}>
@@ -130,8 +130,8 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-1 text-lg font-bold">{t`地図を見やすくする`}</legend>
           <Slider label={t`色の濃さ`} value={s.saturation} min={-1} max={0.5} step={0.05} shown={`${Math.round((1 + s.saturation) * 100)}%`} onChange={(v) => set({ saturation: v })} />
-          <Slider label={t`コントラスト`} value={s.contrast} min={-0.5} max={0.5} step={0.05} shown={s.contrast === 0 ? t`そのまま` : `${s.contrast > 0 ? "+" : ""}${Math.round(s.contrast * 100)}`} onChange={(v) => set({ contrast: v })} />
-          <p className="text-base text-muted">{t`色を薄くすると、道すじや印が目立ちます。濃さ100%、コントラスト「そのまま」が、国土地理院の地図のままです。`}</p>
+          <Slider label={t`コントラスト`} value={s.contrast} min={-0.5} max={0.5} step={0.05} shown={s.contrast === 0 ? t`標準` : `${s.contrast > 0 ? "+" : ""}${Math.round(s.contrast * 100)}`} onChange={(v) => set({ contrast: v })} />
+          <p className="text-base text-muted">{t`色を薄くすると、ルート線やピンが見やすくなります。濃さ100%、コントラスト「標準」で、国土地理院の元の地図と同じ表示になります。`}</p>
         </fieldset>
 
         {s.base === "large" ? (
@@ -147,7 +147,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
           <legend className="mb-1 text-lg font-bold">{t`立体の地図（3D）`}</legend>
           <label className="tap-target inline-flex w-fit items-center gap-3 text-lg">
             <input type="checkbox" className="size-6 accent-[var(--color-brand)]" checked={s.terrain3d} onChange={(e) => set({ terrain3d: e.target.checked })} />
-            {t`「地図」ページで、山を立体にする`}
+            {t`「地図」ページで地形を立体表示する`}
           </label>
           <p className="text-base text-muted">{t`国土地理院の標高タイルを使用して、地図を傾けた際に地形を立体表示します。読み込むタイル数が増えるため、電波の弱い山間部では表示に時間がかかる場合があります（下のプレビューでは平面表示となるため、「地図」ページで確認してください）。`}</p>
         </fieldset>
@@ -160,7 +160,7 @@ export function SiteSettingsForm({ initial, version: readVersion }: { initial: M
 
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" disabled={busy} onClick={() => set(defaultMapSettings)} className="tap-target rounded-full border border-line px-6 text-lg font-bold disabled:opacity-50">
-            {t`初期値にする`}
+            {t`初期値に戻す`}
           </button>
         </div>
         </div>

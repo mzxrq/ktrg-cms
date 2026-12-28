@@ -12,7 +12,7 @@ export function PhotoLinkDetails({ children, open = false }: { children: ReactNo
   const { t } = useLingui();
   return (
     <details open={open || undefined} className="rounded-xl border border-line px-4 py-2">
-      <summary className="tap-target flex cursor-pointer items-center text-lg font-bold">{t`リンクを直接入れる`}</summary>
+      <summary className="tap-target flex cursor-pointer items-center text-lg font-bold">{t`リンクを直接入力`}</summary>
       <div className="pb-2 pt-1">{children}</div>
     </details>
   );

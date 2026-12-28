@@ -16,7 +16,7 @@ export function VideoPreview({ url, title, subtitles, language }: { url: string;
   if (!video && !file) return null;
   return (
     <figure className="flex max-w-xl flex-col gap-2">
-      <figcaption className="text-base font-bold">{t`プレビュー（利用者に見える動画）`}</figcaption>
+      <figcaption className="text-base font-bold">{t`プレビュー（利用者に表示される動画）`}</figcaption>
       {video ? <IntroVideo video={video} title={title} /> : file ? <FileVideoPlayer key={file.src} video={file} subtitles={subtitles} language={language} version={null} title={title} /> : null}
     </figure>
   );

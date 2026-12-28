@@ -155,7 +155,7 @@ export function SharedPlaces({ routeId, initial, lent, routeNames, locale }: { r
       ) : null}
       {adding ? (
         <div className="flex flex-col gap-2">
-          <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`名前で探す`} aria-label={t`名前で探す`} className="h-12 rounded-full border border-line bg-paper px-3 text-lg" />
+          <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`名前で検索`} aria-label={t`名前で検索`} className="h-12 rounded-full border border-line bg-paper px-3 text-lg" />
           {found !== null && results.length === 0 ? <p className="text-base text-muted">{t`見つかりませんでした。`}</p> : null}
           <ul className="flex flex-col gap-2">
             {results.map((f) => (

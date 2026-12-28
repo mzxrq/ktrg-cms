@@ -107,7 +107,7 @@ export function PhotoUpload({
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap gap-2">
         <label className="tap-target inline-flex w-fit cursor-pointer items-center rounded-full border border-line px-5 text-lg font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-accent has-[:disabled]:opacity-40">
-          {progress ? (progress.total > 1 ? t`アップロード中… ${progress.done + 1}/${progress.total}` : t`アップロード中…`) : onUploadedMany ? t`写真をアップロード（まとめて選べます）` : t`写真をアップロード`}
+          {progress ? (progress.total > 1 ? t`アップロード中… ${progress.done + 1}/${progress.total}` : t`アップロード中…`) : onUploadedMany ? t`写真をアップロード（複数選択可）` : t`写真をアップロード`}
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"

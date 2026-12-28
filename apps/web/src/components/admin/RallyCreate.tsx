@@ -80,10 +80,10 @@ export function RallyCreate({
       </Section>
 
       <Section title={t`名前`}>
-        <MultilingualField id="new-rally-name" label={t`ラリーの名前`} field="name" ja={nameJa} en={nameEn} translations={translations} onJa={setNameJa} onEn={setNameEn} onTranslations={setTranslations} required invalid={nameJa.trim() === ""} />
+        <MultilingualField id="new-rally-name" label={t`ラリー名`} field="name" ja={nameJa} en={nameEn} translations={translations} onJa={setNameJa} onEn={setNameEn} onTranslations={setTranslations} required invalid={nameJa.trim() === ""} />
       </Section>
 
-      <Section title={kind === "course" ? t`ラリーに入れるコース` : t`ラリーに入れる経由地`}>
+      <Section title={kind === "course" ? t`ラリーに含めるコース` : t`ラリーに含める経由地`}>
         <RallyMemberPicker
           candidates={kind === "course" ? { kind: "course", items: courses } : { kind: "places", items: places }}
           selected={picked[kind]}
@@ -94,7 +94,7 @@ export function RallyCreate({
         />
       </Section>
 
-      <p className="text-base text-muted">{t`公開は、作ったあとのラリーの画面からできます。`}</p>
+      <p className="text-base text-muted">{t`作成後、ラリーの編集画面から公開できます。`}</p>
       <AdminSaveBar dirty={dirty} canSave={nameJa.trim() !== ""} busy={busy} onSave={() => void save()} saveLabel={t`下書きとして作成`} />
     </div>
   );

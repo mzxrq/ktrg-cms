@@ -341,7 +341,7 @@ export function RouteEditor({ initial, order, locale, shared = [], sharedWith = 
               {labels.tab.places}
             </button>
             <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-bold text-muted">{currentIndex + 1}</span>
-            <span className="min-w-0 flex-1 truncate text-base font-bold">{current.nameJa || t`（名前がありません）`}</span>
+            <span className="min-w-0 flex-1 truncate text-base font-bold">{current.nameJa || t`（名称未設定）`}</span>
             <span className={`shrink-0 rounded px-1.5 text-sm font-bold ${current.published ? "bg-moss text-paper" : "bg-surface text-muted"}`}>{current.published ? t`公開中` : t`下書き`}</span>
             <button type="button" disabled={currentIndex <= 0} onClick={() => go(-1)} aria-label={t`前の経由地`} data-tip={t`前の経由地`} className={arrow}>
               <ChevronLeftIcon />

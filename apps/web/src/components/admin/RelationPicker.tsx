@@ -98,7 +98,7 @@ export function RelationPicker({
         aria-autocomplete="list"
         autoComplete="off"
         value={query}
-        placeholder={t`名前の一部を入れて探す`}
+        placeholder={t`名前の一部を入力して検索`}
         onChange={(e) => {
           setQuery(e.target.value);
           setOpen(true);
@@ -135,8 +135,8 @@ export function RelationPicker({
             </li>
           ))}
           {matches.length === 0 ? <li className="px-4 py-3 text-base text-muted">{t`見つかりませんでした。`}</li> : null}
-          {matches.length > SHOWN ? <li className="px-4 py-3 text-base text-muted">{t`ほかにもあります。もう少し入れて絞ってください。`}</li> : null}
-          {truncated && found?.q !== typed && typed !== "" ? <li className="px-4 py-3 text-base text-muted">{t`探しています…`}</li> : null}
+          {matches.length > SHOWN ? <li className="px-4 py-3 text-base text-muted">{t`ほかにも候補があります。文字を追加して絞り込んでください。`}</li> : null}
+          {truncated && found?.q !== typed && typed !== "" ? <li className="px-4 py-3 text-base text-muted">{t`検索中…`}</li> : null}
         </ul>
       ) : null}
     </div>

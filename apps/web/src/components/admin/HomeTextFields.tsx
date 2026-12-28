@@ -13,7 +13,7 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
   const { t } = useLingui();
   const text = parseHomeText(body);
   const groups: { name: string; slots: { slot: HomeSlot; label: string }[] }[] = [
-    { name: t`いちばん上`, slots: [{ slot: "heroLine", label: t`メイン画像上のキャッチコピー` }, { slot: "leadHeading", label: t`紹介文の見出し` }, { slot: "leadText", label: t`メイン画像の下の紹介文` }] },
+    { name: t`最上部`, slots: [{ slot: "heroLine", label: t`メイン画像上のキャッチコピー` }, { slot: "leadHeading", label: t`紹介文の見出し` }, { slot: "leadText", label: t`メイン画像の下の紹介文` }] },
     {
       name: t`歩き方`,
       slots: [
@@ -43,7 +43,7 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
         { slot: "videoHeading", label: t`動画` },
         { slot: "officialHeading", label: t`公式サイト` },
         { slot: "tourismHeading", label: t`観光情報` },
-        { slot: "startHeading", label: t`いちばん下（新規登録の上）` },
+        { slot: "startHeading", label: t`最下部（新規登録の上）` },
       ],
     },
     {
@@ -53,7 +53,7 @@ export function HomeTextFields({ lang, title, body, builtIn, onBody }: { lang: "
         { slot: "before1", label: t`1つ目` },
         { slot: "before2", label: t`2つ目` },
         { slot: "before3", label: t`3つ目` },
-        { slot: "beforeNotice", label: t`下の注意書き` },
+        { slot: "beforeNotice", label: t`最下部の注意書き` },
       ],
     },
   ];

@@ -102,7 +102,7 @@ export function RouteTable({ initial, locale }: { initial: AdminRouteSummary[]; 
     );
     return [
       ...open.filter((i) => i.required).map((i) => pill(i.id, i.tab, "bad", t`必要：${labels.item[i.id]}`)),
-      ...(wanted.length ? [pill("wanted", wanted[0]!.tab, "neutral", t`あるとよい ${wanted.length}`, wanted.map((i) => labels.item[i.id]).join("、"))] : []),
+      ...(wanted.length ? [pill("wanted", wanted[0]!.tab, "neutral", t`推奨：${wanted.length}`, wanted.map((i) => labels.item[i.id]).join("、"))] : []),
     ];
   };
   const stateChip = (r: AdminRouteSummary) => <Chip tone={routeState(r) === "published" ? "good" : "neutral"}>{stateLabel[routeState(r)]}</Chip>;
