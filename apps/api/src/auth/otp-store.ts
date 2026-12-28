@@ -27,12 +27,14 @@ export function createDrizzleOtpStore(db: Db): OtpStore {
       await db.insert(otpCodes).values(row);
     },
 
-    async insertUnlessRecent(row, recent) {
+    async insertUnlessRecent(row, recent, staffCap) {
       return db.transaction(async (tx) => {
         // One request at a time per email: without the lock, two parallel ones both see no recent code and both add one.
         await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`otp.${row.email}`}))`);
         const [recentOne] = await tx.select({ id: otpCodes.id }).from(otpCodes).where(and(eq(otpCodes.email, row.email), gt(otpCodes.expiresAt, recent))).limit(1);
         if (recentOne) return false;
+        const [staff] = await tx.select({ id: users.id }).from(users).where(and(sql`lower(${users.email}) = ${row.email}`, ne(users.role, "participant"))).limit(1);
+        if ((staff || staffCap.listed) && (await tx.$count(otpCodes, and(eq(otpCodes.email, row.email), gt(otpCodes.expiresAt, staffCap.since)))) >= staffCap.max) return false;
         await tx.insert(otpCodes).values(row);
         return true;
       });

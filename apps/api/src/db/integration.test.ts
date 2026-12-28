@@ -162,10 +162,24 @@ describe.skipIf(!url)("Drizzle stores on real PostgreSQL", () => {
       const e = email("otp-race");
       const entry = () => ({ email: e, codeHash: "r".repeat(64), expiresAt: new Date(Date.now() + 10 * 60_000) });
       const recent = new Date(Date.now() + 9 * 60_000); // a code that expires after this was issued inside the cooldown
-      const results = await Promise.all(Array.from({ length: 8 }, () => otp.insertUnlessRecent(entry(), recent)));
+      const noCap = { listed: false, since: new Date(0), max: 0 }; // counts for staff only
+      const results = await Promise.all(Array.from({ length: 8 }, () => otp.insertUnlessRecent(entry(), recent, noCap)));
       expect(results.filter(Boolean)).toHaveLength(1);
       expect(await db.select().from(otpCodes).where(eq(otpCodes.email, e))).toHaveLength(1);
-      expect(await otp.insertUnlessRecent(entry(), new Date(Date.now() + 11 * 60_000))).toBe(true); // once the cooldown has passed, a new code is added
+      expect(await otp.insertUnlessRecent(entry(), new Date(Date.now() + 11 * 60_000), noCap)).toBe(true); // once the cooldown has passed, a new code is added
+    });
+
+    test("the daily cap holds back an editor's and a listed address, not a participant's; older codes do not count", async () => {
+      const cooled = new Date(Date.now() + 60 * 60_000);
+      const cap = { listed: false, since: new Date(), max: 2 };
+      const add = (e: string, listed = false) => otp.insertUnlessRecent({ email: e, codeHash: "d".repeat(64), expiresAt: future() }, cooled, { ...cap, listed });
+      const editor = await newUser("cap-editor");
+      await db.update(users).set({ role: "editor" }).where(eq(users.id, editor.id));
+      await newUser("cap-walker");
+      await otp.insert({ email: email("cap-editor"), codeHash: "o".repeat(64), expiresAt: new Date(Date.now() - 60_000) });
+      for (const [who, listed, last] of [["cap-editor", false, false], ["cap-listed", true, false], ["cap-walker", false, true]] as const) {
+        expect([await add(email(who), listed), await add(email(who), listed), await add(email(who), listed)]).toEqual([true, true, last]);
+      }
     });
 
     test("a code can be marked used only once, even in parallel", async () => {

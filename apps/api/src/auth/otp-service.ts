@@ -5,6 +5,7 @@ import { mailFailure, type Mailer } from "../lib/mailer";
 import {
   OTP_COOLDOWN_MS,
   OTP_MAX_ATTEMPTS,
+  OTP_STAFF_DAY_MAX,
   OTP_TTL_MS,
   generateOtpCode,
   hashOtpCode,
@@ -12,7 +13,9 @@ import {
   normalizeEmail,
 } from "./otp";
 
-const OTP_PRUNE_AFTER_MS = 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Not shorter than a day: the staff cap counts these rows. */
+const OTP_PRUNE_AFTER_MS = DAY_MS;
 
 export interface OtpRow {
   id: string;
@@ -31,8 +34,9 @@ export interface OtpStore {
   /**
    * Adds the code unless this email already has one that expires after `recent` (one issued inside the cooldown). The check
    * and the insert are one step per email, so parallel requests cannot each add a code. Returns whether it was added.
+   * An editor's or admin's address (or a `listed` one) also gets none once `max` of its codes expire after `since`.
    */
-  insertUnlessRecent(row: { email: string; codeHash: string; expiresAt: Date }, recent: Date): Promise<boolean>;
+  insertUnlessRecent(row: { email: string; codeHash: string; expiresAt: Date }, recent: Date, staffCap: { listed: boolean; since: Date; max: number }): Promise<boolean>;
   /** Delete every code that expired before this time (they hold an email address). */
   pruneExpired(before: Date): Promise<void>;
   /**
@@ -124,6 +128,7 @@ export function createOtpService({
       const added = await store.insertUnlessRecent(
         { email, codeHash: hashOtpCode(secret, email, code), expiresAt: new Date(issuedAt.getTime() + OTP_TTL_MS) },
         new Date(issuedAt.getTime() + OTP_TTL_MS - OTP_COOLDOWN_MS),
+        { listed: adminEmails.has(email), since: new Date(issuedAt.getTime() + OTP_TTL_MS - DAY_MS), max: OTP_STAFF_DAY_MAX },
       );
       if (!added) return;
       // Tidy up codes that expired over a day ago: nobody needs them, and they hold an email.

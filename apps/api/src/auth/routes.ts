@@ -22,7 +22,8 @@ export function authRoutes(getServices: () => AuthServices, opts: RouteOptions) 
   return new Elysia({ prefix: "/auth", detail: { tags: ["Auth"] } })
     .use(plugins)
     // The email limits are per email AND IP, so nobody can use up an address's limits from far away and lock its owner out.
-    // Guessing stays capped without a per-email count: 5 guesses per code, and a new code at most once a minute.
+    // Guessing stays capped without a per-email count: 5 guesses per code, a new code at most once a minute, and for editors
+    // and admins at most OTP_STAFF_DAY_MAX codes a day.
     .post(
       "/otp/request",
       async ({ body }) => {

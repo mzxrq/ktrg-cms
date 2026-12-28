@@ -24,9 +24,11 @@ export function createMemoryOtpStore(
     async insert(row) {
       rows.push({ id: String(nextId++), attempts: 0, usedAt: null, ...row });
     },
-    async insertUnlessRecent(row, recent) {
+    async insertUnlessRecent(row, recent, staffCap) {
       // No await between the check and the push, so parallel callers cannot both pass.
       if (rows.some((r) => r.email === row.email && r.expiresAt > recent)) return false;
+      const staff = staffCap.listed || (users.get(row.email)?.role ?? "participant") !== "participant";
+      if (staff && rows.filter((r) => r.email === row.email && r.expiresAt > staffCap.since).length >= staffCap.max) return false;
       rows.push({ id: String(nextId++), attempts: 0, usedAt: null, ...row });
       return true;
     },
